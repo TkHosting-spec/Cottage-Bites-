@@ -1,2 +1,4 @@
 node_modules/
 out/
+audio/**/*.wav
+audio/**/*.tmp.wav
