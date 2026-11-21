@@ -1,0 +1,18 @@
+{
+  "fps": 30,
+  "duration": 2100,
+  "scenes": {
+    "s1": [0, 240],
+    "s2": [240, 600],
+    "s3": [600, 990],
+    "s4": [990, 1410],
+    "s5": [1410, 1830],
+    "s6": [1830, 2100]
+  },
+  "s1": { "sweepEnd": 96, "impact": 96, "textIn": 112 },
+  "s2": { "steals": [262, 292, 318, 342, 364, 384, 402, 418, 432, 445, 457, 468, 478, 487, 495, 502, 508, 513, 518], "textIn": 432, "textOut": 586 },
+  "s3": { "ledgerIn": 598, "barsIn": 660, "postpone": [700, 744, 788], "textIn": 820, "exit": 966 },
+  "s4": { "sweep": 990, "snapStart": 1030, "snapStep": 5, "textA": 1150, "textAOut": 1262, "textB": 1272, "arrow": 1300, "exit": 1388 },
+  "s5": { "shrink": 1410, "fillStart": 1452, "fillEnd": 1660, "textIn": 1668, "exit": 1808 },
+  "s6": { "push": 1830, "ring": 1846, "break": 1870, "textA": 1880, "textAOut": 1962, "textB": 1990, "lock": 2040 }
+}
