@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@fontsource/barlow": "^5.2.5",
+    "@fontsource/plus-jakarta-sans": "^5.2.5",
     "@fontsource/prata": "5.2.5",
     "@fontsource/raleway": "5.2.5",
     "@remotion/cli": "4.0.540",

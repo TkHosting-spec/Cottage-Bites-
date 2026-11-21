@@ -13,7 +13,8 @@ export const Figure: React.FC<{
   rimK: number;
   opacity: number;
   id: string;
-}> = ({x, y, h, rim, rimK, opacity, id}) => {
+  fill?: string;
+}> = ({x, y, h, rim, rimK, opacity, id, fill = '#0A0A0B'}) => {
   const s = h / 200;
   return (
     <g transform={`translate(${x - 50 * s} ${y - 200 * s}) scale(${s})`} opacity={opacity}>
@@ -33,8 +34,8 @@ export const Figure: React.FC<{
         <circle cx={50} cy={16} r={12.5} fill={`rgb(${rim})`} transform="translate(0 -1.6)" />
         <path d={BODY} fill={`rgb(${rim})`} transform="translate(0 -1.8) scale(1.012)" />
       </g>
-      <circle cx={50} cy={16} r={12} fill="#0A0A0B" />
-      <path d={BODY} fill="#0A0A0B" />
+      <circle cx={50} cy={16} r={12} fill={fill} />
+      <path d={BODY} fill={fill} />
     </g>
   );
 };

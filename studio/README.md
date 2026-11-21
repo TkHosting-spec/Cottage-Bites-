@@ -7,6 +7,7 @@ Remotion (React) production system for the Millionaire Habits OS video series.
 |----|---------|-------|-------------|
 | 01 | Millionaire Mindset | The Hours Problem (70s, 9:16, 30 fps) | `HoursProblem` |
 | 02 | Daily Habits & Routines | The Compound Effect (70s, 9:16, native 120 fps) | `CompoundEffect` (review cut: `CompoundEffectReview`, 30 fps) |
+| 03 | Confidence Accelerator | The Confidence Loop (70s, 9:16, native 120 fps) | `ConfidenceLoop` (review cut: `ConfidenceLoopReview`, 30 fps) |
 
 ## Render
 ```bash
@@ -36,3 +37,16 @@ python3 tools/qc_frames.py out/the-compound-effect-120fps.mp4                   
 python3 tools/qc_sync.py audio/compound-effect/sfx.wav audio/compound-effect/cues.json
 ```
 Source: `src/compound/` (world/camera/projection, generative roots & tree, overlay typography). Audio provenance: `audio/compound-effect/AUDIO_CREDITS.md`.
+
+## Project 03 — The Confidence Loop (120 fps)
+```bash
+python3 tools/soundtrack_confidence.py src/confidence/timeline.json audio/confidence-loop
+cp audio/confidence-loop/master.wav public/audio/confidence-loop.wav
+npx remotion render ConfidenceLoop out/the-confidence-loop.render-source.mp4 --crf=16 --image-format=jpeg --jpeg-quality=95
+# delivery encode: broadcast-range BT.709 + mastered audio
+ffmpeg -i out/the-confidence-loop.render-source.mp4 -i audio/confidence-loop/master.wav -map 0:v -map 1:a \
+  -vf "scale=in_range=full:out_range=limited,format=yuv420p" -c:v libx264 -preset slow -crf 14 -fps_mode passthrough \
+  -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 320k -t 70 -movflags +faststart out/the-confidence-loop.mp4
+python3 tools/qc_frames.py out/the-confidence-loop.mp4
+```
+Source: `src/confidence/` (threshold corridor, figure choreography, evidence network, living loop, overlay).

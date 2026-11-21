@@ -1,0 +1,11 @@
+{
+  "fps": 120,
+  "duration": 70,
+  "scenes": { "s1": [0, 9], "s2": [9, 20], "s3": [20, 33], "s4": [33, 46], "s5": [46, 60], "s6": [60, 70] },
+  "s1": { "textIn": 3.0, "textOut": 8.5 },
+  "s2": { "rewinds": [9.6, 12.2, 14.8, 17.4], "ringIn": 10.2, "textIn": 15.3, "textOut": 19.7 },
+  "s3": { "squeeze": [20.0, 23.2], "step": 23.2, "snap": 23.62, "card": 23.9, "textIn": 24.8, "textOut": 32.3, "lift": [32.3, 34.0] },
+  "s4": { "nodeStart": 33.7, "nodeEnd": 45.0, "textA": 34.4, "textAOut": 39.5, "textB": 40.2, "textBOut": 45.5 },
+  "s5": { "morph": [45.6, 47.6], "lapStart": 47.6, "textIn": 54.9, "textOut": 59.7, "collapse": [59.6, 61.0] },
+  "s6": { "walk": [61.0, 64.4], "cross": 64.4, "textA": 61.3, "textAOut": 64.9, "textB": 65.5 }
+}

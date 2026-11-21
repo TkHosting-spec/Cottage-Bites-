@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition, continueRender, delayRender, staticFile} from 'remotion';
 import {HoursProblem, HOURS_DURATION} from './hours/HoursProblem';
 import {CompoundEffect} from './compound/CompoundEffect';
+import {ConfidenceLoop} from './confidence/ConfidenceLoop';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -17,6 +18,11 @@ const faces: [string, string, string][] = [
   ['Barlow', 'fonts/barlow-600.woff2', '600'],
   ['Barlow', 'fonts/barlow-700.woff2', '700'],
   ['Barlow', 'fonts/barlow-800.woff2', '800'],
+  ['Plus Jakarta Sans', 'fonts/jakarta-400.woff2', '400'],
+  ['Plus Jakarta Sans', 'fonts/jakarta-500.woff2', '500'],
+  ['Plus Jakarta Sans', 'fonts/jakarta-600.woff2', '600'],
+  ['Plus Jakarta Sans', 'fonts/jakarta-700.woff2', '700'],
+  ['Plus Jakarta Sans', 'fonts/jakarta-800.woff2', '800'],
 ];
 Promise.all(
   faces.map(([family, file, weight]) => new FontFace(family, `url(${staticFile(file)}) format('woff2')`, {weight}).load()),
@@ -36,5 +42,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Project 02 — native 120 fps master, plus a 30 fps review cut of the identical time-based timeline */}
     <Composition id="CompoundEffect" component={CompoundEffect} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
     <Composition id="CompoundEffectReview" component={CompoundEffect} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
+    {/* Project 03 — The Confidence Loop (native 120 fps) + 30 fps review cut */}
+    <Composition id="ConfidenceLoop" component={ConfidenceLoop} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
+    <Composition id="ConfidenceLoopReview" component={ConfidenceLoop} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
   </>
 );

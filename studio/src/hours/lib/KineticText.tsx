@@ -123,7 +123,9 @@ export const KineticText: React.FC<Props> = ({
               const segStart = gi;
               gi += chars.length;
               const hl = seg.highlight;
-              const hp = hl ? E.inOut(clamp((f - hl.start) / hl.dur)) : 0;
+              // highlight bars retract with the line's exit (only relevant when an exit is scheduled)
+              const hlExit = exiting ? E.inSoft(clamp((f - exitStart!) / Math.max(1, exitDur))) : 0;
+              const hp = hl ? E.inOut(clamp((f - hl.start) / hl.dur)) * (1 - hlExit) : 0;
               return (
                 <span key={si} style={{position: 'relative', display: 'inline-block', whiteSpace: 'pre'}}>
                   {hl && (
