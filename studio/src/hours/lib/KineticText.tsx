@@ -23,6 +23,8 @@ export type LineSpec = {
   delay?: number;
   /** Disable the line mask (for glyphs that travel in from outside the line). */
   noClip?: boolean;
+  /** Explicit font family (overrides serif/sans). */
+  family?: string;
 };
 
 export type InMode = 'rise' | 'focus' | 'track' | 'stack';
@@ -44,6 +46,12 @@ type Props = {
   seed?: number;
   ease?: Ease;
   style?: React.CSSProperties;
+  /** Gradient used for accent glyphs, highlight bars and sheen base (defaults to the Mindset gold). */
+  accent?: string;
+  /** Glyph colour on top of a highlight bar. */
+  highlightInk?: string;
+  /** Horizontal alignment of lines. */
+  align?: 'center' | 'flex-start';
 };
 
 /**
@@ -66,12 +74,15 @@ export const KineticText: React.FC<Props> = ({
   seed = 1,
   ease = E.out,
   style,
+  accent = goldGradient,
+  highlightInk = C.ink,
+  align = 'center',
 }) => {
   let gi = 0; // global char index across lines
   const exiting = exitStart !== undefined && f >= exitStart;
 
   return (
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', ...style}}>
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: align, ...style}}>
       {lines.map((line, li) => {
         const lineDelay = line.delay ?? 0;
         const base = line.tracking ?? 0.04;
@@ -95,7 +106,7 @@ export const KineticText: React.FC<Props> = ({
               padding: `${line.size * 0.12}px ${line.size * 0.3}px ${line.size * 0.16}px`,
               margin: `${-line.size * 0.12 + (line.size * (lineHeight - 1)) / 2}px 0 ${-line.size * 0.16 + (line.size * (lineHeight - 1)) / 2}px`,
               whiteSpace: 'nowrap',
-              fontFamily: line.font === 'sans' ? F.sans : F.serif,
+              fontFamily: line.family ?? (line.font === 'sans' ? F.sans : F.serif),
               fontWeight: line.weight ?? 400,
               fontSize: line.size,
               lineHeight: 1,
@@ -123,7 +134,7 @@ export const KineticText: React.FC<Props> = ({
                         right: '-0.12em',
                         top: '0.02em',
                         bottom: '-0.06em',
-                        background: goldGradient,
+                        background: accent,
                         transformOrigin: 'left center',
                         transform: `scaleX(${hp})`,
                         boxShadow: hp > 0 ? `0 0 ${40 * hp}px rgba(240,224,128,${0.25 * hp})` : undefined,
@@ -193,7 +204,7 @@ export const KineticText: React.FC<Props> = ({
                       const sp = clamp((f - sheen.start - local * 1.4) / sheen.dur);
                       sheenPos = lerp(140, -40, E.inOut(sp));
                     }
-                    const goldBg = `linear-gradient(105deg, rgba(255,255,255,0) ${sheenPos - 18}%, rgba(255,250,225,0.95) ${sheenPos}%, rgba(255,255,255,0) ${sheenPos + 18}%), ${goldGradient}`;
+                    const goldBg = `linear-gradient(105deg, rgba(255,255,255,0) ${sheenPos - 18}%, rgba(255,250,225,0.95) ${sheenPos}%, rgba(255,255,255,0) ${sheenPos + 18}%), ${accent}`;
 
                     return (
                       <span
@@ -223,7 +234,7 @@ export const KineticText: React.FC<Props> = ({
                             style={{
                               position: 'absolute',
                               inset: 0,
-                              color: C.ink,
+                              color: highlightInk,
                               clipPath: `inset(-10% ${(1 - clamp((hp * chars.length - ci) * 1)) * 100}% -10% 0)`,
                             }}
                           >

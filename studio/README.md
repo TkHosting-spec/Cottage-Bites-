@@ -5,7 +5,8 @@ Remotion (React) production system for the Millionaire Habits OS video series.
 ## Projects
 | ID | Product | Title | Composition |
 |----|---------|-------|-------------|
-| 01 | Millionaire Mindset | The Hours Problem (70s, 9:16) | `HoursProblem` |
+| 01 | Millionaire Mindset | The Hours Problem (70s, 9:16, 30 fps) | `HoursProblem` |
+| 02 | Daily Habits & Routines | The Compound Effect (70s, 9:16, native 120 fps) | `CompoundEffect` (review cut: `CompoundEffectReview`, 30 fps) |
 
 ## Render
 ```bash
@@ -22,3 +23,16 @@ Fonts (Prata, Raleway) are bundled locally from @fontsource; grain tiles via `to
 ## Audio
 All audio is original and generated in code. See `audio/hours-problem/AUDIO_CREDITS.md` for provenance, licensing and asset hashes.
 QC: `python3 tools/qc_sync.py audio/hours-problem/sfx.wav audio/hours-problem/cues.json`
+
+## Project 02 — The Compound Effect (120 fps)
+Every animated value is a continuous function of time (`t = frame / fps`), so the 120 fps master contains
+genuinely distinct frames, and the 30 fps review composition renders the identical timeline.
+```bash
+python3 tools/soundtrack_compound.py src/compound/timeline.json audio/compound-effect   # original score + SFX
+cp audio/compound-effect/master.wav public/audio/compound-effect.wav
+npx remotion render CompoundEffectReview out/compound-review.mp4 --scale=0.5            # fast review
+npx remotion render CompoundEffect out/the-compound-effect-120fps.mp4 --crf=16 --image-format=jpeg --jpeg-quality=95
+python3 tools/qc_frames.py out/the-compound-effect-120fps.mp4                         # 8,400 unique frames check
+python3 tools/qc_sync.py audio/compound-effect/sfx.wav audio/compound-effect/cues.json
+```
+Source: `src/compound/` (world/camera/projection, generative roots & tree, overlay typography). Audio provenance: `audio/compound-effect/AUDIO_CREDITS.md`.

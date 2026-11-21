@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition, continueRender, delayRender, staticFile} from 'remotion';
 import {HoursProblem, HOURS_DURATION} from './hours/HoursProblem';
+import {CompoundEffect} from './compound/CompoundEffect';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -10,6 +11,12 @@ const faces: [string, string, string][] = [
   ['Raleway', 'fonts/raleway-300.woff2', '300'],
   ['Raleway', 'fonts/raleway-500.woff2', '500'],
   ['Raleway', 'fonts/raleway-600.woff2', '600'],
+  ['Barlow', 'fonts/barlow-300.woff2', '300'],
+  ['Barlow', 'fonts/barlow-400.woff2', '400'],
+  ['Barlow', 'fonts/barlow-500.woff2', '500'],
+  ['Barlow', 'fonts/barlow-600.woff2', '600'],
+  ['Barlow', 'fonts/barlow-700.woff2', '700'],
+  ['Barlow', 'fonts/barlow-800.woff2', '800'],
 ];
 Promise.all(
   faces.map(([family, file, weight]) => new FontFace(family, `url(${staticFile(file)}) format('woff2')`, {weight}).load()),
@@ -26,5 +33,8 @@ Promise.all(
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="HoursProblem" component={HoursProblem} durationInFrames={HOURS_DURATION} fps={30} width={1080} height={1920} />
+    {/* Project 02 — native 120 fps master, plus a 30 fps review cut of the identical time-based timeline */}
+    <Composition id="CompoundEffect" component={CompoundEffect} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
+    <Composition id="CompoundEffectReview" component={CompoundEffect} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
   </>
 );
