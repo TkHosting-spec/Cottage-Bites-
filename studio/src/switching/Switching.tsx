@@ -255,7 +255,7 @@ const phoneState = (t: number) => {
   }
   if (t >= S2.msg) notes = 2 + prog(t, S2.msg, S2.msg + 0.3) + S2.cuts.filter((c) => t >= c).length * 0.6;
   // Scene 3: floats away with the floor
-  const sep = sepAt(t);
+  const sep = sepAt(t) * (t < S4.reform ? 1 : 1 - prog(t, S4.reform, S4.hands, E.out));
   if (sep > 0 && t < S5.phone) {
     pos.y += sep * 0.5;
     pos.x += sep * 0.4;
@@ -285,7 +285,7 @@ const Tower: React.FC<{t: number}> = ({t}) => {
     const p = prog(t, born, born + 0.35, E.out);
     if (p <= 0 || i > n) continue;
     blocks.push(
-      <mesh key={i} material={i === n ? m.blockTop : m.block} position={[-0.95, 0.03 + i * 0.052 + (1 - p) * 0.25, -0.15]} rotation={[0, i * 0.11 + (1 - p) * 0.6, 0]} castShadow receiveShadow>
+      <mesh key={i} material={i === n ? m.blockTop : m.block} position={[-1.05, 0.03 + i * 0.052 + (1 - p) * 0.25, 0.45]} rotation={[0, i * 0.11 + (1 - p) * 0.6, 0]} castShadow receiveShadow>
         <boxGeometry args={[0.26, 0.046, 0.26]} />
       </mesh>,
     );
@@ -418,8 +418,9 @@ const World: React.FC<{t: number}> = ({t}) => {
     crack.tex.needsUpdate = true;
   }
   // objects ride the floor: desk set drifts, items float off the desk
-  const deskOff = shardMode ? {x: -0.15 * sep, y: 0.25 * sep, z: -0.1 * sep, rz: 0.05 * sep} : {x: 0, y: 0, z: 0, rz: 0};
-  const item = (k: number) => (shardMode ? {y: sep * (0.25 + hash(k) * 0.5), r: sep * (hash(k * 3) - 0.5) * 1.2, x: sep * (hash(k * 5) - 0.5) * 0.5} : {y: 0, r: 0, x: 0});
+  const settle = t < S4.reform ? 1 : 1 - prog(t, S4.reform, S4.hands, E.out);
+  const deskOff = shardMode && settle > 0 ? {x: -0.15 * sep * settle, y: 0.25 * sep * settle, z: -0.1 * sep * settle, rz: 0.05 * sep * settle} : {x: 0, y: 0, z: 0, rz: 0};
+  const item = (k: number) => (shardMode ? {y: settle * sep * (0.25 + hash(k) * 0.5), r: settle * sep * (hash(k * 3) - 0.5) * 1.2, x: settle * sep * (hash(k * 5) - 0.5) * 0.5} : {y: 0, r: 0, x: 0});
 
   // ---- person
   const reach = kf(t, [S2.msg - 0.3, S2.msg + 0.4, S2.check - 0.2, S2.check + 0.3], [0, 0.85, 0.85, 0]) + kf(t, [44.55, 44.75, 44.95, 46.2], [0, 0.6, 0.6, 0]);
@@ -456,6 +457,14 @@ const World: React.FC<{t: number}> = ({t}) => {
       <spotLight position={[1.8, 2.6, -1.6]} target-position={[0, 1.1, 0.5]} angle={0.5} penumbra={0.8} intensity={30 * pinkL} distance={8} color={P.pink} />
       <spotLight position={[-2.2, 2.4, 1.8]} target-position={[0, 0.9, 0]} angle={0.7} penumbra={1} intensity={10 + 18 * flick} distance={9} color={P.violet2} />
       <pointLight position={[0, 3, 2.5]} intensity={0.5} distance={10} color={P.lavender} />
+      {t >= S3.split && t < S4.reform + 1 && (
+        <>
+          <pointLight position={[-0.6, 1.7, 0.4]} intensity={2.2 * prog(t, S3.split, S3.split + 1)} distance={4} color={P.pink} />
+          <pointLight position={[1.3, 1.3, 1.1]} intensity={2.2 * prog(t, S3.split, S3.split + 1)} distance={4} color={P.violet2} />
+          <pointLight position={[-1.6, 1.4, -0.4]} intensity={3 * prog(t, S3.fly - 0.5, S3.fly)} distance={3.5} color={P.lavender} />
+        </>
+      )}
+      {t >= S5.chamber && <pointLight position={[0, 2.4, 0.3]} intensity={kf(t, [S5.chamber, S5.chamber + 1.5], [0, 3.2])} distance={4.5} color={P.lavender} />}
       {/* environment */}
       <Room lights={roomLights * (1 + 0.4 * flick)} pink={pinkL} />
       {!shardMode && (
@@ -486,10 +495,10 @@ const World: React.FC<{t: number}> = ({t}) => {
           <Notebook />
         </group>
         <group position={[0, item(5).y * 0.5, 0]} rotation={[0, 0, item(5).r * 0.15]}>
-          <Lamp t={t} on={lampOn} />
+          <Lamp t={t} on={lampOn} beamK={cam.pos.y > 2.4 ? 0.2 : 1} />
           {lampOn > 0.5 && t < S3.split && <Dust t={t} />}
         </group>
-        <group position={[0, shardMode ? -sep * 0.1 : 0, shardMode ? sep * 0.25 : 0]}>
+        <group position={[0, shardMode ? -sep * 0.1 * settle : 0, shardMode ? sep * 0.25 * settle : 0]}>
           <Person pose={{typing, headYaw, headPitch, lean, reach, t, arms: cam.pos.distanceTo(new THREE.Vector3(0, 0.85, 0.3)) > 0.75}} />
         </group>
       </group>
@@ -514,7 +523,7 @@ const World: React.FC<{t: number}> = ({t}) => {
       )}
       {t >= S5.chamber && <Chamber t={t} />}
       {t >= S5.tower && <Tower t={t} />}
-      {t >= S5.tower && <pointLight position={[-0.6, 1.6, 0.4]} intensity={kf(t, [S5.tower, S5.tower + 1], [0, 2.2])} distance={3} color={P.lavender} />}
+      {t >= S5.tower && <pointLight position={[-0.6, 1.7, 1.0]} intensity={kf(t, [S5.tower, S5.tower + 1], [0, 2.2])} distance={3} color={P.lavender} />}
       {/* Scene 6: distractions kept outside the glass */}
       {t >= 57.0 &&
         new Array(10).fill(0).map((_, i) => {
@@ -584,15 +593,15 @@ const World: React.FC<{t: number}> = ({t}) => {
         </CamText>
       )}
       {t >= S5.txtB && t < S5.txtBOut + 0.6 && (
-        <CamText cam={cam} d={0.9} x={0.1} y={-0.5}>
+        <CamText cam={cam} d={0.9} x={-0.84} y={-0.5}>
           <Type3D t={t} at={S5.txtB} out={S5.txtBOut} text="LET YOUR WORK" size={0.08} font="bold" mode="rise" outMode="fall" />
           <Type3D t={t} at={S5.txtB + 0.4} out={S5.txtBOut} text="COMPOUND." size={0.12} mode="rise" outMode="fall" color={P.lavender} emissive={P.violet2} emissiveIntensity={0.5} position={[0, -0.135, 0]} />
         </CamText>
       )}
       {t >= S6.txtA && t < S6.txtAOut + 0.7 && (
         <CamText cam={cam} d={0.9} x={0} y={0.62}>
-          <Type3D t={t} at={S6.txtA} out={S6.txtAOut} text="BE BUSY" size={0.1} mode="rise" outMode="fade" align="center" stagger={0.045} />
-          <Type3D t={t} at={S6.txtA + 0.35} out={S6.txtAOut} text="LESS OFTEN." size={0.1} mode="rise" outMode="fade" align="center" stagger={0.045} color={P.periwinkle} emissive={P.violet} position={[0, -0.12, 0]} />
+          <Type3D t={t} at={S6.txtA} out={S6.txtAOut} text="BE BUSY" size={0.1} mode="rise" outMode="fade" align="center" stagger={0.045} emissiveIntensity={0.6} />
+          <Type3D t={t} at={S6.txtA + 0.35} out={S6.txtAOut} text="LESS OFTEN." size={0.1} mode="rise" outMode="fade" align="center" stagger={0.045} color={P.lavender} emissive={P.violet} emissiveIntensity={0.5} position={[0, -0.12, 0]} />
         </CamText>
       )}
       {t >= S6.txtB && (

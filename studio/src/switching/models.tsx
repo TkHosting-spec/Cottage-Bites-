@@ -33,7 +33,7 @@ const buildMaterials = () => {
     wall: new THREE.MeshPhysicalMaterial({color: '#0b0924', roughness: 0.6, roughnessMap: rough, metalness: 0.15}),
     strip: new THREE.MeshStandardMaterial({color: '#000', emissive: P.violet2, emissiveIntensity: 2.2}),
     stripPink: new THREE.MeshStandardMaterial({color: '#000', emissive: P.pink, emissiveIntensity: 2.0}),
-    chamberGlass: new THREE.MeshPhysicalMaterial({color: '#cfc4ff', metalness: 0, roughness: 0.04, transparent: true, opacity: 0.16, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false}),
+    chamberGlass: new THREE.MeshPhysicalMaterial({color: '#cfc4ff', metalness: 0, roughness: 0.04, transparent: true, opacity: 0.07, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false}),
     chamberEdge: new THREE.MeshStandardMaterial({color: '#000', emissive: P.lavender, emissiveIntensity: 0.5}),
     block: new THREE.MeshPhysicalMaterial({color: '#4a3aa0', roughness: 0.28, metalness: 0.25, clearcoat: 0.9, emissive: P.violet, emissiveIntensity: 0.35}),
     blockTop: new THREE.MeshPhysicalMaterial({color: P.lavender, roughness: 0.25, metalness: 0.1, emissive: P.violet2, emissiveIntensity: 0.4}),
@@ -180,14 +180,14 @@ void main(){ vec3 V = normalize(cameraPosition - vW); float fr = pow(abs(dot(nor
   float along = clamp(( -vP.y / len) + 0.5, 0.0, 1.0); float fall = (1.0 - along*0.75);
   float dust = 0.65 + 0.35*n3(vW*7.0 + vec3(0.0, time*0.12, time*0.05));
   gl_FragColor = vec4(col * strength * fr * fall * dust, 1.0); }`;
-export const Lamp: React.FC<{t: number; on: number; color?: string}> = ({t, on, color = '#cdbcff'}) => {
+export const Lamp: React.FC<{t: number; on: number; color?: string; beamK?: number}> = ({t, on, color = '#cdbcff', beamK = 1}) => {
   const m = mats();
   const beam = useMemo(
     () => new THREE.ShaderMaterial({uniforms: {col: {value: new THREE.Color(color)}, strength: {value: 0.18}, time: {value: 0}, len: {value: 0.62}}, vertexShader: beamVert, fragmentShader: beamFrag, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide}),
     [color],
   );
   beam.uniforms.time.value = t;
-  beam.uniforms.strength.value = 0.085 * on;
+  beam.uniforms.strength.value = 0.085 * on * beamK;
   // lamp geometry: base on desk at (-0.62, -0.26), head over the keyboard
   const head = new THREE.Vector3(-0.26, 1.33, -0.02);
   const elbow = new THREE.Vector3(-0.58, 1.22, -0.3);
@@ -220,7 +220,7 @@ export const Lamp: React.FC<{t: number; on: number; color?: string}> = ({t, on, 
         </mesh>
         <mesh position={[0, -0.04, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <circleGeometry args={[0.06, 32]} />
-          <meshStandardMaterial color="#000" emissive={color} emissiveIntensity={3 * on} />
+          <meshStandardMaterial color="#000" emissive={color} emissiveIntensity={3 * on * beamK} />
         </mesh>
         {/* volumetric cone */}
         <mesh material={beam} position={[0, -0.36, 0]}>
