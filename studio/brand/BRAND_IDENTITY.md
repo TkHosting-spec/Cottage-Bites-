@@ -47,6 +47,20 @@ Strong editorial hierarchy: no more than three levels per composition, and a siz
 
 ## 5. Logo system
 
+> ### Matching minimal set (current, Nov 2026)
+> The profile picture and the banner share **one theme**, so they always match.
+>
+> **Background:** the client's starfield (`brand/identity/starfield-reference.jpg`), re-drawn star by star at full resolution in Silver #D9E3F2, over Obsidian #090B10 with a soft Graphite #171D29 haze. A restrained Electric Blue #397DFF glow sits behind the crown.
+>
+> **Subject:** the same platinum open crown in both.
+>
+> **Banner text:** only the two lines, MILLIONAIRE HABITS OS (Bodoni Moda) and ENGINEER YOUR OWN GREATNESS. (Cormorant Garamond, flanked by short blue rules). Stars are cleared from behind the type. Nothing else.
+>
+> **Scripts:** `tools/minimal_identity.py` and `tools/minimal_banner_type.js`. Deliverables are in `out/crown-minimal/`.
+>
+> **Superseded:** the Hall of Ascent banner was too detailed. Never mix themes between the profile picture and the banner.
+
+
 > ### The Crown (current, Nov 2026)
 > **Profile picture:** an unmistakable custom crown, minimal, on the client's reference style. One isolated object on pure black at about 60 % of the frame, with no background design, frame or text.
 > - **Crown, open:** platinum band with beaded rims, a pavé diamond row on each lip, alternating set sapphires and diamonds, and a large front sapphire.
