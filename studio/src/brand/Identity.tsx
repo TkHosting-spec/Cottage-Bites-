@@ -38,18 +38,15 @@ const useFonts = () => {
 const [bx0, by0, bx1, by1] = SEAM.bounds as number[];
 const SW = bx1 - bx0;
 const SH = (by1 - by0) / SW; // symbol height in units
-const shape = (ring: number[][]) => {
-  const s = new THREE.Shape();
-  ring.forEach(([x, y], i) => {
-    const px = (x - (bx0 + bx1) / 2) / SW;
-    const py = -(y - (by0 + by1) / 2) / SW;
-    if (i) s.lineTo(px, py);
-    else s.moveTo(px, py);
-  });
+type Ring = {outer: number[][]; holes: number[][][]};
+const toV = ([x, y]: number[]) => new THREE.Vector2((x - (bx0 + bx1) / 2) / SW, -(y - (by0 + by1) / 2) / SW);
+const shape = (r: Ring) => {
+  const s = new THREE.Shape(r.outer.map(toV));
+  s.holes = r.holes.map((h) => new THREE.Path(h.map(toV)));
   return s;
 };
-const extrude = (ring: number[][], depth: number, bevel: number) => {
-  const g = new THREE.ExtrudeGeometry(shape(ring), {depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel * 0.9, bevelSegments: 5, curveSegments: 1});
+const extrude = (rings: Ring[], depth: number, bevel: number) => {
+  const g = new THREE.ExtrudeGeometry(rings.map(shape), {depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel * 0.9, bevelSegments: 5, curveSegments: 1});
   g.translate(0, 0, -depth / 2);
   g.computeVertexNormals();
   return g;
@@ -84,7 +81,7 @@ const Studio: React.FC<{k: number}> = ({k}) => {
 
 const Symbol3D: React.FC<{position?: [number, number, number]; scale?: number; glow?: number}> = ({position = [0, 0, 0], scale = 1, glow = 0.85}) => {
   const geo = useMemo(
-    () => ({halves: (SEAM.halves as number[][][]).map((r) => extrude(r, 0.13, 0.016)), seam: extrude(SEAM.seam as number[][], 0.06, 0)}),
+    () => ({halves: [extrude(SEAM.body as Ring[], 0.13, 0.008)], seam: extrude(SEAM.seam as Ring[], 0.06, 0)}),
     [],
   );
   const m = useMemo(
@@ -124,6 +121,27 @@ const glowMat = (color: string, k: number, sx: number, sy: number) =>
     fragmentShader: `uniform vec3 col; uniform float k; uniform vec2 s; varying vec2 vUv; void main(){ vec2 p = (vUv - 0.5) / s; float g = exp(-dot(p, p)); gl_FragColor = vec4(col * g * k, 1.0); }`,
   });
 
+
+// quiet star layer (from the client's starfield), drawn additively so black = nothing
+const useStars = (file: string) => {
+  const [h] = useState(() => delayRender('stars ' + file));
+  const [mat, setMat] = useState<THREE.MeshBasicMaterial | null>(null);
+  useEffect(() => {
+    new THREE.TextureLoader().load(
+      staticFile(file),
+      (t) => {
+        t.colorSpace = THREE.SRGBColorSpace;
+        setMat(new THREE.MeshBasicMaterial({map: t, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false}));
+        // let the scene re-render with the texture before the frame is captured
+        requestAnimationFrame(() => requestAnimationFrame(() => continueRender(h)));
+      },
+      undefined,
+      () => continueRender(h),
+    );
+  }, [file, h]);
+  return mat;
+};
+
 // ------------------------------------------------------------------ profile picture scene
 const ProfileScene: React.FC = () => {
   const {camera, size} = useThree();
@@ -140,7 +158,7 @@ const ProfileScene: React.FC = () => {
     <>
       <Studio k={1.0} />
       <ambientLight intensity={0.04} />
-      <rectAreaLight position={[0, 1.6, 1.4]} width={2.4} height={0.4} intensity={2.6} color={'#f2f6ff'} onUpdate={(s) => s.lookAt(0, 0, 0)} />
+      <rectAreaLight position={[0, 1.6, 1.4]} width={2.4} height={0.4} intensity={1.5} color={'#f2f6ff'} onUpdate={(s) => s.lookAt(0, 0, 0)} />
       <mesh position={[0, 0, -6]} material={back}>
         <planeGeometry args={[visH * 2, visH * 2]} />
       </mesh>
@@ -189,6 +207,7 @@ const BannerScene: React.FC<{kind: IdentityKind; seamTopPx: number; seamEndPx: n
     [],
   );
   const back = useMemo(() => backdrop(0.5, 0.62, 0.5, '#1c2433', W / H), [W, H]);
+
   const wallGlow = useMemo(() => glowMat(C.blue, 0.1, 0.025, 0.4), []);
   const floorGlow = useMemo(() => glowMat(C.blue, 0.07, 0.012, 0.3), []);
   // vertical architectural panels: wide, low contrast, recessed joints
@@ -249,7 +268,7 @@ const BannerType: React.FC<{kind: IdentityKind}> = ({kind}) => {
         MILLIONAIRE HABITS OS
       </div>
       <div style={{position: 'absolute', top: top + L.mark + L.gap1 + L.name + L.gap2, width: '100%', textAlign: 'center', fontWeight: 300, fontSize: L.tag, lineHeight: 1, letterSpacing: '0.36em', paddingLeft: '0.36em', opacity: 0.78, whiteSpace: 'nowrap'}}>
-        DESIGN YOUR MIND. MASTER YOUR EXECUTION.
+        ENGINEER YOUR OWN GREATNESS.
       </div>
     </AbsoluteFill>
   );
