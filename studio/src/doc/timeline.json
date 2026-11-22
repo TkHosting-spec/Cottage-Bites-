@@ -1,0 +1,1319 @@
+{
+ "fps": 120,
+ "duration": 1074.15,
+ "title": "THE PSYCHOLOGY OF WEALTH",
+ "subtitle": "How Your Thinking Shapes Your Financial Future",
+ "beats": [
+  {
+   "id": "P0a",
+   "kind": "narration",
+   "ch": 0,
+   "module": "twolives",
+   "params": {
+    "mode": "intro"
+   },
+   "t0": 0.0,
+   "narr": [
+    2.0,
+    23.2
+   ],
+   "text": "Imagine two people. They are the same age, they earn roughly the same salary, and they live in the same city. Ten years from now, one of them has savings, skills that are in demand, and a clear sense of direction. The other has spent a decade feeling busy, and still feels behind.",
+   "src": [],
+   "t1": 23.65
+  },
+  {
+   "id": "P0b",
+   "kind": "narration",
+   "ch": 0,
+   "module": "statement",
+   "params": {
+    "bg": "colonnade",
+    "lines": [
+     "SO WHAT HAPPENED",
+     "IN BETWEEN?"
+    ],
+    "accent": "BETWEEN?"
+   },
+   "t0": 23.65,
+   "narr": [
+    23.65,
+    36.85
+   ],
+   "text": "Neither of them won the lottery. So what happened in between? This film is about that question, and about the quieter forces that shape a financial life long before the numbers show it.",
+   "src": [],
+   "t1": 37.3
+  },
+  {
+   "id": "P0c",
+   "kind": "narration",
+   "ch": 0,
+   "module": "factors",
+   "params": {
+    "mode": "circumstances"
+   },
+   "t0": 37.3,
+   "narr": [
+    37.3,
+    59.3
+   ],
+   "text": "It is not a film about getting rich quickly, and it will not pretend that mindset is magic. Income, family background, health, education and the economy you happen to be born into all matter enormously. But within those circumstances, the way we think, the decisions we make and the actions we repeat still carry weight.",
+   "src": [],
+   "t1": 60.55
+  },
+  {
+   "id": "TITLE",
+   "kind": "title",
+   "module": "title",
+   "params": {},
+   "t0": 60.55,
+   "t1": 69.05,
+   "narr": null
+  },
+  {
+   "id": "CH1",
+   "kind": "chapter",
+   "module": "chapter",
+   "params": {
+    "ch": 1,
+    "num": "I",
+    "name": "The Invisible Foundation"
+   },
+   "t0": 69.05,
+   "t1": 74.25,
+   "narr": null,
+   "ch": 1
+  },
+  {
+   "id": "P1a",
+   "kind": "narration",
+   "ch": 1,
+   "module": "architecture",
+   "params": {
+    "mode": "foundation",
+    "labels": [
+     "DEBT IS DANGEROUS",
+     "PROPERTY IS SAFE",
+     "MONEY IS STRESS",
+     "NOT FOR PEOPLE LIKE US",
+     "SAVE FOR A RAINY DAY",
+     "SPEND IT WHILE YOU CAN"
+    ]
+   },
+   "t0": 74.25,
+   "narr": [
+    74.25,
+    94.65
+   ],
+   "text": "Every financial decision rests on something we rarely look at: a set of beliefs about money. Many are inherited, absorbed at the kitchen table long before we earned a penny. Researchers who study these money scripts find that they are often learned in childhood and carried, largely unexamined, into adult life.",
+   "src": [
+    "klontz2011"
+   ],
+   "t1": 95.1
+  },
+  {
+   "id": "P1b",
+   "kind": "narration",
+   "ch": 1,
+   "module": "research",
+   "params": {
+    "ref": "karlsson2009",
+    "tag": "RESEARCH",
+    "authors": "Karlsson, Loewenstein & Seppi",
+    "year": "2009",
+    "title": "The Ostrich Effect",
+    "finding": "People pay less attention to financial information when they expect it to be bad news.",
+    "figure": {
+     "type": "ostrich"
+    }
+   },
+   "t0": 95.1,
+   "narr": [
+    95.1,
+    118.3
+   ],
+   "text": "A belief does not have to be true to be influential. If you assume you are bad with numbers, you may avoid looking at your bank statement, and avoidance has a cost of its own. Economists have even given it a name: the ostrich effect, the tendency to look away from financial information when we expect bad news.",
+   "src": [
+    "karlsson2009"
+   ],
+   "t1": 118.75
+  },
+  {
+   "id": "P1c",
+   "kind": "narration",
+   "ch": 1,
+   "module": "research",
+   "params": {
+    "ref": "bell2019",
+    "tag": "RESEARCH",
+    "authors": "Bell, Chetty, Jaravel, Petkova & Van Reenen",
+    "year": "2019",
+    "title": "Who Becomes an Inventor in America?",
+    "finding": "Children who grew up exposed to inventors were far more likely to become inventors themselves.",
+    "figure": {
+     "type": "exposure"
+    }
+   },
+   "t0": 118.75,
+   "narr": [
+    118.75,
+    139.55
+   ],
+   "text": "Then there are expectations. What we expect of ourselves sets the boundaries of what we consider. A major study led by the economist Raj Chetty found that children who grew up around inventors were far more likely to become inventors themselves. Talent was not the whole story. Exposure shaped what seemed possible.",
+   "src": [
+    "bell2019"
+   ],
+   "t1": 140.0
+  },
+  {
+   "id": "P1d",
+   "kind": "narration",
+   "ch": 1,
+   "module": "statement",
+   "params": {
+    "bg": "stairs",
+    "lines": [
+     "ASSUMPTIONS",
+     "CAN BE EXAMINED."
+    ],
+    "accent": "EXAMINED.",
+    "eyebrow": "INTERPRETATION"
+   },
+   "t0": 140.0,
+   "narr": [
+    140.0,
+    159.2
+   ],
+   "text": "It is a reminder that opportunity is unevenly distributed, and that some of our limits are not personal failings, but the edges of what we have been shown. It also suggests something more hopeful. Assumptions can be examined. A belief that was learned can, with effort, be revised.",
+   "src": [],
+   "t1": 159.65
+  },
+  {
+   "id": "P1e",
+   "kind": "narration",
+   "ch": 1,
+   "module": "architecture",
+   "params": {
+    "mode": "reveal",
+    "labels": [
+     "BELIEFS",
+     "EXPECTATIONS",
+     "ASSUMPTIONS"
+    ],
+    "upper": [
+     "DECISIONS",
+     "BEHAVIOUR",
+     "OUTCOMES"
+    ]
+   },
+   "t0": 159.65,
+   "narr": [
+    159.65,
+    171.25
+   ],
+   "text": "So the first layer of a financial life is invisible. It sits beneath our decisions, quietly shaping which options we notice at all. And that brings us to opportunity.",
+   "src": [],
+   "t1": 172.5
+  },
+  {
+   "id": "CH2",
+   "kind": "chapter",
+   "module": "chapter",
+   "params": {
+    "ch": 2,
+    "num": "II",
+    "name": "The Psychology of Opportunity"
+   },
+   "t0": 172.5,
+   "t1": 177.7,
+   "narr": null,
+   "ch": 2
+  },
+  {
+   "id": "P2a",
+   "kind": "narration",
+   "ch": 2,
+   "module": "duality",
+   "params": {},
+   "t0": 177.7,
+   "narr": [
+    177.7,
+    194.5
+   ],
+   "text": "We tend to talk about opportunities as if they were objects: things that arrive, knock once, and leave. In practice, an opportunity is usually an interpretation. The same situation can look like a problem to one person and a possibility to another.",
+   "src": [],
+   "t1": 194.95
+  },
+  {
+   "id": "P2b",
+   "kind": "narration",
+   "ch": 2,
+   "module": "attention",
+   "params": {
+    "ref": "simons1999"
+   },
+   "t0": 194.95,
+   "narr": [
+    194.95,
+    219.35
+   ],
+   "text": "Attention is selective. In a famous experiment by Daniel Simons and Christopher Chabris, people counting basketball passes often failed to notice a person in a gorilla suit walking straight through the scene. We see what we are looking for. If you are not looking for unmet needs, inefficiencies or gaps in your own skills, you can walk past them every day.",
+   "src": [
+    "simons1999"
+   ],
+   "t1": 219.8
+  },
+  {
+   "id": "P2c",
+   "kind": "narration",
+   "ch": 2,
+   "module": "nodes",
+   "params": {
+    "layout": "network",
+    "center": "CURIOSITY",
+    "labels": [
+     "DESIGN",
+     "FINANCE",
+     "PSYCHOLOGY",
+     "HISTORY",
+     "ENGINEERING",
+     "LOGISTICS",
+     "PEOPLE",
+     "WRITING",
+     "DATA",
+     "CRAFT"
+    ]
+   },
+   "t0": 219.8,
+   "narr": [
+    219.8,
+    242.2
+   ],
+   "text": "This is one reason curiosity matters. People who keep learning, reading outside their field and talking to people unlike themselves, have more raw material from which to notice connections. Many useful businesses begin not with a flash of genius, but with someone irritated by a problem, and curious enough to ask why nobody has solved it.",
+   "src": [],
+   "t1": 242.65
+  },
+  {
+   "id": "P2d",
+   "kind": "narration",
+   "ch": 2,
+   "module": "list",
+   "params": {
+    "variant": "gap",
+    "items": [
+     "SOMEONE ELSE MUST BE DOING IT",
+     "I'M NOT QUALIFIED",
+     "IT'S TOO RISKY TO ASK"
+    ],
+    "left": "SEEING",
+    "right": "ACTING"
+   },
+   "t0": 242.65,
+   "narr": [
+    242.65,
+    263.85
+   ],
+   "text": "But noticing is only half of it. There is a wide gap between seeing an opportunity and acting on it, and much of that gap is filled with assumptions: that someone else must already be doing it, that you are not qualified. Some of those assumptions are correct. Many are simply never tested.",
+   "src": [],
+   "t1": 264.3
+  },
+  {
+   "id": "P2e",
+   "kind": "narration",
+   "ch": 2,
+   "module": "nodes",
+   "params": {
+    "layout": "tree",
+    "center": "A VAGUE POSSIBILITY",
+    "labels": [
+     "SPEAK TO 3 PEOPLE",
+     "TEST A SMALL VERSION",
+     "ASK ONE CUSTOMER"
+    ],
+    "leaf": "INFORMATION"
+   },
+   "t0": 264.3,
+   "narr": [
+    264.3,
+    281.5
+   ],
+   "text": "A more useful habit is to make exploration cheap. Instead of deciding whether to change career, you can speak to three people who already do the work. Small experiments turn vague possibilities into information, and information is what good decisions are built on.",
+   "src": [],
+   "t1": 281.95
+  },
+  {
+   "id": "P2f",
+   "kind": "narration",
+   "ch": 2,
+   "module": "statement",
+   "params": {
+    "bg": "colonnade",
+    "lines": [
+     "TIME · SAVINGS",
+     "A SAFETY NET"
+    ],
+    "accent": "SAFETY NET",
+    "eyebrow": "THE RESOURCES TO ACT"
+   },
+   "t0": 281.95,
+   "narr": [
+    281.95,
+    292.35
+   ],
+   "text": "Of course, pursuing opportunities also requires resources: time, savings, a safety net. Which is why the next foundation matters so much. Our relationship with money itself.",
+   "src": [],
+   "t1": 293.6
+  },
+  {
+   "id": "CH3",
+   "kind": "chapter",
+   "module": "chapter",
+   "params": {
+    "ch": 3,
+    "num": "III",
+    "name": "The Relationship With Money"
+   },
+   "t0": 293.6,
+   "t1": 298.8,
+   "narr": null,
+   "ch": 3
+  },
+  {
+   "id": "P3a",
+   "kind": "narration",
+   "ch": 3,
+   "module": "balance",
+   "params": {
+    "mode": "choice",
+    "ref": "mischel1989"
+   },
+   "t0": 298.8,
+   "narr": [
+    298.8,
+    321.6
+   ],
+   "text": "In the late nineteen sixties, the psychologist Walter Mischel began offering young children a simple choice: one treat now, or two if they could wait. Follow-up studies suggested that the children who waited longer went on to do better on a range of measures. The marshmallow test became one of the most quoted experiments in popular psychology.",
+   "src": [
+    "mischel1989"
+   ],
+   "t1": 322.05
+  },
+  {
+   "id": "P3b",
+   "kind": "narration",
+   "ch": 3,
+   "module": "balance",
+   "params": {
+    "mode": "reliable",
+    "ref": "watts2018"
+   },
+   "t0": 322.05,
+   "narr": [
+    322.05,
+    347.65
+   ],
+   "text": "The story turned out to be more complicated. A larger replication in two thousand and eighteen found much weaker links once family background and early abilities were taken into account. And a separate experiment showed that children waited far longer when the adult running the test had proved reliable. Waiting, it seems, is partly a rational response to whether the future can be trusted.",
+   "src": [
+    "watts2018",
+    "kidd2013"
+   ],
+   "t1": 348.1
+  },
+  {
+   "id": "P3c",
+   "kind": "narration",
+   "ch": 3,
+   "module": "bars",
+   "params": {
+    "variant": "bandwidth"
+   },
+   "t0": 348.1,
+   "narr": [
+    348.1,
+    368.9
+   ],
+   "text": "That nuance matters for money. Delaying gratification is easier when your income is stable and your needs are met. When money is scarce, immediate demands are real, and research on scarcity suggests that financial strain can itself consume mental bandwidth. Discipline is not simply a character trait. It is shaped by circumstances.",
+   "src": [
+    "mani2013"
+   ],
+   "t1": 369.35
+  },
+  {
+   "id": "P3d",
+   "kind": "narration",
+   "ch": 3,
+   "module": "chart",
+   "params": {
+    "kind": "discount"
+   },
+   "t0": 369.35,
+   "narr": [
+    369.35,
+    386.15
+   ],
+   "text": "Still, within whatever room we have, patterns emerge. Behavioural economists describe present bias: our tendency to give the present far more weight than the future, even when we know better. It is why we intend to start saving next month, every month.",
+   "src": [
+    "laibson1997"
+   ],
+   "t1": 386.6
+  },
+  {
+   "id": "P3e",
+   "kind": "narration",
+   "ch": 3,
+   "module": "bars",
+   "params": {
+    "variant": "default"
+   },
+   "t0": 386.6,
+   "narr": [
+    386.6,
+    407.8
+   ],
+   "text": "The most effective responses to present bias rarely rely on willpower alone. They change the environment instead. When one large American employer began enrolling new staff in its retirement plan automatically, participation among new employees rose from about thirty-seven per cent to eighty-six per cent. The people had not changed. The default had.",
+   "src": [
+    "madrian2001"
+   ],
+   "t1": 408.25
+  },
+  {
+   "id": "P3f",
+   "kind": "narration",
+   "ch": 3,
+   "module": "flow",
+   "params": {},
+   "t0": 408.25,
+   "narr": [
+    408.25,
+    427.85
+   ],
+   "text": "Practical versions of the same idea are available to almost anyone: a standing order that moves money to savings on payday, a cooling-off rule for large purchases. Financial discipline is often less about resisting temptation, and more about designing your life so that temptation has fewer chances to win.",
+   "src": [],
+   "t1": 428.3
+  },
+  {
+   "id": "P3g",
+   "kind": "narration",
+   "ch": 3,
+   "module": "statement",
+   "params": {
+    "bg": "stairs",
+    "lines": [
+     "SMALL MECHANISMS,",
+     "REPEATED FOR YEARS."
+    ],
+    "accent": "REPEATED"
+   },
+   "t0": 428.3,
+   "narr": [
+    428.3,
+    435.1
+   ],
+   "text": "These are small mechanisms. But small mechanisms, repeated over years, are exactly where long-term outcomes are made.",
+   "src": [],
+   "t1": 436.35
+  },
+  {
+   "id": "CH4",
+   "kind": "chapter",
+   "module": "chapter",
+   "params": {
+    "ch": 4,
+    "num": "IV",
+    "name": "Thinking Beyond Immediate Rewards"
+   },
+   "t0": 436.35,
+   "t1": 441.55,
+   "narr": null,
+   "ch": 4
+  },
+  {
+   "id": "P4a",
+   "kind": "narration",
+   "ch": 4,
+   "module": "research",
+   "params": {
+    "ref": "quoteinvestigator",
+    "tag": "MYTH CHECK",
+    "authors": "Quote Investigator",
+    "year": "2011",
+    "title": "“The Eighth Wonder of the World”",
+    "finding": "No reliable evidence that Albert Einstein ever said it. The mathematics, however, is real.",
+    "figure": {
+     "type": "myth"
+    }
+   },
+   "t0": 441.55,
+   "narr": [
+    441.55,
+    455.15
+   ],
+   "text": "Albert Einstein almost certainly never called compound interest the eighth wonder of the world, despite how often the line is quoted. But the mathematics behind it is real, and it is worth seeing clearly.",
+   "src": [
+    "quoteinvestigator"
+   ],
+   "t1": 455.6
+  },
+  {
+   "id": "P4b",
+   "kind": "narration",
+   "ch": 4,
+   "module": "chart",
+   "params": {
+    "kind": "compound"
+   },
+   "t0": 455.6,
+   "narr": [
+    455.6,
+    482.0
+   ],
+   "text": "Suppose someone invests one hundred pounds a month for thirty years, and earns an average return of five per cent a year. They will have contributed thirty-six thousand pounds. On paper, the final balance would be roughly eighty-three thousand. More than half of it comes not from the money put in, but from growth on growth, and most of that growth arrives in the final decade.",
+   "src": [
+    "calc"
+   ],
+   "t1": 482.45
+  },
+  {
+   "id": "P4c",
+   "kind": "narration",
+   "ch": 4,
+   "module": "chart",
+   "params": {
+    "kind": "compound-decade"
+   },
+   "t0": 482.45,
+   "narr": [
+    482.45,
+    493.65
+   ],
+   "text": "That last detail is the psychological challenge. Compounding is slow, then sudden. By the time it becomes obvious, much of the time to benefit from it has passed.",
+   "src": [],
+   "t1": 494.1
+  },
+  {
+   "id": "P4d",
+   "kind": "narration",
+   "ch": 4,
+   "module": "chart",
+   "params": {
+    "kind": "fan"
+   },
+   "t0": 494.1,
+   "narr": [
+    494.1,
+    508.1
+   ],
+   "text": "This is an illustration, not a promise. Real returns vary from year to year, can be negative, and are reduced by fees and inflation. Compounding rewards patience, but it does not guarantee any particular outcome.",
+   "src": [],
+   "t1": 508.55
+  },
+  {
+   "id": "P4e",
+   "kind": "narration",
+   "ch": 4,
+   "module": "nodes",
+   "params": {
+    "layout": "branches"
+   },
+   "t0": 508.55,
+   "narr": [
+    508.55,
+    526.55
+   ],
+   "text": "The same logic applies well beyond investing. Every choice carries an opportunity cost: the value of the alternative you gave up. A subscription you never use is money that cannot work elsewhere. Individually, these trade-offs are tiny. Repeated hundreds of times, they become a direction.",
+   "src": [],
+   "t1": 527.0
+  },
+  {
+   "id": "P4f",
+   "kind": "narration",
+   "ch": 4,
+   "module": "statement",
+   "params": {
+    "bg": "colonnade",
+    "lines": [
+     "IS TODAY BORROWING",
+     "FROM TOMORROW?"
+    ],
+    "accent": "TOMORROW?"
+   },
+   "t0": 527.0,
+   "narr": [
+    527.0,
+    545.0
+   ],
+   "text": "Long-term thinking, then, is not about denying yourself everything today. It is about making sure that today's choices are not constantly borrowing from a future you say you care about. Which raises a harder question. How do we make good decisions in the first place?",
+   "src": [],
+   "t1": 546.25
+  },
+  {
+   "id": "CH5",
+   "kind": "chapter",
+   "module": "chapter",
+   "params": {
+    "ch": 5,
+    "num": "V",
+    "name": "The Architecture of Decisions"
+   },
+   "t0": 546.25,
+   "t1": 551.45,
+   "narr": null,
+   "ch": 5
+  },
+  {
+   "id": "P5a",
+   "kind": "narration",
+   "ch": 5,
+   "module": "chart",
+   "params": {
+    "kind": "value"
+   },
+   "t0": 551.45,
+   "narr": [
+    551.45,
+    569.05
+   ],
+   "text": "In nineteen seventy-nine, Daniel Kahneman and Amos Tversky published prospect theory, showing that people do not weigh gains and losses evenly. In their later estimates, losses weighed roughly twice as heavily as equivalent gains. Losing fifty pounds hurts more than finding fifty pounds pleases.",
+   "src": [
+    "kahneman1979",
+    "tversky1992"
+   ],
+   "t1": 569.5
+  },
+  {
+   "id": "P5b",
+   "kind": "narration",
+   "ch": 5,
+   "module": "research",
+   "params": {
+    "ref": "shefrin1985",
+    "tag": "RESEARCH",
+    "authors": "Shefrin & Statman  ·  Arkes & Blumer",
+    "year": "1985",
+    "title": "Holding Losers, Chasing Sunk Costs",
+    "finding": "Investors tend to hold falling investments too long, and people persist because of what they have already spent.",
+    "figure": {
+     "type": "sunk"
+    }
+   },
+   "t0": 569.5,
+   "narr": [
+    569.5,
+    591.5
+   ],
+   "text": "Loss aversion helps explain behaviour that otherwise looks puzzling: holding on to a falling investment to avoid admitting the loss, or refusing a sensible risk because the downside looms larger than the upside. Closely related is the sunk cost effect: persisting because of what has already been spent, rather than what is likely to come.",
+   "src": [
+    "shefrin1985",
+    "arkes1985"
+   ],
+   "t1": 591.95
+  },
+  {
+   "id": "P5c",
+   "kind": "narration",
+   "ch": 5,
+   "module": "list",
+   "params": {
+    "variant": "questions",
+    "items": [
+     "What would I advise a friend to do?",
+     "What evidence would change my mind?",
+     "Starting from scratch today, would I still choose this?"
+    ]
+   },
+   "t0": 591.95,
+   "narr": [
+    591.95,
+    609.95
+   ],
+   "text": "Good decision-making does not mean eliminating emotion. It means noticing when emotion is doing the reasoning. Simple questions help. What would I advise a friend to do? What evidence would change my mind? If I were starting from scratch today, would I still choose this?",
+   "src": [],
+   "t1": 610.4
+  },
+  {
+   "id": "P5d",
+   "kind": "narration",
+   "ch": 5,
+   "module": "bars",
+   "params": {
+    "variant": "barber"
+   },
+   "t0": 610.4,
+   "narr": [
+    610.4,
+    629.6
+   ],
+   "text": "Independent thinking matters too, but it is often misunderstood. Research by Brad Barber and Terrance Odean found that the households who traded shares most actively earned noticeably lower returns than the average, largely because of trading costs and overconfidence. Acting decisively is not the same as acting wisely.",
+   "src": [
+    "barber2000"
+   ],
+   "t1": 630.05
+  },
+  {
+   "id": "P5e",
+   "kind": "narration",
+   "ch": 5,
+   "module": "fog",
+   "params": {},
+   "t0": 630.05,
+   "narr": [
+    630.05,
+    643.25
+   ],
+   "text": "Most important decisions are made with incomplete information. The aim is not certainty, but a reasonable judgement based on the evidence available, and a willingness to update that judgement when the evidence changes.",
+   "src": [],
+   "t1": 643.7
+  },
+  {
+   "id": "P5f",
+   "kind": "narration",
+   "ch": 5,
+   "module": "matrix",
+   "params": {},
+   "t0": 643.7,
+   "narr": [
+    643.7,
+    666.1
+   ],
+   "text": "And there is one final trap. Because we see outcomes rather than the alternatives, we tend to judge decisions by how they turned out. Psychologists call this outcome bias. A sensible decision can produce a bad result through bad luck, and a reckless one can be rewarded by good luck. Judging the process teaches better ones.",
+   "src": [
+    "baron1988"
+   ],
+   "t1": 666.55
+  },
+  {
+   "id": "P5g",
+   "kind": "narration",
+   "ch": 5,
+   "module": "statement",
+   "params": {
+    "bg": "stairs",
+    "lines": [
+     "A DECISION",
+     "IS ONLY A PLAN."
+    ],
+    "accent": "PLAN."
+   },
+   "t0": 666.55,
+   "narr": [
+    666.55,
+    672.95
+   ],
+   "text": "Even the best decision, though, is only a plan. Its value depends on what happens next.",
+   "src": [],
+   "t1": 674.2
+  },
+  {
+   "id": "CH6",
+   "kind": "chapter",
+   "module": "chapter",
+   "params": {
+    "ch": 6,
+    "num": "VI",
+    "name": "The Value of Skills and Execution"
+   },
+   "t0": 674.2,
+   "t1": 679.4,
+   "narr": null,
+   "ch": 6
+  },
+  {
+   "id": "P6a",
+   "kind": "narration",
+   "ch": 6,
+   "module": "abundance",
+   "params": {},
+   "t0": 679.4,
+   "narr": [
+    679.4,
+    689.0
+   ],
+   "text": "Ideas are abundant. What is rare is the ability to turn an idea into something that works, and that ability is built from skills.",
+   "src": [],
+   "t1": 689.45
+  },
+  {
+   "id": "P6b",
+   "kind": "narration",
+   "ch": 6,
+   "module": "nodes",
+   "params": {
+    "layout": "venn",
+    "labels": [
+     "TECHNICAL SKILL",
+     "CLEAR COMMUNICATION"
+    ],
+    "center": "HARD TO REPLACE"
+   },
+   "t0": 689.45,
+   "narr": [
+    689.45,
+    708.65
+   ],
+   "text": "Skills compound in a similar way to money. Each one makes the next easier to learn, and combinations can be worth more than any single skill on its own. Someone who understands a technical field and can explain it clearly, offers something that is genuinely hard to replace.",
+   "src": [],
+   "t1": 709.1
+  },
+  {
+   "id": "P6c",
+   "kind": "narration",
+   "ch": 6,
+   "module": "research",
+   "params": {
+    "ref": "macnamara2014",
+    "tag": "MYTH CHECK",
+    "authors": "Macnamara, Hambrick & Oswald",
+    "year": "2014",
+    "title": "Deliberate Practice and Performance",
+    "finding": "Across many fields, practice explained a minority of the differences in performance: about 12% overall.",
+    "figure": {
+     "type": "donut",
+     "pct": 12
+    }
+   },
+   "t0": 709.1,
+   "narr": [
+    709.1,
+    728.7
+   ],
+   "text": "Popular culture often reduces mastery to a number, most famously ten thousand hours. The research is more nuanced. Practice matters, especially deliberate practice with clear feedback, but a large meta-analysis in two thousand and fourteen found that practice explained only a minority of the differences in performance between people.",
+   "src": [
+    "ericsson1993",
+    "macnamara2014"
+   ],
+   "t1": 729.15
+  },
+  {
+   "id": "P6d",
+   "kind": "narration",
+   "ch": 6,
+   "module": "loop",
+   "params": {
+    "labels": [
+     "ATTEMPT",
+     "FEEDBACK",
+     "ADJUST",
+     "COMPETENCE"
+    ],
+    "center": "APPLY, DON'T COLLECT"
+   },
+   "t0": 729.15,
+   "narr": [
+    729.15,
+    741.55
+   ],
+   "text": "What reliably helps is applying knowledge rather than merely collecting it. Reading about negotiation is useful. Negotiating is how you learn it. Each attempt produces feedback that no book can provide.",
+   "src": [],
+   "t1": 742.0
+  },
+  {
+   "id": "P6e",
+   "kind": "narration",
+   "ch": 6,
+   "module": "nodes",
+   "params": {
+    "layout": "value",
+    "center": "YOU",
+    "labels": [
+     "PROBLEMS SOLVED",
+     "TIME SAVED",
+     "RISKS REDUCED",
+     "WORK DONE WELL"
+    ]
+   },
+   "t0": 742.0,
+   "narr": [
+    742.0,
+    758.8
+   ],
+   "text": "In many cases, income reflects value created for other people. The question of how to earn more becomes more practical when it is reframed. What could I do that others would genuinely value, and how could I become reliably good at it?",
+   "src": [],
+   "t1": 759.25
+  },
+  {
+   "id": "P6f",
+   "kind": "narration",
+   "ch": 6,
+   "module": "list",
+   "params": {
+    "variant": "ifthen",
+    "ref": "gollwitzer2006"
+   },
+   "t0": 759.25,
+   "narr": [
+    759.25,
+    783.25
+   ],
+   "text": "Follow-through is where most plans fail. The psychologists Peter Gollwitzer and Paschal Sheeran reviewed nearly a hundred studies of implementation intentions: simple if-then plans, such as if it is Monday at seven, then I will spend thirty minutes on my course. Across those studies, deciding in advance when and where to act made people noticeably more likely to follow through.",
+   "src": [
+    "gollwitzer2006"
+   ],
+   "t1": 783.7
+  },
+  {
+   "id": "P6g",
+   "kind": "narration",
+   "ch": 6,
+   "module": "statement",
+   "params": {
+    "bg": "colonnade",
+    "lines": [
+     "KNOWLEDGE → ACTION",
+     "ACTION → CONSISTENCY"
+    ],
+    "accent": "CONSISTENCY"
+   },
+   "t0": 783.7,
+   "narr": [
+    783.7,
+    796.9
+   ],
+   "text": "Knowledge becomes valuable when it becomes action, and action becomes valuable when it becomes consistent. But consistency will be tested, because on this path, setbacks are not a possibility. They are a certainty.",
+   "src": [],
+   "t1": 798.15
+  },
+  {
+   "id": "CH7",
+   "kind": "chapter",
+   "module": "chapter",
+   "params": {
+    "ch": 7,
+    "num": "VII",
+    "name": "The Psychology of Setbacks"
+   },
+   "t0": 798.15,
+   "t1": 803.35,
+   "narr": null,
+   "ch": 7
+  },
+  {
+   "id": "P7a",
+   "kind": "narration",
+   "ch": 7,
+   "module": "statement",
+   "params": {
+    "bg": "fracture",
+    "lines": [
+     "NOT A GIFT.",
+     "INFORMATION."
+    ],
+    "accent": "INFORMATION."
+   },
+   "t0": 803.35,
+   "narr": [
+    803.35,
+    820.15
+   ],
+   "text": "There is a popular habit of romanticising failure, as if every setback were a hidden gift. It is not. Setbacks can be painful and costly. The question is not whether failure is good, but what we do with the information it contains.",
+   "src": [],
+   "t1": 820.6
+  },
+  {
+   "id": "P7b",
+   "kind": "narration",
+   "ch": 7,
+   "module": "list",
+   "params": {
+    "variant": "dials",
+    "ref": "peterson1984"
+   },
+   "t0": 820.6,
+   "narr": [
+    820.6,
+    842.2
+   ],
+   "text": "How we explain a setback influences what we do next. Research on explanatory style, associated with the psychologist Martin Seligman, suggests that people who see setbacks as permanent, pervasive and entirely personal are more likely to give up, while those who see them as specific and changeable are more likely to persist and adapt.",
+   "src": [
+    "peterson1984"
+   ],
+   "t1": 842.65
+  },
+  {
+   "id": "P7c",
+   "kind": "narration",
+   "ch": 7,
+   "module": "list",
+   "params": {
+    "variant": "reframe",
+    "items": [
+     "Why does this always happen to me?",
+     "What did I control?",
+     "What did I not?",
+     "What would I do differently, with the same information?"
+    ]
+   },
+   "t0": 842.65,
+   "narr": [
+    842.65,
+    861.05
+   ],
+   "text": "That does not mean pretending a mistake was not a mistake. It means separating useful questions from destructive ones. Not, why does this always happen to me? But, what did I control, what did I not, and what would I do differently with the same information?",
+   "src": [],
+   "t1": 861.5
+  },
+  {
+   "id": "P7d",
+   "kind": "narration",
+   "ch": 7,
+   "module": "route",
+   "params": {
+    "mode": "comparison",
+    "ref": "luttmer2005"
+   },
+   "t0": 861.5,
+   "narr": [
+    861.5,
+    887.5
+   ],
+   "text": "Comparison can make this harder. We measure our progress against other people's highlights: a colleague's promotion, a friend's new house. Research suggests that how satisfied people feel with their income depends partly on how it compares with those around them. Comparison can motivate, but when it becomes a constant measure of worth, it distorts judgement, and fuels decisions made to impress rather than to build.",
+   "src": [
+    "luttmer2005"
+   ],
+   "t1": 887.95
+  },
+  {
+   "id": "P7e",
+   "kind": "narration",
+   "ch": 7,
+   "module": "route",
+   "params": {
+    "mode": "reroute"
+   },
+   "t0": 887.95,
+   "narr": [
+    887.95,
+    906.35
+   ],
+   "text": "Sometimes it signals that a strategy is not working. The most resilient people are rarely those who stubbornly repeat the same approach. They keep the goal, but are willing to change the route: a different market, a different skill, a slower timeline, a smaller first step.",
+   "src": [],
+   "t1": 906.8
+  },
+  {
+   "id": "P7f",
+   "kind": "narration",
+   "ch": 7,
+   "module": "statement",
+   "params": {
+    "bg": "stairs",
+    "lines": [
+     "KEEP THE GOAL.",
+     "CHANGE THE ROUTE."
+    ],
+    "accent": "ROUTE."
+   },
+   "t0": 906.8,
+   "narr": [
+    906.8,
+    920.0
+   ],
+   "text": "Adjusting a strategy is not the same as abandoning a goal. And over time, the way we respond to setbacks becomes part of who we are, which brings us to the final idea.",
+   "src": [],
+   "t1": 921.25
+  },
+  {
+   "id": "CH8",
+   "kind": "chapter",
+   "module": "chapter",
+   "params": {
+    "ch": 8,
+    "num": "VIII",
+    "name": "Building Your Financial Identity"
+   },
+   "t0": 921.25,
+   "t1": 926.45,
+   "narr": null,
+   "ch": 8
+  },
+  {
+   "id": "P8a",
+   "kind": "narration",
+   "ch": 8,
+   "module": "pattern",
+   "params": {},
+   "t0": 926.45,
+   "narr": [
+    926.45,
+    942.45
+   ],
+   "text": "Most financial lives are not shaped by a single dramatic decision. They are shaped by patterns: what we do with a pay rise, how we respond to an unexpected bill, how often we look honestly at where our money goes.",
+   "src": [],
+   "t1": 942.9
+  },
+  {
+   "id": "P8b",
+   "kind": "narration",
+   "ch": 8,
+   "module": "chart",
+   "params": {
+    "kind": "habit"
+   },
+   "t0": 942.9,
+   "narr": [
+    942.9,
+    967.7
+   ],
+   "text": "Habits form gradually. A study led by Phillippa Lally at University College London followed people building new daily habits, and found it took a median of sixty-six days for a behaviour to become automatic, with a range from eighteen days to more than eight months. The popular idea that a habit forms in twenty-one days does not survive contact with the evidence.",
+   "src": [
+    "lally2010"
+   ],
+   "t1": 968.15
+  },
+  {
+   "id": "P8c",
+   "kind": "narration",
+   "ch": 8,
+   "module": "loop",
+   "params": {
+    "labels": [
+     "BEHAVIOUR",
+     "EVIDENCE",
+     "IDENTITY",
+     "CHOICE"
+    ],
+    "center": "WHO YOU BECOME"
+   },
+   "t0": 968.15,
+   "narr": [
+    968.15,
+    983.35
+   ],
+   "text": "As behaviours repeat, they begin to shape how we see ourselves. Someone who reviews their finances every month starts to think of themselves as a person who pays attention. Identity and behaviour reinforce each other, in both directions.",
+   "src": [],
+   "t1": 983.8
+  },
+  {
+   "id": "P8d",
+   "kind": "narration",
+   "ch": 8,
+   "module": "nodes",
+   "params": {
+    "layout": "rings",
+    "center": "YOUR CHOICES",
+    "labels": [
+     "YOUR RESPONSES",
+     "YOUR LEARNING"
+    ],
+    "outer": [
+     "THE ECONOMY",
+     "LUCK",
+     "WHERE YOU BEGAN",
+     "OTHER PEOPLE"
+    ]
+   },
+   "t0": 983.8,
+   "narr": [
+    983.8,
+    1001.8
+   ],
+   "text": "Personal accountability sits at the centre of this, but it needs to be understood carefully. It does not mean blaming yourself for everything outside your control. It means taking ownership of the part you can influence: your choices, and how you respond to what happens.",
+   "src": [],
+   "t1": 1002.25
+  },
+  {
+   "id": "P8e",
+   "kind": "narration",
+   "ch": 8,
+   "module": "nodes",
+   "params": {
+    "layout": "network",
+    "center": "LEARNING",
+    "labels": [
+     "NEW TOOLS",
+     "NEW MARKETS",
+     "NEW SKILLS",
+     "FEEDBACK",
+     "MENTORS",
+     "MISTAKES",
+     "READING",
+     "PRACTICE"
+    ]
+   },
+   "t0": 1002.25,
+   "narr": [
+    1002.25,
+    1017.05
+   ],
+   "text": "And continuous learning keeps that identity from hardening. The skills that paid well a decade ago may not pay well a decade from now. Financial awareness is not a test you pass once. It is a practice.",
+   "src": [],
+   "t1": 1017.5
+  },
+  {
+   "id": "P8f",
+   "kind": "narration",
+   "ch": 8,
+   "module": "factors",
+   "params": {
+    "mode": "both"
+   },
+   "t0": 1017.5,
+   "narr": [
+    1017.5,
+    1035.1
+   ],
+   "text": "So where does this leave us? Wealth is shaped by circumstances we did not choose, and by luck we cannot control. But it is also shaped by beliefs we can examine, decisions we can improve, skills we can build, and habits we can repeat.",
+   "src": [],
+   "t1": 1035.55
+  },
+  {
+   "id": "P8g",
+   "kind": "narration",
+   "ch": 8,
+   "module": "twolives",
+   "params": {
+    "mode": "reprise"
+   },
+   "t0": 1035.55,
+   "narr": [
+    1035.55,
+    1048.75
+   ],
+   "text": "Return, for a moment, to the two people from the beginning. The difference between them was never one moment of brilliance. It was thousands of ordinary decisions, made quietly, in the same direction.",
+   "src": [],
+   "t1": 1049.2
+  },
+  {
+   "id": "P8h",
+   "kind": "narration",
+   "ch": 8,
+   "module": "architecture",
+   "params": {
+    "mode": "complete",
+    "labels": [
+     "BELIEFS",
+     "EXPECTATIONS",
+     "ASSUMPTIONS"
+    ],
+    "upper": [
+     "DECISIONS",
+     "BEHAVIOUR",
+     "OUTCOMES"
+    ]
+   },
+   "t0": 1049.2,
+   "narr": [
+    1049.2,
+    1056.4
+   ],
+   "text": "None of us controls where we begin. But each of us has some influence over what we repeat.",
+   "src": [],
+   "t1": 1057.65
+  },
+  {
+   "id": "FINAL",
+   "kind": "final",
+   "module": "final",
+   "params": {},
+   "t0": 1057.65,
+   "t1": 1068.15,
+   "narr": null
+  },
+  {
+   "id": "CREDITS",
+   "kind": "credits",
+   "module": "credits",
+   "params": {},
+   "t0": 1068.15,
+   "t1": 1074.15,
+   "narr": null
+  }
+ ]
+}

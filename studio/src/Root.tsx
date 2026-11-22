@@ -3,6 +3,7 @@ import {Composition, continueRender, delayRender, staticFile} from 'remotion';
 import {HoursProblem, HOURS_DURATION} from './hours/HoursProblem';
 import {CompoundEffect} from './compound/CompoundEffect';
 import {ConfidenceLoop} from './confidence/ConfidenceLoop';
+import {Documentary, DOC_DURATION} from './doc/Documentary';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -45,5 +46,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Project 03 — The Confidence Loop (native 120 fps) + 30 fps review cut */}
     <Composition id="ConfidenceLoop" component={ConfidenceLoop} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
     <Composition id="ConfidenceLoopReview" component={ConfidenceLoop} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
+    {/* Documentary — The Psychology of Wealth: 4K UHD, native 120 fps master + 720p/30 review cut of the identical timeline */}
+    <Composition id="PsychologyOfWealth" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 120)} fps={120} width={3840} height={2160} />
+    <Composition id="PsychologyOfWealthReview" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 30)} fps={30} width={1280} height={720} defaultProps={{withAudio: false}} />
   </>
 );

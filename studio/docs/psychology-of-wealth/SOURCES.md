@@ -1,0 +1,45 @@
+# The Psychology of Wealth — Research Sources & Claim Register
+
+Every factual claim in the narration is listed here with its source. Claims are tagged:
+
+- **RESEARCH**: a finding from published, peer-reviewed research, described as cautiously as the source supports.
+- **MYTH CHECK**: a popular claim the documentary corrects, with the evidence.
+- **ILLUSTRATION**: an arithmetic example. It is not a forecast.
+- **INTERPRETATION**: the documentary's own reasoning or editorial view. On screen these are never presented as findings.
+
+> This documentary is general education, not financial advice. No statistics, studies, quotations or success stories were invented. Where a finding has been contested or only partly replicated, the narration says so.
+
+| ID | Narration claim | Tag | Source |
+|---|---|---|---|
+| klontz2011 | Money beliefs ("money scripts") are often learned in childhood and linked to financial behaviour. | RESEARCH | Klontz, B., Britt, S. L., Mentzer, J., & Klontz, T. (2011). Money beliefs and financial behaviors: Development of the Klontz Money Script Inventory. *Journal of Financial Therapy, 2*(1). |
+| karlsson2009 | The "ostrich effect": people pay less attention to financial information when they expect bad news. | RESEARCH | Karlsson, N., Loewenstein, G., & Seppi, D. (2009). The ostrich effect: Selective attention to information. *Journal of Risk and Uncertainty, 38*(2), 95–115. |
+| bell2019 | Children exposed to inventors in childhood are far more likely to become inventors; exposure, not only talent, shapes outcomes. | RESEARCH | Bell, A., Chetty, R., Jaravel, X., Petkova, N., & Van Reenen, J. (2019). Who becomes an inventor in America? The importance of exposure to innovation. *Quarterly Journal of Economics, 134*(2), 647–713. |
+| simons1999 | Many observers counting basketball passes failed to notice a person in a gorilla suit (inattentional blindness). | RESEARCH | Simons, D. J., & Chabris, C. F. (1999). Gorillas in our midst: Sustained inattentional blindness for dynamic events. *Perception, 28*(9), 1059–1074. |
+| mischel1989 | Mischel's delay-of-gratification studies; follow-ups suggested that children who waited longer later did better on several measures. | RESEARCH | Mischel, W., Shoda, Y., & Rodriguez, M. L. (1989). Delay of gratification in children. *Science, 244*(4907), 933–938. Also Shoda, Mischel & Peake (1990), *Developmental Psychology, 26*(6). |
+| watts2018 | A larger 2018 replication found much weaker associations after controlling for family background and early ability. | MYTH CHECK | Watts, T. W., Duncan, G. J., & Quan, H. (2018). Revisiting the marshmallow test. *Psychological Science, 29*(7), 1159–1177. |
+| kidd2013 | Children waited far longer when the experimenter had proved reliable. | RESEARCH | Kidd, C., Palmeri, H., & Aslin, R. N. (2013). Rational snacking: Young children's decision-making on the marshmallow task is moderated by beliefs about environmental reliability. *Cognition, 126*(1), 109–114. |
+| mani2013 | Financial strain can consume cognitive bandwidth ("scarcity"). Narrated as "research suggests", because later replication attempts have been mixed. | RESEARCH (contested) | Mani, A., Mullainathan, S., Shafir, E., & Zhao, J. (2013). Poverty impedes cognitive function. *Science, 341*(6149), 976–980. See also Mullainathan & Shafir (2013), *Scarcity*. |
+| laibson1997 | Present bias: people overweight the present relative to the future. | RESEARCH | Laibson, D. (1997). Golden eggs and hyperbolic discounting. *Quarterly Journal of Economics, 112*(2), 443–478. O'Donoghue, T., & Rabin, M. (1999). Doing it now or later. *American Economic Review, 89*(1), 103–124. |
+| madrian2001 | At one large US employer, automatic enrolment raised 401(k) participation among new employees from about 37% to 86%. | RESEARCH | Madrian, B. C., & Shea, D. F. (2001). The power of suggestion: Inertia in 401(k) participation and savings behavior. *Quarterly Journal of Economics, 116*(4), 1149–1187. |
+| quoteinvestigator | The "eighth wonder of the world" quotation is not reliably attributable to Einstein. | MYTH CHECK | Quote Investigator, "Compound Interest Is the Most Powerful Force in the Universe" (2011), finding no evidence Einstein said it. |
+| calc | £100 a month for 30 years at an assumed 5% a year (compounded monthly) gives contributions of £36,000 and a balance of about £83,226. Growth (about £47,226) is more than half the balance, and about 64% of that growth arrives in years 21–30. | ILLUSTRATION | Future value of an annuity: FV = P·((1+r)^n − 1)/r, with P = 100, r = 0.05/12, n = 360. The balance after 20 years is about £41,103. Assumes constant returns, no fees and no inflation, as the narration states. |
+| kahneman1979 | Prospect theory: gains and losses are weighed unevenly. | RESEARCH | Kahneman, D., & Tversky, A. (1979). Prospect theory: An analysis of decision under risk. *Econometrica, 47*(2), 263–291. |
+| tversky1992 | Losses weigh roughly twice as much as equivalent gains (median loss-aversion coefficient ≈ 2.25). | RESEARCH | Tversky, A., & Kahneman, D. (1992). Advances in prospect theory. *Journal of Risk and Uncertainty, 5*(4), 297–323. |
+| shefrin1985 | Investors tend to hold losing investments too long (the disposition effect). | RESEARCH | Shefrin, H., & Statman, M. (1985). The disposition to sell winners too early and ride losers too long. *Journal of Finance, 40*(3), 777–790. |
+| arkes1985 | The sunk cost effect. | RESEARCH | Arkes, H. R., & Blumer, C. (1985). The psychology of sunk cost. *Organizational Behavior and Human Decision Processes, 35*(1), 124–140. |
+| barber2000 | The households that traded most actively earned noticeably lower net returns, largely because of trading costs and overconfidence. | RESEARCH | Barber, B. M., & Odean, T. (2000). Trading is hazardous to your wealth. *Journal of Finance, 55*(2), 773–806. |
+| baron1988 | Outcome bias: decisions are judged by their results rather than their quality. | RESEARCH | Baron, J., & Hershey, J. C. (1988). Outcome bias in decision evaluation. *Journal of Personality and Social Psychology, 54*(4), 569–579. |
+| ericsson1993 | The role of deliberate practice in expert performance. | RESEARCH | Ericsson, K. A., Krampe, R. T., & Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. *Psychological Review, 100*(3), 363–406. |
+| macnamara2014 | Meta-analysis: deliberate practice explained a minority of the variance in performance (about 12% overall). This corrects the "10,000 hours" myth. | MYTH CHECK | Macnamara, B. N., Hambrick, D. Z., & Oswald, F. L. (2014). Deliberate practice and performance in music, games, sports, education, and professions: A meta-analysis. *Psychological Science, 25*(8), 1608–1618. |
+| gollwitzer2006 | Implementation intentions ("if–then" plans) improved goal attainment across 94 independent tests, with a medium-to-large effect. | RESEARCH | Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. *Advances in Experimental Social Psychology, 38*, 69–119. |
+| peterson1984 | Explanatory style (permanent, pervasive and personal versus specific and changeable) relates to persistence. | RESEARCH | Peterson, C., & Seligman, M. E. P. (1984). Causal explanations as a risk factor for depression. *Psychological Review, 91*(3), 347–374. Seligman, M. E. P. (1990). *Learned Optimism*. |
+| luttmer2005 | People's satisfaction is related to how their income compares with that of their neighbours. | RESEARCH | Luttmer, E. F. P. (2005). Neighbors as negatives: Relative earnings and well-being. *Quarterly Journal of Economics, 120*(3), 963–1002. |
+| lally2010 | Habit automaticity took a median of 66 days to plateau, with a range of 18 to 254 days. This corrects the "21 days" myth. | RESEARCH / MYTH CHECK | Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., & Wardle, J. (2010). How are habits formed: Modelling habit formation in the real world. *European Journal of Social Psychology, 40*(6), 998–1009. |
+
+## Interpretation (the documentary's reasoning, not research findings)
+- The two-person framing in the opening and closing is a hypothetical device, not a real case study.
+- The following are presented as practical reasoning: curiosity widening the "raw material" for noticing opportunities; making exploration cheap through small experiments; designing the environment (standing orders, cooling-off rules); skill combinations being hard to replace; income often reflecting value created for others; accountability limited to what you can influence; identity and behaviour reinforcing each other.
+- The documentary says explicitly that circumstances, access to opportunity, economic conditions, education, resources and luck matter, and that mindset alone does not create wealth.
+
+## Note on verification
+These references were compiled from the published literature as known at the time of production. Before public release, an independent check against the original papers is recommended, as with any documentary.
