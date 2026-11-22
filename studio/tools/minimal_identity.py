@@ -117,9 +117,9 @@ def place(img, width, cx, cy):
 
 # banner: crown in the upper part of the safe strip, type added afterwards beneath it
 BW, BH = 2560, 1440
-crown_cy = 645
-banner_sky = sky(BW, BH, glow_c=(0.5, crown_cy / BH), glow_r=0.36, clear=(760, 760, 1800, 950))
-place(banner_sky, 270, BW / 2, crown_cy).save(os.path.join(out, 'sky-banner-2560x1440.png'))
+crown_cy = 610
+banner_sky = sky(BW, BH, glow_c=(0.5, crown_cy / BH), glow_r=0.36, clear=(700, 720, 1860, 960))
+place(banner_sky, 230, BW / 2, crown_cy).save(os.path.join(out, 'sky-banner-2560x1440.png'))
 
 # profile: the same sky (centre window of the same field), the same glow, the same crown at ~60 %
 N = 2048
