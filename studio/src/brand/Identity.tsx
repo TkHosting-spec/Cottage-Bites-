@@ -257,8 +257,8 @@ const BannerType: React.FC<{kind: IdentityKind}> = ({kind}) => {
   const {width: W, height: H} = useVideoConfig();
   const yt = kind === 'banner';
   const L = yt
-    ? {mark: 54, gap1: 30, name: 64, gap2: 26, tag: 21, track: 0.2}
-    : {mark: 34, gap1: 18, name: 44, gap2: 16, tag: 14.5, track: 0.2};
+    ? {mark: 70, gap1: 30, name: 64, gap2: 28, tag: 27, track: 0.2}
+    : {mark: 44, gap1: 18, name: 44, gap2: 17, tag: 18, track: 0.2};
   const block = L.mark + L.gap1 + L.name + L.gap2 + L.tag;
   const top = H / 2 - block / 2;
   return (
@@ -267,7 +267,7 @@ const BannerType: React.FC<{kind: IdentityKind}> = ({kind}) => {
       <div style={{position: 'absolute', top: top + L.mark + L.gap1, width: '100%', textAlign: 'center', fontWeight: 500, fontSize: L.name, lineHeight: 1, letterSpacing: `${L.track}em`, paddingLeft: `${L.track}em`, whiteSpace: 'nowrap'}}>
         MILLIONAIRE HABITS OS
       </div>
-      <div style={{position: 'absolute', top: top + L.mark + L.gap1 + L.name + L.gap2, width: '100%', textAlign: 'center', fontWeight: 300, fontSize: L.tag, lineHeight: 1, letterSpacing: '0.36em', paddingLeft: '0.36em', opacity: 0.78, whiteSpace: 'nowrap'}}>
+      <div style={{position: 'absolute', top: top + L.mark + L.gap1 + L.name + L.gap2, width: '100%', textAlign: 'center', fontWeight: 500, fontSize: L.tag, lineHeight: 1, letterSpacing: '0.32em', paddingLeft: '0.32em', opacity: 0.96, textShadow: '0 0 12px rgba(0,0,0,0.9)', whiteSpace: 'nowrap'}}>
         ENGINEER YOUR OWN GREATNESS.
       </div>
     </AbsoluteFill>
@@ -278,8 +278,8 @@ export const Identity: React.FC<{kind: IdentityKind}> = ({kind}) => {
   const {width, height} = useVideoConfig();
   const ok = useFonts();
   const yt = kind === 'banner';
-  const markH = yt ? 54 : 34;
-  const block = yt ? 54 + 30 + 64 + 26 + 21 : 34 + 18 + 44 + 16 + 14.5;
+  const markH = yt ? 70 : 44;
+  const block = yt ? 70 + 30 + 64 + 28 + 27 : 44 + 18 + 44 + 17 + 18;
   const seamEndPx = height / 2 - block / 2 - markH * 0.55;
   return (
     <AbsoluteFill style={{backgroundColor: C.obsidian}}>

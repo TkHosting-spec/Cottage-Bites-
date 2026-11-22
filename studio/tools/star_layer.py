@@ -32,8 +32,8 @@ for y, x in peaks:
     px, py = (sx - u0) / uw * w, (sy - v0) / vh * h
     cool = np.clip((r[y, x, 2] - r[y, x, 0]) / 80, 0, 1)
     c = SILVER * (1 - cool * 0.3) + BLUE * cool * 0.3
-    sig = (0.5 + 0.85 * b ** 2.4) * S * k
-    amp = 255 * gain * (0.4 + 0.8 * b)
+    sig = (0.62 + 1.0 * b ** 2.2) * S * k
+    amp = 255 * gain * (0.55 + 0.9 * b)
     R = int(sig * 6 + 2)
     x0, x1, y0, y1 = max(0, int(px) - R), min(w, int(px) + R + 1), max(0, int(py) - R), min(h, int(py) + R + 1)
     if x0 >= x1 or y0 >= y1:

@@ -70,6 +70,62 @@ def v2c():
 C = {'A-five-peaks-band': v2a, 'B-five-peaks-engraved': v2b, 'C-three-peaks-engraved': v2c}
 
 
+# ---------------------------------------------------------------- double-meaning crowns
+def v3_arrows():
+    """D. Ascent: every peak is an arrowhead pointing up; the centre arrow's shaft is the blue seam. Crown = growth."""
+    def arrow(cx, tip, w, shaft_w, base):
+        head = Polygon([(cx - w, tip + w * 0.95), (cx, tip), (cx + w, tip + w * 0.95)])
+        return unary_union([head, box(cx - shaft_w / 2, tip + w * 0.6, cx + shaft_w / 2, base)])
+    base = 62
+    c = unary_union([arrow(50, 14, 11, 8, base), arrow(31, 26, 8.5, 6.4, base), arrow(69, 26, 8.5, 6.4, base),
+                     arrow(17, 36, 6.5, 5.2, base), arrow(83, 36, 6.5, 5.2, base), box(13, base - 6, 87, base)])
+    band = box(13, 66, 87, 75)
+    body, seam = split(unary_union([c, band]))
+    return body, unary_union([seam, box(50 - SEAMW / 2, base, 50 + SEAMW / 2, 66)])
+
+
+def v3_skyline():
+    """E. Empire: the peaks are spired towers of a skyline, tallest at the centre. Crown = building an empire."""
+    base = 62
+    def tower(cx, top, w):
+        return unary_union([box(cx - w / 2, top + w * 0.9, cx + w / 2, base), Polygon([(cx - w / 2, top + w * 0.9), (cx, top), (cx + w / 2, top + w * 0.9)])])
+    c = unary_union([tower(50, 12, 12), tower(36, 26, 9), tower(64, 26, 9), tower(24, 36, 8), tower(76, 36, 8), tower(14.5, 44, 6), tower(85.5, 44, 6), box(11.5, base - 4, 88.5, base)])
+    # window slots on the central tower: engraved
+    win = unary_union([box(47.6, y, 52.4, y + 2.4) for y in (32, 38, 44, 50)])
+    c = c.difference(win.difference(box(49.2, 0, 50.8, 100)))
+    band = box(11.5, 66, 88.5, 75)
+    body, seam = split(unary_union([c, band]))
+    return body, unary_union([seam, box(50 - SEAMW / 2, base, 50 + SEAMW / 2, 66)])
+
+
+def v3_flame():
+    """F. Ignition: the peaks curve inward like flames rising from the band. Crown = drive, fire, ambition."""
+    import math
+    base = 62
+    def flame(cx, top, w, lean):
+        pts = []
+        for i in range(41):
+            t = i / 40
+            y = base - (base - top) * t
+            half = w * math.sin(math.pi * (1 - t) ** 0.85 * 0.5 + 0.0) * (1 - t) ** 0.35
+            x = cx + lean * t ** 2
+            pts.append((x - half, y))
+        for i in range(40, -1, -1):
+            t = i / 40
+            y = base - (base - top) * t
+            half = w * math.sin(math.pi * (1 - t) ** 0.85 * 0.5) * (1 - t) ** 0.35
+            x = cx + lean * t ** 2
+            pts.append((x + half, y))
+        return Polygon(pts).buffer(0)
+    c = unary_union([flame(50, 12, 8.5, 0), flame(33, 26, 7.5, 5), flame(67, 26, 7.5, -5), flame(19, 38, 6.5, 6), flame(81, 38, 6.5, -6), box(12, base - 5, 88, base)])
+    band = box(12, 66, 88, 75)
+    body, seam = split(unary_union([c, band]))
+    return body, unary_union([seam, box(50 - SEAMW / 2, base, 50 + SEAMW / 2, 66)])
+
+
+C.update({'D-ascent-arrows': v3_arrows, 'E-empire-skyline': v3_skyline, 'F-ignition-flames': v3_flame})
+
+
 def path(g):
     d = []
     for p in getattr(g, 'geoms', [g]):
