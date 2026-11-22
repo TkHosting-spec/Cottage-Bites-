@@ -1,0 +1,32 @@
+{
+ "A-pinnacle": {
+  "doc": "A. Pinnacle: three pillars rising to pointed tips (crown and ascent); the centre tip is detached in blue.",
+  "area_body": 1365.0,
+  "area_accent": 107.2
+ },
+ "B-monoline": {
+  "doc": "B. Monoline M-crown: one zig-zag spine at a single stroke weight, a floating band, a seated jewel.",
+  "area_body": 2111.8,
+  "area_accent": 79.0
+ },
+ "C-halo": {
+  "doc": "C. Halo: the crown reduced to its essence; three facets floating above a band, the apex in blue.",
+  "area_body": 694.1,
+  "area_accent": 182.4
+ },
+ "D-seal": {
+  "doc": "D. Seal: a ring with the crown cut through it, so the crown lives in the negative space of a coin.",
+  "area_body": 2580.0,
+  "area_accent": 30.7
+ },
+ "E-facet": {
+  "doc": "E. Facet: one faceted solid; each peak is split down its ridge into lit and shaded planes, the centre's shaded plane is blue.",
+  "area_body": 1365.0,
+  "area_accent": 423.6
+ },
+ "F-aperture": {
+  "doc": "F. Aperture: three chevrons nested like a lens iris, opening upward into a crown; blue core.",
+  "area_body": 1131.4,
+  "area_accent": 37.4
+ }
+}

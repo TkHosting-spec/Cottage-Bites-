@@ -1,0 +1,274 @@
+import React, {useEffect, useMemo, useState} from 'react';
+import * as THREE from 'three';
+import {ThreeCanvas} from '@remotion/three';
+import {AbsoluteFill, Img, continueRender, delayRender, staticFile, useVideoConfig} from 'remotion';
+import {useThree} from '@react-three/fiber';
+import {RectAreaLightUniformsLib} from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
+import {Post} from '../switching/Post';
+import SEAM from './seam.json';
+
+/**
+ * Tk♛ identity stills: the Seam symbol (profile picture) and the matching banner environment.
+ * Real-time PBR (satin silver, emissive blue seam) on Obsidian; typography in Outfit.
+ */
+export const C = {obsidian: '#090B10', graphite: '#171D29', silver: '#D9E3F2', blue: '#397DFF'};
+export type IdentityKind = 'profile' | 'banner' | 'banner-x';
+
+let fontsOk = false;
+const useFonts = () => {
+  const [ok, setOk] = useState(fontsOk);
+  const [h] = useState(() => (fontsOk ? null : delayRender('outfit')));
+  useEffect(() => {
+    if (fontsOk) return;
+    (async () => {
+      for (const [w, f] of [['300', 'Outfit_300Light'], ['500', 'Outfit_500Medium']]) {
+        const ff = new FontFace('Outfit', `url(${staticFile(`fonts3d/${f}.ttf`)})`, {weight: w});
+        await ff.load();
+        document.fonts.add(ff);
+      }
+      fontsOk = true;
+      setOk(true);
+      if (h !== null) continueRender(h);
+    })();
+  }, [h]);
+  return ok;
+};
+
+// ------------------------------------------------------------------ symbol geometry (1 unit = symbol width)
+const [bx0, by0, bx1, by1] = SEAM.bounds as number[];
+const SW = bx1 - bx0;
+const SH = (by1 - by0) / SW; // symbol height in units
+const shape = (ring: number[][]) => {
+  const s = new THREE.Shape();
+  ring.forEach(([x, y], i) => {
+    const px = (x - (bx0 + bx1) / 2) / SW;
+    const py = -(y - (by0 + by1) / 2) / SW;
+    if (i) s.lineTo(px, py);
+    else s.moveTo(px, py);
+  });
+  return s;
+};
+const extrude = (ring: number[][], depth: number, bevel: number) => {
+  const g = new THREE.ExtrudeGeometry(shape(ring), {depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel * 0.9, bevelSegments: 5, curveSegments: 1});
+  g.translate(0, 0, -depth / 2);
+  g.computeVertexNormals();
+  return g;
+};
+
+// symmetric studio: a wide overhead softbox, mirrored side strips, and a graded front wall (bright → dark)
+const Studio: React.FC<{k: number}> = ({k}) => {
+  const {gl, scene} = useThree();
+  useMemo(() => {
+    RectAreaLightUniformsLib.init();
+    gl.toneMapping = THREE.ACESFilmicToneMapping;
+    gl.toneMappingExposure = 1.0;
+    const env = new THREE.Scene();
+    env.background = new THREE.Color('#030406');
+    const box = (c: string, i: number, p: [number, number, number], s: [number, number, number]) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(...s), new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(i)}));
+      m.position.set(...p);
+      env.add(m);
+    };
+    box('#ffffff', 4.2, [0, 7, 0.5], [7, 0.1, 2.4]);
+    box('#eaf0fa', 2.2, [-6.5, 2, 1.5], [0.1, 3.5, 1.4]);
+    box('#eaf0fa', 2.2, [6.5, 2, 1.5], [0.1, 3.5, 1.4]);
+    // graded front wall behind the camera: what the flat faces reflect, bright at the top fading down
+    for (let i = 0; i < 10; i++) box('#dde6f4', 3.2 * Math.pow(1 - i / 10, 1.8), [0, 5.2 - i * 0.9, 7], [16, 0.9, 0.1]);
+    const pm = new THREE.PMREMGenerator(gl);
+    scene.environment = pm.fromScene(env, 0.02).texture;
+    (scene as unknown as {environmentIntensity: number}).environmentIntensity = k;
+    scene.background = new THREE.Color(C.obsidian);
+  }, [gl, scene, k]);
+  return null;
+};
+
+const Symbol3D: React.FC<{position?: [number, number, number]; scale?: number; glow?: number}> = ({position = [0, 0, 0], scale = 1, glow = 0.85}) => {
+  const geo = useMemo(
+    () => ({halves: (SEAM.halves as number[][][]).map((r) => extrude(r, 0.13, 0.016)), seam: extrude(SEAM.seam as number[][], 0.06, 0)}),
+    [],
+  );
+  const m = useMemo(
+    () => ({
+      silver: new THREE.MeshPhysicalMaterial({color: '#e4ebf6', metalness: 1, roughness: 0.17, clearcoat: 0.6, clearcoatRoughness: 0.12}),
+      seam: new THREE.MeshStandardMaterial({color: '#0a1430', emissive: C.blue, emissiveIntensity: glow, roughness: 0.3}),
+    }),
+    [glow],
+  );
+  return (
+    <group position={position} scale={scale}>
+      {geo.halves.map((g, i) => (
+        <mesh key={i} geometry={g} material={m.silver} />
+      ))}
+      <mesh geometry={geo.seam} material={m.seam} position={[0, 0, -0.012]} />
+    </group>
+  );
+};
+
+// soft radial backdrop (graphite core → obsidian), drawn in display space
+const backdrop = (cx: number, cy: number, r: number, core: string, aspect: number) =>
+  new THREE.ShaderMaterial({
+    depthWrite: false,
+    uniforms: {c: {value: new THREE.Vector2(cx, cy)}, r: {value: r}, a: {value: new THREE.Color(core)}, b: {value: new THREE.Color('#06080c')}, asp: {value: aspect}},
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `uniform vec2 c; uniform float r, asp; uniform vec3 a, b; varying vec2 vUv; void main(){ float d = length((vUv - c) * vec2(asp, 1.0)) / r; vec3 col = mix(a, b, smoothstep(0.0, 1.0, d)); gl_FragColor = vec4(col * col * 1.5, 1.0); }`,
+  });
+
+// additive soft glow quad (gaussian falloff), used for the seam's light on the wall and floor
+const glowMat = (color: string, k: number, sx: number, sy: number) =>
+  new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: {col: {value: new THREE.Color(color)}, k: {value: k}, s: {value: new THREE.Vector2(sx, sy)}},
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `uniform vec3 col; uniform float k; uniform vec2 s; varying vec2 vUv; void main(){ vec2 p = (vUv - 0.5) / s; float g = exp(-dot(p, p)); gl_FragColor = vec4(col * g * k, 1.0); }`,
+  });
+
+// ------------------------------------------------------------------ profile picture scene
+const ProfileScene: React.FC = () => {
+  const {camera, size} = useThree();
+  const fov = 30;
+  const frac = 0.56; // symbol width as a fraction of the frame
+  const d = 1 / frac / (2 * Math.tan(((fov / 2) * Math.PI) / 180));
+  camera.position.set(0, d * 0.16, d);
+  camera.lookAt(0, 0, 0);
+  (camera as THREE.PerspectiveCamera).fov = fov;
+  (camera as THREE.PerspectiveCamera).updateProjectionMatrix();
+  const back = useMemo(() => backdrop(0.5, 0.56, 0.6, '#3c4a64', size.width / size.height), [size.width, size.height]);
+  const visH = 2 * (d + 6) * Math.tan(((fov / 2) * Math.PI) / 180);
+  return (
+    <>
+      <Studio k={1.0} />
+      <ambientLight intensity={0.04} />
+      <rectAreaLight position={[0, 1.6, 1.4]} width={2.4} height={0.4} intensity={2.6} color={'#f2f6ff'} onUpdate={(s) => s.lookAt(0, 0, 0)} />
+      <mesh position={[0, 0, -6]} material={back}>
+        <planeGeometry args={[visH * 2, visH * 2]} />
+      </mesh>
+      {/* optical centre: the crown's mass sits low, so lift it slightly */}
+      <Symbol3D position={[0, SH * 0.04, 0]} />
+    </>
+  );
+};
+
+// ------------------------------------------------------------------ banner scene
+const BannerScene: React.FC<{kind: IdentityKind; seamTopPx: number; seamEndPx: number; markPx: number}> = ({kind, seamEndPx}) => {
+  const {camera, size} = useThree();
+  const W = size.width;
+  const H = size.height;
+  const fov = kind === 'banner' ? 26 : 20;
+  const d = 9;
+  camera.position.set(0, 0, d);
+  camera.lookAt(0, 0, 0);
+  (camera as THREE.PerspectiveCamera).fov = fov;
+  (camera as THREE.PerspectiveCamera).updateProjectionMatrix();
+  const wallZ = -5;
+  const tanH = Math.tan(((fov / 2) * Math.PI) / 180);
+  const visHWall = 2 * (d - wallZ) * tanH;
+  const visWWall = visHWall * (W / H);
+  const yAt = (py: number) => (0.5 - py / H) * visHWall; // pixel row → wall y
+  const floorY = -visHWall * 0.5 + visHWall * 0.12;
+  const seamEnd = yAt(seamEndPx);
+  const seamTop = visHWall * 0.5 + 0.2;
+  const seamLen = seamTop - seamEnd;
+  const m = useMemo(
+    () => ({
+      panel: new THREE.MeshPhysicalMaterial({color: '#1a202b', metalness: 0.8, roughness: 0.38}),
+      joint: new THREE.MeshStandardMaterial({color: '#05070a', roughness: 0.9}),
+      floor: new THREE.MeshPhysicalMaterial({color: '#07090d', metalness: 0.9, roughness: 0.3, envMapIntensity: 0.35}),
+      seam: new THREE.MeshBasicMaterial({color: new THREE.Color(C.blue).multiplyScalar(2.2)}),
+      seamFade: new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: {col: {value: new THREE.Color(C.blue)}},
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+        // brightest just above the mark, fading out toward the top of the frame
+        fragmentShader: `uniform vec3 col; varying vec2 vUv; void main(){ float a = pow(1.0 - vUv.y, 1.4) * 0.85 + 0.15; float e = smoothstep(0.0, 0.03, vUv.y); gl_FragColor = vec4(col * 1.8 * a * e, 1.0); }`,
+      }),
+    }),
+    [],
+  );
+  const back = useMemo(() => backdrop(0.5, 0.62, 0.5, '#1c2433', W / H), [W, H]);
+  const wallGlow = useMemo(() => glowMat(C.blue, 0.1, 0.025, 0.4), []);
+  const floorGlow = useMemo(() => glowMat(C.blue, 0.07, 0.012, 0.3), []);
+  // vertical architectural panels: wide, low contrast, recessed joints
+  const panelW = 1.25;
+  const n = Math.ceil(visWWall / panelW) + 4;
+  return (
+    <>
+      <Studio k={0.7} />
+      <ambientLight intensity={0.05} />
+      <rectAreaLight position={[0, visHWall * 0.45, wallZ + 2.5]} width={visWWall * 0.6} height={0.5} intensity={3.2} color={'#dfe8f7'} onUpdate={(s) => s.lookAt(0, 0, wallZ)} />
+      <mesh position={[0, 0, wallZ - 1]} material={back}>
+        <planeGeometry args={[visWWall * 1.4, visHWall * 1.4]} />
+      </mesh>
+      {/* wall of brushed-graphite panels, split on the centre axis (the seam) */}
+      {new Array(n).fill(0).map((_, i) => {
+        const k = i - Math.floor(n / 2);
+        if (k === 0) return null;
+        const x = (k - Math.sign(k) * 0.5) * panelW + Math.sign(k) * 0.03;
+        return (
+          <mesh key={i} position={[x, 0, wallZ - Math.abs(k) * 0.0]} material={m.panel}>
+            <boxGeometry args={[panelW - 0.035, visHWall * 1.3, 0.12]} />
+          </mesh>
+        );
+      })}
+      <mesh position={[0, 0, wallZ - 0.1]} material={m.joint}>
+        <boxGeometry args={[0.07, visHWall * 1.3, 0.05]} />
+      </mesh>
+      {/* the seam of light, ending just above the mark */}
+      <mesh position={[0, seamEnd + seamLen / 2, wallZ + 0.07]} material={m.seamFade}>
+        <planeGeometry args={[0.022, seamLen]} />
+      </mesh>
+      <mesh position={[0, seamEnd + seamLen * 0.35, wallZ + 0.08]} material={wallGlow}>
+        <planeGeometry args={[visWWall * 0.5, seamLen * 1.4]} />
+      </mesh>
+      {/* floor: dark brushed metal with the seam's faint reflection running toward us */}
+      <mesh position={[0, floorY, 0]} rotation={[-Math.PI / 2, 0, 0]} material={m.floor}>
+        <planeGeometry args={[visWWall * 3, 30]} />
+      </mesh>
+      <mesh position={[0, floorY + 0.002, wallZ + 3]} rotation={[-Math.PI / 2, 0, 0]} material={floorGlow}>
+        <planeGeometry args={[visWWall * 0.6, 8]} />
+      </mesh>
+    </>
+  );
+};
+
+const BannerType: React.FC<{kind: IdentityKind}> = ({kind}) => {
+  const {width: W, height: H} = useVideoConfig();
+  const yt = kind === 'banner';
+  const L = yt
+    ? {mark: 54, gap1: 30, name: 64, gap2: 26, tag: 21, track: 0.2}
+    : {mark: 34, gap1: 18, name: 44, gap2: 16, tag: 14.5, track: 0.2};
+  const block = L.mark + L.gap1 + L.name + L.gap2 + L.tag;
+  const top = H / 2 - block / 2;
+  return (
+    <AbsoluteFill style={{fontFamily: 'Outfit', color: C.silver}}>
+      <Img src={staticFile('brand/symbol/tk-seam-color.svg')} style={{position: 'absolute', left: W / 2 - (L.mark * 100) / 48 / 2, top: top - (L.mark * 100) / 48 * 0.26, width: (L.mark * 100) / 48, height: (L.mark * 100) / 48}} />
+      <div style={{position: 'absolute', top: top + L.mark + L.gap1, width: '100%', textAlign: 'center', fontWeight: 500, fontSize: L.name, lineHeight: 1, letterSpacing: `${L.track}em`, paddingLeft: `${L.track}em`, whiteSpace: 'nowrap'}}>
+        MILLIONAIRE HABITS OS
+      </div>
+      <div style={{position: 'absolute', top: top + L.mark + L.gap1 + L.name + L.gap2, width: '100%', textAlign: 'center', fontWeight: 300, fontSize: L.tag, lineHeight: 1, letterSpacing: '0.36em', paddingLeft: '0.36em', opacity: 0.78, whiteSpace: 'nowrap'}}>
+        DESIGN YOUR MIND. MASTER YOUR EXECUTION.
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const Identity: React.FC<{kind: IdentityKind}> = ({kind}) => {
+  const {width, height} = useVideoConfig();
+  const ok = useFonts();
+  const yt = kind === 'banner';
+  const markH = yt ? 54 : 34;
+  const block = yt ? 54 + 30 + 64 + 26 + 21 : 34 + 18 + 44 + 16 + 14.5;
+  const seamEndPx = height / 2 - block / 2 - markH * 0.55;
+  return (
+    <AbsoluteFill style={{backgroundColor: C.obsidian}}>
+      <ThreeCanvas width={width} height={height} camera={{fov: 20, near: 0.05, far: 100, position: [0, 0, 5]}} gl={{antialias: true, preserveDrawingBuffer: true}} dpr={1}>
+        {kind === 'profile' ? <ProfileScene /> : <BannerScene kind={kind} seamTopPx={0} seamEndPx={seamEndPx} markPx={markH} />}
+        <Post p={{focus: 5, aperture: 0.00001, maxblur: 0.001, bloom: kind === 'profile' ? 0.45 : 0.4, bloomRadius: 0.32, threshold: 0.82, blurDir: [0, 0], flash: 0, fade: 0, ca: 0, t: 0, fadeCol: C.obsidian, grain: 0.004, vig: 0.22}} />
+      </ThreeCanvas>
+      {ok && kind !== 'profile' && <BannerType kind={kind} />}
+    </AbsoluteFill>
+  );
+};
