@@ -146,7 +146,7 @@ def tube_mesh(name, pts, radius, sides=16):
 
 
 # ------------------------------------------------------------------ the crown
-def build_crown(front_angle=-math.pi / 2):
+def build_crown(front_angle=-math.pi / 2, imperial=True, spire_k=1.0):
     """Builds the crown under an empty named 'Crown'. Band radius 1, band height 0.34; overall height ≈ 1.75."""
     if M.platinum is None:
         make_materials()
@@ -222,9 +222,9 @@ def build_crown(front_angle=-math.pi / 2):
             g.matrix_world = Matrix.Translation(out * (R + 0.05) + Vector((0, 0, z))) @ Vector((0, 0, 1)).rotation_difference(out).to_matrix().to_4x4() @ Matrix.Scale(0.017, 4)
 
     # spires: 8 around, alternating tall and short, each crowned with a pearl; front one carries the star
-    sp_tall = spire_mesh('spire_tall', 0.3, 0.78, 0.11)
-    sp_short = spire_mesh('spire_short', 0.24, 0.5, 0.1)
-    sp_side = spire_mesh('spire_side', 0.16, 0.36, 0.08)
+    sp_tall = spire_mesh('spire_tall', 0.3 * (1 + (spire_k - 1) * 0.3), 0.78 * spire_k, 0.11)
+    sp_short = spire_mesh('spire_short', 0.24 * (1 + (spire_k - 1) * 0.3), 0.5 * spire_k, 0.1)
+    sp_side = spire_mesh('spire_side', 0.16, 0.36 * spire_k, 0.08)
     _smooth(sp_tall)
     _smooth(sp_short)
     _smooth(sp_side)
@@ -245,13 +245,13 @@ def build_crown(front_angle=-math.pi / 2):
                 b = _obj('fleuron_blade', sp_side, M.platinum, root)
                 b.location = (math.cos(a) * (R + 0.01), math.sin(a) * (R + 0.01), H / 2 + 0.02)
                 b.rotation_euler = (0, side * math.radians(34), a + math.pi / 2)
-                tip = Vector((0, 0, 0.36))
+                tip = Vector((0, 0, 0.36 * spire_k))
                 tip.rotate(b.rotation_euler)
                 pr2 = _obj('pearl', pearl, M.pearl, root)
                 pr2.location = Vector(b.location) + tip * 1.08
                 pr2.scale = (0.7, 0.7, 0.7)
         top = (sp_tall if tall else sp_short)
-        h = 0.78 if tall else 0.5
+        h = (0.78 if tall else 0.5) * spire_k
         if tall:
             out = Vector((math.cos(a), math.sin(a), 0))
             gs = _obj('spire_stone', sap, M.sapphire, root)
@@ -266,8 +266,13 @@ def build_crown(front_angle=-math.pi / 2):
     # front spire finial: a small blue four-point star
     fa = front_angle
     fst = _obj('front_star', star_mesh('front_star', 0.075, 0.2, 0.22, 1.2), M.blue_star, root)
-    fst.location = (math.cos(fa) * (R + 0.02), math.sin(fa) * (R + 0.02), H / 2 + 0.02 + 0.78 + 0.09)
+    fst.location = (math.cos(fa) * (R + 0.02), math.sin(fa) * (R + 0.02), H / 2 + 0.02 + 0.78 * spire_k + 0.09 * (1 if imperial else 1.6))
+    if not imperial:
+        fst.scale = (1.6, 1.6, 1.6)
     fst.rotation_euler = (0, 0, fa + math.pi / 2)
+
+    if not imperial:
+        return root
 
     # imperial arches: two crossing arches with the classic dip at the summit, beaded with pearls
     apex_z, dip = 1.18, 0.08

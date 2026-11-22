@@ -28,7 +28,7 @@ sc.view_settings.view_transform = 'AgX'
 sc.view_settings.look = 'AgX - Medium High Contrast'
 sc.view_settings.exposure = 0.0
 
-crown = build_crown()
+crown = build_crown(imperial='--imperial' in sys.argv, spire_k=1.0 if '--imperial' in sys.argv else 1.45)
 crown.rotation_euler = (0, 0, 0)
 
 # world: near-black with a whisper of indigo, for reflections
@@ -104,7 +104,7 @@ sc.collection.objects.link(cam)
 sc.camera = cam
 cam.data.lens = 85
 cam.location = (0, -7.4, 2.05)
-cam.rotation_euler = (Vector((0, 0, 0.72)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+cam.rotation_euler = (Vector((0, 0, 0.5)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
 cam.data.dof.use_dof = True
 cam.data.dof.focus_distance = 7.4
 cam.data.dof.aperture_fstop = 8
