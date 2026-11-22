@@ -91,24 +91,24 @@ p = nt.nodes['Principled BSDF']
 p.inputs['Metallic'].default_value = 0.0
 tc = nt.nodes.new('ShaderNodeTexCoord')
 nz = nt.nodes.new('ShaderNodeTexNoise')
-nz.inputs['Scale'].default_value = 9.0
+nz.inputs['Scale'].default_value = 1.6
 nz.inputs['Detail'].default_value = 12.0
 nz.inputs['Roughness'].default_value = 0.65
 nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
 ramp = nt.nodes.new('ShaderNodeValToRGB')
 ramp.color_ramp.elements[0].position = 0.35
-ramp.color_ramp.elements[0].color = (0.006, 0.0065, 0.008, 1)
+ramp.color_ramp.elements[0].color = (0.004, 0.005, 0.009, 1)
 ramp.color_ramp.elements[1].position = 0.75
-ramp.color_ramp.elements[1].color = (0.022, 0.023, 0.027, 1)
+ramp.color_ramp.elements[1].color = (0.010, 0.012, 0.020, 1)
 nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
 nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
 rr = nt.nodes.new('ShaderNodeMapRange')
-rr.inputs['To Min'].default_value = 0.35
-rr.inputs['To Max'].default_value = 0.75
+rr.inputs['To Min'].default_value = 0.16
+rr.inputs['To Max'].default_value = 0.3
 nt.links.new(nz.outputs['Fac'], rr.inputs['Value'])
 nt.links.new(rr.outputs['Result'], p.inputs['Roughness'])
 bump = nt.nodes.new('ShaderNodeBump')
-bump.inputs['Strength'].default_value = 0.12
+bump.inputs['Strength'].default_value = 0.02
 nz2 = nt.nodes.new('ShaderNodeTexNoise')
 nz2.inputs['Scale'].default_value = 60.0
 nz2.inputs['Detail'].default_value = 8.0
@@ -126,7 +126,7 @@ hm.use_nodes = True
 ht = hm.node_tree
 ht.nodes.clear()
 v = ht.nodes.new('ShaderNodeVolumePrincipled')
-v.inputs['Color'].default_value = (0.82, 0.87, 1.0, 1)
+v.inputs['Color'].default_value = (0.76, 0.84, 1.0, 1)
 v.inputs['Density'].default_value = 0.024
 v.inputs['Anisotropy'].default_value = 0.55
 ho = ht.nodes.new('ShaderNodeOutputMaterial')
@@ -161,6 +161,17 @@ for i in range(4):
     lo.visible_volume_scatter = False
     lo.visible_diffuse = False  # mirrored by the silver only; does not light the floor
     l.use_shadow = False
+# navy rim from behind: separates the crown from the dark and tints the haze around it
+rim = bpy.data.lights.new('rim', 'AREA')
+rim.energy = 70
+rim.size = 1.6
+rim.color = (0.25, 0.45, 1.0)
+ro = bpy.data.objects.new('rim', rim)
+sc.collection.objects.link(ro)
+ro.location = (0, 4.5, 2.2)
+ro.rotation_euler = (Vector((0, 0, 0.6)) - ro.location).to_track_quat('-Z', 'Y').to_euler()
+ro.visible_camera = False
+ro.visible_volume_scatter = False
 # a very faint front fill so the silver face isn't pure black, and a soft blue bounce from the seam onto the floor
 fill = bpy.data.lights.new('fill', 'AREA')
 fill.energy = 25
@@ -181,7 +192,7 @@ blo.location = (0, -0.6, 0.05)
 w = bpy.data.worlds.new('w')
 sc.world = w
 w.use_nodes = True
-w.node_tree.nodes['Background'].inputs[0].default_value = (0.0, 0.0, 0.0, 1)
+w.node_tree.nodes['Background'].inputs[0].default_value = (0.0008, 0.0016, 0.006, 1)
 
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
 sc.collection.objects.link(cam)
@@ -189,9 +200,9 @@ sc.camera = cam
 cam.data.dof.use_dof = True
 cam.data.dof.aperture_fstop = 4.0
 if kind == 'profile':
-    cam.data.lens = 50
-    cam.location = (0, -6.3, 1.75)
-    tgt = (0, 0, 1.0)
+    cam.data.lens = 42
+    cam.location = (0, -7.0, 1.55)
+    tgt = (0, 0, 1.35)
 elif kind == 'banner':
     cam.data.lens = 36
     cam.location = (0, -20, 1.6)
