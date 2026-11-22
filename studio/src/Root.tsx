@@ -9,6 +9,7 @@ import {FirstHour} from './morning/FirstHour';
 import {Switching} from './switching/Switching';
 import {TkSting, STING_DURATION} from './brand/TkSting';
 import {Identity} from './brand/Identity';
+import {IdentityV3} from './brand/IdentityV3';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -64,6 +65,14 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ProfilePicture" component={Identity} durationInFrames={1} fps={30} width={2048} height={2048} defaultProps={{kind: 'profile' as const}} />
     <Composition id="BannerMaster" component={Identity} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{kind: 'banner' as const}} />
     <Composition id="BannerXHeader" component={Identity} durationInFrames={1} fps={30} width={1500} height={500} defaultProps={{kind: 'banner-x' as const}} />
+    {/* Identity v3 — lifestyle direction: profile + five banner concepts */}
+    <Composition id="V3Profile" component={IdentityV3} durationInFrames={1} fps={30} width={2048} height={2048} defaultProps={{kind: 'profile' as const}} />
+    <Composition id="V3Monolith" component={IdentityV3} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{kind: 'c1-monolith' as const}} />
+    <Composition id="V3Editorial" component={IdentityV3} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{kind: 'c2-editorial' as const}} />
+    <Composition id="V3Ascent" component={IdentityV3} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{kind: 'c3-ascent' as const}} />
+    <Composition id="V3Eclipse" component={IdentityV3} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{kind: 'c4-eclipse' as const}} />
+    <Composition id="V3Banner" component={IdentityV3} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{kind: 'banner' as const}} />
+    <Composition id="V3Summit" component={IdentityV3} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{kind: 'c5-summit' as const}} />
     {/* Documentary — The Psychology of Wealth: 4K UHD, native 120 fps master + 720p/30 review cut of the identical timeline */}
     <Composition id="PsychologyOfWealth" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 120)} fps={120} width={3840} height={2160} />
     <Composition id="PsychologyOfWealthReview" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 30)} fps={30} width={1280} height={720} defaultProps={{withAudio: false}} />
