@@ -71,28 +71,35 @@ const Studio: React.FC<{k: number}> = ({k}) => {
     box('#eaf0fa', 2.2, [6.5, 2, 1.5], [0.1, 3.5, 1.4]);
     // graded front wall behind the camera: what the flat faces reflect, bright at the top fading down
     for (let i = 0; i < 10; i++) box('#dde6f4', 3.2 * Math.pow(1 - i / 10, 1.8), [0, 5.2 - i * 0.9, 7], [16, 0.9, 0.1]);
+    // shine streaks: two narrow hard strips running diagonally across the front, so a bright highlight sweeps the metal
+    for (const [x, r, k] of [[-1.6, 0.55, 2.5], [2.4, 0.55, 1.4]] as [number, number, number][]) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.35, 14, 0.1), new THREE.MeshBasicMaterial({color: new THREE.Color('#ffffff').multiplyScalar(k)}));
+      m.position.set(x, 1.5, 6.9);
+      m.rotation.z = r;
+      env.add(m);
+    }
     const pm = new THREE.PMREMGenerator(gl);
-    scene.environment = pm.fromScene(env, 0.02).texture;
+    scene.environment = pm.fromScene(env, 0.008).texture;
     (scene as unknown as {environmentIntensity: number}).environmentIntensity = k;
     scene.background = new THREE.Color(C.obsidian);
   }, [gl, scene, k]);
   return null;
 };
 
-const Symbol3D: React.FC<{position?: [number, number, number]; scale?: number; glow?: number}> = ({position = [0, 0, 0], scale = 1, glow = 0.85}) => {
+const Symbol3D: React.FC<{position?: [number, number, number]; scale?: number; glow?: number; env?: number; tilt?: number}> = ({position = [0, 0, 0], scale = 1, glow = 0.85, env = 1, tilt = 0}) => {
   const geo = useMemo(
-    () => ({halves: [extrude(SEAM.body as Ring[], 0.13, 0.008)], seam: extrude(SEAM.seam as Ring[], 0.06, 0)}),
+    () => ({halves: [extrude(SEAM.body as Ring[], 0.11, 0.005)], seam: extrude(SEAM.seam as Ring[], 0.06, 0)}),
     [],
   );
   const m = useMemo(
     () => ({
-      silver: new THREE.MeshPhysicalMaterial({color: '#e4ebf6', metalness: 1, roughness: 0.17, clearcoat: 0.6, clearcoatRoughness: 0.12}),
+      silver: new THREE.MeshPhysicalMaterial({color: '#eef3fa', metalness: 1, roughness: 0.07, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: env}),
       seam: new THREE.MeshStandardMaterial({color: '#0a1430', emissive: C.blue, emissiveIntensity: glow, roughness: 0.3}),
     }),
-    [glow],
+    [glow, env],
   );
   return (
-    <group position={position} scale={scale}>
+    <group position={position} scale={scale} rotation={[tilt, 0, 0]}>
       {geo.halves.map((g, i) => (
         <mesh key={i} geometry={g} material={m.silver} />
       ))}
@@ -180,6 +187,8 @@ const BannerScene: React.FC<{kind: IdentityKind; seamTopPx: number; seamEndPx: n
   (camera as THREE.PerspectiveCamera).fov = fov;
   (camera as THREE.PerspectiveCamera).updateProjectionMatrix();
   const wallZ = -5;
+  const mb = markBox(W, H, kind);
+  const u0 = (2 * d * Math.tan(((fov / 2) * Math.PI) / 180)) / H; // world units per pixel at z = 0
   const tanH = Math.tan(((fov / 2) * Math.PI) / 180);
   const visHWall = 2 * (d - wallZ) * tanH;
   const visWWall = visHWall * (W / H);
@@ -235,6 +244,9 @@ const BannerScene: React.FC<{kind: IdentityKind; seamTopPx: number; seamEndPx: n
       <mesh position={[0, 0, wallZ - 0.1]} material={m.joint}>
         <boxGeometry args={[0.07, visHWall * 1.3, 0.05]} />
       </mesh>
+      {/* the polished 3D crown (same model and finish as the profile picture) */}
+      <rectAreaLight position={[(mb.cx - W / 2) * u0, (H / 2 - mb.cy) * u0 + 1.2, 1.8]} width={1.6} height={0.25} intensity={6} color={'#f2f6ff'} onUpdate={(l) => l.lookAt((mb.cx - W / 2) * u0, (H / 2 - mb.cy) * u0, 0)} />
+      <Symbol3D position={[(mb.cx - W / 2) * u0, (H / 2 - mb.cy) * u0, 0]} scale={mb.w * u0} glow={0.9} env={2.2} tilt={-0.16} />
       {/* the seam of light, ending just above the mark */}
       <mesh position={[0, seamEnd + seamLen / 2, wallZ + 0.07]} material={m.seamFade}>
         <planeGeometry args={[0.022, seamLen]} />
@@ -263,7 +275,6 @@ const BannerType: React.FC<{kind: IdentityKind}> = ({kind}) => {
   const top = H / 2 - block / 2;
   return (
     <AbsoluteFill style={{fontFamily: 'Outfit', color: C.silver}}>
-      <Img src={staticFile('brand/symbol/tk-seam-color.svg')} style={{position: 'absolute', left: W / 2 - (L.mark * 100) / 48 / 2, top: top - (L.mark * 100) / 48 * 0.26, width: (L.mark * 100) / 48, height: (L.mark * 100) / 48}} />
       <div style={{position: 'absolute', top: top + L.mark + L.gap1, width: '100%', textAlign: 'center', fontWeight: 500, fontSize: L.name, lineHeight: 1, letterSpacing: `${L.track}em`, paddingLeft: `${L.track}em`, whiteSpace: 'nowrap'}}>
         MILLIONAIRE HABITS OS
       </div>
@@ -272,6 +283,17 @@ const BannerType: React.FC<{kind: IdentityKind}> = ({kind}) => {
       </div>
     </AbsoluteFill>
   );
+};
+
+const markBox = (W: number, H: number, kind: IdentityKind) => {
+  const yt = kind === 'banner';
+  const L = yt ? {mark: 70, gap1: 30, name: 64, gap2: 28, tag: 27} : {mark: 44, gap1: 18, name: 44, gap2: 17, tag: 18};
+  const block = L.mark + L.gap1 + L.name + L.gap2 + L.tag;
+  const top = H / 2 - block / 2;
+  const size = (L.mark * 100) / 48;
+  const left = W / 2 - size / 2;
+  const imgTop = top - size * 0.26;
+  return {cx: left + (size * (bx0 + bx1)) / 2 / 100, cy: imgTop + (size * (by0 + by1)) / 2 / 100, w: (size * SW) / 100};
 };
 
 export const Identity: React.FC<{kind: IdentityKind}> = ({kind}) => {
@@ -285,7 +307,7 @@ export const Identity: React.FC<{kind: IdentityKind}> = ({kind}) => {
     <AbsoluteFill style={{backgroundColor: C.obsidian}}>
       <ThreeCanvas width={width} height={height} camera={{fov: 20, near: 0.05, far: 100, position: [0, 0, 5]}} gl={{antialias: true, preserveDrawingBuffer: true}} dpr={1}>
         {kind === 'profile' ? <ProfileScene /> : <BannerScene kind={kind} seamTopPx={0} seamEndPx={seamEndPx} markPx={markH} />}
-        <Post p={{focus: 5, aperture: 0.00001, maxblur: 0.001, bloom: kind === 'profile' ? 0.45 : 0.4, bloomRadius: 0.32, threshold: 0.82, blurDir: [0, 0], flash: 0, fade: 0, ca: 0, t: 0, fadeCol: C.obsidian, grain: 0.004, vig: 0.22}} />
+        <Post p={{focus: 5, aperture: 0.00001, maxblur: 0.001, bloom: kind === 'profile' ? 0.14 : 0.4, bloomRadius: 0.25, threshold: kind === 'profile' ? 0.97 : 0.82, blurDir: [0, 0], flash: 0, fade: 0, ca: 0, t: 0, fadeCol: C.obsidian, grain: 0.004, vig: 0.22}} />
       </ThreeCanvas>
       {ok && kind !== 'profile' && <BannerType kind={kind} />}
     </AbsoluteFill>

@@ -74,14 +74,16 @@ C = {'A-five-peaks-band': v2a, 'B-five-peaks-engraved': v2b, 'C-three-peaks-engr
 def v3_arrows():
     """D. Ascent: every peak is an arrowhead pointing up; the centre arrow's shaft is the blue seam. Crown = growth."""
     def arrow(cx, tip, w, shaft_w, base):
-        head = Polygon([(cx - w, tip + w * 0.95), (cx, tip), (cx + w, tip + w * 0.95)])
-        return unary_union([head, box(cx - shaft_w / 2, tip + w * 0.6, cx + shaft_w / 2, base)])
+        # a sharp, elongated arrowhead with swept-back barbs: long tip, barbs that hook down past the shaft join
+        h = w * 1.55
+        head = Polygon([(cx, tip), (cx + w, tip + h), (cx + shaft_w / 2, tip + h * 0.78), (cx - shaft_w / 2, tip + h * 0.78), (cx - w, tip + h)])
+        return unary_union([head, box(cx - shaft_w / 2, tip + h * 0.7, cx + shaft_w / 2, base)])
     base = 62
-    c = unary_union([arrow(50, 14, 11, 8, base), arrow(31, 26, 8.5, 6.4, base), arrow(69, 26, 8.5, 6.4, base),
-                     arrow(17, 36, 6.5, 5.2, base), arrow(83, 36, 6.5, 5.2, base), box(13, base - 6, 87, base)])
-    band = box(13, 66, 87, 75)
+    c = unary_union([arrow(50, 10, 10, 5.2, base), arrow(31, 24, 7.6, 4.2, base), arrow(69, 24, 7.6, 4.2, base),
+                     arrow(16, 36, 5.8, 3.4, base), arrow(84, 36, 5.8, 3.4, base), box(12, base - 4.5, 88, base)])
+    band = box(12, 65.5, 88, 72.5)
     body, seam = split(unary_union([c, band]))
-    return body, unary_union([seam, box(50 - SEAMW / 2, base, 50 + SEAMW / 2, 66)])
+    return body, unary_union([seam, box(50 - SEAMW / 2, base, 50 + SEAMW / 2, 65.5)])
 
 
 def v3_skyline():
