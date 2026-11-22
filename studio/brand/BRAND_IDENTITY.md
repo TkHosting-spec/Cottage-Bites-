@@ -47,6 +47,24 @@ Strong editorial hierarchy: no more than three levels per composition, and a siz
 
 ## 5. Logo system
 
+> ### The Crown (current, Nov 2026)
+> **Profile picture:** an unmistakable custom crown, minimal, on the client's reference style. One isolated object on pure black at about 60 % of the frame, with no background design, frame or text.
+> - **Crown, open:** platinum band with beaded rims, a pavé diamond row on each lip, alternating set sapphires and diamonds, and a large front sapphire.
+> - **Spires:** eight faceted spires, the tall ones carrying pearls and inset sapphires, the short ones forming three-blade fleurons.
+> - **Finial:** a four-point Electric Blue star on the front spire.
+> - **Built and rendered in code:** Blender/Cycles via `tools/blender/crown.py` (with `imperial=True` for the domed study) and `tools/blender/render_profile.py --transparent`, composed by `tools/profile_minimal.py`.
+> - **Standalone emblem:** transparent PNG.
+>
+> **Banner, "The Hall of Ascent":** a colossal colonnade in polished graphite over black marble.
+> - Warm amber sun shafts slant through the left windows; cold blue light comes from the right and from the portal.
+> - The crown sits on a dais before a silver-framed portal, mirrored in the floor.
+> - MILLIONAIRE HABITS OS (Bodoni Moda) sits above the crown and ENGINEER YOUR OWN GREATNESS. (Cormorant Garamond) on the dais line.
+> - Scene: `tools/blender/banner_scenes.py hall`; type: `tools/banner_compose.js`.
+> - Other concepts (citadel, portal) are in `brand/identity/crown/banner-concepts/`.
+>
+> **Palette in use:** obsidian and graphite stone, platinum silver, Electric Blue gems and light, plus a warm amber complement for the sun.
+
+
 > ### Emblem, the Diamond Ring (current, Nov 2026). No letters, ever.
 > The profile emblem contains no letters, initials or typography, and no hidden "Tk". It replaces the Tk monogram on the profile picture.
 >
