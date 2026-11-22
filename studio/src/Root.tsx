@@ -8,6 +8,7 @@ import {Thumbnail} from './doc/Thumbnail';
 import {FirstHour} from './morning/FirstHour';
 import {Switching} from './switching/Switching';
 import {TkSting, STING_DURATION} from './brand/TkSting';
+import {BrandArt} from './brand/BrandArt';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -59,6 +60,10 @@ export const RemotionRoot: React.FC = () => (
     {/* Brand — Tk♛ opening sting (master palette), portrait + landscape */}
     <Composition id="TkSting" component={TkSting} durationInFrames={Math.round(STING_DURATION * 60)} fps={60} width={1080} height={1920} />
     <Composition id="TkStingWide" component={TkSting} durationInFrames={Math.round(STING_DURATION * 60)} fps={60} width={1920} height={1080} />
+    {/* Brand stills — profile picture and channel banners */}
+    <Composition id="Avatar" component={BrandArt} durationInFrames={1} fps={30} width={2048} height={2048} defaultProps={{kind: 'avatar' as const}} />
+    <Composition id="BannerYouTube" component={BrandArt} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{kind: 'banner-yt' as const}} />
+    <Composition id="BannerX" component={BrandArt} durationInFrames={1} fps={30} width={1500} height={500} defaultProps={{kind: 'banner-x' as const}} />
     {/* Documentary — The Psychology of Wealth: 4K UHD, native 120 fps master + 720p/30 review cut of the identical timeline */}
     <Composition id="PsychologyOfWealth" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 120)} fps={120} width={3840} height={2160} />
     <Composition id="PsychologyOfWealthReview" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 30)} fps={30} width={1280} height={720} defaultProps={{withAudio: false}} />

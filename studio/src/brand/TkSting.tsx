@@ -49,14 +49,14 @@ const useAssets = () => {
 };
 
 // ------------------------------------------------------------------ geometry
-const U = 1 / 120; // construction unit → metres (crown is 1 m wide)
-const CH = CROWN.height * U;
+export const U = 1 / 120; // construction unit → metres (crown is 1 m wide)
+export const CH = CROWN.height * U;
 const toShape = (ring: number[][]) => {
   const s = new THREE.Shape();
   ring.forEach(([x, y], i) => (i ? s.lineTo(x * U - 0.5, CH - y * U) : s.moveTo(x * U - 0.5, CH - y * U)));
   return s;
 };
-const extrude = (ring: number[][], depth: number, bevel: number) => {
+export const extrude = (ring: number[][], depth: number, bevel: number) => {
   const g = new THREE.ExtrudeGeometry(toShape(ring), {depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.8, bevelSegments: 4, curveSegments: 1});
   g.translate(0, 0, -depth / 2);
   g.computeVertexNormals();
@@ -83,7 +83,7 @@ const layout = (aspect: number) => {
 };
 
 // ------------------------------------------------------------------ scene setup: neutral studio reflections + blue accent strips
-const Setup: React.FC = () => {
+export const Setup: React.FC = () => {
   const {gl, scene} = useThree();
   useMemo(() => {
     RectAreaLightUniformsLib.init();
@@ -110,7 +110,7 @@ const Setup: React.FC = () => {
 };
 
 // volumetric light shaft: additive cone with soft falloff along its length and to its edges
-const beamMat = (color: string) =>
+export const beamMat = (color: string) =>
   new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,

@@ -115,6 +115,7 @@ variants = {
     'dark': dict(bg=OBSIDIAN, fg=SILVER, jewel=BLUE),
     'light': dict(bg=SILVER, fg=OBSIDIAN, jewel=BLUE),
     'mono-silver': dict(bg=None, fg=SILVER, jewel=None),
+    'silver-blue': dict(bg=None, fg=SILVER, jewel=BLUE),
     'mono-obsidian': dict(bg=None, fg=OBSIDIAN, jewel=None),
 }
 
