@@ -75,10 +75,11 @@ def solid(name, rings, depth, bevel, m, z0):
     return o
 
 
-# the crown stands on the floor, its base at z = 0
-solid('crown', G['body'], 0.22, 0.012, silver, 0.0)
-s = solid('seam', G['seam'], 0.14, 0.0, enamel, 0.0)
-s.location.y = 0.04
+# the crown stands on the floor, its base at z = 0 (a real round crown, minimal)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ring_crown import build_ring_crown  # noqa: E402
+build_ring_crown()
+CH = 1.04
 
 # floor: dark, worn, finely textured concrete-stone with a soft sheen (catches the pool of light)
 bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, 0))
@@ -96,9 +97,9 @@ nz.inputs['Roughness'].default_value = 0.65
 nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
 ramp = nt.nodes.new('ShaderNodeValToRGB')
 ramp.color_ramp.elements[0].position = 0.35
-ramp.color_ramp.elements[0].color = (0.010, 0.011, 0.013, 1)
+ramp.color_ramp.elements[0].color = (0.006, 0.0065, 0.008, 1)
 ramp.color_ramp.elements[1].position = 0.75
-ramp.color_ramp.elements[1].color = (0.045, 0.047, 0.052, 1)
+ramp.color_ramp.elements[1].color = (0.022, 0.023, 0.027, 1)
 nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
 nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
 rr = nt.nodes.new('ShaderNodeMapRange')
@@ -107,7 +108,7 @@ rr.inputs['To Max'].default_value = 0.75
 nt.links.new(nz.outputs['Fac'], rr.inputs['Value'])
 nt.links.new(rr.outputs['Result'], p.inputs['Roughness'])
 bump = nt.nodes.new('ShaderNodeBump')
-bump.inputs['Strength'].default_value = 0.25
+bump.inputs['Strength'].default_value = 0.12
 nz2 = nt.nodes.new('ShaderNodeTexNoise')
 nz2.inputs['Scale'].default_value = 60.0
 nz2.inputs['Detail'].default_value = 8.0
@@ -170,7 +171,7 @@ sc.collection.objects.link(fo)
 fo.location = (0, -9, 3)
 fo.rotation_euler = (Vector((0, 0, 1)) - fo.location).to_track_quat('-Z', 'Y').to_euler()
 bl = bpy.data.lights.new('seamglow', 'POINT')
-bl.energy = 0.8
+bl.energy = 0.0
 bl.color = (0.22, 0.45, 1.0)
 bl.shadow_soft_size = 0.3
 blo = bpy.data.objects.new('seamglow', bl)
@@ -189,8 +190,8 @@ cam.data.dof.use_dof = True
 cam.data.dof.aperture_fstop = 4.0
 if kind == 'profile':
     cam.data.lens = 50
-    cam.location = (0, -7.6, 1.35)
-    tgt = (0, 0, 1.55)
+    cam.location = (0, -6.3, 1.75)
+    tgt = (0, 0, 1.0)
 elif kind == 'banner':
     cam.data.lens = 36
     cam.location = (0, -20, 1.6)
