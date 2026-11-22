@@ -47,6 +47,28 @@ Strong editorial hierarchy: no more than three levels per composition, and a siz
 
 ## 5. Logo system
 
+> ### Emblem, the Diamond Ring (current, Nov 2026). No letters, ever.
+> The profile emblem contains no letters, initials or typography, and no hidden "Tk". It replaces the Tk monogram on the profile picture.
+>
+> **Form:** a complete total-eclipse ring of constant weight. At 45° (upper right) the light breaks through as a four-point star with lengthened vertical rays, in Electric Blue.
+>
+> **Meaning:** greatness (the eclipse), the single moment of brilliance (the diamond ring), and a guiding star (ambition, direction).
+>
+> **No crescents:** the ring stays uniform. Crescent-weighted variants were rejected because a crescent with a star echoes national and religious symbols.
+>
+> **Files**
+> - Vectors: `brand/identity/emblem/` (colour, silver, obsidian, obsidian-blue).
+> - Transparent 2048 px PNGs are in each delivery.
+> - Geometry and generator: `src/brand/emblem.json`, `tools/emblem_final.py`.
+> - Concepts (diamond ring, summit, meridian, ascent, gate, plus three refinements): `brand/identity/emblem-concepts/`.
+>
+> **Profile picture:** the emblem in satin silver with a blue enamel star, against a night sky after the client's starfield (`brand/identity/starfield-reference.jpg`). Inside the ring the eclipsed disc hides the stars. Composition `EmblemProfile` (`src/brand/Emblem.tsx`).
+>
+> **Banner, "Zenith":** the emblem's moment as a scene. An eclipse over an engraved summit under the starfield, with the blue four-point star breaking at the upper-right limb exactly as in the emblem. The type is carved into the engraving, and there are no letters in the disc. Composition `V3Banner`.
+>
+> *(The Tk couture monogram below is retired from the profile picture. Keep it only for signature use on documents if wanted.)*
+
+
 > ### Identity v3 (current, Nov 2026): premium lifestyle direction
 > This replaces both the Seam and the monoline crown on every profile and identity asset.
 >

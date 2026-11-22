@@ -6,6 +6,7 @@ import {useThree} from '@react-three/fiber';
 import {RectAreaLightUniformsLib} from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
 import {Post} from '../switching/Post';
 import MONO from './monogram.json';
+import {starfieldCanvas} from './Emblem';
 
 /**
  * Tk♛ identity v3: lifestyle-brand direction. The Bodoni Tk monogram as an object of craft (silver relief,
@@ -475,21 +476,25 @@ const EclipseZenith: React.FC<{W: number; H: number}> = ({W, H}) => {
     [],
   );
   const fa = -0.62; // flare angle (radians, from +x, lower right)
+  const skyZ = -30;
+  const skyH = 2 * (10 - skyZ) * Math.tan(((fov / 2) * Math.PI) / 180);
+  const sky = useMemo(() => {
+    const t = new THREE.CanvasTexture(starfieldCanvas(W, H, 23, 0.85));
+    t.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.MeshBasicMaterial({map: t, color: new THREE.Color(0.8, 0.82, 0.88), toneMapped: false});
+  }, [W, H]);
   return (
     <>
       <Gallery k={0.35} />
+      <mesh position={[0, 0, skyZ]} material={sky}>
+        <planeGeometry args={[skyH * (W / H), skyH]} />
+      </mesh>
       <directionalLight position={[cx, cy, -3]} intensity={0.6} color={'#dfe7ff'} />
       <mesh position={[cx, cy, -4.02]} material={corona}>
         <planeGeometry args={[r * 2 / 0.12, r * 2 / 0.12]} />
       </mesh>
       <mesh position={[cx, cy, -4]} material={orb}>
         <sphereGeometry args={[r, 128, 96]} />
-      </mesh>
-      <mesh position={[cx + Math.cos(fa) * r * 1.06, cy + Math.sin(fa) * r * 1.06, -3.0]} material={flareCore}>
-        <planeGeometry args={[r * 1.7, r * 1.7]} />
-      </mesh>
-      <mesh position={[cx + Math.cos(fa) * r * 0.2, cy + Math.sin(fa) * r * 0.2, -4.03]} material={ringFlare}>
-        <planeGeometry args={[r * 2.25, r * 2.25]} />
       </mesh>
     </>
   );
@@ -547,7 +552,8 @@ const Engraving: React.FC<{W: number; H: number; peakPx: number}> = ({W, H, peak
           <ellipse cx={W / 2} cy={H / 2 + 150 * s} rx={720 * s} ry={86 * s} fill="url(#tmask)" />
         </mask>
         <radialGradient id="textveil" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#040507" stopOpacity="0.85" />
+          <stop offset="0" stopColor="#030305" stopOpacity="0.97" />
+          <stop offset="0.6" stopColor="#030305" stopOpacity="0.85" />
           <stop offset="1" stopColor="#040507" stopOpacity="0" />
         </radialGradient>
       </defs>
@@ -610,20 +616,23 @@ const Zenith: React.FC<{kind: 'banner' | 'banner-x'}> = ({kind}) => {
         <circle cx={W / 2} cy={ECL.cyPx * s} r={ECL.rPx * s * 0.995} fill="#010102" />
         {(() => {
           // the "diamond ring": one point of electric-blue light breaking at the limb, lower right
-          const a = 0.62;
-          const px = W / 2 + Math.cos(a) * ECL.rPx * s * 1.005;
-          const py = ECL.cyPx * s + Math.sin(a) * ECL.rPx * s * 1.005;
+          const a = -Math.PI / 4;
+          const px = W / 2 + Math.cos(a) * ECL.rPx * s * 0.985;
+          const py = ECL.cyPx * s + Math.sin(a) * ECL.rPx * s * 0.985;
+          const R = ECL.rPx * s * 0.43;
+          const pts = new Array(8).fill(0).map((_, i) => {
+            const ang = (i * Math.PI) / 4 - Math.PI / 2;
+            const rad = i % 2 === 0 ? R * (Math.abs(Math.sin(ang)) > 0.9 ? 1.22 : 1) : R * 0.19;
+            return `${(px + Math.cos(ang) * rad).toFixed(2)},${(py + Math.sin(ang) * rad).toFixed(2)}`;
+          });
           return (
-            <g style={{mixBlendMode: 'screen'}}>
-              <circle cx={px} cy={py} r={34 * s} fill="url(#dr)" />
-              <rect x={px - 30 * s} y={py - 1.0 * s} width={150 * s} height={2.0 * s} fill="url(#drs)" />
-              <rect x={px - 1 * s} y={py - 40 * s} width={2 * s} height={80 * s} fill="url(#drs)" transform={`rotate(90 ${px} ${py})`} opacity={0.0} />
+            <g>
+              <circle cx={px} cy={py} r={R * 0.95} fill="url(#dr)" opacity={0.55} style={{mixBlendMode: 'screen'}} />
+              <polygon points={pts.join(' ')} fill="#397DFF" />
             </g>
           );
         })()}
       </svg>
-      {/* the Tk mark engraved faintly into the eclipsed disc */}
-      <Mark h={markPx * s} variant="silver" style={{position: 'absolute', left: W / 2 - (markPx * s * 1.25) / 2, top: ECL.cyPx * s - (markPx * s * 1.25) / 2, opacity: 0.22}} />
       <Engraving W={W} H={H} peakPx={peakPx} />
       {ok && <ZenithType W={W} H={H} x={kind === 'banner-x'} />}
     </AbsoluteFill>
