@@ -4,6 +4,7 @@ import {HoursProblem, HOURS_DURATION} from './hours/HoursProblem';
 import {CompoundEffect} from './compound/CompoundEffect';
 import {ConfidenceLoop} from './confidence/ConfidenceLoop';
 import {Documentary, DOC_DURATION} from './doc/Documentary';
+import {Thumbnail} from './doc/Thumbnail';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -49,5 +50,7 @@ export const RemotionRoot: React.FC = () => (
     {/* Documentary — The Psychology of Wealth: 4K UHD, native 120 fps master + 720p/30 review cut of the identical timeline */}
     <Composition id="PsychologyOfWealth" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 120)} fps={120} width={3840} height={2160} />
     <Composition id="PsychologyOfWealthReview" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 30)} fps={30} width={1280} height={720} defaultProps={{withAudio: false}} />
+    <Composition id="ThumbDiverge" component={Thumbnail} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{variant: 'diverge' as const}} />
+    <Composition id="ThumbFoundation" component={Thumbnail} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{variant: 'foundation' as const}} />
   </>
 );
