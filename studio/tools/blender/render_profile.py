@@ -103,7 +103,7 @@ cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
 sc.collection.objects.link(cam)
 sc.camera = cam
 cam.data.lens = 85
-cam.location = (0, -7.4, 2.05)
+cam.location = (0, -7.4, 2.05 if '--imperial' in sys.argv else 1.25)
 cam.rotation_euler = (Vector((0, 0, 0.5)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
 cam.data.dof.use_dof = True
 cam.data.dof.focus_distance = 7.4

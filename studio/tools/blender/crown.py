@@ -266,9 +266,9 @@ def build_crown(front_angle=-math.pi / 2, imperial=True, spire_k=1.0):
     # front spire finial: a small blue four-point star
     fa = front_angle
     fst = _obj('front_star', star_mesh('front_star', 0.075, 0.2, 0.22, 1.2), M.blue_star, root)
-    fst.location = (math.cos(fa) * (R + 0.02), math.sin(fa) * (R + 0.02), H / 2 + 0.02 + 0.78 * spire_k + 0.09 * (1 if imperial else 1.6))
+    fst.location = (math.cos(fa) * (R + 0.02), math.sin(fa) * (R + 0.02), H / 2 + 0.02 + 0.78 * spire_k + 0.09 * (1 if imperial else 2.1))
     if not imperial:
-        fst.scale = (1.6, 1.6, 1.6)
+        fst.scale = (2.1, 2.1, 2.1)
     fst.rotation_euler = (0, 0, fa + math.pi / 2)
 
     if not imperial:

@@ -179,11 +179,11 @@ def hall():
         box((0, 116 + i * 1.4, 0.3 + i * 0.6), (18 - i * 2.4, 8 - i * 0.6, 0.6), column_stone, 'step')
     box((0, 121.5, 5.1), (4.4, 4.4, 3.4), marble, 'pedestal')
     box((0, 121.5, 6.95), (5.4, 5.4, 0.3), gilt, 'pedestal_cap')
-    c = build_crown()
-    c.location = (0, 121.5, 8.4)
-    c.scale = (4.0, 4.0, 4.0)
+    c = build_crown(imperial=False, spire_k=1.45)
+    c.location = (0, 121.5, 8.5)
+    c.scale = (3.9, 3.9, 3.9)
     # the portal: a monumental opening of cold light framed in silver
-    box((0, 134, 12.5), (15, 0.5, 25), emit('portal', (0.2, 0.4, 1.0), 0.95), 'portal')
+    box((0, 134, 12.5), (15, 0.5, 25), emit('portal', (0.16, 0.34, 1.0), 0.55), 'portal')
     for sgn in (-1, 1):
         box((sgn * 8.7, 133.3, 13), (2.4, 2.0, 26), gilt, 'jamb')
     box((0, 133.3, 26.2), (19.8, 2.0, 2.4), gilt, 'lintel')
@@ -191,8 +191,9 @@ def hall():
     # warm sun streaming low from the left between the columns: amber shafts and long shadows across the marble
     light('SUN', (-60, 110, 62), (0, 70, 0), 34.0, (1.0, 0.56, 0.26), angle=0.006)
     light('SUN', (70, 100, 40), (0, 70, 0), 4.0, (0.35, 0.55, 1.0), angle=0.05)
-    light('SPOT', (0, 100, 16), (0, 121.5, 11), 42000, (1.0, 0.9, 0.76), spot=(0.32, 0.6))
-    light('AREA', (-8, 110, 9), (0, 121.5, 10), 2500, (1.0, 0.85, 0.7), size=4)
+    light('SPOT', (0, 98, 13), (0, 121.5, 11), 60000, (1.0, 0.9, 0.76), spot=(0.32, 0.6))
+    light('AREA', (-8, 110, 9), (0, 121.5, 10), 5000, (1.0, 0.85, 0.7), size=4)
+    light('AREA', (9, 112, 11), (0, 121.5, 11), 3500, (0.85, 0.9, 1.0), size=5)
     light('AREA', (0, 129, 12), (0, 121.5, 7.6), 6000, (0.3, 0.52, 1.0), size=10)
     camera((0, -4, 7.5), (0, 121.5, 12.5), 36)
 
