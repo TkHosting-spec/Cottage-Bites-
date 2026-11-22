@@ -7,6 +7,7 @@ import {Documentary, DOC_DURATION} from './doc/Documentary';
 import {Thumbnail} from './doc/Thumbnail';
 import {FirstHour} from './morning/FirstHour';
 import {Switching} from './switching/Switching';
+import {TkSting, STING_DURATION} from './brand/TkSting';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -55,6 +56,9 @@ export const RemotionRoot: React.FC = () => (
     {/* Project 05 — The Hidden Cost of Switching (The Focus OS): real-time PBR 3D, native 120 fps + 30 fps review */}
     <Composition id="Switching" component={Switching} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
     <Composition id="SwitchingReview" component={Switching} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
+    {/* Brand — Tk♛ opening sting (master palette), portrait + landscape */}
+    <Composition id="TkSting" component={TkSting} durationInFrames={Math.round(STING_DURATION * 60)} fps={60} width={1080} height={1920} />
+    <Composition id="TkStingWide" component={TkSting} durationInFrames={Math.round(STING_DURATION * 60)} fps={60} width={1920} height={1080} />
     {/* Documentary — The Psychology of Wealth: 4K UHD, native 120 fps master + 720p/30 review cut of the identical timeline */}
     <Composition id="PsychologyOfWealth" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 120)} fps={120} width={3840} height={2160} />
     <Composition id="PsychologyOfWealthReview" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 30)} fps={30} width={1280} height={720} defaultProps={{withAudio: false}} />

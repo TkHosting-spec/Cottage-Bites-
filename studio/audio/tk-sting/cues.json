@@ -1,0 +1,46 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 0.15,
+   "label": "band glide"
+  },
+  {
+   "t": 1.12,
+   "label": "band seats"
+  },
+  {
+   "t": 0.45,
+   "label": "spine rises"
+  },
+  {
+   "t": 1.43,
+   "label": "spine locks"
+  },
+  {
+   "t": 1.7,
+   "label": "JEWEL LOCK"
+  },
+  {
+   "t": 1.78,
+   "label": "specular sweep"
+  },
+  {
+   "t": 2.68,
+   "label": "T lands"
+  },
+  {
+   "t": 2.8,
+   "label": "k lands"
+  },
+  {
+   "t": 2.95,
+   "label": "MILLIONAIRE HABITS OS"
+  },
+  {
+   "t": 3.28,
+   "label": "tagline"
+  }
+ ]
+}

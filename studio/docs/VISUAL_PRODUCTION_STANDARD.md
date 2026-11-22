@@ -1,5 +1,7 @@
 # Visual Production Standard: Motion Graphics
 
+> **Brand layer:** palette, type, logo, 3D materials and signature usage are set by `brand/BRAND_IDENTITY.md` (Tk♛ × Millionaire Habits OS). Where the two documents overlap, the brand identity decides colour, type and logo; this standard decides motion, pacing and execution.
+
 This is the binding standard for every Millionaire Habits OS motion-graphics production. It comes from a frame-by-frame study of four reference videos the client supplied, called R1–R4 here. The method:
 
 - Contact sheets at 1 frame per second.

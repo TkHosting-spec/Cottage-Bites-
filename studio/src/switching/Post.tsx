@@ -27,7 +27,7 @@ const Grade = {
   }`,
 };
 
-export type PostParams = {focus: number; aperture: number; maxblur: number; bloom: number; bloomRadius: number; threshold: number; blurDir: [number, number]; flash: number; flashCol?: string; fade: number; ca: number; t: number};
+export type PostParams = {focus: number; aperture: number; maxblur: number; bloom: number; bloomRadius: number; threshold: number; blurDir: [number, number]; flash: number; flashCol?: string; fade: number; ca: number; t: number; fadeCol?: string; grain?: number; vig?: number};
 
 /** Cinematic post: depth of field → bloom → grade (vignette, grain, chromatic aberration, whip blur, flashes) → output. */
 export const Post: React.FC<{p: PostParams}> = ({p}) => {
@@ -60,6 +60,9 @@ export const Post: React.FC<{p: PostParams}> = ({p}) => {
   g.flashCol.value.set(p.flashCol ?? '#ffffff');
   g.fade.value = p.fade;
   g.ca.value = p.ca;
+  g.fadeCol.value.set(p.fadeCol ?? '#080820');
+  g.grain.value = p.grain ?? 0.018;
+  g.vig.value = p.vig ?? 0.35;
   useFrame(() => {
     chain.composer.render();
   }, 1);
