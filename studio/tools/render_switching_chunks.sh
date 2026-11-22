@@ -7,7 +7,8 @@ for i in 0 1 2 3 4 5 6 7; do
   a=$((i * 1050)); b=$((a + 1049))
   f=out/hc-chunks/c$i.mp4
   [ -s "$f" ] && { echo "chunk $i exists"; continue; }
-  npx remotion render Switching "$f.tmp.mp4" --frames=$a-$b --props='{"withAudio":false}' --crf=16 --image-format=jpeg --jpeg-quality=95 --concurrency=4 --muted >> out/hc-chunks/log.txt 2>&1
+  npx remotion render Switching "$f.tmp.mp4" --frames=$a-$b --props='{"withAudio":false}' --crf=16 --image-format=jpeg --jpeg-quality=95 --concurrency=4 --muted --timeout=240000 >> out/hc-chunks/log.txt 2>&1 \
+    || npx remotion render Switching "$f.tmp.mp4" --frames=$a-$b --props='{"withAudio":false}' --crf=16 --image-format=jpeg --jpeg-quality=95 --concurrency=4 --muted --timeout=480000 >> out/hc-chunks/log.txt 2>&1
   mv "$f.tmp.mp4" "$f"
   echo "chunk $i done $(date +%T)" >> out/hc-chunks/progress.txt
 done
