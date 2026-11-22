@@ -47,6 +47,20 @@ Strong editorial hierarchy: no more than three levels per composition, and a siz
 
 ## 5. Logo system
 
+> ### The Compound Crown (current, Nov 2026)
+> **Meaning:** seven tapered blades, one for each day of the week, separated by fine gaps so each day stands on its own.
+> - Their heights compound toward the centre (each about 1.36× the one outside it), so small daily habits build into excellence, which is the tallest blade.
+> - The Electric Blue seam runs through the tallest blade: the line of focus that runs through every day.
+> - A slim band and a hairline foundation hold it together.
+> - The blades fan gently outward, so the whole reads as a crown opening rather than a row.
+>
+> **Geometry and rendering**
+> - Geometry: `tools/seam_v2.py` (`G4-compound-elegant`) produces `src/brand/seam.json` and `brand/symbol/tk-seam-*.svg`.
+> - Realistic render: polished silver in Blender Cycles (`tools/blender/render_seam.py`).
+> - Composite: `tools/place_crown.py` places it on the shared starfield and navy backgrounds.
+> - Concepts are in `brand/symbol/concepts/v4/`.
+
+
 > ### Matching minimal set (current, Nov 2026)
 > The profile picture and the banner share **one theme**, so they always match.
 >

@@ -128,6 +128,63 @@ def v3_flame():
 C.update({'D-ascent-arrows': v3_arrows, 'E-empire-skyline': v3_skyline, 'F-ignition-flames': v3_flame})
 
 
+def v4_compound(gap=1.3, growth=1.27, facet=False):
+    """G. The Compound Crown: seven slender blades (seven days), heights compounding from the outside in
+    (each x growth), separated by hairline gaps; the blue seam through the tallest centre blade; a slim band."""
+    base = 64
+    n = 7
+    total_w = 76.0
+    bw = (total_w - gap * (n - 1)) / n
+    hs = [18 * growth ** min(i, n - 1 - i) for i in range(n)]
+    blades = []
+    for i in range(n):
+        x0 = 12 + i * (bw + gap)
+        x1 = x0 + bw
+        cx = (x0 + x1) / 2
+        top = base - hs[i] - 8
+        # slender blade: straight sides, long pointed tip
+        blades.append(Polygon([(x0, base), (x0, top + bw * 1.2), (cx, top), (x1, top + bw * 1.2), (x1, base)]))
+    c = unary_union(blades)
+    band = box(12, base + 3.2, 88, base + 8.8)
+    foot = box(16, base + 10.6, 84, base + 11.8)
+    body, seam = split(unary_union([c, band, foot]))
+    return body, unary_union([seam, box(50 - SEAMW / 2, base, 50 + SEAMW / 2, base + 3.2)])
+
+
+C.update({'G-compound-crown': v4_compound, 'G2-compound-steeper': lambda: v4_compound(1.3, 1.36), 'G3-compound-tight': lambda: v4_compound(0.8, 1.27)})
+
+
+def v4_elegant(gap=1.2, growth=1.36, fan=4.2):
+    """G4. The Compound Crown, refined: seven tapered blades with long fine points, heights compounding toward the
+    centre, fanning gently outward from the centre like a crown opening; the blue seam through the tallest blade."""
+    import math
+    from shapely.affinity import rotate
+    base = 64
+    n = 7
+    total_w = 74.0
+    bw = (total_w - gap * (n - 1)) / n
+    hs = [17 * growth ** min(i, n - 1 - i) for i in range(n)]
+    blades = []
+    for i in range(n):
+        x0 = 13 + i * (bw + gap)
+        x1 = x0 + bw
+        cx = (x0 + x1) / 2
+        top = base - hs[i] - 9
+        shoulder = top + bw * 1.15
+        t = bw * 0.1  # taper: the blade narrows toward the shoulder
+        b = Polygon([(x0, base), (x0 + t, shoulder), (cx, top), (x1 - t, shoulder), (x1, base)])
+        k = i - (n - 1) / 2
+        blades.append(rotate(b, -k * fan, origin=(cx, base)) if k else b)
+    c = unary_union(blades).intersection(box(0, 0, 100, base + 0.01))
+    band = box(11, base + 3.0, 89, base + 8.2)
+    foot = box(17, base + 10.0, 83, base + 11.0)
+    body, seam = split(unary_union([c, band, foot]))
+    return body, unary_union([seam, box(50 - SEAMW / 2, base, 50 + SEAMW / 2, base + 3.0)])
+
+
+C.update({'G4-compound-elegant': lambda: v4_elegant(1.2, 1.36, 2.2), 'G5-compound-elegant-wide': lambda: v4_elegant(1.4, 1.36, 3.4)})
+
+
 def path(g):
     d = []
     for p in getattr(g, 'geoms', [g]):
