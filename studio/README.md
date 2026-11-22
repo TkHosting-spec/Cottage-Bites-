@@ -8,6 +8,7 @@ Remotion (React) production system for the Millionaire Habits OS video series.
 | 01 | Millionaire Mindset | The Hours Problem (70s, 9:16, 30 fps) | `HoursProblem` |
 | 02 | Daily Habits & Routines | The Compound Effect (70s, 9:16, native 120 fps) | `CompoundEffect` (review cut: `CompoundEffectReview`, 30 fps) |
 | 03 | Confidence Accelerator | The Confidence Loop (70s, 9:16, native 120 fps) | `ConfidenceLoop` (review cut: `ConfidenceLoopReview`, 30 fps) |
+| 04 | Morning Mastery | The First-Hour Advantage (70s, 9:16, native 120 fps) | `FirstHour` (review cut: `FirstHourReview`, 30 fps) |
 | DOC | Millionaire Mindset | The Psychology of Wealth (17:54, 16:9, 4K UHD, native 120 fps) | `PsychologyOfWealth` (review: `PsychologyOfWealthReview`, 720p30) |
 
 ## Render
@@ -61,3 +62,15 @@ python3 tools/doc_captions.py src/doc/timeline.json docs/psychology-of-wealth
 for i in 1 2 3 4 5 6; do tools/render_doc_chunk.sh $i; done                                # ~9 h on 4 CPUs (measured ~4 fps)
 # assemble: concat chunks (stream copy) + score + subtitle track — see tools/assemble_doc.sh
 ```
+
+## Project 04 — The First-Hour Advantage (120 fps)
+```bash
+python3 tools/soundtrack_firsthour.py src/morning/timeline.json audio/first-hour
+cp audio/first-hour/master.wav public/audio/first-hour.wav
+npx remotion render FirstHour out/the-first-hour-advantage.render-source.mp4 --crf=16 --image-format=jpeg --jpeg-quality=95
+ffmpeg -i out/the-first-hour-advantage.render-source.mp4 -i audio/first-hour/master.wav -map 0:v -map 1:a \
+  -vf "scale=in_range=full:out_range=limited,format=yuv420p" -c:v libx264 -preset slow -crf 14 -fps_mode passthrough \
+  -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 320k -t 70 -movflags +faststart out/the-first-hour-advantage.mp4
+python3 tools/qc_frames.py out/the-first-hour-advantage.mp4
+```
+Source: `src/morning/`. `timeline.json` drives both the picture and the audio. `theme.ts` holds the palette sampled from the guide. `lib.tsx` holds the kinetic type, seven-segment clock, guide-style cards and the cover sun. Each scene lives in its own file, `S1`–`S6`.
