@@ -113,7 +113,6 @@ canvas.alpha_composite(portrait, (int(W * 0.765 - pw * 0.52), H - ph + 40))
 # ---------------------------------------------------------------- 4. title card typography (left)
 d = ImageDraw.Draw(canvas)
 x0 = 150
-d.text((x0 + 4, 300), "A  DOCUMENTARY", font=font("raleway-600", 40), fill=GOLD_MID)
 
 
 def tracked(draw, x, y, text, f, fill_fn, sp):
@@ -144,14 +143,10 @@ def gold_text(x, y, ch, f):
     canvas.paste(Image.fromarray(grad), (bb[0] - 2, bb[1] - 2), m)
 
 
-d.text((x0, 380), "THE", font=font("prata", 92), fill=ASH)
-tracked(d, x0 - 6, 488, "PSYCHOLOGY", font("prata", 166), solid(BONE), 5)
-tracked(d, x0 - 6, 690, "OF WEALTH", font("prata", 166), gold_text, 7)
-d.line([(x0, 918), (x0 + 520, 918)], fill=GOLD_MID, width=4)
-d.rectangle((x0 + 516, 911, x0 + 530, 925), fill=GOLD)
-sub = font("raleway-300", 52)
-d.text((x0, 970), "How your thinking shapes", font=sub, fill=ASH)
-d.text((x0, 1036), "your financial future", font=sub, fill=ASH)
+tracked(d, x0 - 6, 470, "PSYCHOLOGY", font("prata", 178), solid(BONE), 5)
+tracked(d, x0 - 6, 684, "OF WEALTH", font("prata", 178), gold_text, 7)
+d.line([(x0, 926), (x0 + 520, 926)], fill=GOLD_MID, width=4)
+d.rectangle((x0 + 516, 919, x0 + 530, 933), fill=GOLD)
 
 # ---------------------------------------------------------------- 5. finish: grain + vignette
 c = np.asarray(canvas.convert("RGB")).astype(np.float32)
