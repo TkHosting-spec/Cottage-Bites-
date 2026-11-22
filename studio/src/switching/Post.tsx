@@ -9,7 +9,7 @@ import {ShaderPass} from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 const Grade = {
-  uniforms: {tDiffuse: {value: null}, time: {value: 0}, vig: {value: 0.35}, grain: {value: 0.05}, ca: {value: 0.0015}, blurDir: {value: new THREE.Vector2(0, 0)}, flash: {value: 0}, flashCol: {value: new THREE.Color('#fff')}, fade: {value: 0}, fadeCol: {value: new THREE.Color('#080820')}},
+  uniforms: {tDiffuse: {value: null}, time: {value: 0}, vig: {value: 0.35}, grain: {value: 0.018}, ca: {value: 0.0008}, blurDir: {value: new THREE.Vector2(0, 0)}, flash: {value: 0}, flashCol: {value: new THREE.Color('#fff')}, fade: {value: 0}, fadeCol: {value: new THREE.Color('#080820')}},
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: `uniform sampler2D tDiffuse; uniform float time, vig, grain, ca, flash, fade; uniform vec2 blurDir; uniform vec3 flashCol, fadeCol; varying vec2 vUv;
   float rnd(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + time*13.1)*43758.5453); }

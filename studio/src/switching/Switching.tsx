@@ -449,7 +449,7 @@ const World: React.FC<{t: number}> = ({t}) => {
   const m = mats();
   return (
     <>
-      <Post p={{focus, aperture: cam.aperture, maxblur: 0.01, bloom: kf(t, [0, 21, 34, 52, 70], [0.65, 0.9, 0.7, 0.6, 0.75]), bloomRadius: 0.55, threshold: 0.72, blurDir: [blurX, 0], flash, flashCol: t < 9.2 ? '#f3d6f0' : '#e9e0ff', fade, ca: 0.0012 + 0.004 * chaos, t}} />
+      <Post p={{focus, aperture: cam.aperture, maxblur: 0.01, bloom: kf(t, [0, 21, 34, 52, 70], [0.65, 0.9, 0.7, 0.6, 0.75]), bloomRadius: 0.55, threshold: 0.72, blurDir: [blurX, 0], flash, flashCol: t < 9.2 ? '#f3d6f0' : '#e9e0ff', fade, ca: 0.0006 + 0.0025 * chaos, t}} />
       {/* lights */}
       <ambientLight intensity={0.015} color="#6a5ab8" />
       <spotLight position={[-0.26, 1.33, -0.02]} target-position={[-0.12, DESK.top, 0.1]} angle={0.62} penumbra={0.9} intensity={9 * lampOn} distance={4} decay={2} color="#d9ccff" castShadow shadow-mapSize={[1536, 1536]} shadow-bias={-0.0004} />
