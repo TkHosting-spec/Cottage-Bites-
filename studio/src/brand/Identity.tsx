@@ -150,7 +150,7 @@ const useStars = (file: string) => {
 };
 
 // ------------------------------------------------------------------ profile picture scene
-const ProfileScene: React.FC = () => {
+const ProfileScene: React.FC<{noSymbol?: boolean}> = ({noSymbol}) => {
   const {camera, size} = useThree();
   const fov = 30;
   const frac = 0.56; // symbol width as a fraction of the frame
@@ -170,13 +170,13 @@ const ProfileScene: React.FC = () => {
         <planeGeometry args={[visH * 2, visH * 2]} />
       </mesh>
       {/* optical centre: the crown's mass sits low, so lift it slightly */}
-      <Symbol3D position={[0, SH * 0.04, 0]} />
+      {!noSymbol && <Symbol3D position={[0, SH * 0.04, 0]} />}
     </>
   );
 };
 
 // ------------------------------------------------------------------ banner scene
-const BannerScene: React.FC<{kind: IdentityKind; seamTopPx: number; seamEndPx: number; markPx: number}> = ({kind, seamEndPx}) => {
+const BannerScene: React.FC<{kind: IdentityKind; seamTopPx: number; seamEndPx: number; markPx: number; noSymbol?: boolean}> = ({kind, seamEndPx, noSymbol}) => {
   const {camera, size} = useThree();
   const W = size.width;
   const H = size.height;
@@ -246,7 +246,7 @@ const BannerScene: React.FC<{kind: IdentityKind; seamTopPx: number; seamEndPx: n
       </mesh>
       {/* the polished 3D crown (same model and finish as the profile picture) */}
       <rectAreaLight position={[(mb.cx - W / 2) * u0, (H / 2 - mb.cy) * u0 + 1.2, 1.8]} width={1.6} height={0.25} intensity={6} color={'#f2f6ff'} onUpdate={(l) => l.lookAt((mb.cx - W / 2) * u0, (H / 2 - mb.cy) * u0, 0)} />
-      <Symbol3D position={[(mb.cx - W / 2) * u0, (H / 2 - mb.cy) * u0, 0]} scale={mb.w * u0} glow={0.9} env={2.2} tilt={-0.16} />
+      {!noSymbol && <Symbol3D position={[(mb.cx - W / 2) * u0, (H / 2 - mb.cy) * u0, 0]} scale={mb.w * u0} glow={0.9} env={2.2} tilt={-0.16} />}
       {/* the seam of light, ending just above the mark */}
       <mesh position={[0, seamEnd + seamLen / 2, wallZ + 0.07]} material={m.seamFade}>
         <planeGeometry args={[0.022, seamLen]} />
@@ -296,7 +296,7 @@ const markBox = (W: number, H: number, kind: IdentityKind) => {
   return {cx: left + (size * (bx0 + bx1)) / 2 / 100, cy: imgTop + (size * (by0 + by1)) / 2 / 100, w: (size * SW) / 100};
 };
 
-export const Identity: React.FC<{kind: IdentityKind}> = ({kind}) => {
+export const Identity: React.FC<{kind: IdentityKind; noSymbol?: boolean}> = ({kind, noSymbol = false}) => {
   const {width, height} = useVideoConfig();
   const ok = useFonts();
   const yt = kind === 'banner';
@@ -306,7 +306,7 @@ export const Identity: React.FC<{kind: IdentityKind}> = ({kind}) => {
   return (
     <AbsoluteFill style={{backgroundColor: C.obsidian}}>
       <ThreeCanvas width={width} height={height} camera={{fov: 20, near: 0.05, far: 100, position: [0, 0, 5]}} gl={{antialias: true, preserveDrawingBuffer: true}} dpr={1}>
-        {kind === 'profile' ? <ProfileScene /> : <BannerScene kind={kind} seamTopPx={0} seamEndPx={seamEndPx} markPx={markH} />}
+        {kind === 'profile' ? <ProfileScene noSymbol={noSymbol} /> : <BannerScene kind={kind} seamTopPx={0} seamEndPx={seamEndPx} markPx={markH} noSymbol={noSymbol} />}
         <Post p={{focus: 5, aperture: 0.00001, maxblur: 0.001, bloom: kind === 'profile' ? 0.14 : 0.4, bloomRadius: 0.25, threshold: kind === 'profile' ? 0.97 : 0.82, blurDir: [0, 0], flash: 0, fade: 0, ca: 0, t: 0, fadeCol: C.obsidian, grain: 0.004, vig: 0.22}} />
       </ThreeCanvas>
       {ok && kind !== 'profile' && <BannerType kind={kind} />}
