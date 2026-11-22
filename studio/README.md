@@ -8,6 +8,7 @@ Remotion (React) production system for the Millionaire Habits OS video series.
 | 01 | Millionaire Mindset | The Hours Problem (70s, 9:16, 30 fps) | `HoursProblem` |
 | 02 | Daily Habits & Routines | The Compound Effect (70s, 9:16, native 120 fps) | `CompoundEffect` (review cut: `CompoundEffectReview`, 30 fps) |
 | 03 | Confidence Accelerator | The Confidence Loop (70s, 9:16, native 120 fps) | `ConfidenceLoop` (review cut: `ConfidenceLoopReview`, 30 fps) |
+| DOC | Millionaire Mindset | The Psychology of Wealth (17:54, 16:9, 4K UHD, native 120 fps) | `PsychologyOfWealth` (review: `PsychologyOfWealthReview`, 720p30) |
 
 ## Render
 ```bash
@@ -50,3 +51,13 @@ ffmpeg -i out/the-confidence-loop.render-source.mp4 -i audio/confidence-loop/mas
 python3 tools/qc_frames.py out/the-confidence-loop.mp4
 ```
 Source: `src/confidence/` (threshold corridor, figure choreography, evidence network, living loop, overlay).
+
+## Documentary — The Psychology of Wealth (4K UHD, 120 fps)
+Docs: `docs/psychology-of-wealth/` (narration script, cue sheet, subtitles, SOURCES claim register, audio credits).
+```bash
+python3 tools/doc_timeline.py docs/psychology-of-wealth/script.json src/doc/timeline.json   # [--measured durations.json] after recording
+python3 tools/soundtrack_doc.py src/doc/timeline.json audio/psychology-of-wealth
+python3 tools/doc_captions.py src/doc/timeline.json docs/psychology-of-wealth
+for i in 1 2 3 4 5 6; do tools/render_doc_chunk.sh $i; done                                # ~9 h on 4 CPUs (measured ~4 fps)
+# assemble: concat chunks (stream copy) + score + subtitle track — see tools/assemble_doc.sh
+```

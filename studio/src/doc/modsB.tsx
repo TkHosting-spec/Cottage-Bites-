@@ -57,7 +57,7 @@ const Figure: React.FC<{lt: number; f: any}> = ({lt, f}) => {
         {rows.map((r, i) => {
           const dim = prog(lt, 3 + i * 0.3, 4.5 + i * 0.3);
           return (
-            <div key={r} style={{display: 'flex', justifyContent: 'space-between', borderBottom: `1px solid ${C.card}`, padding: '18px 0', opacity: lerp(1, 0.12, dim) * prog(lt, 1.4 + i * 0.15, 2 + i * 0.15), filter: `blur(${dim * 4}px)`}}>
+            <div key={r} style={{display: 'flex', justifyContent: 'space-between', borderBottom: `1px solid ${C.card}`, padding: '18px 0', opacity: lerp(1, 0.38, dim) * prog(lt, 1.4 + i * 0.15, 2 + i * 0.15), filter: `blur(${dim * 2}px)`}}>
               <span style={{fontFamily: F.sans, fontWeight: 600, fontSize: 17, letterSpacing: '0.2em', color: C.ash}}>{r}</span>
               <span style={{fontFamily: F.sans, fontWeight: 300, fontSize: 22, color: C.bone}}>£ — — —</span>
             </div>
@@ -121,7 +121,7 @@ export const Research: React.FC<ModProps> = ({lt, dur, p}) => {
             <Eyebrow color={C.mute} style={{fontSize: 14}}>{`${p.authors}  ·  ${p.year}`}</Eyebrow>
           </div>
           <div style={{marginTop: 34}}>
-            <Reveal t={lt} at={0.5} size={50}>
+            <Reveal t={lt} at={0.5} size={46} wrap style={{width: 760}}>
               {p.title}
             </Reveal>
           </div>
@@ -272,7 +272,7 @@ export const Nodes: React.FC<ModProps> = ({lt, dur, p}) => {
   }
 
   if (layout === 'tree') {
-    const root = {x: 330, y: cy};
+    const root = {x: 560, y: cy};
     centre('', 0);
     html.push(
       <div key="root" style={{position: 'absolute', left: root.x - 40, top: root.y - 22, transform: 'translateX(-100%)', opacity: prog(lt, 0.3, 1)}}>
@@ -308,13 +308,13 @@ export const Nodes: React.FC<ModProps> = ({lt, dur, p}) => {
     const depth = 7;
     const drawn = prog(lt, 0.5, dur * 0.8, E.inOutSoft) * depth;
     let x = 240;
-    let y = cy;
+    let y = 820;
     for (let d = 0; d < depth; d++) {
       const k = clamp(drawn - d);
       if (k <= 0) break;
       const nx = x + 200;
-      const up = y - 70 - d * 8;
-      const dn = y + 70 + d * 8;
+      const up = y - 52 - d * 5;
+      const dn = y + 52 + d * 5;
       els.push(<line key={`u${d}`} x1={x} y1={y} x2={lerp(x, nx, k)} y2={lerp(y, up, k)} stroke={C.gold} strokeWidth={2.2} />);
       els.push(<line key={`d${d}`} x1={x} y1={y} x2={lerp(x, nx, k)} y2={lerp(y, dn, k)} stroke={C.steel} strokeWidth={1.2} strokeDasharray="4 6" opacity={0.7} />);
       els.push(<circle key={`p${d}`} cx={x} cy={y} r={5} fill={C.bone} />);

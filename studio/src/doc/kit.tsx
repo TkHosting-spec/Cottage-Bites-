@@ -41,8 +41,8 @@ export const Eyebrow: React.FC<{children: React.ReactNode; color?: string; o?: n
 );
 
 /** Masked line reveal for serif display type. */
-export const Reveal: React.FC<{t: number; at: number; children: React.ReactNode; size: number; color?: string; gold?: boolean; dur?: number; style?: React.CSSProperties; font?: string; weight?: number; tracking?: string}> = ({
-  t, at, children, size, color = C.bone, gold, dur = 1.1, style, font = F.serif, weight = 400, tracking = '0.02em',
+export const Reveal: React.FC<{t: number; at: number; children: React.ReactNode; size: number; color?: string; gold?: boolean; dur?: number; style?: React.CSSProperties; font?: string; weight?: number; tracking?: string; wrap?: boolean}> = ({
+  t, at, children, size, color = C.bone, gold, dur = 1.1, style, font = F.serif, weight = 400, tracking = '0.02em', wrap = false,
 }) => {
   const p = prog(t, at, at + dur, E.out);
   return (
@@ -57,7 +57,7 @@ export const Reveal: React.FC<{t: number; at: number; children: React.ReactNode;
           transform: `translateY(${(1 - p) * 105}%)`,
           opacity: clamp(p * 2),
           filter: p < 1 ? `blur(${(1 - p) * 5}px)` : undefined,
-          whiteSpace: 'nowrap',
+          whiteSpace: wrap ? 'normal' : 'nowrap',
           ...(gold ? {backgroundImage: GOLD, WebkitBackgroundClip: 'text', color: 'transparent'} : {color}),
         }}
       >

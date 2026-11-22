@@ -110,7 +110,7 @@ export const TwoLives: React.FC<ModProps> = ({lt, dur, p}) => {
   const reprise = p.mode === 'reprise';
   const years = 10;
   const draw = prog(lt, 0.6, reprise ? 4 : Math.min(dur - 2, 12), E.inOutSoft);
-  const W0 = 1500;
+  const W0 = 1300;
   const x0 = 210;
   const yMid = 560;
   // two paths: identical start, gentle divergence through many tiny decisions
@@ -166,15 +166,15 @@ export const TwoLives: React.FC<ModProps> = ({lt, dur, p}) => {
         <div style={{position: 'absolute', left: x0 - 40, top: yMid + 30, opacity: prog(lt, 0.6, 1.4)}}>
           <Eyebrow color={C.ash}>SAME AGE · SAME SALARY · SAME CITY</Eyebrow>
         </div>
-        <div style={{position: 'absolute', left: headA[0] + 20, top: headA[1] - 46, opacity: prog(lt, reprise ? 2 : 8, reprise ? 3 : 9.5)}}>
+        <div style={{position: 'absolute', left: headA[0] - 10, top: headA[1] - 52, transform: 'translateX(-100%)', opacity: prog(lt, reprise ? 2 : 8, reprise ? 3 : 9.5)}}>
           <Eyebrow color={C.gold}>SAVINGS · SKILLS · DIRECTION</Eyebrow>
         </div>
-        <div style={{position: 'absolute', left: headB[0] + 20, top: headB[1] + 16, opacity: prog(lt, reprise ? 2.4 : 10, reprise ? 3.4 : 11.5)}}>
+        <div style={{position: 'absolute', left: headB[0] - 10, top: headB[1] + 22, transform: 'translateX(-100%)', opacity: prog(lt, reprise ? 2.4 : 10, reprise ? 3.4 : 11.5)}}>
           <Eyebrow color={C.ash}>BUSY · STILL BEHIND</Eyebrow>
         </div>
       </Drift>
       {reprise && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 120, display: 'flex', justifyContent: 'center'}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 960, display: 'flex', justifyContent: 'center'}}>
           <Words t={lt} at={4.2} text="Thousands of ordinary decisions, made quietly, in the same direction." size={34} color={C.bone} width={1100} align="center" font={F.serif} />
         </div>
       )}
@@ -288,7 +288,7 @@ export const Architecture: React.FC<ModProps> = ({lt, dur, p}) => {
         (p.upper as string[]).map((lab, i) => {
           const q = P3(c, 360, i * 150 + 140, 180);
           return (
-            <div key={lab} style={{position: 'absolute', left: q.x + 30, top: q.y, transform: 'translateY(-50%)', opacity: clamp(up * 3 - i) }}>
+            <div key={lab} style={{position: 'absolute', left: Math.max(q.x + 60, 1330), top: q.y - 20, transform: 'translateY(-50%)', opacity: clamp(up * 3 - i) }}>
               <Eyebrow color={i === 2 ? C.gold : C.bone}>{lab}</Eyebrow>
             </div>
           );

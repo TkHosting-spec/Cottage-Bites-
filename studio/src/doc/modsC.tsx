@@ -94,8 +94,8 @@ export const Chart: React.FC<ModProps> = ({lt, dur, p}) => {
       }
       line((u) => clamp(0.08 + pts[Math.floor(u * 160)] * 0.9, 0, 1.05), draw, k === 6 ? C.gold : C.steel, k === 6 ? 2.4 : 1.2, `f${k}`);
     }
-    html.push(<div key="ft" style={{position: 'absolute', left: 1540, top: 320, width: 340}}><Reveal t={lt} at={1.2} size={48}>An illustration,</Reveal><Reveal t={lt} at={1.7} size={48}>{G('not a promise.')}</Reveal></div>);
-    html.push(<div key="fn" style={{position: 'absolute', left: 1540, top: 520, width: 330, display: 'flex', flexDirection: 'column', gap: 14}}>{['RETURNS VARY', 'CAN BE NEGATIVE', 'FEES REDUCE THEM', 'INFLATION ERODES THEM'].map((t, i) => <div key={t} style={{opacity: prog(lt, 2.4 + i * 0.5, 3 + i * 0.5)}}><Eyebrow color={C.ash}>{t}</Eyebrow></div>)}</div>);
+    html.push(<div key="ft" style={{position: 'absolute', left: 1535, top: 320, width: 340}}><Reveal t={lt} at={1.2} size={40}>An illustration,</Reveal><Reveal t={lt} at={1.7} size={40}>{G('not a promise.')}</Reveal></div>);
+    html.push(<div key="fn" style={{position: 'absolute', left: 1535, top: 520, width: 330, display: 'flex', flexDirection: 'column', gap: 14}}>{['RETURNS VARY', 'CAN BE NEGATIVE', 'FEES REDUCE THEM', 'INFLATION ERODES THEM'].map((t, i) => <div key={t} style={{opacity: prog(lt, 2.4 + i * 0.5, 3 + i * 0.5)}}><Eyebrow color={C.ash} style={{fontSize: 13, letterSpacing: '0.3em'}}>{t}</Eyebrow></div>)}</div>);
   }
 
   if (kind === 'discount') {
@@ -168,7 +168,7 @@ export const Bars: React.FC<ModProps> = ({lt, dur, p}) => {
   if (v === 'default') {
     bar('a', 520, 'OPT-IN ENROLMENT', 0.37, '37%', C.steel, 0.8);
     bar('b', 860, 'AUTOMATIC ENROLMENT', 0.86, '86%', C.gold, 2.6);
-    html.push(<div key="t" style={{position: 'absolute', left: 1200, top: 360, width: 600}}><Reveal t={lt} at={4} size={52}>The people had not changed.</Reveal><Reveal t={lt} at={5} size={52}>The {G('default')} had.</Reveal></div>);
+    html.push(<div key="t" style={{position: 'absolute', left: 1180, top: 360, width: 660}}><Reveal t={lt} at={4} size={44}>The people had not changed.</Reveal><Reveal t={lt} at={5} size={44}>The {G('default')} had.</Reveal></div>);
     html.push(<div key="s" style={{position: 'absolute', left: 120, top: 120}}><Eyebrow color={C.goldMid}>401(K) PARTICIPATION, NEW EMPLOYEES · MADRIAN & SHEA (2001)</Eyebrow></div>);
   }
   if (v === 'barber') {
@@ -406,7 +406,9 @@ export const Loop: React.FC<ModProps> = ({lt, dur, p}) => {
         const a = (i / labels.length) * Math.PI * 2 - Math.PI / 2;
         const x = cx + (R + 90) * Math.cos(a);
         const y = cy + (R + 60) * Math.sin(a);
-        return <div key={l} style={{position: 'absolute', left: x, top: y, transform: 'translate(-50%,-50%)', opacity: prog(lt, 0.8 + i * 0.5, 1.4 + i * 0.5)}}><Eyebrow color={i === labels.length - 1 ? C.gold : C.bone}>{l}</Eyebrow></div>;
+        const side = Math.cos(a) > 0.3 ? 'l' : Math.cos(a) < -0.3 ? 'r' : 'c';
+        const lx = side === 'c' ? x : cx + (R + 34) * Math.cos(a);
+        return <div key={l} style={{position: 'absolute', left: lx, top: y, transform: side === 'l' ? 'translate(0,-50%)' : side === 'r' ? 'translate(-100%,-50%)' : 'translate(-50%,-50%)', opacity: prog(lt, 0.8 + i * 0.5, 1.4 + i * 0.5)}}><Eyebrow color={i === labels.length - 1 ? C.gold : C.bone}>{l}</Eyebrow></div>;
       })}
       <div style={{position: 'absolute', left: cx, top: cy, transform: 'translate(-50%,-50%)', textAlign: 'center', opacity: prog(lt, 2.8, 3.8)}}>
         <div style={{fontFamily: F.serif, fontSize: 30, color: C.bone, whiteSpace: 'nowrap'}}>{p.center}</div>
@@ -463,7 +465,7 @@ export const Fog: React.FC<ModProps> = ({lt, dur}) => {
       const x = 240 + i * 66;
       const y = 200 + j * 66;
       const d = Math.hypot(x - px, y - 540);
-      const known = clamp(1 - (d - 140) / 160);
+      const known = Math.max(clamp(1 - (d - 240) / 200), x < px - 40 ? 0.55 : 0);
       const isRisk = random(`fg${i}-${j}`) < 0.12;
       cells.push(<rect key={`${i}-${j}`} x={x} y={y} width={56} height={56} fill={known > 0.3 && isRisk ? '#3A2E1E' : '#1C1C1E'} stroke={known > 0.3 ? (isRisk ? C.goldMid : C.steel) : '#222'} strokeWidth={1} opacity={0.25 + 0.75 * known} />);
     }
