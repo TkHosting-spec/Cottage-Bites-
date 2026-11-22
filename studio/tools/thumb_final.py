@@ -21,8 +21,9 @@ CREAM = (250, 242, 224)
 
 # ---------------------------------------------------------------- text, in base-image pixels (2816x1584)
 # erase: boxes whose cream text is removed. Each text item: lines, font, cap height, anchor, alignment, tracking (em), x-scale.
-ERASE = [(370, 495, 800, 610), (2030, 455, 2400, 512), (400, 1228, 2400, 1336), (860, 1368, 1960, 1430)]
+ERASE = [(1050, 100, 1750, 240), (370, 495, 800, 610), (2030, 455, 2400, 512), (400, 1228, 2400, 1336), (860, 1368, 1960, 1430)]
 TEXT = [
+    dict(lines=["MINDSET"], font="spectral-700", cap=99, x=1400, y=121, lead=0, align="center", track=0.02),
     dict(lines=["THE INVISIBLE", "FOUNDATION"], font="spectral-500", cap=33, x=381, y=508, lead=56, align="left", track=0.06),
     dict(lines=["HABITS COMPOUND"], font="spectral-500", cap=29, x=2379, y=469, lead=0, align="right", track=0.06),
     dict(lines=["THE PSYCHOLOGY OF WEALTH"], font="spectral-700", cap=78, x=1399, y=1242, lead=0, align="center", track=0.0, xscale=0.9),
