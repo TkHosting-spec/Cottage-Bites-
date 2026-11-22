@@ -645,419 +645,420 @@ available, and a willingness to update that
 judgement when the evidence changes.
 
 133
-00:10:43,700 --> 00:10:49,390
+00:10:43,700 --> 00:10:49,305
 And there is one final trap. Because we see
 outcomes rather than the alternatives,
 
 134
-00:10:49,440 --> 00:10:52,890
+00:10:49,355 --> 00:10:52,753
 we tend to judge decisions by
 how they turned out.
 
 135
-00:10:52,940 --> 00:10:58,630
+00:10:52,803 --> 00:10:58,409
 Psychologists call this outcome bias. A
 sensible decision can produce a bad result
 
 136
-00:10:58,680 --> 00:11:03,250
+00:10:58,459 --> 00:11:02,960
 through bad luck, and a reckless one
 can be rewarded by good luck.
 
 137
-00:11:03,300 --> 00:11:06,050
-Judging the process teaches better ones.
+00:11:03,010 --> 00:11:07,650
+Judging the process, rather than the
+result, teaches better lessons.
 
 138
-00:11:06,550 --> 00:11:09,998
+00:11:08,150 --> 00:11:11,598
 Even the best decision,
 though, is only a plan.
 
 139
-00:11:10,048 --> 00:11:12,900
+00:11:11,648 --> 00:11:14,500
 Its value depends on what happens next.
 
 140
-00:11:19,400 --> 00:11:25,575
+00:11:21,000 --> 00:11:27,175
 Ideas are abundant. What is rare is the
 ability to turn an idea into something that
 
 141
-00:11:25,625 --> 00:11:28,950
+00:11:27,225 --> 00:11:30,550
 works, and that ability is
 built from skills.
 
 142
-00:11:29,450 --> 00:11:35,280
+00:11:31,050 --> 00:11:36,902
 Skills compound in a similar way to money.
 Each one makes the next easier to learn,
 
 143
-00:11:35,330 --> 00:11:40,098
+00:11:36,952 --> 00:11:41,738
 and combinations can be worth more than
 any single skill on its own.
 
 144
-00:11:40,148 --> 00:11:45,483
+00:11:41,788 --> 00:11:47,071
 Someone who understands a technical field
-and can explain it clearly, offers
+and can explain it clearly offers
 
 145
-00:11:45,533 --> 00:11:48,600
+00:11:47,121 --> 00:11:50,200
 something that is genuinely
 hard to replace.
 
 146
-00:11:49,100 --> 00:11:54,009
+00:11:50,700 --> 00:11:55,609
 Popular culture often reduces mastery to a
 number, most famously ten thousand hours.
 
 147
-00:11:54,059 --> 00:11:58,909
+00:11:55,659 --> 00:12:00,509
 The research is more nuanced. Practice
 matters, especially deliberate practice with
 
 148
-00:11:58,959 --> 00:12:03,691
+00:12:00,559 --> 00:12:05,291
 clear feedback, but a large meta-analysis in
 two thousand and fourteen found that
 
 149
-00:12:03,741 --> 00:12:08,650
+00:12:05,341 --> 00:12:10,250
 practice explained only a minority of the
 differences in performance between people.
 
 150
-00:12:09,150 --> 00:12:13,750
+00:12:10,750 --> 00:12:15,350
 What reliably helps is applying knowledge
 rather than merely collecting it.
 
 151
-00:12:13,800 --> 00:12:18,028
+00:12:15,400 --> 00:12:19,628
 Reading about negotiation is useful.
 Negotiating is how you learn it.
 
 152
-00:12:18,078 --> 00:12:21,500
+00:12:19,678 --> 00:12:23,100
 Each attempt produces feedback
 that no book can provide.
 
 153
-00:12:22,000 --> 00:12:26,459
+00:12:23,600 --> 00:12:28,059
 In many cases, income reflects value
 created for other people.
 
 154
-00:12:26,509 --> 00:12:31,986
+00:12:28,109 --> 00:12:33,586
 The question of how to earn more becomes
 more practical when it is reframed.
 
 155
-00:12:32,036 --> 00:12:37,950
+00:12:33,636 --> 00:12:39,550
 What could I do that others would genuinely
 value, and how could I become reliably
 
 156
-00:12:38,000 --> 00:12:38,750
+00:12:39,600 --> 00:12:40,350
 good at it?
 
 157
-00:12:39,250 --> 00:12:44,243
+00:12:40,850 --> 00:12:45,843
 Follow-through is where most plans fail. The
 psychologists Peter Gollwitzer and
 
 158
-00:12:44,293 --> 00:12:49,285
+00:12:45,893 --> 00:12:50,885
 Paschal Sheeran reviewed nearly a hundred
 studies of implementation intentions:
 
 159
-00:12:49,335 --> 00:12:54,391
+00:12:50,935 --> 00:12:55,991
 simple if-then plans, such as if it is Monday
 at seven, then I will spend thirty
 
 160
-00:12:54,441 --> 00:12:59,562
+00:12:56,041 --> 00:13:01,162
 minutes on my course. Across those studies,
 deciding in advance when and where to
 
 161
-00:12:59,612 --> 00:13:03,200
+00:13:01,212 --> 00:13:04,800
 act made people noticeably more
 likely to follow through.
 
 162
-00:13:03,700 --> 00:13:08,818
+00:13:05,300 --> 00:13:10,418
 Knowledge becomes valuable when it becomes
 action, and action becomes valuable when
 
 163
-00:13:08,868 --> 00:13:13,550
+00:13:10,468 --> 00:13:15,150
 it becomes consistent. But consistency will
 be tested, because on this path,
 
 164
-00:13:13,600 --> 00:13:16,850
+00:13:15,200 --> 00:13:18,450
 setbacks are not a possibility.
 They are a certainty.
 
 165
-00:13:23,350 --> 00:13:29,489
+00:13:24,950 --> 00:13:31,089
 There is a popular habit of romanticising
 failure, as if every setback were a hidden
 
 166
-00:13:29,539 --> 00:13:33,321
+00:13:31,139 --> 00:13:34,921
 gift. It is not. Setbacks can
 be painful and costly.
 
 167
-00:13:33,371 --> 00:13:39,437
+00:13:34,971 --> 00:13:41,037
 The question is not whether failure is good,
 but what we do with the information it
 
 168
-00:13:39,487 --> 00:13:40,100
+00:13:41,087 --> 00:13:41,700
 contains.
 
 169
-00:13:40,600 --> 00:13:43,943
+00:13:42,200 --> 00:13:45,543
 How we explain a setback
 influences what we do next.
 
 170
-00:13:43,993 --> 00:13:49,164
+00:13:45,593 --> 00:13:50,764
 Research on explanatory style, associated
 with the psychologist Martin Seligman,
 
 171
-00:13:49,214 --> 00:13:54,580
+00:13:50,814 --> 00:13:56,180
 suggests that people who see setbacks as
 permanent, pervasive and entirely personal
 
 172
-00:13:54,630 --> 00:13:59,997
+00:13:56,230 --> 00:14:01,597
 are more likely to give up, while those who
 see them as specific and changeable are
 
 173
-00:14:00,047 --> 00:14:02,150
+00:14:01,647 --> 00:14:03,750
 more likely to persist and adapt.
 
 174
-00:14:02,650 --> 00:14:06,785
+00:14:04,250 --> 00:14:08,385
 That does not mean pretending a
 mistake was not a mistake.
 
 175
-00:14:06,835 --> 00:14:11,042
+00:14:08,435 --> 00:14:12,642
 It means separating useful
 questions from destructive ones.
 
 176
-00:14:11,092 --> 00:14:17,104
+00:14:12,692 --> 00:14:18,704
 Not, why does this always happen to me? But,
 what did I control, what did I not, and
 
 177
-00:14:17,154 --> 00:14:20,999
+00:14:18,754 --> 00:14:22,600
 what would I do differently with
 the same information?
 
 178
-00:14:21,500 --> 00:14:26,423
+00:14:23,100 --> 00:14:28,023
 Comparison can make this harder. We measure
 our progress against other people's
 
 179
-00:14:26,473 --> 00:14:30,075
+00:14:28,073 --> 00:14:31,675
 highlights: a colleague's
 promotion, a friend's new house.
 
 180
-00:14:30,125 --> 00:14:35,363
+00:14:31,725 --> 00:14:36,963
 Research suggests that how satisfied people
 feel with their income depends partly on
 
 181
-00:14:35,413 --> 00:14:40,651
+00:14:37,013 --> 00:14:42,251
 how it compares with those around them.
 Comparison can motivate, but when it becomes
 
 182
-00:14:40,701 --> 00:14:45,624
+00:14:42,301 --> 00:14:47,224
 a constant measure of worth, it distorts
 judgement, and fuels decisions made to
 
 183
-00:14:45,674 --> 00:14:47,450
+00:14:47,274 --> 00:14:49,050
 impress rather than to build.
 
 184
-00:14:47,950 --> 00:14:51,444
-Sometimes it signals that a
-strategy is not working.
+00:14:49,550 --> 00:14:53,523
+Frustration sometimes signals that
+a strategy is not working.
 
 185
-00:14:51,494 --> 00:14:57,100
+00:14:53,573 --> 00:14:58,997
 The most resilient people are rarely those who
 stubbornly repeat the same approach.
 
 186
-00:14:57,150 --> 00:15:02,416
+00:14:59,047 --> 00:15:04,141
 They keep the goal, but are willing to
 change the route: a different market, a
 
 187
-00:15:02,466 --> 00:15:06,300
+00:15:04,191 --> 00:15:07,900
 different skill, a slower
 timeline, a smaller first step.
 
 188
-00:15:06,800 --> 00:15:11,390
+00:15:08,400 --> 00:15:12,990
 Adjusting a strategy is not the
 same as abandoning a goal.
 
 189
-00:15:11,440 --> 00:15:17,710
+00:15:13,040 --> 00:15:19,310
 And over time, the way we respond to
 setbacks becomes part of who we are, which
 
 190
-00:15:17,760 --> 00:15:19,950
+00:15:19,360 --> 00:15:21,550
 brings us to the final idea.
 
 191
-00:15:26,450 --> 00:15:31,405
+00:15:28,050 --> 00:15:33,005
 Most financial lives are not shaped by
 a single dramatic decision.
 
 192
-00:15:31,455 --> 00:15:37,244
+00:15:33,055 --> 00:15:38,844
 They are shaped by patterns: what we do
 with a pay rise, how we respond to an
 
 193
-00:15:37,294 --> 00:15:42,400
+00:15:38,894 --> 00:15:44,000
 unexpected bill, how often we look
 honestly at where our money goes.
 
 194
-00:15:42,900 --> 00:15:48,483
+00:15:44,500 --> 00:15:50,083
 Habits form gradually. A study led by
 Phillippa Lally at University College London
 
 195
-00:15:48,533 --> 00:15:54,116
+00:15:50,133 --> 00:15:55,716
 followed people building new daily habits, and
 found it took a median of sixty-six
 
 196
-00:15:54,166 --> 00:15:59,681
+00:15:55,766 --> 00:16:01,281
 days for a behaviour to become automatic,
 with a range from eighteen days to more
 
 197
-00:15:59,731 --> 00:16:05,314
+00:16:01,331 --> 00:16:06,914
 than eight months. The popular idea that a
 habit forms in twenty-one days does not
 
 198
-00:16:05,364 --> 00:16:07,650
+00:16:06,964 --> 00:16:09,250
 survive contact with the evidence.
 
 199
-00:16:08,150 --> 00:16:12,192
+00:16:09,750 --> 00:16:13,792
 As behaviours repeat, they begin to
 shape how we see ourselves.
 
 200
-00:16:12,242 --> 00:16:17,454
+00:16:13,842 --> 00:16:19,054
 Someone who reviews their finances every
 month starts to think of themselves as a
 
 201
-00:16:17,504 --> 00:16:22,585
+00:16:19,104 --> 00:16:24,185
 person who pays attention. Identity and
 behaviour reinforce each other, in both
 
 202
-00:16:22,635 --> 00:16:23,300
+00:16:24,235 --> 00:16:24,900
 directions.
 
 203
-00:16:23,800 --> 00:16:29,190
+00:16:25,400 --> 00:16:30,790
 Personal accountability sits at the centre of
 this, but it needs to be understood
 
 204
-00:16:29,240 --> 00:16:34,631
+00:16:30,840 --> 00:16:36,231
 carefully. It does not mean blaming yourself
 for everything outside your control.
 
 205
-00:16:34,681 --> 00:16:40,138
+00:16:36,281 --> 00:16:41,738
 It means taking ownership of the part you can
 influence: your choices, and how you
 
 206
-00:16:40,188 --> 00:16:41,750
+00:16:41,788 --> 00:16:43,350
 respond to what happens.
 
 207
-00:16:42,250 --> 00:16:46,610
+00:16:43,850 --> 00:16:48,210
 And continuous learning keeps that
 identity from hardening.
 
 208
-00:16:46,660 --> 00:16:52,141
+00:16:48,260 --> 00:16:53,741
 The skills that paid well a decade ago may
 not pay well a decade from now.
 
 209
-00:16:52,191 --> 00:16:55,729
+00:16:53,791 --> 00:16:57,329
 Financial awareness is not a
 test you pass once.
 
 210
-00:16:55,779 --> 00:16:57,000
+00:16:57,379 --> 00:16:58,600
 It is a practice.
 
 211
-00:16:57,500 --> 00:17:03,595
+00:16:59,100 --> 00:17:05,195
 So where does this leave us? Wealth is shaped
 by circumstances we did not choose,
 
 212
-00:17:03,645 --> 00:17:09,588
+00:17:05,245 --> 00:17:11,188
 and by luck we cannot control. But it is
 also shaped by beliefs we can examine,
 
 213
-00:17:09,638 --> 00:17:15,050
+00:17:11,238 --> 00:17:16,650
 decisions we can improve, skills we can
 build, and habits we can repeat.
 
 214
-00:17:15,550 --> 00:17:19,433
+00:17:17,150 --> 00:17:21,033
 Return, for a moment, to the two
 people from the beginning.
 
 215
-00:17:19,483 --> 00:17:23,633
+00:17:21,083 --> 00:17:25,233
 The difference between them was
 never one moment of brilliance.
 
 216
-00:17:23,683 --> 00:17:28,700
+00:17:25,283 --> 00:17:30,300
 It was thousands of ordinary decisions,
 made quietly, in the same direction.
 
 217
-00:17:29,200 --> 00:17:35,784
+00:17:30,800 --> 00:17:37,384
 None of us controls where we begin. But each
 of us has some influence over what we
 
 218
-00:17:35,834 --> 00:17:36,350
+00:17:37,434 --> 00:17:37,950
 repeat.

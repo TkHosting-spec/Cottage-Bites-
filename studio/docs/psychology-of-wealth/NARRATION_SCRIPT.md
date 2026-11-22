@@ -1,7 +1,7 @@
 # THE PSYCHOLOGY OF WEALTH
 *How Your Thinking Shapes Your Financial Future*
 
-Final narration script. British English. 2434 words, timed at 150 wpm, 17 min 54 s picture lock. Every factual claim is referenced in SOURCES.md.
+Final narration script. British English. 2438 words, timed at 150 wpm, 17 min 54 s picture lock. Every factual claim is referenced in SOURCES.md.
 
 ## Cold open
 
@@ -81,7 +81,7 @@ Independent thinking matters too, but it is often misunderstood. Research by Bra
 
 Most important decisions are made with incomplete information. The aim is not certainty, but a reasonable judgement based on the evidence available, and a willingness to update that judgement when the evidence changes.
 
-And there is one final trap. Because we see outcomes rather than the alternatives, we tend to judge decisions by how they turned out. Psychologists call this outcome bias. A sensible decision can produce a bad result through bad luck, and a reckless one can be rewarded by good luck. Judging the process teaches better ones.
+And there is one final trap. Because we see outcomes rather than the alternatives, we tend to judge decisions by how they turned out. Psychologists call this outcome bias. A sensible decision can produce a bad result through bad luck, and a reckless one can be rewarded by good luck. Judging the process, rather than the result, teaches better lessons.
 
 Even the best decision, though, is only a plan. Its value depends on what happens next.
 
@@ -89,7 +89,7 @@ Even the best decision, though, is only a plan. Its value depends on what happen
 
 Ideas are abundant. What is rare is the ability to turn an idea into something that works, and that ability is built from skills.
 
-Skills compound in a similar way to money. Each one makes the next easier to learn, and combinations can be worth more than any single skill on its own. Someone who understands a technical field and can explain it clearly, offers something that is genuinely hard to replace.
+Skills compound in a similar way to money. Each one makes the next easier to learn, and combinations can be worth more than any single skill on its own. Someone who understands a technical field and can explain it clearly offers something that is genuinely hard to replace.
 
 Popular culture often reduces mastery to a number, most famously ten thousand hours. The research is more nuanced. Practice matters, especially deliberate practice with clear feedback, but a large meta-analysis in two thousand and fourteen found that practice explained only a minority of the differences in performance between people.
 
@@ -111,7 +111,7 @@ That does not mean pretending a mistake was not a mistake. It means separating u
 
 Comparison can make this harder. We measure our progress against other people's highlights: a colleague's promotion, a friend's new house. Research suggests that how satisfied people feel with their income depends partly on how it compares with those around them. Comparison can motivate, but when it becomes a constant measure of worth, it distorts judgement, and fuels decisions made to impress rather than to build.
 
-Sometimes it signals that a strategy is not working. The most resilient people are rarely those who stubbornly repeat the same approach. They keep the goal, but are willing to change the route: a different market, a different skill, a slower timeline, a smaller first step.
+Frustration sometimes signals that a strategy is not working. The most resilient people are rarely those who stubbornly repeat the same approach. They keep the goal, but are willing to change the route: a different market, a different skill, a slower timeline, a smaller first step.
 
 Adjusting a strategy is not the same as abandoning a goal. And over time, the way we respond to setbacks becomes part of who we are, which brings us to the final idea.
 

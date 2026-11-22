@@ -140,100 +140,100 @@ Independent thinking matters too, but it is often misunderstood. Research by Bra
 
 Most important decisions are made with incomplete information. The aim is not certainty, but a reasonable judgement based on the evidence available, and a willingness to update that judgement when the evidence changes.
 
-**P5f**  IN 00:10:43,70  ·  OUT 00:11:06,10  ·  56 words
+**P5f**  IN 00:10:43,70  ·  OUT 00:11:07,70  ·  60 words
 
-And there is one final trap. Because we see outcomes rather than the alternatives, we tend to judge decisions by how they turned out. Psychologists call this outcome bias. A sensible decision can produce a bad result through bad luck, and a reckless one can be rewarded by good luck. Judging the process teaches better ones.
+And there is one final trap. Because we see outcomes rather than the alternatives, we tend to judge decisions by how they turned out. Psychologists call this outcome bias. A sensible decision can produce a bad result through bad luck, and a reckless one can be rewarded by good luck. Judging the process, rather than the result, teaches better lessons.
 
-**P5g**  IN 00:11:06,55  ·  OUT 00:11:12,95  ·  16 words
+**P5g**  IN 00:11:08,15  ·  OUT 00:11:14,55  ·  16 words
 
 Even the best decision, though, is only a plan. Its value depends on what happens next.
 
-## Chapter VI — The Value of Skills and Execution  (00:11:14)
+## Chapter VI — The Value of Skills and Execution  (00:11:15)
 
-**P6a**  IN 00:11:19,40  ·  OUT 00:11:29,00  ·  24 words
+**P6a**  IN 00:11:21,00  ·  OUT 00:11:30,60  ·  24 words
 
 Ideas are abundant. What is rare is the ability to turn an idea into something that works, and that ability is built from skills.
 
-**P6b**  IN 00:11:29,45  ·  OUT 00:11:48,65  ·  48 words
+**P6b**  IN 00:11:31,05  ·  OUT 00:11:50,25  ·  48 words
 
-Skills compound in a similar way to money. Each one makes the next easier to learn, and combinations can be worth more than any single skill on its own. Someone who understands a technical field and can explain it clearly, offers something that is genuinely hard to replace.
+Skills compound in a similar way to money. Each one makes the next easier to learn, and combinations can be worth more than any single skill on its own. Someone who understands a technical field and can explain it clearly offers something that is genuinely hard to replace.
 
-**P6c**  IN 00:11:49,10  ·  OUT 00:12:08,70  ·  49 words
+**P6c**  IN 00:11:50,70  ·  OUT 00:12:10,30  ·  49 words
 
 Popular culture often reduces mastery to a number, most famously ten thousand hours. The research is more nuanced. Practice matters, especially deliberate practice with clear feedback, but a large meta-analysis in two thousand and fourteen found that practice explained only a minority of the differences in performance between people.
 
-**P6d**  IN 00:12:09,15  ·  OUT 00:12:21,55  ·  31 words
+**P6d**  IN 00:12:10,75  ·  OUT 00:12:23,15  ·  31 words
 
 What reliably helps is applying knowledge rather than merely collecting it. Reading about negotiation is useful. Negotiating is how you learn it. Each attempt produces feedback that no book can provide.
 
-**P6e**  IN 00:12:22,00  ·  OUT 00:12:38,80  ·  42 words
+**P6e**  IN 00:12:23,60  ·  OUT 00:12:40,40  ·  42 words
 
 In many cases, income reflects value created for other people. The question of how to earn more becomes more practical when it is reframed. What could I do that others would genuinely value, and how could I become reliably good at it?
 
-**P6f**  IN 00:12:39,25  ·  OUT 00:13:03,25  ·  60 words
+**P6f**  IN 00:12:40,85  ·  OUT 00:13:04,85  ·  60 words
 
 Follow-through is where most plans fail. The psychologists Peter Gollwitzer and Paschal Sheeran reviewed nearly a hundred studies of implementation intentions: simple if-then plans, such as if it is Monday at seven, then I will spend thirty minutes on my course. Across those studies, deciding in advance when and where to act made people noticeably more likely to follow through.
 
-**P6g**  IN 00:13:03,70  ·  OUT 00:13:16,90  ·  33 words
+**P6g**  IN 00:13:05,30  ·  OUT 00:13:18,50  ·  33 words
 
 Knowledge becomes valuable when it becomes action, and action becomes valuable when it becomes consistent. But consistency will be tested, because on this path, setbacks are not a possibility. They are a certainty.
 
-## Chapter VII — The Psychology of Setbacks  (00:13:18)
+## Chapter VII — The Psychology of Setbacks  (00:13:19)
 
-**P7a**  IN 00:13:23,35  ·  OUT 00:13:40,15  ·  42 words
+**P7a**  IN 00:13:24,95  ·  OUT 00:13:41,75  ·  42 words
 
 There is a popular habit of romanticising failure, as if every setback were a hidden gift. It is not. Setbacks can be painful and costly. The question is not whether failure is good, but what we do with the information it contains.
 
-**P7b**  IN 00:13:40,60  ·  OUT 00:14:02,20  ·  54 words
+**P7b**  IN 00:13:42,20  ·  OUT 00:14:03,80  ·  54 words
 
 How we explain a setback influences what we do next. Research on explanatory style, associated with the psychologist Martin Seligman, suggests that people who see setbacks as permanent, pervasive and entirely personal are more likely to give up, while those who see them as specific and changeable are more likely to persist and adapt.
 
-**P7c**  IN 00:14:02,65  ·  OUT 00:14:21,05  ·  46 words
+**P7c**  IN 00:14:04,25  ·  OUT 00:14:22,65  ·  46 words
 
 That does not mean pretending a mistake was not a mistake. It means separating useful questions from destructive ones. Not, why does this always happen to me? But, what did I control, what did I not, and what would I do differently with the same information?
 
-**P7d**  IN 00:14:21,50  ·  OUT 00:14:47,50  ·  65 words
+**P7d**  IN 00:14:23,10  ·  OUT 00:14:49,10  ·  65 words
 
 Comparison can make this harder. We measure our progress against other people's highlights: a colleague's promotion, a friend's new house. Research suggests that how satisfied people feel with their income depends partly on how it compares with those around them. Comparison can motivate, but when it becomes a constant measure of worth, it distorts judgement, and fuels decisions made to impress rather than to build.
 
-**P7e**  IN 00:14:47,95  ·  OUT 00:15:06,35  ·  46 words
+**P7e**  IN 00:14:49,55  ·  OUT 00:15:07,95  ·  46 words
 
-Sometimes it signals that a strategy is not working. The most resilient people are rarely those who stubbornly repeat the same approach. They keep the goal, but are willing to change the route: a different market, a different skill, a slower timeline, a smaller first step.
+Frustration sometimes signals that a strategy is not working. The most resilient people are rarely those who stubbornly repeat the same approach. They keep the goal, but are willing to change the route: a different market, a different skill, a slower timeline, a smaller first step.
 
-**P7f**  IN 00:15:06,80  ·  OUT 00:15:20,00  ·  33 words
+**P7f**  IN 00:15:08,40  ·  OUT 00:15:21,60  ·  33 words
 
 Adjusting a strategy is not the same as abandoning a goal. And over time, the way we respond to setbacks becomes part of who we are, which brings us to the final idea.
 
-## Chapter VIII — Building Your Financial Identity  (00:15:21)
+## Chapter VIII — Building Your Financial Identity  (00:15:22)
 
-**P8a**  IN 00:15:26,45  ·  OUT 00:15:42,45  ·  40 words
+**P8a**  IN 00:15:28,05  ·  OUT 00:15:44,05  ·  40 words
 
 Most financial lives are not shaped by a single dramatic decision. They are shaped by patterns: what we do with a pay rise, how we respond to an unexpected bill, how often we look honestly at where our money goes.
 
-**P8b**  IN 00:15:42,90  ·  OUT 00:16:07,70  ·  62 words
+**P8b**  IN 00:15:44,50  ·  OUT 00:16:09,30  ·  62 words
 
 Habits form gradually. A study led by Phillippa Lally at University College London followed people building new daily habits, and found it took a median of sixty-six days for a behaviour to become automatic, with a range from eighteen days to more than eight months. The popular idea that a habit forms in twenty-one days does not survive contact with the evidence.
 
-**P8c**  IN 00:16:08,15  ·  OUT 00:16:23,35  ·  38 words
+**P8c**  IN 00:16:09,75  ·  OUT 00:16:24,95  ·  38 words
 
 As behaviours repeat, they begin to shape how we see ourselves. Someone who reviews their finances every month starts to think of themselves as a person who pays attention. Identity and behaviour reinforce each other, in both directions.
 
-**P8d**  IN 00:16:23,80  ·  OUT 00:16:41,80  ·  45 words
+**P8d**  IN 00:16:25,40  ·  OUT 00:16:43,40  ·  45 words
 
 Personal accountability sits at the centre of this, but it needs to be understood carefully. It does not mean blaming yourself for everything outside your control. It means taking ownership of the part you can influence: your choices, and how you respond to what happens.
 
-**P8e**  IN 00:16:42,25  ·  OUT 00:16:57,05  ·  37 words
+**P8e**  IN 00:16:43,85  ·  OUT 00:16:58,65  ·  37 words
 
 And continuous learning keeps that identity from hardening. The skills that paid well a decade ago may not pay well a decade from now. Financial awareness is not a test you pass once. It is a practice.
 
-**P8f**  IN 00:16:57,50  ·  OUT 00:17:15,10  ·  44 words
+**P8f**  IN 00:16:59,10  ·  OUT 00:17:16,70  ·  44 words
 
 So where does this leave us? Wealth is shaped by circumstances we did not choose, and by luck we cannot control. But it is also shaped by beliefs we can examine, decisions we can improve, skills we can build, and habits we can repeat.
 
-**P8g**  IN 00:17:15,55  ·  OUT 00:17:28,75  ·  33 words
+**P8g**  IN 00:17:17,15  ·  OUT 00:17:30,35  ·  33 words
 
 Return, for a moment, to the two people from the beginning. The difference between them was never one moment of brilliance. It was thousands of ordinary decisions, made quietly, in the same direction.
 
-**P8h**  IN 00:17:29,20  ·  OUT 00:17:36,40  ·  18 words
+**P8h**  IN 00:17:30,80  ·  OUT 00:17:38,00  ·  18 words
 
 None of us controls where we begin. But each of us has some influence over what we repeat.
