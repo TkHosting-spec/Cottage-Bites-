@@ -6,7 +6,7 @@ const {chromium} = require('playwright'); const path = require('path'); const fs
   const img = 'data:image/png;base64,' + fs.readFileSync(src).toString('base64');
   const html = `<!doctype html><html><head><style>@font-face{font-family:'Outfit';src:url('file://${fonts}/Outfit_500Medium.ttf');font-weight:500}
   html,body{margin:0;width:2560px;height:1440px;overflow:hidden}.bg{position:absolute;inset:0;background:url('${img}')}
-  .n{position:absolute;left:${nx}px;top:720px;transform:translateY(-50%);font-family:'Outfit';font-weight:500;font-size:84px;letter-spacing:.12em;line-height:1;color:#D9E3F2;white-space:nowrap}
+  .n{position:absolute;left:${nx}px;top:720px;transform:translateY(-50%);font-family:'Outfit';font-weight:500;font-size:84px;letter-spacing:.12em;line-height:1;white-space:nowrap;background:linear-gradient(180deg,#FFFFFF 0%,#E4EBF6 40%,#B9C5D8 70%,#9AA8BE 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(0,0,0,.6))}
   </style></head><body><div class="bg"></div><div class="n" id="n">MILLIONAIRE HABITS OS</div></body></html>`;
   const tmp = out + '.html'; fs.writeFileSync(tmp, html);
   const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 2560, height: 1440}});
