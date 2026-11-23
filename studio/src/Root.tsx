@@ -78,6 +78,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="V3Summit" component={IdentityV3} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{kind: 'c5-summit' as const}} />
     {/* Cinematic Video 01 — The Invisible Ledger (Millionaire Mindset), 30 fps */}
     <Composition id="InvisibleLedger" component={Ledger} durationInFrames={70 * 30} fps={30} width={1080} height={1920} />
+    <Composition id="InvisibleLedger120" component={Ledger} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
     <Composition id="InvisibleLedger60" component={Ledger} durationInFrames={70 * 60} fps={60} width={1080} height={1920} />
     <Composition id="InvisibleLedgerSilent" component={Ledger} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     {/* Documentary — The Psychology of Wealth: 4K UHD, native 120 fps master + 720p/30 review cut of the identical timeline */}
