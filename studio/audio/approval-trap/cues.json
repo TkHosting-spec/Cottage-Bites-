@@ -1,0 +1,158 @@
+{
+ "integrated_lufs": -14.04,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 0.2,
+   "label": "YOU appears"
+  },
+  {
+   "t": 0.8,
+   "label": "TITLE"
+  },
+  {
+   "t": 3.3,
+   "label": "others appear"
+  },
+  {
+   "t": 8.84,
+   "label": "whip"
+  },
+  {
+   "t": 12.5,
+   "label": "flip1"
+  },
+  {
+   "t": 13.2,
+   "label": "flip2"
+  },
+  {
+   "t": 13.9,
+   "label": "flip3"
+  },
+  {
+   "t": 15.2,
+   "label": "q1"
+  },
+  {
+   "t": 15.8,
+   "label": "q2"
+  },
+  {
+   "t": 16.4,
+   "label": "q3"
+  },
+  {
+   "t": 17.8,
+   "label": "slice hidden"
+  },
+  {
+   "t": 18.4,
+   "label": "slice hidden"
+  },
+  {
+   "t": 19.0,
+   "label": "slice hidden"
+  },
+  {
+   "t": 19.6,
+   "label": "slice hidden"
+  },
+  {
+   "t": 19.84,
+   "label": "whip"
+  },
+  {
+   "t": 20.3,
+   "label": "likes"
+  },
+  {
+   "t": 25.3,
+   "label": "string attaches"
+  },
+  {
+   "t": 25.4,
+   "label": "control drains"
+  },
+  {
+   "t": 30.84,
+   "label": "whip"
+  },
+  {
+   "t": 31.2,
+   "label": "reactions"
+  },
+  {
+   "t": 36.8,
+   "label": "identity splits"
+  },
+  {
+   "t": 38.8,
+   "label": "prove"
+  },
+  {
+   "t": 40.6,
+   "label": "reset1"
+  },
+  {
+   "t": 42.4,
+   "label": "reset2"
+  },
+  {
+   "t": 42.84,
+   "label": "whip"
+  },
+  {
+   "t": 43.0,
+   "label": "versions merge"
+  },
+  {
+   "t": 45.0,
+   "label": "storm of reactions"
+  },
+  {
+   "t": 46.4,
+   "label": "crossed out"
+  },
+  {
+   "t": 52.2,
+   "label": "remain yourself"
+  },
+  {
+   "t": 53.84,
+   "label": "whip"
+  },
+  {
+   "t": 54.2,
+   "label": "strings cut"
+  },
+  {
+   "t": 58.8,
+   "label": "values orbit"
+  },
+  {
+   "t": 60.4,
+   "label": "values lock"
+  },
+  {
+   "t": 62.65,
+   "label": "judgement: yours"
+  },
+  {
+   "t": 63.84,
+   "label": "whip"
+  },
+  {
+   "t": 64.2,
+   "label": "become yourself"
+  },
+  {
+   "t": 64.6,
+   "label": "expectations fall away"
+  },
+  {
+   "t": 68.3,
+   "label": "end"
+  }
+ ]
+}
