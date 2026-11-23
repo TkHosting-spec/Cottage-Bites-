@@ -1,0 +1,414 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 0.912,
+   "label": "flash \u2192 hourglass"
+  },
+  {
+   "t": 1.815,
+   "label": "zoom \u2192 title"
+  },
+  {
+   "t": 1.925,
+   "label": "TITLE"
+  },
+  {
+   "t": 3.647,
+   "label": "flash \u2192 intersection"
+  },
+  {
+   "t": 4.297,
+   "label": "crowd pings"
+  },
+  {
+   "t": 4.651,
+   "label": "slide \u2192 threads"
+  },
+  {
+   "t": 5.664,
+   "label": "wipe \u2192 screens"
+  },
+  {
+   "t": 5.774,
+   "label": "screens"
+  },
+  {
+   "t": 6.585,
+   "label": "flash \u2192 leak"
+  },
+  {
+   "t": 6.585,
+   "label": "coins"
+  },
+  {
+   "t": 7.496,
+   "label": "cut \u2192 meter"
+  },
+  {
+   "t": 7.496,
+   "label": "meter drains"
+  },
+  {
+   "t": 8.408,
+   "label": "flash \u2192 platform"
+  },
+  {
+   "t": 9.007,
+   "label": "iris \u2192 deskFlow"
+  },
+  {
+   "t": 9.919,
+   "label": "whipY \u2192 ping"
+  },
+  {
+   "t": 10.029,
+   "label": "NOTIFICATION"
+  },
+  {
+   "t": 10.637,
+   "label": "flash \u2192 snapLine"
+  },
+  {
+   "t": 10.697,
+   "label": "rhythm breaks"
+  },
+  {
+   "t": 11.135,
+   "label": "whipX \u2192 reachTop"
+  },
+  {
+   "t": 11.954,
+   "label": "flash \u2192 thread"
+  },
+  {
+   "t": 11.954,
+   "label": "messages"
+  },
+  {
+   "t": 12.654,
+   "label": "whipX \u2192 appSwitch"
+  },
+  {
+   "t": 12.764,
+   "label": "app switches"
+  },
+  {
+   "t": 13.667,
+   "label": "whipY \u2192 tabs"
+  },
+  {
+   "t": 13.777,
+   "label": "tabs"
+  },
+  {
+   "t": 14.478,
+   "label": "iris \u2192 tunnel"
+  },
+  {
+   "t": 14.588,
+   "label": "rabbit hole"
+  },
+  {
+   "t": 15.389,
+   "label": "wipe \u2192 clock"
+  },
+  {
+   "t": 15.499,
+   "label": "clock spins"
+  },
+  {
+   "t": 16.402,
+   "label": "whipY \u2192 ghostDesk"
+  },
+  {
+   "t": 17.213,
+   "label": "whipX \u2192 train"
+  },
+  {
+   "t": 17.323,
+   "label": "train"
+  },
+  {
+   "t": 18.336,
+   "label": "flash \u2192 slices"
+  },
+  {
+   "t": 19.137,
+   "label": "whipX \u2192 ghosts"
+  },
+  {
+   "t": 20.15,
+   "label": "whipY \u2192 switchCost"
+  },
+  {
+   "t": 21.78,
+   "label": "flash \u2192 office"
+  },
+  {
+   "t": 22.784,
+   "label": "whipX \u2192 knock"
+  },
+  {
+   "t": 22.944,
+   "label": "knock"
+  },
+  {
+   "t": 23.595,
+   "label": "wipe \u2192 calendarMess"
+  },
+  {
+   "t": 24.506,
+   "label": "whipY \u2192 residue"
+  },
+  {
+   "t": 24.616,
+   "label": "ink clouds"
+  },
+  {
+   "t": 25.52,
+   "label": "slide \u2192 maze"
+  },
+  {
+   "t": 26.634,
+   "label": "zoom \u2192 resetBar"
+  },
+  {
+   "t": 26.744,
+   "label": "reset"
+  },
+  {
+   "t": 27.656,
+   "label": "cut \u2192 treadmill"
+  },
+  {
+   "t": 28.559,
+   "label": "iris \u2192 shatter"
+  },
+  {
+   "t": 28.869,
+   "label": "glass shatters"
+  },
+  {
+   "t": 29.268,
+   "label": "zoom \u2192 busyVs"
+  },
+  {
+   "t": 30.889,
+   "label": "slide \u2192 inbox"
+  },
+  {
+   "t": 31.8,
+   "label": "zoom \u2192 stickies"
+  },
+  {
+   "t": 31.91,
+   "label": "sticky notes"
+  },
+  {
+   "t": 32.822,
+   "label": "cut \u2192 emails"
+  },
+  {
+   "t": 33.624,
+   "label": "zoom \u2192 meeting"
+  },
+  {
+   "t": 34.637,
+   "label": "whipY \u2192 dayPass"
+  },
+  {
+   "t": 35.852,
+   "label": "wipe \u2192 untouched"
+  },
+  {
+   "t": 36.764,
+   "label": "whipY \u2192 scales"
+  },
+  {
+   "t": 37.774,
+   "label": "scale tips"
+  },
+  {
+   "t": 38.081,
+   "label": "zoom \u2192 loop"
+  },
+  {
+   "t": 39.499,
+   "label": "wipe \u2192 breakLoop"
+  },
+  {
+   "t": 39.709,
+   "label": "loop breaks"
+  },
+  {
+   "t": 40.411,
+   "label": "slide \u2192 shield"
+  },
+  {
+   "t": 40.821,
+   "label": "pings bounce off"
+  },
+  {
+   "t": 41.534,
+   "label": "flash \u2192 dnd"
+  },
+  {
+   "t": 41.684,
+   "label": "do not disturb"
+  },
+  {
+   "t": 42.243,
+   "label": "cut \u2192 phoneAway"
+  },
+  {
+   "t": 42.993,
+   "label": "door shuts"
+  },
+  {
+   "t": 43.045,
+   "label": "whipY \u2192 toggles"
+  },
+  {
+   "t": 43.255,
+   "label": "toggles off"
+  },
+  {
+   "t": 44.058,
+   "label": "iris \u2192 library"
+  },
+  {
+   "t": 44.168,
+   "label": "footsteps"
+  },
+  {
+   "t": 45.384,
+   "label": "cut \u2192 doorSign"
+  },
+  {
+   "t": 45.584,
+   "label": "sign flips"
+  },
+  {
+   "t": 46.084,
+   "label": "whipY \u2192 writePriority"
+  },
+  {
+   "t": 46.244,
+   "label": "writing the priority"
+  },
+  {
+   "t": 47.198,
+   "label": "slide \u2192 rule13"
+  },
+  {
+   "t": 48.726,
+   "label": "cut \u2192 calendarBlock"
+  },
+  {
+   "t": 49.026,
+   "label": "focus block lands"
+  },
+  {
+   "t": 49.528,
+   "label": "whipX \u2192 headphones"
+  },
+  {
+   "t": 49.638,
+   "label": "noise falls away"
+  },
+  {
+   "t": 50.55,
+   "label": "cut \u2192 deepFocus"
+  },
+  {
+   "t": 51.858,
+   "label": "whipY \u2192 stones"
+  },
+  {
+   "t": 52.068,
+   "label": "stillness"
+  },
+  {
+   "t": 52.779,
+   "label": "cut \u2192 everything"
+  },
+  {
+   "t": 54.197,
+   "label": "flash \u2192 ticks3"
+  },
+  {
+   "t": 54.547,
+   "label": "priority done"
+  },
+  {
+   "t": 55.201,
+   "label": "slide \u2192 tower"
+  },
+  {
+   "t": 56.214,
+   "label": "iris \u2192 bridge"
+  },
+  {
+   "t": 57.337,
+   "label": "cut \u2192 gears"
+  },
+  {
+   "t": 57.337,
+   "label": "gears"
+  },
+  {
+   "t": 58.139,
+   "label": "slide \u2192 target"
+  },
+  {
+   "t": 58.609,
+   "label": "arrow hits"
+  },
+  {
+   "t": 58.949,
+   "label": "zoom \u2192 chartUp"
+  },
+  {
+   "t": 59.861,
+   "label": "iris \u2192 ridge"
+  },
+  {
+   "t": 60.874,
+   "label": "zoom \u2192 keys"
+  },
+  {
+   "t": 60.984,
+   "label": "typing"
+  },
+  {
+   "t": 61.685,
+   "label": "whipX \u2192 shipped"
+  },
+  {
+   "t": 62.215,
+   "label": "DONE stamp"
+  },
+  {
+   "t": 62.799,
+   "label": "slide \u2192 freeze"
+  },
+  {
+   "t": 63.922,
+   "label": "flash \u2192 summit"
+  },
+  {
+   "t": 63.922,
+   "label": "TAKE CONTROL"
+  },
+  {
+   "t": 67.256,
+   "label": "zoom \u2192 endCard"
+  },
+  {
+   "t": 68.366,
+   "label": "end card"
+  }
+ ]
+}

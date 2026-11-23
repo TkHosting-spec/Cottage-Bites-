@@ -1,0 +1,638 @@
+{
+ "duration": 70,
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 0.912,
+   "scene": "eye",
+   "v": "",
+   "tr": "none"
+  },
+  {
+   "t0": 0.912,
+   "t1": 1.925,
+   "scene": "hourglass",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 1.925,
+   "t1": 3.647,
+   "scene": "title",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 3.647,
+   "t1": 4.761,
+   "scene": "intersection",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 4.761,
+   "t1": 5.774,
+   "scene": "threads",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 5.774,
+   "t1": 6.585,
+   "scene": "screens",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 6.585,
+   "t1": 7.496,
+   "scene": "leak",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 7.496,
+   "t1": 8.408,
+   "scene": "meter",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 8.408,
+   "t1": 9.117,
+   "scene": "platform",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 9.117,
+   "t1": 10.029,
+   "scene": "deskFlow",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 10.029,
+   "t1": 10.637,
+   "scene": "ping",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 10.637,
+   "t1": 11.245,
+   "scene": "snapLine",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 11.245,
+   "t1": 11.954,
+   "scene": "reachTop",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 11.954,
+   "t1": 12.764,
+   "scene": "thread",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 12.764,
+   "t1": 13.777,
+   "scene": "appSwitch",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 13.777,
+   "t1": 14.588,
+   "scene": "tabs",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 14.588,
+   "t1": 15.499,
+   "scene": "tunnel",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 15.499,
+   "t1": 16.512,
+   "scene": "clock",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 16.512,
+   "t1": 17.323,
+   "scene": "ghostDesk",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 17.323,
+   "t1": 18.336,
+   "scene": "train",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 18.336,
+   "t1": 19.247,
+   "scene": "slices",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 19.247,
+   "t1": 20.26,
+   "scene": "ghosts",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 20.26,
+   "t1": 21.78,
+   "scene": "switchCost",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 21.78,
+   "t1": 22.894,
+   "scene": "office",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 22.894,
+   "t1": 23.705,
+   "scene": "knock",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 23.705,
+   "t1": 24.616,
+   "scene": "calendarMess",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 24.616,
+   "t1": 25.63,
+   "scene": "residue",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 25.63,
+   "t1": 26.744,
+   "scene": "maze",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 26.744,
+   "t1": 27.656,
+   "scene": "resetBar",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 27.656,
+   "t1": 28.669,
+   "scene": "treadmill",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 28.669,
+   "t1": 29.378,
+   "scene": "shatter",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 29.378,
+   "t1": 30.999,
+   "scene": "busyVs",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 30.999,
+   "t1": 31.91,
+   "scene": "inbox",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 31.91,
+   "t1": 32.822,
+   "scene": "stickies",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 32.822,
+   "t1": 33.734,
+   "scene": "emails",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 33.734,
+   "t1": 34.747,
+   "scene": "meeting",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 34.747,
+   "t1": 35.962,
+   "scene": "dayPass",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 35.962,
+   "t1": 36.874,
+   "scene": "untouched",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 36.874,
+   "t1": 38.191,
+   "scene": "scales",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 38.191,
+   "t1": 39.609,
+   "scene": "loop",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 39.609,
+   "t1": 40.521,
+   "scene": "breakLoop",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 40.521,
+   "t1": 41.534,
+   "scene": "shield",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 41.534,
+   "t1": 42.243,
+   "scene": "dnd",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 42.243,
+   "t1": 43.155,
+   "scene": "phoneAway",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 43.155,
+   "t1": 44.168,
+   "scene": "toggles",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 44.168,
+   "t1": 45.384,
+   "scene": "library",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 45.384,
+   "t1": 46.194,
+   "scene": "doorSign",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 46.194,
+   "t1": 47.308,
+   "scene": "writePriority",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 47.308,
+   "t1": 48.726,
+   "scene": "rule13",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 48.726,
+   "t1": 49.638,
+   "scene": "calendarBlock",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 49.638,
+   "t1": 50.55,
+   "scene": "headphones",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 50.55,
+   "t1": 51.968,
+   "scene": "deepFocus",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 51.968,
+   "t1": 52.779,
+   "scene": "stones",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 52.779,
+   "t1": 54.197,
+   "scene": "everything",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 54.197,
+   "t1": 55.311,
+   "scene": "ticks3",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 55.311,
+   "t1": 56.324,
+   "scene": "tower",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 56.324,
+   "t1": 57.337,
+   "scene": "bridge",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 57.337,
+   "t1": 58.249,
+   "scene": "gears",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 58.249,
+   "t1": 59.059,
+   "scene": "target",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 59.059,
+   "t1": 59.971,
+   "scene": "chartUp",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 59.971,
+   "t1": 60.984,
+   "scene": "ridge",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 60.984,
+   "t1": 61.795,
+   "scene": "keys",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 61.795,
+   "t1": 62.909,
+   "scene": "shipped",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 62.909,
+   "t1": 63.922,
+   "scene": "freeze",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 63.922,
+   "t1": 67.366,
+   "scene": "summit",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 67.366,
+   "t1": 70.0,
+   "scene": "endCard",
+   "v": "",
+   "tr": "zoom"
+  }
+ ],
+ "captions": [
+  [
+   0.2,
+   1.85,
+   "YOUR ATTENTION",
+   [
+    "ATTENTION"
+   ],
+   1500
+  ],
+  [
+   3.7,
+   6.5,
+   "ONE OF THE MOST VALUABLE RESOURCES YOU HAVE",
+   [
+    "VALUABLE"
+   ],
+   1520
+  ],
+  [
+   6.6,
+   9.0,
+   "GIVEN AWAY WITHOUT NOTICING",
+   [
+    "NOTICING"
+   ],
+   1600
+  ],
+  [
+   9.1,
+   11.2,
+   "A NOTIFICATION INTERRUPTS YOUR WORK",
+   [
+    "INTERRUPTS"
+   ],
+   1560
+  ],
+  [
+   11.25,
+   12.7,
+   "ONE MESSAGE",
+   [],
+   1560
+  ],
+  [
+   12.75,
+   15.4,
+   "ANOTHER APP",
+   [
+    "ANOTHER"
+   ],
+   1560
+  ],
+  [
+   15.5,
+   19.1,
+   "TWENTY MINUTES. GONE.",
+   [
+    "GONE"
+   ],
+   1640
+  ],
+  [
+   19.25,
+   22.8,
+   "THE PROBLEM ISN'T JUST DISTRACTION",
+   [
+    "DISTRACTION"
+   ],
+   1560
+  ],
+  [
+   22.9,
+   29.3,
+   "SWITCHING MAKES PROGRESS HARDER",
+   [
+    "SWITCHING"
+   ],
+   1660
+  ],
+  [
+   29.4,
+   32.8,
+   "BUSY ISN'T PRODUCTIVE",
+   [
+    "PRODUCTIVE"
+   ],
+   1660
+  ],
+  [
+   32.85,
+   36.8,
+   "A WHOLE DAY OF DOING THINGS",
+   [
+    "DOING"
+   ],
+   1660
+  ],
+  [
+   36.9,
+   40.45,
+   "AND STILL AVOIDING WHAT MATTERS",
+   [
+    "MATTERS"
+   ],
+   1660
+  ],
+  [
+   40.55,
+   42.2,
+   "PROTECT YOUR ATTENTION",
+   [
+    "PROTECT"
+   ],
+   1600
+  ],
+  [
+   42.25,
+   45.3,
+   "REMOVE INTERRUPTIONS",
+   [
+    "REMOVE"
+   ],
+   1560
+  ],
+  [
+   45.4,
+   49.6,
+   "CHOOSE YOUR PRIORITIES FIRST",
+   [
+    "PRIORITIES"
+   ],
+   1660
+  ],
+  [
+   49.65,
+   52.7,
+   "UNDIVIDED CONCENTRATION",
+   [
+    "UNDIVIDED"
+   ],
+   1560
+  ],
+  [
+   52.8,
+   55.8,
+   "YOU DON'T NEED TO DO EVERYTHING",
+   [
+    "EVERYTHING"
+   ],
+   1660
+  ],
+  [
+   55.9,
+   62.8,
+   "EXECUTE ON WHAT MOVES YOU FORWARD",
+   [
+    "EXECUTE"
+   ],
+   1660
+  ],
+  [
+   62.95,
+   63.95,
+   "STOP GIVING IT AWAY",
+   [
+    "STOP"
+   ],
+   1500
+  ]
+ ]
+}

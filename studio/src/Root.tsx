@@ -14,6 +14,7 @@ import {EmblemProfile} from './brand/Emblem';
 import {Ledger} from './ledger/Ledger';
 import {Habits} from './habits/Habits';
 import {WinFirstHour} from './firsthour/WinFirstHour';
+import {FocusOS} from './focus/FocusOS';
 import {Approval} from './approval/Approval';
 
 // Load the guide's typefaces before any frame is captured.
@@ -84,6 +85,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="InvisibleLedger120" component={Ledger} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
     <Composition id="InvisibleLedger60" component={Ledger} durationInFrames={70 * 60} fps={60} width={1080} height={1920} />
     <Composition id="InvisibleLedgerSilent" component={Ledger} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
+    {/* Video 05 — The Focus OS: native 120 fps + 30 fps preview */}
+    <Composition id="FocusOS" component={FocusOS} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
+    <Composition id="FocusOSPreview" component={FocusOS} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     {/* Video 04 — Win the First Hour (Morning Mastery): native 120 fps + 30 fps preview */}
     <Composition id="WinFirstHour" component={WinFirstHour} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
     <Composition id="WinFirstHourPreview" component={WinFirstHour} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
