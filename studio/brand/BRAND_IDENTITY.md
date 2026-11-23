@@ -246,7 +246,7 @@ The full rules are in `docs/VISUAL_PRODUCTION_STANDARD.md`. In short:
 | Setting | Standard |
 |---|---|
 | Resolution | 4K Ultra HD where supported: vertical 9:16 is **2160 × 3840**. Use 1080 × 1920 otherwise. |
-| Frame rate | **60fps**, rendered natively (the platforms play vertical video back at 60fps at most; the client chose 60). Never interpolate frames. |
+| Frame rate | **120fps**, rendered natively (client standard from Video 02 onward). Platforms play vertical video back at up to 60fps. Never interpolate frames. |
 | Format | MP4, H.264 (high profile, level 5.2 at 4K) or H.265, BT.709, AAC 320k. |
 | Bitrate | Quality-driven (CRF 10–14), so detail is preserved; no fixed low cap. |
 
