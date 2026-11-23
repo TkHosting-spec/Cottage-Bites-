@@ -1,0 +1,178 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 0.25,
+   "label": "first day"
+  },
+  {
+   "t": 0.95,
+   "label": "TITLE"
+  },
+  {
+   "t": 3.3,
+   "label": "days scatter"
+  },
+  {
+   "t": 4.6,
+   "label": "lens sweeps"
+  },
+  {
+   "t": 5.3,
+   "label": "reveal1"
+  },
+  {
+   "t": 6.3,
+   "label": "reveal2"
+  },
+  {
+   "t": 7.3,
+   "label": "reveal3"
+  },
+  {
+   "t": 8.1,
+   "label": "reveal4"
+  },
+  {
+   "t": 8.84,
+   "label": "whip"
+  },
+  {
+   "t": 10.4,
+   "label": "page turn"
+  },
+  {
+   "t": 11.2,
+   "label": "page turn"
+  },
+  {
+   "t": 13.6,
+   "label": "toggle SKIP\u2192GO"
+  },
+  {
+   "t": 14.45,
+   "label": "rep1"
+  },
+  {
+   "t": 15.05,
+   "label": "rep2"
+  },
+  {
+   "t": 15.65,
+   "label": "rep3"
+  },
+  {
+   "t": 16.6,
+   "label": "eye closes"
+  },
+  {
+   "t": 17.0,
+   "label": "tick1"
+  },
+  {
+   "t": 17.5,
+   "label": "tick2"
+  },
+  {
+   "t": 18.0,
+   "label": "tick3"
+  },
+  {
+   "t": 18.5,
+   "label": "tick4"
+  },
+  {
+   "t": 18.84,
+   "label": "whip"
+  },
+  {
+   "t": 19.3,
+   "label": "1% unit"
+  },
+  {
+   "t": 21.0,
+   "label": "days stack"
+  },
+  {
+   "t": 25.0,
+   "label": "1.01^n curve"
+  },
+  {
+   "t": 28.0,
+   "label": "37.8x"
+  },
+  {
+   "t": 29.84,
+   "label": "whip"
+  },
+  {
+   "t": 31.45,
+   "label": "votes"
+  },
+  {
+   "t": 33.5,
+   "label": "id1"
+  },
+  {
+   "t": 35.5,
+   "label": "id2"
+  },
+  {
+   "t": 37.5,
+   "label": "id3"
+  },
+  {
+   "t": 38.6,
+   "label": "identity stronger"
+  },
+  {
+   "t": 41.84,
+   "label": "whip"
+  },
+  {
+   "t": 43.6,
+   "label": "one miss"
+  },
+  {
+   "t": 49.5,
+   "label": "decline"
+  },
+  {
+   "t": 53.84,
+   "label": "whip"
+  },
+  {
+   "t": 54.3,
+   "label": "spark"
+  },
+  {
+   "t": 55.6,
+   "label": "fizzle"
+  },
+  {
+   "t": 56.4,
+   "label": "year fills"
+  },
+  {
+   "t": 60.8,
+   "label": "stairs"
+  },
+  {
+   "t": 63.84,
+   "label": "whip"
+  },
+  {
+   "t": 64.2,
+   "label": "TODAY"
+  },
+  {
+   "t": 65.6,
+   "label": "days gather"
+  },
+  {
+   "t": 68.4,
+   "label": "end"
+  }
+ ]
+}
