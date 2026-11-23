@@ -50,10 +50,10 @@ def night(W, H, cx, cy, seed, u0=0, v0=0, uw=1, vh=1, halo_r=0.36):
     core = np.exp(-(d / (halo_r * 0.35)) ** 2 * 2.0)
     vig = np.clip(1 - (np.sqrt(((xx / W - 0.5) * asp) ** 2 + (yy / H - 0.5) ** 2) / (0.62 * max(asp, 1))) ** 2.2, 0, 1)
     col = OBS_ * 0.55 + (OBS_ * 0.45) * vig[..., None]
-    col += GRA_ * (cloud * 0.55)[..., None] * (0.4 + 0.6 * vig[..., None])
-    col += NAV_ * (cloud * 0.7 + wisp * 0.35)[..., None] * (0.35 + 0.65 * halo[..., None])
-    col += NAV_ * (halo * 0.95)[..., None] + BLU_ * (core * 0.16)[..., None]
-    col = col * (0.55 + 0.45 * vig[..., None])
+    col += GRA_ * (cloud * 0.28)[..., None] * (0.4 + 0.6 * vig[..., None])
+    col += NAV_ * (cloud * 0.28 + wisp * 0.12)[..., None] * (0.3 + 0.7 * halo[..., None])
+    col += NAV_ * (halo * 0.55)[..., None] + BLU_ * (core * 0.07)[..., None]
+    col = col * (0.42 + 0.58 * vig[..., None]) * 0.82
     img = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8))
     # orbit ellipses: thin silver lines around the crown, fading toward the edges
     S2 = 2
@@ -64,7 +64,7 @@ def night(W, H, cx, cy, seed, u0=0, v0=0, uw=1, vh=1, halo_r=0.36):
         dr.ellipse((cx * W * S2 - R * 1.0, cy * H * S2 - ry * H * S2, cx * W * S2 + R * 1.0, cy * H * S2 + ry * H * S2), outline=a, width=max(2, int(1.3 * S2 * H / 1440)))
     ov = ov.resize((W, H), Image.LANCZOS)
     ovf = np.asarray(ov, np.float32) / 255 * np.exp(-(d / (halo_r * 1.7)) ** 2)[...]
-    base = np.asarray(img, np.float32) + SIL_[None, None] * ovf[..., None] * 0.55
+    base = np.asarray(img, np.float32) + SIL_[None, None] * ovf[..., None] * 0.3
     # stars: crisp near layer from the client's field; a soft far layer (blurred, dimmer) for depth
     acc = np.zeros((H * 3, W * 3, 3), np.float32)
     k = math.sqrt((W * H) / (2560 * 1440))
@@ -108,7 +108,7 @@ def place(img, width, cx, cy, glow=True):
         a.paste(c.split()[3], pos)
         a = a.filter(ImageFilter.GaussianBlur(width * 0.05))
         g = Image.new('RGBA', b.size, (130, 165, 235, 0))
-        g.putalpha(a.point(lambda v: int(v * 0.35)))
+        g.putalpha(a.point(lambda v: int(v * 0.22)))
         b.alpha_composite(g)
     b.alpha_composite(c, pos)
     return b.convert('RGB')
@@ -122,18 +122,25 @@ p.save(os.path.join(OUT, 'profile-picture-2048.png'))
 p.resize((1024, 1024), Image.LANCZOS).save(os.path.join(OUT, 'profile-picture-1024.png'))
 
 BW, BH = 2560, 1440
-CW, NAME_W, GAP = 270, 1162, 64
+CW, NAME_W, GAP = 150, 807, 84
 x0 = (BW - (CW + GAP + NAME_W)) / 2
 ccx = x0 + CW / 2
-b = night(BW, BH, ccx / BW, 0.5, 23, halo_r=0.3)
+b = night(BW, BH, ccx / BW, 0.5, 23, halo_r=0.2)
 # keep the name area calm: soften stars/orbits behind the type
 bn = np.asarray(b, np.float32)
 yy, xx = np.mgrid[0:BH, 0:BW].astype(np.float32)
 nx0, nx1 = x0 + CW + GAP - 40, x0 + CW + GAP + NAME_W + 40
-m = np.clip(np.minimum(xx - nx0, nx1 - xx) / 60, 0, 1) * np.clip(np.minimum(yy - 640, 800 - yy) / 40, 0, 1)
+m = np.clip(np.minimum(xx - nx0, nx1 - xx) / 50, 0, 1) * np.clip(np.minimum(yy - 670, 770 - yy) / 30, 0, 1)
 calm = np.asarray(Image.fromarray(bn.astype(np.uint8)).filter(ImageFilter.GaussianBlur(14)), np.float32) * 0.8
 b = Image.fromarray((bn * (1 - m[..., None]) + calm * m[..., None]).astype(np.uint8))
-b = place(b, CW, ccx, BH / 2 - 8)
+b = place(b, CW, ccx, BH / 2 - 5)
+# thin silver divider between crown and name
+d = ImageDraw.Draw(b)
+dx = round(x0 + CW + GAP / 2)
+for yy_ in range(668, 773):
+    a = 1 - abs(yy_ - 720) / 52
+    v = int(60 + 120 * a)
+    d.point((dx, yy_), fill=(v, int(v * 1.04), int(v * 1.12)))
 b.save(os.path.join(OUT, 'banner-sky-2560x1440.png'))
 open(os.path.join(OUT, 'name_x.txt'), 'w').write(str(round(x0 + CW + GAP)))
 print('done')
