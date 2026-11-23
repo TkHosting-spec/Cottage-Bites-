@@ -1,0 +1,118 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 0.55,
+   "label": "coin falls"
+  },
+  {
+   "t": 1.25,
+   "label": "coin lands (ring)"
+  },
+  {
+   "t": 1.25,
+   "label": "low thud"
+  },
+  {
+   "t": 3.3,
+   "label": "ledger page draws"
+  },
+  {
+   "t": 4.0,
+   "label": "TITLE"
+  },
+  {
+   "t": 4.4,
+   "label": "title shimmer"
+  },
+  {
+   "t": 6.85,
+   "label": "page turn"
+  },
+  {
+   "t": 8.35,
+   "label": "thought"
+  },
+  {
+   "t": 10.35,
+   "label": "decision"
+  },
+  {
+   "t": 12.35,
+   "label": "outcome"
+  },
+  {
+   "t": 15.7,
+   "label": "to time"
+  },
+  {
+   "t": 17.6,
+   "label": "NOW coin"
+  },
+  {
+   "t": 19.2,
+   "label": "LATER stack"
+  },
+  {
+   "t": 21.0,
+   "label": "compounding curve rises"
+  },
+  {
+   "t": 25.2,
+   "label": "to discipline"
+  },
+  {
+   "t": 28.3,
+   "label": "flame goes out"
+  },
+  {
+   "t": 34.2,
+   "label": "to decide"
+  },
+  {
+   "t": 37.4,
+   "label": "pulse flattens"
+  },
+  {
+   "t": 39.6,
+   "label": "CLARITY DECIDES (impact)"
+  },
+  {
+   "t": 42.2,
+   "label": "to standards"
+  },
+  {
+   "t": 45.1,
+   "label": "raise1"
+  },
+  {
+   "t": 46.5,
+   "label": "raise2"
+  },
+  {
+   "t": 47.9,
+   "label": "raise3"
+  },
+  {
+   "t": 50.2,
+   "label": "to entries"
+  },
+  {
+   "t": 51.0,
+   "label": "entries tick"
+  },
+  {
+   "t": 61.0,
+   "label": "ledger folds"
+  },
+  {
+   "t": 63.0,
+   "label": "SEAL (impact)"
+  },
+  {
+   "t": 67.3,
+   "label": "end mark"
+  }
+ ]
+}

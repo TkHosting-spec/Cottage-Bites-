@@ -11,6 +11,7 @@ import {TkSting, STING_DURATION} from './brand/TkSting';
 import {Identity} from './brand/Identity';
 import {IdentityV3} from './brand/IdentityV3';
 import {EmblemProfile} from './brand/Emblem';
+import {Ledger} from './ledger/Ledger';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -75,6 +76,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="EmblemProfile" component={EmblemProfile} durationInFrames={1} fps={30} width={2048} height={2048} />
     <Composition id="V3Banner" component={IdentityV3} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{kind: 'banner' as const}} />
     <Composition id="V3Summit" component={IdentityV3} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{kind: 'c5-summit' as const}} />
+    {/* Cinematic Video 01 — The Invisible Ledger (Millionaire Mindset), 30 fps */}
+    <Composition id="InvisibleLedger" component={Ledger} durationInFrames={70 * 30} fps={30} width={1080} height={1920} />
+    <Composition id="InvisibleLedgerSilent" component={Ledger} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     {/* Documentary — The Psychology of Wealth: 4K UHD, native 120 fps master + 720p/30 review cut of the identical timeline */}
     <Composition id="PsychologyOfWealth" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 120)} fps={120} width={3840} height={2160} />
     <Composition id="PsychologyOfWealthReview" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 30)} fps={30} width={1280} height={720} defaultProps={{withAudio: false}} />
