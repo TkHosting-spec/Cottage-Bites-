@@ -158,9 +158,6 @@ const title: Scene = (u) => {
       <path d={`M-200 1700 L200 1420 L420 1600 L640 1380 L1000 1640 L1300 1520 L1300 2200 L-200 2200Z`} fill="#1E0618" />
       <path d={`M-200 1860 L300 1640 L700 1800 L1300 1660 L1300 2200 L-200 2200Z`} fill="#0D0409" />
       <defs><LG id="ttx" stops={[[0, '#FFF3D6'], [0.45, C.amber], [1, C.orange]]} /></defs>
-      <g opacity={p(u, 0.05, 0.4)}>
-        <Tx x={540} y={560} s={34} w={700} c={C.amber} ls={16 - 6 * r}>MORNING MASTERY</Tx>
-      </g>
       {['WIN THE', 'FIRST HOUR'].map((l, i) => {
         const kk = p(u, 0.12 + i * 0.16, 0.6 + i * 0.16);
         return (

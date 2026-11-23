@@ -1,5 +1,5 @@
 import React from 'react';
-import {Bg, C, Card, Check, Disc, G, Glow, H, Icon, Label, Rule, SERIF, T, W, clamp, hash, inOut, lerp, lin, out, p, range, snap} from './kit';
+import {Bg, C, Card, Check, Disc, G, Glow, H, Icon, Label, Rule, SERIF, T, W, clamp, hash, inOut, lerp, lin, out, p, range, snap, BU, TH} from './kit';
 
 export type R = (u: number, d: number, q: any) => React.ReactNode;
 const BG = (q: any) => <Bg c={q.bg === 'olive' ? C.olive3 : q.bg === 'card' ? C.char3 : C.char} />;
@@ -16,7 +16,7 @@ export const kin: R = (u, d, q) => {
   const word = (w: string, i: number, j: number) => {
     const k = p(u, 0.08 + (i * 3 + j) * 0.06, 0.5 + (i * 3 + j) * 0.06);
     return (
-      <tspan key={j} fill={acc(w) ? 'url(#dButter)' : C.text} opacity={k} dy={0}>
+      <tspan key={j} fill={acc(w) ? BU : C.text} opacity={k} dy={0}>
         {w + ' '}
       </tspan>
     );
@@ -59,7 +59,7 @@ export const kin: R = (u, d, q) => {
           const y = 540 - ((lines.length - 1) * (big + 10)) / 2 + i * (big + 10) + big * 0.35;
           return (
             <g key={i} opacity={clamp(k)} transform={`translate(0 ${(1 - k) * 50})`}>
-              <text x={960} y={y} textAnchor="middle" fontFamily={SERIF} fontSize={big} fill={acc(l.split(' ')[0]) || l.split(' ').some((w) => acc(w)) ? 'url(#dButter)' : C.text}>{l}</text>
+              <text x={960} y={y} textAnchor="middle" fontFamily={SERIF} fontSize={big} fill={acc(l.split(' ')[0]) || l.split(' ').some((w) => acc(w)) ? BU : C.text}>{l}</text>
             </g>
           );
         })}
@@ -89,7 +89,7 @@ export const num: R = (u, d, q) => {
     <g>
       <Bg c={C.char} />
       <Glow x={960} y={480} r={800} o={0.6} />
-      <T x={960} y={560} s={210} f="serif" c="url(#dButter)" a="middle">{(q.pre ?? '£') + v.toLocaleString('en-GB')}</T>
+      <T x={960} y={560} s={210} f="serif" c={BU} a="middle">{(q.pre ?? '£') + v.toLocaleString('en-GB')}</T>
       <Rule x={760} y={630} w={400} k={p(u, 0.3, 0.9, inOut)} />
       <Label x={960} y={700} text={q.l} a="middle" k={p(u, 0.4, 0.8)} s={26} />
       <T x={960} y={900} s={22} c={C.dim} a="middle" ls={4} o={0.9}>{q.foot ?? 'ILLUSTRATION ONLY · ASSUMES A STEADY 7% A YEAR · NOT A PROMISE OF RETURNS'}</T>

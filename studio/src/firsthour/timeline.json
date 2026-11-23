@@ -465,17 +465,10 @@
   },
   {
    "t0": 64.4,
-   "t1": 67.3,
+   "t1": 70.0,
    "scene": "summit",
    "v": "",
    "tr": "flash"
-  },
-  {
-   "t0": 67.3,
-   "t1": 70.0,
-   "scene": "endTitle",
-   "v": "",
-   "tr": "zoom"
   }
  ],
  "captions": [

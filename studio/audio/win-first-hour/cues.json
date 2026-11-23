@@ -87,7 +87,7 @@
    "label": "slide \u2192 bubbles"
   },
   {
-   "t": 14.663,
+   "t": 14.485,
    "label": "messages"
   },
   {
@@ -413,14 +413,6 @@
   {
    "t": 64.4,
    "label": "SUMMIT \u00b7 TAKE CONTROL"
-  },
-  {
-   "t": 67.18,
-   "label": "zoom \u2192 endTitle"
-  },
-  {
-   "t": 68.2,
-   "label": "end card"
   }
  ]
 }

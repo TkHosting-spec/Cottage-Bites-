@@ -1,5 +1,4 @@
 import React from 'react';
-import {Img, staticFile} from 'remotion';
 import {C, Check, FONT, Front, Glow, H, LG, Person, POSE, Skyline, Stamp, Tx, W, clamp, hash, inOut, lerp, lin, out, p, range, run, snap, walk} from './lib';
 import {Bg, DAWN, Scene, SkyRect, SunDisc} from './ScenesA';
 
@@ -635,7 +634,7 @@ const summit: Scene = (u, d) => {
       </g>
       <defs><LG id="smt" stops={[[0, '#FFF3D6'], [0.5, C.amber], [1, C.orange]]} /></defs>
       {['TAKE CONTROL', 'OF HOW YOUR', 'DAY BEGINS.'].map((l, i) => {
-        const kk = p(u, 0.25 + i * 0.22, 0.65 + i * 0.22);
+        const kk = p(u, 0.25 + i * 0.22, 0.65 + i * 0.22) * (1 - p(u, 4.6, 5.3, inOut));
         return (
           <g key={i} opacity={kk} transform={`translate(0 ${(1 - kk) * 40})`}>
             <text x={540} y={430 + i * 130} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={i ? 104 : 128} letterSpacing={-1} fill={i ? C.white : 'url(#smt)'}>{l}</text>
@@ -652,31 +651,4 @@ const kfPose = (u: number) => {
   return {sp: lerp(s.sp, pw.sp, k), t1: lerp(s.t1, pw.t1, k), k1: 0, t2: lerp(s.t2, pw.t2, k), k2: 0, a1: lerp(s.a1, pw.a1, k), e1: lerp(s.e1, pw.e1, k), a2: lerp(s.a2, pw.a2, k), e2: lerp(s.e2, pw.e2, k), hd: lerp(0, -10, k)};
 };
 
-// 68 — end card
-const endTitle: Scene = (u) => {
-  const r = p(u, 0.1, 1.0);
-  return (
-    <g>
-      <Bg c={C.char} />
-      <Glow id="etg" x={540} y={820} r={700} c={C.crimson2} o={0.7} />
-      <circle cx={540} cy={760} r={210} fill="none" stroke={C.amber} strokeWidth={4} strokeDasharray={1320} strokeDashoffset={1320 * (1 - r)} transform="rotate(-90 540 760)" />
-      <SunDisc id="ets" x={540} y={760 + 60 * (1 - r)} r={150 * r} />
-      <rect x={-300} y={760} width={W + 600} height={1400} fill={C.char} opacity={0.92} />
-      <rect x={300} y={760} width={480} height={4} fill={C.amber} opacity={r} />
-      <defs><LG id="etx" stops={[[0, '#FFF3D6'], [0.5, C.amber], [1, C.orange]]} /></defs>
-      <g opacity={p(u, 0.3, 0.7)} transform={`translate(0 ${(1 - p(u, 0.3, 0.7)) * 30})`}>
-        <Tx x={540} y={900} s={34} w={700} c={C.coral} ls={16}>MORNING MASTERY</Tx>
-        <text x={540} y={1050} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={128} letterSpacing={-1} fill="url(#etx)">WIN THE</text>
-        <text x={540} y={1190} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={146} letterSpacing={-1} fill="url(#etx)">FIRST HOUR</text>
-      </g>
-      <g opacity={p(u, 0.9, 1.4)}>
-        <foreignObject x={490} y={1400} width={100} height={100}>
-          <Img src={staticFile('brand/crown-symbol-mono-silver.svg')} style={{width: 100, height: 100, objectFit: 'contain'}} />
-        </foreignObject>
-        <Tx x={540} y={1560} s={30} w={600} c={C.white} ls={10}>Tk♛ · MILLIONAIRE HABITS OS</Tx>
-      </g>
-    </g>
-  );
-};
-
-export const ScenesB: Record<string, Scene> = {reading, pages, priorities, timeline, laptop, deepWork, chaosCurve, complexList, postcard, threeActions, weekRepeat, dayWater, dayRun, dayJournal, streak, sunHigh, walkCity, envShoes, envWater, envPhone, envDesk, traffic, cafe, stairs, rooftop, ticks, eyesOpen, summit, endTitle};
+export const ScenesB: Record<string, Scene> = {reading, pages, priorities, timeline, laptop, deepWork, chaosCurve, complexList, postcard, threeActions, weekRepeat, dayWater, dayRun, dayJournal, streak, sunHigh, walkCity, envShoes, envWater, envPhone, envDesk, traffic, cafe, stairs, rooftop, ticks, eyesOpen, summit};

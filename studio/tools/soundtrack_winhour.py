@@ -204,7 +204,6 @@ for k in range(8):
 SFX.add(A.reverse_swell(0.8, 300, 7000) * 0.5, at('summit') - 0.8, 0.4)
 SFX.add(A.boom(1.0, 3.5, 55, 30, 1.0) * 0.7, at('summit'), 0.55, send=0.35, label='SUMMIT · TAKE CONTROL')
 SFX.add(A.shimmer(['D6', 'A6', 'F#7'], 2.4, 0.2, 2.0), at('summit') + 0.2, 0.07, send=0.6)
-SFX.add(A.shimmer(['D6', 'A6'], 2.0, 0.3, 1.6), at('endTitle') + 0.9, 0.06, send=0.6, label='end card')
 
 # ------------------------------------------------------------------ mix & master
 hall = A.make_ir(3.0, 1.0, 0.5, 0.02, 7)

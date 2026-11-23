@@ -14,12 +14,37 @@ export const C = {
   night: '#0E1014', slate: '#2B3240', slate2: '#3E4757', snow: '#D9DDE3', sun: '#F4C542', sun2: '#E8A33A',
   red: '#B5533C', sil: '#0B0B0C',
 };
+/** colour worlds derived from the guide's own imagery — each chapter is graded into one or more of these */
+const BASE = {...C};
+export const THEMES: Record<string, Partial<typeof C>> = {
+  graphite: {},
+  slate: {char: '#111925', char2: '#16202D', char3: '#1C2836', card: '#26344A', card2: '#202D3F', line: '#3A4C66', butter: '#F3E3A0', butterDim: '#B9AD7A', olive: '#2C3A33', olive2: '#3E4F44', olive3: '#18221E', gold1: '#B08A34', gold2: '#D3B15A', gold3: '#EEDDA8', bright: '#F2C14E', text: '#E8ECF1', grey: '#A7B1BF', dim: '#66758A', dim2: '#46536A', sil: '#0A0F16'},
+  umber: {char: '#1C140E', char2: '#231910', char3: '#2C2015', card: '#3D2C1E', card2: '#33251A', line: '#5A4330', butter: '#FBE7A1', butterDim: '#C9B07A', olive: '#4A3A14', olive2: '#5E4A1A', olive3: '#2A200B', gold0: '#7A4E1A', gold1: '#C28A3A', gold2: '#E0AE5A', gold3: '#F3D9A6', bright: '#F4B544', text: '#F3EADC', grey: '#BCAA92', dim: '#7E6B55', dim2: '#5A4A3A', sil: '#120C08'},
+  olive: {char: '#14160D', char2: '#191C10', char3: '#202414', card: '#2E331C', card2: '#272B18', line: '#474D2C', butter: '#F4EC9A', butterDim: '#BDB672', olive: '#4B4A15', olive2: '#5E5D1E', olive3: '#2A2A0C', gold0: '#6E5C1A', gold1: '#B39A3A', gold2: '#D6C060', gold3: '#EEE3AE', bright: '#E8D24A', text: '#EEEEDF', grey: '#B0B096', dim: '#6F7258', dim2: '#4E5240', sil: '#0B0C06'},
+  ivory: {char: '#EEE8DC', char2: '#E7E0D2', char3: '#E2D9C8', card: '#FBF8F1', card2: '#F4EFE4', line: '#CBBFA6', butter: '#2A2618', butterDim: '#6E6650', olive: '#DCCF9E', olive2: '#C9BA80', olive3: '#E9E1C4', gold0: '#6E5418', gold1: '#9C7A2B', gold2: '#A9852F', gold3: '#7E6020', bright: '#C99A2E', text: '#1E1D1A', grey: '#5E594E', dim: '#8E8673', dim2: '#B3AA95', sil: '#1B1A17', snow: '#FFFFFF'},
+  midnight: {char: '#080A10', char2: '#0D1018', char3: '#131826', card: '#1B2133', card2: '#161B2A', line: '#2C3550', butter: '#F1E6B0', butterDim: '#B5AC84', olive: '#1F2A3D', olive2: '#2C3A55', olive3: '#10141E', bright: '#E9C35A', text: '#E3E6EF', grey: '#9AA3B8', dim: '#5B647C', dim2: '#3E465A', sil: '#05070B'},
+  dusk: {char: '#1A100C', char2: '#22140E', char3: '#2C1A12', card: '#3E2618', card2: '#331F14', line: '#5E3A26', butter: '#FFE6A6', butterDim: '#D2B07A', olive: '#4E2E12', olive2: '#6A3E18', olive3: '#2A170A', gold0: '#8A4A14', gold1: '#D18A36', gold2: '#F0B35A', gold3: '#FAD9A0', bright: '#F8B24A', text: '#F7EADB', grey: '#C9AE96', dim: '#866A55', dim2: '#5E4636', sil: '#130A06'},
+};
+export let TH = 'graphite';
+export let G = 'url(#dGold_graphite)';
+export let GV = 'url(#dGoldV_graphite)';
+export let BU = 'url(#dButter_graphite)';
+export const setTheme = (name: string) => {
+  TH = name;
+  Object.assign(C, BASE, THEMES[name] || {});
+  G = `url(#dGold_${name})`;
+  GV = `url(#dGoldV_${name})`;
+  BU = `url(#dButter_${name})`;
+};
+/** sets the colour world for everything rendered beneath it */
+export const Themed: React.FC<{th: string; children: React.ReactNode}> = ({th, children}) => {
+  setTheme(th);
+  return <>{children}</>;
+};
 export const SERIF = 'Prata, Georgia, serif';
 export const SANS = 'Raleway, Helvetica, sans-serif';
 export const W = 1920;
 export const H = 1080;
-export const G = 'url(#dGold)'; // refined gold (diagonal)
-export const GV = 'url(#dGoldV)'; // vertical gold
 
 export {Check, Front, Person, POSE, Skyline, clamp, hash, inOut, kf, lerp, lin, out, p, range, run, snap, walk};
 
@@ -27,6 +52,18 @@ export {Check, Front, Person, POSE, Skyline, clamp, hash, inOut, kf, lerp, lin, 
 export const GlobalDefs: React.FC = () => (
   <svg width={0} height={0} style={{position: 'absolute'}}>
     <defs>
+      {Object.keys(THEMES).map((k) => {
+        const P = {...BASE, ...THEMES[k]};
+        return (
+          <React.Fragment key={k}>
+            <linearGradient id={`dGold_${k}`} x1={0} y1={0} x2={1} y2={1}><stop offset={0} stopColor={P.gold0} /><stop offset={0.38} stopColor={P.gold1} /><stop offset={0.62} stopColor={P.gold2} /><stop offset={0.8} stopColor={P.gold3} /><stop offset={1} stopColor={P.gold1} /></linearGradient>
+            <linearGradient id={`dGoldV_${k}`} x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor={P.gold3} /><stop offset={0.45} stopColor={P.gold2} /><stop offset={1} stopColor={P.gold0} /></linearGradient>
+            <linearGradient id={`dButter_${k}`} x1={0} y1={0} x2={1} y2={0}><stop offset={0} stopColor={P.butter} /><stop offset={1} stopColor={k === 'ivory' ? P.gold1 : P.gold3} /></linearGradient>
+            <radialGradient id={`dBg_${k}`} cx={0.38} cy={0.32} r={0.95}><stop offset={0} stopColor={k === 'ivory' ? '#F8F4EB' : P.char3} /><stop offset={0.55} stopColor={P.char} /><stop offset={1} stopColor={k === 'ivory' ? P.char3 : P.sil} /></radialGradient>
+            <radialGradient id={`dGlow_${k}`}><stop offset={0} stopColor={P.gold2} stopOpacity={k === 'ivory' ? 0.22 : 0.42} /><stop offset={0.45} stopColor={P.gold1} stopOpacity={k === 'ivory' ? 0.08 : 0.14} /><stop offset={1} stopColor={P.gold1} stopOpacity={0} /></radialGradient>
+          </React.Fragment>
+        );
+      })}
       <linearGradient id="dGold" x1={0} y1={0} x2={1} y2={1}>
         <stop offset={0} stopColor={C.gold0} /><stop offset={0.35} stopColor={C.gold1} /><stop offset={0.6} stopColor={C.gold2} /><stop offset={0.8} stopColor={C.gold3} /><stop offset={1} stopColor={C.gold1} />
       </linearGradient>
@@ -53,10 +90,15 @@ export const GlobalDefs: React.FC = () => (
 export const T: React.FC<{x: number; y: number; s: number; f?: 'serif' | 'sans'; w?: number; c?: string; a?: 'start' | 'middle' | 'end'; ls?: number; o?: number; children: React.ReactNode; it?: boolean}> = ({x, y, s, f = 'sans', w, c = C.text, a = 'start', ls = 0, o = 1, children, it}) => (
   <text x={x} y={y} fontFamily={f === 'serif' ? SERIF : SANS} fontSize={s} fontWeight={w ?? (f === 'serif' ? 400 : 500)} fill={c} textAnchor={a} letterSpacing={ls} opacity={o} fontStyle={it ? 'italic' : undefined}>{children}</text>
 );
-export const Bg: React.FC<{c?: string}> = ({c = C.char}) => <rect x={-400} y={-400} width={W + 800} height={H + 800} fill={c} />;
+export const Bg: React.FC<{c?: string}> = ({c}) => (c === undefined || c === C.char || c === C.char3 ? (
+  <g>
+    <rect x={-400} y={-400} width={W + 800} height={H + 800} fill={c === C.char3 ? C.char2 : C.char} />
+    <rect x={-400} y={-400} width={W + 800} height={H + 800} fill={`url(#dBg_${TH})`} opacity={c === C.char3 ? 0.75 : 1} />
+  </g>
+) : <rect x={-400} y={-400} width={W + 800} height={H + 800} fill={c} />);
 export const Fill: React.FC<{id: string}> = ({id}) => <rect x={-400} y={-400} width={W + 800} height={H + 800} fill={`url(#${id})`} />;
 export const Glow: React.FC<{x: number; y: number; r: number; k?: 'gold' | 'sun' | 'cool'; o?: number; ry?: number}> = ({x, y, r, k = 'gold', o = 1, ry}) => (
-  <ellipse cx={x} cy={y} rx={r} ry={ry ?? r} fill={k === 'gold' ? 'url(#dGlowGold)' : k === 'sun' ? 'url(#dGlowSun)' : 'url(#dGlowCool)'} opacity={o} />
+  <ellipse cx={x} cy={y} rx={r} ry={ry ?? r} fill={k === 'gold' ? `url(#dGlow_${TH})` : k === 'sun' ? 'url(#dGlowSun)' : 'url(#dGlowCool)'} opacity={o} />
 );
 /** guide-style graphite card with a gold icon disc */
 export const Card: React.FC<{x: number; y: number; w: number; h: number; title?: string; sub?: string; icon?: string; o?: number; hl?: boolean}> = ({x, y, w, h, title, sub, icon, o = 1, hl}) => (

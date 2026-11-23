@@ -1,5 +1,5 @@
 import React from 'react';
-import {Bg, C, Fill, Front, G, Glow, Icon, Label, Person, POSE, Rule, T, clamp, hash, inOut, lerp, lin, out, p, range, run, snap, walk} from './kit';
+import {Bg, C, Fill, Front, G, Glow, Icon, Label, Person, POSE, Rule, T, clamp, hash, inOut, lerp, lin, out, p, range, run, snap, walk, BU, TH} from './kit';
 import {R} from './R1';
 
 // a person running after a coin that always stays ahead
@@ -29,7 +29,7 @@ export const scripts: R = (u, d, q) => {
       {v === 'title' && (
         <g>
           <T x={960} y={430} s={34} w={600} c={C.gold2} a="middle" ls={10} o={p(u, 0, 0.4)}>BRAD KLONTZ · FINANCIAL PSYCHOLOGIST</T>
-          <T x={960} y={600} s={150} f="serif" c="url(#dButter)" a="middle" o={p(u, 0.2, 0.7)}>Money scripts</T>
+          <T x={960} y={600} s={150} f="serif" c={BU} a="middle" o={p(u, 0.2, 0.7)}>Money scripts</T>
           <Rule x={760} y={660} w={400} k={p(u, 0.5, 1.1, inOut)} />
           <T x={960} y={740} s={30} c={C.grey} a="middle" o={p(u, 0.6, 1.0)}>deeply held, often unconscious beliefs, usually formed in childhood</T>
         </g>
@@ -61,7 +61,7 @@ export const ceiling: R = (u, d, q) => {
       <rect x={-400} y={880} width={2800} height={400} fill={C.char3} />
       <rect x={560} y={480} width={800} height={10} fill="#C9D3E3" opacity={0.35} />
       <rect x={560} y={490} width={800} height={4} fill="#C9D3E3" opacity={0.15} />
-      {range(8).map((i) => <circle key={i} cx={620 + i * 100} cy={260 + Math.sin(u * 2 + i) * 20} r={20} fill="url(#dGold)" opacity={0.85} />)}
+      {range(8).map((i) => <circle key={i} cx={620 + i * 100} cy={260 + Math.sin(u * 2 + i) * 20} r={20} fill={G} opacity={0.85} />)}
       <Person x={960} y={740} s={1.5} pose={{...POSE.stand, a1: 165, e1: 0, hd: -20}} rim={C.gold2} />
       <T x={960} y={1000} s={26} w={600} c={C.grey} a="middle" ls={6}>{q.zoom ? 'LEARNED, NOT FIXED' : 'THE BELIEF BECOMES A CEILING'}</T>
     </g>
@@ -117,7 +117,7 @@ export const years: R = (u, d, q) => {
         const t = (u * 1.6 + i / 10) % 1;
         return <rect key={i} x={760 + (hash(i) - 0.5) * 900 * t} y={300 - t * 300 + hash(i + 3) * 200} width={260} height={320} fill={C.card} opacity={(1 - t) * 0.6} transform={`rotate(${(hash(i + 1) - 0.5) * 60 * t} 960 540)`} />;
       })}
-      <T x={960} y={620} s={260} f="serif" c="url(#dButter)" a="middle">{y}</T>
+      <T x={960} y={620} s={260} f="serif" c={BU} a="middle">{y}</T>
       <T x={960} y={720} s={28} w={600} c={C.grey} a="middle" ls={10}>TWENTY YEARS LATER</T>
     </g>
   );

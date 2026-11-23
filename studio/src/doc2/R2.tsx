@@ -1,5 +1,5 @@
 import React from 'react';
-import {Bg, C, Check, Disc, Fill, Front, G, Glow, Icon, Label, Person, POSE, Rule, SERIF, Skyline, T, W, H, clamp, hash, inOut, lerp, lin, out, p, range, run, snap, walk} from './kit';
+import {Bg, C, Check, Disc, Fill, Front, G, Glow, Icon, Label, Person, POSE, Rule, SERIF, Skyline, T, W, H, clamp, hash, inOut, lerp, lin, out, p, range, run, snap, walk, BU, TH} from './kit';
 import {R} from './R1';
 
 const Sun: React.FC<{x: number; y: number; r: number}> = ({x, y, r}) => (
@@ -148,7 +148,7 @@ export const land: R = (u, d, q) => {
       <path d={`M960 800 Q${960 - 10} ${800 - 120 * g} 960 ${800 - 240 * g}`} stroke={C.olive2} strokeWidth={12} fill="none" />
       <path d={`M960 ${800 - 160 * g} Q${860} ${800 - 220 * g} ${840} ${800 - 300 * g} Q${930} ${800 - 270 * g} 960 ${800 - 170 * g}Z`} fill={C.olive2} />
       <path d={`M960 ${800 - 210 * g} Q${1060} ${800 - 280 * g} ${1090} ${800 - 360 * g} Q${990} ${800 - 330 * g} 960 ${800 - 220 * g}Z`} fill={C.gold1} />
-      {range(5).map((i) => <circle key={i} cx={900 + i * 30} cy={810 + (i % 2) * 6} r={8} fill="url(#dGold)" />)}
+      {range(5).map((i) => <circle key={i} cx={900 + i * 30} cy={810 + (i % 2) * 6} r={8} fill={G} />)}
     </g>
   );
 };
@@ -222,7 +222,7 @@ export const room: R = (u, d, q) => {
           <g>
             <rect x={760} y={760} width={400} height={20} fill="#0B0B0C" />
             <g transform={`translate(960 690) scale(1.6)`}><Icon n="piggy" c={C.gold2} sw={3.5} /></g>
-            {range(4).map((i) => <circle key={i} cx={960} cy={lerp(480, 640, clamp((u * 1.6 - i * 0.35) % 1.4))} r={14} fill="url(#dGold)" opacity={clamp((u * 1.6 - i * 0.35) % 1.4) < 1 ? 1 : 0} />)}
+            {range(4).map((i) => <circle key={i} cx={960} cy={lerp(480, 640, clamp((u * 1.6 - i * 0.35) % 1.4))} r={14} fill={G} opacity={clamp((u * 1.6 - i * 0.35) % 1.4) < 1 ? 1 : 0} />)}
             <Person x={720} y={790} s={1.0} pose={{...POSE.stand, a1: 60, e1: 30}} rim={C.gold2} />
           </g>
         ) : (
@@ -446,7 +446,7 @@ export const phone: R = (u, d, q) => {
       <Glow x={L ? 640 : 1280} y={540} r={560} o={0.45} />
       <g transform={`translate(${L ? 640 : 1280} 560) rotate(${tilt + Math.sin(u * 1.2) * 1.5})`}>
         <rect x={-240} y={-430} width={480} height={860} rx={60} fill="#0D0D0E" stroke={C.line} strokeWidth={6} />
-        <rect x={-220} y={-410} width={440} height={820} rx={46} fill="#151516" />
+        <rect x={-220} y={-410} width={440} height={820} rx={46} fill={C.char2} />
         {screen}
       </g>
       {q.t && (
@@ -481,7 +481,7 @@ export const receipt: R = (u, d, q) => {
       </g>
       <g opacity={p(u, 0.3, 0.6)}>
         <T x={L ? 1100 : 220} y={480} s={28} w={600} c={C.grey} ls={6}>{q.l || 'SMALL, UNPLANNED'}</T>
-        <T x={L ? 1100 : 220} y={620} s={150} f="serif" c="url(#dButter)">{`£${tot.toFixed(2)}`}</T>
+        <T x={L ? 1100 : 220} y={620} s={150} f="serif" c={BU}>{`£${tot.toFixed(2)}`}</T>
       </g>
     </g>
   );
@@ -660,7 +660,7 @@ export const flow: R = (u, d, q) => {
         </g>
         {range(8).map((i) => {
           const t = (u * 0.9 + i / 8) % 1;
-          return <circle key={i} cx={1060 + t * 700} cy={600 + Math.sin(t * 6) * 20} r={22} fill="url(#dGold)" opacity={1 - t * 0.4} />;
+          return <circle key={i} cx={1060 + t * 700} cy={600 + Math.sin(t * 6) * 20} r={22} fill={G} opacity={1 - t * 0.4} />;
         })}
         <T x={1400} y={420} s={40} f="serif" c={C.butter} a="middle" o={p(u, 0.3, 0.6)}>{q.t || 'An asset at work'}</T>
       </g>
@@ -816,7 +816,7 @@ export const assets: R = (u, d, q) => {
   const k = q.k;
   const flowDots = (x0: number, y0: number, x1: number, y1: number) => range(6).map((i) => {
     const t = (u * 0.8 + i / 6) % 1;
-    return <circle key={i} cx={lerp(x0, x1, t)} cy={lerp(y0, y1, t) - Math.sin(t * Math.PI) * 80} r={16} fill="url(#dGold)" opacity={1 - t * 0.5} />;
+    return <circle key={i} cx={lerp(x0, x1, t)} cy={lerp(y0, y1, t) - Math.sin(t * Math.PI) * 80} r={16} fill={G} opacity={1 - t * 0.5} />;
   });
   const title = {business: ['A business', 'that serves customers'], shares: ['Shares', 'part-ownership of companies'], property: ['Property', 'that generates rent'], ip: ['Intellectual property', 'sold again and again']}[k as 'business'];
   return (
@@ -919,7 +919,7 @@ export const title: R = (u, d) => {
         <T x={960} y={330} s={28} w={600} c={C.gold2} a="middle" ls={lerp(18, 10, r)}>A DOCUMENTARY</T>
       </g>
       <g opacity={p(u, 0.3, 0.9)} transform={`translate(0 ${(1 - p(u, 0.3, 0.9)) * 30})`}>
-        <T x={960} y={470} s={104} f="serif" c="url(#dButter)" a="middle">The Psychology of Getting Rich</T>
+        <T x={960} y={470} s={104} f="serif" c={BU} a="middle">The Psychology of Getting Rich</T>
       </g>
       <g opacity={p(u, 0.7, 1.2)}>
         <T x={960} y={560} s={40} c={C.text} a="middle" ls={4}>Why Most People Never Build Wealth</T>
@@ -941,7 +941,7 @@ export const finale: R = (u, d) => {
       <path d={'M' + pts.map((pt) => pt.join(' ')).join(' L')} stroke={G} strokeWidth={12} fill="none" strokeLinejoin="round" />
       <Front x={pts[2][0]} y={pts[2][1] + 20} s={0.55} arms={8} rim={C.gold2} />
       <g opacity={p(u, 0.6, 1.4) * (1 - p(u, d - 1.4, d - 0.6))}>
-        <T x={960} y={170} s={56} f="serif" c="url(#dButter)" a="middle">The next decision is already in front of you.</T>
+        <T x={960} y={170} s={56} f="serif" c={BU} a="middle">The next decision is already in front of you.</T>
       </g>
     </g>
   );
