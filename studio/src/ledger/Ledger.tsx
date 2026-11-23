@@ -116,20 +116,34 @@ const Title: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+/** gold serif lettering drawn as SVG text with a gradient fill (reliable at any render scale) */
+const GoldText: React.FC<{lines: string[]; y: number; size: number; t: number; shimmer?: number; blur?: number; op?: number; track?: number; id: string}> = ({lines, y, size, shimmer = 0.5, blur = 0, op = 1, track = 0.02, id}) => (
+  <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0, opacity: op, filter: blur > 0.05 ? `blur(${blur}px)` : undefined}}>
+    <defs>
+      <linearGradient id={id} x1="0" y1="0" x2="1" y2="0.25">
+        <stop offset={Math.max(0, shimmer - 0.3)} stopColor={C.g0} />
+        <stop offset={Math.min(1, Math.max(0, shimmer))} stopColor={C.g2} />
+        <stop offset={Math.min(1, shimmer + 0.3)} stopColor={C.g0} />
+      </linearGradient>
+    </defs>
+    {lines.map((l, i) => (
+      <text key={i} x={W / 2} y={y + i * size * 1.08} textAnchor="middle" fontFamily="Prata, serif" fontSize={size} letterSpacing={size * track} fill={`url(#${id})`}>
+        {l}
+      </text>
+    ))}
+  </svg>
+);
+
 const TitleText: React.FC<{t: number}> = ({t}) => {
   const o = win(t, Q.title_text - 0.1, Q.page_turn + 0.1, 0.1, 0.35);
   const sh = p(t, Q.title_text + 0.6, Q.title_text + 2.2, inOut);
   if (o <= 0) return null;
+  const k = p(t, Q.title_text, Q.title_text + 0.8);
   return (
-    <div style={{position: 'absolute', top: 860, width: '100%', textAlign: 'center', opacity: o}}>
-      <div style={{fontFamily: 'Raleway, sans-serif', fontWeight: 600, fontSize: 30, letterSpacing: '0.5em', color: C.dim, opacity: p(t, Q.title_text, Q.title_text + 0.6)}}>THE</div>
-      <div style={{marginTop: 18, filter: `blur(${(1 - p(t, Q.title_text, Q.title_text + 0.8)) * 14}px)`, opacity: p(t, Q.title_text, Q.title_text + 0.7)}}>
-        <span style={{display: 'inline-block', fontFamily: 'Prata, serif', fontSize: 90, lineHeight: 1.08, letterSpacing: '0.02em',
-          background: `linear-gradient(100deg, ${C.g0} ${sh * 100 - 30}%, ${C.g2} ${sh * 100}%, ${C.g0} ${sh * 100 + 30}%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>
-          INVISIBLE<br />LEDGER
-        </span>
-      </div>
-    </div>
+    <>
+      <div style={{position: 'absolute', top: 860, width: '100%', textAlign: 'center', opacity: o * p(t, Q.title_text, Q.title_text + 0.6), fontFamily: 'Raleway, sans-serif', fontWeight: 600, fontSize: 30, letterSpacing: '0.5em', color: C.dim}}>THE</div>
+      <GoldText id="titleGold" lines={['INVISIBLE', 'LEDGER']} y={1000} size={90} t={t} shimmer={sh * 1.4 - 0.2} blur={(1 - k) * 14} op={o * p(t, Q.title_text, Q.title_text + 0.7)} />
+    </>
   );
 };
 
@@ -335,11 +349,12 @@ const Reveal: React.FC<{t: number}> = ({t}) => {
 
 const End: React.FC<{t: number}> = ({t}) => {
   const o = win(t, Q.end_mark, 70.1, 0.6, 0.9);
+  if (o <= 0) return null;
   return (
-    <div style={{position: 'absolute', top: 900, width: '100%', textAlign: 'center', opacity: o}}>
-      <div style={{fontFamily: 'Raleway, sans-serif', fontWeight: 600, fontSize: 24, letterSpacing: '0.5em', color: C.dim}}>THE</div>
-      <div style={{marginTop: 10, fontFamily: 'Prata, serif', fontSize: 56, letterSpacing: `${0.04 + 0.08 * p(t, Q.end_mark, 70, inOut)}em`, background: `linear-gradient(180deg, ${C.g2}, ${C.g1} 55%, ${C.g0})`, WebkitBackgroundClip: 'text', color: 'transparent'}}>INVISIBLE LEDGER</div>
-    </div>
+    <>
+      <div style={{position: 'absolute', top: 900, width: '100%', textAlign: 'center', opacity: o, fontFamily: 'Raleway, sans-serif', fontWeight: 600, fontSize: 24, letterSpacing: '0.5em', color: C.dim}}>THE</div>
+      <GoldText id="endGold" lines={['INVISIBLE LEDGER']} y={992} size={56} t={t} shimmer={0.5} op={o} track={0.04 + 0.08 * p(t, Q.end_mark, 70, inOut)} />
+    </>
   );
 };
 

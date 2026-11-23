@@ -239,3 +239,17 @@ The full rules are in `docs/VISUAL_PRODUCTION_STANDARD.md`. In short:
 - [ ] 3D uses chrome, glass or brushed metal with deliberate lighting; no flat fakes.
 - [ ] Motion meets the visual production standard (easing, pacing, transitions).
 - [ ] Audio is original, with a credits file.
+
+
+## 10. Video export standard (client requirement, Nov 2026)
+
+| Setting | Standard |
+|---|---|
+| Resolution | 4K Ultra HD where supported: vertical 9:16 is **2160 × 3840**. Use 1080 × 1920 otherwise. |
+| Frame rate | **60fps**, rendered natively. Use 120fps only where slow motion genuinely benefits. Never interpolate frames. |
+| Format | MP4, H.264 (high profile, level 5.2 at 4K) or H.265, BT.709, AAC 320k. |
+| Bitrate | Quality-driven (CRF 10–14), so detail is preserved; no fixed low cap. |
+
+- **Vector and motion-graphics projects:** render at native 4K (Remotion `--scale=2`). That is a real increase in detail, not an upscale.
+- **Gold or gradient text:** draw it as SVG `<text>` with a gradient fill. CSS `background-clip: text` combined with a filter or animated opacity can render as a solid block in headless video renders.
+- **QC every master:** check the frame count and even cadence, check for static holds, check loudness (−14 LUFS, −1.2 dBTP), and inspect frames taken from the *encoded video*, not only still renders.
