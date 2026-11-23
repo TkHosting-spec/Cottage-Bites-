@@ -1,0 +1,3614 @@
+{
+"fps": 120,
+"w": 1920,
+"h": 1080,
+"duration": 1029.582,
+"title": "The Psychology of Getting Rich",
+"subtitle": "Why Most People Never Build Wealth",
+"shots": [
+{
+"t0": 1.0,
+"t1": 3.86,
+"scene": "two",
+"p": {
+"m": "start"
+},
+"sec": "open",
+"tr": "none"
+},
+{
+"t0": 3.86,
+"t1": 6.72,
+"scene": "city",
+"p": {
+"tod": "dawn",
+"cam": "aerial"
+},
+"sec": "open",
+"tr": "whipY"
+},
+{
+"t0": 6.72,
+"t1": 9.579,
+"scene": "payslip",
+"p": {
+"a": "SAME SALARY"
+},
+"sec": "open",
+"tr": "cut"
+},
+{
+"t0": 9.579,
+"t1": 12.439,
+"scene": "timelapse",
+"p": {
+"y0": 2005,
+"y1": 2025
+},
+"sec": "open",
+"tr": "slide"
+},
+{
+"t0": 12.439,
+"t1": 15.299,
+"scene": "owner",
+"p": {},
+"sec": "open",
+"tr": "flash"
+},
+{
+"t0": 15.299,
+"t1": 18.159,
+"scene": "worry",
+"p": {},
+"sec": "open",
+"tr": "whipY"
+},
+{
+"t0": 18.159,
+"t1": 21.819,
+"scene": "lottery",
+"p": {},
+"sec": "open",
+"tr": "whipX"
+},
+{
+"t0": 21.819,
+"t1": 25.478,
+"scene": "kin",
+"p": {
+"l": [
+"SO WHAT",
+"SEPARATED THEM?"
+],
+"acc": "SEPARATED",
+"v": "center"
+},
+"sec": "open",
+"tr": "match"
+},
+{
+"t0": 25.478,
+"t1": 29.138,
+"scene": "chess",
+"p": {
+"v": 0
+},
+"sec": "open",
+"tr": "slide"
+},
+{
+"t0": 29.138,
+"t1": 32.797,
+"scene": "brain",
+"p": {
+"v": "glow"
+},
+"sec": "open",
+"tr": "cut"
+},
+{
+"t0": 32.797,
+"t1": 36.457,
+"scene": "ripple",
+"p": {
+"n": 1000
+},
+"sec": "open",
+"tr": "zoom"
+},
+{
+"t0": 36.457,
+"t1": 40.013,
+"scene": "patterns",
+"p": {
+"i": 0
+},
+"sec": "open",
+"tr": "whipY"
+},
+{
+"t0": 40.013,
+"t1": 43.569,
+"scene": "patterns",
+"p": {
+"i": 1
+},
+"sec": "open",
+"tr": "flash"
+},
+{
+"t0": 43.569,
+"t1": 47.125,
+"scene": "kin",
+"p": {
+"l": [
+"WEALTH HAPPENS",
+"TO OTHER PEOPLE"
+],
+"acc": "OTHER",
+"v": "left"
+},
+"sec": "open",
+"tr": "whipY"
+},
+{
+"t0": 47.125,
+"t1": 50.681,
+"scene": "brain",
+"p": {
+"v": "wire"
+},
+"sec": "open",
+"tr": "wipe"
+},
+{
+"t0": 50.681,
+"t1": 54.237,
+"scene": "kin",
+"p": {
+"l": [
+"NOT RANDOM.",
+"PSYCHOLOGICAL."
+],
+"acc": "PSYCHOLOGICAL.",
+"v": "stack"
+},
+"sec": "open",
+"tr": "zoom"
+},
+{
+"t0": 54.237,
+"t1": 57.793,
+"scene": "lens",
+"p": {},
+"sec": "open",
+"tr": "cut"
+},
+{
+"t0": 57.793,
+"t1": 61.096,
+"scene": "factors",
+"p": {},
+"sec": "open",
+"tr": "zoom"
+},
+{
+"t0": 61.096,
+"t1": 64.399,
+"scene": "city",
+"p": {
+"tod": "day",
+"cam": "street"
+},
+"sec": "open",
+"tr": "whipY"
+},
+{
+"t0": 64.399,
+"t1": 67.702,
+"scene": "scaleTilt",
+"p": {},
+"sec": "open",
+"tr": "slide"
+},
+{
+"t0": 67.702,
+"t1": 71.004,
+"scene": "mountain",
+"p": {
+"v": 0
+},
+"sec": "open",
+"tr": "whipX"
+},
+{
+"t0": 71.004,
+"t1": 74.307,
+"scene": "kin",
+"p": {
+"l": [
+"WHY DO SOME PEOPLE",
+"BUILD LASTING WEALTH?"
+],
+"acc": "LASTING",
+"v": "center"
+},
+"sec": "open",
+"tr": "whipY"
+},
+{
+"t0": 74.307,
+"t1": 77.61,
+"scene": "chase",
+"p": {},
+"sec": "open",
+"tr": "zoom"
+},
+{
+"t0": 77.61,
+"t1": 80.745,
+"scene": "sevenMap",
+"p": {
+"n": 1
+},
+"sec": "open",
+"tr": "iris"
+},
+{
+"t0": 80.745,
+"t1": 83.88,
+"scene": "hero",
+"p": {
+"icon": "bolt",
+"t": "The pull of now",
+"s": "instant rewards",
+"lay": "right",
+"bg": "card"
+},
+"sec": "open",
+"tr": "wipe"
+},
+{
+"t0": 83.88,
+"t1": 87.015,
+"scene": "sevenMap",
+"p": {
+"n": 3
+},
+"sec": "open",
+"tr": "match"
+},
+{
+"t0": 87.015,
+"t1": 90.151,
+"scene": "hero",
+"p": {
+"icon": "hourglass",
+"t": "Learning to wait",
+"lay": "left"
+},
+"sec": "open",
+"tr": "wipe"
+},
+{
+"t0": 90.151,
+"t1": 93.286,
+"scene": "sevenMap",
+"p": {
+"n": 5
+},
+"sec": "open",
+"tr": "slide"
+},
+{
+"t0": 93.286,
+"t1": 96.421,
+"scene": "hero",
+"p": {
+"icon": "key",
+"t": "Earning vs owning",
+"lay": "right",
+"bg": "olive"
+},
+"sec": "open",
+"tr": "zoom"
+},
+{
+"t0": 96.421,
+"t1": 99.556,
+"scene": "sevenMap",
+"p": {
+"n": 7
+},
+"sec": "open",
+"tr": "flash"
+},
+{
+"t0": 99.556,
+"t1": 104.206,
+"scene": "title",
+"p": {},
+"sec": "open",
+"tr": "flash"
+},
+{
+"t0": 104.206,
+"t1": 107.106,
+"scene": "kitchen",
+"p": {
+"v": "table"
+},
+"sec": "ch1",
+"tr": "zoom"
+},
+{
+"t0": 107.106,
+"t1": 110.006,
+"scene": "child",
+"p": {
+"v": "listen"
+},
+"sec": "ch1",
+"tr": "whipY"
+},
+{
+"t0": 110.006,
+"t1": 112.906,
+"scene": "kitchen",
+"p": {
+"v": "bill"
+},
+"sec": "ch1",
+"tr": "iris"
+},
+{
+"t0": 112.906,
+"t1": 115.806,
+"scene": "boiler",
+"p": {},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 115.806,
+"t1": 118.706,
+"scene": "child",
+"p": {
+"v": "piggy"
+},
+"sec": "ch1",
+"tr": "iris"
+},
+{
+"t0": 118.706,
+"t1": 122.062,
+"scene": "scripts",
+"p": {
+"v": "title"
+},
+"sec": "ch1",
+"tr": "wipe"
+},
+{
+"t0": 122.062,
+"t1": 125.418,
+"scene": "brain",
+"p": {
+"v": "roots"
+},
+"sec": "ch1",
+"tr": "flash"
+},
+{
+"t0": 125.418,
+"t1": 128.774,
+"scene": "scripts",
+"p": {
+"v": "evil"
+},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 128.774,
+"t1": 132.13,
+"scene": "scripts",
+"p": {
+"v": "greedy"
+},
+"sec": "ch1",
+"tr": "slide"
+},
+{
+"t0": 132.13,
+"t1": 135.485,
+"scene": "scripts",
+"p": {
+"v": "solve"
+},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 135.485,
+"t1": 138.75,
+"scene": "quad",
+"p": {
+"k": 0
+},
+"sec": "ch1",
+"tr": "match"
+},
+{
+"t0": 138.75,
+"t1": 142.015,
+"scene": "quad",
+"p": {
+"k": 1
+},
+"sec": "ch1",
+"tr": "iris"
+},
+{
+"t0": 142.015,
+"t1": 145.28,
+"scene": "quad",
+"p": {
+"k": 2
+},
+"sec": "ch1",
+"tr": "zoom"
+},
+{
+"t0": 145.28,
+"t1": 148.545,
+"scene": "quad",
+"p": {
+"k": 3
+},
+"sec": "ch1",
+"tr": "wipe"
+},
+{
+"t0": 148.545,
+"t1": 151.81,
+"scene": "mirrorIn",
+"p": {},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 151.81,
+"t1": 155.075,
+"scene": "kin",
+"p": {
+"l": [
+"IT FEELS LIKE",
+"COMMON SENSE"
+],
+"acc": "COMMON",
+"v": "box"
+},
+"sec": "ch1",
+"tr": "match"
+},
+{
+"t0": 155.075,
+"t1": 158.341,
+"scene": "quadAll",
+"p": {},
+"sec": "ch1",
+"tr": "iris"
+},
+{
+"t0": 158.341,
+"t1": 161.201,
+"scene": "show",
+"p": {},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 161.201,
+"t1": 164.06,
+"scene": "hoard",
+"p": {},
+"sec": "ch1",
+"tr": "wipe"
+},
+{
+"t0": 164.06,
+"t1": 166.92,
+"scene": "vault",
+"p": {},
+"sec": "ch1",
+"tr": "whipX"
+},
+{
+"t0": 166.92,
+"t1": 169.78,
+"scene": "spendFast",
+"p": {},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 169.78,
+"t1": 172.64,
+"scene": "wallet",
+"p": {},
+"sec": "ch1",
+"tr": "match"
+},
+{
+"t0": 172.64,
+"t1": 175.499,
+"scene": "kin",
+"p": {
+"l": [
+"IT WON'T LAST"
+],
+"acc": "LAST",
+"v": "left"
+},
+"sec": "ch1",
+"tr": "iris"
+},
+{
+"t0": 175.499,
+"t1": 178.359,
+"scene": "kin",
+"p": {
+"l": [
+"A BELIEF DOESN'T HAVE",
+"TO BE TRUE"
+],
+"acc": "TRUE",
+"v": "center"
+},
+"sec": "ch1",
+"tr": "zoom"
+},
+{
+"t0": 178.359,
+"t1": 181.219,
+"scene": "steer",
+"p": {},
+"sec": "ch1",
+"tr": "whipY"
+},
+{
+"t0": 181.219,
+"t1": 184.079,
+"scene": "blinkers",
+"p": {},
+"sec": "ch1",
+"tr": "iris"
+},
+{
+"t0": 184.079,
+"t1": 186.938,
+"scene": "missed",
+"p": {},
+"sec": "ch1",
+"tr": "match"
+},
+{
+"t0": 186.938,
+"t1": 189.798,
+"scene": "ceiling",
+"p": {},
+"sec": "ch1",
+"tr": "wipe"
+},
+{
+"t0": 189.798,
+"t1": 192.658,
+"scene": "ceilingZoom",
+"p": {},
+"sec": "ch1",
+"tr": "slide"
+},
+{
+"t0": 192.658,
+"t1": 195.543,
+"scene": "siblings",
+"p": {
+"k": 0
+},
+"sec": "ch1",
+"tr": "iris"
+},
+{
+"t0": 195.543,
+"t1": 198.429,
+"scene": "envelope",
+"p": {},
+"sec": "ch1",
+"tr": "match"
+},
+{
+"t0": 198.429,
+"t1": 201.314,
+"scene": "siblings",
+"p": {
+"k": 1
+},
+"sec": "ch1",
+"tr": "wipe"
+},
+{
+"t0": 201.314,
+"t1": 204.199,
+"scene": "study",
+"p": {},
+"sec": "ch1",
+"tr": "match"
+},
+{
+"t0": 204.199,
+"t1": 207.084,
+"scene": "house",
+"p": {
+"v": "family"
+},
+"sec": "ch1",
+"tr": "whipY"
+},
+{
+"t0": 207.084,
+"t1": 209.97,
+"scene": "fork",
+"p": {
+"a": "AVOID",
+"b": "UNDERSTAND"
+},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 209.97,
+"t1": 212.855,
+"scene": "kin",
+"p": {
+"l": [
+"SAME HOUSE.",
+"DIFFERENT SCRIPTS."
+],
+"acc": "DIFFERENT",
+"v": "stack"
+},
+"sec": "ch1",
+"tr": "flash"
+},
+{
+"t0": 212.855,
+"t1": 216.087,
+"scene": "rewrite",
+"p": {},
+"sec": "ch1",
+"tr": "slide"
+},
+{
+"t0": 216.087,
+"t1": 219.319,
+"scene": "journal",
+"p": {
+"q": "What did I learn about money growing up?"
+},
+"sec": "ch1",
+"tr": "zoom"
+},
+{
+"t0": 219.319,
+"t1": 222.551,
+"scene": "journal",
+"p": {
+"q": "Is it serving me today?"
+},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 222.551,
+"t1": 225.783,
+"scene": "brain",
+"p": {
+"v": "rewire"
+},
+"sec": "ch1",
+"tr": "whipX"
+},
+{
+"t0": 225.783,
+"t1": 229.015,
+"scene": "path",
+"p": {
+"v": 0
+},
+"sec": "ch1",
+"tr": "slide"
+},
+{
+"t0": 229.015,
+"t1": 231.991,
+"scene": "magnet",
+"p": {},
+"sec": "ch2",
+"tr": "flash"
+},
+{
+"t0": 231.991,
+"t1": 234.967,
+"scene": "scaleNow",
+"p": {},
+"sec": "ch2",
+"tr": "zoom"
+},
+{
+"t0": 234.967,
+"t1": 237.943,
+"scene": "discount",
+"p": {},
+"sec": "ch2",
+"tr": "whipY"
+},
+{
+"t0": 237.943,
+"t1": 240.919,
+"scene": "kin",
+"p": {
+"l": [
+"PRESENT",
+"BIAS"
+],
+"acc": "BIAS",
+"v": "center"
+},
+"sec": "ch2",
+"tr": "cut"
+},
+{
+"t0": 240.919,
+"t1": 243.896,
+"scene": "discountCurve",
+"p": {},
+"sec": "ch2",
+"tr": "whipX"
+},
+{
+"t0": 243.896,
+"t1": 247.176,
+"scene": "neuron",
+"p": {},
+"sec": "ch2",
+"tr": "match"
+},
+{
+"t0": 247.176,
+"t1": 250.456,
+"scene": "dopamine",
+"p": {},
+"sec": "ch2",
+"tr": "cut"
+},
+{
+"t0": 250.456,
+"t1": 253.735,
+"scene": "cartHover",
+"p": {},
+"sec": "ch2",
+"tr": "whipX"
+},
+{
+"t0": 253.735,
+"t1": 257.015,
+"scene": "chaseLoop",
+"p": {},
+"sec": "ch2",
+"tr": "slide"
+},
+{
+"t0": 257.015,
+"t1": 260.295,
+"scene": "kin",
+"p": {
+"l": [
+"THE ECONOMY",
+"KNOWS IT"
+],
+"acc": "KNOWS",
+"v": "left"
+},
+"sec": "ch2",
+"tr": "whipY"
+},
+{
+"t0": 260.295,
+"t1": 263.445,
+"scene": "checkout",
+"p": {
+"v": "one"
+},
+"sec": "ch2",
+"tr": "match"
+},
+{
+"t0": 263.445,
+"t1": 266.596,
+"scene": "checkout",
+"p": {
+"v": "bnpl"
+},
+"sec": "ch2",
+"tr": "flash"
+},
+{
+"t0": 266.596,
+"t1": 269.746,
+"scene": "flashSale",
+"p": {},
+"sec": "ch2",
+"tr": "slide"
+},
+{
+"t0": 269.746,
+"t1": 272.897,
+"scene": "notif",
+"p": {},
+"sec": "ch2",
+"tr": "iris"
+},
+{
+"t0": 272.897,
+"t1": 276.108,
+"scene": "app",
+"p": {
+"k": 0
+},
+"sec": "ch2",
+"tr": "cut"
+},
+{
+"t0": 276.108,
+"t1": 279.318,
+"scene": "app",
+"p": {
+"k": 1
+},
+"sec": "ch2",
+"tr": "flash"
+},
+{
+"t0": 279.318,
+"t1": 282.529,
+"scene": "app",
+"p": {
+"k": 2
+},
+"sec": "ch2",
+"tr": "iris"
+},
+{
+"t0": 282.529,
+"t1": 285.74,
+"scene": "instal",
+"p": {},
+"sec": "ch2",
+"tr": "wipe"
+},
+{
+"t0": 285.74,
+"t1": 288.951,
+"scene": "distance",
+"p": {},
+"sec": "ch2",
+"tr": "cut"
+},
+{
+"t0": 288.951,
+"t1": 292.161,
+"scene": "thumbBuy",
+"p": {},
+"sec": "ch2",
+"tr": "flash"
+},
+{
+"t0": 292.161,
+"t1": 295.372,
+"scene": "kin",
+"p": {
+"l": [
+"LESS TIME",
+"TO THINK"
+],
+"acc": "THINK",
+"v": "box"
+},
+"sec": "ch2",
+"tr": "whipY"
+},
+{
+"t0": 295.372,
+"t1": 298.728,
+"scene": "coffee",
+"p": {},
+"sec": "ch2",
+"tr": "match"
+},
+{
+"t0": 298.728,
+"t1": 302.084,
+"scene": "subs",
+"p": {},
+"sec": "ch2",
+"tr": "cut"
+},
+{
+"t0": 302.084,
+"t1": 305.44,
+"scene": "delivery",
+"p": {},
+"sec": "ch2",
+"tr": "match"
+},
+{
+"t0": 305.44,
+"t1": 308.795,
+"scene": "noRuin",
+"p": {},
+"sec": "ch2",
+"tr": "whipX"
+},
+{
+"t0": 308.795,
+"t1": 312.151,
+"scene": "leak",
+"p": {},
+"sec": "ch2",
+"tr": "cut"
+},
+{
+"t0": 312.151,
+"t1": 315.454,
+"scene": "receipt",
+"p": {},
+"sec": "ch2",
+"tr": "whipX"
+},
+{
+"t0": 315.454,
+"t1": 318.757,
+"scene": "tally",
+"p": {},
+"sec": "ch2",
+"tr": "flash"
+},
+{
+"t0": 318.757,
+"t1": 322.06,
+"scene": "cart",
+"p": {},
+"sec": "ch2",
+"tr": "whipY"
+},
+{
+"t0": 322.06,
+"t1": 325.363,
+"scene": "total",
+"p": {},
+"sec": "ch2",
+"tr": "slide"
+},
+{
+"t0": 325.363,
+"t1": 328.665,
+"scene": "scoreboard",
+"p": {},
+"sec": "ch2",
+"tr": "whipY"
+},
+{
+"t0": 328.665,
+"t1": 331.968,
+"scene": "kin",
+"p": {
+"l": [
+"NOBODY WAS",
+"KEEPING SCORE"
+],
+"acc": "SCORE",
+"v": "center"
+},
+"sec": "ch2",
+"tr": "slide"
+},
+{
+"t0": 331.968,
+"t1": 335.059,
+"scene": "enjoy",
+"p": {},
+"sec": "ch2",
+"tr": "flash"
+},
+{
+"t0": 335.059,
+"t1": 338.15,
+"scene": "defaultSwitch",
+"p": {},
+"sec": "ch2",
+"tr": "zoom"
+},
+{
+"t0": 338.15,
+"t1": 341.24,
+"scene": "spentBefore",
+"p": {},
+"sec": "ch2",
+"tr": "whipX"
+},
+{
+"t0": 341.24,
+"t1": 344.331,
+"scene": "seedLost",
+"p": {},
+"sec": "ch2",
+"tr": "cut"
+},
+{
+"t0": 344.331,
+"t1": 347.766,
+"scene": "office",
+"p": {
+"v": "promo"
+},
+"sec": "ch3",
+"tr": "flash"
+},
+{
+"t0": 347.766,
+"t1": 351.202,
+"scene": "raise",
+"p": {},
+"sec": "ch3",
+"tr": "match"
+},
+{
+"t0": 351.202,
+"t1": 354.637,
+"scene": "payVanish",
+"p": {},
+"sec": "ch3",
+"tr": "slide"
+},
+{
+"t0": 354.637,
+"t1": 358.072,
+"scene": "absorb",
+"p": {},
+"sec": "ch3",
+"tr": "zoom"
+},
+{
+"t0": 358.072,
+"t1": 360.995,
+"scene": "flat",
+"p": {
+"k": 0
+},
+"sec": "ch3",
+"tr": "wipe"
+},
+{
+"t0": 360.995,
+"t1": 363.918,
+"scene": "car",
+"p": {},
+"sec": "ch3",
+"tr": "whipX"
+},
+{
+"t0": 363.918,
+"t1": 366.841,
+"scene": "upgrades",
+"p": {},
+"sec": "ch3",
+"tr": "wipe"
+},
+{
+"t0": 366.841,
+"t1": 369.765,
+"scene": "flat",
+"p": {
+"k": 1
+},
+"sec": "ch3",
+"tr": "whipY"
+},
+{
+"t0": 369.765,
+"t1": 372.688,
+"scene": "lines2",
+"p": {
+"m": "together"
+},
+"sec": "ch3",
+"tr": "slide"
+},
+{
+"t0": 372.688,
+"t1": 375.611,
+"scene": "gapWord",
+"p": {},
+"sec": "ch3",
+"tr": "cut"
+},
+{
+"t0": 375.611,
+"t1": 378.587,
+"scene": "kin",
+"p": {
+"l": [
+"HEDONIC",
+"ADAPTATION"
+],
+"acc": "ADAPTATION",
+"v": "center"
+},
+"sec": "ch3",
+"tr": "iris"
+},
+{
+"t0": 378.587,
+"t1": 381.563,
+"scene": "paper1971",
+"p": {},
+"sec": "ch3",
+"tr": "cut"
+},
+{
+"t0": 381.563,
+"t1": 384.539,
+"scene": "treadmill",
+"p": {},
+"sec": "ch3",
+"tr": "flash"
+},
+{
+"t0": 384.539,
+"t1": 387.515,
+"scene": "baseline",
+"p": {},
+"sec": "ch3",
+"tr": "cut"
+},
+{
+"t0": 387.515,
+"t1": 390.491,
+"scene": "luxury",
+"p": {},
+"sec": "ch3",
+"tr": "zoom"
+},
+{
+"t0": 390.491,
+"t1": 393.702,
+"scene": "street",
+"p": {
+"v": "homes"
+},
+"sec": "ch3",
+"tr": "cut"
+},
+{
+"t0": 393.702,
+"t1": 396.913,
+"scene": "social",
+"p": {},
+"sec": "ch3",
+"tr": "zoom"
+},
+{
+"t0": 396.913,
+"t1": 400.123,
+"scene": "feedCompare",
+"p": {},
+"sec": "ch3",
+"tr": "match"
+},
+{
+"t0": 400.123,
+"t1": 403.334,
+"scene": "kitchenNew",
+"p": {},
+"sec": "ch3",
+"tr": "wipe"
+},
+{
+"t0": 403.334,
+"t1": 406.545,
+"scene": "jones",
+"p": {},
+"sec": "ch3",
+"tr": "whipX"
+},
+{
+"t0": 406.545,
+"t1": 409.756,
+"scene": "budgetSheet",
+"p": {},
+"sec": "ch3",
+"tr": "flash"
+},
+{
+"t0": 409.756,
+"t1": 412.966,
+"scene": "kin",
+"p": {
+"l": [
+"NEVER ON",
+"THE BUDGET"
+],
+"acc": "BUDGET",
+"v": "left"
+},
+"sec": "ch3",
+"tr": "whipX"
+},
+{
+"t0": 412.966,
+"t1": 416.018,
+"scene": "lines2",
+"p": {
+"m": "climb"
+},
+"sec": "ch3",
+"tr": "whipY"
+},
+{
+"t0": 416.018,
+"t1": 419.07,
+"scene": "surplusFlat",
+"p": {},
+"sec": "ch3",
+"tr": "wipe"
+},
+{
+"t0": 419.07,
+"t1": 422.122,
+"scene": "doublePay",
+"p": {},
+"sec": "ch3",
+"tr": "whipY"
+},
+{
+"t0": 422.122,
+"t1": 425.174,
+"scene": "insecure",
+"p": {},
+"sec": "ch3",
+"tr": "wipe"
+},
+{
+"t0": 425.174,
+"t1": 428.227,
+"scene": "mountain",
+"p": {
+"v": 1
+},
+"sec": "ch3",
+"tr": "cut"
+},
+{
+"t0": 428.227,
+"t1": 431.166,
+"scene": "lines2",
+"p": {
+"m": "chart"
+},
+"sec": "ch3",
+"tr": "wipe"
+},
+{
+"t0": 431.166,
+"t1": 434.106,
+"scene": "ladder",
+"p": {},
+"sec": "ch3",
+"tr": "whipY"
+},
+{
+"t0": 434.106,
+"t1": 437.045,
+"scene": "postcode",
+"p": {},
+"sec": "ch3",
+"tr": "slide"
+},
+{
+"t0": 437.045,
+"t1": 439.985,
+"scene": "things",
+"p": {},
+"sec": "ch3",
+"tr": "whipX"
+},
+{
+"t0": 439.985,
+"t1": 442.924,
+"scene": "gapZoom",
+"p": {},
+"sec": "ch3",
+"tr": "whipY"
+},
+{
+"t0": 442.924,
+"t1": 445.864,
+"scene": "lines2",
+"p": {
+"m": "closed"
+},
+"sec": "ch3",
+"tr": "iris"
+},
+{
+"t0": 445.864,
+"t1": 448.803,
+"scene": "kin",
+"p": {
+"l": [
+"THE GAP",
+"NEVER OPENS"
+],
+"acc": "GAP",
+"v": "stack"
+},
+"sec": "ch3",
+"tr": "slide"
+},
+{
+"t0": 448.803,
+"t1": 452.273,
+"scene": "protect",
+"p": {},
+"sec": "ch3",
+"tr": "whipX"
+},
+{
+"t0": 452.273,
+"t1": 455.744,
+"scene": "splitRaise",
+"p": {},
+"sec": "ch3",
+"tr": "wipe"
+},
+{
+"t0": 455.744,
+"t1": 459.214,
+"scene": "lines2",
+"p": {
+"m": "widen"
+},
+"sec": "ch3",
+"tr": "cut"
+},
+{
+"t0": 459.214,
+"t1": 462.685,
+"scene": "kin",
+"p": {
+"l": [
+"WIDEN THE GAP",
+"ON PURPOSE"
+],
+"acc": "PURPOSE",
+"v": "center"
+},
+"sec": "ch3",
+"tr": "wipe"
+},
+{
+"t0": 462.685,
+"t1": 465.671,
+"scene": "archive",
+"p": {
+"y": "1960s \u00b7 STANFORD"
+},
+"sec": "ch4",
+"tr": "flash"
+},
+{
+"t0": 465.671,
+"t1": 468.658,
+"scene": "lab",
+"p": {
+"v": "offer"
+},
+"sec": "ch4",
+"tr": "cut"
+},
+{
+"t0": 468.658,
+"t1": 471.644,
+"scene": "lab",
+"p": {
+"v": "choice"
+},
+"sec": "ch4",
+"tr": "slide"
+},
+{
+"t0": 471.644,
+"t1": 474.63,
+"scene": "lab",
+"p": {
+"v": "eat"
+},
+"sec": "ch4",
+"tr": "flash"
+},
+{
+"t0": 474.63,
+"t1": 477.617,
+"scene": "lab",
+"p": {
+"v": "sing"
+},
+"sec": "ch4",
+"tr": "iris"
+},
+{
+"t0": 477.617,
+"t1": 480.603,
+"scene": "lab",
+"p": {
+"v": "away"
+},
+"sec": "ch4",
+"tr": "cut"
+},
+{
+"t0": 480.603,
+"t1": 483.716,
+"scene": "followUp",
+"p": {},
+"sec": "ch4",
+"tr": "flash"
+},
+{
+"t0": 483.716,
+"t1": 486.829,
+"scene": "outcomes",
+"p": {},
+"sec": "ch4",
+"tr": "wipe"
+},
+{
+"t0": 486.829,
+"t1": 489.942,
+"scene": "study2018",
+"p": {},
+"sec": "ch4",
+"tr": "cut"
+},
+{
+"t0": 489.942,
+"t1": 493.055,
+"scene": "background",
+"p": {},
+"sec": "ch4",
+"tr": "whipX"
+},
+{
+"t0": 493.055,
+"t1": 496.168,
+"scene": "kin",
+"p": {
+"l": [
+"NOT BORN",
+"DISCIPLINED"
+],
+"acc": "DISCIPLINED",
+"v": "left"
+},
+"sec": "ch4",
+"tr": "wipe"
+},
+{
+"t0": 496.168,
+"t1": 499.281,
+"scene": "envStrategy",
+"p": {},
+"sec": "ch4",
+"tr": "zoom"
+},
+{
+"t0": 499.281,
+"t1": 502.431,
+"scene": "lab",
+"p": {
+"v": "cover"
+},
+"sec": "ch4",
+"tr": "cut"
+},
+{
+"t0": 502.431,
+"t1": 505.582,
+"scene": "hide",
+"p": {},
+"sec": "ch4",
+"tr": "match"
+},
+{
+"t0": 505.582,
+"t1": 508.732,
+"scene": "adultHide",
+"p": {},
+"sec": "ch4",
+"tr": "whipY"
+},
+{
+"t0": 508.732,
+"t1": 511.883,
+"scene": "kin",
+"p": {
+"l": [
+"CHANGE THE",
+"SITUATION"
+],
+"acc": "SITUATION",
+"v": "box"
+},
+"sec": "ch4",
+"tr": "cut"
+},
+{
+"t0": 511.883,
+"t1": 514.935,
+"scene": "auto",
+"p": {},
+"sec": "ch4",
+"tr": "match"
+},
+{
+"t0": 514.935,
+"t1": 517.987,
+"scene": "cardRemove",
+"p": {},
+"sec": "ch4",
+"tr": "flash"
+},
+{
+"t0": 517.987,
+"t1": 521.039,
+"scene": "wait24",
+"p": {},
+"sec": "ch4",
+"tr": "cut"
+},
+{
+"t0": 521.039,
+"t1": 524.091,
+"scene": "willpower",
+"p": {},
+"sec": "ch4",
+"tr": "whipX"
+},
+{
+"t0": 524.091,
+"t1": 527.143,
+"scene": "design",
+"p": {},
+"sec": "ch4",
+"tr": "wipe"
+},
+{
+"t0": 527.143,
+"t1": 530.095,
+"scene": "future",
+"p": {
+"k": 0
+},
+"sec": "ch4",
+"tr": "cut"
+},
+{
+"t0": 530.095,
+"t1": 533.047,
+"scene": "hershfield",
+"p": {},
+"sec": "ch4",
+"tr": "zoom"
+},
+{
+"t0": 533.047,
+"t1": 535.998,
+"scene": "future",
+"p": {
+"k": 1
+},
+"sec": "ch4",
+"tr": "whipY"
+},
+{
+"t0": 535.998,
+"t1": 538.95,
+"scene": "stranger",
+"p": {},
+"sec": "ch4",
+"tr": "iris"
+},
+{
+"t0": 538.95,
+"t1": 541.902,
+"scene": "handshake",
+"p": {},
+"sec": "ch4",
+"tr": "wipe"
+},
+{
+"t0": 541.902,
+"t1": 544.854,
+"scene": "kin",
+"p": {
+"l": [
+"INVEST IN",
+"YOURSELF"
+],
+"acc": "YOURSELF",
+"v": "center"
+},
+"sec": "ch4",
+"tr": "match"
+},
+{
+"t0": 544.854,
+"t1": 547.806,
+"scene": "future",
+"p": {
+"k": 2
+},
+"sec": "ch4",
+"tr": "whipY"
+},
+{
+"t0": 547.806,
+"t1": 550.758,
+"scene": "chess",
+"p": {
+"v": 1
+},
+"sec": "ch4",
+"tr": "flash"
+},
+{
+"t0": 550.758,
+"t1": 554.133,
+"scene": "trade",
+"p": {},
+"sec": "ch4",
+"tr": "wipe"
+},
+{
+"t0": 554.133,
+"t1": 557.509,
+"scene": "freedom",
+"p": {},
+"sec": "ch4",
+"tr": "zoom"
+},
+{
+"t0": 557.509,
+"t1": 560.884,
+"scene": "hourglass",
+"p": {},
+"sec": "ch4",
+"tr": "slide"
+},
+{
+"t0": 560.884,
+"t1": 564.259,
+"scene": "sunrise",
+"p": {},
+"sec": "ch4",
+"tr": "iris"
+},
+{
+"t0": 564.259,
+"t1": 567.505,
+"scene": "calendar",
+"p": {
+"m": "months"
+},
+"sec": "ch5",
+"tr": "flash"
+},
+{
+"t0": 567.505,
+"t1": 570.75,
+"scene": "dial",
+"p": {},
+"sec": "ch5",
+"tr": "cut"
+},
+{
+"t0": 570.75,
+"t1": 573.996,
+"scene": "calendar",
+"p": {
+"m": "decades"
+},
+"sec": "ch5",
+"tr": "flash"
+},
+{
+"t0": 573.996,
+"t1": 577.241,
+"scene": "horizon",
+"p": {},
+"sec": "ch5",
+"tr": "whipY"
+},
+{
+"t0": 577.241,
+"t1": 580.597,
+"scene": "kin",
+"p": {
+"l": [
+"COMPOUNDING"
+],
+"acc": "COMPOUNDING",
+"v": "center"
+},
+"sec": "ch5",
+"tr": "whipX"
+},
+{
+"t0": 580.597,
+"t1": 583.953,
+"scene": "snowball",
+"p": {},
+"sec": "ch5",
+"tr": "iris"
+},
+{
+"t0": 583.953,
+"t1": 587.309,
+"scene": "compoundIntro",
+"p": {},
+"sec": "ch5",
+"tr": "whipY"
+},
+{
+"t0": 587.309,
+"t1": 590.664,
+"scene": "accel",
+"p": {},
+"sec": "ch5",
+"tr": "whipX"
+},
+{
+"t0": 590.664,
+"t1": 594.02,
+"scene": "overtake",
+"p": {},
+"sec": "ch5",
+"tr": "iris"
+},
+{
+"t0": 594.02,
+"t1": 597.209,
+"scene": "r72",
+"p": {
+"k": 0
+},
+"sec": "ch5",
+"tr": "zoom"
+},
+{
+"t0": 597.209,
+"t1": 600.398,
+"scene": "r72",
+"p": {
+"k": 1
+},
+"sec": "ch5",
+"tr": "iris"
+},
+{
+"t0": 600.398,
+"t1": 603.588,
+"scene": "r72",
+"p": {
+"k": 2
+},
+"sec": "ch5",
+"tr": "slide"
+},
+{
+"t0": 603.588,
+"t1": 606.777,
+"scene": "r72",
+"p": {
+"k": 3
+},
+"sec": "ch5",
+"tr": "cut"
+},
+{
+"t0": 606.777,
+"t1": 609.966,
+"scene": "doubling",
+"p": {},
+"sec": "ch5",
+"tr": "whipY"
+},
+{
+"t0": 609.966,
+"t1": 613.155,
+"scene": "doubling2",
+"p": {},
+"sec": "ch5",
+"tr": "iris"
+},
+{
+"t0": 613.155,
+"t1": 616.344,
+"scene": "decadesBars",
+"p": {},
+"sec": "ch5",
+"tr": "whipX"
+},
+{
+"t0": 616.344,
+"t1": 619.534,
+"scene": "kin",
+"p": {
+"l": [
+"THE FINAL DECADES",
+"MATTER MOST"
+],
+"acc": "FINAL",
+"v": "left"
+},
+"sec": "ch5",
+"tr": "cut"
+},
+{
+"t0": 619.534,
+"t1": 622.723,
+"scene": "illus",
+"p": {},
+"sec": "ch5",
+"tr": "whipY"
+},
+{
+"t0": 622.723,
+"t1": 625.912,
+"scene": "compound",
+"p": {
+"m": "start"
+},
+"sec": "ch5",
+"tr": "cut"
+},
+{
+"t0": 625.912,
+"t1": 629.101,
+"scene": "compound",
+"p": {
+"m": 10
+},
+"sec": "ch5",
+"tr": "match"
+},
+{
+"t0": 629.101,
+"t1": 632.29,
+"scene": "num",
+"p": {
+"n": 34617,
+"l": "AFTER 10 YEARS \u00b7 \u00a324,000 PAID IN"
+},
+"sec": "ch5",
+"tr": "cut"
+},
+{
+"t0": 632.29,
+"t1": 635.48,
+"scene": "compound",
+"p": {
+"m": 30
+},
+"sec": "ch5",
+"tr": "iris"
+},
+{
+"t0": 635.48,
+"t1": 638.669,
+"scene": "num",
+"p": {
+"n": 243994,
+"l": "AFTER 30 YEARS \u00b7 \u00a372,000 PAID IN"
+},
+"sec": "ch5",
+"tr": "slide"
+},
+{
+"t0": 638.669,
+"t1": 641.858,
+"scene": "growthSplit",
+"p": {},
+"sec": "ch5",
+"tr": "whipY"
+},
+{
+"t0": 641.858,
+"t1": 645.047,
+"scene": "kin",
+"p": {
+"l": [
+"MOSTLY GROWTH,",
+"NOT DEPOSITS"
+],
+"acc": "GROWTH,",
+"v": "stack"
+},
+"sec": "ch5",
+"tr": "slide"
+},
+{
+"t0": 645.047,
+"t1": 648.35,
+"scene": "market",
+"p": {},
+"sec": "ch5",
+"tr": "wipe"
+},
+{
+"t0": 648.35,
+"t1": 651.653,
+"scene": "crash",
+"p": {},
+"sec": "ch5",
+"tr": "whipX"
+},
+{
+"t0": 651.653,
+"t1": 654.955,
+"scene": "flatline",
+"p": {},
+"sec": "ch5",
+"tr": "zoom"
+},
+{
+"t0": 654.955,
+"t1": 658.258,
+"scene": "hourglass2",
+"p": {},
+"sec": "ch5",
+"tr": "whipX"
+},
+{
+"t0": 658.258,
+"t1": 661.561,
+"scene": "startEarly",
+"p": {},
+"sec": "ch5",
+"tr": "flash"
+},
+{
+"t0": 661.561,
+"t1": 664.864,
+"scene": "kin",
+"p": {
+"l": [
+"START EARLY.",
+"EVEN SMALL."
+],
+"acc": "EARLY.",
+"v": "center"
+},
+"sec": "ch5",
+"tr": "zoom"
+},
+{
+"t0": 664.864,
+"t1": 668.299,
+"scene": "storm",
+"p": {},
+"sec": "ch5",
+"tr": "iris"
+},
+{
+"t0": 668.299,
+"t1": 671.735,
+"scene": "compass",
+"p": {},
+"sec": "ch5",
+"tr": "wipe"
+},
+{
+"t0": 671.735,
+"t1": 675.17,
+"scene": "noise",
+"p": {},
+"sec": "ch5",
+"tr": "slide"
+},
+{
+"t0": 675.17,
+"t1": 678.605,
+"scene": "kin",
+"p": {
+"l": [
+"PATIENCE IS",
+"A STRATEGY"
+],
+"acc": "STRATEGY",
+"v": "box"
+},
+"sec": "ch5",
+"tr": "whipX"
+},
+{
+"t0": 678.605,
+"t1": 681.619,
+"scene": "tree",
+"p": {},
+"sec": "ch5",
+"tr": "cut"
+},
+{
+"t0": 681.619,
+"t1": 684.633,
+"scene": "skills",
+"p": {},
+"sec": "ch5",
+"tr": "slide"
+},
+{
+"t0": 684.633,
+"t1": 687.647,
+"scene": "health",
+"p": {},
+"sec": "ch5",
+"tr": "iris"
+},
+{
+"t0": 687.647,
+"t1": 690.66,
+"scene": "network",
+"p": {},
+"sec": "ch5",
+"tr": "match"
+},
+{
+"t0": 690.66,
+"t1": 693.674,
+"scene": "learnDaily",
+"p": {},
+"sec": "ch5",
+"tr": "whipY"
+},
+{
+"t0": 693.674,
+"t1": 696.688,
+"scene": "earningPower",
+"p": {},
+"sec": "ch5",
+"tr": "zoom"
+},
+{
+"t0": 696.688,
+"t1": 699.702,
+"scene": "engine",
+"p": {},
+"sec": "ch5",
+"tr": "flash"
+},
+{
+"t0": 699.702,
+"t1": 702.754,
+"scene": "kin",
+"p": {
+"l": [
+"EARNING",
+"VS OWNING"
+],
+"acc": "OWNING",
+"v": "center"
+},
+"sec": "ch6",
+"tr": "zoom"
+},
+{
+"t0": 702.754,
+"t1": 705.806,
+"scene": "compareEO",
+"p": {},
+"sec": "ch6",
+"tr": "whipX"
+},
+{
+"t0": 705.806,
+"t1": 708.858,
+"scene": "timeForMoney",
+"p": {},
+"sec": "ch6",
+"tr": "wipe"
+},
+{
+"t0": 708.858,
+"t1": 711.91,
+"scene": "keepWorking",
+"p": {},
+"sec": "ch6",
+"tr": "slide"
+},
+{
+"t0": 711.91,
+"t1": 714.962,
+"scene": "mountain",
+"p": {
+"v": 2
+},
+"sec": "ch6",
+"tr": "whipY"
+},
+{
+"t0": 714.962,
+"t1": 718.265,
+"scene": "salaryStop",
+"p": {},
+"sec": "ch6",
+"tr": "whipX"
+},
+{
+"t0": 718.265,
+"t1": 721.568,
+"scene": "assetClock",
+"p": {},
+"sec": "ch6",
+"tr": "zoom"
+},
+{
+"t0": 721.568,
+"t1": 724.871,
+"scene": "assets",
+"p": {
+"k": "business"
+},
+"sec": "ch6",
+"tr": "wipe"
+},
+{
+"t0": 724.871,
+"t1": 728.173,
+"scene": "assets",
+"p": {
+"k": "shares"
+},
+"sec": "ch6",
+"tr": "match"
+},
+{
+"t0": 728.173,
+"t1": 731.476,
+"scene": "assets",
+"p": {
+"k": "property"
+},
+"sec": "ch6",
+"tr": "iris"
+},
+{
+"t0": 731.476,
+"t1": 734.779,
+"scene": "assets",
+"p": {
+"k": "ip"
+},
+"sec": "ch6",
+"tr": "slide"
+},
+{
+"t0": 734.779,
+"t1": 737.719,
+"scene": "rentTime",
+"p": {},
+"sec": "ch6",
+"tr": "whipY"
+},
+{
+"t0": 737.719,
+"t1": 740.658,
+"scene": "hoursCap",
+"p": {},
+"sec": "ch6",
+"tr": "slide"
+},
+{
+"t0": 740.658,
+"t1": 743.598,
+"scene": "machine",
+"p": {},
+"sec": "ch6",
+"tr": "whipX"
+},
+{
+"t0": 743.598,
+"t1": 746.537,
+"scene": "machineGrow",
+"p": {},
+"sec": "ch6",
+"tr": "wipe"
+},
+{
+"t0": 746.537,
+"t1": 749.477,
+"scene": "beyondEffort",
+"p": {},
+"sec": "ch6",
+"tr": "whipX"
+},
+{
+"t0": 749.477,
+"t1": 752.416,
+"scene": "kin",
+"p": {
+"l": [
+"BUILD",
+"THE MACHINE"
+],
+"acc": "MACHINE",
+"v": "left"
+},
+"sec": "ch6",
+"tr": "iris"
+},
+{
+"t0": 752.416,
+"t1": 755.356,
+"scene": "chess",
+"p": {
+"v": 2
+},
+"sec": "ch6",
+"tr": "match"
+},
+{
+"t0": 755.356,
+"t1": 758.45,
+"scene": "highEarner",
+"p": {},
+"sec": "ch6",
+"tr": "slide"
+},
+{
+"t0": 758.45,
+"t1": 761.544,
+"scene": "lifestyleCost",
+"p": {},
+"sec": "ch6",
+"tr": "zoom"
+},
+{
+"t0": 761.544,
+"t1": 764.639,
+"scene": "redundancy",
+"p": {},
+"sec": "ch6",
+"tr": "slide"
+},
+{
+"t0": 764.639,
+"t1": 767.733,
+"scene": "modest",
+"p": {},
+"sec": "ch6",
+"tr": "whipY"
+},
+{
+"t0": 767.733,
+"t1": 770.827,
+"scene": "ownershipStack",
+"p": {},
+"sec": "ch6",
+"tr": "iris"
+},
+{
+"t0": 770.827,
+"t1": 773.921,
+"scene": "book",
+"p": {},
+"sec": "ch6",
+"tr": "flash"
+},
+{
+"t0": 773.921,
+"t1": 777.015,
+"scene": "belowMeans",
+"p": {},
+"sec": "ch6",
+"tr": "cut"
+},
+{
+"t0": 777.015,
+"t1": 780.109,
+"scene": "streetModest",
+"p": {},
+"sec": "ch6",
+"tr": "match"
+},
+{
+"t0": 780.109,
+"t1": 783.009,
+"scene": "riskDice",
+"p": {},
+"sec": "ch6",
+"tr": "slide"
+},
+{
+"t0": 783.009,
+"t1": 785.909,
+"scene": "learnFirst",
+"p": {},
+"sec": "ch6",
+"tr": "wipe"
+},
+{
+"t0": 785.909,
+"t1": 788.81,
+"scene": "basket",
+"p": {},
+"sec": "ch6",
+"tr": "match"
+},
+{
+"t0": 788.81,
+"t1": 791.71,
+"scene": "warning",
+"p": {},
+"sec": "ch6",
+"tr": "cut"
+},
+{
+"t0": 791.71,
+"t1": 794.61,
+"scene": "kin",
+"p": {
+"l": [
+"UNDERSTANDING",
+"OVER ENTHUSIASM"
+],
+"acc": "UNDERSTANDING",
+"v": "stack"
+},
+"sec": "ch6",
+"tr": "iris"
+},
+{
+"t0": 794.61,
+"t1": 797.658,
+"scene": "kin",
+"p": {
+"l": [
+"START SMALL"
+],
+"acc": "SMALL",
+"v": "center"
+},
+"sec": "ch6",
+"tr": "flash"
+},
+{
+"t0": 797.658,
+"t1": 800.706,
+"scene": "startCard",
+"p": {
+"k": 0
+},
+"sec": "ch6",
+"tr": "cut"
+},
+{
+"t0": 800.706,
+"t1": 803.754,
+"scene": "startCard",
+"p": {
+"k": 1
+},
+"sec": "ch6",
+"tr": "zoom"
+},
+{
+"t0": 803.754,
+"t1": 806.802,
+"scene": "startCard",
+"p": {
+"k": 2
+},
+"sec": "ch6",
+"tr": "whipX"
+},
+{
+"t0": 806.802,
+"t1": 809.85,
+"scene": "startCard",
+"p": {
+"k": 3
+},
+"sec": "ch6",
+"tr": "whipY"
+},
+{
+"t0": 809.85,
+"t1": 812.898,
+"scene": "ownTrade",
+"p": {},
+"sec": "ch6",
+"tr": "match"
+},
+{
+"t0": 812.898,
+"t1": 815.946,
+"scene": "seedling",
+"p": {},
+"sec": "ch6",
+"tr": "slide"
+},
+{
+"t0": 815.946,
+"t1": 819.209,
+"scene": "question",
+"p": {
+"a": "HOW CAN I EARN MORE?",
+"b": "WHAT CAN I OWN?"
+},
+"sec": "ch6",
+"tr": "wipe"
+},
+{
+"t0": 819.209,
+"t1": 822.472,
+"scene": "poundOnce",
+"p": {},
+"sec": "ch6",
+"tr": "zoom"
+},
+{
+"t0": 822.472,
+"t1": 825.735,
+"scene": "poundWork",
+"p": {},
+"sec": "ch6",
+"tr": "match"
+},
+{
+"t0": 825.735,
+"t1": 828.998,
+"scene": "path",
+"p": {
+"v": 1
+},
+"sec": "ch6",
+"tr": "wipe"
+},
+{
+"t0": 828.998,
+"t1": 832.261,
+"scene": "kin",
+"p": {
+"l": [
+"CHOOSE THE",
+"SECOND OPTION"
+],
+"acc": "SECOND",
+"v": "left"
+},
+"sec": "ch6",
+"tr": "whipX"
+},
+{
+"t0": 832.261,
+"t1": 835.524,
+"scene": "sunrise",
+"p": {
+"v": 1
+},
+"sec": "ch6",
+"tr": "wipe"
+},
+{
+"t0": 835.524,
+"t1": 838.459,
+"scene": "tuesday",
+"p": {},
+"sec": "ch7",
+"tr": "flash"
+},
+{
+"t0": 838.459,
+"t1": 841.394,
+"scene": "unseen",
+"p": {},
+"sec": "ch7",
+"tr": "zoom"
+},
+{
+"t0": 841.394,
+"t1": 844.328,
+"scene": "kin",
+"p": {
+"l": [
+"DECISIONS",
+"NOBODY SEES"
+],
+"acc": "NOBODY",
+"v": "center"
+},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 844.328,
+"t1": 847.304,
+"scene": "choice",
+"p": {
+"a": "ORDER IN",
+"b": "COOK"
+},
+"sec": "ch7",
+"tr": "zoom"
+},
+{
+"t0": 847.304,
+"t1": 850.28,
+"scene": "choice",
+"p": {
+"a": "SCROLL",
+"b": "READ"
+},
+"sec": "ch7",
+"tr": "whipX"
+},
+{
+"t0": 850.28,
+"t1": 853.257,
+"scene": "insurance",
+"p": {},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 853.257,
+"t1": 856.233,
+"scene": "askRaise",
+"p": {},
+"sec": "ch7",
+"tr": "match"
+},
+{
+"t0": 856.233,
+"t1": 859.209,
+"scene": "accounts",
+"p": {},
+"sec": "ch7",
+"tr": "whipX"
+},
+{
+"t0": 859.209,
+"t1": 862.777,
+"scene": "dismiss",
+"p": {},
+"sec": "ch7",
+"tr": "whipY"
+},
+{
+"t0": 862.777,
+"t1": 866.344,
+"scene": "habitSystem",
+"p": {},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 866.344,
+"t1": 869.912,
+"scene": "kin",
+"p": {
+"l": [
+"YEAR AFTER",
+"YEAR"
+],
+"acc": "YEAR",
+"v": "box"
+},
+"sec": "ch7",
+"tr": "wipe"
+},
+{
+"t0": 869.912,
+"t1": 873.069,
+"scene": "twoVersions",
+"p": {
+"m": "day"
+},
+"sec": "ch7",
+"tr": "flash"
+},
+{
+"t0": 873.069,
+"t1": 876.225,
+"scene": "lunch",
+"p": {},
+"sec": "ch7",
+"tr": "zoom"
+},
+{
+"t0": 876.225,
+"t1": 879.382,
+"scene": "cancelSub",
+"p": {},
+"sec": "ch7",
+"tr": "slide"
+},
+{
+"t0": 879.382,
+"t1": 882.538,
+"scene": "investDiff",
+"p": {},
+"sec": "ch7",
+"tr": "zoom"
+},
+{
+"t0": 882.538,
+"t1": 885.695,
+"scene": "twoVersions",
+"p": {
+"m": "year"
+},
+"sec": "ch7",
+"tr": "flash"
+},
+{
+"t0": 885.695,
+"t1": 888.851,
+"scene": "twoVersions",
+"p": {
+"m": "decade"
+},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 888.851,
+"t1": 892.008,
+"scene": "kin",
+"p": {
+"l": [
+"AFTER A DECADE,",
+"IT'S DRAMATIC"
+],
+"acc": "DRAMATIC",
+"v": "left"
+},
+"sec": "ch7",
+"tr": "slide"
+},
+{
+"t0": 892.008,
+"t1": 894.994,
+"scene": "smtTitle",
+"p": {},
+"sec": "ch7",
+"tr": "iris"
+},
+{
+"t0": 894.994,
+"t1": 897.981,
+"scene": "smt",
+"p": {},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 897.981,
+"t1": 900.967,
+"scene": "commit",
+"p": {},
+"sec": "ch7",
+"tr": "flash"
+},
+{
+"t0": 900.967,
+"t1": 903.953,
+"scene": "autoFollow",
+"p": {},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 903.953,
+"t1": 906.94,
+"scene": "smtRise",
+"p": {},
+"sec": "ch7",
+"tr": "iris"
+},
+{
+"t0": 906.94,
+"t1": 909.926,
+"scene": "kin",
+"p": {
+"l": [
+"DECIDE ONCE.",
+"FOLLOW AUTOMATICALLY."
+],
+"acc": "ONCE.",
+"v": "stack"
+},
+"sec": "ch7",
+"tr": "slide"
+},
+{
+"t0": 909.926,
+"t1": 912.826,
+"scene": "payFirst",
+"p": {},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 912.826,
+"t1": 915.726,
+"scene": "jars",
+"p": {},
+"sec": "ch7",
+"tr": "slide"
+},
+{
+"t0": 915.726,
+"t1": 918.626,
+"scene": "review",
+"p": {},
+"sec": "ch7",
+"tr": "zoom"
+},
+{
+"t0": 918.626,
+"t1": 921.526,
+"scene": "consistency",
+"p": {},
+"sec": "ch7",
+"tr": "flash"
+},
+{
+"t0": 921.526,
+"t1": 924.427,
+"scene": "steps",
+"p": {
+"h": "THE SYSTEM",
+"items": [
+"Pay yourself first",
+"Give every pound a job",
+"Review monthly"
+]
+},
+"sec": "ch7",
+"tr": "slide"
+},
+{
+"t0": 924.427,
+"t1": 927.816,
+"scene": "mirrorDebt",
+"p": {},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 927.816,
+"t1": 931.206,
+"scene": "overdraft",
+"p": {},
+"sec": "ch7",
+"tr": "wipe"
+},
+{
+"t0": 931.206,
+"t1": 934.595,
+"scene": "minPay",
+"p": {},
+"sec": "ch7",
+"tr": "match"
+},
+{
+"t0": 934.595,
+"t1": 937.985,
+"scene": "erode",
+"p": {},
+"sec": "ch7",
+"tr": "slide"
+},
+{
+"t0": 937.985,
+"t1": 941.374,
+"scene": "bill",
+"p": {},
+"sec": "ch7",
+"tr": "iris"
+},
+{
+"t0": 941.374,
+"t1": 944.764,
+"scene": "kin",
+"p": {
+"l": [
+"WHICH DIRECTION",
+"DOES YOURS RUN?"
+],
+"acc": "DIRECTION",
+"v": "center"
+},
+"sec": "ch7",
+"tr": "flash"
+},
+{
+"t0": 944.764,
+"t1": 948.205,
+"scene": "two",
+"p": {
+"m": "return"
+},
+"sec": "close",
+"tr": "zoom"
+},
+{
+"t0": 948.205,
+"t1": 951.646,
+"scene": "city",
+"p": {
+"tod": "dusk",
+"cam": "aerial"
+},
+"sec": "close",
+"tr": "slide"
+},
+{
+"t0": 951.646,
+"t1": 955.087,
+"scene": "kin",
+"p": {
+"l": [
+"NEVER ONE",
+"EXTRAORDINARY DECISION"
+],
+"acc": "EXTRAORDINARY",
+"v": "left"
+},
+"sec": "close",
+"tr": "zoom"
+},
+{
+"t0": 955.087,
+"t1": 958.298,
+"scene": "recap",
+"p": {
+"k": 0
+},
+"sec": "close",
+"tr": "slide"
+},
+{
+"t0": 958.298,
+"t1": 961.509,
+"scene": "recap",
+"p": {
+"k": 1
+},
+"sec": "close",
+"tr": "flash"
+},
+{
+"t0": 961.509,
+"t1": 964.719,
+"scene": "recap",
+"p": {
+"k": 2
+},
+"sec": "close",
+"tr": "whipX"
+},
+{
+"t0": 964.719,
+"t1": 967.93,
+"scene": "recap",
+"p": {
+"k": 3
+},
+"sec": "close",
+"tr": "match"
+},
+{
+"t0": 967.93,
+"t1": 971.141,
+"scene": "recap",
+"p": {
+"k": 4
+},
+"sec": "close",
+"tr": "flash"
+},
+{
+"t0": 971.141,
+"t1": 974.352,
+"scene": "recap",
+"p": {
+"k": 5
+},
+"sec": "close",
+"tr": "cut"
+},
+{
+"t0": 974.352,
+"t1": 977.563,
+"scene": "two",
+"p": {
+"m": "end"
+},
+"sec": "close",
+"tr": "whipY"
+},
+{
+"t0": 977.563,
+"t1": 981.131,
+"scene": "kin",
+"p": {
+"l": [
+"NOT LUCK.",
+"NOT A SECRET.",
+"NOT ONE BIG MOVE."
+],
+"acc": "LUCK.",
+"v": "stack"
+},
+"sec": "close",
+"tr": "zoom"
+},
+{
+"t0": 981.131,
+"t1": 984.698,
+"scene": "formula",
+"p": {},
+"sec": "close",
+"tr": "iris"
+},
+{
+"t0": 984.698,
+"t1": 988.266,
+"scene": "compoundGold",
+"p": {},
+"sec": "close",
+"tr": "slide"
+},
+{
+"t0": 988.266,
+"t1": 991.126,
+"scene": "startList",
+"p": {
+"k": 0
+},
+"sec": "close",
+"tr": "iris"
+},
+{
+"t0": 991.126,
+"t1": 993.986,
+"scene": "startList",
+"p": {
+"k": 1
+},
+"sec": "close",
+"tr": "whipX"
+},
+{
+"t0": 993.986,
+"t1": 996.845,
+"scene": "startList",
+"p": {
+"k": 2
+},
+"sec": "close",
+"tr": "whipY"
+},
+{
+"t0": 996.845,
+"t1": 999.705,
+"scene": "startList",
+"p": {
+"k": 3
+},
+"sec": "close",
+"tr": "cut"
+},
+{
+"t0": 999.705,
+"t1": 1002.565,
+"scene": "startList",
+"p": {
+"k": 4
+},
+"sec": "close",
+"tr": "wipe"
+},
+{
+"t0": 1002.565,
+"t1": 1005.425,
+"scene": "kin",
+"p": {
+"l": [
+"ALL OF IT",
+"COMPOUNDS"
+],
+"acc": "COMPOUNDS",
+"v": "center"
+},
+"sec": "close",
+"tr": "flash"
+},
+{
+"t0": 1005.425,
+"t1": 1008.66,
+"scene": "startWhere",
+"p": {},
+"sec": "close",
+"tr": "cut"
+},
+{
+"t0": 1008.66,
+"t1": 1011.894,
+"scene": "fork",
+"p": {
+"a": "WHERE YOU START",
+"b": "WHERE YOU GO"
+},
+"sec": "close",
+"tr": "slide"
+},
+{
+"t0": 1011.894,
+"t1": 1017.729,
+"scene": "finale",
+"p": {},
+"sec": "close",
+"tr": "zoom"
+},
+{
+"t0": 1017.729,
+"t1": 1029.582,
+"scene": "cta",
+"p": {},
+"sec": "cta",
+"tr": "flash"
+}
+],
+"paras": [
+{
+"key": "open:0",
+"sec": "open",
+"name": "Opening",
+"t0": 1.0,
+"t1": 17.709,
+"text": "Two people start work in the same year, on the same salary, in the same city. Twenty years later, one of them owns assets, has options and sleeps well. The other earns more than ever, and still feels one bad month away from trouble."
+},
+{
+"key": "open:1",
+"sec": "open",
+"name": "Opening",
+"t0": 18.159,
+"t1": 36.007,
+"text": "Neither won the lottery. Neither inherited a fortune. So what separated them? It wasn't a single brilliant investment or one lucky break. It was something quieter, and far more powerful: the way each of them thought about money, and the thousands of small decisions that thinking produced."
+},
+{
+"key": "open:2",
+"sec": "open",
+"name": "Opening",
+"t0": 36.457,
+"t1": 57.343,
+"text": "Look closely and you'll find the same patterns again and again. The same pay rise, spent twice over. The same savings plan, abandoned in March. The same feeling that wealth is something that happens to other people. These patterns aren't random. They're psychological, and once you can see them, you can start to change them."
+},
+{
+"key": "open:3",
+"sec": "open",
+"name": "Opening",
+"t0": 57.793,
+"t1": 77.16,
+"text": "Of course, circumstances matter. Income, family background, health and the economy you're born into all shape what's possible. This film won't pretend otherwise. But within those circumstances, psychology still decides a remarkable amount. Why do some people build lasting wealth, while others spend their whole lives chasing it? Let's find out."
+},
+{
+"key": "open:4",
+"sec": "open",
+"name": "Opening",
+"t0": 77.61,
+"t1": 99.256,
+"text": "Over the next few minutes, we'll explore seven forces that quietly shape every financial life: the beliefs we inherit, the pull of instant rewards, the trap of an ever-rising lifestyle, the discipline of waiting, the power of thinking in decades, the difference between earning and owning, and the ordinary decisions that add up to an extraordinary result."
+},
+{
+"key": "ch1:0",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Money Story You Inherited",
+"t0": 104.206,
+"t1": 118.256,
+"text": "Long before you earned your first pound, you were learning about money. You learned it at the kitchen table, from overheard arguments, from the way your parents reacted to a bill, a bonus or a broken boiler."
+},
+{
+"key": "ch1:1",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Money Story You Inherited",
+"t0": 118.706,
+"t1": 135.035,
+"text": "Financial psychologist Brad Klontz calls these lessons money scripts: deeply held, often unconscious beliefs about money, usually formed in childhood. Money is the root of all evil. Rich people are greedy. There will never be enough. Or the opposite: money will solve everything."
+},
+{
+"key": "ch1:2",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Money Story You Inherited",
+"t0": 135.485,
+"t1": 157.891,
+"text": "Researchers have grouped these beliefs into patterns. Some people avoid money altogether, convinced it corrupts. Some worship it, believing that more of it will finally make them happy. Some tie their self-worth to their net worth, and some stay so vigilant that they can never enjoy a penny they've earned. Each pattern feels like common sense from the inside."
+},
+{
+"key": "ch1:3",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Money Story You Inherited",
+"t0": 158.341,
+"t1": 175.049,
+"text": "These scripts rarely announce themselves. They show up as behaviour. The person who grew up with scarcity may hoard every penny, too frightened to invest. Another, raised in the same conditions, may spend the moment money arrives, because experience taught them it won't last."
+},
+{
+"key": "ch1:4",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Money Story You Inherited",
+"t0": 175.499,
+"t1": 192.208,
+"text": "Here's the important part. A belief doesn't have to be true to steer your decisions. If you believe wealth is for other people, you won't study it, plan for it or notice the opportunities in front of you. The belief quietly becomes a ceiling."
+},
+{
+"key": "ch1:5",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Money Story You Inherited",
+"t0": 192.658,
+"t1": 212.405,
+"text": "Think about how differently two siblings can turn out. One watched their parents argue about money and decided never to look at a bank statement. The other watched the same arguments and decided to understand money so well that it could never frighten them again. Same house, same lessons, completely different scripts."
+},
+{
+"key": "ch1:6",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Money Story You Inherited",
+"t0": 212.855,
+"t1": 227.665,
+"text": "But scripts can be rewritten. The first step is simply noticing them. Ask yourself: what did I learn about money growing up, and is it actually serving me today? That single question is where a new financial story begins."
+},
+{
+"key": "ch2:0",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Pull of Now",
+"t0": 229.015,
+"t1": 243.446,
+"text": "Now consider the most powerful force working against your bank balance: the pull of now. Your brain is wired to prefer rewards today over rewards tomorrow, even when tomorrow's reward is much bigger. Economists call this present bias."
+},
+{
+"key": "ch2:1",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Pull of Now",
+"t0": 243.896,
+"t1": 259.845,
+"text": "Neuroscience research shows that dopamine responds strongly to the anticipation of a reward. That's why the moment before you click buy can feel better than the thing you actually bought. The excitement is in the chase, and the modern economy knows it."
+},
+{
+"key": "ch2:2",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Pull of Now",
+"t0": 260.295,
+"t1": 272.447,
+"text": "One-click checkout. Buy now, pay later. Flash sales that end at midnight. Notifications engineered to arrive exactly when you're bored. Every step between wanting something and owning it has been carefully removed."
+},
+{
+"key": "ch2:3",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Pull of Now",
+"t0": 272.897,
+"t1": 294.922,
+"text": "Think about how a modern shopping app works. Your card is saved. Your address is saved. Recommendations appear before you've even searched. The total is broken into small, painless instalments. Every design decision is made to shorten the distance between impulse and payment, and the shorter that distance, the less time your rational mind has to step in."
+},
+{
+"key": "ch2:4",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Pull of Now",
+"t0": 295.372,
+"t1": 311.701,
+"text": "And each individual purchase feels harmless. A coffee here, a subscription there, a delivery you'd forgotten about by the time it arrived. No single choice ruins anyone. The damage comes from repetition, because small leaks, repeated daily, can drain a surprisingly large tank."
+},
+{
+"key": "ch2:5",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Pull of Now",
+"t0": 312.151,
+"t1": 331.518,
+"text": "Try a simple exercise. Add up every small, unplanned purchase from the last month: the snacks, the upgrades, the in-app extras, the things bought simply because they were on offer. For many people, the total is genuinely surprising, not because any one item was extravagant, but because nobody was keeping score."
+},
+{
+"key": "ch2:6",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Pull of Now",
+"t0": 331.968,
+"t1": 342.981,
+"text": "The problem isn't enjoying life. It's when instant gratification becomes the default setting, and every spare pound is spent before it ever has the chance to become something more."
+},
+{
+"key": "ch3:0",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 The Lifestyle Trap",
+"t0": 344.331,
+"t1": 357.622,
+"text": "Here's a pattern that catches millions of capable, hard-working people. They get a pay rise, and within months it has vanished. Not stolen. Not wasted on anything dramatic. Simply absorbed into a slightly better life."
+},
+{
+"key": "ch3:1",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 The Lifestyle Trap",
+"t0": 358.072,
+"t1": 375.161,
+"text": "A nicer flat. A newer car on finance. Upgraded phones, better holidays, more meals out. Each step feels earned, and often it is. But when spending rises every time income rises, the gap between the two never grows. That gap is where wealth is built."
+},
+{
+"key": "ch3:2",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 The Lifestyle Trap",
+"t0": 375.611,
+"t1": 390.041,
+"text": "Psychologists call the underlying mechanism hedonic adaptation. In 1971, Philip Brickman and Donald Campbell described a hedonic treadmill: we quickly get used to improvements, and our sense of normal moves up with them. Yesterday's luxury becomes today's baseline."
+},
+{
+"key": "ch3:3",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 The Lifestyle Trap",
+"t0": 390.491,
+"t1": 412.516,
+"text": "And there's a social dimension too. We judge our lives against the people around us. When friends upgrade their cars, take bigger holidays and post better kitchens, our own perfectly good life can suddenly feel inadequate. Keeping up with everyone else is one of the most expensive habits there is, and it's almost never written on a budget."
+},
+{
+"key": "ch3:4",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 The Lifestyle Trap",
+"t0": 412.966,
+"t1": 427.777,
+"text": "So the income line climbs, the spending line climbs right alongside it, and the surplus, the money that could actually work for you, stays stubbornly flat. Some people earn twice what they once did and feel no more secure."
+},
+{
+"key": "ch3:5",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 The Lifestyle Trap",
+"t0": 428.227,
+"t1": 448.353,
+"text": "Picture it as a chart. Two lines rise together across the years: what you earn and what you spend. At every stage, the person looks successful. A better job title, a better postcode, better things. But the space between those lines, the only space where savings and investments can grow, never opens up."
+},
+{
+"key": "ch3:6",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 The Lifestyle Trap",
+"t0": 448.803,
+"t1": 461.335,
+"text": "The escape isn't refusing every upgrade. It's deciding, in advance, that a portion of every increase is protected. Raise your lifestyle slowly, and raise your savings first. Let the gap widen on purpose."
+},
+{
+"key": "ch4:0",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Discipline of Waiting",
+"t0": 462.685,
+"t1": 480.153,
+"text": "In the late 1960s, psychologist Walter Mischel ran a now-famous experiment at Stanford. Children were offered one treat immediately, or two if they could wait alone for a few minutes. Some ate it straight away. Others sang, covered their eyes or turned away from the plate."
+},
+{
+"key": "ch4:1",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Discipline of Waiting",
+"t0": 480.603,
+"t1": 498.831,
+"text": "Follow-up studies linked waiting with better outcomes later in life. But a larger replication in 2018 found the effect was much smaller than first thought, and heavily shaped by family background and circumstances. The lesson isn't that some people are born disciplined. It's that environment and strategy matter."
+},
+{
+"key": "ch4:2",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Discipline of Waiting",
+"t0": 499.281,
+"t1": 511.433,
+"text": "The children who managed to wait didn't simply resist harder. They changed the situation. They looked away, distracted themselves, made the temptation less visible. That's exactly how adults succeed with money too."
+},
+{
+"key": "ch4:3",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Discipline of Waiting",
+"t0": 511.883,
+"t1": 526.693,
+"text": "Automate your savings so the decision is made before you see the money. Remove saved cards from shopping sites. Wait twenty-four hours before any non-essential purchase. You're not relying on willpower. You're designing a situation where waiting becomes easier."
+},
+{
+"key": "ch4:4",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Discipline of Waiting",
+"t0": 527.143,
+"t1": 550.308,
+"text": "There's another powerful technique: give your future self a face. Studies by Hal Hershfield and colleagues found that people who felt more connected to their future selves tended to make more patient financial choices. When your future self feels like a stranger, saving for them feels like giving money away. When they feel like you, it feels like investing in yourself."
+},
+{
+"key": "ch4:5",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Discipline of Waiting",
+"t0": 550.758,
+"t1": 562.909,
+"text": "Delayed gratification isn't denial. It's a trade: a smaller pleasure now in exchange for freedom, security and choice later. And the longer you're willing to wait, the more powerful that trade becomes."
+},
+{
+"key": "ch5:0",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Thinking in Decades",
+"t0": 564.259,
+"t1": 576.791,
+"text": "Most people think about money in months: this month's bills, next month's payday. Wealthy people tend to think in years, and often in decades. That shift in time horizon changes almost every decision."
+},
+{
+"key": "ch5:1",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Thinking in Decades",
+"t0": 577.241,
+"t1": 593.57,
+"text": "The reason is compounding. When your money earns a return, and that return earns a return of its own, growth begins to accelerate. Early on it barely seems to move. Later, it can grow faster than you could ever add to it yourself."
+},
+{
+"key": "ch5:2",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Thinking in Decades",
+"t0": 594.02,
+"t1": 619.084,
+"text": "There's a quick way to feel the power of this, known as the rule of seventy-two. Divide seventy-two by an annual growth rate, and you get a rough idea of how many years it takes for money to double. At six per cent, about twelve years. At nine per cent, about eight. Double, then double again, then again. That's why the final decades matter so much."
+},
+{
+"key": "ch5:3",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Thinking in Decades",
+"t0": 619.534,
+"t1": 644.597,
+"text": "Here's an illustration, not a promise. Imagine investing two hundred pounds a month at a steady seven per cent a year. After ten years, you'd have contributed twenty-four thousand pounds, and the pot would be worth nearly thirty-five thousand. After thirty years, contributions of seventy-two thousand could have grown to almost two hundred and forty-four thousand. Most of that final figure comes from growth, not deposits."
+},
+{
+"key": "ch5:4",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Thinking in Decades",
+"t0": 645.047,
+"t1": 664.414,
+"text": "Real markets don't rise in a straight line. There are crashes, recoveries and long stretches of nothing much at all. But the principle holds: time is the most important ingredient, and it's the one you can never get back. Starting early, even with small amounts, often matters more than starting big."
+},
+{
+"key": "ch5:5",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Thinking in Decades",
+"t0": 664.864,
+"t1": 678.155,
+"text": "Long-term thinking also protects you from panic. When you know where you're going, a bad week or a bad year becomes noise, not a reason to abandon the plan. Patience isn't passive. It's a strategy."
+},
+{
+"key": "ch5:6",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Thinking in Decades",
+"t0": 678.605,
+"t1": 698.352,
+"text": "Thinking in decades also changes what you invest in beyond money. Skills, health, relationships and reputation all compound in exactly the same way. A little learning every day, applied for ten years, can transform your earning power, and earning power is the engine that feeds every other part of your financial life."
+},
+{
+"key": "ch6:0",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Earning Versus Owning",
+"t0": 699.702,
+"t1": 714.512,
+"text": "There's a crucial distinction that most of us are never taught: the difference between earning money and owning assets. Income is what you receive for your time. Wealth is what you keep, and what keeps working when you stop."
+},
+{
+"key": "ch6:1",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Earning Versus Owning",
+"t0": 714.962,
+"t1": 734.329,
+"text": "A salary stops the moment you stop working. An asset can produce value whether you're at your desk, on holiday or asleep. A business that serves customers. Shares in companies. Property that generates rent. Intellectual property, such as a book, a course or software, that can be sold again and again."
+},
+{
+"key": "ch6:2",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Earning Versus Owning",
+"t0": 734.779,
+"t1": 754.906,
+"text": "Think of it as the difference between renting out your time and building a machine. When you sell your time, your income has a ceiling: there are only so many hours in a day. When you build or buy assets, you're creating something that can grow beyond the limits of your own effort."
+},
+{
+"key": "ch6:3",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Earning Versus Owning",
+"t0": 755.356,
+"t1": 779.659,
+"text": "This is why high earners aren't always wealthy. A surgeon with an expensive lifestyle and no assets may be one redundancy away from difficulty, while a modest earner who has steadily bought ownership can have far more freedom. In their research for The Millionaire Next Door, Thomas Stanley and William Danko found that many of the millionaires they studied lived well below their means."
+},
+{
+"key": "ch6:4",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Earning Versus Owning",
+"t0": 780.109,
+"t1": 794.16,
+"text": "Every asset carries risk, and none is guaranteed. That's why understanding matters more than enthusiasm. Learn how something works before you put money into it, spread your risk, and be wary of anyone promising fast, effortless returns."
+},
+{
+"key": "ch6:5",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Earning Versus Owning",
+"t0": 794.61,
+"t1": 815.496,
+"text": "And ownership doesn't have to start big. It can start with a workplace pension and a company match you'd otherwise leave on the table. With a low-cost index fund. With a small side business that solves a real problem. With skills that let you create something you own, rather than only trading hours for pay."
+},
+{
+"key": "ch6:6",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Earning Versus Owning",
+"t0": 815.946,
+"t1": 834.174,
+"text": "But the mindset shift is simple and profound. Stop asking only, how can I earn more? Start asking, what can I own? Each pound can be spent once, or it can be put to work for years. Wealth begins when you start choosing the second option more often."
+},
+{
+"key": "ch7:0",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 The Decisions Nobody Sees",
+"t0": 835.524,
+"t1": 843.878,
+"text": "Wealth is rarely built in a single dramatic moment. It's built on an ordinary Tuesday, in decisions nobody else will ever see."
+},
+{
+"key": "ch7:1",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 The Decisions Nobody Sees",
+"t0": 844.328,
+"t1": 858.759,
+"text": "Choosing to cook instead of ordering in. Reading about investing instead of scrolling. Comparing prices before renewing insurance. Asking for the pay rise. Learning a skill that makes you more valuable. Checking your accounts instead of avoiding them."
+},
+{
+"key": "ch7:2",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 The Decisions Nobody Sees",
+"t0": 859.209,
+"t1": 869.462,
+"text": "Each decision is small enough to dismiss. That's precisely why they matter. Because decisions become habits, habits become systems, and systems quietly produce results year after year."
+},
+{
+"key": "ch7:3",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 The Decisions Nobody Sees",
+"t0": 869.912,
+"t1": 891.558,
+"text": "Imagine two versions of the same person over a single year. One makes the slightly better choice just a few times a week: brings lunch, cancels an unused subscription, invests the difference. The other changes nothing. On any given day, you couldn't tell them apart. After a year, the difference is clear. After a decade, it's dramatic."
+},
+{
+"key": "ch7:4",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 The Decisions Nobody Sees",
+"t0": 892.008,
+"t1": 909.476,
+"text": "Behavioural economists Richard Thaler and Shlomo Benartzi showed how powerful this can be. Their Save More Tomorrow programme invited employees to commit future pay rises to savings in advance. Because the decision was made once, and followed automatically, savings rates rose substantially over the following years."
+},
+{
+"key": "ch7:5",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 The Decisions Nobody Sees",
+"t0": 909.926,
+"t1": 923.977,
+"text": "So build systems that make good decisions automatic. Pay yourself first, on payday. Give every pound a job. Review your money monthly, the way a business reviews its accounts. Then let consistency do what intensity never could."
+},
+{
+"key": "ch7:6",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 The Decisions Nobody Sees",
+"t0": 924.427,
+"t1": 943.414,
+"text": "And remember, this works in both directions. Small, repeated mistakes compound too: the overdraft that becomes normal, the minimum payment on a credit card, the bill you never question. The same mathematics that builds wealth can quietly erode it. Which direction yours runs is decided, once again, by everyday choices."
+},
+{
+"key": "close:0",
+"sec": "close",
+"name": "Conclusion \u2014 The Psychology of Building Wealth",
+"t0": 944.764,
+"t1": 954.637,
+"text": "Let's return to those two people who started out on the same salary, in the same city. The difference between them was never one extraordinary decision."
+},
+{
+"key": "close:1",
+"sec": "close",
+"name": "Conclusion \u2014 The Psychology of Building Wealth",
+"t0": 955.087,
+"t1": 977.113,
+"text": "One noticed the money story they'd inherited and chose to rewrite it. One resisted the constant pull of now. One let the gap between income and spending widen, learned to wait, thought in decades and steadily turned earnings into ownership. And they did it through decisions so ordinary that nobody noticed, until the results were impossible to miss."
+},
+{
+"key": "close:2",
+"sec": "close",
+"name": "Conclusion \u2014 The Psychology of Building Wealth",
+"t0": 977.563,
+"t1": 987.816,
+"text": "That's the real psychology of getting rich. Not luck. Not a secret. Not one big move. It's repeated behaviour, deliberate choices and long-term thinking, compounded over time."
+},
+{
+"key": "close:3",
+"sec": "close",
+"name": "Conclusion \u2014 The Psychology of Building Wealth",
+"t0": 988.266,
+"t1": 1004.975,
+"text": "So start where you are. Notice one money belief worth questioning. Remove one source of instant temptation. Protect part of your next pay rise. Automate one good decision. Learn about one asset you could own. None of it is dramatic. All of it compounds."
+},
+{
+"key": "close:4",
+"sec": "close",
+"name": "Conclusion \u2014 The Psychology of Building Wealth",
+"t0": 1005.425,
+"t1": 1013.779,
+"text": "Your circumstances shape where you start. Your decisions shape where you go. And the next one is already in front of you."
+},
+{
+"key": "cta:0",
+"sec": "cta",
+"name": "Closing (after the documentary)",
+"t0": 1017.729,
+"t1": 1027.982,
+"text": "If you'd like to explore these principles further, click the link in the description to get your copy of Millionaire Mindset: Build the Foundation of Your Success."
+}
+],
+"chapters": [
+{
+"t": 104.206,
+"num": "CHAPTER 1",
+"name": "The Money Story You Inherited"
+},
+{
+"t": 229.015,
+"num": "CHAPTER 2",
+"name": "The Pull of Now"
+},
+{
+"t": 344.331,
+"num": "CHAPTER 3",
+"name": "The Lifestyle Trap"
+},
+{
+"t": 462.685,
+"num": "CHAPTER 4",
+"name": "The Discipline of Waiting"
+},
+{
+"t": 564.259,
+"num": "CHAPTER 5",
+"name": "Thinking in Decades"
+},
+{
+"t": 699.702,
+"num": "CHAPTER 6",
+"name": "Earning Versus Owning"
+},
+{
+"t": 835.524,
+"num": "CHAPTER 7",
+"name": "The Decisions Nobody Sees"
+},
+{
+"t": 944.764,
+"num": "CONCLUSION",
+"name": "The Psychology of Building Wealth"
+}
+]
+}

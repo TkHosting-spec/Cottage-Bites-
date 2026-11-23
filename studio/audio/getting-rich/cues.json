@@ -1,0 +1,1358 @@
+{
+"integrated_lufs": -20.0,
+"true_peak_dbtp": -2.0,
+"cues": [
+{
+"t": 1.0,
+"label": "section open"
+},
+{
+"t": 3.74,
+"label": "whipY \u2192 city"
+},
+{
+"t": 6.72,
+"label": "cut \u2192 payslip"
+},
+{
+"t": 9.459,
+"label": "slide \u2192 timelapse"
+},
+{
+"t": 12.439,
+"label": "flash \u2192 owner"
+},
+{
+"t": 15.179,
+"label": "whipY \u2192 worry"
+},
+{
+"t": 18.039,
+"label": "whipX \u2192 lottery"
+},
+{
+"t": 21.819,
+"label": "match \u2192 kin"
+},
+{
+"t": 25.358,
+"label": "slide \u2192 chess"
+},
+{
+"t": 29.138,
+"label": "cut \u2192 brain"
+},
+{
+"t": 32.677,
+"label": "zoom \u2192 ripple"
+},
+{
+"t": 36.337,
+"label": "whipY \u2192 patterns"
+},
+{
+"t": 40.013,
+"label": "flash \u2192 patterns"
+},
+{
+"t": 43.449,
+"label": "whipY \u2192 kin"
+},
+{
+"t": 47.005,
+"label": "wipe \u2192 brain"
+},
+{
+"t": 50.561,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 54.237,
+"label": "cut \u2192 lens"
+},
+{
+"t": 57.673,
+"label": "zoom \u2192 factors"
+},
+{
+"t": 60.976,
+"label": "whipY \u2192 city"
+},
+{
+"t": 64.279,
+"label": "slide \u2192 scaleTilt"
+},
+{
+"t": 67.582,
+"label": "whipX \u2192 mountain"
+},
+{
+"t": 70.884,
+"label": "whipY \u2192 kin"
+},
+{
+"t": 74.187,
+"label": "zoom \u2192 chase"
+},
+{
+"t": 77.49,
+"label": "iris \u2192 sevenMap"
+},
+{
+"t": 80.625,
+"label": "wipe \u2192 hero"
+},
+{
+"t": 83.88,
+"label": "match \u2192 sevenMap"
+},
+{
+"t": 86.895,
+"label": "wipe \u2192 hero"
+},
+{
+"t": 90.031,
+"label": "slide \u2192 sevenMap"
+},
+{
+"t": 93.166,
+"label": "zoom \u2192 hero"
+},
+{
+"t": 96.421,
+"label": "flash \u2192 sevenMap"
+},
+{
+"t": 99.556,
+"label": "flash \u2192 title"
+},
+{
+"t": 99.656,
+"label": "TITLE"
+},
+{
+"t": 104.086,
+"label": "zoom \u2192 kitchen"
+},
+{
+"t": 104.206,
+"label": "section ch1"
+},
+{
+"t": 106.986,
+"label": "whipY \u2192 child"
+},
+{
+"t": 109.886,
+"label": "iris \u2192 kitchen"
+},
+{
+"t": 112.906,
+"label": "cut \u2192 boiler"
+},
+{
+"t": 115.686,
+"label": "iris \u2192 child"
+},
+{
+"t": 118.586,
+"label": "wipe \u2192 scripts"
+},
+{
+"t": 122.062,
+"label": "flash \u2192 brain"
+},
+{
+"t": 125.418,
+"label": "cut \u2192 scripts"
+},
+{
+"t": 128.654,
+"label": "slide \u2192 scripts"
+},
+{
+"t": 132.13,
+"label": "cut \u2192 scripts"
+},
+{
+"t": 135.485,
+"label": "match \u2192 quad"
+},
+{
+"t": 138.63,
+"label": "iris \u2192 quad"
+},
+{
+"t": 141.895,
+"label": "zoom \u2192 quad"
+},
+{
+"t": 145.16,
+"label": "wipe \u2192 quad"
+},
+{
+"t": 148.545,
+"label": "cut \u2192 mirrorIn"
+},
+{
+"t": 151.81,
+"label": "match \u2192 kin"
+},
+{
+"t": 154.955,
+"label": "iris \u2192 quadAll"
+},
+{
+"t": 158.341,
+"label": "cut \u2192 show"
+},
+{
+"t": 161.081,
+"label": "wipe \u2192 hoard"
+},
+{
+"t": 163.94,
+"label": "whipX \u2192 vault"
+},
+{
+"t": 166.92,
+"label": "cut \u2192 spendFast"
+},
+{
+"t": 169.78,
+"label": "match \u2192 wallet"
+},
+{
+"t": 172.52,
+"label": "iris \u2192 kin"
+},
+{
+"t": 175.379,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 178.239,
+"label": "whipY \u2192 steer"
+},
+{
+"t": 181.099,
+"label": "iris \u2192 blinkers"
+},
+{
+"t": 184.079,
+"label": "match \u2192 missed"
+},
+{
+"t": 186.818,
+"label": "wipe \u2192 ceiling"
+},
+{
+"t": 189.678,
+"label": "slide \u2192 ceilingZoom"
+},
+{
+"t": 192.538,
+"label": "iris \u2192 siblings"
+},
+{
+"t": 195.543,
+"label": "match \u2192 envelope"
+},
+{
+"t": 198.309,
+"label": "wipe \u2192 siblings"
+},
+{
+"t": 201.314,
+"label": "match \u2192 study"
+},
+{
+"t": 204.079,
+"label": "whipY \u2192 house"
+},
+{
+"t": 207.084,
+"label": "cut \u2192 fork"
+},
+{
+"t": 209.97,
+"label": "flash \u2192 kin"
+},
+{
+"t": 212.735,
+"label": "slide \u2192 rewrite"
+},
+{
+"t": 215.967,
+"label": "zoom \u2192 journal"
+},
+{
+"t": 219.319,
+"label": "cut \u2192 journal"
+},
+{
+"t": 222.431,
+"label": "whipX \u2192 brain"
+},
+{
+"t": 225.663,
+"label": "slide \u2192 path"
+},
+{
+"t": 229.015,
+"label": "section ch2"
+},
+{
+"t": 229.015,
+"label": "flash \u2192 magnet"
+},
+{
+"t": 231.871,
+"label": "zoom \u2192 scaleNow"
+},
+{
+"t": 234.847,
+"label": "whipY \u2192 discount"
+},
+{
+"t": 237.943,
+"label": "cut \u2192 kin"
+},
+{
+"t": 240.799,
+"label": "whipX \u2192 discountCurve"
+},
+{
+"t": 243.896,
+"label": "match \u2192 neuron"
+},
+{
+"t": 247.176,
+"label": "cut \u2192 dopamine"
+},
+{
+"t": 250.336,
+"label": "whipX \u2192 cartHover"
+},
+{
+"t": 253.615,
+"label": "slide \u2192 chaseLoop"
+},
+{
+"t": 256.895,
+"label": "whipY \u2192 kin"
+},
+{
+"t": 260.295,
+"label": "match \u2192 checkout"
+},
+{
+"t": 263.445,
+"label": "flash \u2192 checkout"
+},
+{
+"t": 266.476,
+"label": "slide \u2192 flashSale"
+},
+{
+"t": 269.626,
+"label": "iris \u2192 notif"
+},
+{
+"t": 272.897,
+"label": "cut \u2192 app"
+},
+{
+"t": 276.108,
+"label": "flash \u2192 app"
+},
+{
+"t": 279.198,
+"label": "iris \u2192 app"
+},
+{
+"t": 282.409,
+"label": "wipe \u2192 instal"
+},
+{
+"t": 285.74,
+"label": "cut \u2192 distance"
+},
+{
+"t": 288.951,
+"label": "flash \u2192 thumbBuy"
+},
+{
+"t": 292.041,
+"label": "whipY \u2192 kin"
+},
+{
+"t": 295.372,
+"label": "match \u2192 coffee"
+},
+{
+"t": 298.728,
+"label": "cut \u2192 subs"
+},
+{
+"t": 302.084,
+"label": "match \u2192 delivery"
+},
+{
+"t": 305.32,
+"label": "whipX \u2192 noRuin"
+},
+{
+"t": 308.795,
+"label": "cut \u2192 leak"
+},
+{
+"t": 312.031,
+"label": "whipX \u2192 receipt"
+},
+{
+"t": 315.454,
+"label": "flash \u2192 tally"
+},
+{
+"t": 318.637,
+"label": "whipY \u2192 cart"
+},
+{
+"t": 321.94,
+"label": "slide \u2192 total"
+},
+{
+"t": 324.438,
+"label": "total lands"
+},
+{
+"t": 325.243,
+"label": "whipY \u2192 scoreboard"
+},
+{
+"t": 328.545,
+"label": "slide \u2192 kin"
+},
+{
+"t": 331.968,
+"label": "flash \u2192 enjoy"
+},
+{
+"t": 334.939,
+"label": "zoom \u2192 defaultSwitch"
+},
+{
+"t": 338.03,
+"label": "whipX \u2192 spentBefore"
+},
+{
+"t": 341.24,
+"label": "cut \u2192 seedLost"
+},
+{
+"t": 344.331,
+"label": "section ch3"
+},
+{
+"t": 344.331,
+"label": "flash \u2192 office"
+},
+{
+"t": 347.766,
+"label": "match \u2192 raise"
+},
+{
+"t": 351.082,
+"label": "slide \u2192 payVanish"
+},
+{
+"t": 354.517,
+"label": "zoom \u2192 absorb"
+},
+{
+"t": 357.952,
+"label": "wipe \u2192 flat"
+},
+{
+"t": 360.875,
+"label": "whipX \u2192 car"
+},
+{
+"t": 363.798,
+"label": "wipe \u2192 upgrades"
+},
+{
+"t": 366.721,
+"label": "whipY \u2192 flat"
+},
+{
+"t": 369.645,
+"label": "slide \u2192 lines2"
+},
+{
+"t": 372.688,
+"label": "cut \u2192 gapWord"
+},
+{
+"t": 375.491,
+"label": "iris \u2192 kin"
+},
+{
+"t": 378.587,
+"label": "cut \u2192 paper1971"
+},
+{
+"t": 381.563,
+"label": "flash \u2192 treadmill"
+},
+{
+"t": 384.539,
+"label": "cut \u2192 baseline"
+},
+{
+"t": 387.395,
+"label": "zoom \u2192 luxury"
+},
+{
+"t": 390.491,
+"label": "cut \u2192 street"
+},
+{
+"t": 393.582,
+"label": "zoom \u2192 social"
+},
+{
+"t": 396.913,
+"label": "match \u2192 feedCompare"
+},
+{
+"t": 400.003,
+"label": "wipe \u2192 kitchenNew"
+},
+{
+"t": 403.214,
+"label": "whipX \u2192 jones"
+},
+{
+"t": 406.545,
+"label": "flash \u2192 budgetSheet"
+},
+{
+"t": 409.636,
+"label": "whipX \u2192 kin"
+},
+{
+"t": 412.846,
+"label": "whipY \u2192 lines2"
+},
+{
+"t": 415.898,
+"label": "wipe \u2192 surplusFlat"
+},
+{
+"t": 418.95,
+"label": "whipY \u2192 doublePay"
+},
+{
+"t": 422.002,
+"label": "wipe \u2192 insecure"
+},
+{
+"t": 425.174,
+"label": "cut \u2192 mountain"
+},
+{
+"t": 428.107,
+"label": "wipe \u2192 lines2"
+},
+{
+"t": 431.046,
+"label": "whipY \u2192 ladder"
+},
+{
+"t": 433.986,
+"label": "slide \u2192 postcode"
+},
+{
+"t": 436.925,
+"label": "whipX \u2192 things"
+},
+{
+"t": 439.865,
+"label": "whipY \u2192 gapZoom"
+},
+{
+"t": 442.804,
+"label": "iris \u2192 lines2"
+},
+{
+"t": 445.744,
+"label": "slide \u2192 kin"
+},
+{
+"t": 448.683,
+"label": "whipX \u2192 protect"
+},
+{
+"t": 452.153,
+"label": "wipe \u2192 splitRaise"
+},
+{
+"t": 455.744,
+"label": "cut \u2192 lines2"
+},
+{
+"t": 459.094,
+"label": "wipe \u2192 kin"
+},
+{
+"t": 462.685,
+"label": "section ch4"
+},
+{
+"t": 462.685,
+"label": "flash \u2192 archive"
+},
+{
+"t": 465.671,
+"label": "cut \u2192 lab"
+},
+{
+"t": 468.538,
+"label": "slide \u2192 lab"
+},
+{
+"t": 471.644,
+"label": "flash \u2192 lab"
+},
+{
+"t": 474.51,
+"label": "iris \u2192 lab"
+},
+{
+"t": 477.617,
+"label": "cut \u2192 lab"
+},
+{
+"t": 480.603,
+"label": "flash \u2192 followUp"
+},
+{
+"t": 483.596,
+"label": "wipe \u2192 outcomes"
+},
+{
+"t": 486.829,
+"label": "cut \u2192 study2018"
+},
+{
+"t": 489.822,
+"label": "whipX \u2192 background"
+},
+{
+"t": 492.935,
+"label": "wipe \u2192 kin"
+},
+{
+"t": 496.048,
+"label": "zoom \u2192 envStrategy"
+},
+{
+"t": 499.281,
+"label": "cut \u2192 lab"
+},
+{
+"t": 502.431,
+"label": "match \u2192 hide"
+},
+{
+"t": 505.462,
+"label": "whipY \u2192 adultHide"
+},
+{
+"t": 508.732,
+"label": "cut \u2192 kin"
+},
+{
+"t": 511.883,
+"label": "match \u2192 auto"
+},
+{
+"t": 514.935,
+"label": "flash \u2192 cardRemove"
+},
+{
+"t": 517.987,
+"label": "cut \u2192 wait24"
+},
+{
+"t": 520.919,
+"label": "whipX \u2192 willpower"
+},
+{
+"t": 523.971,
+"label": "wipe \u2192 design"
+},
+{
+"t": 527.143,
+"label": "cut \u2192 future"
+},
+{
+"t": 529.975,
+"label": "zoom \u2192 hershfield"
+},
+{
+"t": 532.927,
+"label": "whipY \u2192 future"
+},
+{
+"t": 535.878,
+"label": "iris \u2192 stranger"
+},
+{
+"t": 538.83,
+"label": "wipe \u2192 handshake"
+},
+{
+"t": 541.902,
+"label": "match \u2192 kin"
+},
+{
+"t": 544.734,
+"label": "whipY \u2192 future"
+},
+{
+"t": 547.806,
+"label": "flash \u2192 chess"
+},
+{
+"t": 550.638,
+"label": "wipe \u2192 trade"
+},
+{
+"t": 554.013,
+"label": "zoom \u2192 freedom"
+},
+{
+"t": 557.389,
+"label": "slide \u2192 hourglass"
+},
+{
+"t": 560.764,
+"label": "iris \u2192 sunrise"
+},
+{
+"t": 564.259,
+"label": "section ch5"
+},
+{
+"t": 564.259,
+"label": "flash \u2192 calendar"
+},
+{
+"t": 567.505,
+"label": "cut \u2192 dial"
+},
+{
+"t": 570.75,
+"label": "flash \u2192 calendar"
+},
+{
+"t": 573.876,
+"label": "whipY \u2192 horizon"
+},
+{
+"t": 577.121,
+"label": "whipX \u2192 kin"
+},
+{
+"t": 580.477,
+"label": "iris \u2192 snowball"
+},
+{
+"t": 583.833,
+"label": "whipY \u2192 compoundIntro"
+},
+{
+"t": 587.189,
+"label": "whipX \u2192 accel"
+},
+{
+"t": 590.544,
+"label": "iris \u2192 overtake"
+},
+{
+"t": 593.9,
+"label": "zoom \u2192 r72"
+},
+{
+"t": 597.089,
+"label": "iris \u2192 r72"
+},
+{
+"t": 600.278,
+"label": "slide \u2192 r72"
+},
+{
+"t": 603.588,
+"label": "cut \u2192 r72"
+},
+{
+"t": 606.657,
+"label": "whipY \u2192 doubling"
+},
+{
+"t": 609.846,
+"label": "iris \u2192 doubling2"
+},
+{
+"t": 613.035,
+"label": "whipX \u2192 decadesBars"
+},
+{
+"t": 616.344,
+"label": "cut \u2192 kin"
+},
+{
+"t": 619.414,
+"label": "whipY \u2192 illus"
+},
+{
+"t": 622.723,
+"label": "cut \u2192 compound"
+},
+{
+"t": 625.912,
+"label": "match \u2192 compound"
+},
+{
+"t": 629.101,
+"label": "cut \u2192 num"
+},
+{
+"t": 631.397,
+"label": "num lands"
+},
+{
+"t": 632.17,
+"label": "iris \u2192 compound"
+},
+{
+"t": 635.36,
+"label": "slide \u2192 num"
+},
+{
+"t": 637.776,
+"label": "num lands"
+},
+{
+"t": 638.549,
+"label": "whipY \u2192 growthSplit"
+},
+{
+"t": 641.738,
+"label": "slide \u2192 kin"
+},
+{
+"t": 644.927,
+"label": "wipe \u2192 market"
+},
+{
+"t": 648.23,
+"label": "whipX \u2192 crash"
+},
+{
+"t": 651.533,
+"label": "zoom \u2192 flatline"
+},
+{
+"t": 654.835,
+"label": "whipX \u2192 hourglass2"
+},
+{
+"t": 658.258,
+"label": "flash \u2192 startEarly"
+},
+{
+"t": 661.441,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 664.744,
+"label": "iris \u2192 storm"
+},
+{
+"t": 664.864,
+"label": "storm"
+},
+{
+"t": 668.179,
+"label": "wipe \u2192 compass"
+},
+{
+"t": 671.615,
+"label": "slide \u2192 noise"
+},
+{
+"t": 675.05,
+"label": "whipX \u2192 kin"
+},
+{
+"t": 678.605,
+"label": "cut \u2192 tree"
+},
+{
+"t": 681.499,
+"label": "slide \u2192 skills"
+},
+{
+"t": 684.513,
+"label": "iris \u2192 health"
+},
+{
+"t": 687.647,
+"label": "match \u2192 network"
+},
+{
+"t": 690.54,
+"label": "whipY \u2192 learnDaily"
+},
+{
+"t": 693.554,
+"label": "zoom \u2192 earningPower"
+},
+{
+"t": 696.688,
+"label": "flash \u2192 engine"
+},
+{
+"t": 699.582,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 699.702,
+"label": "section ch6"
+},
+{
+"t": 702.634,
+"label": "whipX \u2192 compareEO"
+},
+{
+"t": 705.686,
+"label": "wipe \u2192 timeForMoney"
+},
+{
+"t": 708.738,
+"label": "slide \u2192 keepWorking"
+},
+{
+"t": 711.79,
+"label": "whipY \u2192 mountain"
+},
+{
+"t": 714.842,
+"label": "whipX \u2192 salaryStop"
+},
+{
+"t": 718.145,
+"label": "zoom \u2192 assetClock"
+},
+{
+"t": 721.448,
+"label": "wipe \u2192 assets"
+},
+{
+"t": 724.871,
+"label": "match \u2192 assets"
+},
+{
+"t": 728.053,
+"label": "iris \u2192 assets"
+},
+{
+"t": 731.356,
+"label": "slide \u2192 assets"
+},
+{
+"t": 734.659,
+"label": "whipY \u2192 rentTime"
+},
+{
+"t": 737.599,
+"label": "slide \u2192 hoursCap"
+},
+{
+"t": 740.538,
+"label": "whipX \u2192 machine"
+},
+{
+"t": 743.478,
+"label": "wipe \u2192 machineGrow"
+},
+{
+"t": 746.417,
+"label": "whipX \u2192 beyondEffort"
+},
+{
+"t": 749.357,
+"label": "iris \u2192 kin"
+},
+{
+"t": 752.416,
+"label": "match \u2192 chess"
+},
+{
+"t": 755.236,
+"label": "slide \u2192 highEarner"
+},
+{
+"t": 758.33,
+"label": "zoom \u2192 lifestyleCost"
+},
+{
+"t": 761.424,
+"label": "slide \u2192 redundancy"
+},
+{
+"t": 764.519,
+"label": "whipY \u2192 modest"
+},
+{
+"t": 767.613,
+"label": "iris \u2192 ownershipStack"
+},
+{
+"t": 770.827,
+"label": "flash \u2192 book"
+},
+{
+"t": 773.921,
+"label": "cut \u2192 belowMeans"
+},
+{
+"t": 777.015,
+"label": "match \u2192 streetModest"
+},
+{
+"t": 779.989,
+"label": "slide \u2192 riskDice"
+},
+{
+"t": 782.889,
+"label": "wipe \u2192 learnFirst"
+},
+{
+"t": 785.909,
+"label": "match \u2192 basket"
+},
+{
+"t": 788.81,
+"label": "cut \u2192 warning"
+},
+{
+"t": 791.59,
+"label": "iris \u2192 kin"
+},
+{
+"t": 794.61,
+"label": "flash \u2192 kin"
+},
+{
+"t": 797.658,
+"label": "cut \u2192 startCard"
+},
+{
+"t": 800.586,
+"label": "zoom \u2192 startCard"
+},
+{
+"t": 803.634,
+"label": "whipX \u2192 startCard"
+},
+{
+"t": 806.682,
+"label": "whipY \u2192 startCard"
+},
+{
+"t": 809.85,
+"label": "match \u2192 ownTrade"
+},
+{
+"t": 812.778,
+"label": "slide \u2192 seedling"
+},
+{
+"t": 815.826,
+"label": "wipe \u2192 question"
+},
+{
+"t": 819.089,
+"label": "zoom \u2192 poundOnce"
+},
+{
+"t": 822.472,
+"label": "match \u2192 poundWork"
+},
+{
+"t": 825.615,
+"label": "wipe \u2192 path"
+},
+{
+"t": 828.878,
+"label": "whipX \u2192 kin"
+},
+{
+"t": 832.141,
+"label": "wipe \u2192 sunrise"
+},
+{
+"t": 835.524,
+"label": "section ch7"
+},
+{
+"t": 835.524,
+"label": "flash \u2192 tuesday"
+},
+{
+"t": 838.339,
+"label": "zoom \u2192 unseen"
+},
+{
+"t": 841.394,
+"label": "cut \u2192 kin"
+},
+{
+"t": 844.208,
+"label": "zoom \u2192 choice"
+},
+{
+"t": 847.184,
+"label": "whipX \u2192 choice"
+},
+{
+"t": 850.28,
+"label": "cut \u2192 insurance"
+},
+{
+"t": 853.257,
+"label": "match \u2192 askRaise"
+},
+{
+"t": 856.113,
+"label": "whipX \u2192 accounts"
+},
+{
+"t": 859.089,
+"label": "whipY \u2192 dismiss"
+},
+{
+"t": 862.777,
+"label": "cut \u2192 habitSystem"
+},
+{
+"t": 866.224,
+"label": "wipe \u2192 kin"
+},
+{
+"t": 869.912,
+"label": "flash \u2192 twoVersions"
+},
+{
+"t": 872.949,
+"label": "zoom \u2192 lunch"
+},
+{
+"t": 876.105,
+"label": "slide \u2192 cancelSub"
+},
+{
+"t": 879.262,
+"label": "zoom \u2192 investDiff"
+},
+{
+"t": 882.538,
+"label": "flash \u2192 twoVersions"
+},
+{
+"t": 885.695,
+"label": "cut \u2192 twoVersions"
+},
+{
+"t": 888.731,
+"label": "slide \u2192 kin"
+},
+{
+"t": 891.888,
+"label": "iris \u2192 smtTitle"
+},
+{
+"t": 894.994,
+"label": "cut \u2192 smt"
+},
+{
+"t": 897.981,
+"label": "flash \u2192 commit"
+},
+{
+"t": 900.967,
+"label": "cut \u2192 autoFollow"
+},
+{
+"t": 903.833,
+"label": "iris \u2192 smtRise"
+},
+{
+"t": 906.82,
+"label": "slide \u2192 kin"
+},
+{
+"t": 909.926,
+"label": "cut \u2192 payFirst"
+},
+{
+"t": 912.706,
+"label": "slide \u2192 jars"
+},
+{
+"t": 915.606,
+"label": "zoom \u2192 review"
+},
+{
+"t": 918.626,
+"label": "flash \u2192 consistency"
+},
+{
+"t": 921.406,
+"label": "slide \u2192 steps"
+},
+{
+"t": 924.427,
+"label": "cut \u2192 mirrorDebt"
+},
+{
+"t": 927.696,
+"label": "wipe \u2192 overdraft"
+},
+{
+"t": 931.206,
+"label": "match \u2192 minPay"
+},
+{
+"t": 934.475,
+"label": "slide \u2192 erode"
+},
+{
+"t": 937.865,
+"label": "iris \u2192 bill"
+},
+{
+"t": 941.374,
+"label": "flash \u2192 kin"
+},
+{
+"t": 944.644,
+"label": "zoom \u2192 two"
+},
+{
+"t": 944.764,
+"label": "section close"
+},
+{
+"t": 948.085,
+"label": "slide \u2192 city"
+},
+{
+"t": 951.526,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 954.967,
+"label": "slide \u2192 recap"
+},
+{
+"t": 958.298,
+"label": "flash \u2192 recap"
+},
+{
+"t": 961.389,
+"label": "whipX \u2192 recap"
+},
+{
+"t": 964.719,
+"label": "match \u2192 recap"
+},
+{
+"t": 967.93,
+"label": "flash \u2192 recap"
+},
+{
+"t": 971.141,
+"label": "cut \u2192 recap"
+},
+{
+"t": 974.232,
+"label": "whipY \u2192 two"
+},
+{
+"t": 977.443,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 981.011,
+"label": "iris \u2192 formula"
+},
+{
+"t": 984.578,
+"label": "slide \u2192 compoundGold"
+},
+{
+"t": 988.146,
+"label": "iris \u2192 startList"
+},
+{
+"t": 991.006,
+"label": "whipX \u2192 startList"
+},
+{
+"t": 993.866,
+"label": "whipY \u2192 startList"
+},
+{
+"t": 996.845,
+"label": "cut \u2192 startList"
+},
+{
+"t": 999.585,
+"label": "wipe \u2192 startList"
+},
+{
+"t": 1002.565,
+"label": "flash \u2192 kin"
+},
+{
+"t": 1005.425,
+"label": "cut \u2192 startWhere"
+},
+{
+"t": 1008.54,
+"label": "slide \u2192 fork"
+},
+{
+"t": 1011.774,
+"label": "zoom \u2192 finale"
+},
+{
+"t": 1012.194,
+"label": "finale"
+},
+{
+"t": 1017.729,
+"label": "section cta"
+},
+{
+"t": 1017.729,
+"label": "flash \u2192 cta"
+}
+]
+}

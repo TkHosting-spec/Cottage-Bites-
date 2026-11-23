@@ -15,6 +15,7 @@ import {Ledger} from './ledger/Ledger';
 import {Habits} from './habits/Habits';
 import {WinFirstHour} from './firsthour/WinFirstHour';
 import {FocusOS} from './focus/FocusOS';
+import {Documentary2, DOC2_DURATION} from './doc2/Documentary2';
 import {Approval} from './approval/Approval';
 
 // Load the guide's typefaces before any frame is captured.
@@ -85,6 +86,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="InvisibleLedger120" component={Ledger} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
     <Composition id="InvisibleLedger60" component={Ledger} durationInFrames={70 * 60} fps={60} width={1080} height={1920} />
     <Composition id="InvisibleLedgerSilent" component={Ledger} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
+    {/* Documentary — The Psychology of Getting Rich: 1920×1080 design space, render with --scale=2 for 3840×2160; native 120 fps + 30 fps preview */}
+    <Composition id="GettingRich" component={Documentary2} durationInFrames={Math.ceil(DOC2_DURATION * 120)} fps={120} width={1920} height={1080} />
+    <Composition id="GettingRichSheet" component={Documentary2} durationInFrames={Math.ceil(DOC2_DURATION * 1)} fps={1} width={1920} height={1080} defaultProps={{withAudio: false}} />
+    <Composition id="GettingRichPreview" component={Documentary2} durationInFrames={Math.ceil(DOC2_DURATION * 30)} fps={30} width={1920} height={1080} defaultProps={{withAudio: false}} />
     {/* Video 05 — The Focus OS: native 120 fps + 30 fps preview */}
     <Composition id="FocusOS" component={FocusOS} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
     <Composition id="FocusOSPreview" component={FocusOS} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
