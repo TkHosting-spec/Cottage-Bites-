@@ -15,6 +15,10 @@
    "label": "low thud"
   },
   {
+   "t": 3.03,
+   "label": "whip"
+  },
+  {
    "t": 3.3,
    "label": "ledger page draws"
   },
@@ -29,6 +33,10 @@
   {
    "t": 6.85,
    "label": "page turn"
+  },
+  {
+   "t": 7.65,
+   "label": "ledger entry"
   },
   {
    "t": 8.35,
@@ -101,6 +109,10 @@
   {
    "t": 51.0,
    "label": "entries tick"
+  },
+  {
+   "t": 60.33,
+   "label": "whip"
   },
   {
    "t": 61.0,

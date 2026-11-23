@@ -1,27 +1,329 @@
 {
-  "duration": 70,
-  "scenes": [
-    {"id": "hook", "t0": 0, "t1": 3.2},
-    {"id": "title", "t0": 3.2, "t1": 7.4},
-    {"id": "chain", "t0": 7.4, "t1": 16},
-    {"id": "time", "t0": 16, "t1": 25.5},
-    {"id": "discipline", "t0": 25.5, "t1": 34.5},
-    {"id": "decide", "t0": 34.5, "t1": 42.5},
-    {"id": "standards", "t0": 42.5, "t1": 50.5},
-    {"id": "entries", "t0": 50.5, "t1": 60.5},
-    {"id": "reveal", "t0": 60.5, "t1": 67},
-    {"id": "end", "t0": 67, "t1": 70}
-  ],
-  "cues": {
-    "coin_drop": 0.55, "coin_land": 1.25, "hook_text": 1.5,
-    "title_line": 3.3, "title_text": 4.0, "page_turn": 7.15,
-    "thought": 8.0, "decision": 10.0, "outcome": 12.0, "chain_text": 13.2,
-    "scale_in": 16.3, "now_drop": 17.6, "later_grow": 19.2, "curve": 21.0, "time_text": 22.6,
-    "flame": 26.0, "flame_out": 28.6, "metronome": 29.2, "bars": 30.6, "disc_text": 32.0,
-    "heartbeat": 35.0, "flatten": 37.4, "knight": 38.4, "decide_text": 39.6,
-    "steps": 43.0, "raise1": 45.0, "raise2": 46.4, "raise3": 47.8, "std_text": 48.4,
-    "grid": 51.0, "counter": 52.0, "entries_text": 56.5,
-    "fold": 61.0, "seal": 63.0, "reveal_text1": 61.8, "reveal_text2": 64.2,
-    "end_mark": 67.3, "end_out": 69.2
+ "duration": 70,
+ "scenes": [
+  {
+   "id": "hook",
+   "t0": 0,
+   "t1": 3.2
+  },
+  {
+   "id": "title",
+   "t0": 3.2,
+   "t1": 7.4
+  },
+  {
+   "id": "chain",
+   "t0": 7.4,
+   "t1": 16
+  },
+  {
+   "id": "time",
+   "t0": 16,
+   "t1": 25.5
+  },
+  {
+   "id": "discipline",
+   "t0": 25.5,
+   "t1": 34.5
+  },
+  {
+   "id": "decide",
+   "t0": 34.5,
+   "t1": 42.5
+  },
+  {
+   "id": "standards",
+   "t0": 42.5,
+   "t1": 50.5
+  },
+  {
+   "id": "entries",
+   "t0": 50.5,
+   "t1": 60.5
+  },
+  {
+   "id": "reveal",
+   "t0": 60.5,
+   "t1": 67
+  },
+  {
+   "id": "end",
+   "t0": 67,
+   "t1": 70
   }
+ ],
+ "cues": {
+  "coin_drop": 0.55,
+  "coin_land": 1.25,
+  "hook_text": 1.5,
+  "title_line": 3.3,
+  "title_text": 4.0,
+  "page_turn": 7.15,
+  "thought": 8.0,
+  "decision": 10.0,
+  "outcome": 12.0,
+  "chain_text": 13.2,
+  "scale_in": 16.3,
+  "now_drop": 17.6,
+  "later_grow": 19.2,
+  "curve": 21.0,
+  "time_text": 22.6,
+  "flame": 26.0,
+  "flame_out": 28.6,
+  "metronome": 29.2,
+  "bars": 30.6,
+  "disc_text": 32.0,
+  "heartbeat": 35.0,
+  "flatten": 37.4,
+  "knight": 38.4,
+  "decide_text": 39.6,
+  "steps": 43.0,
+  "raise1": 45.0,
+  "raise2": 46.4,
+  "raise3": 47.8,
+  "std_text": 48.4,
+  "grid": 51.0,
+  "counter": 52.0,
+  "entries_text": 56.5,
+  "fold": 61.0,
+  "seal": 63.0,
+  "reveal_text1": 61.8,
+  "reveal_text2": 64.2,
+  "end_mark": 67.3,
+  "end_out": 69.2
+ },
+ "ledger": [
+  {
+   "t": 7.65,
+   "text": "BELIEF \u00b7 I CAN IMPROVE"
+  },
+  {
+   "t": 8.681,
+   "text": "THOUGHT \u00b7 LONG TERM"
+  },
+  {
+   "t": 9.713,
+   "text": "QUESTION \u00b7 WHAT COMPOUNDS?"
+  },
+  {
+   "t": 10.744,
+   "text": "DECISION \u00b7 DEFER THE REWARD"
+  },
+  {
+   "t": 11.775,
+   "text": "DECISION \u00b7 WRITE THE GOAL"
+  },
+  {
+   "t": 12.806,
+   "text": "ACTION \u00b7 FIRST STEP"
+  },
+  {
+   "t": 13.838,
+   "text": "OUTCOME \u00b7 PENDING"
+  },
+  {
+   "t": 14.869,
+   "text": "OUTCOME \u00b7 RECORDED"
+  },
+  {
+   "t": 16.25,
+   "text": "IMPULSE \u00b7 DECLINED"
+  },
+  {
+   "t": 17.267,
+   "text": "PURCHASE \u00b7 DELAYED"
+  },
+  {
+   "t": 18.283,
+   "text": "SAVED \u00b7 10%"
+  },
+  {
+   "t": 19.3,
+   "text": "INVESTED \u00b7 FIRST $100"
+  },
+  {
+   "t": 20.317,
+   "text": "INTEREST \u00b7 COMPOUNDING"
+  },
+  {
+   "t": 21.333,
+   "text": "YEAR 1 \u00b7 +7%"
+  },
+  {
+   "t": 22.35,
+   "text": "YEAR 5 \u00b7 +40%"
+  },
+  {
+   "t": 23.367,
+   "text": "YEAR 10 \u00b7 +97%"
+  },
+  {
+   "t": 24.383,
+   "text": "PATIENCE \u00b7 PAID"
+  },
+  {
+   "t": 25.75,
+   "text": "MOOD \u00b7 LOW"
+  },
+  {
+   "t": 26.711,
+   "text": "MOTIVATION \u00b7 FADED"
+  },
+  {
+   "t": 27.672,
+   "text": "TASK \u00b7 DONE ANYWAY"
+  },
+  {
+   "t": 28.633,
+   "text": "ROUTINE \u00b7 05:30"
+  },
+  {
+   "t": 29.594,
+   "text": "STREAK \u00b7 DAY 12"
+  },
+  {
+   "t": 30.556,
+   "text": "STREAK \u00b7 DAY 30"
+  },
+  {
+   "t": 31.517,
+   "text": "HABIT \u00b7 AUTOMATIC"
+  },
+  {
+   "t": 32.478,
+   "text": "EFFORT \u00b7 CONSISTENT"
+  },
+  {
+   "t": 33.439,
+   "text": "STREAK \u00b7 DAY 90"
+  },
+  {
+   "t": 34.75,
+   "text": "MARKET \u00b7 FEAR"
+  },
+  {
+   "t": 35.706,
+   "text": "URGE \u00b7 SELL"
+  },
+  {
+   "t": 36.663,
+   "text": "URGE \u00b7 BUY THE HYPE"
+  },
+  {
+   "t": 37.619,
+   "text": "PAUSE \u00b7 24 HOURS"
+  },
+  {
+   "t": 38.575,
+   "text": "NUMBERS \u00b7 CHECKED"
+  },
+  {
+   "t": 39.531,
+   "text": "RISK \u00b7 CALCULATED"
+  },
+  {
+   "t": 40.487,
+   "text": "DECISION \u00b7 CLEAR"
+  },
+  {
+   "t": 41.444,
+   "text": "MOVE \u00b7 DELIBERATE"
+  },
+  {
+   "t": 42.75,
+   "text": "GOAL \u00b7 REACHED"
+  },
+  {
+   "t": 43.706,
+   "text": "STANDARD \u00b7 RAISED"
+  },
+  {
+   "t": 44.663,
+   "text": "FLOOR \u00b7 LEVEL 1"
+  },
+  {
+   "t": 45.619,
+   "text": "NEW NORMAL"
+  },
+  {
+   "t": 46.575,
+   "text": "FLOOR \u00b7 LEVEL 2"
+  },
+  {
+   "t": 47.531,
+   "text": "STANDARD \u00b7 RAISED"
+  },
+  {
+   "t": 48.487,
+   "text": "FLOOR \u00b7 LEVEL 3"
+  },
+  {
+   "t": 49.444,
+   "text": "NO WAY BACK DOWN"
+  },
+  {
+   "t": 50.75,
+   "text": "DAY 001"
+  },
+  {
+   "t": 51.715,
+   "text": "DAY 019"
+  },
+  {
+   "t": 52.68,
+   "text": "DAY 048"
+  },
+  {
+   "t": 53.645,
+   "text": "DAY 097"
+  },
+  {
+   "t": 54.61,
+   "text": "DAY 153"
+  },
+  {
+   "t": 55.575,
+   "text": "DAY 214"
+  },
+  {
+   "t": 56.54,
+   "text": "DAY 280"
+  },
+  {
+   "t": 57.505,
+   "text": "DAY 360"
+  },
+  {
+   "t": 58.47,
+   "text": "YEAR 2 \u00b7 BEGUN"
+  },
+  {
+   "t": 59.435,
+   "text": "YEAR 5 \u00b7 BUILT"
+  },
+  {
+   "t": 60.75,
+   "text": "BALANCE \u00b7 VISIBLE"
+  },
+  {
+   "t": 61.775,
+   "text": "OBSERVERS \u00b7 \u201cLUCKY\u201d"
+  },
+  {
+   "t": 62.8,
+   "text": "REALITY \u00b7 DAILY ENTRIES"
+  },
+  {
+   "t": 63.825,
+   "text": "LEDGER \u00b7 CLOSED"
+  },
+  {
+   "t": 64.85,
+   "text": "SEALED \u00b7 YEARS AGO"
+  },
+  {
+   "t": 65.875,
+   "text": "NEXT ENTRY \u00b7 TODAY"
+  }
+ ]
 }

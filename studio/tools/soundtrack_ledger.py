@@ -153,6 +153,12 @@ SFX.add(coin_ring(0.9), Q['seal'] + 0.02, 0.4, send=0.5)
 SFX.add(A.shimmer(['D6', 'A6', 'E7'], 3.0, 0.1, 2.4), Q['seal'] + 0.1, 0.08, send=0.6)
 SFX.add(A.shimmer(['D6', 'A6'], 2.5, 0.4, 2.0), Q['end_mark'], 0.06, send=0.6, label='end mark')
 
+# live ledger: a quiet pen tick for every entry; whooshes on the two whip cuts without one
+for i, e in enumerate(T.get('ledger', [])):
+    SFX.add(tick(1.6 + (i % 3) * 0.12), e['t'], 0.06, pan=0.35, label='ledger entry' if i == 0 else None)
+for b in (3.2, 60.5):
+    SFX.add(A.whoosh(0.34, 600, 5000, -0.5, 0.5) * 0.5, b - 0.17, 0.35, label='whip')
+
 # ------------------------------------------------------------------ mix & master
 hall = A.make_ir(3.0, 1.0, 0.5, 0.02, 7)
 music = MUS.x + np.stack([fftconvolve(MUS.send[:, c], hall[:, c])[:N] for c in range(2)], axis=1) * 0.55
