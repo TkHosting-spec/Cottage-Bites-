@@ -13,6 +13,7 @@ import {IdentityV3} from './brand/IdentityV3';
 import {EmblemProfile} from './brand/Emblem';
 import {Ledger} from './ledger/Ledger';
 import {Habits} from './habits/Habits';
+import {WinFirstHour} from './firsthour/WinFirstHour';
 import {Approval} from './approval/Approval';
 
 // Load the guide's typefaces before any frame is captured.
@@ -83,6 +84,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="InvisibleLedger120" component={Ledger} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
     <Composition id="InvisibleLedger60" component={Ledger} durationInFrames={70 * 60} fps={60} width={1080} height={1920} />
     <Composition id="InvisibleLedgerSilent" component={Ledger} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
+    {/* Video 04 — Win the First Hour (Morning Mastery): native 120 fps + 30 fps preview */}
+    <Composition id="WinFirstHour" component={WinFirstHour} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
+    <Composition id="WinFirstHourPreview" component={WinFirstHour} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     {/* Video 02 — The Compound Effect of Ordinary Days (Daily Habits & Routines): native 120 fps + 30 fps preview */}
     <Composition id="CompoundDays" component={Habits} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
     <Composition id="CompoundDaysPreview" component={Habits} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />

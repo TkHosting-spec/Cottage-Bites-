@@ -1,0 +1,713 @@
+{
+ "duration": 70,
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 1.2,
+   "scene": "city",
+   "v": "dawn",
+   "tr": "none"
+  },
+  {
+   "t0": 1.2,
+   "t1": 2.0,
+   "scene": "street",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 2.0,
+   "t1": 2.8,
+   "scene": "wall",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 2.8,
+   "t1": 3.7,
+   "scene": "bedroom",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 3.7,
+   "t1": 4.5,
+   "scene": "faceLight",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 4.5,
+   "t1": 6.3,
+   "scene": "title",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 6.3,
+   "t1": 7.6,
+   "scene": "choice",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 7.6,
+   "t1": 8.4,
+   "scene": "feet",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 8.4,
+   "t1": 9.0,
+   "scene": "alarm",
+   "v": "530",
+   "tr": "whipY"
+  },
+  {
+   "t0": 9.0,
+   "t1": 9.7,
+   "scene": "reach",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 9.7,
+   "t1": 10.6,
+   "scene": "notifs",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 10.6,
+   "t1": 11.4,
+   "scene": "feed",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 11.4,
+   "t1": 12.4,
+   "scene": "attention",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 12.4,
+   "t1": 13.4,
+   "scene": "crowd",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 13.4,
+   "t1": 14.4,
+   "scene": "phoneDark",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 14.4,
+   "t1": 15.2,
+   "scene": "bubbles",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 15.2,
+   "t1": 16.0,
+   "scene": "badges",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 16.0,
+   "t1": 16.8,
+   "scene": "opinions",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 16.8,
+   "t1": 17.2,
+   "scene": "flash",
+   "v": "a",
+   "tr": "whipY"
+  },
+  {
+   "t0": 17.2,
+   "t1": 17.6,
+   "scene": "flash",
+   "v": "b",
+   "tr": "zoom"
+  },
+  {
+   "t0": 17.6,
+   "t1": 18.0,
+   "scene": "flash",
+   "v": "c",
+   "tr": "whipX"
+  },
+  {
+   "t0": 18.0,
+   "t1": 19.0,
+   "scene": "glitch",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 19.0,
+   "t1": 19.7,
+   "scene": "faceDown",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 19.7,
+   "t1": 20.8,
+   "scene": "curtains",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 20.8,
+   "t1": 21.6,
+   "scene": "flood",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 21.6,
+   "t1": 22.6,
+   "scene": "water",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 22.6,
+   "t1": 23.6,
+   "scene": "meditate",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 23.6,
+   "t1": 24.5,
+   "scene": "horizon",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 24.5,
+   "t1": 25.5,
+   "scene": "journal",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 25.5,
+   "t1": 26.5,
+   "scene": "writeToday",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 26.5,
+   "t1": 28.0,
+   "scene": "funnel",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 28.0,
+   "t1": 29.0,
+   "scene": "breakfast",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 29.0,
+   "t1": 30.0,
+   "scene": "coffee",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 30.0,
+   "t1": 30.8,
+   "scene": "shoes",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 30.8,
+   "t1": 32.0,
+   "scene": "runHills",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 32.0,
+   "t1": 32.8,
+   "scene": "track",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 32.8,
+   "t1": 33.6,
+   "scene": "stretch",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 33.6,
+   "t1": 34.6,
+   "scene": "reading",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 34.6,
+   "t1": 35.3,
+   "scene": "pages",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 35.3,
+   "t1": 36.5,
+   "scene": "priorities",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 36.5,
+   "t1": 37.8,
+   "scene": "timeline",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 37.8,
+   "t1": 38.6,
+   "scene": "laptop",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 38.6,
+   "t1": 39.6,
+   "scene": "deepWork",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 39.6,
+   "t1": 41.0,
+   "scene": "chaosCurve",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 41.0,
+   "t1": 42.5,
+   "scene": "complexList",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 42.5,
+   "t1": 43.6,
+   "scene": "postcard",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 43.6,
+   "t1": 45.0,
+   "scene": "threeActions",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 45.0,
+   "t1": 46.6,
+   "scene": "weekRepeat",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 46.6,
+   "t1": 47.35,
+   "scene": "dayWater",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 47.35,
+   "t1": 48.1,
+   "scene": "dayRun",
+   "v": "rain",
+   "tr": "wipe"
+  },
+  {
+   "t0": 48.1,
+   "t1": 48.85,
+   "scene": "dayJournal",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 48.85,
+   "t1": 49.6,
+   "scene": "dayRun",
+   "v": "bright",
+   "tr": "whipX"
+  },
+  {
+   "t0": 49.6,
+   "t1": 51.0,
+   "scene": "streak",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 51.0,
+   "t1": 53.0,
+   "scene": "sunHigh",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 53.0,
+   "t1": 54.5,
+   "scene": "walkCity",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 54.5,
+   "t1": 55.3,
+   "scene": "envShoes",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 55.3,
+   "t1": 56.2,
+   "scene": "envWater",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 56.2,
+   "t1": 57.1,
+   "scene": "envPhone",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 57.1,
+   "t1": 58.0,
+   "scene": "envDesk",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 58.0,
+   "t1": 59.0,
+   "scene": "traffic",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 59.0,
+   "t1": 60.0,
+   "scene": "cafe",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 60.0,
+   "t1": 61.0,
+   "scene": "stairs",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 61.0,
+   "t1": 62.0,
+   "scene": "rooftop",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 62.0,
+   "t1": 62.8,
+   "scene": "ticks",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 62.8,
+   "t1": 63.6,
+   "scene": "alarm",
+   "v": "630",
+   "tr": "cut"
+  },
+  {
+   "t0": 63.6,
+   "t1": 64.4,
+   "scene": "eyesOpen",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 64.4,
+   "t1": 67.3,
+   "scene": "summit",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 67.3,
+   "t1": 70.0,
+   "scene": "endTitle",
+   "v": "",
+   "tr": "zoom"
+  }
+ ],
+ "captions": [
+  [
+   0.25,
+   4.35,
+   "BEFORE THE WORLD STARTS DEMANDING YOUR ATTENTION",
+   [
+    "ATTENTION"
+   ],
+   1440
+  ],
+  [
+   6.45,
+   8.95,
+   "YOU HAVE A CHOICE ABOUT HOW YOU BEGIN",
+   [
+    "CHOICE"
+   ],
+   1460
+  ],
+  [
+   9.05,
+   11.3,
+   "REACH FOR YOUR PHONE",
+   [
+    "PHONE"
+   ],
+   1480
+  ],
+  [
+   11.45,
+   14.35,
+   "AND YOUR MIND BELONGS TO EVERYONE ELSE",
+   [
+    "EVERYONE",
+    "ELSE"
+   ],
+   1480
+  ],
+  [
+   14.45,
+   15.2,
+   "MESSAGES",
+   [],
+   1560
+  ],
+  [
+   15.25,
+   16.0,
+   "NOTIFICATIONS",
+   [],
+   1560
+  ],
+  [
+   16.05,
+   16.75,
+   "OPINIONS",
+   [],
+   1560
+  ],
+  [
+   16.8,
+   18.0,
+   "DISTRACTIONS",
+   [
+    "DISTRACTIONS"
+   ],
+   1560
+  ],
+  [
+   19.1,
+   22.5,
+   "A DELIBERATE MORNING CREATES SOMETHING DIFFERENT",
+   [
+    "DELIBERATE"
+   ],
+   1470
+  ],
+  [
+   22.65,
+   24.4,
+   "SPACE TO THINK",
+   [
+    "THINK"
+   ],
+   1500
+  ],
+  [
+   24.55,
+   26.4,
+   "TO PREPARE",
+   [
+    "PREPARE"
+   ],
+   1560
+  ],
+  [
+   26.55,
+   29.9,
+   "DECIDE WHAT DESERVES YOUR ATTENTION",
+   [
+    "DECIDE"
+   ],
+   1500
+  ],
+  [
+   30.05,
+   32.7,
+   "MOVE YOUR BODY",
+   [
+    "MOVE"
+   ],
+   1520
+  ],
+  [
+   32.85,
+   35.2,
+   "FEED YOUR MIND",
+   [
+    "FEED"
+   ],
+   1520
+  ],
+  [
+   35.35,
+   37.7,
+   "IDENTIFY YOUR PRIORITIES",
+   [
+    "PRIORITIES"
+   ],
+   1560
+  ],
+  [
+   37.85,
+   39.5,
+   "MOST IMPORTANT TASKS FIRST",
+   [
+    "FIRST"
+   ],
+   1520
+  ],
+  [
+   39.65,
+   40.9,
+   "BEFORE THE DAY GETS CHAOTIC",
+   [
+    "CHAOTIC"
+   ],
+   1600
+  ],
+  [
+   41.05,
+   42.4,
+   "NO ELABORATE ROUTINE",
+   [
+    "ELABORATE"
+   ],
+   250
+  ],
+  [
+   42.55,
+   43.5,
+   "NO PERFECT MORNING",
+   [
+    "PERFECT"
+   ],
+   1560
+  ],
+  [
+   43.65,
+   46.5,
+   "A FEW INTENTIONAL ACTIONS",
+   [
+    "INTENTIONAL"
+   ],
+   1520
+  ],
+  [
+   46.65,
+   52.9,
+   "REPEATED CONSISTENTLY",
+   [
+    "CONSISTENTLY"
+   ],
+   1560
+  ],
+  [
+   53.05,
+   55.2,
+   "DISCIPLINE GETS EASIER",
+   [
+    "EASIER"
+   ],
+   1520
+  ],
+  [
+   55.35,
+   58.0,
+   "WHEN YOUR ENVIRONMENT SUPPORTS YOU",
+   [
+    "ENVIRONMENT"
+   ],
+   1560
+  ],
+  [
+   58.05,
+   60.1,
+   "AND YOUR DAILY HABITS DO TOO",
+   [
+    "HABITS"
+   ],
+   1520
+  ],
+  [
+   60.25,
+   62.95,
+   "THE PERSON YOU'RE TRYING TO BECOME",
+   [
+    "BECOME"
+   ],
+   1500
+  ],
+  [
+   63.05,
+   64.5,
+   "DON'T JUST WAKE UP",
+   [
+    "WAKE",
+    "UP"
+   ],
+   1520
+  ]
+ ]
+}
