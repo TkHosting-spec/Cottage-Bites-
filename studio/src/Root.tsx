@@ -16,6 +16,7 @@ import {Habits} from './habits/Habits';
 import {WinFirstHour} from './firsthour/WinFirstHour';
 import {FocusOS} from './focus/FocusOS';
 import {Documentary2, DOC2_DURATION} from './doc2/Documentary2';
+import {Thumb2} from './doc2/Thumb2';
 import {Approval} from './approval/Approval';
 
 // Load the guide's typefaces before any frame is captured.
@@ -88,6 +89,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="InvisibleLedgerSilent" component={Ledger} durationInFrames={70 * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     {/* Documentary — The Psychology of Getting Rich: 1920×1080 design space, render with --scale=2 for 3840×2160; native 120 fps + 30 fps preview */}
     <Composition id="GettingRich" component={Documentary2} durationInFrames={Math.ceil(DOC2_DURATION * 120)} fps={120} width={1920} height={1080} />
+    <Composition id="GettingRichThumb" component={Thumb2} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="GettingRichSheet" component={Documentary2} durationInFrames={Math.ceil(DOC2_DURATION * 1)} fps={1} width={1920} height={1080} defaultProps={{withAudio: false}} />
     <Composition id="GettingRichPreview" component={Documentary2} durationInFrames={Math.ceil(DOC2_DURATION * 30)} fps={30} width={1920} height={1080} defaultProps={{withAudio: false}} />
     {/* Video 05 — The Focus OS: native 120 fps + 30 fps preview */}
