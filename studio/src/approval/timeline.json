@@ -1,0 +1,22 @@
+{
+ "duration": 70,
+ "scenes": [
+  {"id": "fear", "t0": 0, "t1": 9},
+  {"id": "shrink", "t0": 9, "t1": 20},
+  {"id": "depend", "t0": 20, "t1": 31},
+  {"id": "worth", "t0": 31, "t1": 43},
+  {"id": "remain", "t0": 43, "t1": 54},
+  {"id": "values", "t0": 54, "t1": 64},
+  {"id": "self", "t0": 64, "t1": 70}
+ ],
+ "cues": {
+  "you": 0.2, "title": 0.55, "title_out": 3.0, "others": 3.3, "bubbles": 4.4, "crowd": 6.6,
+  "speak": 9.2, "erase": 10.5, "change": 11.9, "flip1": 12.5, "flip2": 13.2, "flip3": 13.9,
+  "question": 14.6, "q1": 15.2, "q2": 15.8, "q3": 16.4, "hide": 17.3, "s1": 17.8, "s2": 18.4, "s3": 19.0, "s4": 19.6,
+  "likes": 20.3, "glow": 21.5, "strings": 25.0, "control": 25.4, "pulled": 29.2,
+  "chart": 31.2, "split": 36.8, "prove": 38.8, "reset1": 40.6, "reset2": 42.4,
+  "merge": 43.2, "storm": 45.0, "crossed": 46.4, "steady": 49.0, "remain": 50.2, "pulse": 52.2,
+  "snip": 54.2, "orbit": 58.8, "lock": 60.4, "arrows": 61.4, "judge": 62.4,
+  "expand": 64.2, "fall": 64.6, "end": 68.3
+ }
+}
