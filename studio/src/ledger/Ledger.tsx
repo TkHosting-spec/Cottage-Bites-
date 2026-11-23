@@ -537,7 +537,13 @@ const End: React.FC<{t: number}> = ({t}) => {
       <div style={{position: 'absolute', top: 930, width: '100%', textAlign: 'center', opacity: o * p(t, 67.1, 67.5), fontFamily: 'Raleway, sans-serif', fontWeight: 600, fontSize: 24, letterSpacing: '0.5em', color: C.dim}}>THE</div>
       <GoldText id="endGold" lines={['INVISIBLE LEDGER']} y={1022} size={58} sheen={p(t, 67.6, 69.0, inOut) * 1.5 - 0.25} op={o * p(t, 67.1, 67.6)} track={0.04 + 0.06 * p(t, 67.0, 70, inOut)} />
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, opacity: o}}>
-        <line x1={540 - 220 * p(t, 67.6, 68.4, inOut)} y1={1062} x2={540 + 220 * p(t, 67.6, 68.4, inOut)} y2={1062} stroke={S} strokeWidth={2} />
+        <line x1={540 - 220 * p(t, 67.5, 68.1, inOut)} y1={1062} x2={540 + 220 * p(t, 67.5, 68.1, inOut)} y2={1062} stroke={S} strokeWidth={2.5} />
+        {t > 68.15 && (
+          <text x={540} y={1112} textAnchor="middle" fontFamily="Raleway, sans-serif" fontWeight={600} fontSize={22} letterSpacing={7} fill={C.text} opacity={0.85}>
+            {'ENTRY № 059 · TODAY'.slice(0, Math.ceil(19 * clamp((t - 68.15) / 0.55)))}
+          </text>
+        )}
+        {t > 68.7 && <circle cx={540 + 150} cy={1105} r={4} fill={G.champ} opacity={0.5 + 0.5 * Math.sin((t - 68.7) * 9)} />}
       </svg>
     </>
   );
@@ -555,7 +561,7 @@ export const Ledger: React.FC<{withAudio?: boolean}> = ({withAudio = true}) => {
   const sc = T.scenes[si];
   const k = clamp((t - sc.t0) / (sc.t1 - sc.t0));
   // per-scene move: alternate slow push-in and pull-out, with a lateral drift
-  const move = si % 2 === 0 ? 1 + 0.07 * inOut(k) : 1.07 - 0.07 * inOut(k);
+  const move = si === 9 ? 1 + 0.09 * inOut(k) : si % 2 === 0 ? 1 + 0.07 * inOut(k) : 1.07 - 0.07 * inOut(k);
   const driftX = Math.sin(t * 0.37 + si) * 14;
   const driftY = Math.cos(t * 0.29 + si * 1.7) * 10;
   // punch on every beat: quick attack, smooth decay
