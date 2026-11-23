@@ -19,7 +19,7 @@
    "label": "flash \u2192 intersection"
   },
   {
-   "t": 4.297,
+   "t": 4.554,
    "label": "crowd pings"
   },
   {
@@ -401,14 +401,6 @@
   {
    "t": 63.922,
    "label": "TAKE CONTROL"
-  },
-  {
-   "t": 67.256,
-   "label": "zoom \u2192 endCard"
-  },
-  {
-   "t": 68.366,
-   "label": "end card"
   }
  ]
 }

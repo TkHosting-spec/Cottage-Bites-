@@ -226,7 +226,6 @@ SFX.add(A.boom(0.7, 1.0, 90, 50, 0.2) * 0.7, at('shipped') + 0.42, 0.5, label='D
 SFX.add(A.reverse_swell(0.7, 300, 7000) * 0.5, at('summit') - 0.7, 0.4)
 SFX.add(A.boom(1.0, 3.5, 55, 30, 1.0) * 0.7, at('summit'), 0.55, send=0.35, label='TAKE CONTROL')
 SFX.add(A.shimmer(['G6', 'D7', 'B7'], 2.4, 0.2, 2.0), at('summit') + 0.2, 0.06, send=0.6)
-SFX.add(A.shimmer(['G6', 'D7'], 2.0, 0.3, 1.6), at('endCard') + 1.0, 0.05, send=0.6, label='end card')
 
 # ------------------------------------------------------------------ mix & master
 hall = A.make_ir(3.0, 1.0, 0.5, 0.02, 7)

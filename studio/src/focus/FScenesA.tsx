@@ -60,8 +60,7 @@ const title: Scene = (u) => {
       <circle cx={540} cy={960} r={300 + 40 * r} fill="none" stroke={C.lil} strokeWidth={2} opacity={0.5} />
       <circle cx={540} cy={960} r={200 + 30 * r} fill="none" stroke={C.pink} strokeWidth={3} strokeDasharray={1300} strokeDashoffset={1300 * (1 - r)} transform="rotate(-90 540 960)" />
       <defs><linearGradient id="ttT" x1={0} y1={0} x2={1} y2={0}><stop offset={0} stopColor={C.head} /><stop offset={1} stopColor={C.pink2} /></linearGradient></defs>
-      <g opacity={p(u, 0.05, 0.4)}><Tx x={540} y={860} s={34} w={600} c={C.lav} ls={14 - 4 * r}>THE FOCUS OS</Tx></g>
-      {['YOUR ATTENTION', 'IS BEING', 'STOLEN'].map((l, i) => {
+            {['YOUR ATTENTION', 'IS BEING', 'STOLEN'].map((l, i) => {
         const kk = p(u, 0.15 + i * 0.14, 0.55 + i * 0.14);
         return (
           <g key={i} opacity={kk} transform={`translate(0 ${(1 - kk) * 36})`}>

@@ -1,5 +1,4 @@
 import React from 'react';
-import {Img, staticFile} from 'remotion';
 import {Check, Front, Person, POSE, PROFILE, Skyline, clamp, hash, inOut, lerp, lin, out, p, range, snap, walk} from '../firsthour/lib';
 import {Badge, Bg, C, Card, FONT, Glow, H, Sky, Tx, W} from './kit';
 import {Scene} from './FScenesA';
@@ -651,7 +650,7 @@ const summit: Scene = (u, d) => {
       </g>
       <defs><linearGradient id="smT" x1={0} y1={0} x2={1} y2={0}><stop offset={0} stopColor={C.head} /><stop offset={1} stopColor={C.pink2} /></linearGradient></defs>
       {['TAKE CONTROL', 'OF WHAT', 'GETS DONE.'].map((l, i) => {
-        const kk = p(u, 0.25 + i * 0.2, 0.65 + i * 0.2);
+        const kk = p(u, 0.25 + i * 0.2, 0.65 + i * 0.2) * (1 - p(u, 4.7, 5.5, inOut));
         return (
           <g key={i} opacity={kk} transform={`translate(0 ${(1 - kk) * 36})`}>
             <text x={540} y={420 + i * 130} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={i ? 108 : 124} letterSpacing={-1} fill={i === 0 ? 'url(#smT)' : C.white}>{l}</text>
@@ -662,32 +661,5 @@ const summit: Scene = (u, d) => {
   );
 };
 
-// 66 — end card with the guide's numbers
-const endCard: Scene = (u) => (
-  <g>
-    <Bg c={C.bg} />
-    <Glow id="ecG" x={540} y={700} r={700} c={C.deep} o={0.8} />
-    <g opacity={p(u, 0.1, 0.5)} transform={`translate(0 ${(1 - p(u, 0.1, 0.5)) * 30})`}>
-      <Tx x={540} y={560} s={34} w={600} c={C.pink} ls={14}>INSTALL THE</Tx>
-      <text x={540} y={720} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={150} letterSpacing={-2} fill={C.head}>FOCUS OS</text>
-    </g>
-    {[['1', 'SYSTEM'], ['100%', 'FOCUS'], ['0', 'EXCUSES']].map(([n, l], i) => {
-      const k = p(u, 0.4 + i * 0.15, 0.7 + i * 0.15);
-      return (
-        <g key={i} opacity={k} transform={`translate(0 ${(1 - k) * 30})`}>
-          <Tx x={200 + i * 340} y={1000} s={96} w={300} c={C.white}>{n}</Tx>
-          <Tx x={200 + i * 340} y={1060} s={26} w={700} c={C.lav} ls={6}>{l}</Tx>
-        </g>
-      );
-    })}
-    <g opacity={p(u, 1.0, 1.5)}>
-      <foreignObject x={490} y={1360} width={100} height={100}>
-        <Img src={staticFile('brand/crown-symbol-mono-silver.svg')} style={{width: 100, height: 100, objectFit: 'contain'}} />
-      </foreignObject>
-      <Tx x={540} y={1520} s={28} w={600} c={C.white} ls={10}>Tk♛ · MILLIONAIRE HABITS OS</Tx>
-    </g>
-  </g>
-);
-
-export const FScenesB: Record<string, Scene> = {busyVs, inbox, stickies, emails, meeting, dayPass, untouched, scales, loop, breakLoop, shield, dnd, phoneAway, toggles, library, doorSign, writePriority, rule13, calendarBlock, headphones, deepFocus, stones, ticks3, tower, bridge, gears, target, chartUp, ridge, everything, keys, shipped, freeze, summit, endCard};
+export const FScenesB: Record<string, Scene> = {busyVs, inbox, stickies, emails, meeting, dayPass, untouched, scales, loop, breakLoop, shield, dnd, phoneAway, toggles, library, doorSign, writePriority, rule13, calendarBlock, headphones, deepFocus, stones, ticks3, tower, bridge, gears, target, chartUp, ridge, everything, keys, shipped, freeze, summit};
 void Front; void Skyline; void H; void W; void out; void hash;

@@ -156,7 +156,7 @@ export const FocusOS: React.FC<{withAudio?: boolean}> = ({withAudio = true}) => 
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 14%, transparent 70%, rgba(0,0,0,0.45) 100%)'}} />
       <Caption t={t} />
       <Hud t={t} />
-      <AbsoluteFill style={{background: '#000', opacity: 1 - p(t, 0, 0.25) + p(t, 69.6, 70)}} />
+      <AbsoluteFill style={{background: '#000', opacity: 1 - p(t, 0, 0.25) + p(t, 69.2, 70, inOut)}} />
       {withAudio && <Audio src={staticFile('audio/focus-os.wav')} />}
     </AbsoluteFill>
   );
