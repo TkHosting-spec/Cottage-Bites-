@@ -21,7 +21,7 @@ CAP = [
     [9.0, 11.2, 'POSTPONE.', ['POSTPONE.'], 1640],
     [11.3, 12.8, 'ABANDON ROUTINES.', ['ABANDON'], 300],
     [13.0, 14.8, 'MAKE EXCUSES.', ['EXCUSES.'], 300],
-    [15.0, 18.9, 'RETURN TO OLD HABITS', ['RETURN'], 300],
+    [15.0, 18.9, 'RETURN TO OLD HABITS', ['RETURN'], 1640],
     [21.4, 23.6, 'FEAR', ['FEAR'], 300],
     [23.7, 25.6, 'DISCOMFORT', ['DISCOMFORT'], 300],
     [26.6, 29.9, 'AVOID FAILURE', ['AVOID'], 300],
