@@ -20,6 +20,8 @@ import {Thumb2} from './doc2/Thumb2';
 import {Approval} from './approval/Approval';
 import {ZeroDecision} from './zerodecision/ZeroDecision';
 import {ZeroDecisionSheet} from './zerodecision/Sheet';
+import {KnowDo, KnowDoSheet} from './knowdo/KnowDo';
+import {Pattern, PatternSheet} from './pattern/Pattern';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -47,10 +49,18 @@ const faces: [string, string, string][] = [
   ['Open Sans', 'fonts/opensans-400.woff2', '400'],
   ['Open Sans', 'fonts/opensans-600.woff2', '600'],
   ['Open Sans', 'fonts/opensans-700.woff2', '700'],
+  ['DM Sans', 'fonts/dmsans-400.woff2', '400'],
+  ['DM Sans', 'fonts/dmsans-500.woff2', '500'],
+  ['DM Sans', 'fonts/dmsans-700.woff2', '700'],
+  ['Inter', 'fonts/inter-400.woff2', '400'],
+  ['Inter', 'fonts/inter-500.woff2', '500'],
+  ['Inter', 'fonts/inter-600.woff2', '600'],
+  ['Inter', 'fonts/inter-700.woff2', '700'],
 ];
-Promise.all(
-  faces.map(([family, file, weight]) => new FontFace(family, `url(${staticFile(file)}) format('woff2')`, {weight}).load()),
-)
+Promise.all([
+  ...faces.map(([family, file, weight]) => new FontFace(family, `url(${staticFile(file)}) format('woff2')`, {weight}).load()),
+  new FontFace('Archivo', `url(${staticFile('fonts/archivo-var.woff2')}) format('woff2')`, {weight: '100 900', stretch: '62% 125%'}).load(),
+])
   .then((loaded) => {
     loaded.forEach((ff) => document.fonts.add(ff));
     continueRender(fontHandle);
@@ -121,5 +131,11 @@ export const RemotionRoot: React.FC = () => (
     {/* Zero-Decision Living — THE COST OF OVERTHINKING: native 120 fps + 1 fps contact sheet */}
     <Composition id="ZeroDecision" component={ZeroDecision} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
     <Composition id="ZeroDecisionSheet" component={ZeroDecisionSheet} durationInFrames={1} fps={1} width={2376} height={2688} />
+    {/* The Invisible Skill — KNOWING ISN'T DOING: native 120 fps + contact sheet */}
+    <Composition id="KnowDo" component={KnowDo} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
+    <Composition id="KnowDoSheet" component={KnowDoSheet} durationInFrames={1} fps={1} width={2376} height={2688} />
+    {/* Self-Sabotage — THE PATTERN YOU KEEP REPEATING: native 120 fps + contact sheet */}
+    <Composition id="Pattern" component={Pattern} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
+    <Composition id="PatternSheet" component={PatternSheet} durationInFrames={1} fps={1} width={2376} height={2688} />
   </>
 );

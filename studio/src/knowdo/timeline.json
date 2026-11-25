@@ -1,0 +1,691 @@
+{
+ "duration": 70,
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 0.708,
+   "scene": "bookWall",
+   "v": "",
+   "tr": "none"
+  },
+  {
+   "t0": 0.708,
+   "t1": 1.214,
+   "scene": "bookWall",
+   "v": "cu:2.4:540:1450:0.7",
+   "tr": "cut"
+  },
+  {
+   "t0": 1.214,
+   "t1": 2.074,
+   "scene": "videoGlow",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 2.074,
+   "t1": 2.934,
+   "scene": "notesStorm",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 2.934,
+   "t1": 3.844,
+   "scene": "builder",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 3.844,
+   "t1": 4.956,
+   "scene": "knowDo",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 4.956,
+   "t1": 5.866,
+   "scene": "years",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 5.866,
+   "t1": 6.675,
+   "scene": "emptyShelf",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 6.675,
+   "t1": 7.484,
+   "scene": "hourglass",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 7.484,
+   "t1": 9,
+   "scene": "title",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 9,
+   "t1": 10.018,
+   "scene": "tutorial",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 10.018,
+   "t1": 10.976,
+   "scene": "feed",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 10.976,
+   "t1": 11.874,
+   "scene": "saved",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 11.874,
+   "t1": 12.413,
+   "scene": "saved",
+   "v": "cu:2.0:540:1350:0.75",
+   "tr": "cut"
+  },
+  {
+   "t0": 12.413,
+   "t1": 13.431,
+   "scene": "highlight",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 13.431,
+   "t1": 14.569,
+   "scene": "planBoard",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 14.569,
+   "t1": 15.587,
+   "scene": "todo",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 15.587,
+   "t1": 16.605,
+   "scene": "podcast",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 16.605,
+   "t1": 17.383,
+   "scene": "treadmill",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 17.383,
+   "t1": 17.922,
+   "scene": "treadmill",
+   "v": "cu:2.6:930:890:0.6",
+   "tr": "cut"
+  },
+  {
+   "t0": 17.922,
+   "t1": 19,
+   "scene": "almost",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 19,
+   "t1": 20.254,
+   "scene": "infoVsProgress",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 20.254,
+   "t1": 21.28,
+   "scene": "blueprint",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 21.28,
+   "t1": 22.249,
+   "scene": "canvas",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 22.249,
+   "t1": 23.218,
+   "scene": "guitar",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 23.218,
+   "t1": 24.13,
+   "scene": "stepsKnown",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 24.13,
+   "t1": 24.7,
+   "scene": "stepsKnown",
+   "v": "cu:2.6:180:1300:0.8",
+   "tr": "cut"
+  },
+  {
+   "t0": 24.7,
+   "t1": 25.726,
+   "scene": "doors",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 25.726,
+   "t1": 26.752,
+   "scene": "boat",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 26.752,
+   "t1": 27.892,
+   "scene": "firstStep",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 27.892,
+   "t1": 28.975,
+   "scene": "gap",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 28.975,
+   "t1": 30,
+   "scene": "plank",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 30,
+   "t1": 31.313,
+   "scene": "bridge",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 31.313,
+   "t1": 32.408,
+   "scene": "gapDiagram",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 32.408,
+   "t1": 33.174,
+   "scene": "launch",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 33.174,
+   "t1": 33.721,
+   "scene": "launch",
+   "v": "cu:2.0:540:770:0.7",
+   "tr": "cut"
+  },
+  {
+   "t0": 33.721,
+   "t1": 34.706,
+   "scene": "sled",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 34.706,
+   "t1": 35.746,
+   "scene": "whiteboard",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 35.746,
+   "t1": 36.786,
+   "scene": "publish",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 36.786,
+   "t1": 37.716,
+   "scene": "piano",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 37.716,
+   "t1": 38.482,
+   "scene": "rain",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 38.482,
+   "t1": 38.975,
+   "scene": "rain",
+   "v": "cu:2.6:850:340:0.7",
+   "tr": "cut"
+  },
+  {
+   "t0": 38.975,
+   "t1": 39.905,
+   "scene": "heavyBag",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 39.905,
+   "t1": 41,
+   "scene": "ridge",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 41,
+   "t1": 41.703,
+   "scene": "dive",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 41.703,
+   "t1": 42.244,
+   "scene": "dive",
+   "v": "cu:2.6:820:370:0.2",
+   "tr": "cut"
+  },
+  {
+   "t0": 42.244,
+   "t1": 43.379,
+   "scene": "apply",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 43.379,
+   "t1": 44.46,
+   "scene": "mosaic",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 44.46,
+   "t1": 45.487,
+   "scene": "bricks",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 45.487,
+   "t1": 46.514,
+   "scene": "laps",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 46.514,
+   "t1": 47.487,
+   "scene": "wheel",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 47.487,
+   "t1": 48.568,
+   "scene": "constellation",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 48.568,
+   "t1": 49.271,
+   "scene": "plates",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 49.271,
+   "t1": 49.757,
+   "scene": "plates",
+   "v": "cu:1.8:540:1260:0.65",
+   "tr": "cut"
+  },
+  {
+   "t0": 49.757,
+   "t1": 50.892,
+   "scene": "sketches",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 50.892,
+   "t1": 51.919,
+   "scene": "chain",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 51.919,
+   "t1": 53,
+   "scene": "footprints",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 53,
+   "t1": 54.548,
+   "scene": "twoPaths",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 54.548,
+   "t1": 55.838,
+   "scene": "cabin",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 55.838,
+   "t1": 56.741,
+   "scene": "stage",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 56.741,
+   "t1": 57.322,
+   "scene": "stage",
+   "v": "cu:2.4:680:900:0.7",
+   "tr": "cut"
+  },
+  {
+   "t0": 57.322,
+   "t1": 58.225,
+   "scene": "finishLine",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 58.225,
+   "t1": 58.806,
+   "scene": "finishLine",
+   "v": "cu:2.4:620:950:0.7",
+   "tr": "cut"
+  },
+  {
+   "t0": 58.806,
+   "t1": 60.096,
+   "scene": "gallery",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 60.096,
+   "t1": 60.999,
+   "scene": "growthCurve",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 60.999,
+   "t1": 61.58,
+   "scene": "growthCurve",
+   "v": "cu:2.0:800:900:0.7",
+   "tr": "cut"
+  },
+  {
+   "t0": 61.58,
+   "t1": 63,
+   "scene": "shelfFull",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 63,
+   "t1": 63.8,
+   "scene": "bookClose",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 63.8,
+   "t1": 64.7,
+   "scene": "unsave",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 64.7,
+   "t1": 65.7,
+   "scene": "walkOut",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 65.7,
+   "t1": 66.75,
+   "scene": "summitStep",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 66.75,
+   "t1": 70,
+   "scene": "finale",
+   "v": "",
+   "tr": "wipe"
+  }
+ ],
+ "captions": [
+  [
+   3.2,
+   5.6,
+   "YEARS OF LEARNING",
+   [
+    "LEARNING"
+   ],
+   300
+  ],
+  [
+   5.7,
+   7.7,
+   "NOTHING TO SHOW",
+   [
+    "NOTHING"
+   ],
+   1620
+  ],
+  [
+   9.0,
+   10.8,
+   "WATCH THE TUTORIALS.",
+   [
+    "TUTORIALS."
+   ],
+   1640
+  ],
+  [
+   10.9,
+   12.3,
+   "SAVE THE ADVICE.",
+   [
+    "ADVICE."
+   ],
+   300
+  ],
+  [
+   12.4,
+   14.0,
+   "MAKE THE PLANS.",
+   [
+    "PLANS."
+   ],
+   1640
+  ],
+  [
+   15.4,
+   18.9,
+   "GETTING CLOSER?",
+   [
+    "CLOSER?"
+   ],
+   300
+  ],
+  [
+   19.0,
+   21.6,
+   "ISN'T PROGRESS",
+   [
+    "PROGRESS"
+   ],
+   1640
+  ],
+  [
+   24.0,
+   26.4,
+   "EVERY STEP",
+   [
+    "EVERY"
+   ],
+   300
+  ],
+  [
+   26.6,
+   29.9,
+   "NEVER THE FIRST ONE",
+   [
+    "FIRST"
+   ],
+   300
+  ],
+  [
+   31.2,
+   33.0,
+   "THE MISSING SKILL",
+   [
+    "SKILL"
+   ],
+   1640
+  ],
+  [
+   36.2,
+   38.0,
+   "ACTUALLY DO",
+   [
+    "DO"
+   ],
+   300
+  ],
+  [
+   38.1,
+   40.9,
+   "MOTIVATION DISAPPEARS",
+   [
+    "MOTIVATION"
+   ],
+   1640
+  ],
+  [
+   41.0,
+   43.2,
+   "START BEFORE READY",
+   [
+    "START"
+   ],
+   300
+  ],
+  [
+   43.3,
+   45.4,
+   "APPLY WHAT YOU'VE LEARNED",
+   [
+    "APPLY"
+   ],
+   300
+  ],
+  [
+   45.5,
+   47.4,
+   "FINISH SMALL TASKS",
+   [
+    "FINISH"
+   ],
+   300
+  ],
+  [
+   47.5,
+   52.9,
+   "REPEAT",
+   [
+    "REPEAT"
+   ],
+   300
+  ],
+  [
+   53.0,
+   57.6,
+   "NOT WHAT YOU KNOW",
+   [
+    "KNOW"
+   ],
+   300
+  ],
+  [
+   57.8,
+   62.9,
+   "WHAT YOU PUT INTO PRACTICE",
+   [
+    "PRACTICE"
+   ],
+   300
+  ],
+  [
+   63.0,
+   64.6,
+   "STOP COLLECTING",
+   [
+    "STOP"
+   ],
+   300
+  ],
+  [
+   64.6,
+   66.75,
+   "PUT IT INTO ACTION",
+   [
+    "ACTION"
+   ],
+   300
+  ]
+ ]
+}

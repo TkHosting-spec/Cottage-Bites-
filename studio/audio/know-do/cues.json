@@ -1,0 +1,518 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 0.05,
+   "label": "book wall"
+  },
+  {
+   "t": 0.708,
+   "label": "cut \u2192 bookWall"
+  },
+  {
+   "t": 1.114,
+   "label": "whipY \u2192 videoGlow"
+  },
+  {
+   "t": 1.314,
+   "label": "video"
+  },
+  {
+   "t": 1.974,
+   "label": "zoom \u2192 notesStorm"
+  },
+  {
+   "t": 2.074,
+   "label": "notes"
+  },
+  {
+   "t": 2.834,
+   "label": "wipe \u2192 builder"
+  },
+  {
+   "t": 2.984,
+   "label": "hammer"
+  },
+  {
+   "t": 3.844,
+   "label": "cut \u2192 knowDo"
+  },
+  {
+   "t": 4.856,
+   "label": "whipX \u2192 years"
+  },
+  {
+   "t": 4.956,
+   "label": "years flip"
+  },
+  {
+   "t": 5.766,
+   "label": "iris \u2192 emptyShelf"
+  },
+  {
+   "t": 5.866,
+   "label": "empty room"
+  },
+  {
+   "t": 6.575,
+   "label": "slide \u2192 hourglass"
+  },
+  {
+   "t": 7.484,
+   "label": "flash \u2192 title"
+  },
+  {
+   "t": 7.484,
+   "label": "TITLE"
+  },
+  {
+   "t": 8.9,
+   "label": "whipX \u2192 tutorial"
+  },
+  {
+   "t": 9.1,
+   "label": "play"
+  },
+  {
+   "t": 10.018,
+   "label": "cut \u2192 feed"
+  },
+  {
+   "t": 10.018,
+   "label": "scrolling"
+  },
+  {
+   "t": 10.876,
+   "label": "whipY \u2192 saved"
+  },
+  {
+   "t": 10.976,
+   "label": "saved"
+  },
+  {
+   "t": 11.874,
+   "label": "cut \u2192 saved"
+  },
+  {
+   "t": 12.313,
+   "label": "wipe \u2192 highlight"
+  },
+  {
+   "t": 12.463,
+   "label": "highlighter"
+  },
+  {
+   "t": 13.331,
+   "label": "zoom \u2192 planBoard"
+  },
+  {
+   "t": 13.431,
+   "label": "pins"
+  },
+  {
+   "t": 14.569,
+   "label": "cut \u2192 todo"
+  },
+  {
+   "t": 14.569,
+   "label": "list scrolls"
+  },
+  {
+   "t": 15.487,
+   "label": "whipX \u2192 podcast"
+  },
+  {
+   "t": 16.505,
+   "label": "iris \u2192 treadmill"
+  },
+  {
+   "t": 16.605,
+   "label": "treadmill"
+  },
+  {
+   "t": 17.383,
+   "label": "cut \u2192 treadmill"
+  },
+  {
+   "t": 17.822,
+   "label": "slide \u2192 almost"
+  },
+  {
+   "t": 19.0,
+   "label": "flash \u2192 infoVsProgress"
+  },
+  {
+   "t": 19.0,
+   "label": "lines diverge"
+  },
+  {
+   "t": 20.254,
+   "label": "cut \u2192 blueprint"
+  },
+  {
+   "t": 20.254,
+   "label": "dust"
+  },
+  {
+   "t": 21.18,
+   "label": "whipX \u2192 canvas"
+  },
+  {
+   "t": 22.149,
+   "label": "whipY \u2192 guitar"
+  },
+  {
+   "t": 22.349,
+   "label": "untouched string"
+  },
+  {
+   "t": 23.118,
+   "label": "zoom \u2192 stepsKnown"
+  },
+  {
+   "t": 23.218,
+   "label": "steps light"
+  },
+  {
+   "t": 24.13,
+   "label": "cut \u2192 stepsKnown"
+  },
+  {
+   "t": 24.6,
+   "label": "wipe \u2192 doors"
+  },
+  {
+   "t": 24.7,
+   "label": "doors pass"
+  },
+  {
+   "t": 25.726,
+   "label": "cut \u2192 boat"
+  },
+  {
+   "t": 25.726,
+   "label": "water"
+  },
+  {
+   "t": 26.652,
+   "label": "iris \u2192 firstStep"
+  },
+  {
+   "t": 27.352,
+   "label": "FIRST STEP"
+  },
+  {
+   "t": 27.792,
+   "label": "whipX \u2192 gap"
+  },
+  {
+   "t": 27.892,
+   "label": "wind in the gap"
+  },
+  {
+   "t": 28.875,
+   "label": "slide \u2192 plank"
+  },
+  {
+   "t": 30.0,
+   "label": "flash \u2192 bridge"
+  },
+  {
+   "t": 30.1,
+   "label": "bridge built"
+  },
+  {
+   "t": 31.313,
+   "label": "cut \u2192 gapDiagram"
+  },
+  {
+   "t": 31.713,
+   "label": "execution"
+  },
+  {
+   "t": 32.308,
+   "label": "zoom \u2192 launch"
+  },
+  {
+   "t": 32.658,
+   "label": "LAUNCH"
+  },
+  {
+   "t": 32.808,
+   "label": "orders"
+  },
+  {
+   "t": 33.174,
+   "label": "cut \u2192 launch"
+  },
+  {
+   "t": 33.621,
+   "label": "whipX \u2192 sled"
+  },
+  {
+   "t": 33.721,
+   "label": "sled scrape"
+  },
+  {
+   "t": 34.606,
+   "label": "wipe \u2192 whiteboard"
+  },
+  {
+   "t": 34.756,
+   "label": "marker"
+  },
+  {
+   "t": 35.646,
+   "label": "whipY \u2192 publish"
+  },
+  {
+   "t": 36.546,
+   "label": "published"
+  },
+  {
+   "t": 36.786,
+   "label": "cut \u2192 piano"
+  },
+  {
+   "t": 36.786,
+   "label": "piano practice"
+  },
+  {
+   "t": 37.616,
+   "label": "iris \u2192 rain"
+  },
+  {
+   "t": 37.716,
+   "label": "rain"
+  },
+  {
+   "t": 38.482,
+   "label": "cut \u2192 rain"
+  },
+  {
+   "t": 38.875,
+   "label": "whipX \u2192 heavyBag"
+  },
+  {
+   "t": 39.085,
+   "label": "bag hits"
+  },
+  {
+   "t": 39.805,
+   "label": "slide \u2192 ridge"
+  },
+  {
+   "t": 39.905,
+   "label": "wind on the ridge"
+  },
+  {
+   "t": 41.0,
+   "label": "flash \u2192 dive"
+  },
+  {
+   "t": 41.703,
+   "label": "cut \u2192 dive"
+  },
+  {
+   "t": 41.75,
+   "label": "splash"
+  },
+  {
+   "t": 42.244,
+   "label": "cut \u2192 apply"
+  },
+  {
+   "t": 42.344,
+   "label": "pages become a chair"
+  },
+  {
+   "t": 43.279,
+   "label": "zoom \u2192 mosaic"
+  },
+  {
+   "t": 43.379,
+   "label": "tiles"
+  },
+  {
+   "t": 44.36,
+   "label": "whipX \u2192 bricks"
+  },
+  {
+   "t": 44.46,
+   "label": "bricks laid"
+  },
+  {
+   "t": 45.387,
+   "label": "iris \u2192 laps"
+  },
+  {
+   "t": 45.787,
+   "label": "lap"
+  },
+  {
+   "t": 46.414,
+   "label": "whipY \u2192 wheel"
+  },
+  {
+   "t": 46.514,
+   "label": "wheel spins"
+  },
+  {
+   "t": 47.387,
+   "label": "wipe \u2192 constellation"
+  },
+  {
+   "t": 47.487,
+   "label": "skills connect"
+  },
+  {
+   "t": 48.568,
+   "label": "cut \u2192 plates"
+  },
+  {
+   "t": 48.668,
+   "label": "plates loaded"
+  },
+  {
+   "t": 49.271,
+   "label": "cut \u2192 plates"
+  },
+  {
+   "t": 49.657,
+   "label": "slide \u2192 sketches"
+  },
+  {
+   "t": 49.757,
+   "label": "sketches"
+  },
+  {
+   "t": 50.792,
+   "label": "whipX \u2192 chain"
+  },
+  {
+   "t": 50.922,
+   "label": "the chain"
+  },
+  {
+   "t": 51.819,
+   "label": "zoom \u2192 footprints"
+  },
+  {
+   "t": 51.919,
+   "label": "footsteps in snow"
+  },
+  {
+   "t": 53.0,
+   "label": "flash \u2192 twoPaths"
+  },
+  {
+   "t": 53.0,
+   "label": "two paths"
+  },
+  {
+   "t": 54.448,
+   "label": "whipY \u2192 cabin"
+  },
+  {
+   "t": 54.748,
+   "label": "built"
+  },
+  {
+   "t": 55.838,
+   "label": "cut \u2192 stage"
+  },
+  {
+   "t": 56.138,
+   "label": "applause"
+  },
+  {
+   "t": 56.741,
+   "label": "cut \u2192 stage"
+  },
+  {
+   "t": 57.222,
+   "label": "whipX \u2192 finishLine"
+  },
+  {
+   "t": 57.622,
+   "label": "tape breaks"
+  },
+  {
+   "t": 58.225,
+   "label": "cut \u2192 finishLine"
+  },
+  {
+   "t": 58.706,
+   "label": "iris \u2192 gallery"
+  },
+  {
+   "t": 58.906,
+   "label": "finished painting"
+  },
+  {
+   "t": 59.996,
+   "label": "wipe \u2192 growthCurve"
+  },
+  {
+   "t": 60.096,
+   "label": "curve bends"
+  },
+  {
+   "t": 60.999,
+   "label": "cut \u2192 growthCurve"
+  },
+  {
+   "t": 61.48,
+   "label": "zoom \u2192 shelfFull"
+  },
+  {
+   "t": 61.66,
+   "label": "shelf fills"
+  },
+  {
+   "t": 63.0,
+   "label": "cut \u2192 bookClose"
+  },
+  {
+   "t": 63.2,
+   "label": "BOOK SHUTS"
+  },
+  {
+   "t": 63.7,
+   "label": "whipY \u2192 unsave"
+  },
+  {
+   "t": 63.8,
+   "label": "saved list empties"
+  },
+  {
+   "t": 64.7,
+   "label": "flash \u2192 walkOut"
+  },
+  {
+   "t": 64.7,
+   "label": "steps out"
+  },
+  {
+   "t": 65.6,
+   "label": "zoom \u2192 summitStep"
+  },
+  {
+   "t": 65.7,
+   "label": "summit wind"
+  },
+  {
+   "t": 66.65,
+   "label": "wipe \u2192 finale"
+  },
+  {
+   "t": 66.75,
+   "label": "KNOW MORE."
+  },
+  {
+   "t": 67.5,
+   "label": "DO MORE."
+  }
+ ]
+}

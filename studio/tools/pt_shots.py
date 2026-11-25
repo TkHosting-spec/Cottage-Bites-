@@ -1,0 +1,41 @@
+"""THE PATTERN YOU KEEP REPEATING (Why You Keep Self-Sabotaging Yourself) — shot list → src/pattern/timeline.json"""
+from shorts_timeline import build
+S = [
+    (0, 9, [('goalPin', 0.9, 'none'), ('shoesReady', 0.8, 'whipX'), ('fallBack', 0.6, 'cut'), ('fallBack', 0.4, 'cut', 'cu:2.4:180:1560:0.6'), ('elastic', 1.0, 'wipe'), ('arrows', 0.9, 'zoom'),
+            ('gymBag', 0.9, 'whipY'), ('gymBag', 0.45, 'cut', 'cu:2.2:600:1200:0.55'), ('rewind', 0.85, 'glitch'), ('title', 1.45, 'flash')]),
+    (9, 19, [('postpone', 1.0, 'whipX'), ('postpone', 0.45, 'cut', 'cu:2.0:400:800:0.9'), ('skipTraining', 0.85, 'whipY'), ('schedule', 0.85, 'cut'), ('controller', 0.85, 'iris'),
+             ('doorLight', 0.85, 'whipX'), ('promiseTorn', 0.85, 'zoom'), ('excuses', 0.7, 'slide'), ('excuses', 0.45, 'cut', 'cu:2.4:320:1445:0.7'), ('chainBreak', 0.85, 'cut'), ('revolving', 0.85, 'wipe'), ('monday', 0.9, 'glitch')]),
+    (19, 30, [('approach', 0.7, 'flash'), ('approach', 0.45, 'cut', 'cu:2.0:540:1300:0.75'), ('withdraw', 0.95, 'cut'), ('tug', 0.95, 'whipX'), ('comfort', 0.9, 'iris'), ('discomfort', 0.9, 'whipY'),
+              ('shadow', 0.95, 'wipe'), ('edge', 0.65, 'zoom'), ('edge', 0.4, 'cut', 'cu:2.8:560:960:0.65'), ('pulse', 0.85, 'cut'), ('glass', 0.9, 'whipX'), ('threeRoots', 1.15, 'slide')]),
+    (30, 41, [('cycle1', 1.2, 'iris'), ('avoidTask', 0.9, 'cut'), ('relief', 0.9, 'whipX'), ('frustration', 0.9, 'wipe'), ('renew', 0.85, 'cut'),
+              ('cycle2', 1.0, 'zoom'), ('carousel', 0.8, 'whipY'), ('record', 0.75, 'cut'), ('corridor', 0.75, 'whipX'), ('cycle3', 1.15, 'zoom'), ('ringBreak', 0.85, 'glitch')]),
+    (41, 53, [('spotlight', 1.0, 'flash'), ('triggers', 0.85, 'cut'), ('triggers', 0.5, 'cut', 'cu:2.0:560:860:0.85'), ('fork', 1.05, 'whipX'), ('startTask', 0.95, 'wipe'), ('backOnTrack', 1.0, 'whipY'),
+              ('unplug', 0.9, 'cut'), ('heavyBox', 0.95, 'iris'), ('excusesFall', 1.0, 'whipX'), ('choose', 0.9, 'zoom'), ('choose', 0.45, 'cut', 'cu:2.0:760:920:0.6')]),
+    (53, 63, [('smallSteps', 1.1, 'slide'), ('fiveMin', 0.9, 'cut'), ('kept', 0.7, 'whipX'), ('kept', 0.45, 'cut', 'cu:2.0:620:1060:0.75'), ('jar', 0.9, 'wipe'), ('longerRuns', 1.0, 'whipY'),
+              ('flashcards', 0.9, 'cut'), ('garden', 1.0, 'iris'), ('trust', 0.7, 'zoom'), ('trust', 0.45, 'cut', 'cu:1.8:540:960:0.75'), ('planks', 0.9, 'whipX')]),
+    (63, 70, [('shoesGo', 0.9, 'flash'), ('loopExit', 0.9, 'cut'), ('sunrise', 0.85, 'zoom'), ('sunrise', 0.5, 'cut', 'cu:3.2:556:1040:0.85'), ('finale', 2.9, 'glitch')]),
+]
+CAP = [
+    [1.6, 4.4, 'CHANGE YOUR LIFE', ['CHANGE'], 300],
+    [5.0, 7.6, 'HOLD YOU BACK', ['BACK'], 1640],
+    [9.0, 11.2, 'POSTPONE.', ['POSTPONE.'], 1640],
+    [11.3, 12.8, 'ABANDON ROUTINES.', ['ABANDON'], 300],
+    [13.0, 14.8, 'MAKE EXCUSES.', ['EXCUSES.'], 300],
+    [15.0, 18.9, 'RETURN TO OLD HABITS', ['RETURN'], 300],
+    [21.4, 23.6, 'FEAR', ['FEAR'], 300],
+    [23.7, 25.6, 'DISCOMFORT', ['DISCOMFORT'], 300],
+    [26.6, 29.9, 'AVOID FAILURE', ['AVOID'], 300],
+    [32.2, 33.6, 'TEMPORARY RELIEF', ['RELIEF'], 300],
+    [33.8, 35.6, 'FRUSTRATION RETURNS', ['FRUSTRATION'], 1640],
+    [36.6, 40.6, 'THE SAME BEHAVIOUR AGAIN', ['AGAIN'], 300],
+    [41.0, 43.0, 'AWARENESS', ['AWARENESS'], 300],
+    [43.2, 45.6, 'RECOGNISE YOUR TRIGGERS', ['TRIGGERS'], 300],
+    [47.2, 52.9, 'STOP NEGOTIATING', ['STOP'], 300],
+    [53.0, 55.4, 'MAKE IT SMALLER', ['SMALLER'], 300],
+    [55.6, 58.2, 'REALISTIC PROMISES', ['PROMISES'], 300],
+    [58.4, 62.9, 'BUILD EVIDENCE', ['EVIDENCE'], 300],
+    [63.0, 64.6, 'RECOGNISE IT.', ['RECOGNISE'], 300],
+    [64.6, 65.5, 'INTERRUPT IT.', ['INTERRUPT'], 300],
+    [65.5, 66.75, 'CHOOSE DIFFERENTLY.', ['DIFFERENTLY.'], 300],
+]
+build(S, CAP, 'src/pattern/timeline.json')

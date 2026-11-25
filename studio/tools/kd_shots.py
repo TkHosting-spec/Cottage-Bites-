@@ -1,0 +1,40 @@
+"""KNOWING ISN'T DOING (The Invisible Skill You're Missing) — shot list → src/knowdo/timeline.json"""
+from shorts_timeline import build
+S = [
+    (0, 9, [('bookWall', 0.7, 'none'), ('bookWall', 0.5, 'cut', 'cu:2.4:540:1450:0.7'), ('videoGlow', 0.85, 'whipY'), ('notesStorm', 0.85, 'zoom'), ('builder', 0.9, 'wipe'), ('knowDo', 1.1, 'cut'),
+            ('years', 0.9, 'whipX'), ('emptyShelf', 0.8, 'iris'), ('hourglass', 0.8, 'slide'), ('title', 1.5, 'flash')]),
+    (9, 19, [('tutorial', 0.85, 'whipX'), ('feed', 0.8, 'cut'), ('saved', 0.75, 'whipY'), ('saved', 0.45, 'cut', 'cu:2.0:540:1350:0.75'), ('highlight', 0.85, 'wipe'), ('planBoard', 0.95, 'zoom'),
+             ('todo', 0.85, 'cut'), ('podcast', 0.85, 'whipX'), ('treadmill', 0.65, 'iris'), ('treadmill', 0.45, 'cut', 'cu:2.6:930:890:0.6'), ('almost', 0.9, 'slide')]),
+    (19, 30, [('infoVsProgress', 1.1, 'flash'), ('blueprint', 0.9, 'cut'), ('canvas', 0.85, 'whipX'), ('guitar', 0.85, 'whipY'), ('stepsKnown', 0.8, 'zoom'), ('stepsKnown', 0.5, 'cut', 'cu:2.6:180:1300:0.8'),
+              ('doors', 0.9, 'wipe'), ('boat', 0.9, 'cut'), ('firstStep', 1.0, 'iris'), ('gap', 0.95, 'whipX'), ('plank', 0.9, 'slide')]),
+    (30, 41, [('bridge', 1.2, 'flash'), ('gapDiagram', 1.0, 'cut'), ('launch', 0.7, 'zoom'), ('launch', 0.5, 'cut', 'cu:2.0:540:770:0.7'), ('sled', 0.9, 'whipX'), ('whiteboard', 0.95, 'wipe'),
+              ('publish', 0.95, 'whipY'), ('piano', 0.85, 'cut'), ('rain', 0.7, 'iris'), ('rain', 0.45, 'cut', 'cu:2.6:850:340:0.7'), ('heavyBag', 0.85, 'whipX'), ('ridge', 1.0, 'slide')]),
+    (41, 53, [('dive', 0.65, 'flash'), ('dive', 0.5, 'cut', 'cu:2.6:820:370:0.2'), ('apply', 1.05, 'cut'), ('mosaic', 1.0, 'zoom'), ('bricks', 0.95, 'whipX'), ('laps', 0.95, 'iris'),
+              ('wheel', 0.9, 'whipY'), ('constellation', 1.0, 'wipe'), ('plates', 0.65, 'cut'), ('plates', 0.45, 'cut', 'cu:1.8:540:1260:0.65'), ('sketches', 1.05, 'slide'), ('chain', 0.95, 'whipX'), ('footprints', 1.0, 'zoom')]),
+    (53, 63, [('twoPaths', 1.2, 'flash'), ('cabin', 1.0, 'whipY'), ('stage', 0.7, 'cut'), ('stage', 0.45, 'cut', 'cu:2.4:680:900:0.7'), ('finishLine', 0.7, 'whipX'), ('finishLine', 0.45, 'cut', 'cu:2.4:620:950:0.7'), ('gallery', 1.0, 'iris'),
+              ('growthCurve', 0.7, 'wipe'), ('growthCurve', 0.45, 'cut', 'cu:2.0:800:900:0.7'), ('shelfFull', 1.1, 'zoom')]),
+    (63, 70, [('bookClose', 0.8, 'cut'), ('unsave', 0.9, 'whipY'), ('walkOut', 1.0, 'flash'), ('summitStep', 1.05, 'zoom'), ('finale', 3.25, 'wipe')]),
+]
+CAP = [
+    [3.2, 5.6, 'YEARS OF LEARNING', ['LEARNING'], 300],
+    [5.7, 7.7, 'NOTHING TO SHOW', ['NOTHING'], 1620],
+    [9.0, 10.8, 'WATCH THE TUTORIALS.', ['TUTORIALS.'], 1640],
+    [10.9, 12.3, 'SAVE THE ADVICE.', ['ADVICE.'], 300],
+    [12.4, 14.0, 'MAKE THE PLANS.', ['PLANS.'], 1640],
+    [15.4, 18.9, 'GETTING CLOSER?', ['CLOSER?'], 300],
+    [19.0, 21.6, "ISN'T PROGRESS", ['PROGRESS'], 1640],
+    [24.0, 26.4, 'EVERY STEP', ['EVERY'], 300],
+    [26.6, 29.9, 'NEVER THE FIRST ONE', ['FIRST'], 300],
+    [31.2, 33.0, 'THE MISSING SKILL', ['SKILL'], 1640],
+    [36.2, 38.0, 'ACTUALLY DO', ['DO'], 300],
+    [38.1, 40.9, 'MOTIVATION DISAPPEARS', ['MOTIVATION'], 1640],
+    [41.0, 43.2, 'START BEFORE READY', ['START'], 300],
+    [43.3, 45.4, "APPLY WHAT YOU'VE LEARNED", ['APPLY'], 300],
+    [45.5, 47.4, 'FINISH SMALL TASKS', ['FINISH'], 300],
+    [47.5, 52.9, 'REPEAT', ['REPEAT'], 300],
+    [53.0, 57.6, "NOT WHAT YOU KNOW", ['KNOW'], 300],
+    [57.8, 62.9, 'WHAT YOU PUT INTO PRACTICE', ['PRACTICE'], 300],
+    [63.0, 64.6, 'STOP COLLECTING', ['STOP'], 300],
+    [64.6, 66.75, 'PUT IT INTO ACTION', ['ACTION'], 300],
+]
+build(S, CAP, 'src/knowdo/timeline.json')

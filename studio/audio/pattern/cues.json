@@ -1,0 +1,506 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 0.2,
+   "label": "goal pinned"
+  },
+  {
+   "t": 0.882,
+   "label": "whipX \u2192 shoesReady"
+  },
+  {
+   "t": 0.982,
+   "label": "shoes set down"
+  },
+  {
+   "t": 1.855,
+   "label": "cut \u2192 fallBack"
+  },
+  {
+   "t": 1.855,
+   "label": "TV hum"
+  },
+  {
+   "t": 2.51,
+   "label": "cut \u2192 fallBack"
+  },
+  {
+   "t": 2.846,
+   "label": "wipe \u2192 elastic"
+  },
+  {
+   "t": 3.446,
+   "label": "snaps back"
+  },
+  {
+   "t": 3.937,
+   "label": "zoom \u2192 arrows"
+  },
+  {
+   "t": 4.919,
+   "label": "whipY \u2192 gymBag"
+  },
+  {
+   "t": 5.519,
+   "label": "bag dropped"
+  },
+  {
+   "t": 6.001,
+   "label": "cut \u2192 gymBag"
+  },
+  {
+   "t": 6.492,
+   "label": "glitch \u2192 rewind"
+  },
+  {
+   "t": 6.992,
+   "label": "rewind"
+  },
+  {
+   "t": 7.419,
+   "label": "flash \u2192 title"
+  },
+  {
+   "t": 7.419,
+   "label": "TITLE"
+  },
+  {
+   "t": 8.9,
+   "label": "whipX \u2192 postpone"
+  },
+  {
+   "t": 9.1,
+   "label": "postponed again"
+  },
+  {
+   "t": 10.058,
+   "label": "cut \u2192 postpone"
+  },
+  {
+   "t": 10.434,
+   "label": "whipY \u2192 skipTraining"
+  },
+  {
+   "t": 10.834,
+   "label": "SKIP stamp"
+  },
+  {
+   "t": 11.433,
+   "label": "cut \u2192 schedule"
+  },
+  {
+   "t": 11.533,
+   "label": "schedule peels off"
+  },
+  {
+   "t": 12.232,
+   "label": "iris \u2192 controller"
+  },
+  {
+   "t": 12.482,
+   "label": "console on"
+  },
+  {
+   "t": 13.131,
+   "label": "whipX \u2192 doorLight"
+  },
+  {
+   "t": 13.731,
+   "label": "turns away"
+  },
+  {
+   "t": 14.03,
+   "label": "zoom \u2192 promiseTorn"
+  },
+  {
+   "t": 14.48,
+   "label": "promise torn"
+  },
+  {
+   "t": 14.929,
+   "label": "slide \u2192 excuses"
+  },
+  {
+   "t": 15.029,
+   "label": "excuses stack"
+  },
+  {
+   "t": 15.77,
+   "label": "cut \u2192 excuses"
+  },
+  {
+   "t": 16.246,
+   "label": "cut \u2192 chainBreak"
+  },
+  {
+   "t": 16.746,
+   "label": "chain breaks"
+  },
+  {
+   "t": 17.045,
+   "label": "wipe \u2192 revolving"
+  },
+  {
+   "t": 17.145,
+   "label": "revolving door"
+  },
+  {
+   "t": 18.044,
+   "label": "glitch \u2192 monday"
+  },
+  {
+   "t": 18.044,
+   "label": "Monday again"
+  },
+  {
+   "t": 19.0,
+   "label": "flash \u2192 approach"
+  },
+  {
+   "t": 19.0,
+   "label": "slowing steps"
+  },
+  {
+   "t": 19.79,
+   "label": "cut \u2192 approach"
+  },
+  {
+   "t": 20.298,
+   "label": "cut \u2192 withdraw"
+  },
+  {
+   "t": 20.298,
+   "label": "withdraw"
+  },
+  {
+   "t": 21.27,
+   "label": "whipX \u2192 tug"
+  },
+  {
+   "t": 21.37,
+   "label": "tension"
+  },
+  {
+   "t": 22.342,
+   "label": "iris \u2192 comfort"
+  },
+  {
+   "t": 23.357,
+   "label": "whipY \u2192 discomfort"
+  },
+  {
+   "t": 23.457,
+   "label": "discomfort rises"
+  },
+  {
+   "t": 24.372,
+   "label": "wipe \u2192 shadow"
+  },
+  {
+   "t": 25.444,
+   "label": "zoom \u2192 edge"
+  },
+  {
+   "t": 25.544,
+   "label": "wind at the edge"
+  },
+  {
+   "t": 26.277,
+   "label": "cut \u2192 edge"
+  },
+  {
+   "t": 26.728,
+   "label": "cut \u2192 pulse"
+  },
+  {
+   "t": 27.587,
+   "label": "whipX \u2192 glass"
+  },
+  {
+   "t": 28.237,
+   "label": "invisible wall"
+  },
+  {
+   "t": 28.602,
+   "label": "slide \u2192 threeRoots"
+  },
+  {
+   "t": 29.302,
+   "label": "one behaviour"
+  },
+  {
+   "t": 29.9,
+   "label": "iris \u2192 cycle1"
+  },
+  {
+   "t": 30.05,
+   "label": "cycle1"
+  },
+  {
+   "t": 31.313,
+   "label": "cut \u2192 avoidTask"
+  },
+  {
+   "t": 31.513,
+   "label": "task pushed away"
+  },
+  {
+   "t": 32.198,
+   "label": "whipX \u2192 relief"
+  },
+  {
+   "t": 32.298,
+   "label": "exhale"
+  },
+  {
+   "t": 33.183,
+   "label": "wipe \u2192 frustration"
+  },
+  {
+   "t": 33.283,
+   "label": "clock"
+  },
+  {
+   "t": 34.268,
+   "label": "cut \u2192 renew"
+  },
+  {
+   "t": 34.418,
+   "label": "new note"
+  },
+  {
+   "t": 35.098,
+   "label": "zoom \u2192 cycle2"
+  },
+  {
+   "t": 35.248,
+   "label": "cycle2"
+  },
+  {
+   "t": 36.193,
+   "label": "whipY \u2192 carousel"
+  },
+  {
+   "t": 37.169,
+   "label": "cut \u2192 record"
+  },
+  {
+   "t": 37.169,
+   "label": "needle skips"
+  },
+  {
+   "t": 37.89,
+   "label": "whipX \u2192 corridor"
+  },
+  {
+   "t": 37.99,
+   "label": "corridor"
+  },
+  {
+   "t": 38.711,
+   "label": "zoom \u2192 cycle3"
+  },
+  {
+   "t": 38.861,
+   "label": "cycle3"
+  },
+  {
+   "t": 40.07,
+   "label": "glitch \u2192 ringBreak"
+  },
+  {
+   "t": 40.07,
+   "label": "PATTERN BREAKS"
+  },
+  {
+   "t": 41.0,
+   "label": "flash \u2192 spotlight"
+  },
+  {
+   "t": 41.1,
+   "label": "light on"
+  },
+  {
+   "t": 42.257,
+   "label": "cut \u2192 triggers"
+  },
+  {
+   "t": 42.557,
+   "label": "triggers marked"
+  },
+  {
+   "t": 43.325,
+   "label": "cut \u2192 triggers"
+  },
+  {
+   "t": 43.853,
+   "label": "whipX \u2192 fork"
+  },
+  {
+   "t": 45.172,
+   "label": "wipe \u2192 startTask"
+  },
+  {
+   "t": 45.472,
+   "label": "task opened"
+  },
+  {
+   "t": 46.366,
+   "label": "whipY \u2192 backOnTrack"
+  },
+  {
+   "t": 46.466,
+   "label": "back on track"
+  },
+  {
+   "t": 47.723,
+   "label": "cut \u2192 unplug"
+  },
+  {
+   "t": 48.023,
+   "label": "unplugged"
+  },
+  {
+   "t": 48.754,
+   "label": "iris \u2192 heavyBox"
+  },
+  {
+   "t": 48.854,
+   "label": "stairs"
+  },
+  {
+   "t": 49.948,
+   "label": "whipX \u2192 excusesFall"
+  },
+  {
+   "t": 50.198,
+   "label": "excuses fall"
+  },
+  {
+   "t": 51.205,
+   "label": "zoom \u2192 choose"
+  },
+  {
+   "t": 51.605,
+   "label": "CHOOSE"
+  },
+  {
+   "t": 52.436,
+   "label": "cut \u2192 choose"
+  },
+  {
+   "t": 52.9,
+   "label": "slide \u2192 smallSteps"
+  },
+  {
+   "t": 54.222,
+   "label": "cut \u2192 fiveMin"
+  },
+  {
+   "t": 54.272,
+   "label": "timer starts"
+  },
+  {
+   "t": 55.122,
+   "label": "whipX \u2192 kept"
+  },
+  {
+   "t": 55.222,
+   "label": "KEPT stamps"
+  },
+  {
+   "t": 56.0,
+   "label": "cut \u2192 kept"
+  },
+  {
+   "t": 56.4,
+   "label": "wipe \u2192 jar"
+  },
+  {
+   "t": 56.5,
+   "label": "tokens"
+  },
+  {
+   "t": 57.4,
+   "label": "whipY \u2192 longerRuns"
+  },
+  {
+   "t": 58.611,
+   "label": "cut \u2192 flashcards"
+  },
+  {
+   "t": 58.611,
+   "label": "flashcards"
+  },
+  {
+   "t": 59.511,
+   "label": "iris \u2192 garden"
+  },
+  {
+   "t": 59.611,
+   "label": "watering"
+  },
+  {
+   "t": 60.622,
+   "label": "zoom \u2192 trust"
+  },
+  {
+   "t": 60.722,
+   "label": "self-trust fills"
+  },
+  {
+   "t": 61.5,
+   "label": "cut \u2192 trust"
+  },
+  {
+   "t": 61.9,
+   "label": "whipX \u2192 planks"
+  },
+  {
+   "t": 62.0,
+   "label": "planks"
+  },
+  {
+   "t": 63.0,
+   "label": "flash \u2192 shoesGo"
+  },
+  {
+   "t": 63.2,
+   "label": "out the door"
+  },
+  {
+   "t": 64.041,
+   "label": "cut \u2192 loopExit"
+  },
+  {
+   "t": 64.041,
+   "label": "footsteps leave the loop"
+  },
+  {
+   "t": 64.982,
+   "label": "zoom \u2192 sunrise"
+  },
+  {
+   "t": 65.082,
+   "label": "sunrise"
+  },
+  {
+   "t": 66.065,
+   "label": "cut \u2192 sunrise"
+  },
+  {
+   "t": 66.644,
+   "label": "glitch \u2192 finale"
+  },
+  {
+   "t": 66.644,
+   "label": "BREAK THE PATTERN."
+  },
+  {
+   "t": 67.544,
+   "label": "the loop straightens"
+  }
+ ]
+}
