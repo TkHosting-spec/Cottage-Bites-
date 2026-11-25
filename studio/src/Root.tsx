@@ -18,6 +18,8 @@ import {FocusOS} from './focus/FocusOS';
 import {Documentary2, DOC2_DURATION} from './doc2/Documentary2';
 import {Thumb2} from './doc2/Thumb2';
 import {Approval} from './approval/Approval';
+import {ZeroDecision} from './zerodecision/ZeroDecision';
+import {ZeroDecisionSheet} from './zerodecision/Sheet';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -38,6 +40,13 @@ const faces: [string, string, string][] = [
   ['Plus Jakarta Sans', 'fonts/jakarta-600.woff2', '600'],
   ['Plus Jakarta Sans', 'fonts/jakarta-700.woff2', '700'],
   ['Plus Jakarta Sans', 'fonts/jakarta-800.woff2', '800'],
+  ['Unbounded', 'fonts/unbounded-500.woff2', '500'],
+  ['Unbounded', 'fonts/unbounded-600.woff2', '600'],
+  ['Unbounded', 'fonts/unbounded-700.woff2', '700'],
+  ['Unbounded', 'fonts/unbounded-800.woff2', '800'],
+  ['Open Sans', 'fonts/opensans-400.woff2', '400'],
+  ['Open Sans', 'fonts/opensans-600.woff2', '600'],
+  ['Open Sans', 'fonts/opensans-700.woff2', '700'],
 ];
 Promise.all(
   faces.map(([family, file, weight]) => new FontFace(family, `url(${staticFile(file)}) format('woff2')`, {weight}).load()),
@@ -109,5 +118,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PsychologyOfWealthReview" component={Documentary} durationInFrames={Math.ceil(DOC_DURATION * 30)} fps={30} width={1280} height={720} defaultProps={{withAudio: false}} />
     <Composition id="ThumbDiverge" component={Thumbnail} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{variant: 'diverge' as const}} />
     <Composition id="ThumbFoundation" component={Thumbnail} durationInFrames={1} fps={30} width={2560} height={1440} defaultProps={{variant: 'foundation' as const}} />
+    {/* Zero-Decision Living — THE COST OF OVERTHINKING: native 120 fps + 1 fps contact sheet */}
+    <Composition id="ZeroDecision" component={ZeroDecision} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
+    <Composition id="ZeroDecisionSheet" component={ZeroDecisionSheet} durationInFrames={1} fps={1} width={2376} height={2688} />
   </>
 );

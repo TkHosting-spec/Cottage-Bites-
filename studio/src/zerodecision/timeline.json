@@ -1,0 +1,763 @@
+{
+ "duration": 70,
+ "shots": [
+  {
+   "t0": 0,
+   "t1": 0.8,
+   "scene": "alarm",
+   "v": "",
+   "tr": "none"
+  },
+  {
+   "t0": 0.8,
+   "t1": 1.65,
+   "scene": "wake",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 1.65,
+   "t1": 2.45,
+   "scene": "fork",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 2.45,
+   "t1": 3.45,
+   "scene": "split",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 3.45,
+   "t1": 4.25,
+   "scene": "crosswalk",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 4.25,
+   "t1": 5.05,
+   "scene": "thought",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 5.05,
+   "t1": 5.85,
+   "scene": "battery",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 5.85,
+   "t1": 6.7,
+   "scene": "drain",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 6.7,
+   "t1": 7.5,
+   "scene": "doorway",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 7.5,
+   "t1": 9,
+   "scene": "title",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 9,
+   "t1": 9.7,
+   "scene": "wardrobe",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 9.7,
+   "t1": 10.4,
+   "scene": "mirror",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 10.4,
+   "t1": 11.2,
+   "scene": "fridge",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 11.2,
+   "t1": 11.9,
+   "scene": "menu",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 11.9,
+   "t1": 12.7,
+   "scene": "studentDesk",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 12.7,
+   "t1": 13.5,
+   "scene": "taskCards",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 13.5,
+   "t1": 14.3,
+   "scene": "calendar",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 14.3,
+   "t1": 15.05,
+   "scene": "phoneCheck",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 15.05,
+   "t1": 15.85,
+   "scene": "nowLater",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 15.85,
+   "t1": 16.65,
+   "scene": "laptopOpen",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 16.65,
+   "t1": 17.45,
+   "scene": "snooze",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 17.45,
+   "t1": 18.25,
+   "scene": "loopWalk",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 18.25,
+   "t1": 19,
+   "scene": "chairSpin",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 19,
+   "t1": 19.892,
+   "scene": "decisionTree",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 19.892,
+   "t1": 20.685,
+   "scene": "hesitate",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 20.685,
+   "t1": 21.478,
+   "scene": "reconsider",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 21.478,
+   "t1": 22.32,
+   "scene": "delay",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 22.32,
+   "t1": 23.113,
+   "scene": "unfinished",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 23.113,
+   "t1": 24.005,
+   "scene": "sunArc",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 24.005,
+   "t1": 24.897,
+   "scene": "trainMissed",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 24.897,
+   "t1": 25.69,
+   "scene": "maze",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 25.69,
+   "t1": 26.483,
+   "scene": "gears",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 26.483,
+   "t1": 27.325,
+   "scene": "weight",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 27.325,
+   "t1": 28.217,
+   "scene": "prepVsProgress",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 28.217,
+   "t1": 29.158,
+   "scene": "buried",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 29.158,
+   "t1": 30,
+   "scene": "deskPile",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 30,
+   "t1": 30.9,
+   "scene": "conveyor",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 30.9,
+   "t1": 31.8,
+   "scene": "loopRing",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 31.8,
+   "t1": 32.65,
+   "scene": "wipeClean",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 32.65,
+   "t1": 33.75,
+   "scene": "eliminate",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 33.75,
+   "t1": 34.6,
+   "scene": "funnel",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 34.6,
+   "t1": 35.5,
+   "scene": "untangle",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 35.5,
+   "t1": 36.45,
+   "scene": "clearDesk",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 36.45,
+   "t1": 37.35,
+   "scene": "nightPlan",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 37.35,
+   "t1": 38.25,
+   "scene": "lockRule",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 38.25,
+   "t1": 39.1,
+   "scene": "modes",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 39.1,
+   "t1": 40.0,
+   "scene": "switchboard",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 40.0,
+   "t1": 41,
+   "scene": "timeBlock",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 41,
+   "t1": 41.946,
+   "scene": "clothesNight",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 41.946,
+   "t1": 42.942,
+   "scene": "morningRing",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 42.942,
+   "t1": 43.938,
+   "scene": "notebook",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 43.938,
+   "t1": 44.934,
+   "scene": "priorityStack",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 44.934,
+   "t1": 45.93,
+   "scene": "weekPlan",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 45.93,
+   "t1": 46.926,
+   "scene": "mealPrep",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 46.926,
+   "t1": 47.922,
+   "scene": "workspacePrep",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 47.922,
+   "t1": 49.117,
+   "scene": "systemCards",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 49.117,
+   "t1": 50.063,
+   "scene": "dominos",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 50.063,
+   "t1": 51.009,
+   "scene": "weekTicks",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 51.009,
+   "t1": 51.905,
+   "scene": "doorReady",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 51.905,
+   "t1": 53,
+   "scene": "sunroomStart",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 53,
+   "t1": 53.98,
+   "scene": "counterDrop",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 53.98,
+   "t1": 54.715,
+   "scene": "batteryFull",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 54.715,
+   "t1": 55.548,
+   "scene": "sprint",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 55.548,
+   "t1": 56.332,
+   "scene": "typing",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 56.332,
+   "t1": 57.116,
+   "scene": "study",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 57.116,
+   "t1": 57.9,
+   "scene": "lift",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 57.9,
+   "t1": 58.684,
+   "scene": "easel",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 58.684,
+   "t1": 59.615,
+   "scene": "cyclist",
+   "v": "",
+   "tr": "whipX"
+  },
+  {
+   "t0": 59.615,
+   "t1": 60.448,
+   "scene": "growth",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 60.448,
+   "t1": 61.281,
+   "scene": "stairs",
+   "v": "",
+   "tr": "slide"
+  },
+  {
+   "t0": 61.281,
+   "t1": 62.065,
+   "scene": "cascade",
+   "v": "",
+   "tr": "whipY"
+  },
+  {
+   "t0": 62.065,
+   "t1": 63,
+   "scene": "splitAct",
+   "v": "",
+   "tr": "wipe"
+  },
+  {
+   "t0": 63,
+   "t1": 63.85,
+   "scene": "negotiate",
+   "v": "",
+   "tr": "flash"
+  },
+  {
+   "t0": 63.85,
+   "t1": 64.7,
+   "scene": "scale",
+   "v": "",
+   "tr": "cut"
+  },
+  {
+   "t0": 64.7,
+   "t1": 65.5,
+   "scene": "simplify",
+   "v": "",
+   "tr": "iris"
+  },
+  {
+   "t0": 65.5,
+   "t1": 66.75,
+   "scene": "walkForward",
+   "v": "",
+   "tr": "zoom"
+  },
+  {
+   "t0": 66.75,
+   "t1": 70,
+   "scene": "finale",
+   "v": "",
+   "tr": "flash"
+  }
+ ],
+ "captions": [
+  [
+   3.3,
+   5.0,
+   "HOW MUCH ENERGY",
+   [
+    "ENERGY"
+   ],
+   300
+  ],
+  [
+   5.0,
+   7.3,
+   "SIMPLY DECIDING",
+   [
+    "DECIDING"
+   ],
+   1600
+  ],
+  [
+   9.0,
+   10.4,
+   "WHAT TO WEAR.",
+   [
+    "WEAR."
+   ],
+   1640
+  ],
+  [
+   10.4,
+   11.9,
+   "WHAT TO EAT.",
+   [
+    "EAT."
+   ],
+   300
+  ],
+  [
+   12.0,
+   14.5,
+   "WHICH TASK TO START.",
+   [
+    "START."
+   ],
+   1620
+  ],
+  [
+   14.6,
+   16.4,
+   "NOW",
+   [
+    "NOW"
+   ],
+   1480
+  ],
+  [
+   16.5,
+   18.9,
+   "OR LATER?",
+   [
+    "LATER?"
+   ],
+   300
+  ],
+  [
+   19.9,
+   20.8,
+   "HESITATE.",
+   [
+    "HESITATE."
+   ],
+   300
+  ],
+  [
+   20.8,
+   21.6,
+   "RECONSIDER.",
+   [
+    "RECONSIDER."
+   ],
+   1620
+  ],
+  [
+   21.6,
+   22.6,
+   "DELAY.",
+   [
+    "DELAY."
+   ],
+   1500
+  ],
+  [
+   27.7,
+   30.0,
+   "THE WORK THAT ACTUALLY MATTERS",
+   [
+    "MATTERS"
+   ],
+   300
+  ],
+  [
+   31.0,
+   33.4,
+   "ENDLESS DECISIONS",
+   [
+    "DECISIONS"
+   ],
+   1620
+  ],
+  [
+   35.4,
+   37.2,
+   "ELIMINATE",
+   [
+    "ELIMINATE"
+   ],
+   300
+  ],
+  [
+   38.4,
+   41.0,
+   "MADE REPEATEDLY",
+   [
+    "REPEATEDLY"
+   ],
+   1640
+  ],
+  [
+   41.0,
+   42.9,
+   "CREATE ROUTINES.",
+   [
+    "ROUTINES."
+   ],
+   1640
+  ],
+  [
+   43.6,
+   45.8,
+   "PRIORITIES, IN ADVANCE.",
+   [
+    "ADVANCE."
+   ],
+   1640
+  ],
+  [
+   47.5,
+   49.4,
+   "SIMPLE SYSTEMS",
+   [
+    "SYSTEMS"
+   ],
+   300
+  ],
+  [
+   50.8,
+   53.0,
+   "EVERY DAY.",
+   [
+    "EVERY",
+    "DAY."
+   ],
+   300
+  ],
+  [
+   54.4,
+   56.2,
+   "FEWER DECISIONS",
+   [
+    "FEWER"
+   ],
+   300
+  ],
+  [
+   56.4,
+   58.6,
+   "MORE ENERGY",
+   [
+    "ENERGY"
+   ],
+   300
+  ],
+  [
+   60.4,
+   62.9,
+   "EXECUTION.",
+   [
+    "EXECUTION."
+   ],
+   300
+  ],
+  [
+   63.0,
+   64.6,
+   "STOP NEGOTIATING.",
+   [
+    "STOP"
+   ],
+   300
+  ],
+  [
+   64.6,
+   65.8,
+   "SIMPLIFY YOUR LIFE,",
+   [
+    "SIMPLIFY"
+   ],
+   300
+  ],
+  [
+   65.8,
+   66.75,
+   "THEN GET MOVING.",
+   [
+    "MOVING."
+   ],
+   300
+  ]
+ ]
+}

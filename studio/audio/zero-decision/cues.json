@@ -1,0 +1,562 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 0.15,
+   "label": "alarm"
+  },
+  {
+   "t": 0.7,
+   "label": "whipY \u2192 wake"
+  },
+  {
+   "t": 0.8,
+   "label": "sheets"
+  },
+  {
+   "t": 1.55,
+   "label": "iris \u2192 fork"
+  },
+  {
+   "t": 1.7,
+   "label": "paths split"
+  },
+  {
+   "t": 2.35,
+   "label": "wipe \u2192 split"
+  },
+  {
+   "t": 3.35,
+   "label": "whipX \u2192 crosswalk"
+  },
+  {
+   "t": 3.45,
+   "label": "footsteps"
+  },
+  {
+   "t": 4.15,
+   "label": "zoom \u2192 thought"
+  },
+  {
+   "t": 4.3,
+   "label": "tangled thoughts"
+  },
+  {
+   "t": 5.05,
+   "label": "cut \u2192 battery"
+  },
+  {
+   "t": 5.15,
+   "label": "energy drops"
+  },
+  {
+   "t": 5.75,
+   "label": "slide \u2192 drain"
+  },
+  {
+   "t": 5.85,
+   "label": "energy spills"
+  },
+  {
+   "t": 6.7,
+   "label": "flash \u2192 doorway"
+  },
+  {
+   "t": 7.4,
+   "label": "zoom \u2192 title"
+  },
+  {
+   "t": 7.5,
+   "label": "TITLE"
+  },
+  {
+   "t": 8.9,
+   "label": "whipX \u2192 wardrobe"
+  },
+  {
+   "t": 9.0,
+   "label": "hangers"
+  },
+  {
+   "t": 9.7,
+   "label": "cut \u2192 mirror"
+  },
+  {
+   "t": 9.7,
+   "label": "outfits"
+  },
+  {
+   "t": 10.3,
+   "label": "whipY \u2192 fridge"
+  },
+  {
+   "t": 10.4,
+   "label": "fridge hum"
+  },
+  {
+   "t": 11.1,
+   "label": "wipe \u2192 menu"
+  },
+  {
+   "t": 11.8,
+   "label": "whipX \u2192 studentDesk"
+  },
+  {
+   "t": 12.7,
+   "label": "cut \u2192 taskCards"
+  },
+  {
+   "t": 12.8,
+   "label": "cards shuffle"
+  },
+  {
+   "t": 13.4,
+   "label": "slide \u2192 calendar"
+  },
+  {
+   "t": 13.6,
+   "label": "blocks moved"
+  },
+  {
+   "t": 14.2,
+   "label": "whipX \u2192 phoneCheck"
+  },
+  {
+   "t": 14.45,
+   "label": "phone"
+  },
+  {
+   "t": 15.05,
+   "label": "flash \u2192 nowLater"
+  },
+  {
+   "t": 15.1,
+   "label": "switch flips"
+  },
+  {
+   "t": 15.75,
+   "label": "iris \u2192 laptopOpen"
+  },
+  {
+   "t": 16.15,
+   "label": "decisions pop"
+  },
+  {
+   "t": 16.55,
+   "label": "whipY \u2192 snooze"
+  },
+  {
+   "t": 16.65,
+   "label": "snooze"
+  },
+  {
+   "t": 17.45,
+   "label": "cut \u2192 loopWalk"
+  },
+  {
+   "t": 18.15,
+   "label": "zoom \u2192 chairSpin"
+  },
+  {
+   "t": 18.25,
+   "label": "chair spins"
+  },
+  {
+   "t": 19.0,
+   "label": "flash \u2192 decisionTree"
+  },
+  {
+   "t": 19.0,
+   "label": "decisions multiply"
+  },
+  {
+   "t": 19.892,
+   "label": "cut \u2192 hesitate"
+  },
+  {
+   "t": 19.942,
+   "label": "freeze"
+  },
+  {
+   "t": 20.585,
+   "label": "whipX \u2192 reconsider"
+  },
+  {
+   "t": 20.735,
+   "label": "plan rewritten"
+  },
+  {
+   "t": 21.378,
+   "label": "whipY \u2192 delay"
+  },
+  {
+   "t": 21.478,
+   "label": "days peel off"
+  },
+  {
+   "t": 22.22,
+   "label": "wipe \u2192 unfinished"
+  },
+  {
+   "t": 23.013,
+   "label": "iris \u2192 sunArc"
+  },
+  {
+   "t": 23.113,
+   "label": "time passes"
+  },
+  {
+   "t": 23.905,
+   "label": "whipX \u2192 trainMissed"
+  },
+  {
+   "t": 24.005,
+   "label": "train leaves"
+  },
+  {
+   "t": 24.797,
+   "label": "zoom \u2192 maze"
+  },
+  {
+   "t": 25.69,
+   "label": "cut \u2192 gears"
+  },
+  {
+   "t": 25.69,
+   "label": "gears grind"
+  },
+  {
+   "t": 26.383,
+   "label": "slide \u2192 weight"
+  },
+  {
+   "t": 26.483,
+   "label": "weight stacks"
+  },
+  {
+   "t": 27.225,
+   "label": "wipe \u2192 prepVsProgress"
+  },
+  {
+   "t": 28.117,
+   "label": "whipY \u2192 buried"
+  },
+  {
+   "t": 28.217,
+   "label": "notes pile up"
+  },
+  {
+   "t": 29.058,
+   "label": "zoom \u2192 deskPile"
+  },
+  {
+   "t": 30.0,
+   "label": "cut \u2192 conveyor"
+  },
+  {
+   "t": 30.0,
+   "label": "decisions keep coming"
+  },
+  {
+   "t": 30.8,
+   "label": "iris \u2192 loopRing"
+  },
+  {
+   "t": 31.8,
+   "label": "flash \u2192 wipeClean"
+  },
+  {
+   "t": 32.1,
+   "label": "CLARITY"
+  },
+  {
+   "t": 32.65,
+   "label": "cut \u2192 eliminate"
+  },
+  {
+   "t": 32.77,
+   "label": "struck out"
+  },
+  {
+   "t": 33.65,
+   "label": "whipY \u2192 funnel"
+  },
+  {
+   "t": 34.5,
+   "label": "wipe \u2192 untangle"
+  },
+  {
+   "t": 34.7,
+   "label": "knot pulled straight"
+  },
+  {
+   "t": 35.4,
+   "label": "zoom \u2192 clearDesk"
+  },
+  {
+   "t": 35.65,
+   "label": "clutter cleared"
+  },
+  {
+   "t": 36.35,
+   "label": "slide \u2192 nightPlan"
+  },
+  {
+   "t": 36.5,
+   "label": "plan written"
+  },
+  {
+   "t": 37.25,
+   "label": "whipX \u2192 lockRule"
+  },
+  {
+   "t": 37.67,
+   "label": "lock clicks"
+  },
+  {
+   "t": 38.15,
+   "label": "iris \u2192 modes"
+  },
+  {
+   "t": 38.63,
+   "label": "dial"
+  },
+  {
+   "t": 39.1,
+   "label": "cut \u2192 switchboard"
+  },
+  {
+   "t": 39.16,
+   "label": "switches off"
+  },
+  {
+   "t": 39.9,
+   "label": "whipY \u2192 timeBlock"
+  },
+  {
+   "t": 40.3,
+   "label": "time block set"
+  },
+  {
+   "t": 40.9,
+   "label": "iris \u2192 clothesNight"
+  },
+  {
+   "t": 41.1,
+   "label": "clothes laid out"
+  },
+  {
+   "t": 41.846,
+   "label": "whipX \u2192 morningRing"
+  },
+  {
+   "t": 42.046,
+   "label": "routine"
+  },
+  {
+   "t": 42.842,
+   "label": "wipe \u2192 notebook"
+  },
+  {
+   "t": 43.042,
+   "label": "priorities written"
+  },
+  {
+   "t": 43.938,
+   "label": "cut \u2192 priorityStack"
+  },
+  {
+   "t": 44.834,
+   "label": "whipY \u2192 weekPlan"
+  },
+  {
+   "t": 45.014,
+   "label": "blocks every day"
+  },
+  {
+   "t": 45.83,
+   "label": "slide \u2192 mealPrep"
+  },
+  {
+   "t": 46.38,
+   "label": "lids snap"
+  },
+  {
+   "t": 46.826,
+   "label": "whipX \u2192 workspacePrep"
+  },
+  {
+   "t": 47.126,
+   "label": "workspace set"
+  },
+  {
+   "t": 47.822,
+   "label": "zoom \u2192 systemCards"
+  },
+  {
+   "t": 47.972,
+   "label": "systems assemble"
+  },
+  {
+   "t": 49.117,
+   "label": "cut \u2192 dominos"
+  },
+  {
+   "t": 49.217,
+   "label": "dominos"
+  },
+  {
+   "t": 49.963,
+   "label": "wipe \u2192 weekTicks"
+  },
+  {
+   "t": 50.113,
+   "label": "every day ticked"
+  },
+  {
+   "t": 50.909,
+   "label": "whipY \u2192 doorReady"
+  },
+  {
+   "t": 51.309,
+   "label": "keys on the hook"
+  },
+  {
+   "t": 51.805,
+   "label": "iris \u2192 sunroomStart"
+  },
+  {
+   "t": 53.0,
+   "label": "flash \u2192 counterDrop"
+  },
+  {
+   "t": 53.0,
+   "label": "decisions fall away"
+  },
+  {
+   "t": 53.98,
+   "label": "cut \u2192 batteryFull"
+  },
+  {
+   "t": 53.98,
+   "label": "energy refills"
+  },
+  {
+   "t": 54.615,
+   "label": "whipX \u2192 sprint"
+  },
+  {
+   "t": 54.715,
+   "label": "sprint"
+  },
+  {
+   "t": 55.448,
+   "label": "wipe \u2192 typing"
+  },
+  {
+   "t": 55.548,
+   "label": "typing"
+  },
+  {
+   "t": 56.232,
+   "label": "whipY \u2192 study"
+  },
+  {
+   "t": 56.332,
+   "label": "pages turn"
+  },
+  {
+   "t": 57.116,
+   "label": "cut \u2192 lift"
+  },
+  {
+   "t": 57.616,
+   "label": "rep"
+  },
+  {
+   "t": 57.8,
+   "label": "iris \u2192 easel"
+  },
+  {
+   "t": 58.0,
+   "label": "brush strokes"
+  },
+  {
+   "t": 58.584,
+   "label": "whipX \u2192 cyclist"
+  },
+  {
+   "t": 58.684,
+   "label": "cyclist passes"
+  },
+  {
+   "t": 59.515,
+   "label": "zoom \u2192 growth"
+  },
+  {
+   "t": 59.615,
+   "label": "growth"
+  },
+  {
+   "t": 60.348,
+   "label": "slide \u2192 stairs"
+  },
+  {
+   "t": 61.181,
+   "label": "whipY \u2192 cascade"
+  },
+  {
+   "t": 61.331,
+   "label": "tasks done"
+  },
+  {
+   "t": 61.965,
+   "label": "wipe \u2192 splitAct"
+  },
+  {
+   "t": 63.0,
+   "label": "flash \u2192 negotiate"
+  },
+  {
+   "t": 63.05,
+   "label": "questions popped"
+  },
+  {
+   "t": 63.85,
+   "label": "cut \u2192 scale"
+  },
+  {
+   "t": 64.25,
+   "label": "scale locks"
+  },
+  {
+   "t": 64.6,
+   "label": "iris \u2192 simplify"
+  },
+  {
+   "t": 64.7,
+   "label": "simplify"
+  },
+  {
+   "t": 65.4,
+   "label": "zoom \u2192 walkForward"
+  },
+  {
+   "t": 65.5,
+   "label": "steps forward"
+  },
+  {
+   "t": 66.75,
+   "label": "flash \u2192 finale"
+  },
+  {
+   "t": 66.75,
+   "label": "SIMPLIFY. THEN EXECUTE."
+  },
+  {
+   "t": 67.5,
+   "label": "EXECUTE"
+  }
+ ]
+}
