@@ -1,0 +1,3774 @@
+{
+"fps": 120,
+"w": 1920,
+"h": 1080,
+"duration": 781.256,
+"title": "The Architecture of Success",
+"subtitle": "How Your Daily Habits Shape Your Destiny",
+"shots": [
+{
+"t0": 0.8,
+"t1": 2.716,
+"scene": "moments",
+"p": {
+"v": "bolt",
+"t": "A MAJOR OPPORTUNITY"
+},
+"sec": "ch1",
+"tr": "none"
+},
+{
+"t0": 2.716,
+"t1": 4.632,
+"scene": "moments",
+"p": {
+"v": "split",
+"t": "A LIFE-CHANGING DECISION"
+},
+"sec": "ch1",
+"tr": "iris"
+},
+{
+"t0": 4.632,
+"t1": 6.549,
+"scene": "moments",
+"p": {
+"v": "door",
+"t": "A SUDDEN BREAKTHROUGH"
+},
+"sec": "ch1",
+"tr": "zoom"
+},
+{
+"t0": 6.549,
+"t1": 8.465,
+"scene": "kin",
+"p": {
+"l": [
+"EXTRAORDINARY",
+"MOMENTS?"
+],
+"acc": "EXTRAORDINARY",
+"v": "center"
+},
+"sec": "ch1",
+"tr": "whipY"
+},
+{
+"t0": 8.465,
+"t1": 10.381,
+"scene": "city",
+"p": {
+"tod": "dawn",
+"cam": "aerial"
+},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 10.381,
+"t1": 16.212,
+"scene": "title",
+"p": {},
+"sec": "ch1",
+"tr": "flash"
+},
+{
+"t0": 16.212,
+"t1": 18.774,
+"scene": "land",
+"p": {
+"kind": "path",
+"v": 0
+},
+"sec": "ch1",
+"tr": "whipX"
+},
+{
+"t0": 18.774,
+"t1": 21.335,
+"scene": "archi",
+"p": {
+"m": "build"
+},
+"sec": "ch1",
+"tr": "iris"
+},
+{
+"t0": 21.335,
+"t1": 23.897,
+"scene": "kin",
+"p": {
+"l": [
+"ORDINARY BEHAVIOURS,",
+"REPEATED"
+],
+"acc": "REPEATED",
+"v": "left"
+},
+"sec": "ch1",
+"tr": "flash"
+},
+{
+"t0": 23.897,
+"t1": 26.458,
+"scene": "dots",
+"p": {
+"t": "REPEATED OVER LONG PERIODS"
+},
+"sec": "ch1",
+"tr": "match"
+},
+{
+"t0": 26.458,
+"t1": 28.852,
+"scene": "scene",
+"p": {
+"v": "morning"
+},
+"sec": "ch1",
+"tr": "iris"
+},
+{
+"t0": 28.852,
+"t1": 31.245,
+"scene": "scene",
+"p": {
+"v": "focus"
+},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 31.245,
+"t1": 33.639,
+"scene": "wave",
+"p": {
+"m": "wave",
+"x": "WHEN MOTIVATION DISAPPEARS"
+},
+"sec": "ch1",
+"tr": "whipY"
+},
+{
+"t0": 33.639,
+"t1": 36.033,
+"scene": "scene",
+"p": {
+"v": "unseen"
+},
+"sec": "ch1",
+"tr": "flash"
+},
+{
+"t0": 36.033,
+"t1": 38.426,
+"scene": "scene",
+"p": {
+"v": "promise"
+},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 38.426,
+"t1": 41.407,
+"scene": "kin",
+"p": {
+"l": [
+"RARELY EXTRAORDINARY",
+"IN ISOLATION"
+],
+"acc": "ISOLATION",
+"v": "box"
+},
+"sec": "ch1",
+"tr": "zoom"
+},
+{
+"t0": 41.407,
+"t1": 44.388,
+"scene": "small",
+"p": {
+"v": "read",
+"l": "15 MINUTES",
+"t": "Reading",
+"s": "won\u2019t transform your intelligence"
+},
+"sec": "ch1",
+"tr": "slide"
+},
+{
+"t0": 44.388,
+"t1": 47.369,
+"scene": "small",
+"p": {
+"v": "workout",
+"l": "ONE SESSION",
+"t": "A workout",
+"s": "won\u2019t change your condition"
+},
+"sec": "ch1",
+"tr": "match"
+},
+{
+"t0": 47.369,
+"t1": 50.351,
+"scene": "small",
+"p": {
+"v": "afternoon",
+"l": "ONE AFTERNOON",
+"t": "Productive",
+"s": "won\u2019t guarantee a career"
+},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 50.351,
+"t1": 53.332,
+"scene": "hero",
+"p": {
+"icon": "calendar",
+"t": "One day at a time",
+"s": "too small to notice",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch1",
+"tr": "slide"
+},
+{
+"t0": 53.332,
+"t1": 55.606,
+"scene": "practice",
+"p": {
+"h": "Repeated behaviours accumulate"
+},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 55.606,
+"t1": 57.881,
+"scene": "row",
+"p": {
+"h": "What repetition can shape",
+"items": [
+[
+"target",
+"ABILITIES"
+],
+[
+"key",
+"OPPORTUNITIES"
+],
+[
+"eye",
+"EXPECTATIONS"
+]
+]
+},
+"sec": "ch1",
+"tr": "whipX"
+},
+{
+"t0": 57.881,
+"t1": 60.155,
+"scene": "land",
+"p": {
+"kind": "mountain",
+"v": 0
+},
+"sec": "ch1",
+"tr": "zoom"
+},
+{
+"t0": 60.155,
+"t1": 62.43,
+"scene": "kin",
+"p": {
+"l": [
+"YOUR DAILY LIFE IS",
+"NOT SEPARATE FROM",
+"YOUR FUTURE"
+],
+"acc": "FUTURE",
+"v": "stack"
+},
+"sec": "ch1",
+"tr": "flash"
+},
+{
+"t0": 62.43,
+"t1": 64.704,
+"scene": "archi",
+"p": {
+"m": "blue"
+},
+"sec": "ch1",
+"tr": "wipe"
+},
+{
+"t0": 64.704,
+"t1": 66.978,
+"scene": "archi",
+"p": {
+"m": "done"
+},
+"sec": "ch1",
+"tr": "cut"
+},
+{
+"t0": 66.978,
+"t1": 70.385,
+"scene": "kin",
+"p": {
+"l": [
+"AN IMPORTANT",
+"QUESTION"
+],
+"acc": "QUESTION",
+"v": "left"
+},
+"sec": "ch1",
+"tr": "whipY"
+},
+{
+"t0": 70.385,
+"t1": 73.792,
+"scene": "stairs",
+"p": {},
+"sec": "ch1",
+"tr": "flash"
+},
+{
+"t0": 73.792,
+"t1": 77.199,
+"scene": "kin",
+"p": {
+"l": [
+"WHAT ARE YOUR HABITS",
+"BUILDING?"
+],
+"acc": "BUILDING?",
+"v": "center"
+},
+"sec": "ch1",
+"tr": "slide"
+},
+{
+"t0": 77.199,
+"t1": 79.677,
+"scene": "brain",
+"p": {
+"v": "wire"
+},
+"sec": "ch2",
+"tr": "zoom"
+},
+{
+"t0": 79.677,
+"t1": 82.154,
+"scene": "kin",
+"p": {
+"l": [
+"A HABIT"
+],
+"acc": "HABIT",
+"v": "center"
+},
+"sec": "ch2",
+"tr": "flash"
+},
+{
+"t0": 82.154,
+"t1": 84.632,
+"scene": "groove",
+"p": {},
+"sec": "ch2",
+"tr": "cut"
+},
+{
+"t0": 84.632,
+"t1": 87.109,
+"scene": "row",
+"p": {
+"h": "Increasingly automatic",
+"items": [
+[
+"gear",
+"REPETITION"
+],
+[
+"house",
+"CONSISTENT CONTEXT"
+],
+[
+"bolt",
+"AUTOMATIC"
+]
+]
+},
+"sec": "ch2",
+"tr": "iris"
+},
+{
+"t0": 87.109,
+"t1": 89.587,
+"scene": "brain",
+"p": {
+"v": "roots"
+},
+"sec": "ch2",
+"tr": "zoom"
+},
+{
+"t0": 89.587,
+"t1": 92.281,
+"scene": "phoneCue",
+"p": {
+"v": "wake",
+"t": "YOU WAKE UP"
+},
+"sec": "ch2",
+"tr": "flash"
+},
+{
+"t0": 92.281,
+"t1": 94.975,
+"scene": "phoneCue",
+"p": {
+"v": "wake",
+"t": "YOU REACH FOR YOUR PHONE"
+},
+"sec": "ch2",
+"tr": "whipX"
+},
+{
+"t0": 94.975,
+"t1": 97.669,
+"scene": "hero",
+"p": {
+"icon": "eye",
+"t": "Not a conscious decision",
+"s": "it simply happens",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch2",
+"tr": "cut"
+},
+{
+"t0": 97.669,
+"t1": 100.363,
+"scene": "groove",
+"p": {},
+"sec": "ch2",
+"tr": "slide"
+},
+{
+"t0": 100.363,
+"t1": 103.057,
+"scene": "loop",
+"p": {
+"hl": 0,
+"s": "the same situation"
+},
+"sec": "ch2",
+"tr": "whipY"
+},
+{
+"t0": 103.057,
+"t1": 105.751,
+"scene": "kin",
+"p": {
+"l": [
+"SAME SITUATION.",
+"SAME RESPONSE."
+],
+"acc": "RESPONSE.",
+"v": "stack"
+},
+"sec": "ch2",
+"tr": "wipe"
+},
+{
+"t0": 105.751,
+"t1": 108.761,
+"scene": "brain",
+"p": {
+"v": "glow"
+},
+"sec": "ch2",
+"tr": "cut"
+},
+{
+"t0": 108.761,
+"t1": 111.771,
+"scene": "fork",
+"p": {
+"a": "CUE",
+"b": "ACTION",
+"pick": 1
+},
+"sec": "ch2",
+"tr": "whipX"
+},
+{
+"t0": 111.771,
+"t1": 114.782,
+"scene": "kin",
+"p": {
+"l": [
+"FOUR CONNECTED",
+"ELEMENTS"
+],
+"acc": "FOUR",
+"v": "center"
+},
+"sec": "ch2",
+"tr": "flash"
+},
+{
+"t0": 114.782,
+"t1": 117.511,
+"scene": "loop",
+"p": {
+"hl": 0
+},
+"sec": "ch2",
+"tr": "zoom"
+},
+{
+"t0": 117.511,
+"t1": 120.241,
+"scene": "loop",
+"p": {
+"hl": 1
+},
+"sec": "ch2",
+"tr": "whipX"
+},
+{
+"t0": 120.241,
+"t1": 122.97,
+"scene": "loop",
+"p": {
+"hl": 2
+},
+"sec": "ch2",
+"tr": "wipe"
+},
+{
+"t0": 122.97,
+"t1": 125.699,
+"scene": "loop",
+"p": {
+"hl": 3
+},
+"sec": "ch2",
+"tr": "whipX"
+},
+{
+"t0": 125.699,
+"t1": 128.428,
+"scene": "loop",
+"p": {
+"spin": true
+},
+"sec": "ch2",
+"tr": "iris"
+},
+{
+"t0": 128.428,
+"t1": 130.906,
+"scene": "phoneCue",
+"p": {
+"v": "tired",
+"t": "MENTALLY TIRED AFTER WORK"
+},
+"sec": "ch2",
+"tr": "wipe"
+},
+{
+"t0": 130.906,
+"t1": 133.383,
+"scene": "phoneCue",
+"p": {
+"v": "tired",
+"t": "SCROLL \u00b7 TEMPORARY RELIEF"
+},
+"sec": "ch2",
+"tr": "match"
+},
+{
+"t0": 133.383,
+"t1": 135.861,
+"scene": "loop",
+"p": {
+"spin": true,
+"s": "tired \u2192 scroll \u2192 relief"
+},
+"sec": "ch2",
+"tr": "whipY"
+},
+{
+"t0": 135.861,
+"t1": 138.339,
+"scene": "groove",
+"p": {},
+"sec": "ch2",
+"tr": "slide"
+},
+{
+"t0": 138.339,
+"t1": 140.816,
+"scene": "kin",
+"p": {
+"l": [
+"INCREASINGLY",
+"AUTOMATIC"
+],
+"acc": "AUTOMATIC",
+"v": "left"
+},
+"sec": "ch2",
+"tr": "zoom"
+},
+{
+"t0": 140.816,
+"t1": 144.666,
+"scene": "kin",
+"p": {
+"l": [
+"NOT SIMPLY",
+"WILLPOWER"
+],
+"acc": "WILLPOWER",
+"v": "box"
+},
+"sec": "ch2",
+"tr": "whipX"
+},
+{
+"t0": 144.666,
+"t1": 148.515,
+"scene": "cards",
+"p": {
+"h": "What else shapes a habit",
+"items": [
+[
+"Repetition",
+"how often it happens",
+"gear"
+],
+[
+"Context",
+"where and when",
+"house"
+],
+[
+"Cues",
+"what prompts it",
+"eye"
+],
+[
+"Consequences",
+"what follows",
+"target"
+]
+]
+},
+"sec": "ch2",
+"tr": "slide"
+},
+{
+"t0": 148.515,
+"t1": 152.365,
+"scene": "brain",
+"p": {
+"v": "rewire"
+},
+"sec": "ch2",
+"tr": "cut"
+},
+{
+"t0": 152.365,
+"t1": 155.08,
+"scene": "journal",
+"p": {
+"q": "I promise I\u2019ll stop."
+},
+"sec": "ch2",
+"tr": "zoom"
+},
+{
+"t0": 155.08,
+"t1": 157.796,
+"scene": "kin",
+"p": {
+"l": [
+"MORE THAN",
+"A PROMISE"
+],
+"acc": "PROMISE",
+"v": "left"
+},
+"sec": "ch2",
+"tr": "wipe"
+},
+{
+"t0": 157.796,
+"t1": 160.511,
+"scene": "steps",
+"p": {
+"h": "Understand the habit",
+"items": [
+"What triggers it?",
+"What makes it rewarding?",
+"What helps it repeat?"
+]
+},
+"sec": "ch2",
+"tr": "zoom"
+},
+{
+"t0": 160.511,
+"t1": 163.226,
+"scene": "loop",
+"p": {
+"hl": 0,
+"s": "start with the cue"
+},
+"sec": "ch2",
+"tr": "whipY"
+},
+{
+"t0": 163.226,
+"t1": 165.942,
+"scene": "hero",
+"p": {
+"icon": "target",
+"t": "Change the conditions",
+"s": "not just the intention",
+"lay": "center",
+"bg": "olive"
+},
+"sec": "ch2",
+"tr": "cut"
+},
+{
+"t0": 165.942,
+"t1": 168.533,
+"scene": "kin",
+"p": {
+"l": [
+"DEPENDING ON",
+"MOTIVATION"
+],
+"acc": "MOTIVATION",
+"v": "center"
+},
+"sec": "ch3",
+"tr": "zoom"
+},
+{
+"t0": 168.533,
+"t1": 171.124,
+"scene": "wave",
+"p": {
+"m": "wave"
+},
+"sec": "ch3",
+"tr": "match"
+},
+{
+"t0": 171.124,
+"t1": 173.714,
+"scene": "hero",
+"p": {
+"icon": "warning",
+"t": "One of the biggest mistakes",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch3",
+"tr": "whipY"
+},
+{
+"t0": 173.714,
+"t1": 176.779,
+"scene": "lives",
+"p": {
+"v": "exercise",
+"l": "WAITING",
+"t": "Inspired to exercise",
+"s": ""
+},
+"sec": "ch3",
+"tr": "cut"
+},
+{
+"t0": 176.779,
+"t1": 179.844,
+"scene": "lives",
+"p": {
+"v": "read",
+"l": "WAITING",
+"t": "Productive to study",
+"s": ""
+},
+"sec": "ch3",
+"tr": "flash"
+},
+{
+"t0": 179.844,
+"t1": 182.909,
+"scene": "lives",
+"p": {
+"v": "plan",
+"l": "WAITING",
+"t": "Confident to begin",
+"s": ""
+},
+"sec": "ch3",
+"tr": "match"
+},
+{
+"t0": 182.909,
+"t1": 185.974,
+"scene": "curve",
+"p": {
+"c": "crash",
+"h": "When the feeling goes, so does the progress",
+"x": [
+"",
+""
+]
+},
+"sec": "ch3",
+"tr": "cut"
+},
+{
+"t0": 185.974,
+"t1": 189.039,
+"scene": "kin",
+"p": {
+"l": [
+"THE FEELING",
+"DISAPPEARS"
+],
+"acc": "DISAPPEARS",
+"v": "left"
+},
+"sec": "ch3",
+"tr": "whipY"
+},
+{
+"t0": 189.039,
+"t1": 192.189,
+"scene": "row",
+"p": {
+"h": "Motivation is useful",
+"items": [
+[
+"bolt",
+"HELPS YOU BEGIN"
+],
+[
+"heart",
+"CREATES EXCITEMENT"
+],
+[
+"target",
+"DIRECTS ATTENTION"
+]
+]
+},
+"sec": "ch3",
+"tr": "zoom"
+},
+{
+"t0": 192.189,
+"t1": 195.34,
+"scene": "wave",
+"p": {
+"m": "wave"
+},
+"sec": "ch3",
+"tr": "cut"
+},
+{
+"t0": 195.34,
+"t1": 198.49,
+"scene": "kin",
+"p": {
+"l": [
+"IT NATURALLY",
+"FLUCTUATES"
+],
+"acc": "FLUCTUATES",
+"v": "stack"
+},
+"sec": "ch3",
+"tr": "flash"
+},
+{
+"t0": 198.49,
+"t1": 200.8,
+"scene": "fluctuate",
+"p": {},
+"sec": "ch3",
+"tr": "zoom"
+},
+{
+"t0": 200.8,
+"t1": 203.109,
+"scene": "fluctuate",
+"p": {},
+"sec": "ch3",
+"tr": "whipX"
+},
+{
+"t0": 203.109,
+"t1": 205.419,
+"scene": "land",
+"p": {
+"kind": "storm"
+},
+"sec": "ch3",
+"tr": "whipY"
+},
+{
+"t0": 205.419,
+"t1": 207.729,
+"scene": "wave",
+"p": {
+"m": "wave",
+"x": "A ROUTINE BUILT ON FEELINGS"
+},
+"sec": "ch3",
+"tr": "wipe"
+},
+{
+"t0": 207.729,
+"t1": 210.039,
+"scene": "kin",
+"p": {
+"l": [
+"FEELINGS BECOME",
+"INCONVENIENT"
+],
+"acc": "INCONVENIENT",
+"v": "box"
+},
+"sec": "ch3",
+"tr": "slide"
+},
+{
+"t0": 210.039,
+"t1": 213.031,
+"scene": "kin",
+"p": {
+"l": [
+"SYSTEMS"
+],
+"acc": "SYSTEMS",
+"v": "center"
+},
+"sec": "ch3",
+"tr": "cut"
+},
+{
+"t0": 213.031,
+"t1": 216.023,
+"scene": "wave",
+"p": {
+"m": "both"
+},
+"sec": "ch3",
+"tr": "whipY"
+},
+{
+"t0": 216.023,
+"t1": 219.015,
+"scene": "hero",
+"p": {
+"icon": "calendar",
+"t": "A clear action",
+"s": "that you follow regardless of mood",
+"lay": "left",
+"bg": "olive"
+},
+"sec": "ch3",
+"tr": "flash"
+},
+{
+"t0": 219.015,
+"t1": 222.007,
+"scene": "wave",
+"p": {
+"m": "system"
+},
+"sec": "ch3",
+"tr": "wipe"
+},
+{
+"t0": 222.007,
+"t1": 224.401,
+"scene": "hero",
+"p": {
+"icon": "clock",
+"t": "Decide when",
+"s": "exercise at 7:00, every weekday",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch3",
+"tr": "cut"
+},
+{
+"t0": 224.401,
+"t1": 226.794,
+"scene": "hero",
+"p": {
+"icon": "target",
+"t": "Choose what",
+"s": "the one task you\u2019ll work on",
+"lay": "left"
+},
+"sec": "ch3",
+"tr": "iris"
+},
+{
+"t0": 226.794,
+"t1": 229.188,
+"scene": "envEx",
+"p": {
+"v": "clothes",
+"l": "PREPARE",
+"t": "The materials you need"
+},
+"sec": "ch3",
+"tr": "flash"
+},
+{
+"t0": 229.188,
+"t1": 231.581,
+"scene": "decisions",
+"p": {},
+"sec": "ch3",
+"tr": "slide"
+},
+{
+"t0": 231.581,
+"t1": 233.975,
+"scene": "decisions",
+"p": {},
+"sec": "ch3",
+"tr": "whipX"
+},
+{
+"t0": 233.975,
+"t1": 236.32,
+"scene": "kin",
+"p": {
+"l": [
+"NOT ELIMINATING",
+"MOTIVATION"
+],
+"acc": "MOTIVATION",
+"v": "left"
+},
+"sec": "ch3",
+"tr": "zoom"
+},
+{
+"t0": 236.32,
+"t1": 238.666,
+"scene": "wave",
+"p": {
+"m": "both",
+"x": "WHEN MOTIVATION IS ABSENT"
+},
+"sec": "ch3",
+"tr": "whipY"
+},
+{
+"t0": 238.666,
+"t1": 241.011,
+"scene": "archi",
+"p": {
+"m": "build"
+},
+"sec": "ch3",
+"tr": "whipX"
+},
+{
+"t0": 241.011,
+"t1": 243.356,
+"scene": "kin",
+"p": {
+"l": [
+"A STRUCTURE THAT",
+"KEEPS PROGRESS MOVING"
+],
+"acc": "STRUCTURE",
+"v": "stack"
+},
+"sec": "ch3",
+"tr": "wipe"
+},
+{
+"t0": 243.356,
+"t1": 245.918,
+"scene": "kin",
+"p": {
+"l": [
+"SMALL ACTIONS,",
+"UNDERESTIMATED"
+],
+"acc": "UNDERESTIMATED",
+"v": "center"
+},
+"sec": "ch4",
+"tr": "zoom"
+},
+{
+"t0": 245.918,
+"t1": 248.479,
+"scene": "curve",
+"p": {
+"c": "flat",
+"h": "Ordinary progress feels disappointing",
+"x": [
+"",
+""
+]
+},
+"sec": "ch4",
+"tr": "cut"
+},
+{
+"t0": 248.479,
+"t1": 251.041,
+"scene": "compare",
+"p": {
+"a": [
+"Dramatic transformation",
+"\u201cI want it now\u201d",
+"rarely lasts"
+],
+"b": [
+"Accumulated improvement",
+"\u201ca little, often\u201d",
+"builds over time"
+]
+},
+"sec": "ch4",
+"tr": "zoom"
+},
+{
+"t0": 251.041,
+"t1": 253.602,
+"scene": "practice",
+"p": {
+"h": "Accumulated improvements"
+},
+"sec": "ch4",
+"tr": "flash"
+},
+{
+"t0": 253.602,
+"t1": 256.164,
+"scene": "snowball",
+"p": {},
+"sec": "ch4",
+"tr": "match"
+},
+{
+"t0": 256.164,
+"t1": 259.156,
+"scene": "lives",
+"p": {
+"v": "skill",
+"l": "SESSION 1",
+"t": "Learning a skill",
+"s": "very little visible progress"
+},
+"sec": "ch4",
+"tr": "cut"
+},
+{
+"t0": 259.156,
+"t1": 262.148,
+"scene": "practice",
+"p": {
+"h": "Repeated practice"
+},
+"sec": "ch4",
+"tr": "whipY"
+},
+{
+"t0": 262.148,
+"t1": 265.14,
+"scene": "steps",
+"p": {
+"h": "What repetition allows",
+"items": [
+"Identify mistakes",
+"Strengthen technique",
+"Become more capable"
+]
+},
+"sec": "ch4",
+"tr": "match"
+},
+{
+"t0": 265.14,
+"t1": 268.132,
+"scene": "lives",
+"p": {
+"v": "skill",
+"l": "SESSION 40",
+"t": "More capable",
+"s": "the same keys, a different player"
+},
+"sec": "ch4",
+"tr": "iris"
+},
+{
+"t0": 268.132,
+"t1": 270.969,
+"scene": "row",
+"p": {
+"h": "The same principle applies",
+"items": [
+[
+"book",
+"READING"
+],
+[
+"heart",
+"EXERCISE"
+],
+[
+"people",
+"COMMUNICATION"
+],
+[
+"shield",
+"FINANCES"
+],
+[
+"case",
+"CAREER"
+]
+]
+},
+"sec": "ch4",
+"tr": "cut"
+},
+{
+"t0": 270.969,
+"t1": 273.807,
+"scene": "lives",
+"p": {
+"v": "read",
+"l": "READING",
+"t": "Page after page",
+"s": ""
+},
+"sec": "ch4",
+"tr": "iris"
+},
+{
+"t0": 273.807,
+"t1": 276.065,
+"scene": "chain",
+"p": {},
+"sec": "ch4",
+"tr": "flash"
+},
+{
+"t0": 276.065,
+"t1": 278.322,
+"scene": "chain",
+"p": {},
+"sec": "ch4",
+"tr": "slide"
+},
+{
+"t0": 278.322,
+"t1": 280.58,
+"scene": "practice",
+"p": {
+"h": "Improvement changes what you can do"
+},
+"sec": "ch4",
+"tr": "whipY"
+},
+{
+"t0": 280.58,
+"t1": 282.838,
+"scene": "kin",
+"p": {
+"l": [
+"CAPABILITY"
+],
+"acc": "CAPABILITY",
+"v": "center"
+},
+"sec": "ch4",
+"tr": "slide"
+},
+{
+"t0": 282.838,
+"t1": 285.83,
+"scene": "kin",
+"p": {
+"l": [
+"CONSISTENCY",
+"MATTERS"
+],
+"acc": "CONSISTENCY",
+"v": "left"
+},
+"sec": "ch4",
+"tr": "flash"
+},
+{
+"t0": 285.83,
+"t1": 288.822,
+"scene": "dots",
+"p": {
+"t": "NOT EXTRAORDINARY \u00b7 FREQUENT"
+},
+"sec": "ch4",
+"tr": "match"
+},
+{
+"t0": 288.822,
+"t1": 291.814,
+"scene": "hero",
+"p": {
+"icon": "calendar",
+"t": "Frequently enough",
+"s": "for progress to accumulate",
+"lay": "right",
+"bg": "olive"
+},
+"sec": "ch4",
+"tr": "wipe"
+},
+{
+"t0": 291.814,
+"t1": 294.806,
+"scene": "dots",
+"p": {
+"t": "IMPORTANT BEHAVIOURS, OFTEN"
+},
+"sec": "ch4",
+"tr": "cut"
+},
+{
+"t0": 294.806,
+"t1": 297.693,
+"scene": "kin",
+"p": {
+"l": [
+"CONSISTENCY \u2260",
+"PERFECTION"
+],
+"acc": "PERFECTION",
+"v": "box"
+},
+"sec": "ch4",
+"tr": "match"
+},
+{
+"t0": 297.693,
+"t1": 300.58,
+"scene": "dots",
+"p": {
+"miss": true,
+"t": "A FEW MISSES \u00b7 STILL A YEAR OF PROGRESS"
+},
+"sec": "ch4",
+"tr": "iris"
+},
+{
+"t0": 300.58,
+"t1": 303.467,
+"scene": "small",
+"p": {
+"v": "workout",
+"l": "MISSED ONE",
+"t": "Not destroyed",
+"s": "one workout is one workout"
+},
+"sec": "ch4",
+"tr": "match"
+},
+{
+"t0": 303.467,
+"t1": 306.355,
+"scene": "small",
+"p": {
+"v": "afternoon",
+"l": "ONE BAD AFTERNOON",
+"t": "Not a failure",
+"s": "the routine is still there"
+},
+"sec": "ch4",
+"tr": "whipX"
+},
+{
+"t0": 306.355,
+"t1": 308.986,
+"scene": "streak",
+"p": {
+"m": "abandon"
+},
+"sec": "ch4",
+"tr": "slide"
+},
+{
+"t0": 308.986,
+"t1": 311.618,
+"scene": "streak",
+"p": {
+"m": "return"
+},
+"sec": "ch4",
+"tr": "whipY"
+},
+{
+"t0": 311.618,
+"t1": 314.249,
+"scene": "kin",
+"p": {
+"l": [
+"SMALL ACTIONS",
+"ARE REPEATABLE"
+],
+"acc": "REPEATABLE",
+"v": "stack"
+},
+"sec": "ch4",
+"tr": "iris"
+},
+{
+"t0": 314.249,
+"t1": 316.881,
+"scene": "chain",
+"p": {},
+"sec": "ch4",
+"tr": "zoom"
+},
+{
+"t0": 316.881,
+"t1": 319.512,
+"scene": "practice",
+"p": {
+"h": "More chances to improve"
+},
+"sec": "ch4",
+"tr": "slide"
+},
+{
+"t0": 319.512,
+"t1": 321.906,
+"scene": "workspace",
+"p": {
+"m": "cluttered"
+},
+"sec": "ch5",
+"tr": "zoom"
+},
+{
+"t0": 321.906,
+"t1": 324.299,
+"scene": "notifOff",
+"p": {},
+"sec": "ch5",
+"tr": "whipX"
+},
+{
+"t0": 324.299,
+"t1": 326.693,
+"scene": "workspace",
+"p": {
+"m": "cluttered"
+},
+"sec": "ch5",
+"tr": "zoom"
+},
+{
+"t0": 326.693,
+"t1": 329.087,
+"scene": "friction",
+"p": {
+"m": "hard",
+"t": "Several distractions within reach",
+"icon": "laptop"
+},
+"sec": "ch5",
+"tr": "flash"
+},
+{
+"t0": 329.087,
+"t1": 331.48,
+"scene": "kin",
+"p": {
+"l": [
+"TRY TO",
+"CONCENTRATE"
+],
+"acc": "CONCENTRATE",
+"v": "left"
+},
+"sec": "ch5",
+"tr": "whipY"
+},
+{
+"t0": 331.48,
+"t1": 334.157,
+"scene": "workspace",
+"p": {
+"m": "prepared"
+},
+"sec": "ch5",
+"tr": "iris"
+},
+{
+"t0": 334.157,
+"t1": 336.835,
+"scene": "envEx",
+"p": {
+"v": "distance",
+"l": "PHONE AWAY",
+"t": "Out of reach"
+},
+"sec": "ch5",
+"tr": "slide"
+},
+{
+"t0": 336.835,
+"t1": 339.512,
+"scene": "workspace",
+"p": {
+"m": "prepared"
+},
+"sec": "ch5",
+"tr": "cut"
+},
+{
+"t0": 339.512,
+"t1": 342.19,
+"scene": "hero",
+"p": {
+"icon": "target",
+"t": "The next task",
+"s": "already defined",
+"lay": "right",
+"bg": "olive"
+},
+"sec": "ch5",
+"tr": "iris"
+},
+{
+"t0": 342.19,
+"t1": 345.339,
+"scene": "kin",
+"p": {
+"l": [
+"THE CONDITIONS",
+"CHANGED"
+],
+"acc": "CONDITIONS",
+"v": "center"
+},
+"sec": "ch5",
+"tr": "wipe"
+},
+{
+"t0": 345.339,
+"t1": 348.488,
+"scene": "friction",
+"p": {
+"m": "easy",
+"icon": "laptop"
+},
+"sec": "ch5",
+"tr": "match"
+},
+{
+"t0": 348.488,
+"t1": 351.637,
+"scene": "kin",
+"p": {
+"l": [
+"ENVIRONMENTAL",
+"DESIGN"
+],
+"acc": "DESIGN",
+"v": "stack"
+},
+"sec": "ch5",
+"tr": "cut"
+},
+{
+"t0": 351.637,
+"t1": 354.785,
+"scene": "supportCompete",
+"p": {},
+"sec": "ch5",
+"tr": "whipY"
+},
+{
+"t0": 354.785,
+"t1": 357.934,
+"scene": "fork",
+"p": {
+"a": "HARDER TO AVOID",
+"b": "EASIER TO BEGIN",
+"pick": 1
+},
+"sec": "ch5",
+"tr": "wipe"
+},
+{
+"t0": 357.934,
+"t1": 361.67,
+"scene": "envEx",
+"p": {
+"v": "book",
+"l": "TO READ MORE",
+"t": "Keep it visible"
+},
+"sec": "ch5",
+"tr": "cut"
+},
+{
+"t0": 361.67,
+"t1": 365.407,
+"scene": "friction",
+"p": {
+"m": "easy",
+"icon": "book",
+"t": "Visible and accessible"
+},
+"sec": "ch5",
+"tr": "wipe"
+},
+{
+"t0": 365.407,
+"t1": 369.143,
+"scene": "envEx",
+"p": {
+"v": "clothes",
+"l": "TO EXERCISE IN THE MORNING",
+"t": "Prepare your clothing"
+},
+"sec": "ch5",
+"tr": "zoom"
+},
+{
+"t0": 369.143,
+"t1": 372.879,
+"scene": "envEx",
+"p": {
+"v": "distance",
+"l": "TO USE YOUR PHONE LESS",
+"t": "Create physical distance"
+},
+"sec": "ch5",
+"tr": "match"
+},
+{
+"t0": 372.879,
+"t1": 376.616,
+"scene": "workspace",
+"p": {
+"m": "prepared"
+},
+"sec": "ch5",
+"tr": "flash"
+},
+{
+"t0": 376.616,
+"t1": 379.906,
+"scene": "kin",
+"p": {
+"l": [
+"NOT EVERYTHING SHOULD",
+"DEPEND ON RESISTING"
+],
+"acc": "RESISTING",
+"v": "left"
+},
+"sec": "ch5",
+"tr": "whipX"
+},
+{
+"t0": 379.906,
+"t1": 383.196,
+"scene": "compare",
+"p": {
+"a": [
+"Willpower",
+"\u201cjust resist it\u201d",
+"a battle every day"
+],
+"b": [
+"Design",
+"\u201cmake it easy\u201d",
+"the choice is already made"
+]
+},
+"sec": "ch5",
+"tr": "slide"
+},
+{
+"t0": 383.196,
+"t1": 386.486,
+"scene": "friction",
+"p": {
+"m": "easy",
+"icon": "heart",
+"t": "Easier to perform"
+},
+"sec": "ch5",
+"tr": "wipe"
+},
+{
+"t0": 386.486,
+"t1": 389.048,
+"scene": "kin",
+"p": {
+"l": [
+"IN REVERSE"
+],
+"acc": "REVERSE",
+"v": "center"
+},
+"sec": "ch5",
+"tr": "cut"
+},
+{
+"t0": 389.048,
+"t1": 391.609,
+"scene": "friction",
+"p": {
+"m": "hard",
+"icon": "phone",
+"t": "Make unwanted behaviours inconvenient"
+},
+"sec": "ch5",
+"tr": "flash"
+},
+{
+"t0": 391.609,
+"t1": 394.171,
+"scene": "notifOff",
+"p": {},
+"sec": "ch5",
+"tr": "match"
+},
+{
+"t0": 394.171,
+"t1": 396.732,
+"scene": "notifOff",
+"p": {},
+"sec": "ch5",
+"tr": "zoom"
+},
+{
+"t0": 396.732,
+"t1": 399.294,
+"scene": "steps",
+"p": {
+"h": "Add friction",
+"items": [
+"Remove unnecessary distractions",
+"Disable interrupting notifications",
+"Set boundaries around time-sinks"
+]
+},
+"sec": "ch5",
+"tr": "whipY"
+},
+{
+"t0": 399.294,
+"t1": 401.849,
+"scene": "supportCompete",
+"p": {},
+"sec": "ch5",
+"tr": "cut"
+},
+{
+"t0": 401.849,
+"t1": 404.404,
+"scene": "room",
+"p": {
+"kind": "study",
+"t": "YOUR SURROUNDINGS ARE ALWAYS SUGGESTING SOMETHING"
+},
+"sec": "ch5",
+"tr": "zoom"
+},
+{
+"t0": 404.404,
+"t1": 406.959,
+"scene": "kin",
+"p": {
+"l": [
+"SUPPORT OR",
+"COMPETE?"
+],
+"acc": "SUPPORT",
+"v": "stack"
+},
+"sec": "ch5",
+"tr": "iris"
+},
+{
+"t0": 406.959,
+"t1": 409.514,
+"scene": "supportCompete",
+"p": {},
+"sec": "ch5",
+"tr": "wipe"
+},
+{
+"t0": 409.514,
+"t1": 413.503,
+"scene": "kin",
+"p": {
+"l": [
+"A ROUTINE"
+],
+"acc": "ROUTINE",
+"v": "center"
+},
+"sec": "ch6",
+"tr": "zoom"
+},
+{
+"t0": 413.503,
+"t1": 417.493,
+"scene": "routine",
+"p": {
+"kind": "morning"
+},
+"sec": "ch6",
+"tr": "wipe"
+},
+{
+"t0": 417.493,
+"t1": 421.482,
+"scene": "hero",
+"p": {
+"icon": "gear",
+"t": "Structure",
+"s": "fewer decisions about what comes next",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch6",
+"tr": "whipY"
+},
+{
+"t0": 421.482,
+"t1": 424.353,
+"scene": "kin",
+"p": {
+"l": [
+"IT DOESN\u2019T NEED TO",
+"BE COMPLICATED"
+],
+"acc": "COMPLICATED",
+"v": "left"
+},
+"sec": "ch6",
+"tr": "zoom"
+},
+{
+"t0": 424.353,
+"t1": 427.223,
+"scene": "rhythm",
+"p": {
+"m": "burn"
+},
+"sec": "ch6",
+"tr": "slide"
+},
+{
+"t0": 427.223,
+"t1": 430.094,
+"scene": "curve",
+"p": {
+"c": "crash",
+"h": "Overly ambitious routines are hard to keep",
+"x": [
+"WEEK 1",
+"WEEK 3"
+]
+},
+"sec": "ch6",
+"tr": "flash"
+},
+{
+"t0": 430.094,
+"t1": 433.086,
+"scene": "routine",
+"p": {
+"kind": "overload"
+},
+"sec": "ch6",
+"tr": "whipX"
+},
+{
+"t0": 433.086,
+"t1": 436.078,
+"scene": "routine",
+"p": {
+"kind": "overload"
+},
+"sec": "ch6",
+"tr": "cut"
+},
+{
+"t0": 436.078,
+"t1": 439.07,
+"scene": "time",
+"p": {
+"kind": "dial",
+"t": "Only so many hours in a day"
+},
+"sec": "ch6",
+"tr": "whipX"
+},
+{
+"t0": 439.07,
+"t1": 442.062,
+"scene": "kin",
+"p": {
+"l": [
+"IT SOUNDS",
+"IMPRESSIVE"
+],
+"acc": "IMPRESSIVE",
+"v": "box"
+},
+"sec": "ch6",
+"tr": "match"
+},
+{
+"t0": 442.062,
+"t1": 445.948,
+"scene": "friction",
+"p": {
+"m": "hard",
+"t": "Disconnected from real life",
+"icon": "calendar"
+},
+"sec": "ch6",
+"tr": "wipe"
+},
+{
+"t0": 445.948,
+"t1": 449.834,
+"scene": "curve",
+"p": {
+"c": "erode",
+"h": "Unnecessarily difficult to maintain",
+"warn": true,
+"x": [
+"",
+""
+]
+},
+"sec": "ch6",
+"tr": "match"
+},
+{
+"t0": 449.834,
+"t1": 452.721,
+"scene": "kin",
+"p": {
+"l": [
+"START WITH WHAT",
+"MATTERS MOST"
+],
+"acc": "MATTERS",
+"v": "left"
+},
+"sec": "ch6",
+"tr": "iris"
+},
+{
+"t0": 452.721,
+"t1": 455.609,
+"scene": "cards",
+"p": {
+"h": "Build it around your priorities",
+"items": [
+[
+"Identify",
+"what supports your priorities",
+"target"
+],
+[
+"Place",
+"give it a realistic slot",
+"calendar"
+],
+[
+"Start",
+"a clear starting point",
+"bolt"
+]
+]
+},
+"sec": "ch6",
+"tr": "slide"
+},
+{
+"t0": 455.609,
+"t1": 458.496,
+"scene": "time",
+"p": {
+"kind": "calendar"
+},
+"sec": "ch6",
+"tr": "cut"
+},
+{
+"t0": 458.496,
+"t1": 461.383,
+"scene": "hero",
+"p": {
+"icon": "bolt",
+"t": "A clear starting point",
+"s": "the first, obvious step",
+"lay": "right",
+"bg": "olive"
+},
+"sec": "ch6",
+"tr": "match"
+},
+{
+"t0": 461.383,
+"t1": 464.813,
+"scene": "scene",
+"p": {
+"v": "morning"
+},
+"sec": "ch6",
+"tr": "flash"
+},
+{
+"t0": 464.813,
+"t1": 468.243,
+"scene": "routine",
+"p": {
+"kind": "morning"
+},
+"sec": "ch6",
+"tr": "slide"
+},
+{
+"t0": 468.243,
+"t1": 471.673,
+"scene": "routine",
+"p": {
+"kind": "morning"
+},
+"sec": "ch6",
+"tr": "iris"
+},
+{
+"t0": 471.673,
+"t1": 475.14,
+"scene": "routine",
+"p": {
+"kind": "evening"
+},
+"sec": "ch6",
+"tr": "cut"
+},
+{
+"t0": 475.14,
+"t1": 478.606,
+"scene": "routine",
+"p": {
+"kind": "evening"
+},
+"sec": "ch6",
+"tr": "whipY"
+},
+{
+"t0": 478.606,
+"t1": 482.42,
+"scene": "kin",
+"p": {
+"l": [
+"NOT SOMEONE",
+"ELSE\u2019S SCHEDULE"
+],
+"acc": "SOMEONE",
+"v": "center"
+},
+"sec": "ch6",
+"tr": "slide"
+},
+{
+"t0": 482.42,
+"t1": 486.234,
+"scene": "compare",
+"p": {
+"a": [
+"A copied schedule",
+"\u201cwhat they do\u201d",
+"built for another life"
+],
+"b": [
+"Your structure",
+"\u201cwhat I need\u201d",
+"fits your responsibilities"
+]
+},
+"sec": "ch6",
+"tr": "whipY"
+},
+{
+"t0": 486.234,
+"t1": 490.048,
+"scene": "row",
+"p": {
+"h": "A routine that survives ordinary life",
+"items": [
+[
+"gear",
+"REPEATABLE"
+],
+[
+"shield",
+"PRACTICAL"
+],
+[
+"leaf",
+"FLEXIBLE"
+]
+]
+},
+"sec": "ch6",
+"tr": "flash"
+},
+{
+"t0": 490.048,
+"t1": 493.862,
+"scene": "tracker",
+"p": {},
+"sec": "ch6",
+"tr": "zoom"
+},
+{
+"t0": 493.862,
+"t1": 496.434,
+"scene": "kin",
+"p": {
+"l": [
+"RESISTANCE"
+],
+"acc": "RESISTANCE",
+"v": "center"
+},
+"sec": "ch7",
+"tr": "whipX"
+},
+{
+"t0": 496.434,
+"t1": 499.007,
+"scene": "resistance",
+"p": {},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 499.007,
+"t1": 501.579,
+"scene": "resistance",
+"p": {},
+"sec": "ch7",
+"tr": "match"
+},
+{
+"t0": 501.579,
+"t1": 504.152,
+"scene": "land",
+"p": {
+"kind": "storm"
+},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 504.152,
+"t1": 507.668,
+"scene": "kin",
+"p": {
+"l": [
+"DISCIPLINE"
+],
+"acc": "DISCIPLINE",
+"v": "left"
+},
+"sec": "ch7",
+"tr": "slide"
+},
+{
+"t0": 507.668,
+"t1": 511.185,
+"scene": "compare",
+"p": {
+"a": [
+"Motivation",
+"\u201cI feel like it\u201d",
+"comes and goes"
+],
+"b": [
+"Discipline",
+"\u201cit matters to me\u201d",
+"acting on priorities"
+]
+},
+"sec": "ch7",
+"tr": "whipX"
+},
+{
+"t0": 511.185,
+"t1": 514.701,
+"scene": "fork",
+"p": {
+"a": "WHAT I FEEL LIKE",
+"b": "WHAT MATTERS",
+"pick": 1
+},
+"sec": "ch7",
+"tr": "iris"
+},
+{
+"t0": 514.701,
+"t1": 518.218,
+"scene": "scene",
+"p": {
+"v": "unseen"
+},
+"sec": "ch7",
+"tr": "match"
+},
+{
+"t0": 518.218,
+"t1": 521.788,
+"scene": "kin",
+"p": {
+"l": [
+"DISCIPLINE NEEDS",
+"JUDGEMENT"
+],
+"acc": "JUDGEMENT",
+"v": "box"
+},
+"sec": "ch7",
+"tr": "wipe"
+},
+{
+"t0": 521.788,
+"t1": 525.358,
+"scene": "judge",
+"p": {},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 525.358,
+"t1": 528.927,
+"scene": "judge",
+"p": {},
+"sec": "ch7",
+"tr": "zoom"
+},
+{
+"t0": 528.927,
+"t1": 531.604,
+"scene": "rhythm",
+"p": {},
+"sec": "ch7",
+"tr": "match"
+},
+{
+"t0": 531.604,
+"t1": 534.282,
+"scene": "rhythm",
+"p": {
+"m": "burn"
+},
+"sec": "ch7",
+"tr": "whipY"
+},
+{
+"t0": 534.282,
+"t1": 536.959,
+"scene": "rhythm",
+"p": {},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 536.959,
+"t1": 539.637,
+"scene": "kin",
+"p": {
+"l": [
+"CONSISTENCY WITHOUT",
+"PERFECTION"
+],
+"acc": "CONSISTENCY",
+"v": "stack"
+},
+"sec": "ch7",
+"tr": "slide"
+},
+{
+"t0": 539.637,
+"t1": 542.734,
+"scene": "streak",
+"p": {
+"m": "abandon"
+},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 542.734,
+"t1": 545.831,
+"scene": "kin",
+"p": {
+"l": [
+"YOUR RESPONSE",
+"MATTERS"
+],
+"acc": "RESPONSE",
+"v": "left"
+},
+"sec": "ch7",
+"tr": "zoom"
+},
+{
+"t0": 545.831,
+"t1": 548.928,
+"scene": "streak",
+"p": {
+"m": "return"
+},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 548.928,
+"t1": 552.025,
+"scene": "dots",
+"p": {
+"miss": true,
+"t": "RETURN AT THE NEXT OPPORTUNITY"
+},
+"sec": "ch7",
+"tr": "match"
+},
+{
+"t0": 552.025,
+"t1": 555.175,
+"scene": "hero",
+"p": {
+"icon": "heart",
+"t": "Not guilt",
+"s": "don\u2019t spend your energy there",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch7",
+"tr": "flash"
+},
+{
+"t0": 555.175,
+"t1": 558.325,
+"scene": "recover",
+"p": {},
+"sec": "ch7",
+"tr": "whipX"
+},
+{
+"t0": 558.325,
+"t1": 561.475,
+"scene": "recover",
+"p": {},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 561.475,
+"t1": 564.764,
+"scene": "kin",
+"p": {
+"l": [
+"THINGS WILL",
+"GO WRONG"
+],
+"acc": "WRONG",
+"v": "center"
+},
+"sec": "ch7",
+"tr": "whipX"
+},
+{
+"t0": 564.764,
+"t1": 568.054,
+"scene": "curve",
+"p": {
+"c": "crash",
+"h": "Setbacks happen",
+"x": [
+"",
+""
+]
+},
+"sec": "ch7",
+"tr": "cut"
+},
+{
+"t0": 568.054,
+"t1": 571.343,
+"scene": "streak",
+"p": {
+"m": "return"
+},
+"sec": "ch7",
+"tr": "wipe"
+},
+{
+"t0": 571.343,
+"t1": 574.633,
+"scene": "kin",
+"p": {
+"l": [
+"RECOVER.",
+"CONTINUE."
+],
+"acc": "CONTINUE.",
+"v": "stack"
+},
+"sec": "ch7",
+"tr": "zoom"
+},
+{
+"t0": 574.633,
+"t1": 577.47,
+"scene": "seasons",
+"p": {},
+"sec": "ch8",
+"tr": "whipX"
+},
+{
+"t0": 577.47,
+"t1": 580.307,
+"scene": "years",
+"p": {
+"y0": 2026,
+"y1": 2031
+},
+"sec": "ch8",
+"tr": "cut"
+},
+{
+"t0": 580.307,
+"t1": 583.597,
+"scene": "lives",
+"p": {
+"v": "skill",
+"l": "PRACTICE",
+"t": "More experienced",
+"s": "a skill, practised regularly"
+},
+"sec": "ch8",
+"tr": "iris"
+},
+{
+"t0": 583.597,
+"t1": 586.887,
+"scene": "practice",
+"p": {
+"h": "Experience accumulates"
+},
+"sec": "ch8",
+"tr": "whipX"
+},
+{
+"t0": 586.887,
+"t1": 590.178,
+"scene": "lives",
+"p": {
+"v": "read",
+"l": "STUDY",
+"t": "Deeper understanding",
+"s": "reading, consistently"
+},
+"sec": "ch8",
+"tr": "wipe"
+},
+{
+"t0": 590.178,
+"t1": 594.027,
+"scene": "lives",
+"p": {
+"v": "exercise",
+"l": "MOVEMENT",
+"t": "Room to adapt",
+"s": "exercise, regularly"
+},
+"sec": "ch8",
+"tr": "cut"
+},
+{
+"t0": 594.027,
+"t1": 597.877,
+"scene": "stairs",
+"p": {},
+"sec": "ch8",
+"tr": "iris"
+},
+{
+"t0": 597.877,
+"t1": 601.726,
+"scene": "lives",
+"p": {
+"v": "plan",
+"l": "ATTENTION",
+"t": "Meaningful progress",
+"s": "planned work, protected focus"
+},
+"sec": "ch8",
+"tr": "wipe"
+},
+{
+"t0": 601.726,
+"t1": 604.623,
+"scene": "factors",
+"p": {},
+"sec": "ch8",
+"tr": "match"
+},
+{
+"t0": 604.623,
+"t1": 607.52,
+"scene": "factors",
+"p": {},
+"sec": "ch8",
+"tr": "iris"
+},
+{
+"t0": 607.52,
+"t1": 610.418,
+"scene": "kin",
+"p": {
+"l": [
+"NOT A GUARANTEE"
+],
+"acc": "GUARANTEE",
+"v": "left"
+},
+"sec": "ch8",
+"tr": "whipX"
+},
+{
+"t0": 610.418,
+"t1": 613.315,
+"scene": "bars",
+"p": {
+"h": "More opportunities for improvement",
+"vals": [
+1,
+2,
+3,
+5,
+8
+],
+"labs": [
+"RARELY",
+"",
+"",
+"",
+"REPEATEDLY"
+],
+"hi": [
+4
+],
+"note": "ILLUSTRATIVE"
+},
+"sec": "ch8",
+"tr": "cut"
+},
+{
+"t0": 613.315,
+"t1": 616.212,
+"scene": "practice",
+"p": {
+"h": "More attempts, more chances"
+},
+"sec": "ch8",
+"tr": "iris"
+},
+{
+"t0": 616.212,
+"t1": 619.193,
+"scene": "contribution",
+"p": {},
+"sec": "ch8",
+"tr": "zoom"
+},
+{
+"t0": 619.193,
+"t1": 622.174,
+"scene": "contribution",
+"p": {},
+"sec": "ch8",
+"tr": "match"
+},
+{
+"t0": 622.174,
+"t1": 625.155,
+"scene": "twoVersions",
+"p": {
+"m": "day"
+},
+"sec": "ch8",
+"tr": "wipe"
+},
+{
+"t0": 625.155,
+"t1": 628.136,
+"scene": "direction",
+"p": {},
+"sec": "ch8",
+"tr": "cut"
+},
+{
+"t0": 628.136,
+"t1": 631.117,
+"scene": "direction",
+"p": {},
+"sec": "ch8",
+"tr": "slide"
+},
+{
+"t0": 631.117,
+"t1": 633.799,
+"scene": "kin",
+"p": {
+"l": [
+"THE COMPOUND EFFECT",
+"OF ORDINARY DAYS"
+],
+"acc": "ORDINARY",
+"v": "center"
+},
+"sec": "ch8",
+"tr": "cut"
+},
+{
+"t0": 633.799,
+"t1": 636.482,
+"scene": "archi",
+"p": {
+"m": "build"
+},
+"sec": "ch8",
+"tr": "flash"
+},
+{
+"t0": 636.482,
+"t1": 639.164,
+"scene": "twoVersions",
+"p": {
+"m": "year"
+},
+"sec": "ch8",
+"tr": "cut"
+},
+{
+"t0": 639.164,
+"t1": 641.847,
+"scene": "curve",
+"p": {
+"c": "accel",
+"h": "Gradual, then visible",
+"x": [
+"TODAY",
+"YEARS"
+]
+},
+"sec": "ch8",
+"tr": "whipY"
+},
+{
+"t0": 641.847,
+"t1": 644.529,
+"scene": "twoVersions",
+"p": {
+"m": "decade"
+},
+"sec": "ch8",
+"tr": "iris"
+},
+{
+"t0": 644.529,
+"t1": 647.212,
+"scene": "land",
+"p": {
+"kind": "sunrise",
+"v": 1
+},
+"sec": "ch8",
+"tr": "wipe"
+},
+{
+"t0": 647.212,
+"t1": 651.201,
+"scene": "kin",
+"p": {
+"l": [
+"ONE FINAL",
+"IDEA"
+],
+"acc": "FINAL",
+"v": "center"
+},
+"sec": "ch9",
+"tr": "zoom"
+},
+{
+"t0": 651.201,
+"t1": 655.191,
+"scene": "archi",
+"p": {
+"m": "done"
+},
+"sec": "ch9",
+"tr": "cut"
+},
+{
+"t0": 655.191,
+"t1": 659.18,
+"scene": "kin",
+"p": {
+"l": [
+"HOW YOU",
+"SEE YOURSELF"
+],
+"acc": "YOURSELF",
+"v": "left"
+},
+"sec": "ch9",
+"tr": "whipY"
+},
+{
+"t0": 659.18,
+"t1": 662.832,
+"scene": "evidence",
+"p": {
+"a": "Followed through",
+"l": "I CAN ACT CONSISTENTLY"
+},
+"sec": "ch9",
+"tr": "zoom"
+},
+{
+"t0": 662.832,
+"t1": 666.485,
+"scene": "lives",
+"p": {
+"v": "skill",
+"l": "DIFFICULT SKILL",
+"t": "I can improve",
+"s": ""
+},
+"sec": "ch9",
+"tr": "iris"
+},
+{
+"t0": 666.485,
+"t1": 670.137,
+"scene": "evidence",
+"p": {
+"a": "Practised",
+"l": "I CAN IMPROVE"
+},
+"sec": "ch9",
+"tr": "cut"
+},
+{
+"t0": 670.137,
+"t1": 673.79,
+"scene": "streak",
+"p": {
+"m": "return"
+},
+"sec": "ch9",
+"tr": "zoom"
+},
+{
+"t0": 673.79,
+"t1": 677.442,
+"scene": "evidence",
+"p": {
+"a": "Came back",
+"l": "I AM RESILIENT"
+},
+"sec": "ch9",
+"tr": "wipe"
+},
+{
+"t0": 677.442,
+"t1": 680.434,
+"scene": "brain",
+"p": {
+"v": "rewire"
+},
+"sec": "ch9",
+"tr": "whipX"
+},
+{
+"t0": 680.434,
+"t1": 683.426,
+"scene": "kin",
+"p": {
+"l": [
+"IDENTITY"
+],
+"acc": "IDENTITY",
+"v": "center"
+},
+"sec": "ch9",
+"tr": "iris"
+},
+{
+"t0": 683.426,
+"t1": 686.418,
+"scene": "compare",
+"p": {
+"a": [
+"Telling yourself",
+"\u201cI want to be disciplined\u201d",
+"a wish"
+],
+"b": [
+"Collecting evidence",
+"\u201cI acted with discipline\u201d",
+"an experience"
+]
+},
+"sec": "ch9",
+"tr": "cut"
+},
+{
+"t0": 686.418,
+"t1": 689.41,
+"scene": "evidence",
+"p": {
+"a": "Disciplined",
+"l": "EXPERIENCES OF DISCIPLINE"
+},
+"sec": "ch9",
+"tr": "iris"
+},
+{
+"t0": 689.41,
+"t1": 692.927,
+"scene": "routine",
+"p": {
+"kind": "morning"
+},
+"sec": "ch9",
+"tr": "wipe"
+},
+{
+"t0": 692.927,
+"t1": 696.443,
+"scene": "fork",
+"p": {
+"a": "WAITING FOR ANOTHER FUTURE",
+"b": "DECIDING TODAY",
+"pick": 1
+},
+"sec": "ch9",
+"tr": "match"
+},
+{
+"t0": 696.443,
+"t1": 699.96,
+"scene": "land",
+"p": {
+"kind": "path",
+"v": 1
+},
+"sec": "ch9",
+"tr": "whipY"
+},
+{
+"t0": 699.96,
+"t1": 703.477,
+"scene": "kin",
+"p": {
+"l": [
+"THE LIFE YOU",
+"HAVE TODAY"
+],
+"acc": "TODAY",
+"v": "stack"
+},
+"sec": "ch9",
+"tr": "iris"
+},
+{
+"t0": 703.477,
+"t1": 707.187,
+"scene": "kin",
+"p": {
+"l": [
+"NOT OVERNIGHT"
+],
+"acc": "OVERNIGHT",
+"v": "left"
+},
+"sec": "ch9",
+"tr": "slide"
+},
+{
+"t0": 707.187,
+"t1": 710.896,
+"scene": "cards",
+"p": {
+"h": "Choose a few behaviours",
+"items": [
+[
+"Genuinely matter",
+"not everything at once",
+"target"
+],
+[
+"Specific",
+"clear enough to act on",
+"pen"
+],
+[
+"A place in your day",
+"a time and a trigger",
+"calendar"
+]
+]
+},
+"sec": "ch9",
+"tr": "zoom"
+},
+{
+"t0": 710.896,
+"t1": 714.606,
+"scene": "routine",
+"p": {
+"kind": "evening"
+},
+"sec": "ch9",
+"tr": "match"
+},
+{
+"t0": 714.606,
+"t1": 717.178,
+"scene": "workspace",
+"p": {
+"m": "prepared"
+},
+"sec": "ch9",
+"tr": "flash"
+},
+{
+"t0": 717.178,
+"t1": 719.751,
+"scene": "hero",
+"p": {
+"icon": "leaf",
+"t": "Start manageable",
+"s": "small enough to repeat",
+"lay": "right",
+"bg": "olive"
+},
+"sec": "ch9",
+"tr": "whipY"
+},
+{
+"t0": 719.751,
+"t1": 722.323,
+"scene": "tracker",
+"p": {},
+"sec": "ch9",
+"tr": "zoom"
+},
+{
+"t0": 722.323,
+"t1": 724.896,
+"scene": "streak",
+"p": {
+"m": "return"
+},
+"sec": "ch9",
+"tr": "whipX"
+},
+{
+"t0": 724.896,
+"t1": 728.782,
+"scene": "kin",
+"p": {
+"l": [
+"NOT ONE",
+"PERFECT DAY"
+],
+"acc": "PERFECT",
+"v": "center"
+},
+"sec": "ch9",
+"tr": "flash"
+},
+{
+"t0": 728.782,
+"t1": 732.668,
+"scene": "dots",
+"p": {
+"t": "ORDINARY DECISIONS \u00b7 REPEATED WITH INTENTION"
+},
+"sec": "ch9",
+"tr": "iris"
+},
+{
+"t0": 732.668,
+"t1": 735.136,
+"scene": "scene",
+"p": {
+"v": "morning"
+},
+"sec": "ch9",
+"tr": "whipX"
+},
+{
+"t0": 735.136,
+"t1": 737.603,
+"scene": "routine",
+"p": {
+"kind": "morning"
+},
+"sec": "ch9",
+"tr": "wipe"
+},
+{
+"t0": 737.603,
+"t1": 740.071,
+"scene": "archi",
+"p": {
+"m": "build"
+},
+"sec": "ch9",
+"tr": "iris"
+},
+{
+"t0": 740.071,
+"t1": 742.538,
+"scene": "archi",
+"p": {
+"m": "done"
+},
+"sec": "ch9",
+"tr": "whipY"
+},
+{
+"t0": 742.538,
+"t1": 746.388,
+"scene": "land",
+"p": {
+"kind": "mountain",
+"v": 2
+},
+"sec": "ch9",
+"tr": "iris"
+},
+{
+"t0": 746.388,
+"t1": 750.237,
+"scene": "stairs",
+"p": {},
+"sec": "ch9",
+"tr": "wipe"
+},
+{
+"t0": 750.237,
+"t1": 754.087,
+"scene": "kin",
+"p": {
+"l": [
+"WHAT YOU REPEATEDLY",
+"PRACTISE TODAY"
+],
+"acc": "TODAY",
+"v": "stack"
+},
+"sec": "ch9",
+"tr": "slide"
+},
+{
+"t0": 754.087,
+"t1": 757.521,
+"scene": "kin",
+"p": {
+"l": [
+"NOT A SINGLE",
+"MOMENT"
+],
+"acc": "MOMENT",
+"v": "left"
+},
+"sec": "ch9",
+"tr": "flash"
+},
+{
+"t0": 757.521,
+"t1": 760.956,
+"scene": "land",
+"p": {
+"kind": "mountain",
+"v": 1
+},
+"sec": "ch9",
+"tr": "iris"
+},
+{
+"t0": 760.956,
+"t1": 765.59,
+"scene": "finale",
+"p": {},
+"sec": "ch9",
+"tr": "flash"
+},
+{
+"t0": 765.59,
+"t1": 770.812,
+"scene": "tracker",
+"p": {},
+"sec": "cta",
+"tr": "zoom"
+},
+{
+"t0": 770.812,
+"t1": 776.034,
+"scene": "stairs",
+"p": {},
+"sec": "cta",
+"tr": "flash"
+},
+{
+"t0": 776.034,
+"t1": 781.256,
+"scene": "cta",
+"p": {},
+"sec": "cta",
+"tr": "flash"
+}
+],
+"paras": [
+{
+"key": "ch1:0",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Invisible Architecture of Your Life",
+"t0": 0.8,
+"t1": 10.031,
+"text": "Most people imagine that success is created through extraordinary moments. A major opportunity. A life-changing decision. A breakthrough that suddenly transforms everything."
+},
+{
+"key": "ch1:1",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Invisible Architecture of Your Life",
+"t0": 13.651,
+"t1": 26.238,
+"text": "But look more closely at the lives of people who consistently make progress, and you'll notice something different. Their results are often connected to ordinary behaviours repeated over long periods."
+},
+{
+"key": "ch1:2",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Invisible Architecture of Your Life",
+"t0": 26.458,
+"t1": 38.206,
+"text": "The way they begin their mornings. How they manage their attention. What they do when motivation disappears. Whether they follow through on commitments that nobody else can see."
+},
+{
+"key": "ch1:3",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Invisible Architecture of Your Life",
+"t0": 38.426,
+"t1": 53.112,
+"text": "These actions rarely look extraordinary in isolation. Reading for fifteen minutes does not immediately transform your intelligence. One workout does not completely change your physical condition. One productive afternoon does not guarantee a successful career."
+},
+{
+"key": "ch1:4",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Invisible Architecture of Your Life",
+"t0": 53.332,
+"t1": 66.758,
+"text": "Yet repeated behaviours can gradually influence your abilities, opportunities and expectations. Your daily life is not separate from your future. It is one of the places where your future is being constructed."
+},
+{
+"key": "ch1:5",
+"sec": "ch1",
+"name": "Chapter 1 \u2014 The Invisible Architecture of Your Life",
+"t0": 66.978,
+"t1": 76.629,
+"text": "And that raises an important question. If your ordinary days are shaping the person you become, what exactly are your current habits building?"
+},
+{
+"key": "ch2:0",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Psychology of Habit Formation",
+"t0": 77.199,
+"t1": 89.367,
+"text": "To understand why habits matter, you first need to understand how they develop. A habit is a behaviour that becomes increasingly automatic through repetition in a relatively consistent context."
+},
+{
+"key": "ch2:1",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Psychology of Habit Formation",
+"t0": 89.587,
+"t1": 105.531,
+"text": "Consider something simple. You wake up, reach for your phone and begin checking notifications. You might not consciously decide to do it every morning. The behaviour has become familiar because the same situation repeatedly triggers the same response."
+},
+{
+"key": "ch2:2",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Psychology of Habit Formation",
+"t0": 105.751,
+"t1": 114.562,
+"text": "Habit formation involves learning associations between cues and actions. A useful way to understand this process is through four connected elements."
+},
+{
+"key": "ch2:3",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Psychology of Habit Formation",
+"t0": 114.782,
+"t1": 128.208,
+"text": "A cue, which prompts a behaviour. A craving, which creates an expectation or desire for a particular outcome. A response, which is the behaviour itself. And a reward, which reinforces the experience."
+},
+{
+"key": "ch2:4",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Psychology of Habit Formation",
+"t0": 128.428,
+"t1": 140.596,
+"text": "Imagine someone who feels mentally tired after working. They reach for their phone, scroll through entertaining content and experience temporary relief. Over time, that sequence can become increasingly automatic."
+},
+{
+"key": "ch2:5",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Psychology of Habit Formation",
+"t0": 140.816,
+"t1": 152.145,
+"text": "The important point is that habits are not simply about willpower. They are also influenced by repetition, context, environmental cues and the consequences associated with a behaviour."
+},
+{
+"key": "ch2:6",
+"sec": "ch2",
+"name": "Chapter 2 \u2014 The Psychology of Habit Formation",
+"t0": 152.365,
+"t1": 165.372,
+"text": "This means that changing your habits requires more than making a promise. You need to understand what triggers the behaviour, what makes it rewarding and what circumstances encourage it to repeat."
+},
+{
+"key": "ch3:0",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 Why Motivation Is Unreliable",
+"t0": 165.942,
+"t1": 173.494,
+"text": "One of the biggest mistakes people make when trying to improve their lives is depending entirely on motivation."
+},
+{
+"key": "ch3:1",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 Why Motivation Is Unreliable",
+"t0": 173.714,
+"t1": 188.819,
+"text": "They wait until they feel inspired to exercise. They wait until they feel productive to study. They wait until they feel confident to begin a project. And when that feeling disappears, their progress disappears with it."
+},
+{
+"key": "ch3:2",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 Why Motivation Is Unreliable",
+"t0": 189.039,
+"t1": 198.27,
+"text": "Motivation can be useful. It can help you begin, create excitement and direct your attention towards something important. But motivation naturally fluctuates."
+},
+{
+"key": "ch3:3",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 Why Motivation Is Unreliable",
+"t0": 198.49,
+"t1": 209.819,
+"text": "Your energy changes. Your responsibilities change. Your mood changes. Unexpected problems appear. A routine built entirely around how you feel will struggle whenever your feelings become inconvenient."
+},
+{
+"key": "ch3:4",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 Why Motivation Is Unreliable",
+"t0": 210.039,
+"t1": 221.787,
+"text": "This is where systems become important. Instead of asking yourself whether you feel motivated every morning, establish a clear action that you can follow regardless of your mood."
+},
+{
+"key": "ch3:5",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 Why Motivation Is Unreliable",
+"t0": 222.007,
+"t1": 233.755,
+"text": "Decide when you will exercise. Choose what you will work on. Prepare the materials you need. Reduce the number of decisions between intending to act and actually beginning."
+},
+{
+"key": "ch3:6",
+"sec": "ch3",
+"name": "Chapter 3 \u2014 Why Motivation Is Unreliable",
+"t0": 233.975,
+"t1": 242.786,
+"text": "You are not trying to eliminate motivation. You are building a structure that allows progress to continue when motivation is absent."
+},
+{
+"key": "ch4:0",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Power of Small Repeated Actions",
+"t0": 243.356,
+"t1": 255.944,
+"text": "People often underestimate small actions because they focus too heavily on immediate results. They want dramatic transformations, so ordinary progress feels disappointing. But meaningful development often happens through accumulated improvements."
+},
+{
+"key": "ch4:1",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Power of Small Repeated Actions",
+"t0": 256.164,
+"t1": 267.912,
+"text": "Consider learning a new skill. One practice session may produce very little visible progress. But repeated practice allows you to identify mistakes, strengthen techniques and become more capable."
+},
+{
+"key": "ch4:2",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Power of Small Repeated Actions",
+"t0": 268.132,
+"t1": 273.587,
+"text": "The same principle applies to reading, exercise, communication, financial discipline and professional development."
+},
+{
+"key": "ch4:3",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Power of Small Repeated Actions",
+"t0": 273.807,
+"t1": 282.618,
+"text": "Small actions create opportunities for repetition. Repetition provides opportunities for improvement. And improvement gradually changes what you are capable of doing."
+},
+{
+"key": "ch4:4",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Power of Small Repeated Actions",
+"t0": 282.838,
+"t1": 294.586,
+"text": "This is one reason consistency matters. You do not need every day to be extraordinary. You need your important behaviours to happen frequently enough for progress to accumulate."
+},
+{
+"key": "ch4:5",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Power of Small Repeated Actions",
+"t0": 294.806,
+"t1": 306.135,
+"text": "However, consistency should not be confused with perfection. Missing one workout does not destroy your progress. Having an unproductive afternoon does not mean your routine has failed."
+},
+{
+"key": "ch4:6",
+"sec": "ch4",
+"name": "Chapter 4 \u2014 The Power of Small Repeated Actions",
+"t0": 306.355,
+"t1": 318.942,
+"text": "The danger is allowing one interruption to become a reason to abandon the behaviour entirely. Small actions matter because they are repeatable. And repeatable actions create more opportunities to improve."
+},
+{
+"key": "ch5:0",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Your Environment Shapes Your Behaviour",
+"t0": 319.512,
+"t1": 331.26,
+"text": "Imagine trying to concentrate on important work while your phone repeatedly displays notifications. Your workspace is disorganised. Your materials are difficult to find. Several distractions are within reach."
+},
+{
+"key": "ch5:1",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Your Environment Shapes Your Behaviour",
+"t0": 331.48,
+"t1": 341.97,
+"text": "Now imagine a different environment. Your workspace is prepared. Your phone is away. The materials you need are accessible. Your next task is already defined."
+},
+{
+"key": "ch5:2",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Your Environment Shapes Your Behaviour",
+"t0": 342.19,
+"t1": 357.714,
+"text": "The work itself has not necessarily become easier. But the conditions surrounding the behaviour have changed. This is the importance of environmental design. Your surroundings can make certain behaviours easier to begin and others easier to avoid."
+},
+{
+"key": "ch5:3",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Your Environment Shapes Your Behaviour",
+"t0": 357.934,
+"t1": 376.396,
+"text": "If you want to read more, keep a book somewhere visible and accessible. If you want to exercise in the morning, prepare your clothing beforehand. If you want to reduce unnecessary phone use, create physical distance between yourself and the device during important work."
+},
+{
+"key": "ch5:4",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Your Environment Shapes Your Behaviour",
+"t0": 376.616,
+"t1": 386.266,
+"text": "Do not make every desired behaviour depend on resisting temptation. Design your surroundings so that the actions you value become easier to perform."
+},
+{
+"key": "ch5:5",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Your Environment Shapes Your Behaviour",
+"t0": 386.486,
+"t1": 399.074,
+"text": "You can also use this principle in reverse. Make unwanted behaviours less convenient. Remove unnecessary distractions. Disable notifications that interrupt concentration. Create boundaries around activities that repeatedly consume your time."
+},
+{
+"key": "ch5:6",
+"sec": "ch5",
+"name": "Chapter 5 \u2014 Your Environment Shapes Your Behaviour",
+"t0": 399.294,
+"t1": 408.944,
+"text": "Your environment is constantly presenting opportunities to behave in particular ways. The question is whether it supports your priorities or competes against them."
+},
+{
+"key": "ch6:0",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Building Routines That Actually Work",
+"t0": 409.514,
+"t1": 421.262,
+"text": "A routine is a sequence of behaviours organised around a particular part of your day. It provides structure and reduces the need to repeatedly decide what happens next."
+},
+{
+"key": "ch6:1",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Building Routines That Actually Work",
+"t0": 421.482,
+"t1": 429.874,
+"text": "But an effective routine does not need to be complicated. In fact, overly ambitious routines are often difficult to maintain."
+},
+{
+"key": "ch6:2",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Building Routines That Actually Work",
+"t0": 430.094,
+"t1": 441.842,
+"text": "Someone might decide to wake up extremely early, exercise for an hour, read fifty pages, meditate, journal and complete several hours of work before breakfast. It sounds impressive."
+},
+{
+"key": "ch6:3",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Building Routines That Actually Work",
+"t0": 442.062,
+"t1": 449.614,
+"text": "But if those behaviours are completely disconnected from their existing circumstances, maintaining the routine can become unnecessarily difficult."
+},
+{
+"key": "ch6:4",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Building Routines That Actually Work",
+"t0": 449.834,
+"t1": 461.163,
+"text": "Start with the behaviours that matter most. Identify the activities that support your priorities. Give them a realistic place in your day. Create a clear starting point."
+},
+{
+"key": "ch6:5",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Building Routines That Actually Work",
+"t0": 461.383,
+"t1": 471.453,
+"text": "For example, a morning routine could begin with getting out of bed, drinking water, preparing for the day and identifying the most important task."
+},
+{
+"key": "ch6:6",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Building Routines That Actually Work",
+"t0": 471.673,
+"t1": 478.386,
+"text": "An evening routine could involve reviewing the day, preparing tomorrow's priorities and reducing distractions before sleep."
+},
+{
+"key": "ch6:7",
+"sec": "ch6",
+"name": "Chapter 6 \u2014 Building Routines That Actually Work",
+"t0": 478.606,
+"t1": 493.292,
+"text": "The purpose is not to copy someone else's schedule. It is to create a structure that supports your actual responsibilities and goals. Your routine should be repeatable, practical and flexible enough to survive ordinary life."
+},
+{
+"key": "ch7:0",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 Discipline, Consistency and Recovery",
+"t0": 493.862,
+"t1": 503.932,
+"text": "Eventually, every routine encounters resistance. You become tired. Your schedule changes. Unexpected responsibilities appear. Some days, you simply do not feel like following through."
+},
+{
+"key": "ch7:1",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 Discipline, Consistency and Recovery",
+"t0": 504.152,
+"t1": 517.998,
+"text": "This is where discipline becomes important. Discipline is not about feeling motivated all the time. It involves acting in accordance with your priorities even when immediate feelings encourage you to do something else."
+},
+{
+"key": "ch7:2",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 Discipline, Consistency and Recovery",
+"t0": 518.218,
+"t1": 528.707,
+"text": "But discipline also requires judgement. There is a difference between avoiding something because it is uncomfortable and recognising when rest or recovery is genuinely necessary."
+},
+{
+"key": "ch7:3",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 Discipline, Consistency and Recovery",
+"t0": 528.927,
+"t1": 539.417,
+"text": "A sustainable routine must account for both effort and recovery. It should challenge you without depending on exhaustion. It should encourage consistency without demanding perfection."
+},
+{
+"key": "ch7:4",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 Discipline, Consistency and Recovery",
+"t0": 539.637,
+"t1": 551.805,
+"text": "And when you miss a day, your response matters. Instead of turning one missed action into a week of abandonment, return to the routine at the next reasonable opportunity."
+},
+{
+"key": "ch7:5",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 Discipline, Consistency and Recovery",
+"t0": 552.025,
+"t1": 561.255,
+"text": "Do not spend all your energy feeling guilty about an interruption. Identify what caused it, adjust your approach if necessary and continue."
+},
+{
+"key": "ch7:6",
+"sec": "ch7",
+"name": "Chapter 7 \u2014 Discipline, Consistency and Recovery",
+"t0": 561.475,
+"t1": 574.063,
+"text": "The objective is not to build a life where nothing ever goes wrong. It is to build habits that allow you to recover and continue when things do go wrong."
+},
+{
+"key": "ch8:0",
+"sec": "ch8",
+"name": "Chapter 8 \u2014 The Compound Effect of Ordinary Days",
+"t0": 574.633,
+"t1": 580.087,
+"text": "Now consider what happens when these principles are repeated over months and years."
+},
+{
+"key": "ch8:1",
+"sec": "ch8",
+"name": "Chapter 8 \u2014 The Compound Effect of Ordinary Days",
+"t0": 580.307,
+"t1": 589.958,
+"text": "A person who regularly practises a skill becomes more experienced. Someone who consistently reads and studies has more opportunities to develop their understanding."
+},
+{
+"key": "ch8:2",
+"sec": "ch8",
+"name": "Chapter 8 \u2014 The Compound Effect of Ordinary Days",
+"t0": 590.178,
+"t1": 601.506,
+"text": "Someone who exercises regularly gives their body repeated opportunities to adapt. Someone who plans their work and protects their attention can create more opportunities for meaningful progress."
+},
+{
+"key": "ch8:3",
+"sec": "ch8",
+"name": "Chapter 8 \u2014 The Compound Effect of Ordinary Days",
+"t0": 601.726,
+"t1": 615.992,
+"text": "These outcomes are not automatic guarantees. Results depend on the quality of the actions, individual circumstances, available resources and many other factors. But repeated behaviour changes the number of opportunities you create for improvement."
+},
+{
+"key": "ch8:4",
+"sec": "ch8",
+"name": "Chapter 8 \u2014 The Compound Effect of Ordinary Days",
+"t0": 616.212,
+"t1": 630.897,
+"text": "Think of a single day as one contribution to a much longer process. One day may not change your life. But the patterns you repeatedly follow can influence the direction in which your life develops."
+},
+{
+"key": "ch8:5",
+"sec": "ch8",
+"name": "Chapter 8 \u2014 The Compound Effect of Ordinary Days",
+"t0": 631.117,
+"t1": 646.642,
+"text": "This is the compound effect of ordinary days. The actions may be small. The process may be gradual. And the results may not be immediately visible. But over time, your repeated choices can create a meaningful difference."
+},
+{
+"key": "ch9:0",
+"sec": "ch9",
+"name": "Chapter 9 \u2014 Designing the Person You Are Becoming",
+"t0": 647.212,
+"t1": 658.96,
+"text": "There is one final idea that connects everything we have discussed. Your habits do not only influence what you accomplish. They can also influence how you see yourself."
+},
+{
+"key": "ch9:1",
+"sec": "ch9",
+"name": "Chapter 9 \u2014 Designing the Person You Are Becoming",
+"t0": 659.18,
+"t1": 677.222,
+"text": "Every time you follow through on a commitment, you create evidence that you can act consistently. Every time you practise a difficult skill, you reinforce your ability to improve. Every time you return to a meaningful routine after an interruption, you practise resilience."
+},
+{
+"key": "ch9:2",
+"sec": "ch9",
+"name": "Chapter 9 \u2014 Designing the Person You Are Becoming",
+"t0": 677.442,
+"t1": 689.19,
+"text": "Over time, these experiences can influence your sense of identity. Instead of simply telling yourself that you want to become disciplined, you begin collecting experiences of disciplined behaviour."
+},
+{
+"key": "ch9:3",
+"sec": "ch9",
+"name": "Chapter 9 \u2014 Designing the Person You Are Becoming",
+"t0": 689.41,
+"t1": 703.257,
+"text": "Instead of repeatedly promising to become productive, you establish routines that support productive action. Instead of waiting for a completely different future, you begin making deliberate decisions in the life you have today."
+},
+{
+"key": "ch9:4",
+"sec": "ch9",
+"name": "Chapter 9 \u2014 Designing the Person You Are Becoming",
+"t0": 703.477,
+"t1": 714.386,
+"text": "You do not need to transform everything overnight. Choose a few behaviours that genuinely matter. Make them specific. Give them a place in your daily routine."
+},
+{
+"key": "ch9:5",
+"sec": "ch9",
+"name": "Chapter 9 \u2014 Designing the Person You Are Becoming",
+"t0": 714.606,
+"t1": 724.676,
+"text": "Prepare your environment. Start at a manageable level. Track your consistency. And when you encounter setbacks, return to the process rather than abandoning it."
+},
+{
+"key": "ch9:6",
+"sec": "ch9",
+"name": "Chapter 9 \u2014 Designing the Person You Are Becoming",
+"t0": 724.896,
+"t1": 732.448,
+"text": "Success is rarely the result of one perfect day. It is built through ordinary decisions, repeated with intention."
+},
+{
+"key": "ch9:7",
+"sec": "ch9",
+"name": "Chapter 9 \u2014 Designing the Person You Are Becoming",
+"t0": 732.668,
+"t1": 742.318,
+"text": "Your mornings, your routines, your habits and the way you respond to everyday challenges are all part of the architecture of your future."
+},
+{
+"key": "ch9:8",
+"sec": "ch9",
+"name": "Chapter 9 \u2014 Designing the Person You Are Becoming",
+"t0": 742.538,
+"t1": 753.867,
+"text": "So take a closer look at the life you are building. Because the person you become tomorrow is influenced, in part, by what you repeatedly practise today."
+},
+{
+"key": "ch9:9",
+"sec": "ch9",
+"name": "Chapter 9 \u2014 Designing the Person You Are Becoming",
+"t0": 754.087,
+"t1": 761.22,
+"text": "Your future is not built in a single moment. It is built one day at a time."
+},
+{
+"key": "cta:0",
+"sec": "cta",
+"name": "Closing",
+"t0": 765.59,
+"t1": 779.856,
+"text": "If you'd like to build routines that support the person you're becoming, click the link in the description to get your copy of Daily Habits & Routines: Build Success One Day at a Time."
+}
+],
+"chapters": [
+{
+"t": 16.212,
+"num": "CHAPTER 1",
+"name": "The Invisible Architecture of Your Life"
+},
+{
+"t": 77.199,
+"num": "CHAPTER 2",
+"name": "The Psychology of Habit Formation"
+},
+{
+"t": 165.942,
+"num": "CHAPTER 3",
+"name": "Why Motivation Is Unreliable"
+},
+{
+"t": 243.356,
+"num": "CHAPTER 4",
+"name": "The Power of Small Repeated Actions"
+},
+{
+"t": 319.512,
+"num": "CHAPTER 5",
+"name": "Your Environment Shapes Your Behaviour"
+},
+{
+"t": 409.514,
+"num": "CHAPTER 6",
+"name": "Building Routines That Actually Work"
+},
+{
+"t": 493.862,
+"num": "CHAPTER 7",
+"name": "Discipline, Consistency and Recovery"
+},
+{
+"t": 574.633,
+"num": "CHAPTER 8",
+"name": "The Compound Effect of Ordinary Days"
+},
+{
+"t": 647.212,
+"num": "CHAPTER 9",
+"name": "Designing the Person You Are Becoming"
+}
+]
+}
