@@ -26,6 +26,7 @@ import {Documentary3, DOC3_DURATION} from './doc3/Documentary3';
 import {Sheet3} from './doc3/Sheet3';
 import {Thumb3} from './doc3/Thumb3';
 import {FirstDollar, FD_DURATION} from './firstdollar/FirstDollar';
+import {ComfortTax, CT_DURATION} from './comfort/ComfortTax';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -81,6 +82,8 @@ Promise.all([
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="ComfortTax" component={ComfortTax} durationInFrames={CT_DURATION * 60} fps={60} width={1080} height={1920} />
+    <Composition id="ComfortTaxSilent" component={ComfortTax} durationInFrames={CT_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="FirstDollar" component={FirstDollar} durationInFrames={FD_DURATION * 60} fps={60} width={1080} height={1920} />
     <Composition id="FirstDollarSilent" component={FirstDollar} durationInFrames={FD_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="HoursProblem" component={HoursProblem} durationInFrames={HOURS_DURATION} fps={30} width={1080} height={1920} />

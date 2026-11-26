@@ -1,0 +1,74 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 4.2,
+   "label": "comfort tax charged"
+  },
+  {
+   "t": 6.4,
+   "label": "future recedes"
+  },
+  {
+   "t": 7.3,
+   "label": "comfort tax charged"
+  },
+  {
+   "t": 11.0,
+   "label": "comfort tax charged"
+  },
+  {
+   "t": 14.0,
+   "label": "comfort tax charged"
+  },
+  {
+   "t": 16.9,
+   "label": "comfort tax charged"
+  },
+  {
+   "t": 20.4,
+   "label": "2 degrees"
+  },
+  {
+   "t": 25.8,
+   "label": "the gap opens"
+  },
+  {
+   "t": 30.7,
+   "label": "instant reward"
+  },
+  {
+   "t": 38.9,
+   "label": "progress overtakes"
+  },
+  {
+   "t": 41.6,
+   "label": "step"
+  },
+  {
+   "t": 45.5,
+   "label": "rain"
+  },
+  {
+   "t": 48.9,
+   "label": "future you"
+  },
+  {
+   "t": 57.0,
+   "label": "circle the cost"
+  },
+  {
+   "t": 57.5,
+   "label": "circle the cost"
+  },
+  {
+   "t": 61.05,
+   "label": "switch: meaningful"
+  },
+  {
+   "t": 68.2,
+   "label": "sun over the summit"
+  }
+ ]
+}
