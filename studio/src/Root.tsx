@@ -25,6 +25,7 @@ import {Pattern, PatternSheet} from './pattern/Pattern';
 import {Documentary3, DOC3_DURATION} from './doc3/Documentary3';
 import {Sheet3} from './doc3/Sheet3';
 import {Thumb3} from './doc3/Thumb3';
+import {FirstDollar, FD_DURATION} from './firstdollar/FirstDollar';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -59,6 +60,11 @@ const faces: [string, string, string][] = [
   ['Inter', 'fonts/inter-500.woff2', '500'],
   ['Inter', 'fonts/inter-600.woff2', '600'],
   ['Inter', 'fonts/inter-700.woff2', '700'],
+  ['Montserrat', 'fonts/montserrat-300.woff2', '300'],
+  ['Montserrat', 'fonts/montserrat-400.woff2', '400'],
+  ['Montserrat', 'fonts/montserrat-500.woff2', '500'],
+  ['Montserrat', 'fonts/montserrat-600.woff2', '600'],
+  ['Montserrat', 'fonts/montserrat-700.woff2', '700'],
 ];
 Promise.all([
   ...faces.map(([family, file, weight]) => new FontFace(family, `url(${staticFile(file)}) format('woff2')`, {weight}).load()),
@@ -75,6 +81,8 @@ Promise.all([
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="FirstDollar" component={FirstDollar} durationInFrames={FD_DURATION * 60} fps={60} width={1080} height={1920} />
+    <Composition id="FirstDollarSilent" component={FirstDollar} durationInFrames={FD_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="HoursProblem" component={HoursProblem} durationInFrames={HOURS_DURATION} fps={30} width={1080} height={1920} />
     {/* Project 02 — native 120 fps master, plus a 30 fps review cut of the identical time-based timeline */}
     <Composition id="CompoundEffect" component={CompoundEffect} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
