@@ -156,6 +156,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PatternSheet" component={PatternSheet} durationInFrames={1} fps={1} width={2376} height={2688} />
     {/* THE ARCHITECTURE OF SUCCESS (Daily Habits & Routines): native 120 fps master (render at scale 2 for 4K), 30 fps reference, QC sheets */}
     <Composition id="DailyHabits" component={Documentary3} durationInFrames={Math.ceil(DOC3_DURATION * 120)} fps={120} width={1920} height={1080} defaultProps={{withAudio: false}} />
+    <Composition id="DailyHabits60" component={Documentary3} durationInFrames={Math.ceil(DOC3_DURATION * 60)} fps={60} width={1920} height={1080} defaultProps={{withAudio: false}} />
     <Composition id="DailyHabitsPreview" component={Documentary3} durationInFrames={Math.ceil(DOC3_DURATION * 30)} fps={30} width={1920} height={1080} defaultProps={{withAudio: false}} />
     <Composition id="DailyHabitsThumb" component={Thumb3} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="DailyHabitsSheet" component={Sheet3} durationInFrames={1} fps={1} width={2400} height={1485} defaultProps={{from: 0}} />

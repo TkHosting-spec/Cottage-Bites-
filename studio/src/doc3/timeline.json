@@ -8,40 +8,7 @@
 "shots": [
 {
 "t0": 0.8,
-"t1": 2.716,
-"scene": "moments",
-"p": {
-"v": "bolt",
-"t": "A MAJOR OPPORTUNITY"
-},
-"sec": "ch1",
-"tr": "none"
-},
-{
-"t0": 2.716,
-"t1": 4.632,
-"scene": "moments",
-"p": {
-"v": "split",
-"t": "A LIFE-CHANGING DECISION"
-},
-"sec": "ch1",
-"tr": "iris"
-},
-{
-"t0": 4.632,
-"t1": 6.549,
-"scene": "moments",
-"p": {
-"v": "door",
-"t": "A SUDDEN BREAKTHROUGH"
-},
-"sec": "ch1",
-"tr": "zoom"
-},
-{
-"t0": 6.549,
-"t1": 8.465,
+"t1": 3.857,
 "scene": "kin",
 "p": {
 "l": [
@@ -52,17 +19,59 @@
 "v": "center"
 },
 "sec": "ch1",
+"pk": "ch1:0",
+"sync": 2.598,
+"tr": "none"
+},
+{
+"t0": 3.857,
+"t1": 5.115,
+"scene": "moments",
+"p": {
+"v": "bolt",
+"t": "A MAJOR OPPORTUNITY"
+},
+"sec": "ch1",
+"pk": "ch1:0",
+"sync": 3.857,
+"tr": "iris"
+},
+{
+"t0": 5.115,
+"t1": 6.374,
+"scene": "moments",
+"p": {
+"v": "split",
+"t": "A LIFE-CHANGING DECISION"
+},
+"sec": "ch1",
+"pk": "ch1:0",
+"sync": 5.115,
+"tr": "zoom"
+},
+{
+"t0": 6.374,
+"t1": 8.465,
+"scene": "moments",
+"p": {
+"v": "door",
+"t": "A SUDDEN BREAKTHROUGH"
+},
+"sec": "ch1",
+"pk": "ch1:0",
+"sync": 6.374,
 "tr": "whipY"
 },
 {
 "t0": 8.465,
-"t1": 10.381,
+"t1": 16.212,
 "scene": "city",
 "p": {
 "tod": "dawn",
 "cam": "aerial"
 },
 "sec": "ch1",
+"pk": "ch1:1",
 "tr": "cut"
 },
 {
@@ -82,21 +91,23 @@
 "v": 0
 },
 "sec": "ch1",
+"pk": "ch1:1",
 "tr": "whipX"
 },
 {
 "t0": 18.774,
-"t1": 21.335,
+"t1": 22.162,
 "scene": "archi",
 "p": {
 "m": "build"
 },
 "sec": "ch1",
+"pk": "ch1:1",
 "tr": "iris"
 },
 {
-"t0": 21.335,
-"t1": 23.897,
+"t0": 22.162,
+"t1": 23.001,
 "scene": "kin",
 "p": {
 "l": [
@@ -107,16 +118,20 @@
 "v": "left"
 },
 "sec": "ch1",
+"pk": "ch1:1",
+"sync": 22.162,
 "tr": "flash"
 },
 {
-"t0": 23.897,
+"t0": 23.001,
 "t1": 26.458,
 "scene": "dots",
 "p": {
 "t": "REPEATED OVER LONG PERIODS"
 },
 "sec": "ch1",
+"pk": "ch1:1",
+"sync": 23.001,
 "tr": "match"
 },
 {
@@ -127,6 +142,7 @@
 "v": "morning"
 },
 "sec": "ch1",
+"pk": "ch1:2",
 "tr": "iris"
 },
 {
@@ -137,6 +153,7 @@
 "v": "focus"
 },
 "sec": "ch1",
+"pk": "ch1:2",
 "tr": "cut"
 },
 {
@@ -148,6 +165,7 @@
 "x": "WHEN MOTIVATION DISAPPEARS"
 },
 "sec": "ch1",
+"pk": "ch1:2",
 "tr": "whipY"
 },
 {
@@ -158,6 +176,7 @@
 "v": "unseen"
 },
 "sec": "ch1",
+"pk": "ch1:2",
 "tr": "flash"
 },
 {
@@ -168,11 +187,12 @@
 "v": "promise"
 },
 "sec": "ch1",
+"pk": "ch1:2",
 "tr": "cut"
 },
 {
 "t0": 38.426,
-"t1": 41.407,
+"t1": 39.804,
 "scene": "kin",
 "p": {
 "l": [
@@ -183,11 +203,13 @@
 "v": "box"
 },
 "sec": "ch1",
+"pk": "ch1:3",
+"sync": 38.546,
 "tr": "zoom"
 },
 {
-"t0": 41.407,
-"t1": 44.388,
+"t0": 39.804,
+"t1": 44.42,
 "scene": "small",
 "p": {
 "v": "read",
@@ -196,11 +218,13 @@
 "s": "won\u2019t transform your intelligence"
 },
 "sec": "ch1",
+"pk": "ch1:3",
+"sync": 39.804,
 "tr": "slide"
 },
 {
-"t0": 44.388,
-"t1": 47.369,
+"t0": 44.42,
+"t1": 48.196,
 "scene": "small",
 "p": {
 "v": "workout",
@@ -209,10 +233,12 @@
 "s": "won\u2019t change your condition"
 },
 "sec": "ch1",
+"pk": "ch1:3",
+"sync": 44.42,
 "tr": "match"
 },
 {
-"t0": 47.369,
+"t0": 48.196,
 "t1": 50.351,
 "scene": "small",
 "p": {
@@ -222,6 +248,8 @@
 "s": "won\u2019t guarantee a career"
 },
 "sec": "ch1",
+"pk": "ch1:3",
+"sync": 48.196,
 "tr": "cut"
 },
 {
@@ -236,6 +264,7 @@
 "bg": "card"
 },
 "sec": "ch1",
+"pk": "ch1:3",
 "tr": "slide"
 },
 {
@@ -246,11 +275,13 @@
 "h": "Repeated behaviours accumulate"
 },
 "sec": "ch1",
+"pk": "ch1:4",
+"sync": 53.032,
 "tr": "cut"
 },
 {
 "t0": 55.606,
-"t1": 57.881,
+"t1": 56.808,
 "scene": "row",
 "p": {
 "h": "What repetition can shape",
@@ -270,22 +301,12 @@
 ]
 },
 "sec": "ch1",
+"pk": "ch1:4",
 "tr": "whipX"
 },
 {
-"t0": 57.881,
-"t1": 60.155,
-"scene": "land",
-"p": {
-"kind": "mountain",
-"v": 0
-},
-"sec": "ch1",
-"tr": "zoom"
-},
-{
-"t0": 60.155,
-"t1": 62.43,
+"t0": 56.808,
+"t1": 57.881,
 "scene": "kin",
 "p": {
 "l": [
@@ -297,6 +318,20 @@
 "v": "stack"
 },
 "sec": "ch1",
+"pk": "ch1:4",
+"sync": 56.808,
+"tr": "zoom"
+},
+{
+"t0": 57.881,
+"t1": 62.43,
+"scene": "land",
+"p": {
+"kind": "mountain",
+"v": 0
+},
+"sec": "ch1",
+"pk": "ch1:4",
 "tr": "flash"
 },
 {
@@ -307,6 +342,7 @@
 "m": "blue"
 },
 "sec": "ch1",
+"pk": "ch1:4",
 "tr": "wipe"
 },
 {
@@ -317,6 +353,7 @@
 "m": "done"
 },
 "sec": "ch1",
+"pk": "ch1:4",
 "tr": "cut"
 },
 {
@@ -332,18 +369,21 @@
 "v": "left"
 },
 "sec": "ch1",
+"pk": "ch1:5",
+"sync": 67.098,
 "tr": "whipY"
 },
 {
 "t0": 70.385,
-"t1": 73.792,
+"t1": 72.972,
 "scene": "stairs",
 "p": {},
 "sec": "ch1",
+"pk": "ch1:5",
 "tr": "flash"
 },
 {
-"t0": 73.792,
+"t0": 72.972,
 "t1": 77.199,
 "scene": "kin",
 "p": {
@@ -355,21 +395,24 @@
 "v": "center"
 },
 "sec": "ch1",
+"pk": "ch1:5",
+"sync": 72.972,
 "tr": "slide"
 },
 {
 "t0": 77.199,
-"t1": 79.677,
+"t1": 81.514,
 "scene": "brain",
 "p": {
 "v": "wire"
 },
 "sec": "ch2",
+"pk": "ch2:0",
 "tr": "zoom"
 },
 {
-"t0": 79.677,
-"t1": 82.154,
+"t0": 81.514,
+"t1": 82.214,
 "scene": "kin",
 "p": {
 "l": [
@@ -379,18 +422,21 @@
 "v": "center"
 },
 "sec": "ch2",
+"pk": "ch2:0",
+"sync": 81.514,
 "tr": "flash"
 },
 {
-"t0": 82.154,
-"t1": 84.632,
+"t0": 82.214,
+"t1": 84.032,
 "scene": "groove",
 "p": {},
 "sec": "ch2",
+"pk": "ch2:0",
 "tr": "cut"
 },
 {
-"t0": 84.632,
+"t0": 84.032,
 "t1": 87.109,
 "scene": "row",
 "p": {
@@ -411,6 +457,8 @@
 ]
 },
 "sec": "ch2",
+"pk": "ch2:0",
+"sync": 84.032,
 "tr": "iris"
 },
 {
@@ -421,21 +469,24 @@
 "v": "roots"
 },
 "sec": "ch2",
+"pk": "ch2:0",
 "tr": "zoom"
 },
 {
 "t0": 89.587,
-"t1": 92.281,
+"t1": 90.287,
 "scene": "phoneCue",
 "p": {
 "v": "wake",
 "t": "YOU WAKE UP"
 },
 "sec": "ch2",
+"pk": "ch2:1",
+"sync": 89.287,
 "tr": "flash"
 },
 {
-"t0": 92.281,
+"t0": 90.287,
 "t1": 94.975,
 "scene": "phoneCue",
 "p": {
@@ -443,6 +494,8 @@
 "t": "YOU REACH FOR YOUR PHONE"
 },
 "sec": "ch2",
+"pk": "ch2:1",
+"sync": 90.126,
 "tr": "whipX"
 },
 {
@@ -457,6 +510,7 @@
 "bg": "card"
 },
 "sec": "ch2",
+"pk": "ch2:1",
 "tr": "cut"
 },
 {
@@ -465,21 +519,23 @@
 "scene": "groove",
 "p": {},
 "sec": "ch2",
+"pk": "ch2:1",
 "tr": "slide"
 },
 {
 "t0": 100.363,
-"t1": 103.057,
+"t1": 102.294,
 "scene": "loop",
 "p": {
 "hl": 0,
 "s": "the same situation"
 },
 "sec": "ch2",
+"pk": "ch2:1",
 "tr": "whipY"
 },
 {
-"t0": 103.057,
+"t0": 102.294,
 "t1": 105.751,
 "scene": "kin",
 "p": {
@@ -491,6 +547,8 @@
 "v": "stack"
 },
 "sec": "ch2",
+"pk": "ch2:1",
+"sync": 102.294,
 "tr": "wipe"
 },
 {
@@ -501,11 +559,12 @@
 "v": "glow"
 },
 "sec": "ch2",
+"pk": "ch2:2",
 "tr": "cut"
 },
 {
 "t0": 108.761,
-"t1": 111.771,
+"t1": 111.745,
 "scene": "fork",
 "p": {
 "a": "CUE",
@@ -513,10 +572,11 @@
 "pick": 1
 },
 "sec": "ch2",
+"pk": "ch2:2",
 "tr": "whipX"
 },
 {
-"t0": 111.771,
+"t0": 111.745,
 "t1": 114.782,
 "scene": "kin",
 "p": {
@@ -528,6 +588,8 @@
 "v": "center"
 },
 "sec": "ch2",
+"pk": "ch2:2",
+"sync": 111.745,
 "tr": "flash"
 },
 {
@@ -538,6 +600,7 @@
 "hl": 0
 },
 "sec": "ch2",
+"pk": "ch2:3",
 "tr": "zoom"
 },
 {
@@ -548,6 +611,7 @@
 "hl": 1
 },
 "sec": "ch2",
+"pk": "ch2:3",
 "tr": "whipX"
 },
 {
@@ -558,6 +622,7 @@
 "hl": 2
 },
 "sec": "ch2",
+"pk": "ch2:3",
 "tr": "wipe"
 },
 {
@@ -568,6 +633,7 @@
 "hl": 3
 },
 "sec": "ch2",
+"pk": "ch2:3",
 "tr": "whipX"
 },
 {
@@ -578,51 +644,58 @@
 "spin": true
 },
 "sec": "ch2",
+"pk": "ch2:3",
 "tr": "iris"
 },
 {
 "t0": 128.428,
-"t1": 130.906,
+"t1": 133.383,
 "scene": "phoneCue",
 "p": {
 "v": "tired",
 "t": "MENTALLY TIRED AFTER WORK"
 },
 "sec": "ch2",
+"pk": "ch2:4",
+"sync": 128.128,
 "tr": "wipe"
 },
 {
-"t0": 130.906,
-"t1": 133.383,
-"scene": "phoneCue",
-"p": {
-"v": "tired",
-"t": "SCROLL \u00b7 TEMPORARY RELIEF"
-},
-"sec": "ch2",
-"tr": "match"
-},
-{
 "t0": 133.383,
-"t1": 135.861,
+"t1": 134.422,
 "scene": "loop",
 "p": {
 "spin": true,
 "s": "tired \u2192 scroll \u2192 relief"
 },
 "sec": "ch2",
+"pk": "ch2:4",
+"tr": "match"
+},
+{
+"t0": 134.422,
+"t1": 135.861,
+"scene": "phoneCue",
+"p": {
+"v": "tired",
+"t": "SCROLL \u00b7 TEMPORARY RELIEF"
+},
+"sec": "ch2",
+"pk": "ch2:4",
+"sync": 134.422,
 "tr": "whipY"
 },
 {
 "t0": 135.861,
-"t1": 138.339,
+"t1": 138.198,
 "scene": "groove",
 "p": {},
 "sec": "ch2",
+"pk": "ch2:4",
 "tr": "slide"
 },
 {
-"t0": 138.339,
+"t0": 138.198,
 "t1": 140.816,
 "scene": "kin",
 "p": {
@@ -634,6 +707,8 @@
 "v": "left"
 },
 "sec": "ch2",
+"pk": "ch2:4",
+"sync": 138.198,
 "tr": "zoom"
 },
 {
@@ -649,6 +724,8 @@
 "v": "box"
 },
 "sec": "ch2",
+"pk": "ch2:5",
+"sync": 142.614,
 "tr": "whipX"
 },
 {
@@ -681,6 +758,7 @@
 ]
 },
 "sec": "ch2",
+"pk": "ch2:5",
 "tr": "slide"
 },
 {
@@ -691,21 +769,23 @@
 "v": "rewire"
 },
 "sec": "ch2",
+"pk": "ch2:5",
 "tr": "cut"
 },
 {
 "t0": 152.365,
-"t1": 155.08,
+"t1": 154.582,
 "scene": "journal",
 "p": {
 "q": "I promise I\u2019ll stop."
 },
 "sec": "ch2",
+"pk": "ch2:6",
 "tr": "zoom"
 },
 {
-"t0": 155.08,
-"t1": 157.796,
+"t0": 154.582,
+"t1": 157.52,
 "scene": "kin",
 "p": {
 "l": [
@@ -716,10 +796,12 @@
 "v": "left"
 },
 "sec": "ch2",
+"pk": "ch2:6",
+"sync": 154.582,
 "tr": "wipe"
 },
 {
-"t0": 157.796,
+"t0": 157.52,
 "t1": 160.511,
 "scene": "steps",
 "p": {
@@ -731,6 +813,8 @@
 ]
 },
 "sec": "ch2",
+"pk": "ch2:6",
+"sync": 157.52,
 "tr": "zoom"
 },
 {
@@ -742,6 +826,7 @@
 "s": "start with the cue"
 },
 "sec": "ch2",
+"pk": "ch2:6",
 "tr": "whipY"
 },
 {
@@ -756,11 +841,39 @@
 "bg": "olive"
 },
 "sec": "ch2",
+"pk": "ch2:6",
 "tr": "cut"
 },
 {
 "t0": 165.942,
 "t1": 168.533,
+"scene": "hero",
+"p": {
+"icon": "warning",
+"t": "One of the biggest mistakes",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch3",
+"pk": "ch3:0",
+"sync": 165.642,
+"tr": "zoom"
+},
+{
+"t0": 168.533,
+"t1": 171.097,
+"scene": "wave",
+"p": {
+"m": "wave"
+},
+"sec": "ch3",
+"pk": "ch3:0",
+"tr": "match"
+},
+{
+"t0": 171.097,
+"t1": 173.714,
 "scene": "kin",
 "p": {
 "l": [
@@ -771,35 +884,13 @@
 "v": "center"
 },
 "sec": "ch3",
-"tr": "zoom"
-},
-{
-"t0": 168.533,
-"t1": 171.124,
-"scene": "wave",
-"p": {
-"m": "wave"
-},
-"sec": "ch3",
-"tr": "match"
-},
-{
-"t0": 171.124,
-"t1": 173.714,
-"scene": "hero",
-"p": {
-"icon": "warning",
-"t": "One of the biggest mistakes",
-"s": "",
-"lay": "right",
-"bg": "card"
-},
-"sec": "ch3",
+"pk": "ch3:0",
+"sync": 171.097,
 "tr": "whipY"
 },
 {
 "t0": 173.714,
-"t1": 176.779,
+"t1": 178.029,
 "scene": "lives",
 "p": {
 "v": "exercise",
@@ -808,11 +899,13 @@
 "s": ""
 },
 "sec": "ch3",
+"pk": "ch3:1",
+"sync": 174.673,
 "tr": "cut"
 },
 {
-"t0": 176.779,
-"t1": 179.844,
+"t0": 178.029,
+"t1": 181.386,
 "scene": "lives",
 "p": {
 "v": "read",
@@ -821,10 +914,12 @@
 "s": ""
 },
 "sec": "ch3",
+"pk": "ch3:1",
+"sync": 178.029,
 "tr": "flash"
 },
 {
-"t0": 179.844,
+"t0": 181.386,
 "t1": 182.909,
 "scene": "lives",
 "p": {
@@ -834,11 +929,13 @@
 "s": ""
 },
 "sec": "ch3",
+"pk": "ch3:1",
+"sync": 181.386,
 "tr": "match"
 },
 {
 "t0": 182.909,
-"t1": 185.974,
+"t1": 183.904,
 "scene": "curve",
 "p": {
 "c": "crash",
@@ -849,10 +946,11 @@
 ]
 },
 "sec": "ch3",
+"pk": "ch3:1",
 "tr": "cut"
 },
 {
-"t0": 185.974,
+"t0": 183.904,
 "t1": 189.039,
 "scene": "kin",
 "p": {
@@ -864,6 +962,8 @@
 "v": "left"
 },
 "sec": "ch3",
+"pk": "ch3:1",
+"sync": 183.904,
 "tr": "whipY"
 },
 {
@@ -888,20 +988,23 @@
 ]
 },
 "sec": "ch3",
+"pk": "ch3:2",
+"sync": 188.739,
 "tr": "zoom"
 },
 {
 "t0": 192.189,
-"t1": 195.34,
+"t1": 195.872,
 "scene": "wave",
 "p": {
 "m": "wave"
 },
 "sec": "ch3",
+"pk": "ch3:2",
 "tr": "cut"
 },
 {
-"t0": 195.34,
+"t0": 195.872,
 "t1": 198.49,
 "scene": "kin",
 "p": {
@@ -913,6 +1016,8 @@
 "v": "stack"
 },
 "sec": "ch3",
+"pk": "ch3:2",
+"sync": 195.872,
 "tr": "flash"
 },
 {
@@ -921,6 +1026,7 @@
 "scene": "fluctuate",
 "p": {},
 "sec": "ch3",
+"pk": "ch3:3",
 "tr": "zoom"
 },
 {
@@ -929,6 +1035,7 @@
 "scene": "fluctuate",
 "p": {},
 "sec": "ch3",
+"pk": "ch3:3",
 "tr": "whipX"
 },
 {
@@ -939,21 +1046,23 @@
 "kind": "storm"
 },
 "sec": "ch3",
+"pk": "ch3:3",
 "tr": "whipY"
 },
 {
 "t0": 205.419,
-"t1": 207.729,
+"t1": 207.001,
 "scene": "wave",
 "p": {
 "m": "wave",
 "x": "A ROUTINE BUILT ON FEELINGS"
 },
 "sec": "ch3",
+"pk": "ch3:3",
 "tr": "wipe"
 },
 {
-"t0": 207.729,
+"t0": 207.001,
 "t1": 210.039,
 "scene": "kin",
 "p": {
@@ -965,6 +1074,8 @@
 "v": "box"
 },
 "sec": "ch3",
+"pk": "ch3:3",
+"sync": 207.001,
 "tr": "slide"
 },
 {
@@ -979,20 +1090,23 @@
 "v": "center"
 },
 "sec": "ch3",
+"pk": "ch3:4",
+"sync": 209.739,
 "tr": "cut"
 },
 {
 "t0": 213.031,
-"t1": 216.023,
+"t1": 216.033,
 "scene": "wave",
 "p": {
 "m": "both"
 },
 "sec": "ch3",
+"pk": "ch3:4",
 "tr": "whipY"
 },
 {
-"t0": 216.023,
+"t0": 216.033,
 "t1": 219.015,
 "scene": "hero",
 "p": {
@@ -1003,6 +1117,8 @@
 "bg": "olive"
 },
 "sec": "ch3",
+"pk": "ch3:4",
+"sync": 216.033,
 "tr": "flash"
 },
 {
@@ -1013,11 +1129,12 @@
 "m": "system"
 },
 "sec": "ch3",
+"pk": "ch3:4",
 "tr": "wipe"
 },
 {
 "t0": 222.007,
-"t1": 224.401,
+"t1": 222.707,
 "scene": "hero",
 "p": {
 "icon": "clock",
@@ -1027,11 +1144,13 @@
 "bg": "card"
 },
 "sec": "ch3",
+"pk": "ch3:5",
+"sync": 221.707,
 "tr": "cut"
 },
 {
-"t0": 224.401,
-"t1": 226.794,
+"t0": 222.707,
+"t1": 225.483,
 "scene": "hero",
 "p": {
 "icon": "target",
@@ -1040,10 +1159,12 @@
 "lay": "left"
 },
 "sec": "ch3",
+"pk": "ch3:5",
+"sync": 222.546,
 "tr": "iris"
 },
 {
-"t0": 226.794,
+"t0": 225.483,
 "t1": 229.188,
 "scene": "envEx",
 "p": {
@@ -1052,6 +1173,8 @@
 "t": "The materials you need"
 },
 "sec": "ch3",
+"pk": "ch3:5",
+"sync": 225.483,
 "tr": "flash"
 },
 {
@@ -1060,6 +1183,7 @@
 "scene": "decisions",
 "p": {},
 "sec": "ch3",
+"pk": "ch3:5",
 "tr": "slide"
 },
 {
@@ -1068,6 +1192,7 @@
 "scene": "decisions",
 "p": {},
 "sec": "ch3",
+"pk": "ch3:5",
 "tr": "whipX"
 },
 {
@@ -1083,32 +1208,25 @@
 "v": "left"
 },
 "sec": "ch3",
+"pk": "ch3:6",
+"sync": 234.095,
 "tr": "zoom"
 },
 {
 "t0": 236.32,
-"t1": 238.666,
+"t1": 237.02,
 "scene": "wave",
 "p": {
 "m": "both",
 "x": "WHEN MOTIVATION IS ABSENT"
 },
 "sec": "ch3",
+"pk": "ch3:6",
 "tr": "whipY"
 },
 {
-"t0": 238.666,
-"t1": 241.011,
-"scene": "archi",
-"p": {
-"m": "build"
-},
-"sec": "ch3",
-"tr": "whipX"
-},
-{
-"t0": 241.011,
-"t1": 243.356,
+"t0": 237.02,
+"t1": 238.666,
 "scene": "kin",
 "p": {
 "l": [
@@ -1119,11 +1237,24 @@
 "v": "stack"
 },
 "sec": "ch3",
+"pk": "ch3:6",
+"sync": 236.612,
+"tr": "whipX"
+},
+{
+"t0": 238.666,
+"t1": 243.356,
+"scene": "archi",
+"p": {
+"m": "build"
+},
+"sec": "ch3",
+"pk": "ch3:6",
 "tr": "wipe"
 },
 {
 "t0": 243.356,
-"t1": 245.918,
+"t1": 248.479,
 "scene": "kin",
 "p": {
 "l": [
@@ -1134,26 +1265,13 @@
 "v": "center"
 },
 "sec": "ch4",
+"pk": "ch4:0",
+"sync": 243.056,
 "tr": "zoom"
 },
 {
-"t0": 245.918,
-"t1": 248.479,
-"scene": "curve",
-"p": {
-"c": "flat",
-"h": "Ordinary progress feels disappointing",
-"x": [
-"",
-""
-]
-},
-"sec": "ch4",
-"tr": "cut"
-},
-{
 "t0": 248.479,
-"t1": 251.041,
+"t1": 249.35,
 "scene": "compare",
 "p": {
 "a": [
@@ -1168,29 +1286,50 @@
 ]
 },
 "sec": "ch4",
+"pk": "ch4:0",
+"tr": "cut"
+},
+{
+"t0": 249.35,
+"t1": 253.546,
+"scene": "curve",
+"p": {
+"c": "flat",
+"h": "Ordinary progress feels disappointing",
+"x": [
+"",
+""
+]
+},
+"sec": "ch4",
+"pk": "ch4:0",
+"sync": 249.35,
 "tr": "zoom"
 },
 {
-"t0": 251.041,
-"t1": 253.602,
+"t0": 253.546,
+"t1": 254.246,
 "scene": "practice",
 "p": {
 "h": "Accumulated improvements"
 },
 "sec": "ch4",
+"pk": "ch4:0",
+"sync": 253.546,
 "tr": "flash"
 },
 {
-"t0": 253.602,
+"t0": 254.246,
 "t1": 256.164,
 "scene": "snowball",
 "p": {},
 "sec": "ch4",
+"pk": "ch4:0",
 "tr": "match"
 },
 {
 "t0": 256.164,
-"t1": 259.156,
+"t1": 260.899,
 "scene": "lives",
 "p": {
 "v": "skill",
@@ -1199,21 +1338,25 @@
 "s": "very little visible progress"
 },
 "sec": "ch4",
+"pk": "ch4:1",
+"sync": 255.864,
 "tr": "cut"
 },
 {
-"t0": 259.156,
+"t0": 260.899,
 "t1": 262.148,
 "scene": "practice",
 "p": {
 "h": "Repeated practice"
 },
 "sec": "ch4",
+"pk": "ch4:1",
+"sync": 260.899,
 "tr": "whipY"
 },
 {
 "t0": 262.148,
-"t1": 265.14,
+"t1": 265.514,
 "scene": "steps",
 "p": {
 "h": "What repetition allows",
@@ -1224,10 +1367,11 @@
 ]
 },
 "sec": "ch4",
+"pk": "ch4:1",
 "tr": "match"
 },
 {
-"t0": 265.14,
+"t0": 265.514,
 "t1": 268.132,
 "scene": "lives",
 "p": {
@@ -1237,6 +1381,8 @@
 "s": "the same keys, a different player"
 },
 "sec": "ch4",
+"pk": "ch4:1",
+"sync": 265.514,
 "tr": "iris"
 },
 {
@@ -1269,6 +1415,8 @@
 ]
 },
 "sec": "ch4",
+"pk": "ch4:2",
+"sync": 267.832,
 "tr": "cut"
 },
 {
@@ -1282,6 +1430,7 @@
 "s": ""
 },
 "sec": "ch4",
+"pk": "ch4:2",
 "tr": "iris"
 },
 {
@@ -1290,24 +1439,28 @@
 "scene": "chain",
 "p": {},
 "sec": "ch4",
+"pk": "ch4:3",
 "tr": "flash"
 },
 {
 "t0": 276.065,
-"t1": 278.322,
+"t1": 277.283,
 "scene": "chain",
 "p": {},
 "sec": "ch4",
+"pk": "ch4:3",
 "tr": "slide"
 },
 {
-"t0": 278.322,
+"t0": 277.283,
 "t1": 280.58,
 "scene": "practice",
 "p": {
 "h": "Improvement changes what you can do"
 },
 "sec": "ch4",
+"pk": "ch4:3",
+"sync": 277.283,
 "tr": "whipY"
 },
 {
@@ -1322,6 +1475,7 @@
 "v": "center"
 },
 "sec": "ch4",
+"pk": "ch4:3",
 "tr": "slide"
 },
 {
@@ -1337,21 +1491,36 @@
 "v": "left"
 },
 "sec": "ch4",
+"pk": "ch4:4",
+"sync": 282.958,
 "tr": "flash"
 },
 {
 "t0": 285.83,
-"t1": 288.822,
+"t1": 288.412,
 "scene": "dots",
 "p": {
 "t": "NOT EXTRAORDINARY \u00b7 FREQUENT"
 },
 "sec": "ch4",
+"pk": "ch4:4",
 "tr": "match"
 },
 {
-"t0": 288.822,
-"t1": 291.814,
+"t0": 288.412,
+"t1": 290.51,
+"scene": "dots",
+"p": {
+"t": "IMPORTANT BEHAVIOURS, OFTEN"
+},
+"sec": "ch4",
+"pk": "ch4:4",
+"sync": 288.412,
+"tr": "wipe"
+},
+{
+"t0": 290.51,
+"t1": 294.806,
 "scene": "hero",
 "p": {
 "icon": "calendar",
@@ -1361,21 +1530,13 @@
 "bg": "olive"
 },
 "sec": "ch4",
-"tr": "wipe"
-},
-{
-"t0": 291.814,
-"t1": 294.806,
-"scene": "dots",
-"p": {
-"t": "IMPORTANT BEHAVIOURS, OFTEN"
-},
-"sec": "ch4",
+"pk": "ch4:4",
+"sync": 290.51,
 "tr": "cut"
 },
 {
 "t0": 294.806,
-"t1": 297.693,
+"t1": 295.506,
 "scene": "kin",
 "p": {
 "l": [
@@ -1386,22 +1547,13 @@
 "v": "box"
 },
 "sec": "ch4",
+"pk": "ch4:5",
+"sync": 294.506,
 "tr": "match"
 },
 {
-"t0": 297.693,
-"t1": 300.58,
-"scene": "dots",
-"p": {
-"miss": true,
-"t": "A FEW MISSES \u00b7 STILL A YEAR OF PROGRESS"
-},
-"sec": "ch4",
-"tr": "iris"
-},
-{
-"t0": 300.58,
-"t1": 303.467,
+"t0": 295.506,
+"t1": 296.206,
 "scene": "small",
 "p": {
 "v": "workout",
@@ -1410,11 +1562,13 @@
 "s": "one workout is one workout"
 },
 "sec": "ch4",
-"tr": "match"
+"pk": "ch4:5",
+"sync": 294.506,
+"tr": "iris"
 },
 {
-"t0": 303.467,
-"t1": 306.355,
+"t0": 296.206,
+"t1": 297.693,
 "scene": "small",
 "p": {
 "v": "afternoon",
@@ -1423,6 +1577,20 @@
 "s": "the routine is still there"
 },
 "sec": "ch4",
+"pk": "ch4:5",
+"sync": 294.506,
+"tr": "match"
+},
+{
+"t0": 297.693,
+"t1": 306.355,
+"scene": "dots",
+"p": {
+"miss": true,
+"t": "A FEW MISSES \u00b7 STILL A YEAR OF PROGRESS"
+},
+"sec": "ch4",
+"pk": "ch4:5",
 "tr": "whipX"
 },
 {
@@ -1433,20 +1601,22 @@
 "m": "abandon"
 },
 "sec": "ch4",
+"pk": "ch4:6",
 "tr": "slide"
 },
 {
 "t0": 308.986,
-"t1": 311.618,
+"t1": 312.349,
 "scene": "streak",
 "p": {
 "m": "return"
 },
 "sec": "ch4",
+"pk": "ch4:6",
 "tr": "whipY"
 },
 {
-"t0": 311.618,
+"t0": 312.349,
 "t1": 314.249,
 "scene": "kin",
 "p": {
@@ -1458,69 +1628,34 @@
 "v": "stack"
 },
 "sec": "ch4",
+"pk": "ch4:6",
+"sync": 312.349,
 "tr": "iris"
 },
 {
 "t0": 314.249,
-"t1": 316.881,
+"t1": 316.125,
 "scene": "chain",
 "p": {},
 "sec": "ch4",
+"pk": "ch4:6",
 "tr": "zoom"
 },
 {
-"t0": 316.881,
+"t0": 316.125,
 "t1": 319.512,
 "scene": "practice",
 "p": {
 "h": "More chances to improve"
 },
 "sec": "ch4",
+"pk": "ch4:6",
+"sync": 316.125,
 "tr": "slide"
 },
 {
 "t0": 319.512,
-"t1": 321.906,
-"scene": "workspace",
-"p": {
-"m": "cluttered"
-},
-"sec": "ch5",
-"tr": "zoom"
-},
-{
-"t0": 321.906,
-"t1": 324.299,
-"scene": "notifOff",
-"p": {},
-"sec": "ch5",
-"tr": "whipX"
-},
-{
-"t0": 324.299,
-"t1": 326.693,
-"scene": "workspace",
-"p": {
-"m": "cluttered"
-},
-"sec": "ch5",
-"tr": "zoom"
-},
-{
-"t0": 326.693,
-"t1": 329.087,
-"scene": "friction",
-"p": {
-"m": "hard",
-"t": "Several distractions within reach",
-"icon": "laptop"
-},
-"sec": "ch5",
-"tr": "flash"
-},
-{
-"t0": 329.087,
-"t1": 331.48,
+"t1": 320.212,
 "scene": "kin",
 "p": {
 "l": [
@@ -1531,6 +1666,53 @@
 "v": "left"
 },
 "sec": "ch5",
+"pk": "ch5:0",
+"sync": 319.212,
+"tr": "zoom"
+},
+{
+"t0": 320.212,
+"t1": 321.906,
+"scene": "workspace",
+"p": {
+"m": "cluttered"
+},
+"sec": "ch5",
+"pk": "ch5:0",
+"tr": "whipX"
+},
+{
+"t0": 321.906,
+"t1": 324.299,
+"scene": "notifOff",
+"p": {},
+"sec": "ch5",
+"pk": "ch5:0",
+"tr": "zoom"
+},
+{
+"t0": 324.299,
+"t1": 328.023,
+"scene": "workspace",
+"p": {
+"m": "cluttered"
+},
+"sec": "ch5",
+"pk": "ch5:0",
+"tr": "flash"
+},
+{
+"t0": 328.023,
+"t1": 331.48,
+"scene": "friction",
+"p": {
+"m": "hard",
+"t": "Several distractions within reach",
+"icon": "laptop"
+},
+"sec": "ch5",
+"pk": "ch5:0",
+"sync": 328.023,
 "tr": "whipY"
 },
 {
@@ -1541,6 +1723,7 @@
 "m": "prepared"
 },
 "sec": "ch5",
+"pk": "ch5:1",
 "tr": "iris"
 },
 {
@@ -1553,20 +1736,22 @@
 "t": "Out of reach"
 },
 "sec": "ch5",
+"pk": "ch5:1",
 "tr": "slide"
 },
 {
 "t0": 336.835,
-"t1": 339.512,
+"t1": 337.893,
 "scene": "workspace",
 "p": {
 "m": "prepared"
 },
 "sec": "ch5",
+"pk": "ch5:1",
 "tr": "cut"
 },
 {
-"t0": 339.512,
+"t0": 337.893,
 "t1": 342.19,
 "scene": "hero",
 "p": {
@@ -1577,11 +1762,25 @@
 "bg": "olive"
 },
 "sec": "ch5",
+"pk": "ch5:1",
+"sync": 337.893,
 "tr": "iris"
 },
 {
 "t0": 342.19,
-"t1": 345.339,
+"t1": 346.086,
+"scene": "friction",
+"p": {
+"m": "easy",
+"icon": "laptop"
+},
+"sec": "ch5",
+"pk": "ch5:2",
+"tr": "wipe"
+},
+{
+"t0": 346.086,
+"t1": 349.442,
 "scene": "kin",
 "p": {
 "l": [
@@ -1592,21 +1791,12 @@
 "v": "center"
 },
 "sec": "ch5",
-"tr": "wipe"
-},
-{
-"t0": 345.339,
-"t1": 348.488,
-"scene": "friction",
-"p": {
-"m": "easy",
-"icon": "laptop"
-},
-"sec": "ch5",
+"pk": "ch5:2",
+"sync": 346.086,
 "tr": "match"
 },
 {
-"t0": 348.488,
+"t0": 349.442,
 "t1": 351.637,
 "scene": "kin",
 "p": {
@@ -1618,6 +1808,8 @@
 "v": "stack"
 },
 "sec": "ch5",
+"pk": "ch5:2",
+"sync": 349.442,
 "tr": "cut"
 },
 {
@@ -1626,6 +1818,7 @@
 "scene": "supportCompete",
 "p": {},
 "sec": "ch5",
+"pk": "ch5:2",
 "tr": "whipY"
 },
 {
@@ -1638,11 +1831,12 @@
 "pick": 1
 },
 "sec": "ch5",
+"pk": "ch5:2",
 "tr": "wipe"
 },
 {
 "t0": 357.934,
-"t1": 361.67,
+"t1": 360.571,
 "scene": "envEx",
 "p": {
 "v": "book",
@@ -1650,11 +1844,13 @@
 "t": "Keep it visible"
 },
 "sec": "ch5",
+"pk": "ch5:3",
+"sync": 360.151,
 "tr": "cut"
 },
 {
-"t0": 361.67,
-"t1": 365.407,
+"t0": 360.571,
+"t1": 365.186,
 "scene": "friction",
 "p": {
 "m": "easy",
@@ -1662,11 +1858,13 @@
 "t": "Visible and accessible"
 },
 "sec": "ch5",
+"pk": "ch5:3",
+"sync": 360.571,
 "tr": "wipe"
 },
 {
-"t0": 365.407,
-"t1": 369.143,
+"t0": 365.186,
+"t1": 370.221,
 "scene": "envEx",
 "p": {
 "v": "clothes",
@@ -1674,10 +1872,12 @@
 "t": "Prepare your clothing"
 },
 "sec": "ch5",
+"pk": "ch5:3",
+"sync": 365.186,
 "tr": "zoom"
 },
 {
-"t0": 369.143,
+"t0": 370.221,
 "t1": 372.879,
 "scene": "envEx",
 "p": {
@@ -1686,6 +1886,8 @@
 "t": "Create physical distance"
 },
 "sec": "ch5",
+"pk": "ch5:3",
+"sync": 370.221,
 "tr": "match"
 },
 {
@@ -1696,6 +1898,7 @@
 "m": "prepared"
 },
 "sec": "ch5",
+"pk": "ch5:3",
 "tr": "flash"
 },
 {
@@ -1711,11 +1914,13 @@
 "v": "left"
 },
 "sec": "ch5",
+"pk": "ch5:4",
+"sync": 376.736,
 "tr": "whipX"
 },
 {
 "t0": 379.906,
-"t1": 383.196,
+"t1": 383.868,
 "scene": "compare",
 "p": {
 "a": [
@@ -1730,10 +1935,11 @@
 ]
 },
 "sec": "ch5",
+"pk": "ch5:4",
 "tr": "slide"
 },
 {
-"t0": 383.196,
+"t0": 383.868,
 "t1": 386.486,
 "scene": "friction",
 "p": {
@@ -1742,11 +1948,13 @@
 "t": "Easier to perform"
 },
 "sec": "ch5",
+"pk": "ch5:4",
+"sync": 383.868,
 "tr": "wipe"
 },
 {
 "t0": 386.486,
-"t1": 389.048,
+"t1": 387.864,
 "scene": "kin",
 "p": {
 "l": [
@@ -1756,10 +1964,12 @@
 "v": "center"
 },
 "sec": "ch5",
+"pk": "ch5:5",
+"sync": 387.864,
 "tr": "cut"
 },
 {
-"t0": 389.048,
+"t0": 387.864,
 "t1": 391.609,
 "scene": "friction",
 "p": {
@@ -1768,6 +1978,8 @@
 "t": "Make unwanted behaviours inconvenient"
 },
 "sec": "ch5",
+"pk": "ch5:5",
+"sync": 387.864,
 "tr": "flash"
 },
 {
@@ -1776,6 +1988,7 @@
 "scene": "notifOff",
 "p": {},
 "sec": "ch5",
+"pk": "ch5:5",
 "tr": "match"
 },
 {
@@ -1784,6 +1997,7 @@
 "scene": "notifOff",
 "p": {},
 "sec": "ch5",
+"pk": "ch5:5",
 "tr": "zoom"
 },
 {
@@ -1799,6 +2013,7 @@
 ]
 },
 "sec": "ch5",
+"pk": "ch5:5",
 "tr": "whipY"
 },
 {
@@ -1807,6 +2022,7 @@
 "scene": "supportCompete",
 "p": {},
 "sec": "ch5",
+"pk": "ch5:6",
 "tr": "cut"
 },
 {
@@ -1818,6 +2034,7 @@
 "t": "YOUR SURROUNDINGS ARE ALWAYS SUGGESTING SOMETHING"
 },
 "sec": "ch5",
+"pk": "ch5:6",
 "tr": "zoom"
 },
 {
@@ -1833,6 +2050,7 @@
 "v": "stack"
 },
 "sec": "ch5",
+"pk": "ch5:6",
 "tr": "iris"
 },
 {
@@ -1841,6 +2059,7 @@
 "scene": "supportCompete",
 "p": {},
 "sec": "ch5",
+"pk": "ch5:6",
 "tr": "wipe"
 },
 {
@@ -1855,20 +2074,23 @@
 "v": "center"
 },
 "sec": "ch6",
+"pk": "ch6:0",
+"sync": 409.214,
 "tr": "zoom"
 },
 {
 "t0": 413.503,
-"t1": 417.493,
+"t1": 415.088,
 "scene": "routine",
 "p": {
 "kind": "morning"
 },
 "sec": "ch6",
+"pk": "ch6:0",
 "tr": "wipe"
 },
 {
-"t0": 417.493,
+"t0": 415.088,
 "t1": 421.482,
 "scene": "hero",
 "p": {
@@ -1879,11 +2101,13 @@
 "bg": "card"
 },
 "sec": "ch6",
+"pk": "ch6:0",
+"sync": 415.088,
 "tr": "whipY"
 },
 {
 "t0": 421.482,
-"t1": 424.353,
+"t1": 424.119,
 "scene": "kin",
 "p": {
 "l": [
@@ -1894,21 +2118,13 @@
 "v": "left"
 },
 "sec": "ch6",
+"pk": "ch6:1",
+"sync": 422.86,
 "tr": "zoom"
 },
 {
-"t0": 424.353,
-"t1": 427.223,
-"scene": "rhythm",
-"p": {
-"m": "burn"
-},
-"sec": "ch6",
-"tr": "slide"
-},
-{
-"t0": 427.223,
-"t1": 430.094,
+"t0": 424.119,
+"t1": 424.819,
 "scene": "curve",
 "p": {
 "c": "crash",
@@ -1919,6 +2135,19 @@
 ]
 },
 "sec": "ch6",
+"pk": "ch6:1",
+"sync": 424.119,
+"tr": "slide"
+},
+{
+"t0": 424.819,
+"t1": 430.094,
+"scene": "rhythm",
+"p": {
+"m": "burn"
+},
+"sec": "ch6",
+"pk": "ch6:1",
 "tr": "flash"
 },
 {
@@ -1929,6 +2158,7 @@
 "kind": "overload"
 },
 "sec": "ch6",
+"pk": "ch6:2",
 "tr": "whipX"
 },
 {
@@ -1939,21 +2169,23 @@
 "kind": "overload"
 },
 "sec": "ch6",
+"pk": "ch6:2",
 "tr": "cut"
 },
 {
 "t0": 436.078,
-"t1": 439.07,
+"t1": 439.444,
 "scene": "time",
 "p": {
 "kind": "dial",
 "t": "Only so many hours in a day"
 },
 "sec": "ch6",
+"pk": "ch6:2",
 "tr": "whipX"
 },
 {
-"t0": 439.07,
+"t0": 439.444,
 "t1": 442.062,
 "scene": "kin",
 "p": {
@@ -1965,11 +2197,13 @@
 "v": "box"
 },
 "sec": "ch6",
+"pk": "ch6:2",
+"sync": 439.444,
 "tr": "match"
 },
 {
 "t0": 442.062,
-"t1": 445.948,
+"t1": 446.797,
 "scene": "friction",
 "p": {
 "m": "hard",
@@ -1977,10 +2211,12 @@
 "icon": "calendar"
 },
 "sec": "ch6",
+"pk": "ch6:3",
+"sync": 442.182,
 "tr": "wipe"
 },
 {
-"t0": 445.948,
+"t0": 446.797,
 "t1": 449.834,
 "scene": "curve",
 "p": {
@@ -1993,11 +2229,13 @@
 ]
 },
 "sec": "ch6",
+"pk": "ch6:3",
+"sync": 446.797,
 "tr": "match"
 },
 {
 "t0": 449.834,
-"t1": 452.721,
+"t1": 452.471,
 "scene": "kin",
 "p": {
 "l": [
@@ -2008,10 +2246,12 @@
 "v": "left"
 },
 "sec": "ch6",
+"pk": "ch6:4",
+"sync": 449.534,
 "tr": "iris"
 },
 {
-"t0": 452.721,
+"t0": 452.471,
 "t1": 455.609,
 "scene": "cards",
 "p": {
@@ -2035,20 +2275,23 @@
 ]
 },
 "sec": "ch6",
+"pk": "ch6:4",
+"sync": 452.471,
 "tr": "slide"
 },
 {
 "t0": 455.609,
-"t1": 458.496,
+"t1": 458.345,
 "scene": "time",
 "p": {
 "kind": "calendar"
 },
 "sec": "ch6",
+"pk": "ch6:4",
 "tr": "cut"
 },
 {
-"t0": 458.496,
+"t0": 458.345,
 "t1": 461.383,
 "scene": "hero",
 "p": {
@@ -2059,6 +2302,8 @@
 "bg": "olive"
 },
 "sec": "ch6",
+"pk": "ch6:4",
+"sync": 458.345,
 "tr": "match"
 },
 {
@@ -2069,6 +2314,7 @@
 "v": "morning"
 },
 "sec": "ch6",
+"pk": "ch6:5",
 "tr": "flash"
 },
 {
@@ -2079,6 +2325,7 @@
 "kind": "morning"
 },
 "sec": "ch6",
+"pk": "ch6:5",
 "tr": "slide"
 },
 {
@@ -2089,6 +2336,7 @@
 "kind": "morning"
 },
 "sec": "ch6",
+"pk": "ch6:5",
 "tr": "iris"
 },
 {
@@ -2099,6 +2347,7 @@
 "kind": "evening"
 },
 "sec": "ch6",
+"pk": "ch6:6",
 "tr": "cut"
 },
 {
@@ -2109,6 +2358,7 @@
 "kind": "evening"
 },
 "sec": "ch6",
+"pk": "ch6:6",
 "tr": "whipY"
 },
 {
@@ -2124,6 +2374,8 @@
 "v": "center"
 },
 "sec": "ch6",
+"pk": "ch6:7",
+"sync": 479.145,
 "tr": "slide"
 },
 {
@@ -2143,6 +2395,7 @@
 ]
 },
 "sec": "ch6",
+"pk": "ch6:7",
 "tr": "whipY"
 },
 {
@@ -2167,6 +2420,7 @@
 ]
 },
 "sec": "ch6",
+"pk": "ch6:7",
 "tr": "flash"
 },
 {
@@ -2175,6 +2429,7 @@
 "scene": "tracker",
 "p": {},
 "sec": "ch6",
+"pk": "ch6:7",
 "tr": "zoom"
 },
 {
@@ -2189,6 +2444,8 @@
 "v": "center"
 },
 "sec": "ch7",
+"pk": "ch7:0",
+"sync": 493.982,
 "tr": "whipX"
 },
 {
@@ -2197,6 +2454,7 @@
 "scene": "resistance",
 "p": {},
 "sec": "ch7",
+"pk": "ch7:0",
 "tr": "cut"
 },
 {
@@ -2205,6 +2463,7 @@
 "scene": "resistance",
 "p": {},
 "sec": "ch7",
+"pk": "ch7:0",
 "tr": "match"
 },
 {
@@ -2215,6 +2474,7 @@
 "kind": "storm"
 },
 "sec": "ch7",
+"pk": "ch7:0",
 "tr": "cut"
 },
 {
@@ -2229,6 +2489,8 @@
 "v": "left"
 },
 "sec": "ch7",
+"pk": "ch7:1",
+"sync": 503.852,
 "tr": "slide"
 },
 {
@@ -2248,6 +2510,7 @@
 ]
 },
 "sec": "ch7",
+"pk": "ch7:1",
 "tr": "whipX"
 },
 {
@@ -2260,6 +2523,7 @@
 "pick": 1
 },
 "sec": "ch7",
+"pk": "ch7:1",
 "tr": "iris"
 },
 {
@@ -2270,6 +2534,7 @@
 "v": "unseen"
 },
 "sec": "ch7",
+"pk": "ch7:1",
 "tr": "match"
 },
 {
@@ -2285,6 +2550,8 @@
 "v": "box"
 },
 "sec": "ch7",
+"pk": "ch7:2",
+"sync": 517.918,
 "tr": "wipe"
 },
 {
@@ -2293,6 +2560,7 @@
 "scene": "judge",
 "p": {},
 "sec": "ch7",
+"pk": "ch7:2",
 "tr": "cut"
 },
 {
@@ -2301,6 +2569,7 @@
 "scene": "judge",
 "p": {},
 "sec": "ch7",
+"pk": "ch7:2",
 "tr": "zoom"
 },
 {
@@ -2309,6 +2578,7 @@
 "scene": "rhythm",
 "p": {},
 "sec": "ch7",
+"pk": "ch7:3",
 "tr": "match"
 },
 {
@@ -2319,18 +2589,20 @@
 "m": "burn"
 },
 "sec": "ch7",
+"pk": "ch7:3",
 "tr": "whipY"
 },
 {
 "t0": 534.282,
-"t1": 536.959,
+"t1": 536.599,
 "scene": "rhythm",
 "p": {},
 "sec": "ch7",
+"pk": "ch7:3",
 "tr": "cut"
 },
 {
-"t0": 536.959,
+"t0": 536.599,
 "t1": 539.637,
 "scene": "kin",
 "p": {
@@ -2342,20 +2614,23 @@
 "v": "stack"
 },
 "sec": "ch7",
+"pk": "ch7:3",
+"sync": 536.599,
 "tr": "slide"
 },
 {
 "t0": 539.637,
-"t1": 542.734,
+"t1": 540.596,
 "scene": "streak",
 "p": {
 "m": "abandon"
 },
 "sec": "ch7",
+"pk": "ch7:4",
 "tr": "cut"
 },
 {
-"t0": 542.734,
+"t0": 540.596,
 "t1": 545.831,
 "scene": "kin",
 "p": {
@@ -2367,20 +2642,23 @@
 "v": "left"
 },
 "sec": "ch7",
+"pk": "ch7:4",
+"sync": 540.596,
 "tr": "zoom"
 },
 {
 "t0": 545.831,
-"t1": 548.928,
+"t1": 547.729,
 "scene": "streak",
 "p": {
 "m": "return"
 },
 "sec": "ch7",
+"pk": "ch7:4",
 "tr": "cut"
 },
 {
-"t0": 548.928,
+"t0": 547.729,
 "t1": 552.025,
 "scene": "dots",
 "p": {
@@ -2388,6 +2666,8 @@
 "t": "RETURN AT THE NEXT OPPORTUNITY"
 },
 "sec": "ch7",
+"pk": "ch7:4",
+"sync": 547.729,
 "tr": "match"
 },
 {
@@ -2402,6 +2682,8 @@
 "bg": "card"
 },
 "sec": "ch7",
+"pk": "ch7:5",
+"sync": 551.725,
 "tr": "flash"
 },
 {
@@ -2410,6 +2692,7 @@
 "scene": "recover",
 "p": {},
 "sec": "ch7",
+"pk": "ch7:5",
 "tr": "whipX"
 },
 {
@@ -2418,25 +2701,11 @@
 "scene": "recover",
 "p": {},
 "sec": "ch7",
+"pk": "ch7:5",
 "tr": "cut"
 },
 {
 "t0": 561.475,
-"t1": 564.764,
-"scene": "kin",
-"p": {
-"l": [
-"THINGS WILL",
-"GO WRONG"
-],
-"acc": "WRONG",
-"v": "center"
-},
-"sec": "ch7",
-"tr": "whipX"
-},
-{
-"t0": 564.764,
 "t1": 568.054,
 "scene": "curve",
 "p": {
@@ -2448,21 +2717,23 @@
 ]
 },
 "sec": "ch7",
-"tr": "cut"
+"pk": "ch7:6",
+"tr": "whipX"
 },
 {
 "t0": 568.054,
-"t1": 571.343,
+"t1": 569.567,
 "scene": "streak",
 "p": {
 "m": "return"
 },
 "sec": "ch7",
-"tr": "wipe"
+"pk": "ch7:6",
+"tr": "cut"
 },
 {
-"t0": 571.343,
-"t1": 574.633,
+"t0": 569.567,
+"t1": 571.245,
 "scene": "kin",
 "p": {
 "l": [
@@ -2473,6 +2744,25 @@
 "v": "stack"
 },
 "sec": "ch7",
+"pk": "ch7:6",
+"sync": 569.567,
+"tr": "wipe"
+},
+{
+"t0": 571.245,
+"t1": 574.633,
+"scene": "kin",
+"p": {
+"l": [
+"THINGS WILL",
+"GO WRONG"
+],
+"acc": "WRONG",
+"v": "center"
+},
+"sec": "ch7",
+"pk": "ch7:6",
+"sync": 571.245,
 "tr": "zoom"
 },
 {
@@ -2481,6 +2771,7 @@
 "scene": "seasons",
 "p": {},
 "sec": "ch8",
+"pk": "ch8:0",
 "tr": "whipX"
 },
 {
@@ -2492,6 +2783,7 @@
 "y1": 2031
 },
 "sec": "ch8",
+"pk": "ch8:0",
 "tr": "cut"
 },
 {
@@ -2505,20 +2797,23 @@
 "s": "a skill, practised regularly"
 },
 "sec": "ch8",
+"pk": "ch8:1",
+"sync": 582.105,
 "tr": "iris"
 },
 {
 "t0": 583.597,
-"t1": 586.887,
+"t1": 587.559,
 "scene": "practice",
 "p": {
 "h": "Experience accumulates"
 },
 "sec": "ch8",
+"pk": "ch8:1",
 "tr": "whipX"
 },
 {
-"t0": 586.887,
+"t0": 587.559,
 "t1": 590.178,
 "scene": "lives",
 "p": {
@@ -2528,6 +2823,8 @@
 "s": "reading, consistently"
 },
 "sec": "ch8",
+"pk": "ch8:1",
+"sync": 587.559,
 "tr": "wipe"
 },
 {
@@ -2541,18 +2838,21 @@
 "s": "exercise, regularly"
 },
 "sec": "ch8",
+"pk": "ch8:2",
+"sync": 592.395,
 "tr": "cut"
 },
 {
 "t0": 594.027,
-"t1": 597.877,
+"t1": 599.109,
 "scene": "stairs",
 "p": {},
 "sec": "ch8",
+"pk": "ch8:2",
 "tr": "iris"
 },
 {
-"t0": 597.877,
+"t0": 599.109,
 "t1": 601.726,
 "scene": "lives",
 "p": {
@@ -2562,27 +2862,13 @@
 "s": "planned work, protected focus"
 },
 "sec": "ch8",
+"pk": "ch8:2",
+"sync": 599.109,
 "tr": "wipe"
 },
 {
 "t0": 601.726,
-"t1": 604.623,
-"scene": "factors",
-"p": {},
-"sec": "ch8",
-"tr": "match"
-},
-{
-"t0": 604.623,
-"t1": 607.52,
-"scene": "factors",
-"p": {},
-"sec": "ch8",
-"tr": "iris"
-},
-{
-"t0": 607.52,
-"t1": 610.418,
+"t1": 602.426,
 "scene": "kin",
 "p": {
 "l": [
@@ -2592,11 +2878,31 @@
 "v": "left"
 },
 "sec": "ch8",
+"pk": "ch8:3",
+"sync": 601.426,
+"tr": "match"
+},
+{
+"t0": 602.426,
+"t1": 604.623,
+"scene": "factors",
+"p": {},
+"sec": "ch8",
+"pk": "ch8:3",
+"tr": "iris"
+},
+{
+"t0": 604.623,
+"t1": 612.755,
+"scene": "factors",
+"p": {},
+"sec": "ch8",
+"pk": "ch8:3",
 "tr": "whipX"
 },
 {
-"t0": 610.418,
-"t1": 613.315,
+"t0": 612.755,
+"t1": 613.455,
 "scene": "bars",
 "p": {
 "h": "More opportunities for improvement",
@@ -2620,16 +2926,19 @@
 "note": "ILLUSTRATIVE"
 },
 "sec": "ch8",
+"pk": "ch8:3",
+"sync": 612.755,
 "tr": "cut"
 },
 {
-"t0": 613.315,
+"t0": 613.455,
 "t1": 616.212,
 "scene": "practice",
 "p": {
 "h": "More attempts, more chances"
 },
 "sec": "ch8",
+"pk": "ch8:3",
 "tr": "iris"
 },
 {
@@ -2638,6 +2947,7 @@
 "scene": "contribution",
 "p": {},
 "sec": "ch8",
+"pk": "ch8:4",
 "tr": "zoom"
 },
 {
@@ -2646,6 +2956,7 @@
 "scene": "contribution",
 "p": {},
 "sec": "ch8",
+"pk": "ch8:4",
 "tr": "match"
 },
 {
@@ -2656,6 +2967,7 @@
 "m": "day"
 },
 "sec": "ch8",
+"pk": "ch8:4",
 "tr": "wipe"
 },
 {
@@ -2664,6 +2976,7 @@
 "scene": "direction",
 "p": {},
 "sec": "ch8",
+"pk": "ch8:4",
 "tr": "cut"
 },
 {
@@ -2672,6 +2985,7 @@
 "scene": "direction",
 "p": {},
 "sec": "ch8",
+"pk": "ch8:4",
 "tr": "slide"
 },
 {
@@ -2687,6 +3001,8 @@
 "v": "center"
 },
 "sec": "ch8",
+"pk": "ch8:5",
+"sync": 630.817,
 "tr": "cut"
 },
 {
@@ -2697,6 +3013,7 @@
 "m": "build"
 },
 "sec": "ch8",
+"pk": "ch8:5",
 "tr": "flash"
 },
 {
@@ -2707,6 +3024,7 @@
 "m": "year"
 },
 "sec": "ch8",
+"pk": "ch8:5",
 "tr": "cut"
 },
 {
@@ -2722,6 +3040,7 @@
 ]
 },
 "sec": "ch8",
+"pk": "ch8:5",
 "tr": "whipY"
 },
 {
@@ -2732,6 +3051,7 @@
 "m": "decade"
 },
 "sec": "ch8",
+"pk": "ch8:5",
 "tr": "iris"
 },
 {
@@ -2743,6 +3063,7 @@
 "v": 1
 },
 "sec": "ch8",
+"pk": "ch8:5",
 "tr": "wipe"
 },
 {
@@ -2758,20 +3079,23 @@
 "v": "center"
 },
 "sec": "ch9",
+"pk": "ch9:0",
+"sync": 646.912,
 "tr": "zoom"
 },
 {
 "t0": 651.201,
-"t1": 655.191,
+"t1": 655.723,
 "scene": "archi",
 "p": {
 "m": "done"
 },
 "sec": "ch9",
+"pk": "ch9:0",
 "tr": "cut"
 },
 {
-"t0": 655.191,
+"t0": 655.723,
 "t1": 659.18,
 "scene": "kin",
 "p": {
@@ -2783,21 +3107,24 @@
 "v": "left"
 },
 "sec": "ch9",
+"pk": "ch9:0",
+"sync": 655.723,
 "tr": "whipY"
 },
 {
 "t0": 659.18,
-"t1": 662.832,
+"t1": 662.656,
 "scene": "evidence",
 "p": {
 "a": "Followed through",
 "l": "I CAN ACT CONSISTENTLY"
 },
 "sec": "ch9",
+"pk": "ch9:1",
 "tr": "zoom"
 },
 {
-"t0": 662.832,
+"t0": 662.656,
 "t1": 666.485,
 "scene": "lives",
 "p": {
@@ -2807,6 +3134,8 @@
 "s": ""
 },
 "sec": "ch9",
+"pk": "ch9:1",
+"sync": 662.656,
 "tr": "iris"
 },
 {
@@ -2818,6 +3147,7 @@
 "l": "I CAN IMPROVE"
 },
 "sec": "ch9",
+"pk": "ch9:1",
 "tr": "cut"
 },
 {
@@ -2828,6 +3158,7 @@
 "m": "return"
 },
 "sec": "ch9",
+"pk": "ch9:1",
 "tr": "zoom"
 },
 {
@@ -2839,20 +3170,22 @@
 "l": "I AM RESILIENT"
 },
 "sec": "ch9",
+"pk": "ch9:1",
 "tr": "wipe"
 },
 {
 "t0": 677.442,
-"t1": 680.434,
+"t1": 679.659,
 "scene": "brain",
 "p": {
 "v": "rewire"
 },
 "sec": "ch9",
+"pk": "ch9:2",
 "tr": "whipX"
 },
 {
-"t0": 680.434,
+"t0": 679.659,
 "t1": 683.426,
 "scene": "kin",
 "p": {
@@ -2863,6 +3196,8 @@
 "v": "center"
 },
 "sec": "ch9",
+"pk": "ch9:2",
+"sync": 679.659,
 "tr": "iris"
 },
 {
@@ -2882,6 +3217,7 @@
 ]
 },
 "sec": "ch9",
+"pk": "ch9:2",
 "tr": "cut"
 },
 {
@@ -2893,6 +3229,7 @@
 "l": "EXPERIENCES OF DISCIPLINE"
 },
 "sec": "ch9",
+"pk": "ch9:2",
 "tr": "iris"
 },
 {
@@ -2903,6 +3240,7 @@
 "kind": "morning"
 },
 "sec": "ch9",
+"pk": "ch9:3",
 "tr": "wipe"
 },
 {
@@ -2915,21 +3253,23 @@
 "pick": 1
 },
 "sec": "ch9",
+"pk": "ch9:3",
 "tr": "match"
 },
 {
 "t0": 696.443,
-"t1": 699.96,
+"t1": 699.6,
 "scene": "land",
 "p": {
 "kind": "path",
 "v": 1
 },
 "sec": "ch9",
+"pk": "ch9:3",
 "tr": "whipY"
 },
 {
-"t0": 699.96,
+"t0": 699.6,
 "t1": 703.477,
 "scene": "kin",
 "p": {
@@ -2941,11 +3281,13 @@
 "v": "stack"
 },
 "sec": "ch9",
+"pk": "ch9:3",
+"sync": 699.6,
 "tr": "iris"
 },
 {
 "t0": 703.477,
-"t1": 707.187,
+"t1": 705.694,
 "scene": "kin",
 "p": {
 "l": [
@@ -2955,10 +3297,12 @@
 "v": "left"
 },
 "sec": "ch9",
+"pk": "ch9:4",
+"sync": 703.177,
 "tr": "slide"
 },
 {
-"t0": 707.187,
+"t0": 705.694,
 "t1": 710.896,
 "scene": "cards",
 "p": {
@@ -2982,6 +3326,8 @@
 ]
 },
 "sec": "ch9",
+"pk": "ch9:4",
+"sync": 705.694,
 "tr": "zoom"
 },
 {
@@ -2992,20 +3338,22 @@
 "kind": "evening"
 },
 "sec": "ch9",
+"pk": "ch9:4",
 "tr": "match"
 },
 {
 "t0": 714.606,
-"t1": 717.178,
+"t1": 715.306,
 "scene": "workspace",
 "p": {
 "m": "prepared"
 },
 "sec": "ch9",
+"pk": "ch9:5",
 "tr": "flash"
 },
 {
-"t0": 717.178,
+"t0": 715.306,
 "t1": 719.751,
 "scene": "hero",
 "p": {
@@ -3016,6 +3364,8 @@
 "bg": "olive"
 },
 "sec": "ch9",
+"pk": "ch9:5",
+"sync": 715.145,
 "tr": "whipY"
 },
 {
@@ -3024,6 +3374,7 @@
 "scene": "tracker",
 "p": {},
 "sec": "ch9",
+"pk": "ch9:5",
 "tr": "zoom"
 },
 {
@@ -3034,11 +3385,12 @@
 "m": "return"
 },
 "sec": "ch9",
+"pk": "ch9:5",
 "tr": "whipX"
 },
 {
 "t0": 724.896,
-"t1": 728.782,
+"t1": 728.792,
 "scene": "kin",
 "p": {
 "l": [
@@ -3049,16 +3401,20 @@
 "v": "center"
 },
 "sec": "ch9",
+"pk": "ch9:6",
+"sync": 725.435,
 "tr": "flash"
 },
 {
-"t0": 728.782,
+"t0": 728.792,
 "t1": 732.668,
 "scene": "dots",
 "p": {
 "t": "ORDINARY DECISIONS \u00b7 REPEATED WITH INTENTION"
 },
 "sec": "ch9",
+"pk": "ch9:6",
+"sync": 728.792,
 "tr": "iris"
 },
 {
@@ -3069,6 +3425,7 @@
 "v": "morning"
 },
 "sec": "ch9",
+"pk": "ch9:7",
 "tr": "whipX"
 },
 {
@@ -3079,6 +3436,7 @@
 "kind": "morning"
 },
 "sec": "ch9",
+"pk": "ch9:7",
 "tr": "wipe"
 },
 {
@@ -3089,6 +3447,7 @@
 "m": "build"
 },
 "sec": "ch9",
+"pk": "ch9:7",
 "tr": "iris"
 },
 {
@@ -3099,6 +3458,7 @@
 "m": "done"
 },
 "sec": "ch9",
+"pk": "ch9:7",
 "tr": "whipY"
 },
 {
@@ -3110,18 +3470,20 @@
 "v": 2
 },
 "sec": "ch9",
+"pk": "ch9:8",
 "tr": "iris"
 },
 {
 "t0": 746.388,
-"t1": 750.237,
+"t1": 750.21,
 "scene": "stairs",
 "p": {},
 "sec": "ch9",
+"pk": "ch9:8",
 "tr": "wipe"
 },
 {
-"t0": 750.237,
+"t0": 750.21,
 "t1": 754.087,
 "scene": "kin",
 "p": {
@@ -3133,6 +3495,8 @@
 "v": "stack"
 },
 "sec": "ch9",
+"pk": "ch9:8",
+"sync": 750.21,
 "tr": "slide"
 },
 {
@@ -3148,6 +3512,8 @@
 "v": "left"
 },
 "sec": "ch9",
+"pk": "ch9:9",
+"sync": 755.046,
 "tr": "flash"
 },
 {
@@ -3159,6 +3525,7 @@
 "v": 1
 },
 "sec": "ch9",
+"pk": "ch9:9",
 "tr": "iris"
 },
 {
@@ -3167,6 +3534,7 @@
 "scene": "finale",
 "p": {},
 "sec": "ch9",
+"pk": "ch9:9",
 "tr": "flash"
 },
 {
@@ -3175,6 +3543,7 @@
 "scene": "tracker",
 "p": {},
 "sec": "cta",
+"pk": "cta:0",
 "tr": "zoom"
 },
 {
@@ -3183,6 +3552,7 @@
 "scene": "stairs",
 "p": {},
 "sec": "cta",
+"pk": "cta:0",
 "tr": "flash"
 },
 {
@@ -3191,6 +3561,7 @@
 "scene": "cta",
 "p": {},
 "sec": "cta",
+"pk": "cta:0",
 "tr": "flash"
 }
 ],

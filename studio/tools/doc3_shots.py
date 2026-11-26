@@ -1,5 +1,5 @@
 """Shot list for THE ARCHITECTURE OF SUCCESS — every paragraph of docs/daily-habits/script.json mapped to visuals.
-Builds src/doc3/timeline.json (paragraph timing at an energetic documentary pace + shots spread evenly across each paragraph).
+Builds src/doc3/timeline.json (paragraph timing at a constant documentary pace; each on-screen text shot is pinned to the moment its words are spoken).
 usage: python3 tools/doc3_shots.py
 """
 import json
@@ -114,7 +114,7 @@ def build():
                 b = t + dur + 1.4
             step = (b - a) / n
             for k_, (scene, prm) in enumerate(spec):
-                shots.append({'t0': round(a + k_ * step, 3), 't1': round(a + (k_ + 1) * step, 3), 'scene': scene, 'p': prm, 'sec': s['id']})
+                shots.append({'t0': round(a + k_ * step, 3), 't1': round(a + (k_ + 1) * step, 3), 'scene': scene, 'p': prm, 'sec': s['id'], 'pk': key})
             t = b
     # title card: replaces the time added after the cold open
     p0 = paras[0]
@@ -128,6 +128,52 @@ def build():
         shots[i]['t1'] = round(a + (k_ + 1) * step, 3)
     nxt = shots[seg[-1] + 1]['t0']
     shots.insert(seg[-1] + 1, {'t0': round(ttl0, 3), 't1': round(nxt, 3), 'scene': 'title', 'p': {}, 'sec': 'ch1'})
+
+    # ---- sync pass: pin every on-screen text shot to the moment its words are spoken (constant WPM within each paragraph)
+    import re
+    norm = lambda x: re.sub(r"[^a-z0-9' ]", ' ', x.lower().replace('’', "'")).split()
+    def lab(sh):
+        p_ = sh['p']; out = []
+        for k_ in ('t', 'h'):
+            if isinstance(p_.get(k_), str): out.append(p_[k_])
+        if isinstance(p_.get('l'), list): out.append(' '.join(p_['l']))
+        return ' '.join(out)
+    for pr in paras:
+        idx = [i for i, sh in enumerate(shots) if sh.get('pk') == pr['key']]
+        if len(idx) < 2:
+            continue
+        A, B = shots[idx[0]]['t0'], shots[idx[-1]]['t1']
+        pw = norm(pr['text'])
+        keyed = []
+        for j, i in enumerate(idx):
+            sh = shots[i]
+            want = [w for w in norm(lab(sh)) if len(w) > 2]
+            tkey = sh['t0']
+            if want:
+                best, bpos = 0, None
+                for pos in range(len(pw)):
+                    win = pw[pos:pos + len(want) + 3]
+                    hits = sum(1 for w in want if w in win)
+                    if hits > best:
+                        best, bpos = hits, pos
+                if bpos is not None and best >= max(1, (len(want) + 1) // 2):
+                    tkey = pr['t0'] + bpos * 60 / WPM - 0.3
+                    sh['sync'] = round(tkey, 3)
+            keyed.append((tkey, j, sh))
+        keyed.sort(key=lambda z: (z[0], z[1]))
+        n = len(keyed)
+        MIN = 0.7
+        starts = []
+        for r, (tk, j, sh) in enumerate(keyed):
+            lo = A if r == 0 else starts[-1] + MIN
+            hi = B - MIN * (n - r)
+            starts.append(min(max(tk if r else A, lo), hi))
+        block = [z[2] for z in keyed]
+        for r, sh in enumerate(block):
+            sh['t0'] = round(starts[r], 3)
+            sh['t1'] = round(starts[r + 1] if r + 1 < n else B, 3)
+        for r, i in enumerate(sorted(idx)):
+            shots[i] = block[r]
     dur = shots[-1]['t1']
     TR = ['whipX', 'iris', 'zoom', 'whipY', 'wipe', 'flash', 'slide', 'cut', 'cut', 'match']
     prev = None
