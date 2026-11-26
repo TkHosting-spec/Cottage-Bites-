@@ -7,16 +7,16 @@
 "label": "section ch1"
 },
 {
-"t": 2.596,
+"t": 3.737,
 "label": "iris \u2192 moments"
 },
 {
-"t": 4.512,
+"t": 4.995,
 "label": "zoom \u2192 moments"
 },
 {
-"t": 6.429,
-"label": "whipY \u2192 kin"
+"t": 6.254,
+"label": "whipY \u2192 moments"
 },
 {
 "t": 8.465,
@@ -39,11 +39,11 @@
 "label": "iris \u2192 archi"
 },
 {
-"t": 21.335,
+"t": 22.162,
 "label": "flash \u2192 kin"
 },
 {
-"t": 23.897,
+"t": 23.001,
 "label": "match \u2192 dots"
 },
 {
@@ -71,15 +71,15 @@
 "label": "zoom \u2192 kin"
 },
 {
-"t": 41.287,
+"t": 39.684,
 "label": "slide \u2192 small"
 },
 {
-"t": 44.388,
+"t": 44.42,
 "label": "match \u2192 small"
 },
 {
-"t": 47.369,
+"t": 48.196,
 "label": "cut \u2192 small"
 },
 {
@@ -95,12 +95,12 @@
 "label": "whipX \u2192 row"
 },
 {
-"t": 57.761,
-"label": "zoom \u2192 land"
+"t": 56.688,
+"label": "zoom \u2192 kin"
 },
 {
-"t": 60.155,
-"label": "flash \u2192 kin"
+"t": 57.881,
+"label": "flash \u2192 land"
 },
 {
 "t": 62.31,
@@ -119,7 +119,7 @@
 "label": "flash \u2192 stairs"
 },
 {
-"t": 73.672,
+"t": 72.852,
 "label": "slide \u2192 kin"
 },
 {
@@ -131,15 +131,15 @@
 "label": "section ch2"
 },
 {
-"t": 79.677,
+"t": 81.514,
 "label": "flash \u2192 kin"
 },
 {
-"t": 82.154,
+"t": 82.214,
 "label": "cut \u2192 groove"
 },
 {
-"t": 84.512,
+"t": 83.912,
 "label": "iris \u2192 row"
 },
 {
@@ -151,7 +151,7 @@
 "label": "flash \u2192 phoneCue"
 },
 {
-"t": 92.161,
+"t": 90.167,
 "label": "whipX \u2192 phoneCue"
 },
 {
@@ -167,7 +167,7 @@
 "label": "whipY \u2192 loop"
 },
 {
-"t": 102.937,
+"t": 102.174,
 "label": "wipe \u2192 kin"
 },
 {
@@ -179,7 +179,7 @@
 "label": "whipX \u2192 fork"
 },
 {
-"t": 111.771,
+"t": 111.745,
 "label": "flash \u2192 kin"
 },
 {
@@ -207,19 +207,19 @@
 "label": "wipe \u2192 phoneCue"
 },
 {
-"t": 130.906,
-"label": "match \u2192 phoneCue"
+"t": 133.383,
+"label": "match \u2192 loop"
 },
 {
-"t": 133.263,
-"label": "whipY \u2192 loop"
+"t": 134.302,
+"label": "whipY \u2192 phoneCue"
 },
 {
 "t": 135.741,
 "label": "slide \u2192 groove"
 },
 {
-"t": 138.219,
+"t": 138.078,
 "label": "zoom \u2192 kin"
 },
 {
@@ -239,11 +239,11 @@
 "label": "zoom \u2192 journal"
 },
 {
-"t": 154.96,
+"t": 154.462,
 "label": "wipe \u2192 kin"
 },
 {
-"t": 157.676,
+"t": 157.4,
 "label": "zoom \u2192 steps"
 },
 {
@@ -256,7 +256,7 @@
 },
 {
 "t": 165.822,
-"label": "zoom \u2192 kin"
+"label": "zoom \u2192 hero"
 },
 {
 "t": 165.942,
@@ -267,19 +267,19 @@
 "label": "match \u2192 wave"
 },
 {
-"t": 171.004,
-"label": "whipY \u2192 hero"
+"t": 170.977,
+"label": "whipY \u2192 kin"
 },
 {
 "t": 173.714,
 "label": "cut \u2192 lives"
 },
 {
-"t": 176.779,
+"t": 178.029,
 "label": "flash \u2192 lives"
 },
 {
-"t": 179.844,
+"t": 181.386,
 "label": "match \u2192 lives"
 },
 {
@@ -287,7 +287,7 @@
 "label": "cut \u2192 curve"
 },
 {
-"t": 185.854,
+"t": 183.784,
 "label": "whipY \u2192 kin"
 },
 {
@@ -299,7 +299,7 @@
 "label": "cut \u2192 wave"
 },
 {
-"t": 195.34,
+"t": 195.872,
 "label": "flash \u2192 kin"
 },
 {
@@ -323,7 +323,7 @@
 "label": "wipe \u2192 wave"
 },
 {
-"t": 207.609,
+"t": 206.881,
 "label": "slide \u2192 kin"
 },
 {
@@ -335,7 +335,7 @@
 "label": "whipY \u2192 wave"
 },
 {
-"t": 216.023,
+"t": 216.033,
 "label": "flash \u2192 hero"
 },
 {
@@ -347,11 +347,11 @@
 "label": "cut \u2192 hero"
 },
 {
-"t": 224.281,
+"t": 222.587,
 "label": "iris \u2192 hero"
 },
 {
-"t": 226.794,
+"t": 225.483,
 "label": "flash \u2192 envEx"
 },
 {
@@ -371,12 +371,12 @@
 "label": "whipY \u2192 wave"
 },
 {
-"t": 238.546,
-"label": "whipX \u2192 archi"
+"t": 236.9,
+"label": "whipX \u2192 kin"
 },
 {
-"t": 240.891,
-"label": "wipe \u2192 kin"
+"t": 238.546,
+"label": "wipe \u2192 archi"
 },
 {
 "t": 243.236,
@@ -387,19 +387,19 @@
 "label": "section ch4"
 },
 {
-"t": 245.918,
-"label": "cut \u2192 curve"
+"t": 248.479,
+"label": "cut \u2192 compare"
 },
 {
-"t": 248.359,
-"label": "zoom \u2192 compare"
+"t": 249.23,
+"label": "zoom \u2192 curve"
 },
 {
-"t": 251.041,
+"t": 253.546,
 "label": "flash \u2192 practice"
 },
 {
-"t": 253.602,
+"t": 254.246,
 "label": "match \u2192 snowball"
 },
 {
@@ -407,7 +407,7 @@
 "label": "cut \u2192 lives"
 },
 {
-"t": 259.036,
+"t": 260.779,
 "label": "whipY \u2192 practice"
 },
 {
@@ -415,7 +415,7 @@
 "label": "match \u2192 steps"
 },
 {
-"t": 265.02,
+"t": 265.394,
 "label": "iris \u2192 lives"
 },
 {
@@ -435,7 +435,7 @@
 "label": "slide \u2192 chain"
 },
 {
-"t": 278.202,
+"t": 277.163,
 "label": "whipY \u2192 practice"
 },
 {
@@ -451,28 +451,28 @@
 "label": "match \u2192 dots"
 },
 {
-"t": 288.702,
-"label": "wipe \u2192 hero"
+"t": 288.292,
+"label": "wipe \u2192 dots"
 },
 {
-"t": 291.814,
-"label": "cut \u2192 dots"
+"t": 290.51,
+"label": "cut \u2192 hero"
 },
 {
 "t": 294.806,
 "label": "match \u2192 kin"
 },
 {
-"t": 297.573,
-"label": "iris \u2192 dots"
+"t": 295.386,
+"label": "iris \u2192 small"
 },
 {
-"t": 300.58,
+"t": 296.206,
 "label": "match \u2192 small"
 },
 {
-"t": 303.347,
-"label": "whipX \u2192 small"
+"t": 297.573,
+"label": "whipX \u2192 dots"
 },
 {
 "t": 306.235,
@@ -483,7 +483,7 @@
 "label": "whipY \u2192 streak"
 },
 {
-"t": 311.498,
+"t": 312.229,
 "label": "iris \u2192 kin"
 },
 {
@@ -491,32 +491,32 @@
 "label": "zoom \u2192 chain"
 },
 {
-"t": 316.761,
+"t": 316.005,
 "label": "slide \u2192 practice"
 },
 {
 "t": 319.392,
-"label": "zoom \u2192 workspace"
+"label": "zoom \u2192 kin"
 },
 {
 "t": 319.512,
 "label": "section ch5"
 },
 {
+"t": 320.092,
+"label": "whipX \u2192 workspace"
+},
+{
 "t": 321.786,
-"label": "whipX \u2192 notifOff"
+"label": "zoom \u2192 notifOff"
 },
 {
-"t": 324.179,
-"label": "zoom \u2192 workspace"
+"t": 324.299,
+"label": "flash \u2192 workspace"
 },
 {
-"t": 326.693,
-"label": "flash \u2192 friction"
-},
-{
-"t": 328.967,
-"label": "whipY \u2192 kin"
+"t": 327.903,
+"label": "whipY \u2192 friction"
 },
 {
 "t": 331.36,
@@ -531,19 +531,19 @@
 "label": "cut \u2192 workspace"
 },
 {
-"t": 339.392,
+"t": 337.773,
 "label": "iris \u2192 hero"
 },
 {
 "t": 342.07,
-"label": "wipe \u2192 kin"
+"label": "wipe \u2192 friction"
 },
 {
-"t": 345.339,
-"label": "match \u2192 friction"
+"t": 346.086,
+"label": "match \u2192 kin"
 },
 {
-"t": 348.488,
+"t": 349.442,
 "label": "cut \u2192 kin"
 },
 {
@@ -559,15 +559,15 @@
 "label": "cut \u2192 envEx"
 },
 {
-"t": 361.55,
+"t": 360.451,
 "label": "wipe \u2192 friction"
 },
 {
-"t": 365.287,
+"t": 365.066,
 "label": "zoom \u2192 envEx"
 },
 {
-"t": 369.143,
+"t": 370.221,
 "label": "match \u2192 envEx"
 },
 {
@@ -583,7 +583,7 @@
 "label": "slide \u2192 compare"
 },
 {
-"t": 383.076,
+"t": 383.748,
 "label": "wipe \u2192 friction"
 },
 {
@@ -591,7 +591,7 @@
 "label": "cut \u2192 kin"
 },
 {
-"t": 389.048,
+"t": 387.864,
 "label": "flash \u2192 friction"
 },
 {
@@ -635,7 +635,7 @@
 "label": "wipe \u2192 routine"
 },
 {
-"t": 417.373,
+"t": 414.968,
 "label": "whipY \u2192 hero"
 },
 {
@@ -643,12 +643,12 @@
 "label": "zoom \u2192 kin"
 },
 {
-"t": 424.233,
-"label": "slide \u2192 rhythm"
+"t": 423.999,
+"label": "slide \u2192 curve"
 },
 {
-"t": 427.223,
-"label": "flash \u2192 curve"
+"t": 424.819,
+"label": "flash \u2192 rhythm"
 },
 {
 "t": 429.974,
@@ -663,7 +663,7 @@
 "label": "whipX \u2192 time"
 },
 {
-"t": 439.07,
+"t": 439.444,
 "label": "match \u2192 kin"
 },
 {
@@ -671,7 +671,7 @@
 "label": "wipe \u2192 friction"
 },
 {
-"t": 445.948,
+"t": 446.797,
 "label": "match \u2192 curve"
 },
 {
@@ -679,7 +679,7 @@
 "label": "iris \u2192 kin"
 },
 {
-"t": 452.601,
+"t": 452.351,
 "label": "slide \u2192 cards"
 },
 {
@@ -687,7 +687,7 @@
 "label": "cut \u2192 time"
 },
 {
-"t": 458.496,
+"t": 458.345,
 "label": "match \u2192 hero"
 },
 {
@@ -791,7 +791,7 @@
 "label": "cut \u2192 rhythm"
 },
 {
-"t": 536.839,
+"t": 536.479,
 "label": "slide \u2192 kin"
 },
 {
@@ -799,7 +799,7 @@
 "label": "cut \u2192 streak"
 },
 {
-"t": 542.614,
+"t": 540.476,
 "label": "zoom \u2192 kin"
 },
 {
@@ -807,7 +807,7 @@
 "label": "cut \u2192 streak"
 },
 {
-"t": 548.928,
+"t": 547.729,
 "label": "match \u2192 dots"
 },
 {
@@ -824,18 +824,18 @@
 },
 {
 "t": 561.355,
-"label": "whipX \u2192 kin"
+"label": "whipX \u2192 curve"
 },
 {
-"t": 564.764,
-"label": "cut \u2192 curve"
+"t": 568.054,
+"label": "cut \u2192 streak"
 },
 {
-"t": 567.934,
-"label": "wipe \u2192 streak"
+"t": 569.447,
+"label": "wipe \u2192 kin"
 },
 {
-"t": 571.223,
+"t": 571.125,
 "label": "zoom \u2192 kin"
 },
 {
@@ -859,7 +859,7 @@
 "label": "whipX \u2192 practice"
 },
 {
-"t": 586.767,
+"t": 587.439,
 "label": "wipe \u2192 lives"
 },
 {
@@ -871,27 +871,27 @@
 "label": "iris \u2192 stairs"
 },
 {
-"t": 597.757,
+"t": 598.989,
 "label": "wipe \u2192 lives"
 },
 {
 "t": 601.726,
-"label": "match \u2192 factors"
+"label": "match \u2192 kin"
 },
 {
-"t": 604.503,
+"t": 602.306,
 "label": "iris \u2192 factors"
 },
 {
-"t": 607.4,
-"label": "whipX \u2192 kin"
+"t": 604.503,
+"label": "whipX \u2192 factors"
 },
 {
-"t": 610.418,
+"t": 612.755,
 "label": "cut \u2192 bars"
 },
 {
-"t": 613.195,
+"t": 613.335,
 "label": "iris \u2192 practice"
 },
 {
@@ -951,7 +951,7 @@
 "label": "cut \u2192 archi"
 },
 {
-"t": 655.071,
+"t": 655.603,
 "label": "whipY \u2192 kin"
 },
 {
@@ -959,7 +959,7 @@
 "label": "zoom \u2192 evidence"
 },
 {
-"t": 662.712,
+"t": 662.536,
 "label": "iris \u2192 lives"
 },
 {
@@ -979,7 +979,7 @@
 "label": "whipX \u2192 brain"
 },
 {
-"t": 680.314,
+"t": 679.539,
 "label": "iris \u2192 kin"
 },
 {
@@ -1003,7 +1003,7 @@
 "label": "whipY \u2192 land"
 },
 {
-"t": 699.84,
+"t": 699.48,
 "label": "iris \u2192 kin"
 },
 {
@@ -1011,7 +1011,7 @@
 "label": "slide \u2192 kin"
 },
 {
-"t": 707.067,
+"t": 705.574,
 "label": "zoom \u2192 cards"
 },
 {
@@ -1023,7 +1023,7 @@
 "label": "flash \u2192 workspace"
 },
 {
-"t": 717.058,
+"t": 715.186,
 "label": "whipY \u2192 hero"
 },
 {
@@ -1039,7 +1039,7 @@
 "label": "flash \u2192 kin"
 },
 {
-"t": 728.662,
+"t": 728.672,
 "label": "iris \u2192 dots"
 },
 {
@@ -1067,7 +1067,7 @@
 "label": "wipe \u2192 stairs"
 },
 {
-"t": 750.117,
+"t": 750.09,
 "label": "slide \u2192 kin"
 },
 {
