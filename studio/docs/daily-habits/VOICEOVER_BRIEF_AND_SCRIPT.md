@@ -8,8 +8,6 @@ Read every sentence at **one constant pace: 143 words per minute**. Start each s
 
 ## DO
 
-- **Use only the re-synced 13:01 file.** Not the 9 parts, not the 12:59 joined version, not an older copy.
-- **Voice:** British English, mature male, documentary tone, confident and warm, clearly articulated.
 - **Pace:** constant 143 words per minute from the first word to the last. Same speed in every chapter.
 - **One clip per sentence**, placed so it starts at that sentence's time (to the nearest tenth of a second).
 - **Pauses come from the timeline.** Where there is a gap before the next start time, leave silence. The music covers it.
