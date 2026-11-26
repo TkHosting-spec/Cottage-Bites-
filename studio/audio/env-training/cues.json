@@ -1,0 +1,74 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 2.6,
+   "label": "pulls appear"
+  },
+  {
+   "t": 9.6,
+   "label": "phone"
+  },
+  {
+   "t": 12.1,
+   "label": "snack jar"
+  },
+  {
+   "t": 14.3,
+   "label": "pings"
+  },
+  {
+   "t": 25.3,
+   "label": "to the hill"
+  },
+  {
+   "t": 29.3,
+   "label": "willpower low"
+  },
+  {
+   "t": 32.5,
+   "label": "blueprint"
+  },
+  {
+   "t": 35.75,
+   "label": "easier"
+  },
+  {
+   "t": 38.75,
+   "label": "harder"
+  },
+  {
+   "t": 42.95,
+   "label": "laptop"
+  },
+  {
+   "t": 44.6,
+   "label": "tool"
+  },
+  {
+   "t": 50.3,
+   "label": "phone face-down"
+  },
+  {
+   "t": 50.6,
+   "label": "what matters"
+  },
+  {
+   "t": 53.0,
+   "label": "before / after"
+  },
+  {
+   "t": 57.5,
+   "label": "group chat"
+  },
+  {
+   "t": 65.8,
+   "label": "the room opens"
+  },
+  {
+   "t": 68.4,
+   "label": "resolve"
+  }
+ ]
+}
