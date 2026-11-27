@@ -1,0 +1,38 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 16.2,
+   "label": "alarm"
+  },
+  {
+   "t": 29.4,
+   "label": "rewind"
+  },
+  {
+   "t": 32.6,
+   "label": "tick"
+  },
+  {
+   "t": 44.3,
+   "label": "page"
+  },
+  {
+   "t": 51.4,
+   "label": "dawn"
+  },
+  {
+   "t": 57.5,
+   "label": "dominoes"
+  },
+  {
+   "t": 65.4,
+   "label": "gentle alarm"
+  },
+  {
+   "t": 68.7,
+   "label": "resolve"
+  }
+ ]
+}

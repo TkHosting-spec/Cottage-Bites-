@@ -276,8 +276,9 @@ export const Questions: React.FC<K & {list: string[]; dawn?: number}> = ({k, t, 
     {list.map((q, i) => {
       const at = i / (list.length + 0.5);
       const s = snap(clamp((k - at) / 0.18));
-      const x = 160 + hash(i * 7) * 600;
-      const y = 600 + hash(i * 3) * 900;
+      const cw = q.length * 24 + 110;
+      const x = 60 + hash(i * 7) * Math.max(0, 960 - cw);
+      const y = 620 + i * 230 + hash(i * 3) * 60;
       return (
         <g key={q} transform={`translate(${x} ${y}) rotate(${(hash(i) - 0.5) * 14}) scale(${s})`}>
           <Card x={0} y={0} w={q.length * 24 + 110} h={100} r={22}>
