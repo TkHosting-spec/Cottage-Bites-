@@ -3,7 +3,7 @@
 100 % original audio generated in code (tools/audiolib.py): no samples, libraries or AI music services.
 Arc: dusk pad and a restless pulse → late-night scroll ticks → an alarm and morning clutter → stuttering 'decisions' →
 rewind → a warm, steady preparation groove → a slow wind-down with soft piano → the myth struck out → a sunrise resolve.
-A soft accent marks every cut. Mixed under a voiceover; mastered to −14 LUFS / −1.2 dBTP.
+A soft whoosh marks each scene change. Mixed under a voiceover; mastered to −14 LUFS / −1.2 dBTP.
 """
 import json
 import os
@@ -74,7 +74,7 @@ def groove(t0, t1, kick=True, arp=True, bass=True, vel=1.0):
 
 
 
-CUTS = [0.0, 1.0, 1.8, 2.6, 3.4, 4.2, 5.0, 5.8, 6.6, 7.4, 8.2, 9.0, 9.8, 10.6, 11.4, 12.2, 13.0, 13.8, 14.6, 15.4, 16.2, 17.0, 17.8, 19.0, 19.8, 20.6, 21.4, 22.2, 23.0, 23.8, 24.6, 25.4, 26.2, 27.0, 27.8, 28.6, 29.4, 30.0, 30.8, 31.6, 32.4, 33.2, 34.0, 34.8, 35.6, 36.4, 37.2, 38.0, 38.8, 39.6, 41.0, 41.8, 42.6, 43.4, 44.2, 45.0, 45.8, 46.6, 47.4, 48.2, 49.0, 49.8, 50.6, 51.4, 52.2, 53.0, 54.0, 54.8, 55.8, 56.6, 57.4, 58.4, 59.2, 60.0, 60.8, 61.6, 62.3, 63.0, 63.8, 64.6, 65.4, 66.2, 67.0, 67.8, 68.7]
+CUTS = [0.0, 3.0, 6.0, 9.0, 11.4, 13.6, 15.8, 19.0, 22.0, 24.5, 26.6, 30.0, 32.4, 34.8, 37.2, 40.8, 44.2, 46.2, 48.6, 50.8, 53.0, 55.6, 58.6, 61.0, 63.0, 65.6, 68.0]
 
 # 0–19 · evening drifts into a late, restless night
 MUS.add(A.supersaw_pad(['F#2', 'C#3', 'A3'], 9.4, 1.2, 1.0, (400, 1400), 1), 0.0, 0.10, send=0.5)
@@ -115,7 +115,7 @@ SFX.add(A.bell('D6', 2.0, 0.6), 51.4, 0.08, send=0.5, label='dawn')
 MUS.add(A.supersaw_pad(['D3', 'A3', 'E4'], 10.4, 0.8, 0.8, (600, 2000), 6), 53.0, 0.09, send=0.5)
 groove(55.0, 63.0, kick=True, arp=True, bass=True, vel=0.95)
 for k in range(8):
-    SFX.add(A.wood_click(0.8 + k * 0.04), 57.5 + k * 0.09, 0.12, label='dominoes' if k == 0 else None)
+    SFX.add(A.wood_click(0.8 + k * 0.04), 58.75 + k * 0.2, 0.12, label='dominoes' if k == 0 else None)
 # 63–70 · sunrise resolve
 MUS.add(A.supersaw_pad(['D3', 'A3', 'D4', 'F#4'], 7.2, 0.8, 2.4, (900, 3200), 10), 63.0, 0.11, send=0.6)
 MUS.add(A.strings(['D4', 'A4', 'D5'], 7.0, 2.0, 2.4, 3000, 11), 63.2, 0.08, send=0.6)
@@ -129,8 +129,7 @@ SFX.add(A.shimmer(['D6', 'A6', 'D7'], 2.0, 0.2, 1.6), 68.7, 0.05, send=0.6, labe
 # a soft accent on every cut (quieter during the wind-down)
 for c in CUTS[1:]:
     soft_ = 0.5 if 41 <= c < 53 else 1.0
-    SFX.add(A.whoosh(0.22, 700, 2200, -0.3, 0.3) * 0.18, c - 0.12, 0.08 * soft_)
-    SFX.add(A.tick(1.3, 0.02, 0.15), c, 0.05 * soft_)
+    SFX.add(A.whoosh(0.6, 400, 1600, -0.3, 0.3) * 0.18, c - 0.3, 0.07 * soft_)
 
 # ------------------------------------------------------------------ mix & master
 hall = A.make_ir(2.6, 0.9, 0.45, 0.02, 9)

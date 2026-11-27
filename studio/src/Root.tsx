@@ -30,6 +30,7 @@ import {ComfortTax, CT_DURATION} from './comfort/ComfortTax';
 import {EnvTrain, ET_DURATION} from './envtrain/EnvTrain';
 import {Beginner, BG_DURATION} from './beginner/Beginner';
 import {Tonight, TN_DURATION} from './tonight/Tonight';
+import {Busy, BZ_DURATION} from './busy/Busy';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -86,6 +87,8 @@ Promise.all([
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="EnvTrain" component={EnvTrain} durationInFrames={ET_DURATION * 60} fps={60} width={1080} height={1920} />
+    <Composition id="Busy" component={Busy} durationInFrames={BZ_DURATION * 60} fps={60} width={1080} height={1920} />
+    <Composition id="BusySilent" component={Busy} durationInFrames={BZ_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="Tonight" component={Tonight} durationInFrames={TN_DURATION * 60} fps={60} width={1080} height={1920} />
     <Composition id="TonightSilent" component={Tonight} durationInFrames={TN_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="Beginner" component={Beginner} durationInFrames={BG_DURATION * 60} fps={60} width={1080} height={1920} />
