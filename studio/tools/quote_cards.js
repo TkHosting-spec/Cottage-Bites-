@@ -6,8 +6,8 @@ const root = path.resolve(__dirname, '..');
 const [,, cardsFile, outDir] = process.argv;
 const cards = JSON.parse(fs.readFileSync(cardsFile, 'utf8'));
 const font = w => 'data:font/ttf;base64,' + fs.readFileSync(path.join(root, `public/fonts3d/Outfit_${w}.ttf`)).toString('base64');
-const seam = fs.readFileSync(path.join(root, 'brand/symbol/tk-seam-on-obsidian.svg'), 'utf8');
-const seamURI = 'data:image/svg+xml;base64,' + Buffer.from(seam).toString('base64');
+// Official Tk♛ crown (matches the X profile picture): crown, Electric Blue star, halo.
+const seamURI = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'brand/identity/crown-signature/crown-signature-transparent-2048.png')).toString('base64');
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const html = c => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Outfit;font-weight:300;src:url(${font('300Light')})}
@@ -24,7 +24,7 @@ canvas{position:absolute;inset:0}
 .quote b{font-weight:700;color:#397DFF}
 .src{position:absolute;left:110px;right:110px;bottom:250px;font-weight:300;font-size:30px;color:rgba(217,227,242,.62);letter-spacing:.02em}
 .foot{position:absolute;left:110px;right:110px;bottom:110px;display:flex;align-items:center;gap:26px;border-top:1px solid rgba(217,227,242,.16);padding-top:44px}
-.foot img{height:58px}
+.foot img{height:92px;width:92px;object-fit:contain;margin:-14px 0}
 .foot .n{font-weight:500;font-size:28px;letter-spacing:.06em}
 .foot .b{font-weight:300;font-size:22px;letter-spacing:.34em;color:rgba(217,227,242,.7);text-transform:uppercase}
 </style></head><body>
