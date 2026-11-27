@@ -91,9 +91,9 @@ Promise.all([
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="EnvTrain" component={EnvTrain} durationInFrames={ET_DURATION * 60} fps={60} width={1080} height={1920} />
-    <Composition id="PayFirst" component={PayFirst} durationInFrames={PF_DURATION * 60} fps={60} width={1920} height={1080} />
-    <Composition id="PayFirstSilent" component={PayFirst} durationInFrames={PF_DURATION * 60} fps={60} width={1920} height={1080} defaultProps={{withAudio: false}} />
-    <Composition id="PayFirstPreview" component={PayFirst} durationInFrames={PF_DURATION * 30} fps={30} width={1920} height={1080} defaultProps={{withAudio: false}} />
+    <Composition id="PayFirst" component={PayFirst} durationInFrames={Math.round(PF_DURATION * 60)} fps={60} width={1920} height={1080} />
+    <Composition id="PayFirstSilent" component={PayFirst} durationInFrames={Math.round(PF_DURATION * 60)} fps={60} width={1920} height={1080} defaultProps={{withAudio: false}} />
+    <Composition id="PayFirstPreview" component={PayFirst} durationInFrames={Math.round(PF_DURATION * 30)} fps={30} width={1920} height={1080} defaultProps={{withAudio: false}} />
     <Composition id="Busy" component={Busy} durationInFrames={BZ_DURATION * 60} fps={60} width={1080} height={1920} />
     <Composition id="BusySilent" component={Busy} durationInFrames={BZ_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="Tonight" component={Tonight} durationInFrames={TN_DURATION * 60} fps={60} width={1080} height={1920} />

@@ -1,0 +1,197 @@
+{
+  "file": "vo-natural.wav",
+  "sample_rate": 48000,
+  "channels": 1,
+  "bit_depth": 16,
+  "tempo": 1.0,
+  "voice": "Charon (en-GB)",
+  "total_length_s": 84.689,
+  "sentence_gap_s": 0.35,
+  "line_gap_s": 0.8,
+  "lines": [
+    {
+      "line": 1,
+      "text": "You earn three thousand a month. And every month, you promise yourself you'll save whatever's left.",
+      "start": 0.002,
+      "end": 6.964,
+      "sentences": [
+        {
+          "start": 0.002,
+          "end": 2.547
+        },
+        {
+          "start": 2.904,
+          "end": 6.964
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "text": "Rent takes its cut. Bills take theirs. Food, transport, a few things you deserved.",
+      "start": 7.769,
+      "end": 16.134,
+      "sentences": [
+        {
+          "start": 7.769,
+          "end": 9.71
+        },
+        {
+          "start": 10.067,
+          "end": 12.015
+        },
+        {
+          "start": 12.372,
+          "end": 16.134
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "text": "By the thirtieth, there's nothing left.",
+      "start": 16.939,
+      "end": 19.564,
+      "sentences": [
+        {
+          "start": 16.939,
+          "end": 19.564
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "text": "Next month, same thing. And the month after. Twelve months in, you've saved exactly zero.",
+      "start": 20.37,
+      "end": 28.862,
+      "sentences": [
+        {
+          "start": 20.37,
+          "end": 22.604
+        },
+        {
+          "start": 22.965,
+          "end": 24.551
+        },
+        {
+          "start": 24.904,
+          "end": 28.862
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "text": "It's not that you earn too little. It's the order. Saving comes last, so it gets whatever survives — which is usually nothing.",
+      "start": 29.675,
+      "end": 39.495,
+      "sentences": [
+        {
+          "start": 29.675,
+          "end": 31.837
+        },
+        {
+          "start": 32.197,
+          "end": 33.786
+        },
+        {
+          "start": 34.148,
+          "end": 39.495
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "text": "So flip the order. The day your pay lands, ten percent moves into another account automatically, before you can touch it.",
+      "start": 40.304,
+      "end": 49.098,
+      "sentences": [
+        {
+          "start": 40.304,
+          "end": 42.172
+        },
+        {
+          "start": 42.526,
+          "end": 49.098
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "text": "The strange part? You barely notice. You spend what you see — and now you just see a little less.",
+      "start": 49.903,
+      "end": 57.632,
+      "sentences": [
+        {
+          "start": 49.903,
+          "end": 51.171
+        },
+        {
+          "start": 51.528,
+          "end": 53.129
+        },
+        {
+          "start": 53.483,
+          "end": 57.632
+        }
+      ]
+    },
+    {
+      "line": 8,
+      "text": "Three hundred a month doesn't feel like much. Year one: about three thousand seven hundred.",
+      "start": 58.437,
+      "end": 64.943,
+      "sentences": [
+        {
+          "start": 58.437,
+          "end": 61.472
+        },
+        {
+          "start": 61.837,
+          "end": 64.943
+        }
+      ]
+    },
+    {
+      "line": 9,
+      "text": "But raise it as your pay rises, invest it, and let it compound for decades — and the line stops looking flat. It starts bending upwards.",
+      "start": 65.75,
+      "end": 76.598,
+      "sentences": [
+        {
+          "start": 65.75,
+          "end": 74.188
+        },
+        {
+          "start": 74.544,
+          "end": 76.598
+        }
+      ]
+    },
+    {
+      "line": 10,
+      "text": "Wealth isn't what's left over. It's what you take first.",
+      "start": 77.426,
+      "end": 81.874,
+      "sentences": [
+        {
+          "start": 77.426,
+          "end": 79.647
+        },
+        {
+          "start": 80.004,
+          "end": 81.874
+        }
+      ]
+    },
+    {
+      "line": 11,
+      "text": "Pay yourself first.",
+      "start": 82.682,
+      "end": 84.686,
+      "sentences": [
+        {
+          "start": 82.682,
+          "end": 84.686
+        }
+      ]
+    }
+  ]
+}

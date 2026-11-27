@@ -20,7 +20,18 @@ from audiolib import SR  # noqa: E402
 A.reseed(20261128)
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-DUR = 73.0
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WARP = json.load(open(os.path.join(_ROOT, 'src/payfirst/warp.json')))
+_KO = [k[0] for k in WARP['knots']]
+_KN = [k[1] for k in WARP['knots']]
+
+
+def W(t):
+    """original 73 s animation clock -> real (voiceover-timed) clock"""
+    return float(np.interp(t, _KO, _KN))
+
+
+DUR = float(WARP['duration'])
 N = int(DUR * SR)
 CUES = []
 
@@ -30,7 +41,9 @@ class Bus:
         self.x = np.zeros((N, 2))
         self.send = np.zeros((N, 2))
 
-    def add(self, sig, t, g=1.0, pan=0.0, send=0.0, label=None):
+    def add(self, sig, t, g=1.0, pan=0.0, send=0.0, label=None, raw=False):
+        if not raw:
+            t = W(t)
         if label:
             CUES.append({'t': round(float(t), 3), 'label': label})
         i = int(round(t * SR))
@@ -57,27 +70,28 @@ PIANO_MAJ = [['A4', 'C5', 'F5'], ['G4', 'C5', 'E5'], ['G4', 'B4', 'D5'], ['A4', 
 
 
 def section(t0, t1, prog, piano, kick=False, arp=False, pulse=True, vel=1.0, pad_cut=(400, 1400), seed=1):
+    t0, t1 = W(t0), W(t1)
     t, n = t0, 0
     while t < t1 - 0.05:
         ch = prog[n % 4]
         d = min(bar, t1 - t)
-        MUS.add(A.supersaw_pad(ch[1:], d + 0.6, 0.5, 0.8, pad_cut, seed + n), t, 0.07 * vel, send=0.5)
-        MUS.add(A.bass_note(ch[0], d * 0.95, 200, 0.7), t, 0.2 * vel)
+        MUS.add(A.supersaw_pad(ch[1:], d + 0.6, 0.5, 0.8, pad_cut, seed + n), t, 0.07 * vel, send=0.5, raw=True)
+        MUS.add(A.bass_note(ch[0], d * 0.95, 200, 0.7), t, 0.2 * vel, raw=True)
         pn = piano[n % 4]
         for j, nm in enumerate(pn):
-            MUS.add(A.felt_piano(nm, 0.4, 2.8), t + j * b * 0.5, 0.2 * vel, pan=(j - 1) * 0.25, send=0.6)
+            MUS.add(A.felt_piano(nm, 0.4, 2.8), t + j * b * 0.5, 0.2 * vel, pan=(j - 1) * 0.25, send=0.6, raw=True)
         for j in range(8):
             tj = t + j * b / 2
             if tj >= t1:
                 break
             if pulse:
-                MUS.add(A.tick(1.6, 0.04, 0.2), tj, 0.035 * vel, pan=0.2 if j % 2 else -0.2)
+                MUS.add(A.tick(1.6, 0.04, 0.2), tj, 0.035 * vel, pan=0.2 if j % 2 else -0.2, raw=True)
             if kick and j % 4 == 0:
-                MUS.add(A.kick(0.5), tj, 0.2 * vel)
+                MUS.add(A.kick(0.5), tj, 0.2 * vel, raw=True)
             if kick and j % 4 == 2:
-                MUS.add(A.tick(2.6, 0.03, 0.05), tj, 0.07 * vel)
+                MUS.add(A.tick(2.6, 0.03, 0.05), tj, 0.07 * vel, raw=True)
             if arp:
-                MUS.add(A.pluck([pn[0], pn[1], pn[2], pn[1]][j % 4].replace('4', '5').replace('5', '5'), 0.35, 0.4, 0.6), tj, 0.11 * vel, pan=((j % 4) - 1.5) * 0.3, send=0.35)
+                MUS.add(A.pluck([pn[0], pn[1], pn[2], pn[1]][j % 4].replace('4', '5').replace('5', '5'), 0.35, 0.4, 0.6), tj, 0.11 * vel, pan=((j % 4) - 1.5) * 0.3, send=0.35, raw=True)
         t += bar
         n += 1
 
@@ -168,7 +182,7 @@ music = MUS.x + np.stack([fftconvolve(MUS.send[:, c], hall[:, c])[:N] for c in r
 sfx = SFX.x + np.stack([fftconvolve(SFX.send[:, c], hall[:, c])[:N] for c in range(2)], axis=1) * 0.4
 music, sfx = A.filt(music, 'highpass', 32, 2), A.filt(sfx, 'highpass', 30, 2)
 tt = np.arange(N) / SR
-ARC = [(0, -2.5), (2.4, -4.0), (30.4, -3.5), (53, -2.5), (65.4, -1.0), (70, -2.5), (DUR, -8)]
+ARC = [(0, -2.5), (W(2.4), -4.0), (W(30.4), -3.5), (W(53), -2.5), (W(65.4), -1.0), (W(70), -2.5), (DUR, -8)]
 music *= (10 ** (np.interp(tt, [a for a, _ in ARC], [b_ for _, b_ in ARC]) / 20))[:, None]
 music, sfx = A.master_eq(music), A.master_eq(sfx)
 mix = music + sfx

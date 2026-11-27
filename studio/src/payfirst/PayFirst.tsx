@@ -9,7 +9,18 @@ import {Easing, interpolate} from 'remotion';
  * Original concept, script, visuals and audio. Project rule: no human figures — the protagonist is a glowing
  * orb wearing a price tag. Numbers are real: $300/month (10% of $3,000), raised 3%/yr, 7%/yr return, 40 yrs.
  */
-export const PF_DURATION = 73;
+import WARP from './warp.json';
+/** Timeline re-timed to the natural-pace voiceover: all scene timings below are on the original 73 s clock,
+ *  and toOrig() maps real time onto it piecewise-linearly (see tools/payfirst_warp.py). */
+export const PF_DURATION = Math.ceil(WARP.duration * 60) / 60;
+const KN = WARP.knots as [number, number][];
+const toOrig = (tn: number) => {
+  let i = 0;
+  while (i < KN.length - 2 && KN[i + 1][1] <= tn) i++;
+  const [o0, n0] = KN[i];
+  const [o1, n1] = KN[i + 1];
+  return o0 + ((tn - n0) / (n1 - n0)) * (o1 - o0);
+};
 const W = 1920;
 const H = 1080;
 const FONT = '"Plus Jakarta Sans", Helvetica, Arial, sans-serif';
@@ -479,7 +490,7 @@ const World: React.FC<{t: number}> = ({t}) => {
 export const PayFirst: React.FC<{withAudio?: boolean}> = ({withAudio = true}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = frame / fps;
+  const t = toOrig(frame / fps);
   const cam = camAt(t);
   const shake = t > 1.5 && t < 2.3 ? Math.sin(t * 90) * 4 * (1 - (t - 1.5) / 0.8) : 0;
   const endFade = p(t, 69.6, 70.4, inOut);
@@ -550,7 +561,7 @@ export const PayFirst: React.FC<{withAudio?: boolean}> = ({withAudio = true}) =>
           <div style={{fontFamily: FONT, color: GREY, fontSize: 18, fontWeight: 700, letterSpacing: 8, marginTop: 10}}>MILLIONAIRE HABITS OS</div>
         </AbsoluteFill>
       )}
-      {withAudio && <Audio src={staticFile('payfirst/mix.wav')} />}
+      {withAudio && <Audio src={staticFile('payfirst/final.wav')} />}
     </AbsoluteFill>
   );
 };
