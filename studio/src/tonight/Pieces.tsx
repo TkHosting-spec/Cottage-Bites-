@@ -13,7 +13,7 @@ const skyAt = (ph: number) => {
 export const City: React.FC<K & {ph0: number; ph1: number; zoom?: number; pan?: number; horizon?: number; street?: boolean}> = ({k, t, ph0, ph1, zoom = 1, pan = 0, horizon = 1380, street}) => {
   const ph = lerp(ph0, ph1, k);
   const [a, b, c] = skyAt(ph);
-  const sunY = ph <= 1 ? lerp(horizon - 260, horizon + 240, ph) : lerp(horizon + 240, horizon - 300, ph - 1);
+  const sunY = ph <= 1 ? lerp(horizon - 260, horizon + 240, ph) : lerp(horizon + 240, horizon - 900, inOut(clamp((ph - 1) * 1.05)));
   const moon = clamp(1 - Math.abs(ph - 1) * 1.6);
   const stars = clamp(1 - Math.abs(ph - 1) * 1.3);
   const lit = clamp(1 - Math.abs(ph - 1) * 0.9);
