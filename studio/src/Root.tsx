@@ -28,6 +28,7 @@ import {Thumb3} from './doc3/Thumb3';
 import {FirstDollar, FD_DURATION} from './firstdollar/FirstDollar';
 import {ComfortTax, CT_DURATION} from './comfort/ComfortTax';
 import {EnvTrain, ET_DURATION} from './envtrain/EnvTrain';
+import {Beginner, BG_DURATION} from './beginner/Beginner';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -84,6 +85,8 @@ Promise.all([
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="EnvTrain" component={EnvTrain} durationInFrames={ET_DURATION * 60} fps={60} width={1080} height={1920} />
+    <Composition id="Beginner" component={Beginner} durationInFrames={BG_DURATION * 60} fps={60} width={1080} height={1920} />
+    <Composition id="BeginnerSilent" component={Beginner} durationInFrames={BG_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="EnvTrainSilent" component={EnvTrain} durationInFrames={ET_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="ComfortTax" component={ComfortTax} durationInFrames={CT_DURATION * 60} fps={60} width={1080} height={1920} />
     <Composition id="ComfortTaxSilent" component={ComfortTax} durationInFrames={CT_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{withAudio: false}} />

@@ -1,0 +1,94 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 0.4,
+   "label": "door"
+  },
+  {
+   "t": 3.5,
+   "label": "mask up"
+  },
+  {
+   "t": 5.7,
+   "label": "beginner tag"
+  },
+  {
+   "t": 6.9,
+   "label": "shove tag"
+  },
+  {
+   "t": 12.6,
+   "label": "doubt"
+  },
+  {
+   "t": 14.4,
+   "label": "doubt"
+  },
+  {
+   "t": 16.6,
+   "label": "doubt"
+  },
+  {
+   "t": 16.9,
+   "label": "exit glows"
+  },
+  {
+   "t": 25.4,
+   "label": "meter resets"
+  },
+  {
+   "t": 27.0,
+   "label": "first step"
+  },
+  {
+   "t": 29.9,
+   "label": "montage"
+  },
+  {
+   "t": 36.6,
+   "label": "MISTAKES"
+  },
+  {
+   "t": 37.5,
+   "label": "REPETITION"
+  },
+  {
+   "t": 38.8,
+   "label": "FIRST ATTEMPTS"
+  },
+  {
+   "t": 42.35,
+   "label": "shot"
+  },
+  {
+   "t": 44.8,
+   "label": "mistake \u2192 information"
+  },
+  {
+   "t": 50.95,
+   "label": "bullseye"
+  },
+  {
+   "t": 59.4,
+   "label": "the rise"
+  },
+  {
+   "t": 61.95,
+   "label": "capable"
+  },
+  {
+   "t": 63.4,
+   "label": "door opens"
+  },
+  {
+   "t": 64.8,
+   "label": "learning"
+  },
+  {
+   "t": 68.4,
+   "label": "resolve"
+  }
+ ]
+}
