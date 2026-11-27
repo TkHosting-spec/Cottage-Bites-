@@ -23,6 +23,9 @@ import {ZeroDecisionSheet} from './zerodecision/Sheet';
 import {KnowDo, KnowDoSheet} from './knowdo/KnowDo';
 import {Pattern, PatternSheet} from './pattern/Pattern';
 import {Documentary3, DOC3_DURATION} from './doc3/Documentary3';
+import {Documentary4, DOC4_DURATION} from './doc4/Documentary4';
+import {Thumb4} from './doc4/Thumb4';
+import {Sheet4} from './doc4/Sheet4';
 import {Sheet3} from './doc3/Sheet3';
 import {Thumb3} from './doc3/Thumb3';
 import {FirstDollar, FD_DURATION} from './firstdollar/FirstDollar';
@@ -164,6 +167,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Pattern" component={Pattern} durationInFrames={70 * 120} fps={120} width={1080} height={1920} />
     <Composition id="PatternSheet" component={PatternSheet} durationInFrames={1} fps={1} width={2376} height={2688} />
     {/* THE ARCHITECTURE OF SUCCESS (Daily Habits & Routines): native 120 fps master (render at scale 2 for 4K), 30 fps reference, QC sheets */}
+    <Composition id="BeliefDoc" component={Documentary4} durationInFrames={Math.ceil(DOC4_DURATION * 120)} fps={120} width={1920} height={1080} defaultProps={{withAudio: false}} />
+    <Composition id="BeliefPreview" component={Documentary4} durationInFrames={Math.ceil(DOC4_DURATION * 30)} fps={30} width={1920} height={1080} defaultProps={{withAudio: false}} />
+    <Composition id="BeliefSheet" component={Sheet4} durationInFrames={1} fps={1} width={1920} height={1728} defaultProps={{from: 0}} />
+    <Composition id="BeliefThumb" component={Thumb4} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="DailyHabits" component={Documentary3} durationInFrames={Math.ceil(DOC3_DURATION * 120)} fps={120} width={1920} height={1080} defaultProps={{withAudio: false}} />
     <Composition id="DailyHabits60" component={Documentary3} durationInFrames={Math.ceil(DOC3_DURATION * 60)} fps={60} width={1920} height={1080} defaultProps={{withAudio: false}} />
     <Composition id="DailyHabitsPreview" component={Documentary3} durationInFrames={Math.ceil(DOC3_DURATION * 30)} fps={30} width={1920} height={1080} defaultProps={{withAudio: false}} />

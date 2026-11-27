@@ -1,0 +1,3954 @@
+{
+"fps": 120,
+"w": 1920,
+"h": 1080,
+"duration": 717.575,
+"title": "YOU BECOME WHO YOU BELIEVE YOU ARE",
+"subtitle": "Confidence Accelerator",
+"shots": [
+{
+"t0": 0.6,
+"t1": 3.3,
+"scene": "mirror",
+"p": {
+"labels": [],
+"t": "WHO DO YOU BELIEVE YOU ARE?"
+},
+"sec": "intro",
+"pk": "intro:0",
+"tr": "none"
+},
+{
+"t0": 3.3,
+"t1": 7.5,
+"scene": "btitle",
+"p": {},
+"sec": "intro",
+"tr": "flash"
+},
+{
+"t0": 7.5,
+"t1": 12.45,
+"scene": "selves",
+"p": {},
+"sec": "intro",
+"pk": "intro:1",
+"tr": "iris"
+},
+{
+"t0": 12.45,
+"t1": 14.45,
+"scene": "kin",
+"p": {
+"l": [
+"THE PERSON YOU",
+"PRIVATELY BELIEVE"
+],
+"acc": "BELIEVE",
+"v": "stack"
+},
+"sec": "intro",
+"pk": "intro:1",
+"tr": "zoom"
+},
+{
+"t0": 14.45,
+"t1": 17.325,
+"scene": "hero",
+"p": {
+"icon": "people",
+"t": "The person you describe",
+"s": "is not always the person you believe",
+"lay": "right",
+"bg": "card"
+},
+"sec": "intro",
+"pk": "intro:1",
+"tr": "cut"
+},
+{
+"t0": 17.325,
+"t1": 21.35,
+"scene": "stage",
+"p": {
+"m": "avoid",
+"t": "HESITATES BEFORE SPEAKING"
+},
+"sec": "intro",
+"pk": "intro:2",
+"tr": "match"
+},
+{
+"t0": 21.35,
+"t1": 23.775,
+"scene": "mirror",
+"p": {
+"labels": [
+"HESITANT",
+"EXPECTS TO FAIL",
+"QUESTIONS ITSELF"
+],
+"m": "doubt"
+},
+"sec": "intro",
+"pk": "intro:2",
+"tr": "whipX"
+},
+{
+"t0": 23.775,
+"t1": 29.4,
+"scene": "doors",
+"p": {
+"labels": [
+"OPPORTUNITY",
+"SPEAK UP",
+"APPLY",
+"TRY",
+"ASK"
+],
+"t": "EVEN WHEN THE OPPORTUNITY IS RIGHT THERE"
+},
+"sec": "intro",
+"pk": "intro:2",
+"tr": "iris"
+},
+{
+"t0": 29.4,
+"t1": 33.225,
+"scene": "hero",
+"p": {
+"icon": "eye",
+"t": "Observations?",
+"s": "about your personality",
+"lay": "center"
+},
+"sec": "intro",
+"pk": "intro:3",
+"tr": "wipe"
+},
+{
+"t0": 33.225,
+"t1": 39.8,
+"scene": "kin",
+"p": {
+"l": [
+"CONCLUSIONS,",
+"REPEATED"
+],
+"acc": "REPEATED",
+"v": "left"
+},
+"sec": "intro",
+"pk": "intro:4",
+"tr": "match"
+},
+{
+"t0": 39.8,
+"t1": 41.8,
+"scene": "dots",
+"p": {
+"t": "REPEATED UNTIL THEY FEEL PERMANENT"
+},
+"sec": "intro",
+"pk": "intro:4",
+"tr": "whipX"
+},
+{
+"t0": 41.8,
+"t1": 43.8,
+"scene": "hero",
+"p": {
+"icon": "people",
+"t": "The person you describe",
+"s": "is not always the person you believe",
+"lay": "right",
+"bg": "card"
+},
+"sec": "intro",
+"pk": "intro:4",
+"tr": "slide"
+},
+{
+"t0": 43.8,
+"t1": 48.15,
+"scene": "mirror",
+"p": {
+"labels": [
+"NOT CONFIDENT",
+"NOT CAPABLE",
+"NOT DISCIPLINED",
+"NOT THE KIND WHO SUCCEEDS"
+],
+"m": "doubt"
+},
+"sec": "intro",
+"pk": "intro:5",
+"tr": "zoom"
+},
+{
+"t0": 48.15,
+"t1": 52.5,
+"scene": "kin",
+"p": {
+"l": [
+"“THAT’S JUST",
+"WHO I AM”"
+],
+"acc": "WHO",
+"v": "box"
+},
+"sec": "intro",
+"pk": "intro:5",
+"tr": "wipe"
+},
+{
+"t0": 52.5,
+"t1": 57.825,
+"scene": "cycle",
+"p": {
+"hl": 0,
+"t": "BELIEF STARTS TO SHAPE BEHAVIOUR"
+},
+"sec": "intro",
+"pk": "intro:6",
+"tr": "cut"
+},
+{
+"t0": 57.825,
+"t1": 61.1,
+"scene": "doors",
+"p": {
+"labels": [
+"SITUATIONS",
+"EXPECTATIONS",
+"OPPORTUNITIES",
+"GOALS",
+"CHANCES"
+]
+},
+"sec": "intro",
+"pk": "intro:7",
+"tr": "iris"
+},
+{
+"t0": 61.1,
+"t1": 64.375,
+"scene": "cycle",
+"p": {
+"spin": true,
+"t": "EXPERIENCE CONFIRMS THE BELIEF"
+},
+"sec": "intro",
+"pk": "intro:7",
+"tr": "slide"
+},
+{
+"t0": 64.375,
+"t1": 67.65,
+"scene": "kin",
+"p": {
+"l": [
+"THE BELIEF",
+"CONFIRMS ITSELF"
+],
+"acc": "CONFIRMS",
+"v": "stack"
+},
+"sec": "intro",
+"pk": "intro:7",
+"tr": "match"
+},
+{
+"t0": 67.65,
+"t1": 70.8,
+"scene": "kin",
+"p": {
+"l": [
+"THE MOST IMPORTANT",
+"RELATIONSHIP"
+],
+"acc": "RELATIONSHIP",
+"v": "left"
+},
+"sec": "intro",
+"pk": "intro:8",
+"tr": "slide"
+},
+{
+"t0": 70.8,
+"t1": 72.8,
+"scene": "compare",
+"p": {
+"a": [
+"What you believe",
+"“about yourself”",
+"the inside"
+],
+"b": [
+"What you repeatedly do",
+"“your behaviour”",
+"the outside"
+]
+},
+"sec": "intro",
+"pk": "intro:8",
+"tr": "cut"
+},
+{
+"t0": 72.8,
+"t1": 77.1,
+"scene": "hero",
+"p": {
+"icon": "people",
+"t": "The person you describe",
+"s": "is not always the person you believe",
+"lay": "right",
+"bg": "card"
+},
+"sec": "intro",
+"pk": "intro:8",
+"tr": "slide"
+},
+{
+"t0": 77.1,
+"t1": 80.25,
+"scene": "hero",
+"p": {
+"icon": "brain",
+"t": "The meaning you assign",
+"s": "not only what happens to you",
+"lay": "center"
+},
+"sec": "intro",
+"pk": "intro:9",
+"tr": "whipX"
+},
+{
+"t0": 80.25,
+"t1": 82.25,
+"scene": "journal",
+"p": {
+"q": "What does this say about me?"
+},
+"sec": "intro",
+"pk": "intro:9",
+"tr": "zoom"
+},
+{
+"t0": 82.25,
+"t1": 86.55,
+"scene": "kin",
+"p": {
+"l": [
+"WHAT YOU",
+"REPEATEDLY DO"
+],
+"acc": "REPEATEDLY",
+"v": "left"
+},
+"sec": "intro",
+"pk": "intro:9",
+"tr": "wipe"
+},
+{
+"t0": 86.55,
+"t1": 92.175,
+"scene": "cards",
+"p": {
+"h": "Your identity",
+"items": [
+[
+"Your name",
+"what you are called",
+"pen"
+],
+[
+"Background",
+"where you come from",
+"house"
+],
+[
+"History",
+"what has happened",
+"calendar"
+]
+]
+},
+"sec": "ch1",
+"pk": "ch1:0",
+"tr": "zoom"
+},
+{
+"t0": 92.175,
+"t1": 97.125,
+"scene": "row",
+"p": {
+"h": "It also includes your assumptions about",
+"items": [
+[
+"target",
+"ABILITIES"
+],
+[
+"lock",
+"LIMITATIONS"
+],
+[
+"compass",
+"WHAT IS POSSIBLE"
+]
+]
+},
+"sec": "ch1",
+"pk": "ch1:1",
+"tr": "cut"
+},
+{
+"t0": 97.125,
+"t1": 100.875,
+"scene": "hero",
+"p": {
+"icon": "people",
+"t": "For someone like you",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch1",
+"pk": "ch1:1",
+"tr": "whipY"
+},
+{
+"t0": 100.875,
+"t1": 103.913,
+"scene": "kin",
+"p": {
+"l": [
+"TWO SENTENCES"
+],
+"acc": "SENTENCES",
+"v": "center"
+},
+"sec": "ch1",
+"pk": "ch1:2",
+"tr": "wipe"
+},
+{
+"t0": 103.913,
+"t1": 106.95,
+"scene": "morph",
+"p": {
+"a": "That didn’t work",
+"b": "I can’t do anything",
+"la": "AN EXPERIENCE",
+"lb": "AN IDENTITY"
+},
+"sec": "ch1",
+"pk": "ch1:2",
+"tr": "slide"
+},
+{
+"t0": 106.95,
+"t1": 109.275,
+"scene": "hero",
+"p": {
+"icon": "calendar",
+"t": "The first describes an experience",
+"s": "“I failed at something”",
+"lay": "center"
+},
+"sec": "ch1",
+"pk": "ch1:3",
+"tr": "match"
+},
+{
+"t0": 109.275,
+"t1": 112.725,
+"scene": "morph",
+"p": {},
+"sec": "ch1",
+"pk": "ch1:4",
+"tr": "whipY"
+},
+{
+"t0": 112.725,
+"t1": 114.3,
+"scene": "kin",
+"p": {
+"l": [
+"THAT DISTINCTION",
+"MATTERS"
+],
+"acc": "MATTERS",
+"v": "box"
+},
+"sec": "ch1",
+"pk": "ch1:5",
+"tr": "cut"
+},
+{
+"t0": 114.3,
+"t1": 117.9,
+"scene": "hero",
+"p": {
+"icon": "warning",
+"t": "A temporary setback",
+"s": "becomes how you define yourself",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch1",
+"pk": "ch1:6",
+"tr": "iris"
+},
+{
+"t0": 117.9,
+"t1": 121.5,
+"scene": "morph",
+"p": {
+"a": "That didn’t work",
+"b": "I can’t do anything",
+"la": "AN EXPERIENCE",
+"lb": "AN IDENTITY"
+},
+"sec": "ch1",
+"pk": "ch1:6",
+"tr": "zoom"
+},
+{
+"t0": 121.5,
+"t1": 127.575,
+"scene": "doors",
+"p": {
+"labels": [
+"APPLY",
+"APPLY",
+"APPLY",
+"APPLY",
+"APPLY"
+],
+"t": "REJECTION FEELS INEVITABLE"
+},
+"sec": "ch1",
+"pk": "ch1:7",
+"tr": "wipe"
+},
+{
+"t0": 127.575,
+"t1": 129.825,
+"scene": "stage",
+"p": {
+"m": "avoid",
+"t": "“MY OPINIONS AREN’T VALUABLE”"
+},
+"sec": "ch1",
+"pk": "ch1:7",
+"tr": "whipX"
+},
+{
+"t0": 129.825,
+"t1": 132.525,
+"scene": "curve",
+"p": {
+"c": "crash",
+"h": "One unsuccessful attempt, one abandoned goal",
+"x": [
+"",
+""
+]
+},
+"sec": "ch1",
+"pk": "ch1:7",
+"tr": "match"
+},
+{
+"t0": 132.525,
+"t1": 136.2,
+"scene": "hero",
+"p": {
+"icon": "lock",
+"t": "A conclusion, not a fact",
+"s": "",
+"lay": "center"
+},
+"sec": "ch1",
+"pk": "ch1:7",
+"tr": "slide"
+},
+{
+"t0": 136.2,
+"t1": 140.025,
+"scene": "hero",
+"p": {
+"icon": "hourglass",
+"t": "It lasted only a moment",
+"s": "",
+"lay": "center"
+},
+"sec": "ch1",
+"pk": "ch1:8",
+"tr": "zoom"
+},
+{
+"t0": 140.025,
+"t1": 145.35,
+"scene": "dots",
+"p": {
+"t": "THE CONCLUSION CAN LAST FOR YEARS"
+},
+"sec": "ch1",
+"pk": "ch1:9",
+"tr": "whipY"
+},
+{
+"t0": 145.35,
+"t1": 148.8,
+"scene": "mirror",
+"p": {
+"labels": [
+"QUESTION IT"
+],
+"m": "doubt",
+"t": "EXAMINE YOUR INTERNAL BELIEFS"
+},
+"sec": "ch1",
+"pk": "ch1:10",
+"tr": "slide"
+},
+{
+"t0": 148.8,
+"t1": 155.0,
+"scene": "compare",
+"p": {
+"a": [
+"Your past experiences",
+"“what happened”",
+"cannot be changed"
+],
+"b": [
+"Your conclusions",
+"“what it meant”",
+"can be questioned"
+]
+},
+"sec": "ch1",
+"pk": "ch1:11",
+"tr": "whipX"
+},
+{
+"t0": 155.0,
+"t1": 157.0,
+"scene": "kin",
+"p": {
+"l": [
+"SHOULD THEY GOVERN",
+"YOUR FUTURE?"
+],
+"acc": "FUTURE?",
+"v": "stack"
+},
+"sec": "ch1",
+"pk": "ch1:11",
+"tr": "wipe"
+},
+{
+"t0": 157.0,
+"t1": 159.0,
+"scene": "hero",
+"p": {
+"icon": "lock",
+"t": "A conclusion, not a fact",
+"s": "",
+"lay": "center"
+},
+"sec": "ch1",
+"pk": "ch1:11",
+"tr": "iris"
+},
+{
+"t0": 159.0,
+"t1": 163.125,
+"scene": "kin",
+"p": {
+"l": [
+"BELIEFS ARE RARELY",
+"ABSTRACT"
+],
+"acc": "ABSTRACT",
+"v": "left"
+},
+"sec": "ch2",
+"pk": "ch2:0",
+"tr": "zoom"
+},
+{
+"t0": 163.125,
+"t1": 164.7,
+"scene": "fork",
+"p": {
+"a": "HOLD BACK",
+"b": "STEP FORWARD",
+"pick": 0
+},
+"sec": "ch2",
+"pk": "ch2:1",
+"tr": "whipY"
+},
+{
+"t0": 164.7,
+"t1": 169.275,
+"scene": "stage",
+"p": {
+"m": "avoid",
+"t": "“I’M NATURALLY INCAPABLE OF PUBLIC SPEAKING”"
+},
+"sec": "ch2",
+"pk": "ch2:2",
+"tr": "whipX"
+},
+{
+"t0": 169.275,
+"t1": 171.975,
+"scene": "both",
+"p": {
+"a": "An opportunity appears",
+"b": "Someone else takes it"
+},
+"sec": "ch2",
+"pk": "ch2:3",
+"tr": "iris"
+},
+{
+"t0": 171.975,
+"t1": 177.225,
+"scene": "stage",
+"p": {
+"m": "avoid",
+"t": "THEY HESITATE · SOMEONE ELSE STEPS IN"
+},
+"sec": "ch2",
+"pk": "ch2:3",
+"tr": "wipe"
+},
+{
+"t0": 177.225,
+"t1": 180.675,
+"scene": "curve",
+"p": {
+"c": "flat",
+"h": "Without practice, ability develops slowly",
+"x": [
+"",
+""
+]
+},
+"sec": "ch2",
+"pk": "ch2:4",
+"tr": "match"
+},
+{
+"t0": 180.675,
+"t1": 185.025,
+"scene": "journal",
+"p": {
+"q": "See? I was right all along."
+},
+"sec": "ch2",
+"pk": "ch2:5",
+"tr": "zoom"
+},
+{
+"t0": 185.025,
+"t1": 189.375,
+"scene": "doors",
+"p": {
+"labels": [
+"NEXT",
+"TIME",
+"THE",
+"SAME",
+"AGAIN"
+]
+},
+"sec": "ch2",
+"pk": "ch2:5",
+"tr": "slide"
+},
+{
+"t0": 189.375,
+"t1": 190.95,
+"scene": "cycle",
+"p": {
+"spin": true,
+"t": "THE CYCLE CONTINUES"
+},
+"sec": "ch2",
+"pk": "ch2:6",
+"tr": "iris"
+},
+{
+"t0": 190.95,
+"t1": 192.35,
+"scene": "cycle",
+"p": {
+"hl": 0,
+"n": [
+"BELIEF",
+"BEHAVIOUR",
+"EXPERIENCE"
+],
+"t": "BELIEF INFLUENCES BEHAVIOUR"
+},
+"sec": "ch2",
+"pk": "ch2:7",
+"tr": "whipX"
+},
+{
+"t0": 192.35,
+"t1": 193.75,
+"scene": "cycle",
+"p": {
+"hl": 1,
+"t": "BEHAVIOUR INFLUENCES EXPERIENCE"
+},
+"sec": "ch2",
+"pk": "ch2:7",
+"tr": "slide"
+},
+{
+"t0": 193.75,
+"t1": 195.15,
+"scene": "cycle",
+"p": {
+"hl": 2,
+"t": "EXPERIENCE REINFORCES BELIEF"
+},
+"sec": "ch2",
+"pk": "ch2:7",
+"tr": "cut"
+},
+{
+"t0": 195.15,
+"t1": 198.975,
+"scene": "kin",
+"p": {
+"l": [
+"IN THE OPPOSITE",
+"DIRECTION"
+],
+"acc": "OPPOSITE",
+"v": "center"
+},
+"sec": "ch2",
+"pk": "ch2:8",
+"tr": "zoom"
+},
+{
+"t0": 198.975,
+"t1": 200.975,
+"scene": "cycle",
+"p": {
+"m": "pos",
+"hl": 0,
+"t": "“I CAN IMPROVE”"
+},
+"sec": "ch2",
+"pk": "ch2:9",
+"tr": "whipY"
+},
+{
+"t0": 200.975,
+"t1": 205.025,
+"scene": "steps",
+"p": {
+"h": "So they",
+"items": [
+"Attempt difficult tasks",
+"Practise and make mistakes",
+"Adjust and develop competence"
+]
+},
+"sec": "ch2",
+"pk": "ch2:9",
+"tr": "zoom"
+},
+{
+"t0": 205.025,
+"t1": 208.05,
+"scene": "kin",
+"p": {
+"l": [
+"THE OPPORTUNITIES",
+"YOU PURSUE"
+],
+"acc": "PURSUE",
+"v": "stack"
+},
+"sec": "ch2",
+"pk": "ch2:9",
+"tr": "whipY"
+},
+{
+"t0": 208.05,
+"t1": 212.25,
+"scene": "tally",
+"p": {
+"n": 21,
+"t": "EVIDENCE THAT ABILITY IS NOT FIXED"
+},
+"sec": "ch2",
+"pk": "ch2:10",
+"tr": "cut"
+},
+{
+"t0": 212.25,
+"t1": 214.25,
+"scene": "hero",
+"p": {
+"icon": "bolt",
+"t": "Self-efficacy",
+"s": "the belief that you can carry out what a situation requires",
+"lay": "center"
+},
+"sec": "ch2",
+"pk": "ch2:11",
+"tr": "iris"
+},
+{
+"t0": 214.25,
+"t1": 220.95,
+"scene": "cards",
+"p": {
+"h": "Self-efficacy",
+"items": [
+[
+"Organise",
+"the actions required",
+"gear"
+],
+[
+"Carry out",
+"those actions",
+"target"
+],
+[
+"Handle",
+"particular situations",
+"shield"
+]
+]
+},
+"sec": "ch2",
+"pk": "ch2:11",
+"tr": "match"
+},
+{
+"t0": 220.95,
+"t1": 224.362,
+"scene": "compare",
+"p": {
+"a": [
+"Positive thinking",
+"“just believe”",
+"a feeling"
+],
+"b": [
+"Self-efficacy",
+"“I’ve handled hard things”",
+"built through experience"
+]
+},
+"sec": "ch2",
+"pk": "ch2:12",
+"tr": "whipY"
+},
+{
+"t0": 224.362,
+"t1": 227.775,
+"scene": "hero",
+"p": {
+"icon": "chart",
+"t": "Ability follows practice",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch2",
+"pk": "ch2:12",
+"tr": "cut"
+},
+{
+"t0": 227.775,
+"t1": 229.775,
+"scene": "path",
+"p": {
+"steps": [
+"Belief",
+"Pursue",
+"Experience",
+"Accumulate",
+"Evidence"
+],
+"t": "BELIEFS SHAPE WHAT YOU ALLOW YOURSELF TO EXPERIENCE"
+},
+"sec": "ch2",
+"pk": "ch2:13",
+"tr": "slide"
+},
+{
+"t0": 229.775,
+"t1": 236.1,
+"scene": "kin",
+"p": {
+"l": [
+"THE OPPORTUNITIES",
+"YOU PURSUE"
+],
+"acc": "PURSUE",
+"v": "stack"
+},
+"sec": "ch2",
+"pk": "ch2:13",
+"tr": "match"
+},
+{
+"t0": 236.1,
+"t1": 241.35,
+"scene": "kin",
+"p": {
+"l": [
+"SELF-DOUBT ≠",
+"LACK OF ABILITY"
+],
+"acc": "ABILITY",
+"v": "box"
+},
+"sec": "ch3",
+"pk": "ch3:0",
+"tr": "zoom"
+},
+{
+"t0": 241.35,
+"t1": 244.8,
+"scene": "hero",
+"p": {
+"icon": "compass",
+"t": "How you interpret uncertainty",
+"s": "",
+"lay": "center"
+},
+"sec": "ch3",
+"pk": "ch3:1",
+"tr": "wipe"
+},
+{
+"t0": 244.8,
+"t1": 248.7,
+"scene": "cards",
+"p": {
+"h": "Common misreadings",
+"items": [
+[
+"Nervous",
+"= unprepared?",
+"heart"
+],
+[
+"A mistake",
+"= incapable?",
+"warning"
+],
+[
+"Your beginning",
+"vs their years",
+"calendar"
+]
+]
+},
+"sec": "ch3",
+"pk": "ch3:2",
+"tr": "zoom"
+},
+{
+"t0": 248.7,
+"t1": 252.6,
+"scene": "mirror",
+"p": {
+"labels": [
+"UNPREPARED?",
+"INCAPABLE?",
+"BEHIND?"
+],
+"m": "doubt"
+},
+"sec": "ch3",
+"pk": "ch3:2",
+"tr": "cut"
+},
+{
+"t0": 252.6,
+"t1": 256.5,
+"scene": "both",
+"p": {
+"a": "Uncertain",
+"b": "Still act"
+},
+"sec": "ch3",
+"pk": "ch3:2",
+"tr": "wipe"
+},
+{
+"t0": 256.5,
+"t1": 261.075,
+"scene": "hero",
+"p": {
+"icon": "shield",
+"t": "Unfamiliar starts to feel threatening",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch3",
+"pk": "ch3:3",
+"tr": "iris"
+},
+{
+"t0": 261.075,
+"t1": 263.775,
+"scene": "kin",
+"p": {
+"l": [
+"SOCIAL",
+"COMPARISON"
+],
+"acc": "COMPARISON",
+"v": "left"
+},
+"sec": "ch3",
+"pk": "ch3:4",
+"tr": "whipX"
+},
+{
+"t0": 263.775,
+"t1": 268.725,
+"scene": "iceberg",
+"p": {},
+"sec": "ch3",
+"pk": "ch3:5",
+"tr": "whipY"
+},
+{
+"t0": 268.725,
+"t1": 270.725,
+"scene": "stage",
+"p": {
+"m": "step",
+"t": "THE RESULT YOU SEE"
+},
+"sec": "ch3",
+"pk": "ch3:5",
+"tr": "zoom"
+},
+{
+"t0": 270.725,
+"t1": 273.394,
+"scene": "kin",
+"p": {
+"l": [
+"PRIVATE DOUBTS,",
+"PUBLIC RESULTS"
+],
+"acc": "PUBLIC",
+"v": "stack"
+},
+"sec": "ch3",
+"pk": "ch3:5",
+"tr": "slide"
+},
+{
+"t0": 273.394,
+"t1": 276.6,
+"scene": "hero",
+"p": {
+"icon": "heart",
+"t": "Nerves are not a verdict",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch3",
+"pk": "ch3:5",
+"tr": "wipe"
+},
+{
+"t0": 276.6,
+"t1": 280.8,
+"scene": "compareSplit",
+"p": {},
+"sec": "ch3",
+"pk": "ch3:6",
+"tr": "whipY"
+},
+{
+"t0": 280.8,
+"t1": 283.5,
+"scene": "kin",
+"p": {
+"l": [
+"AN UNFAIR",
+"STANDARD"
+],
+"acc": "UNFAIR",
+"v": "box"
+},
+"sec": "ch3",
+"pk": "ch3:7",
+"tr": "wipe"
+},
+{
+"t0": 283.5,
+"t1": 287.7,
+"scene": "hero",
+"p": {
+"icon": "book",
+"t": "Learning feels like inadequacy",
+"s": "when you judge it against someone’s finished work",
+"lay": "center"
+},
+"sec": "ch3",
+"pk": "ch3:8",
+"tr": "whipY"
+},
+{
+"t0": 287.7,
+"t1": 291.525,
+"scene": "kin",
+"p": {
+"l": [
+"CONFIDENCE ≠ THE ABSENCE",
+"OF UNCERTAINTY"
+],
+"acc": "UNCERTAINTY",
+"v": "stack"
+},
+"sec": "ch3",
+"pk": "ch3:9",
+"tr": "slide"
+},
+{
+"t0": 291.525,
+"t1": 293.525,
+"scene": "both",
+"p": {},
+"sec": "ch3",
+"pk": "ch3:10",
+"tr": "iris"
+},
+{
+"t0": 293.525,
+"t1": 299.325,
+"scene": "both",
+"p": {
+"a": "Question yourself",
+"b": "Still decide"
+},
+"sec": "ch3",
+"pk": "ch3:10",
+"tr": "wipe"
+},
+{
+"t0": 299.325,
+"t1": 303.225,
+"scene": "both",
+"p": {
+"a": "Inexperienced",
+"b": "Not permanent"
+},
+"sec": "ch3",
+"pk": "ch3:10",
+"tr": "slide"
+},
+{
+"t0": 303.225,
+"t1": 306.3,
+"scene": "hero",
+"p": {
+"icon": "eye",
+"t": "Not eliminating every doubt",
+"s": "",
+"lay": "center"
+},
+"sec": "ch3",
+"pk": "ch3:11",
+"tr": "whipX"
+},
+{
+"t0": 306.3,
+"t1": 310.875,
+"scene": "fork",
+"p": {
+"a": "DOUBT DECIDES",
+"b": "YOU DECIDE",
+"pick": 1
+},
+"sec": "ch3",
+"pk": "ch3:12",
+"tr": "zoom"
+},
+{
+"t0": 310.875,
+"t1": 315.375,
+"scene": "compare",
+"p": {
+"a": [
+"Promises",
+"“I will”",
+"words"
+],
+"b": [
+"Evidence",
+"“I did”",
+"experience"
+]
+},
+"sec": "ch4",
+"pk": "ch4:0",
+"tr": "whipX"
+},
+{
+"t0": 315.375,
+"t1": 318.45,
+"scene": "kin",
+"p": {
+"l": [
+"GIVE YOURSELF",
+"EVIDENCE"
+],
+"acc": "EVIDENCE",
+"v": "center"
+},
+"sec": "ch4",
+"pk": "ch4:1",
+"tr": "iris"
+},
+{
+"t0": 318.45,
+"t1": 321.6,
+"scene": "tally",
+"p": {
+"n": 14,
+"t": "DECIDE · FOLLOW THROUGH · REPEAT"
+},
+"sec": "ch4",
+"pk": "ch4:2",
+"tr": "whipY"
+},
+{
+"t0": 321.6,
+"t1": 324.75,
+"scene": "path",
+"p": {
+"steps": [
+"Promise",
+"Follow through",
+"Repeat",
+"Raise the bar",
+"Trust"
+]
+},
+"sec": "ch4",
+"pk": "ch4:2",
+"tr": "cut"
+},
+{
+"t0": 324.75,
+"t1": 327.9,
+"scene": "kin",
+"p": {
+"l": [
+"WORDS BECOME",
+"EVIDENCE"
+],
+"acc": "EVIDENCE",
+"v": "left"
+},
+"sec": "ch4",
+"pk": "ch4:2",
+"tr": "wipe"
+},
+{
+"t0": 327.9,
+"t1": 330.925,
+"scene": "cards",
+"p": {
+"h": "It might be",
+"items": [
+[
+"A difficult task",
+"completed",
+"doc"
+],
+[
+"A conversation",
+"you’ve been avoiding",
+"people"
+],
+[
+"A skill",
+"practised",
+"pen"
+],
+[
+"A commitment",
+"kept without motivation",
+"calendar"
+]
+]
+},
+"sec": "ch4",
+"pk": "ch4:3",
+"tr": "zoom"
+},
+{
+"t0": 330.925,
+"t1": 333.95,
+"scene": "hero",
+"p": {
+"icon": "calendar",
+"t": "Day after day",
+"s": "the record grows",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch4",
+"pk": "ch4:3",
+"tr": "wipe"
+},
+{
+"t0": 333.95,
+"t1": 336.975,
+"scene": "path",
+"p": {
+"steps": [
+"Promise",
+"Follow through",
+"Repeat",
+"Raise the bar",
+"Trust"
+]
+},
+"sec": "ch4",
+"pk": "ch4:3",
+"tr": "match"
+},
+{
+"t0": 336.975,
+"t1": 339.675,
+"scene": "dots",
+"p": {
+"t": "INDIVIDUALLY, THEY SEEM INSIGNIFICANT"
+},
+"sec": "ch4",
+"pk": "ch4:4",
+"tr": "cut"
+},
+{
+"t0": 339.675,
+"t1": 343.5,
+"scene": "tally",
+"p": {
+"n": 28,
+"from": 6,
+"t": "THE EVIDENCE AVAILABLE TO YOU"
+},
+"sec": "ch4",
+"pk": "ch4:5",
+"tr": "zoom"
+},
+{
+"t0": 343.5,
+"t1": 346.725,
+"scene": "rewrite",
+"p": {
+"a": "I’m unreliable.",
+"b": "I keep my commitments.",
+"l": "CHANGING THE EVIDENCE"
+},
+"sec": "ch4",
+"pk": "ch4:6",
+"tr": "match"
+},
+{
+"t0": 346.725,
+"t1": 349.95,
+"scene": "path",
+"p": {
+"steps": [
+"Promise",
+"Follow through",
+"Repeat",
+"Raise the bar",
+"Trust"
+]
+},
+"sec": "ch4",
+"pk": "ch4:6",
+"tr": "iris"
+},
+{
+"t0": 349.95,
+"t1": 353.362,
+"scene": "hero",
+"p": {
+"icon": "shield",
+"t": "You faced it and continued",
+"s": "a memory you can draw on",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch4",
+"pk": "ch4:7",
+"tr": "cut"
+},
+{
+"t0": 353.362,
+"t1": 356.775,
+"scene": "path",
+"p": {
+"steps": [
+"Promise",
+"Follow through",
+"Repeat",
+"Raise the bar",
+"Trust"
+]
+},
+"sec": "ch4",
+"pk": "ch4:7",
+"tr": "iris"
+},
+{
+"t0": 356.775,
+"t1": 359.475,
+"scene": "kin",
+"p": {
+"l": [
+"SMALL COMMITMENTS",
+"MATTER"
+],
+"acc": "MATTER",
+"v": "left"
+},
+"sec": "ch4",
+"pk": "ch4:8",
+"tr": "wipe"
+},
+{
+"t0": 359.475,
+"t1": 363.3,
+"scene": "steps",
+"p": {
+"h": "How self-trust is built",
+"items": [
+"Make realistic promises",
+"Keep them",
+"Increase the difficulty gradually"
+]
+},
+"sec": "ch4",
+"pk": "ch4:9",
+"tr": "slide"
+},
+{
+"t0": 363.3,
+"t1": 368.25,
+"scene": "curve",
+"p": {
+"c": "crash",
+"h": "Extraordinary intentions, repeatedly abandoned",
+"x": [
+"",
+""
+]
+},
+"sec": "ch4",
+"pk": "ch4:10",
+"tr": "whipY"
+},
+{
+"t0": 368.25,
+"t1": 371.7,
+"scene": "dots",
+"p": {
+"t": "ACTIONS YOU CAN CONSISTENTLY SUPPORT"
+},
+"sec": "ch4",
+"pk": "ch4:11",
+"tr": "slide"
+},
+{
+"t0": 371.7,
+"t1": 374.025,
+"scene": "kin",
+"p": {
+"l": [
+"NOT PERFECTION"
+],
+"acc": "PERFECTION",
+"v": "center"
+},
+"sec": "ch4",
+"pk": "ch4:12",
+"tr": "wipe"
+},
+{
+"t0": 374.025,
+"t1": 377.062,
+"scene": "hero",
+"p": {
+"icon": "scale",
+"t": "Your decisions begin to carry weight",
+"s": "",
+"lay": "center"
+},
+"sec": "ch4",
+"pk": "ch4:13",
+"tr": "match"
+},
+{
+"t0": 377.062,
+"t1": 380.1,
+"scene": "kin",
+"p": {
+"l": [
+"WORDS BECOME",
+"EVIDENCE"
+],
+"acc": "EVIDENCE",
+"v": "left"
+},
+"sec": "ch4",
+"pk": "ch4:13",
+"tr": "whipY"
+},
+{
+"t0": 380.1,
+"t1": 384.975,
+"scene": "sentence",
+"p": {},
+"sec": "ch5",
+"pk": "ch5:0",
+"tr": "zoom"
+},
+{
+"t0": 384.975,
+"t1": 389.85,
+"scene": "kin",
+"p": {
+"l": [
+"YOUR PAST",
+"DETERMINES YOU?"
+],
+"acc": "PAST",
+"v": "left"
+},
+"sec": "ch5",
+"pk": "ch5:0",
+"tr": "match"
+},
+{
+"t0": 389.85,
+"t1": 393.637,
+"scene": "mirror",
+"p": {
+"labels": [
+"PROCRASTINATED",
+"ABANDONED GOALS",
+"AVOIDED CHALLENGES",
+"LET FEAR DECIDE"
+],
+"m": "doubt",
+"t": "PERHAPS YOU HAVE…"
+},
+"sec": "ch5",
+"pk": "ch5:1",
+"tr": "iris"
+},
+{
+"t0": 393.637,
+"t1": 397.425,
+"scene": "stage",
+"p": {
+"m": "step"
+},
+"sec": "ch5",
+"pk": "ch5:1",
+"tr": "match"
+},
+{
+"t0": 397.425,
+"t1": 400.462,
+"scene": "kin",
+"p": {
+"l": [
+"NOT A PERMANENT",
+"DEFINITION"
+],
+"acc": "PERMANENT",
+"v": "stack"
+},
+"sec": "ch5",
+"pk": "ch5:2",
+"tr": "whipX"
+},
+{
+"t0": 400.462,
+"t1": 403.5,
+"scene": "stage",
+"p": {
+"m": "step"
+},
+"sec": "ch5",
+"pk": "ch5:2",
+"tr": "slide"
+},
+{
+"t0": 403.5,
+"t1": 406.35,
+"scene": "compare",
+"p": {
+"a": [
+"Recognising a pattern",
+"“I have been…”",
+"information"
+],
+"b": [
+"Accepting an identity",
+"“I am…”",
+"a verdict"
+]
+},
+"sec": "ch5",
+"pk": "ch5:3",
+"tr": "zoom"
+},
+{
+"t0": 406.35,
+"t1": 409.2,
+"scene": "hero",
+"p": {
+"icon": "compass",
+"t": "A map, not a destination",
+"s": "your past informs, it does not decide",
+"lay": "center"
+},
+"sec": "ch5",
+"pk": "ch5:3",
+"tr": "iris"
+},
+{
+"t0": 409.2,
+"t1": 412.425,
+"scene": "rewrite",
+"p": {
+"a": "I’m incapable of consistency.",
+"b": "I have been inconsistent.",
+"l": "ACKNOWLEDGE · DON’T CONCLUDE"
+},
+"sec": "ch5",
+"pk": "ch5:4",
+"tr": "whipX"
+},
+{
+"t0": 412.425,
+"t1": 415.65,
+"scene": "outgrow",
+"p": {
+"words": [
+"THE OLD STORY",
+"THE OLD HABITS",
+"THE OLD FEARS"
+]
+},
+"sec": "ch5",
+"pk": "ch5:4",
+"tr": "slide"
+},
+{
+"t0": 415.65,
+"t1": 419.062,
+"scene": "rewrite",
+"p": {
+"a": "I will always be afraid.",
+"b": "I have avoided difficult situations.",
+"l": "ACKNOWLEDGE · DON’T CONCLUDE"
+},
+"sec": "ch5",
+"pk": "ch5:5",
+"tr": "match"
+},
+{
+"t0": 419.062,
+"t1": 422.475,
+"scene": "stage",
+"p": {
+"m": "step"
+},
+"sec": "ch5",
+"pk": "ch5:5",
+"tr": "whipX"
+},
+{
+"t0": 422.475,
+"t1": 427.8,
+"scene": "sentence",
+"p": {
+"items": [
+"Information",
+"about what happened",
+"not a verdict",
+"on who you are"
+]
+},
+"sec": "ch5",
+"pk": "ch5:6",
+"tr": "zoom"
+},
+{
+"t0": 427.8,
+"t1": 433.125,
+"scene": "path",
+"p": {
+"steps": [
+"New experience",
+"Old assumption",
+"Tested",
+"Challenged",
+"Updated"
+],
+"t": "LET NEW EXPERIENCES CHALLENGE OLD ASSUMPTIONS"
+},
+"sec": "ch5",
+"pk": "ch5:7",
+"tr": "wipe"
+},
+{
+"t0": 433.125,
+"t1": 436.35,
+"scene": "stage",
+"p": {
+"m": "step",
+"t": "BEHAVE DIFFERENTLY, EVEN WHEN IT FEELS UNFAMILIAR"
+},
+"sec": "ch5",
+"pk": "ch5:8",
+"tr": "zoom"
+},
+{
+"t0": 436.35,
+"t1": 439.575,
+"scene": "outgrow",
+"p": {
+"words": [
+"THE OLD STORY",
+"THE OLD HABITS",
+"THE OLD FEARS"
+]
+},
+"sec": "ch5",
+"pk": "ch5:8",
+"tr": "iris"
+},
+{
+"t0": 439.575,
+"t1": 444.15,
+"scene": "hero",
+"p": {
+"icon": "eye",
+"t": "Not pretending weaknesses don’t exist",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch5",
+"pk": "ch5:9",
+"tr": "slide"
+},
+{
+"t0": 444.15,
+"t1": 449.1,
+"scene": "kin",
+"p": {
+"l": [
+"NOT PERMANENT",
+"FEATURES"
+],
+"acc": "PERMANENT",
+"v": "box"
+},
+"sec": "ch5",
+"pk": "ch5:10",
+"tr": "cut"
+},
+{
+"t0": 449.1,
+"t1": 451.1,
+"scene": "outgrow",
+"p": {},
+"sec": "ch5",
+"pk": "ch5:11",
+"tr": "iris"
+},
+{
+"t0": 451.1,
+"t1": 455.925,
+"scene": "kin",
+"p": {
+"l": [
+"YOU ARE ALLOWED",
+"TO OUTGROW IT"
+],
+"acc": "OUTGROW",
+"v": "stack"
+},
+"sec": "ch5",
+"pk": "ch5:11",
+"tr": "whipY"
+},
+{
+"t0": 455.925,
+"t1": 460.8,
+"scene": "kin",
+"p": {
+"l": [
+"ANOTHER",
+"REASON"
+],
+"acc": "REASON",
+"v": "left"
+},
+"sec": "ch6",
+"pk": "ch6:0",
+"tr": "zoom"
+},
+{
+"t0": 460.8,
+"t1": 465.375,
+"scene": "audience",
+"p": {},
+"sec": "ch6",
+"pk": "ch6:1",
+"tr": "match"
+},
+{
+"t0": 465.375,
+"t1": 469.162,
+"scene": "cards",
+"p": {
+"h": "They want to",
+"items": [
+[
+"Speak",
+"without stumbling",
+"people"
+],
+[
+"Succeed",
+"without mistakes",
+"target"
+],
+[
+"Arrive",
+"already knowing",
+"key"
+]
+]
+},
+"sec": "ch6",
+"pk": "ch6:2",
+"tr": "zoom"
+},
+{
+"t0": 469.162,
+"t1": 472.95,
+"scene": "kin",
+"p": {
+"l": [
+"AWKWARD IS",
+"PART OF IT"
+],
+"acc": "PART",
+"v": "stack"
+},
+"sec": "ch6",
+"pk": "ch6:2",
+"tr": "whipY"
+},
+{
+"t0": 472.95,
+"t1": 477.9,
+"scene": "compare",
+"p": {
+"a": [
+"Appearance of competence",
+"“look capable”",
+"protects an image"
+],
+"b": [
+"Vulnerability of learning",
+"“become capable”",
+"builds ability"
+]
+},
+"sec": "ch6",
+"pk": "ch6:3",
+"tr": "cut"
+},
+{
+"t0": 477.9,
+"t1": 480.6,
+"scene": "kin",
+"p": {
+"l": [
+"DEVELOPMENT RARELY",
+"WORKS THAT WAY"
+],
+"acc": "RARELY",
+"v": "center"
+},
+"sec": "ch6",
+"pk": "ch6:4",
+"tr": "wipe"
+},
+{
+"t0": 480.6,
+"t1": 483.875,
+"scene": "stage",
+"p": {
+"m": "step",
+"t": "FIRST ATTEMPTS ARE OFTEN AWKWARD"
+},
+"sec": "ch6",
+"pk": "ch6:5",
+"tr": "zoom"
+},
+{
+"t0": 483.875,
+"t1": 487.15,
+"scene": "mirror",
+"p": {
+"labels": [
+"INEXPERIENCED",
+"AWKWARD",
+"MISTAKES"
+],
+"m": "doubt"
+},
+"sec": "ch6",
+"pk": "ch6:5",
+"tr": "match"
+},
+{
+"t0": 487.15,
+"t1": 490.425,
+"scene": "stage",
+"p": {
+"m": "step"
+},
+"sec": "ch6",
+"pk": "ch6:5",
+"tr": "wipe"
+},
+{
+"t0": 490.425,
+"t1": 493.875,
+"scene": "hero",
+"p": {
+"icon": "warning",
+"t": "Not a reason to stop",
+"s": "",
+"lay": "center"
+},
+"sec": "ch6",
+"pk": "ch6:6",
+"tr": "whipX"
+},
+{
+"t0": 493.875,
+"t1": 497.7,
+"scene": "path",
+"p": {
+"steps": [
+"Awkward",
+"Practise",
+"Adjust",
+"Improve",
+"Capable"
+],
+"t": "PART OF BECOMING CAPABLE"
+},
+"sec": "ch6",
+"pk": "ch6:7",
+"tr": "slide"
+},
+{
+"t0": 497.7,
+"t1": 500.725,
+"scene": "audience",
+"p": {
+"m": "release"
+},
+"sec": "ch6",
+"pk": "ch6:8",
+"tr": "whipY"
+},
+{
+"t0": 500.725,
+"t1": 503.75,
+"scene": "hero",
+"p": {
+"icon": "eye",
+"t": "Seen while learning",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch6",
+"pk": "ch6:8",
+"tr": "cut"
+},
+{
+"t0": 503.75,
+"t1": 506.775,
+"scene": "kin",
+"p": {
+"l": [
+"AWKWARD IS",
+"PART OF IT"
+],
+"acc": "PART",
+"v": "stack"
+},
+"sec": "ch6",
+"pk": "ch6:8",
+"tr": "wipe"
+},
+{
+"t0": 506.775,
+"t1": 510.75,
+"scene": "row",
+"p": {
+"h": "You would be more willing to",
+"items": [
+[
+"eye",
+"ASK"
+],
+[
+"target",
+"ATTEMPT"
+],
+[
+"pen",
+"EXPRESS"
+],
+[
+"shield",
+"TAKE RESPONSIBILITY"
+]
+]
+},
+"sec": "ch6",
+"pk": "ch6:9",
+"tr": "match"
+},
+{
+"t0": 510.75,
+"t1": 514.725,
+"scene": "stage",
+"p": {
+"m": "step"
+},
+"sec": "ch6",
+"pk": "ch6:9",
+"tr": "zoom"
+},
+{
+"t0": 514.725,
+"t1": 519.3,
+"scene": "hero",
+"p": {
+"icon": "lock",
+"t": "No need to protect your image",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch6",
+"pk": "ch6:10",
+"tr": "iris"
+},
+{
+"t0": 519.3,
+"t1": 522.0,
+"scene": "hero",
+"p": {
+"icon": "chart",
+"t": "Focus on actually improving",
+"s": "",
+"lay": "center"
+},
+"sec": "ch6",
+"pk": "ch6:11",
+"tr": "cut"
+},
+{
+"t0": 522.0,
+"t1": 526.575,
+"scene": "kin",
+"p": {
+"l": [
+"NOT “NOBODY",
+"WILL JUDGE ME”"
+],
+"acc": "NOBODY",
+"v": "box"
+},
+"sec": "ch6",
+"pk": "ch6:12",
+"tr": "zoom"
+},
+{
+"t0": 526.575,
+"t1": 529.987,
+"scene": "fork",
+"p": {
+"a": "JUDGEMENT DECIDES",
+"b": "YOU ATTEMPT",
+"pick": 1
+},
+"sec": "ch6",
+"pk": "ch6:13",
+"tr": "whipX"
+},
+{
+"t0": 529.987,
+"t1": 533.4,
+"scene": "stage",
+"p": {
+"m": "step"
+},
+"sec": "ch6",
+"pk": "ch6:13",
+"tr": "whipY"
+},
+{
+"t0": 533.4,
+"t1": 537.525,
+"scene": "compare",
+"p": {
+"a": [
+"Positive statements",
+"“I am confident”",
+"repeated words"
+],
+"b": [
+"A new relationship",
+"“I act, then I trust”",
+"with your behaviour"
+]
+},
+"sec": "ch7",
+"pk": "ch7:0",
+"tr": "zoom"
+},
+{
+"t0": 537.525,
+"t1": 541.65,
+"scene": "hero",
+"p": {
+"icon": "pen",
+"t": "Choose accurate words",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch7",
+"pk": "ch7:0",
+"tr": "whipY"
+},
+{
+"t0": 541.65,
+"t1": 545.475,
+"scene": "kin",
+"p": {
+"l": [
+"A DIFFERENT",
+"RELATIONSHIP"
+],
+"acc": "RELATIONSHIP",
+"v": "left"
+},
+"sec": "ch7",
+"pk": "ch7:1",
+"tr": "zoom"
+},
+{
+"t0": 545.475,
+"t1": 550.425,
+"scene": "journal",
+"p": {
+"q": "I’m just not that kind of person."
+},
+"sec": "ch7",
+"pk": "ch7:2",
+"tr": "iris"
+},
+{
+"t0": 550.425,
+"t1": 555.0,
+"scene": "morph",
+"p": {
+"a": "I made a mistake",
+"b": "I always get it wrong",
+"la": "A TEMPORARY MISTAKE",
+"lb": "A PERMANENT IDENTITY"
+},
+"sec": "ch7",
+"pk": "ch7:3",
+"tr": "slide"
+},
+{
+"t0": 555.0,
+"t1": 557.7,
+"scene": "kin",
+"p": {
+"l": [
+"ACCURATE",
+"OBSERVATIONS"
+],
+"acc": "ACCURATE",
+"v": "box"
+},
+"sec": "ch7",
+"pk": "ch7:4",
+"tr": "wipe"
+},
+{
+"t0": 557.7,
+"t1": 560.925,
+"scene": "rewrite",
+"p": {
+"a": "I can’t do this.",
+"b": "I haven’t developed this ability yet."
+},
+"sec": "ch7",
+"pk": "ch7:5",
+"tr": "whipX"
+},
+{
+"t0": 560.925,
+"t1": 564.15,
+"scene": "hero",
+"p": {
+"icon": "shield",
+"t": "Trust your response",
+"s": "not the absence of difficulty",
+"lay": "center"
+},
+"sec": "ch7",
+"pk": "ch7:5",
+"tr": "cut"
+},
+{
+"t0": 564.15,
+"t1": 567.375,
+"scene": "rewrite",
+"p": {
+"a": "I’m always inconsistent.",
+"b": "I struggle to follow through when I’m tired."
+},
+"sec": "ch7",
+"pk": "ch7:6",
+"tr": "whipX"
+},
+{
+"t0": 567.375,
+"t1": 570.6,
+"scene": "path",
+"p": {
+"steps": [
+"Notice",
+"Rephrase",
+"Commit",
+"Complete",
+"Trust"
+]
+},
+"sec": "ch7",
+"pk": "ch7:6",
+"tr": "match"
+},
+{
+"t0": 570.6,
+"t1": 573.3,
+"scene": "hero",
+"p": {
+"icon": "seed",
+"t": "Room for practical change",
+"s": "",
+"lay": "center"
+},
+"sec": "ch7",
+"pk": "ch7:7",
+"tr": "whipY"
+},
+{
+"t0": 573.3,
+"t1": 576.337,
+"scene": "steps",
+"p": {
+"h": "Make commitments that are",
+"items": [
+"Small enough to complete",
+"Meaningful enough to matter",
+"Repeated until they’re natural"
+]
+},
+"sec": "ch7",
+"pk": "ch7:8",
+"tr": "match"
+},
+{
+"t0": 576.337,
+"t1": 579.375,
+"scene": "hero",
+"p": {
+"icon": "pen",
+"t": "Choose accurate words",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch7",
+"pk": "ch7:8",
+"tr": "whipX"
+},
+{
+"t0": 579.375,
+"t1": 582.4,
+"scene": "cards",
+"p": {
+"h": "For example",
+"items": [
+[
+"Practise",
+"a skill",
+"pen"
+],
+[
+"Speak",
+"when you’d stay silent",
+"people"
+],
+[
+"Complete",
+"the postponed task",
+"doc"
+],
+[
+"Decide",
+"without reassurance",
+"compass"
+]
+]
+},
+"sec": "ch7",
+"pk": "ch7:9",
+"tr": "slide"
+},
+{
+"t0": 582.4,
+"t1": 585.425,
+"scene": "hero",
+"p": {
+"icon": "shield",
+"t": "Trust your response",
+"s": "not the absence of difficulty",
+"lay": "center"
+},
+"sec": "ch7",
+"pk": "ch7:9",
+"tr": "wipe"
+},
+{
+"t0": 585.425,
+"t1": 588.45,
+"scene": "kin",
+"p": {
+"l": [
+"NOT YET"
+],
+"acc": "YET",
+"v": "center"
+},
+"sec": "ch7",
+"pk": "ch7:9",
+"tr": "match"
+},
+{
+"t0": 588.45,
+"t1": 593.4,
+"scene": "hero",
+"p": {
+"icon": "heart",
+"t": "Examine it without attacking yourself",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch7",
+"pk": "ch7:10",
+"tr": "wipe"
+},
+{
+"t0": 593.4,
+"t1": 596.438,
+"scene": "steps",
+"p": {
+"h": "After a mistake, ask",
+"items": [
+"What happened?",
+"What can I learn?",
+"What will I do differently?"
+]
+},
+"sec": "ch7",
+"pk": "ch7:11",
+"tr": "slide"
+},
+{
+"t0": 596.438,
+"t1": 599.475,
+"scene": "kin",
+"p": {
+"l": [
+"NOT YET"
+],
+"acc": "YET",
+"v": "center"
+},
+"sec": "ch7",
+"pk": "ch7:11",
+"tr": "iris"
+},
+{
+"t0": 599.475,
+"t1": 602.5,
+"scene": "cycle",
+"p": {
+"m": "pos",
+"n": [
+"DIFFICULTY",
+"RESPONSE",
+"TRUST"
+],
+"s": [
+"It will come",
+"You handle it",
+"Confidence steadies"
+],
+"spin": true
+},
+"sec": "ch7",
+"pk": "ch7:12",
+"tr": "cut"
+},
+{
+"t0": 602.5,
+"t1": 605.525,
+"scene": "hero",
+"p": {
+"icon": "pen",
+"t": "Choose accurate words",
+"s": "",
+"lay": "right",
+"bg": "card"
+},
+"sec": "ch7",
+"pk": "ch7:12",
+"tr": "zoom"
+},
+{
+"t0": 605.525,
+"t1": 608.55,
+"scene": "kin",
+"p": {
+"l": [
+"NOT YET"
+],
+"acc": "YET",
+"v": "center"
+},
+"sec": "ch7",
+"pk": "ch7:12",
+"tr": "wipe"
+},
+{
+"t0": 608.55,
+"t1": 613.425,
+"scene": "kin",
+"p": {
+"l": [
+"NOT SIMPLY",
+"DISCOVERED"
+],
+"acc": "DISCOVERED",
+"v": "left"
+},
+"sec": "concl",
+"pk": "concl:0",
+"tr": "zoom"
+},
+{
+"t0": 613.425,
+"t1": 617.55,
+"scene": "hero",
+"p": {
+"icon": "seed",
+"t": "Something you develop",
+"s": "",
+"lay": "center"
+},
+"sec": "concl",
+"pk": "concl:0",
+"tr": "wipe"
+},
+{
+"t0": 617.55,
+"t1": 622.125,
+"scene": "path",
+"p": {
+"steps": [
+"Live",
+"Choose",
+"Act",
+"Learn",
+"Become"
+],
+"t": "DEVELOPED THROUGH THE WAY YOU LIVE"
+},
+"sec": "concl",
+"pk": "concl:1",
+"tr": "zoom"
+},
+{
+"t0": 622.125,
+"t1": 627.45,
+"scene": "fork",
+"p": {
+"a": "WITHDRAW",
+"b": "PARTICIPATE",
+"pick": 1
+},
+"sec": "concl",
+"pk": "concl:2",
+"tr": "whipX"
+},
+{
+"t0": 627.45,
+"t1": 629.45,
+"scene": "tally",
+"p": {
+"n": 28,
+"from": 10,
+"t": "EVIDENCE YOU ARE MORE CAPABLE THAN YOU BELIEVED"
+},
+"sec": "concl",
+"pk": "concl:3",
+"tr": "cut"
+},
+{
+"t0": 629.45,
+"t1": 634.275,
+"scene": "kin",
+"p": {
+"l": [
+"EVERY DECISION",
+"TEACHES YOU"
+],
+"acc": "TEACHES",
+"v": "left"
+},
+"sec": "concl",
+"pk": "concl:3",
+"tr": "match"
+},
+{
+"t0": 634.275,
+"t1": 638.438,
+"scene": "rewrite",
+"p": {
+"a": "I’m a failure.",
+"b": "That attempt failed. I learned from it.",
+"l": "FAILURE WITHOUT DEFINITION"
+},
+"sec": "concl",
+"pk": "concl:4",
+"tr": "cut"
+},
+{
+"t0": 638.438,
+"t1": 642.6,
+"scene": "hero",
+"p": {
+"icon": "seed",
+"t": "Something you develop",
+"s": "",
+"lay": "center"
+},
+"sec": "concl",
+"pk": "concl:4",
+"tr": "slide"
+},
+{
+"t0": 642.6,
+"t1": 647.175,
+"scene": "hero",
+"p": {
+"icon": "calendar",
+"t": "Not overnight",
+"s": "",
+"lay": "center"
+},
+"sec": "concl",
+"pk": "concl:5",
+"tr": "whipX"
+},
+{
+"t0": 647.175,
+"t1": 650.213,
+"scene": "kin",
+"p": {
+"l": [
+"LIMITATIONS ARE NOT",
+"DEFINITIONS"
+],
+"acc": "DEFINITIONS",
+"v": "stack"
+},
+"sec": "concl",
+"pk": "concl:6",
+"tr": "iris"
+},
+{
+"t0": 650.213,
+"t1": 653.25,
+"scene": "mirror",
+"p": {
+"labels": [
+"CAPABLE",
+"TRUSTWORTHY"
+],
+"m": "trust"
+},
+"sec": "concl",
+"pk": "concl:6",
+"tr": "match"
+},
+{
+"t0": 653.25,
+"t1": 657.4,
+"scene": "cycle",
+"p": {
+"m": "pos",
+"n": [
+"BELIEFS",
+"CHOICES",
+"EXPERIENCES"
+],
+"s": [
+"What you hold",
+"What you make",
+"What you accumulate"
+],
+"hl": 0
+},
+"sec": "concl",
+"pk": "concl:7",
+"tr": "whipY"
+},
+{
+"t0": 657.4,
+"t1": 661.55,
+"scene": "cycle",
+"p": {
+"m": "pos",
+"n": [
+"BELIEFS",
+"CHOICES",
+"EXPERIENCES"
+],
+"s": [
+"What you hold",
+"What you make",
+"What you accumulate"
+],
+"spin": true
+},
+"sec": "concl",
+"pk": "concl:7",
+"tr": "cut"
+},
+{
+"t0": 661.55,
+"t1": 665.7,
+"scene": "kin",
+"p": {
+"l": [
+"EVERY DECISION",
+"TEACHES YOU"
+],
+"acc": "TEACHES",
+"v": "left"
+},
+"sec": "concl",
+"pk": "concl:7",
+"tr": "iris"
+},
+{
+"t0": 665.7,
+"t1": 668.4,
+"scene": "kin",
+"p": {
+"l": [
+"A DIFFERENT",
+"QUESTION"
+],
+"acc": "QUESTION",
+"v": "center"
+},
+"sec": "concl",
+"pk": "concl:8",
+"tr": "match"
+},
+{
+"t0": 668.4,
+"t1": 671.85,
+"scene": "kin",
+"p": {
+"l": [
+"NOT “AM I CONFIDENT",
+"ENOUGH TO BEGIN?”"
+],
+"acc": "ENOUGH",
+"v": "box"
+},
+"sec": "concl",
+"pk": "concl:9",
+"tr": "zoom"
+},
+{
+"t0": 671.85,
+"t1": 677.175,
+"scene": "mirror",
+"p": {
+"labels": [
+"PARTICIPATES",
+"KEEPS PROMISES",
+"LEARNS",
+"FOLLOWS THROUGH"
+],
+"m": "trust",
+"t": "WHAT ARE YOUR DECISIONS TEACHING YOU TO BECOME?"
+},
+"sec": "concl",
+"pk": "concl:10",
+"tr": "cut"
+},
+{
+"t0": 677.175,
+"t1": 680.45,
+"scene": "cycle",
+"p": {
+"m": "pos",
+"n": [
+"ATTEMPT",
+"AVOID",
+"LEARN"
+],
+"s": [
+"What you try",
+"What you skip",
+"What you allow"
+],
+"hl": 0,
+"t": "YOU BECOME WHO YOU BELIEVE YOU ARE"
+},
+"sec": "concl",
+"pk": "concl:11",
+"tr": "slide"
+},
+{
+"t0": 680.45,
+"t1": 683.725,
+"scene": "kin",
+"p": {
+"l": [
+"EVERY DECISION",
+"TEACHES YOU"
+],
+"acc": "TEACHES",
+"v": "left"
+},
+"sec": "concl",
+"pk": "concl:11",
+"tr": "wipe"
+},
+{
+"t0": 683.725,
+"t1": 687.0,
+"scene": "mirror",
+"p": {
+"labels": [
+"CAPABLE",
+"TRUSTWORTHY"
+],
+"m": "trust"
+},
+"sec": "concl",
+"pk": "concl:11",
+"tr": "iris"
+},
+{
+"t0": 687.0,
+"t1": 690.975,
+"scene": "tally",
+"p": {
+"n": 28,
+"from": 18,
+"t": "CHANGE THE EVIDENCE · CHANGE THE POSSIBILITIES"
+},
+"sec": "concl",
+"pk": "concl:12",
+"tr": "cut"
+},
+{
+"t0": 690.975,
+"t1": 694.95,
+"scene": "hero",
+"p": {
+"icon": "seed",
+"t": "Something you develop",
+"s": "",
+"lay": "center"
+},
+"sec": "concl",
+"pk": "concl:12",
+"tr": "match"
+},
+{
+"t0": 694.95,
+"t1": 703.45,
+"scene": "bfinale",
+"p": {},
+"sec": "concl",
+"pk": "concl:13",
+"tr": "flash"
+},
+{
+"t0": 703.45,
+"t1": 716.975,
+"scene": "bcta",
+"p": {},
+"sec": "cta",
+"pk": "cta:0",
+"tr": "zoom"
+}
+],
+"paras": [
+{
+"key": "intro:0",
+"sec": "intro",
+"name": "Introduction — The Person You Think You Are",
+"t0": 0.6,
+"t1": 2.85,
+"text": "Who do you believe you are?"
+},
+{
+"key": "intro:1",
+"sec": "intro",
+"name": "Introduction — The Person You Think You Are",
+"t0": 7.5,
+"t1": 16.875,
+"text": "Not the person you describe to other people. Not the version of yourself you present online. But the person you privately believe yourself to be."
+},
+{
+"key": "intro:2",
+"sec": "intro",
+"name": "Introduction — The Person You Think You Are",
+"t0": 17.325,
+"t1": 28.95,
+"text": "The person who hesitates before speaking. The person who assumes failure before attempting something difficult. The person who questions their abilities even when an opportunity is right in front of them."
+},
+{
+"key": "intro:3",
+"sec": "intro",
+"name": "Introduction — The Person You Think You Are",
+"t0": 29.4,
+"t1": 32.775,
+"text": "These beliefs might feel like observations about your personality."
+},
+{
+"key": "intro:4",
+"sec": "intro",
+"name": "Introduction — The Person You Think You Are",
+"t0": 33.225,
+"t1": 43.35,
+"text": "But what if some of the things you call your personality are simply conclusions you have repeated for so long that they have started to feel permanent?"
+},
+{
+"key": "intro:5",
+"sec": "intro",
+"name": "Introduction — The Person You Think You Are",
+"t0": 43.8,
+"t1": 52.05,
+"text": "Perhaps you have convinced yourself that you’re not confident, not capable, not disciplined or simply not the kind of person who succeeds."
+},
+{
+"key": "intro:6",
+"sec": "intro",
+"name": "Introduction — The Person You Think You Are",
+"t0": 52.5,
+"t1": 57.375,
+"text": "And once you begin believing those things, your behaviour can start reflecting them."
+},
+{
+"key": "intro:7",
+"sec": "intro",
+"name": "Introduction — The Person You Think You Are",
+"t0": 57.825,
+"t1": 67.2,
+"text": "You avoid certain situations. You lower your expectations. You withdraw from opportunities. Eventually, your experiences appear to confirm the very beliefs that created those behaviours."
+},
+{
+"key": "intro:8",
+"sec": "intro",
+"name": "Introduction — The Person You Think You Are",
+"t0": 67.65,
+"t1": 76.65,
+"text": "This is one of the most important relationships in personal development: the relationship between what you believe about yourself and what you repeatedly do."
+},
+{
+"key": "intro:9",
+"sec": "intro",
+"name": "Introduction — The Person You Think You Are",
+"t0": 77.1,
+"t1": 86.1,
+"text": "Because the person you become is influenced not only by what happens to you, but also by the meaning you assign to those experiences."
+},
+{
+"key": "ch1:0",
+"sec": "ch1",
+"name": "Chapter 1 — The Invisible Identity",
+"t0": 87.6,
+"t1": 91.725,
+"text": "Your identity is more than your name, background or personal history."
+},
+{
+"key": "ch1:1",
+"sec": "ch1",
+"name": "Chapter 1 — The Invisible Identity",
+"t0": 92.175,
+"t1": 100.425,
+"text": "It also includes the assumptions you hold about your abilities, your limitations and what you believe is possible for someone like you."
+},
+{
+"key": "ch1:2",
+"sec": "ch1",
+"name": "Chapter 1 — The Invisible Identity",
+"t0": 100.875,
+"t1": 106.5,
+"text": "Think about the difference between saying, “I failed at something” and saying, “I’m a failure.”"
+},
+{
+"key": "ch1:3",
+"sec": "ch1",
+"name": "Chapter 1 — The Invisible Identity",
+"t0": 106.95,
+"t1": 108.825,
+"text": "The first describes an experience."
+},
+{
+"key": "ch1:4",
+"sec": "ch1",
+"name": "Chapter 1 — The Invisible Identity",
+"t0": 109.275,
+"t1": 112.275,
+"text": "The second turns that experience into an identity."
+},
+{
+"key": "ch1:5",
+"sec": "ch1",
+"name": "Chapter 1 — The Invisible Identity",
+"t0": 112.725,
+"t1": 113.85,
+"text": "That distinction matters."
+},
+{
+"key": "ch1:6",
+"sec": "ch1",
+"name": "Chapter 1 — The Invisible Identity",
+"t0": 114.3,
+"t1": 121.05,
+"text": "When a temporary setback becomes part of how you define yourself, it can influence what you attempt next."
+},
+{
+"key": "ch1:7",
+"sec": "ch1",
+"name": "Chapter 1 — The Invisible Identity",
+"t0": 121.5,
+"t1": 135.75,
+"text": "You might stop applying for opportunities because you believe rejection is inevitable. You might avoid speaking because you assume your opinions aren’t valuable. You might abandon a goal because one unsuccessful attempt has convinced you that you’re incapable."
+},
+{
+"key": "ch1:8",
+"sec": "ch1",
+"name": "Chapter 1 — The Invisible Identity",
+"t0": 136.2,
+"t1": 139.575,
+"text": "The experience itself may have lasted only a moment."
+},
+{
+"key": "ch1:9",
+"sec": "ch1",
+"name": "Chapter 1 — The Invisible Identity",
+"t0": 140.025,
+"t1": 144.9,
+"text": "But the conclusion you formed from it can influence your behaviour for years."
+},
+{
+"key": "ch1:10",
+"sec": "ch1",
+"name": "Chapter 1 — The Invisible Identity",
+"t0": 145.35,
+"t1": 148.35,
+"text": "This is why examining your internal beliefs matters."
+},
+{
+"key": "ch1:11",
+"sec": "ch1",
+"name": "Chapter 1 — The Invisible Identity",
+"t0": 148.8,
+"t1": 158.55,
+"text": "You cannot change every experience that shaped your past. But you can question whether the conclusions you drew from those experiences deserve to govern your future."
+},
+{
+"key": "ch2:0",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 160.05,
+"t1": 162.675,
+"text": "Beliefs about yourself rarely remain abstract ideas."
+},
+{
+"key": "ch2:1",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 163.125,
+"t1": 164.25,
+"text": "They influence decisions."
+},
+{
+"key": "ch2:2",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 164.7,
+"t1": 168.825,
+"text": "Imagine someone who believes they are naturally incapable of public speaking."
+},
+{
+"key": "ch2:3",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 169.275,
+"t1": 176.775,
+"text": "When an opportunity appears, they immediately feel uncomfortable. They hesitate, avoid volunteering and allow someone else to take their place."
+},
+{
+"key": "ch2:4",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 177.225,
+"t1": 180.225,
+"text": "Because they never practise, their ability develops slowly."
+},
+{
+"key": "ch2:5",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 180.675,
+"t1": 188.925,
+"text": "Later, when another opportunity appears, they remember their lack of experience and interpret it as evidence that they were right all along."
+},
+{
+"key": "ch2:6",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 189.375,
+"t1": 190.5,
+"text": "The cycle continues."
+},
+{
+"key": "ch2:7",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 190.95,
+"t1": 194.7,
+"text": "Belief influences behaviour. Behaviour influences experience. Experience then reinforces belief."
+},
+{
+"key": "ch2:8",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 195.15,
+"t1": 198.525,
+"text": "This relationship can work in the opposite direction too."
+},
+{
+"key": "ch2:9",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 198.975,
+"t1": 207.6,
+"text": "Someone who believes they can improve may be more willing to attempt difficult tasks. They practise, make mistakes, adjust and gradually develop competence."
+},
+{
+"key": "ch2:10",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 208.05,
+"t1": 211.8,
+"text": "Their experiences provide evidence that their abilities are not fixed."
+},
+{
+"key": "ch2:11",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 212.25,
+"t1": 220.5,
+"text": "This is closely connected to self-efficacy: the belief that you can organise and carry out the actions required to handle particular situations."
+},
+{
+"key": "ch2:12",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 220.95,
+"t1": 227.325,
+"text": "Self-efficacy is not simply positive thinking. It develops partly through experience, especially through successfully working through challenges."
+},
+{
+"key": "ch2:13",
+"sec": "ch2",
+"name": "Chapter 2 — How Beliefs Become Behaviour",
+"t0": 227.775,
+"t1": 235.65,
+"text": "The important lesson is that your beliefs can influence the opportunities you pursue and the experiences you allow yourself to accumulate."
+},
+{
+"key": "ch3:0",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 237.15,
+"t1": 240.9,
+"text": "Self-doubt is not always a sign that you lack ability."
+},
+{
+"key": "ch3:1",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 241.35,
+"t1": 244.35,
+"text": "Sometimes it reflects the way you interpret uncertainty."
+},
+{
+"key": "ch3:2",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 244.8,
+"t1": 256.05,
+"text": "You might assume that feeling nervous means you’re unprepared. You might interpret a mistake as proof that you’re incapable. You might compare your beginning to someone else’s years of experience."
+},
+{
+"key": "ch3:3",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 256.5,
+"t1": 260.625,
+"text": "And gradually, you develop expectations that make unfamiliar situations feel threatening."
+},
+{
+"key": "ch3:4",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 261.075,
+"t1": 263.325,
+"text": "Social comparison can make this worse."
+},
+{
+"key": "ch3:5",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 263.775,
+"t1": 276.15,
+"text": "You see someone speaking confidently, producing impressive work or achieving something you want. You observe the result, but you rarely see the years of practice, failed attempts and uncertainty that came before it."
+},
+{
+"key": "ch3:6",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 276.6,
+"t1": 280.35,
+"text": "You compare your private doubts with somebody else’s public performance."
+},
+{
+"key": "ch3:7",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 280.8,
+"t1": 283.05,
+"text": "That comparison creates an unfair standard."
+},
+{
+"key": "ch3:8",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 283.5,
+"t1": 287.25,
+"text": "It can make ordinary learning experiences feel like personal inadequacies."
+},
+{
+"key": "ch3:9",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 287.7,
+"t1": 291.075,
+"text": "But confidence does not require the absence of uncertainty."
+},
+{
+"key": "ch3:10",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 291.525,
+"t1": 302.775,
+"text": "You can feel nervous and still participate. You can question yourself and still make a decision. You can recognise that you’re inexperienced without treating that inexperience as a permanent limitation."
+},
+{
+"key": "ch3:11",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 303.225,
+"t1": 305.85,
+"text": "The objective isn’t to eliminate every doubt."
+},
+{
+"key": "ch3:12",
+"sec": "ch3",
+"name": "Chapter 3 — Why You Keep Doubting Yourself",
+"t0": 306.3,
+"t1": 310.425,
+"text": "It’s to stop allowing doubt to make every decision for you."
+},
+{
+"key": "ch4:0",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 311.925,
+"t1": 314.925,
+"text": "You cannot build genuine self-trust through promises alone."
+},
+{
+"key": "ch4:1",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 315.375,
+"t1": 318.0,
+"text": "You build it by giving yourself evidence."
+},
+{
+"key": "ch4:2",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 318.45,
+"t1": 327.45,
+"text": "Every time you decide to do something important and follow through, you create an experience that can strengthen your belief in your own reliability."
+},
+{
+"key": "ch4:3",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 327.9,
+"t1": 336.525,
+"text": "It might be completing a difficult task, having a conversation you’ve been avoiding, practising a skill or maintaining a commitment when motivation disappears."
+},
+{
+"key": "ch4:4",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 336.975,
+"t1": 339.225,
+"text": "Individually, these actions might seem insignificant."
+},
+{
+"key": "ch4:5",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 339.675,
+"t1": 343.05,
+"text": "But they gradually change the evidence available to you."
+},
+{
+"key": "ch4:6",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 343.5,
+"t1": 349.5,
+"text": "Instead of repeatedly telling yourself that you are unreliable, you begin accumulating experiences that demonstrate responsibility."
+},
+{
+"key": "ch4:7",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 349.95,
+"t1": 356.325,
+"text": "Instead of assuming you cannot handle discomfort, you remember situations in which you faced it and continued."
+},
+{
+"key": "ch4:8",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 356.775,
+"t1": 359.025,
+"text": "This is why small commitments matter."
+},
+{
+"key": "ch4:9",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 359.475,
+"t1": 362.85,
+"text": "Make realistic promises. Keep them. Increase the difficulty gradually."
+},
+{
+"key": "ch4:10",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 363.3,
+"t1": 367.8,
+"text": "Do not build your identity around extraordinary intentions that you repeatedly abandon."
+},
+{
+"key": "ch4:11",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 368.25,
+"t1": 371.25,
+"text": "Build it around actions you can consistently support."
+},
+{
+"key": "ch4:12",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 371.7,
+"t1": 373.575,
+"text": "The objective is not perfection."
+},
+{
+"key": "ch4:13",
+"sec": "ch4",
+"name": "Chapter 4 — The Evidence You Give Yourself",
+"t0": 374.025,
+"t1": 379.65,
+"text": "It is developing a relationship with yourself in which your decisions begin to carry weight."
+},
+{
+"key": "ch5:0",
+"sec": "ch5",
+"name": "Chapter 5 — Stop Making Your Past Your Identity",
+"t0": 381.15,
+"t1": 389.4,
+"text": "One of the most restrictive beliefs you can develop is the idea that your past determines what you are capable of becoming."
+},
+{
+"key": "ch5:1",
+"sec": "ch5",
+"name": "Chapter 5 — Stop Making Your Past Your Identity",
+"t0": 389.85,
+"t1": 396.975,
+"text": "Perhaps you have repeatedly procrastinated. Perhaps you have abandoned goals, avoided challenges or allowed fear to influence important decisions."
+},
+{
+"key": "ch5:2",
+"sec": "ch5",
+"name": "Chapter 5 — Stop Making Your Past Your Identity",
+"t0": 397.425,
+"t1": 403.05,
+"text": "Those experiences matter, but they do not have to become permanent definitions of your character."
+},
+{
+"key": "ch5:3",
+"sec": "ch5",
+"name": "Chapter 5 — Stop Making Your Past Your Identity",
+"t0": 403.5,
+"t1": 408.75,
+"text": "There is a difference between recognising a pattern and accepting it as your identity."
+},
+{
+"key": "ch5:4",
+"sec": "ch5",
+"name": "Chapter 5 — Stop Making Your Past Your Identity",
+"t0": 409.2,
+"t1": 415.2,
+"text": "You can acknowledge that you have been inconsistent without deciding that you are incapable of consistency."
+},
+{
+"key": "ch5:5",
+"sec": "ch5",
+"name": "Chapter 5 — Stop Making Your Past Your Identity",
+"t0": 415.65,
+"t1": 422.025,
+"text": "You can recognise that you have avoided difficult situations without concluding that you will always be afraid."
+},
+{
+"key": "ch5:6",
+"sec": "ch5",
+"name": "Chapter 5 — Stop Making Your Past Your Identity",
+"t0": 422.475,
+"t1": 427.35,
+"text": "Your past provides information. It does not need to become a life sentence."
+},
+{
+"key": "ch5:7",
+"sec": "ch5",
+"name": "Chapter 5 — Stop Making Your Past Your Identity",
+"t0": 427.8,
+"t1": 432.675,
+"text": "Changing how you see yourself requires allowing new experiences to challenge old assumptions."
+},
+{
+"key": "ch5:8",
+"sec": "ch5",
+"name": "Chapter 5 — Stop Making Your Past Your Identity",
+"t0": 433.125,
+"t1": 439.125,
+"text": "You have to give yourself opportunities to behave differently, even when the new behaviour feels unfamiliar."
+},
+{
+"key": "ch5:9",
+"sec": "ch5",
+"name": "Chapter 5 — Stop Making Your Past Your Identity",
+"t0": 439.575,
+"t1": 443.7,
+"text": "This does not mean pretending that your weaknesses do not exist."
+},
+{
+"key": "ch5:10",
+"sec": "ch5",
+"name": "Chapter 5 — Stop Making Your Past Your Identity",
+"t0": 444.15,
+"t1": 448.65,
+"text": "It means refusing to treat them as permanent features of your identity."
+},
+{
+"key": "ch5:11",
+"sec": "ch5",
+"name": "Chapter 5 — Stop Making Your Past Your Identity",
+"t0": 449.1,
+"t1": 455.475,
+"text": "You are allowed to outgrow the version of yourself that was built around fear, insecurity and avoidance."
+},
+{
+"key": "ch6:0",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 456.975,
+"t1": 460.35,
+"text": "There is another reason people struggle to develop confidence."
+},
+{
+"key": "ch6:1",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 460.8,
+"t1": 464.925,
+"text": "They become too concerned with how they appear to other people."
+},
+{
+"key": "ch6:2",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 465.375,
+"t1": 472.5,
+"text": "They want to speak without stumbling, succeed without making mistakes and enter unfamiliar situations already knowing what to do."
+},
+{
+"key": "ch6:3",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 472.95,
+"t1": 477.45,
+"text": "They want the appearance of competence without experiencing the vulnerability of learning."
+},
+{
+"key": "ch6:4",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 477.9,
+"t1": 480.15,
+"text": "But development rarely works that way."
+},
+{
+"key": "ch6:5",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 480.6,
+"t1": 489.975,
+"text": "When you begin something unfamiliar, you might look inexperienced. Your first attempts might be awkward. You might make decisions that you later recognise were mistakes."
+},
+{
+"key": "ch6:6",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 490.425,
+"t1": 493.425,
+"text": "That is not evidence that you should stop."
+},
+{
+"key": "ch6:7",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 493.875,
+"t1": 497.25,
+"text": "It is part of the process of becoming capable."
+},
+{
+"key": "ch6:8",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 497.7,
+"t1": 506.325,
+"text": "Think about how much of your life could change if you stopped treating other people’s opinions as the final authority on your potential."
+},
+{
+"key": "ch6:9",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 506.775,
+"t1": 514.275,
+"text": "You would be more willing to ask questions, attempt difficult things, express your ideas and take responsibility for your decisions."
+},
+{
+"key": "ch6:10",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 514.725,
+"t1": 518.85,
+"text": "You would no longer need every action to protect your image."
+},
+{
+"key": "ch6:11",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 519.3,
+"t1": 521.55,
+"text": "You could focus on actually improving."
+},
+{
+"key": "ch6:12",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 522.0,
+"t1": 526.125,
+"text": "Real confidence does not mean believing that nobody will judge you."
+},
+{
+"key": "ch6:13",
+"sec": "ch6",
+"name": "Chapter 6 — The Courage to Be Seen",
+"t0": 526.575,
+"t1": 532.95,
+"text": "It means understanding that being judged does not have to determine what you are willing to attempt."
+},
+{
+"key": "ch7:0",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 534.45,
+"t1": 541.2,
+"text": "If your self-belief has been shaped by repeated experiences, then changing it requires more than repeating positive statements."
+},
+{
+"key": "ch7:1",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 541.65,
+"t1": 545.025,
+"text": "It requires a different relationship with your own behaviour."
+},
+{
+"key": "ch7:2",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 545.475,
+"t1": 549.975,
+"text": "Start by paying attention to the language you use when describing yourself."
+},
+{
+"key": "ch7:3",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 550.425,
+"t1": 554.55,
+"text": "Notice when you turn a temporary mistake into a permanent identity."
+},
+{
+"key": "ch7:4",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 555.0,
+"t1": 557.25,
+"text": "Replace absolute conclusions with accurate observations."
+},
+{
+"key": "ch7:5",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 557.7,
+"t1": 563.7,
+"text": "Instead of saying, “I can’t do this,” recognise that you haven’t developed the necessary ability yet."
+},
+{
+"key": "ch7:6",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 564.15,
+"t1": 570.15,
+"text": "Instead of saying, “I’m always inconsistent,” identify the situations in which you struggle to follow through."
+},
+{
+"key": "ch7:7",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 570.6,
+"t1": 572.85,
+"text": "This creates room for practical change."
+},
+{
+"key": "ch7:8",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 573.3,
+"t1": 578.925,
+"text": "Then begin making commitments that are small enough to complete but meaningful enough to matter."
+},
+{
+"key": "ch7:9",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 579.375,
+"t1": 588.0,
+"text": "Practise a skill. Speak when you would normally remain silent. Complete the task you keep postponing. Make a decision without repeatedly seeking reassurance."
+},
+{
+"key": "ch7:10",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 588.45,
+"t1": 592.95,
+"text": "And when you make a mistake, examine it without attacking your identity."
+},
+{
+"key": "ch7:11",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 593.4,
+"t1": 599.025,
+"text": "Ask what happened, what you can learn and what you will do differently next time."
+},
+{
+"key": "ch7:12",
+"sec": "ch7",
+"name": "Chapter 7 — Building a Different Relationship With Yourself",
+"t0": 599.475,
+"t1": 608.1,
+"text": "Confidence becomes more stable when you learn to trust your ability to respond to difficulty rather than expecting yourself to avoid it entirely."
+},
+{
+"key": "concl:0",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 609.6,
+"t1": 617.1,
+"text": "Perhaps the most important thing to understand about confidence is that it is not simply something you discover inside yourself."
+},
+{
+"key": "concl:1",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 617.55,
+"t1": 621.675,
+"text": "It is also something you develop through the way you live."
+},
+{
+"key": "concl:2",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 622.125,
+"t1": 627.0,
+"text": "Every decision to participate instead of withdraw gives you an opportunity to learn."
+},
+{
+"key": "concl:3",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 627.45,
+"t1": 633.825,
+"text": "Every difficult action you complete can provide evidence that you are more capable than you once believed."
+},
+{
+"key": "concl:4",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 634.275,
+"t1": 642.15,
+"text": "Every time you respond to failure without allowing it to define you, you create room for a different understanding of yourself."
+},
+{
+"key": "concl:5",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 642.6,
+"t1": 646.725,
+"text": "You do not need to become a completely different person overnight."
+},
+{
+"key": "concl:6",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 647.175,
+"t1": 652.8,
+"text": "You need to stop treating your current limitations as permanent definitions of who you are."
+},
+{
+"key": "concl:7",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 653.25,
+"t1": 665.25,
+"text": "Because the beliefs you hold about yourself influence the choices you make. Those choices influence the experiences you accumulate. And those experiences can gradually reshape the person you believe yourself to be."
+},
+{
+"key": "concl:8",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 665.7,
+"t1": 667.95,
+"text": "So ask yourself a different question."
+},
+{
+"key": "concl:9",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 668.4,
+"t1": 671.4,
+"text": "Not whether you feel confident enough to begin."
+},
+{
+"key": "concl:10",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 671.85,
+"t1": 676.725,
+"text": "But what kind of person your repeated decisions are teaching you to become."
+},
+{
+"key": "concl:11",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 677.175,
+"t1": 686.55,
+"text": "You become who you believe you are, partly because your beliefs influence what you attempt, what you avoid and what you allow yourself to learn."
+},
+{
+"key": "concl:12",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 687.0,
+"t1": 694.5,
+"text": "And when you begin changing the evidence behind those beliefs, you begin changing the possibilities you can see for yourself."
+},
+{
+"key": "concl:13",
+"sec": "concl",
+"name": "Conclusion — Becoming Someone Different",
+"t0": 694.95,
+"t1": 700.2,
+"text": "Stop waiting to become someone you believe in. Start becoming someone you can trust."
+},
+{
+"key": "cta:0",
+"sec": "cta",
+"name": "CTA",
+"t0": 704.5,
+"t1": 715.375,
+"text": "If you’d like to develop stronger self-belief and build the confidence to act on your potential, explore Confidence Accelerator: Build Unshakeable Self-Belief. You’ll find the link in the description."
+}
+],
+"chapters": [
+{
+"t": 7.5,
+"num": "INTRODUCTION",
+"name": "The Person You Think You Are"
+},
+{
+"t": 86.55,
+"num": "CHAPTER 1",
+"name": "The Invisible Identity"
+},
+{
+"t": 159.0,
+"num": "CHAPTER 2",
+"name": "How Beliefs Become Behaviour"
+},
+{
+"t": 236.1,
+"num": "CHAPTER 3",
+"name": "Why You Keep Doubting Yourself"
+},
+{
+"t": 310.875,
+"num": "CHAPTER 4",
+"name": "The Evidence You Give Yourself"
+},
+{
+"t": 380.1,
+"num": "CHAPTER 5",
+"name": "Stop Making Your Past Your Identity"
+},
+{
+"t": 455.925,
+"num": "CHAPTER 6",
+"name": "The Courage to Be Seen"
+},
+{
+"t": 533.4,
+"num": "CHAPTER 7",
+"name": "Building a Different Relationship With Yourself"
+},
+{
+"t": 608.55,
+"num": "CONCLUSION",
+"name": "Becoming Someone Different"
+}
+]
+}
