@@ -1,0 +1,830 @@
+{
+"integrated_lufs": -20.0,
+"true_peak_dbtp": -2.0,
+"cues": [
+{
+"t": 0.6,
+"label": "section intro"
+},
+{
+"t": 3.3,
+"label": "flash \u2192 btitle"
+},
+{
+"t": 3.4,
+"label": "TITLE"
+},
+{
+"t": 7.38,
+"label": "iris \u2192 selves"
+},
+{
+"t": 12.33,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 14.45,
+"label": "cut \u2192 cycle"
+},
+{
+"t": 17.325,
+"label": "match \u2192 stage"
+},
+{
+"t": 21.23,
+"label": "whipX \u2192 mirror"
+},
+{
+"t": 23.655,
+"label": "iris \u2192 doors"
+},
+{
+"t": 29.28,
+"label": "wipe \u2192 hero"
+},
+{
+"t": 33.225,
+"label": "match \u2192 kin"
+},
+{
+"t": 39.68,
+"label": "whipX \u2192 dots"
+},
+{
+"t": 41.68,
+"label": "slide \u2192 cycle"
+},
+{
+"t": 43.68,
+"label": "zoom \u2192 mirror"
+},
+{
+"t": 48.03,
+"label": "wipe \u2192 kin"
+},
+{
+"t": 52.5,
+"label": "cut \u2192 cycle"
+},
+{
+"t": 57.705,
+"label": "iris \u2192 doors"
+},
+{
+"t": 60.98,
+"label": "slide \u2192 cycle"
+},
+{
+"t": 64.375,
+"label": "match \u2192 kin"
+},
+{
+"t": 67.53,
+"label": "slide \u2192 kin"
+},
+{
+"t": 70.8,
+"label": "cut \u2192 compare"
+},
+{
+"t": 72.68,
+"label": "slide \u2192 cycle"
+},
+{
+"t": 76.98,
+"label": "whipX \u2192 hero"
+},
+{
+"t": 80.13,
+"label": "zoom \u2192 journal"
+},
+{
+"t": 83.28,
+"label": "wipe \u2192 cycle"
+},
+{
+"t": 86.43,
+"label": "zoom \u2192 cards"
+},
+{
+"t": 86.55,
+"label": "section ch1"
+},
+{
+"t": 92.175,
+"label": "cut \u2192 row"
+},
+{
+"t": 97.005,
+"label": "whipY \u2192 hero"
+},
+{
+"t": 100.755,
+"label": "wipe \u2192 kin"
+},
+{
+"t": 103.793,
+"label": "slide \u2192 path"
+},
+{
+"t": 106.95,
+"label": "match \u2192 hero"
+},
+{
+"t": 109.155,
+"label": "whipY \u2192 morph"
+},
+{
+"t": 112.725,
+"label": "cut \u2192 kin"
+},
+{
+"t": 114.18,
+"label": "iris \u2192 hero"
+},
+{
+"t": 117.78,
+"label": "zoom \u2192 doors"
+},
+{
+"t": 121.38,
+"label": "wipe \u2192 doors"
+},
+{
+"t": 127.455,
+"label": "whipX \u2192 stage"
+},
+{
+"t": 129.825,
+"label": "match \u2192 curve"
+},
+{
+"t": 132.405,
+"label": "slide \u2192 path"
+},
+{
+"t": 136.08,
+"label": "zoom \u2192 hero"
+},
+{
+"t": 139.905,
+"label": "whipY \u2192 dots"
+},
+{
+"t": 145.23,
+"label": "slide \u2192 mirror"
+},
+{
+"t": 148.68,
+"label": "whipX \u2192 compare"
+},
+{
+"t": 154.88,
+"label": "wipe \u2192 kin"
+},
+{
+"t": 156.88,
+"label": "iris \u2192 hero"
+},
+{
+"t": 158.88,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 159.0,
+"label": "section ch2"
+},
+{
+"t": 163.005,
+"label": "whipY \u2192 fork"
+},
+{
+"t": 164.58,
+"label": "whipX \u2192 stage"
+},
+{
+"t": 169.155,
+"label": "iris \u2192 both"
+},
+{
+"t": 171.855,
+"label": "wipe \u2192 stage"
+},
+{
+"t": 177.225,
+"label": "match \u2192 curve"
+},
+{
+"t": 180.555,
+"label": "zoom \u2192 journal"
+},
+{
+"t": 184.905,
+"label": "slide \u2192 doors"
+},
+{
+"t": 189.255,
+"label": "iris \u2192 cycle"
+},
+{
+"t": 190.83,
+"label": "whipX \u2192 cycle"
+},
+{
+"t": 192.23,
+"label": "slide \u2192 cycle"
+},
+{
+"t": 193.75,
+"label": "cut \u2192 cycle"
+},
+{
+"t": 195.03,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 198.855,
+"label": "whipY \u2192 cycle"
+},
+{
+"t": 200.855,
+"label": "zoom \u2192 steps"
+},
+{
+"t": 204.905,
+"label": "whipY \u2192 path"
+},
+{
+"t": 208.05,
+"label": "cut \u2192 tally"
+},
+{
+"t": 212.13,
+"label": "iris \u2192 hero"
+},
+{
+"t": 214.25,
+"label": "match \u2192 cards"
+},
+{
+"t": 220.83,
+"label": "whipY \u2192 compare"
+},
+{
+"t": 224.362,
+"label": "cut \u2192 stage"
+},
+{
+"t": 227.655,
+"label": "slide \u2192 path"
+},
+{
+"t": 231.937,
+"label": "match \u2192 tally"
+},
+{
+"t": 235.98,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 236.1,
+"label": "section ch3"
+},
+{
+"t": 241.23,
+"label": "wipe \u2192 hero"
+},
+{
+"t": 244.68,
+"label": "zoom \u2192 cards"
+},
+{
+"t": 248.7,
+"label": "cut \u2192 mirror"
+},
+{
+"t": 252.48,
+"label": "wipe \u2192 audience"
+},
+{
+"t": 256.38,
+"label": "iris \u2192 hero"
+},
+{
+"t": 260.955,
+"label": "whipX \u2192 kin"
+},
+{
+"t": 263.655,
+"label": "whipY \u2192 iceberg"
+},
+{
+"t": 268.605,
+"label": "zoom \u2192 stage"
+},
+{
+"t": 270.605,
+"label": "slide \u2192 mirror"
+},
+{
+"t": 273.274,
+"label": "wipe \u2192 audience"
+},
+{
+"t": 276.48,
+"label": "whipY \u2192 compareSplit"
+},
+{
+"t": 280.68,
+"label": "wipe \u2192 kin"
+},
+{
+"t": 283.38,
+"label": "whipY \u2192 hero"
+},
+{
+"t": 287.58,
+"label": "slide \u2192 kin"
+},
+{
+"t": 291.405,
+"label": "iris \u2192 both"
+},
+{
+"t": 293.405,
+"label": "wipe \u2192 both"
+},
+{
+"t": 299.205,
+"label": "slide \u2192 both"
+},
+{
+"t": 303.105,
+"label": "whipX \u2192 hero"
+},
+{
+"t": 306.18,
+"label": "zoom \u2192 fork"
+},
+{
+"t": 310.755,
+"label": "whipX \u2192 compare"
+},
+{
+"t": 310.875,
+"label": "section ch4"
+},
+{
+"t": 315.255,
+"label": "iris \u2192 kin"
+},
+{
+"t": 318.33,
+"label": "whipY \u2192 tally"
+},
+{
+"t": 321.6,
+"label": "cut \u2192 dots"
+},
+{
+"t": 324.63,
+"label": "wipe \u2192 mirror"
+},
+{
+"t": 327.78,
+"label": "zoom \u2192 cards"
+},
+{
+"t": 330.805,
+"label": "wipe \u2192 tally"
+},
+{
+"t": 333.95,
+"label": "match \u2192 dots"
+},
+{
+"t": 336.975,
+"label": "cut \u2192 dots"
+},
+{
+"t": 339.555,
+"label": "zoom \u2192 tally"
+},
+{
+"t": 343.5,
+"label": "match \u2192 rewrite"
+},
+{
+"t": 346.605,
+"label": "iris \u2192 dots"
+},
+{
+"t": 349.95,
+"label": "cut \u2192 hero"
+},
+{
+"t": 353.242,
+"label": "iris \u2192 tally"
+},
+{
+"t": 356.655,
+"label": "wipe \u2192 kin"
+},
+{
+"t": 359.355,
+"label": "slide \u2192 steps"
+},
+{
+"t": 363.18,
+"label": "whipY \u2192 curve"
+},
+{
+"t": 368.13,
+"label": "slide \u2192 dots"
+},
+{
+"t": 371.58,
+"label": "wipe \u2192 kin"
+},
+{
+"t": 374.025,
+"label": "match \u2192 hero"
+},
+{
+"t": 376.942,
+"label": "whipY \u2192 mirror"
+},
+{
+"t": 379.98,
+"label": "zoom \u2192 sentence"
+},
+{
+"t": 380.1,
+"label": "section ch5"
+},
+{
+"t": 384.975,
+"label": "match \u2192 kin"
+},
+{
+"t": 389.73,
+"label": "iris \u2192 mirror"
+},
+{
+"t": 393.637,
+"label": "match \u2192 stage"
+},
+{
+"t": 397.305,
+"label": "whipX \u2192 kin"
+},
+{
+"t": 400.342,
+"label": "slide \u2192 sentence"
+},
+{
+"t": 403.38,
+"label": "zoom \u2192 compare"
+},
+{
+"t": 406.23,
+"label": "iris \u2192 path"
+},
+{
+"t": 409.08,
+"label": "whipX \u2192 rewrite"
+},
+{
+"t": 412.305,
+"label": "slide \u2192 outgrow"
+},
+{
+"t": 415.65,
+"label": "match \u2192 rewrite"
+},
+{
+"t": 418.942,
+"label": "whipX \u2192 stage"
+},
+{
+"t": 422.355,
+"label": "zoom \u2192 sentence"
+},
+{
+"t": 427.68,
+"label": "wipe \u2192 path"
+},
+{
+"t": 433.005,
+"label": "zoom \u2192 stage"
+},
+{
+"t": 436.23,
+"label": "iris \u2192 outgrow"
+},
+{
+"t": 439.455,
+"label": "slide \u2192 hero"
+},
+{
+"t": 444.15,
+"label": "cut \u2192 kin"
+},
+{
+"t": 448.98,
+"label": "iris \u2192 outgrow"
+},
+{
+"t": 450.98,
+"label": "whipY \u2192 kin"
+},
+{
+"t": 455.805,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 455.925,
+"label": "section ch6"
+},
+{
+"t": 460.8,
+"label": "match \u2192 audience"
+},
+{
+"t": 465.255,
+"label": "zoom \u2192 cards"
+},
+{
+"t": 469.042,
+"label": "whipY \u2192 mirror"
+},
+{
+"t": 472.95,
+"label": "cut \u2192 compare"
+},
+{
+"t": 477.78,
+"label": "wipe \u2192 kin"
+},
+{
+"t": 480.48,
+"label": "zoom \u2192 stage"
+},
+{
+"t": 483.875,
+"label": "match \u2192 mirror"
+},
+{
+"t": 487.03,
+"label": "wipe \u2192 path"
+},
+{
+"t": 490.305,
+"label": "whipX \u2192 hero"
+},
+{
+"t": 493.755,
+"label": "slide \u2192 path"
+},
+{
+"t": 497.58,
+"label": "whipY \u2192 audience"
+},
+{
+"t": 500.725,
+"label": "cut \u2192 stage"
+},
+{
+"t": 503.63,
+"label": "wipe \u2192 audience"
+},
+{
+"t": 506.775,
+"label": "match \u2192 row"
+},
+{
+"t": 510.63,
+"label": "zoom \u2192 path"
+},
+{
+"t": 514.605,
+"label": "iris \u2192 hero"
+},
+{
+"t": 519.3,
+"label": "cut \u2192 hero"
+},
+{
+"t": 521.88,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 526.455,
+"label": "whipX \u2192 fork"
+},
+{
+"t": 529.867,
+"label": "whipY \u2192 path"
+},
+{
+"t": 533.28,
+"label": "zoom \u2192 compare"
+},
+{
+"t": 533.4,
+"label": "section ch7"
+},
+{
+"t": 537.405,
+"label": "whipY \u2192 cycle"
+},
+{
+"t": 541.53,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 545.355,
+"label": "iris \u2192 journal"
+},
+{
+"t": 550.305,
+"label": "slide \u2192 morph"
+},
+{
+"t": 554.88,
+"label": "wipe \u2192 kin"
+},
+{
+"t": 557.58,
+"label": "whipX \u2192 rewrite"
+},
+{
+"t": 560.925,
+"label": "cut \u2192 tally"
+},
+{
+"t": 564.03,
+"label": "whipX \u2192 rewrite"
+},
+{
+"t": 567.375,
+"label": "match \u2192 mirror"
+},
+{
+"t": 570.48,
+"label": "whipY \u2192 hero"
+},
+{
+"t": 573.3,
+"label": "match \u2192 steps"
+},
+{
+"t": 576.217,
+"label": "whipX \u2192 cycle"
+},
+{
+"t": 579.255,
+"label": "slide \u2192 cards"
+},
+{
+"t": 582.28,
+"label": "wipe \u2192 tally"
+},
+{
+"t": 585.425,
+"label": "match \u2192 cycle"
+},
+{
+"t": 588.33,
+"label": "wipe \u2192 hero"
+},
+{
+"t": 593.28,
+"label": "slide \u2192 steps"
+},
+{
+"t": 596.318,
+"label": "iris \u2192 path"
+},
+{
+"t": 599.475,
+"label": "cut \u2192 cycle"
+},
+{
+"t": 602.38,
+"label": "zoom \u2192 path"
+},
+{
+"t": 605.405,
+"label": "wipe \u2192 mirror"
+},
+{
+"t": 608.43,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 608.55,
+"label": "section concl"
+},
+{
+"t": 612.93,
+"label": "wipe \u2192 cycle"
+},
+{
+"t": 617.43,
+"label": "zoom \u2192 path"
+},
+{
+"t": 622.005,
+"label": "whipX \u2192 fork"
+},
+{
+"t": 627.45,
+"label": "cut \u2192 tally"
+},
+{
+"t": 630.863,
+"label": "match \u2192 mirror"
+},
+{
+"t": 634.275,
+"label": "cut \u2192 rewrite"
+},
+{
+"t": 638.318,
+"label": "slide \u2192 cycle"
+},
+{
+"t": 642.48,
+"label": "whipX \u2192 hero"
+},
+{
+"t": 647.055,
+"label": "iris \u2192 kin"
+},
+{
+"t": 650.213,
+"label": "match \u2192 path"
+},
+{
+"t": 653.13,
+"label": "whipY \u2192 cycle"
+},
+{
+"t": 657.4,
+"label": "cut \u2192 cycle"
+},
+{
+"t": 661.43,
+"label": "iris \u2192 mirror"
+},
+{
+"t": 665.7,
+"label": "match \u2192 kin"
+},
+{
+"t": 668.28,
+"label": "zoom \u2192 kin"
+},
+{
+"t": 671.85,
+"label": "cut \u2192 mirror"
+},
+{
+"t": 677.055,
+"label": "slide \u2192 cycle"
+},
+{
+"t": 680.33,
+"label": "wipe \u2192 mirror"
+},
+{
+"t": 683.605,
+"label": "iris \u2192 path"
+},
+{
+"t": 687.0,
+"label": "cut \u2192 tally"
+},
+{
+"t": 690.975,
+"label": "match \u2192 cycle"
+},
+{
+"t": 694.95,
+"label": "flash \u2192 bfinale"
+},
+{
+"t": 695.25,
+"label": "finale"
+},
+{
+"t": 703.33,
+"label": "zoom \u2192 bcta"
+},
+{
+"t": 703.45,
+"label": "section cta"
+}
+]
+}
