@@ -1,7 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, Defs as QDefs, clamp, hash, inOut, lerp, range} from '../quiet/kit';
-import {H, SCENES, W} from './Scenes';
+import {H, SCENES as S0, W} from './Scenes';
+import {META} from './Meta';
+const SCENES = {...S0, ...META};
 import TL from './timeline.json';
 
 /**
@@ -84,6 +86,10 @@ const Defs: React.FC = () => (
       <radialGradient id="g2Neb" cx="50%" cy="38%" r="70%"><stop offset={0} stopColor="#171D29" stopOpacity={0.95} /><stop offset={1} stopColor={BG} stopOpacity={0} /></radialGradient>
       <linearGradient id="g2Cone" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#fff" stopOpacity={0.11} /><stop offset={1} stopColor="#fff" stopOpacity={0.015} /></linearGradient>
       <linearGradient id="g2ConeB" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor={C.blue} stopOpacity={0.17} /><stop offset={1} stopColor={C.blue} stopOpacity={0.02} /></linearGradient>
+      <radialGradient id="mHalo"><stop offset={0} stopColor="#fff" stopOpacity={0.38} /><stop offset={1} stopColor="#fff" stopOpacity={0} /></radialGradient>
+      <radialGradient id="mOrbW" cx="38%" cy="35%"><stop offset={0} stopColor="#fff" /><stop offset={1} stopColor="#C4CEDD" /></radialGradient>
+      <radialGradient id="mOrbB" cx="38%" cy="35%"><stop offset={0} stopColor="#E6EFFF" /><stop offset={0.5} stopColor={C.blue2} /><stop offset={1} stopColor={C.blue} /></radialGradient>
+      <linearGradient id="mCone" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#fff" stopOpacity={0.2} /><stop offset={1} stopColor="#fff" stopOpacity={0.02} /></linearGradient>
       <radialGradient id="rSpark"><stop offset={0} stopColor="#fff" stopOpacity={1} /><stop offset={0.25} stopColor={C.blue2} stopOpacity={0.6} /><stop offset={1} stopColor={C.blue} stopOpacity={0} /></radialGradient>
       <linearGradient id="rHorizon" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor={C.blue} stopOpacity={0.5} /><stop offset={1} stopColor={C.blue} stopOpacity={0} /></linearGradient>
       <linearGradient id="rSweep" x1={0} y1={0} x2={1} y2={0}><stop offset={0} stopColor="#fff" stopOpacity={0} /><stop offset={0.5} stopColor="#CFE0FF" stopOpacity={0.18} /><stop offset={1} stopColor="#fff" stopOpacity={0} /></linearGradient>
@@ -108,7 +114,7 @@ const Stage: React.FC<{i: number; t: number; o: number}> = ({i, t, o}) => {
   const blue = STAGE[i] % 3 === 1;
   return (
     <g transform={`translate(${x0} 0)`} opacity={o}>
-      <polygon points={`${CX - 120},-300 ${CX + 120},-300 ${CX + 760},${H + 60} ${CX - 760},${H + 60}`} fill={blue ? 'url(#g2ConeB)' : 'url(#g2Cone)'} />
+      <polygon points={`${CX - 120},-300 ${CX + 120},-300 ${CX + 760},${H + 60} ${CX - 760},${H + 60}`} fill={blue ? "url(#g2ConeB)" : "url(#g2Cone)"} opacity={0.55} />
       <line x1={-200} y1={1010} x2={W + 200} y2={1010} stroke="#fff" strokeOpacity={0.14} strokeWidth={2} strokeDasharray="12 12" />
       <g filter="url(#g2)" transform={`translate(${CX} ${CY}) scale(${sc}) translate(${-CX} ${-CY})`}>
         <Scene u={u} d={gd} t={t} P={sh.P} />

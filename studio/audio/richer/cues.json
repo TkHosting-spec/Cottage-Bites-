@@ -1,86 +1,38 @@
 {
 "integrated_lufs": -20.0,
-"true_peak_dbtp": -2.62,
+"true_peak_dbtp": -2.24,
 "cues": [
-{
-"t": 27.29,
-"label": "chapter"
-},
 {
 "t": 51.945,
 "label": "section ch1"
-},
-{
-"t": 52.045,
-"label": "chapter"
 },
 {
 "t": 100.145,
 "label": "section ch2"
 },
 {
-"t": 100.245,
-"label": "chapter"
-},
-{
 "t": 176.595,
 "label": "section ch3"
-},
-{
-"t": 176.695,
-"label": "chapter"
 },
 {
 "t": 234.525,
 "label": "section ch4"
 },
 {
-"t": 234.625,
-"label": "chapter"
-},
-{
 "t": 284.58,
 "label": "section ch5"
-},
-{
-"t": 284.68,
-"label": "chapter"
 },
 {
 "t": 374.405,
 "label": "section ch6"
 },
 {
-"t": 374.505,
-"label": "chapter"
-},
-{
 "t": 436.222,
 "label": "section ch7"
 },
 {
-"t": 436.322,
-"label": "chapter"
-},
-{
 "t": 501.195,
 "label": "section concl"
-},
-{
-"t": 501.295,
-"label": "chapter"
-},
-{
-"t": 510.055,
-"label": "finale"
-},
-{
-"t": 513.825,
-"label": "finale"
-},
-{
-"t": 535.148,
-"label": "finale"
 }
 ]
 }

@@ -49,7 +49,7 @@ const Head: React.FC<{u: number; label?: string; title?: string; y?: number}> = 
     </g>
   );
 };
-const Icon: React.FC<{k: string; x: number; y: number; s?: number; c?: string; o?: number}> = ({k, x, y, s = 1, c = C.silver, o = 1}) => {
+export const Icon: React.FC<{k: string; x: number; y: number; s?: number; c?: string; o?: number}> = ({k, x, y, s = 1, c = C.silver, o = 1}) => {
   const st = {fill: 'none', stroke: c, strokeWidth: 2.6 / s, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
   const sh: Record<string, React.ReactNode> = {
     flat: <><path d="M-22,22 V-6 L0,-22 L22,-6 V22 Z" {...st} /><rect x={-8} y={6} width={16} height={16} {...st} /></>,
@@ -74,7 +74,7 @@ const Icon: React.FC<{k: string; x: number; y: number; s?: number; c?: string; o
   };
   return <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>{sh[k]}</g>;
 };
-const Coin: React.FC<{x: number; y: number; r?: number; o?: number}> = ({x, y, r = 26, o = 1}) => (
+export const Coin: React.FC<{x: number; y: number; r?: number; o?: number}> = ({x, y, r = 26, o = 1}) => (
   <g opacity={o}><ellipse cx={x} cy={y + r * 0.18} rx={r} ry={r * 0.32} fill={C.blue3} /><ellipse cx={x} cy={y} rx={r} ry={r * 0.32} fill="url(#qBlueV)" stroke={C.blue2} strokeWidth={1.4} /></g>
 );
 const Axis: React.FC<{x0: number; y0: number; w: number; h: number; xl?: string[]; o?: number}> = ({x0, y0, w, h, xl = [], o = 1}) => (

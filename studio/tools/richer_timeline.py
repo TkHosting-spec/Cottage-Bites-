@@ -17,51 +17,51 @@ Q = lambda lines, w=1, **k: ('Quote', dict(lines=lines, **k), w)
 S = lambda scene, w=1, **P: (scene, P, w)
 N = lambda value, w=1, **k: ('BigNumber', dict(value=value, **k), w)
 
-PLAN = {
- 0: [Q(['Imagine earning', 'twice as much.'], blue=1, deco='rings'), N(60000, 1, from_=30000, label='YOUR SALARY, FIVE YEARS LATER', sub='Double what you earned.'), S('SalaryVsBalance', 1.2, label='MORE INCOME', flat=False), S('Upgrades', 1, line='A BETTER LIFESTYLE'), Q(['So why don\'t you', 'feel wealthy?'], hl=1, s=80, deco='beam')],
- 1: [S('Tunnel', 1, text='Promotion.'), S('Tunnel', 0.8, text='Pay rise.', s=120), S('Tunnel', 0.8, text='Better job.', s=120), S('MonthEnd', 1.6)],
- 2: [T(None, 'A DOCUMENTARY', 'A bigger income doesn\'t', 'guarantee a richer life'), Q(['Income vs wealth.'], s=80, deco='orbit'), Q(['The psychology of spending.'], s=72, deco='grid'), Q(['The habits that build security.'], s=70, blue=0, deco='rings')],
- 3: [Q(['Earning more and', 'building wealth'], s=78, deco='beam'), Q(['are two', 'different things.'], s=86, blue=1, deco='orbit'), S('Tank', 1.6, note='What comes in. What stays.')],
- 4: [T('1', 'CHAPTER ONE', 'Income is', 'not wealth'), S('Tank', 1.2, label='INCOME IS A FLOW', keep=0.0), S('River', 1)],
- 5: [S('Flip', 1.6, front=dict(k='INCOME', l1='A flow:', l2='money moving in', src='Wages, salary, business profits.'), back=dict(k='WEALTH', l1='A stock:', l2='what you keep', src='Savings, investments, property… minus debt.')), S('Tank', 1, label='WEALTH IS A STOCK', keep=0.25)],
- 6: [S('Vortex', 1.3, label='THE GAP: WHAT YOU RETAIN', text='Every pound can leave… or stay.'), S('AssetLiability', 1.2)],
- 7: [S('TwoTanks', 1.3, left=dict(label='SAME SALARY', keep=0.2, note='stores more'), right=dict(label='SAME SALARY', keep=0.03, note='stores little')), S('River', 1.5)],
- 8: [T('2', 'CHAPTER TWO', 'The lifestyle', 'inflation trap'), N(30000, 0.9, label='AGE 25', prefix='£', sub='a year'), N(60000, 0.9, from_=30000, label='AGE 35', sub='Income doubled.')],
- 9: [S('Upgrades', 2.4), S('Creep', 1)],
- 10: [Q(['None of it', 'feels dramatic.'], s=80, deco='grid'), Q(['Each one', 'feels earned.'], s=88, blue=1, deco='beam'), S('Creep', 1.2)],
- 11: [S('Flip', 1.2, front=dict(k='ECONOMISTS CALL IT', l1='Lifestyle', l2='inflation'), back=dict(k='SPENDING RISES WITH PAY', l1='The gap never', l2='really widens')), S('Creep', 1.2)],
- 12: [S('MonthEnd', 1.3), Q(['Twice the income.', 'Almost nothing extra.'], s=74, hl=1, deco='rings')],
- 13: [N(300, 0.9, label='A PAY RISE', suffix=' a month', fs=190), S('RaiseSplit', 3)],
- 14: [T('3', 'CHAPTER THREE', 'The psychology', 'of spending'), S('Adaptation', 2.2), Q(['New comforts become', 'the new normal.'], s=72, blue=1, deco='orbit')],
- 15: [S('Neighbours', 2), S('Cite', 1.4, kicker='RELATIVE INCOME', l1='Lower reported happiness', l2='when neighbours earn more', src='Duesenberry (1949) · Luttmer (2005)')],
- 16: [S('Display', 2), Q(['Spending to signal,', 'not to meet a need.'], s=72, hl=0, deco='beam')],
- 17: [S('NowVsLater', 2), Q(['Less a chance to build.', 'More permission to spend.'], s=66, blue=1, deco='grid')],
- 18: [T('4', 'CHAPTER FOUR', 'Consumption', 'vs ownership'), Q(['Spending', 'isn\'t wrong.'], s=88, deco='rings'), Q(['A good life isn\'t measured', 'only in savings.'], s=64, deco='orbit')],
- 19: [Q(['What does this decision', 'build for your future?'], s=68, hl=1, deco='beam')],
- 20: [S('ConsumeOwn', 3)],
- 21: [S('Flip', 2, front=dict(k='ASSET', l1='Puts money in,', l2='or grows in value'), back=dict(k='LIABILITY', l1='Takes money out:', l2='repayments, interest', src='…and upkeep.')), S('AssetLiability', 1.2)],
- 22: [S('Upgrades', 1, items=[['car', 'Car finance', '−£280'], ['phone', 'Phone contract', '−£60'], ['bag', 'Buy now, pay later', '−£90']], line='A FINANCED LIFESTYLE'), S('Vortex', 1.2, label='TURN INCOME INTO ASSETS', text='Slowly. Deliberately.')],
- 23: [T('5', 'CHAPTER FIVE', 'What you keep', 'matters more'), S('TwoEarners', 3)],
- 24: [S('TwoEarners', 2.2, curves=True), N(152000, 1, label='PERSON A · £30K · KEEPS 15%', sub='Illustrative: 20 years at 5%'), N(40600, 0.9, label='PERSON B · £60K · KEEPS 2%', sub='Half the income. Nearly 4× the result.')],
- 25: [S('Cite', 1.2, kicker='ILLUSTRATION, NOT A PROMISE', l1='Returns vary and', l2='can be negative', src='Figures assume a steady 5% a year, before tax.'), Q(['The share you keep', 'beats the size of the cheque.'], s=64, hl=0, deco='rings')],
- 26: [S('Flow', 2.2), S('Resilience', 1.6)],
- 27: [Q(['The space between', 'what you earn and spend.'], s=68, blue=1, deco='orbit')],
- 28: [S('RaiseSplit', 2, label='KEEP HALF OF EVERY RAISE', parts=[['Saved / invested', 150, 'chart'], ['Enjoyed', 150, 'plane']], keep=True, end='Your future shares in it too.'), S('Jars', 1.4)],
- 29: [T('6', 'CHAPTER SIX', 'Time, patience', 'and compounding'), S('Vortex', 0.7, label='COMPOUNDING')],
- 30: [S('Compound', 2.6), N(108000, 0.8, label='YOU CONTRIBUTE', sub='£300 a month for 30 years'), N(245000, 1, from_=108000, label='THE BALANCE COULD REACH', sub='Illustrative 5% a year. Not guaranteed.')],
- 31: [S('Compound', 1.8, later=True), N(120000, 0.9, label='START TEN YEARS LATER', sub='Roughly half the result.')],
- 32: [N(206000, 1, from_=245000, label='WITH 1% EXTRA FEES'), S('Inflation', 2.2)],
- 33: [S('Risk', 1.8), Q(['Patience and consistency.', 'Not luck or speed.'], s=68, blue=0, deco='grid')],
- 34: [T('7', 'CHAPTER SEVEN', 'Building a', 'wealth system'), S('Tunnel', 1, text='Not one decision.', s=96), S('Tunnel', 0.8, text='A system.', s=150)],
- 35: [S('System', 2.4, upto=1), S('System', 2, upto=2), S('Jars', 2), S('System', 2, upto=4)],
- 36: [S('System', 1.4, upto=4, auto=True)],
- 37: [S('Automate', 2.8), Q(['Small, boring,', 'repeatable steps.'], s=82, blue=1, deco='rings')],
- 38: [S('Starts', 2.6), Q(['A deliberate system beats', 'waiting for a bigger salary.'], s=62, hl=1, deco='beam')],
- 39: [T(None, 'CONCLUSION', 'What makes', 'a life rich?'), Q(['Twice as much.', 'Still not wealthy?'], s=82, deco='orbit')],
- 40: [S('Finale', 1, lines=['Your income determines', 'how much money enters your life.'], s=62, blue=1),
-      S('Finale', 1.2, lines=['Your financial decisions', 'help determine', 'what happens to it.'], s=62, blue=2)],
- 41: [Q(['Options. Security. Time.'], s=86, blue=0, deco='rings'), Q(['The freedom to choose,', 'not the pressure to keep up.'], s=64, hl=0, deco='beam')],
- 42: [Q(['Earning more can help.', 'Owning more can help.'], s=72, deco='grid'), S('Finale', 2.4, lines=['Stop measuring by what you can spend.', 'Start measuring by what you\'re building.'], s=58, blue=1)],
+CH = lambda n, l1, l2=None, kicker=None: ('Chapter', dict(n=n, l1=l1, l2=l2, kicker=kicker), 1)
+PLAN = {  # v4: visual metaphors acted out by the orb (reference genre)
+ 0: [S('Paycheck', 1.6, label='SALARY · FIVE YEARS LATER'), S('Orbiting', 1.1), S('Gauge', 1), S('Paycheck', 0.9, q=True, grow=0.2, label='STILL NOT WEALTHY?')],
+ 1: [S('Stairs', 1.3), S('MonthLoop', 1.4)],
+ 2: [CH(None, 'A BIGGER INCOME', "ISN'T A RICHER LIFE", kicker='A DOCUMENTARY'), S('Agenda', 1.5)],
+ 3: [S('Fork', 1.2, q=True), S('Bucket', 1.4)],
+ 4: [CH('1', 'INCOME IS', 'NOT WEALTH'), S('Pipe', 1.5)],
+ 5: [S('Vault', 1)],
+ 6: [S('LeaveStay', 1)],
+ 7: [S('TwoOrbs', 1.1), S('Reservoir', 1)],
+ 8: [CH('2', 'THE LIFESTYLE', 'INFLATION TRAP'), S('Road', 1.6)],
+ 9: [S('Orbiting', 1, counter='LIFESTYLE COSTS', total=1160)],
+ 10: [S('Scale', 1, label='POUND FOR POUND')],
+ 11: [S('Lockstep', 1)],
+ 12: [S('Wheel', 1)],
+ 13: [S('Split', 1)],
+ 14: [CH('3', 'THE PSYCHOLOGY', 'OF SPENDING'), S('Battery', 2.2)],
+ 15: [S('Street', 1)],
+ 16: [S('Showcase', 1)],
+ 17: [S('NowLater', 1)],
+ 18: [CH('4', 'CONSUMPTION', 'VS OWNERSHIP'), S('GoodLife', 1.4)],
+ 19: [S('Question', 1)],
+ 20: [S('Shelves', 1)],
+ 21: [S('WalletPipes', 1)],
+ 22: [S('Conveyor', 1)],
+ 23: [CH('5', 'WHAT YOU KEEP', 'MATTERS MORE'), S('Earners', 1.8)],
+ 24: [S('Race', 1)],
+ 25: [S('Bumpy', 1, l2='THE SHARE YOU KEEP MATTERS MOST')],
+ 26: [S('Network', 1.3), S('Umbrella', 1)],
+ 27: [S('Gap', 1)],
+ 28: [S('Half', 1)],
+ 29: [CH('6', 'TIME, PATIENCE', 'AND COMPOUNDING'), S('Hourglass', 0.6)],
+ 30: [S('Snowball', 1)],
+ 31: [S('Snowball', 1, later=True)],
+ 32: [S('Leak', 1), S('Shrink', 1)],
+ 33: [S('Coaster', 1)],
+ 34: [CH('7', 'BUILDING A', 'WEALTH SYSTEM'), S('Gears', 1)],
+ 35: [S('Stations', 1.1, upto=1), S('Stations', 1, from_=0, upto=2), S('Stations', 1, from_=1, upto=3), S('Stations', 1, from_=2, upto=4)],
+ 36: [S('Stations', 1, from_=3, upto=4, auto=True)],
+ 37: [S('AutoPay', 1.6), S('Mountain2', 1, flag='SMALL, BORING, REPEATABLE')],
+ 38: [S('ThreeStairs', 1)],
+ 39: [CH(None, 'WHAT MAKES', 'A LIFE RICH?', kicker='CONCLUSION'), S('Paycheck', 1, q=True, grow=0.3, label='TWICE AS MUCH')],
+ 40: [S('Valve', 1)],
+ 41: [S('Doors', 1)],
+ 42: [S('Shelves', 0.8), S('Mountain2', 1.6)],
 }
 CHAPTER_START = {4, 8, 14, 18, 23, 29, 34, 39}
 TARGET, MIN, MAX = 2.3, 1.4, 3.2
@@ -109,20 +109,20 @@ def main():
                 c1 = cuts[ci + 1] if ci + 1 < len(cuts) else e
                 n = max(1, round((c1 - c0) / TARGET)) if c1 - c0 > MAX else 1
                 out += [c0 + (c1 - c0) * j / n for j in range(n)]
-            if scene in ('Title',) and len(out) > 2: out = out[:2]
+            if scene in ('Title', 'Chapter') and len(out) > 2: out = out[:2]
             P2 = {kk.rstrip('_'): vv for kk, vv in P.items() if vv is not None}
             P2['__gd'] = round(bd, 3)
             for si, s in enumerate(out):
                 s1 = out[si + 1] if si + 1 < len(out) else e
                 if si == 0:
-                    tr = 'flash' if scene in ('Title', 'Finale') else TRS[ti % len(TRS)]
+                    tr = 'travel'
                     ti += 1
                 else:
                     tr = 'punch'
                 c = cam() if not (scene == 'Title' and si == 0) else [960, 540, 1.18, 1.0, 0, 0, -1.5, 0]
                 beats_in = [round(o - 0.05, 3) for o in onsets if s + 0.4 < o < s1 - 0.2]
                 shots.append(dict(s=round(s, 4), d=round(s1 - s, 4), g=round(t, 4), scene=scene, P=P2, cam=c, tr=tr,
-                                  td=0 if tr == 'punch' else TD[tr], beats=beats_in))
+                                  td=0, beats=beats_in))
                 if si == 0 and scene in ('Title', 'Finale'): accents.append(round(s + 0.15, 3))
             if scene == 'BigNumber': accents.append(round(t + min(1.8, bd * 0.7), 3))
             t = e
