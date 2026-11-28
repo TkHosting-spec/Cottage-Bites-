@@ -28,7 +28,7 @@ DUR = float(T['duration'])
 N = int(DUR * SR) + SR
 SCRIPT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'richer', 'script.json')))
 # shots in the doc4 shape: t0, t1, scene, tr, p
-SH = [dict(t0=q['s'], t1=q['s'] + q['d'], scene=q['scene'], p=q['P'], tr=('match' if q['g'] != q['s'] else ('flash' if q['scene'] in ('Title',) else 'whipX' if i % 3 == 0 else 'slide' if i % 3 == 1 else 'zoom'))) for i, q in enumerate(T['shots'])]
+SH = [dict(t0=q['s'], t1=q['s'] + q['d'], scene=q['scene'], p=q['P'], tr=q['tr']) for q in T['shots']]
 for q in SH:
     q['sec'] = None
 # section bounds from narration paragraphs (chapter music starts with the chapter title, ~0.9 s before speech)
@@ -69,15 +69,15 @@ MUS, SFX = Bus(), Bus()
 # ------------------------------------------------------------------ MUSIC: one character per section
 SEC = {
     # sec: (bpm, chord progression, arpeggio velocity, pad cutoff, pulse level)
-    'intro': (84, [['D2', 'A2', 'F3', 'C4'], ['A#1', 'F2', 'D3', 'A3'], ['F1', 'C2', 'A2', 'E3'], ['C2', 'G2', 'E3', 'G3']], 0.18, (350, 1100), 0.0),
-    'ch1': (90, [['D2', 'A2', 'F3', 'C4'], ['A#1', 'F2', 'D3', 'A3'], ['G1', 'D2', 'A#2', 'F3'], ['A1', 'E2', 'C#3', 'E3']], 0.24, (400, 1300), 0.45),
-    'ch2': (94, [['A1', 'E2', 'C3', 'G3'], ['F1', 'C2', 'A2', 'E3'], ['D2', 'A2', 'F3', 'C4'], ['E2', 'B2', 'G#3', 'B3']], 0.28, (450, 1500), 0.6),
-    'ch3': (88, [['B1', 'F#2', 'D3', 'A3'], ['G1', 'D2', 'B2', 'F#3'], ['E2', 'B2', 'G3', 'D4'], ['F#2', 'C#3', 'A#3', 'C#4']], 0.24, (380, 1200), 0.4),
-    'ch4': (100, [['D2', 'A2', 'F#3', 'E4'], ['B1', 'F#2', 'D3', 'A3'], ['G1', 'D2', 'B2', 'F#3'], ['A1', 'E2', 'C#3', 'E3']], 0.32, (600, 2200), 0.8),
-    'ch5': (96, [['G2', 'D3', 'B3', 'F#4'], ['E2', 'B2', 'G3', 'D4'], ['C2', 'G2', 'E3', 'B3'], ['D2', 'A2', 'F#3', 'A3']], 0.3, (550, 2000), 0.7),
-    'ch6': (104, [['E2', 'B2', 'G#3', 'D#4'], ['C#2', 'G#2', 'E3', 'B3'], ['A1', 'E2', 'C#3', 'G#3'], ['B1', 'F#2', 'D#3', 'F#3']], 0.33, (700, 2600), 0.9),
-    'ch7': (106, [['D2', 'A2', 'F#3', 'D4'], ['A1', 'E2', 'C#3', 'A3'], ['B1', 'F#2', 'D3', 'B3'], ['G1', 'D2', 'B2', 'G3']], 0.34, (750, 2800), 1.0),
-    'concl': (100, [['D2', 'A2', 'F#3', 'E4'], ['G1', 'D2', 'B2', 'F#3'], ['B1', 'F#2', 'D3', 'A3'], ['A1', 'E2', 'C#3', 'E3']], 0.33, (800, 3200), 0.85),
+    'intro': (100, [['D2', 'A2', 'F3', 'C4'], ['A#1', 'F2', 'D3', 'A3'], ['F1', 'C2', 'A2', 'E3'], ['C2', 'G2', 'E3', 'G3']], 0.18, (350, 1100), 0.35),
+    'ch1': (108, [['D2', 'A2', 'F3', 'C4'], ['A#1', 'F2', 'D3', 'A3'], ['G1', 'D2', 'A#2', 'F3'], ['A1', 'E2', 'C#3', 'E3']], 0.24, (400, 1300), 0.6),
+    'ch2': (114, [['A1', 'E2', 'C3', 'G3'], ['F1', 'C2', 'A2', 'E3'], ['D2', 'A2', 'F3', 'C4'], ['E2', 'B2', 'G#3', 'B3']], 0.28, (450, 1500), 0.8),
+    'ch3': (108, [['B1', 'F#2', 'D3', 'A3'], ['G1', 'D2', 'B2', 'F#3'], ['E2', 'B2', 'G3', 'D4'], ['F#2', 'C#3', 'A#3', 'C#4']], 0.24, (380, 1200), 0.65),
+    'ch4': (116, [['D2', 'A2', 'F#3', 'E4'], ['B1', 'F#2', 'D3', 'A3'], ['G1', 'D2', 'B2', 'F#3'], ['A1', 'E2', 'C#3', 'E3']], 0.32, (600, 2200), 0.85),
+    'ch5': (118, [['G2', 'D3', 'B3', 'F#4'], ['E2', 'B2', 'G3', 'D4'], ['C2', 'G2', 'E3', 'B3'], ['D2', 'A2', 'F#3', 'A3']], 0.3, (550, 2000), 0.9),
+    'ch6': (122, [['E2', 'B2', 'G#3', 'D#4'], ['C#2', 'G#2', 'E3', 'B3'], ['A1', 'E2', 'C#3', 'G#3'], ['B1', 'F#2', 'D#3', 'F#3']], 0.33, (700, 2600), 1.0),
+    'ch7': (124, [['D2', 'A2', 'F#3', 'D4'], ['A1', 'E2', 'C#3', 'A3'], ['B1', 'F#2', 'D3', 'B3'], ['G1', 'D2', 'B2', 'G3']], 0.34, (750, 2800), 1.0),
+    'concl': (112, [['D2', 'A2', 'F#3', 'E4'], ['G1', 'D2', 'B2', 'F#3'], ['B1', 'F#2', 'D3', 'A3'], ['A1', 'E2', 'C#3', 'E3']], 0.33, (800, 3200), 0.8),
     }
 UP = {'1': '2', '2': '3', '3': '4', '4': '5', '5': '6'}
 
@@ -104,7 +104,7 @@ for k, (sec, (bpm, prog, vel, cut, pulse)) in enumerate(SEC.items()):
         MUS.add(A.supersaw_pad(ch[1:], L, 0.4 if j else 1.2, 0.6, cut, 100 + k * 10 + j), tb, 0.085, send=0.45)
         MUS.add(A.bass_note(ch[0], min(bar, t1 - tb) * 0.95, 220 + 40 * pulse, 0.8), tb, 0.26)
         # arpeggio (eighths; sixteenths in the driving chapters)
-        step = b / 4 if sec in ('ch2', 'ch6', 'ch7') else b / 2
+        step = b / 4 if sec != 'intro' else b / 2
         arp = [up(ch[1]), up(ch[2]), up(ch[3]), up(ch[2])]
         for n in range(int(bar / step)):
             tn = tb + n * step
@@ -118,8 +118,9 @@ for k, (sec, (bpm, prog, vel, cut, pulse)) in enumerate(SEC.items()):
                 if tn >= t1:
                     break
                 MUS.add(A.kick(0.45 + 0.35 * pulse), tn, 0.2 + 0.1 * pulse)
-                if pulse > 0.7:
-                    MUS.add(A.tick(1.9, 0.04, 0.12), tn + b / 2, 0.07 * pulse)
+                MUS.add(A.tick(1.9, 0.04, 0.12), tn + b / 2, 0.08 * pulse)
+                MUS.add(A.tick(2.6, 0.02, 0.05), tn + b / 4, 0.035 * pulse)
+                MUS.add(A.tick(2.6, 0.02, 0.05), tn + 3 * b / 4, 0.035 * pulse)
         # felt-piano motif on every other bar
         if j % 2 == 0:
             for m_, dt in enumerate((0, b, b * 2.5)):
@@ -132,9 +133,17 @@ for k, (sec, (bpm, prog, vel, cut, pulse)) in enumerate(SEC.items()):
 MUS.add(A.rumble(DUR, 2.0, 3.0, 70) * 0.35, 0.0, 0.3)
 
 # ------------------------------------------------------------------ SOUND DESIGN: transitions + key reveals
-TRS = {'whipX': lambda: A.whoosh(0.32, 700, 5200, -0.6, 0.6) * 0.4, 'zoom': lambda: A.reverse_swell(0.32, 600, 6000) * 0.35,
-       'slide': lambda: A.whoosh(0.36, 250, 1600, 0, 0) * 0.45, 'flash': lambda: A.boom(0.35, 1.0, 90, 50, 0.2) * 0.4,
-       'match': lambda: A.tick(1.2, 0.04, 0.2) * 0.3}
+TRS = {'whipL': lambda: A.whoosh(0.34, 700, 6000, 0.7, -0.7) * 0.5, 'whipR': lambda: A.whoosh(0.34, 700, 6000, -0.7, 0.7) * 0.5,
+       'whipU': lambda: A.whoosh(0.34, 400, 4500, 0, 0) * 0.5, 'zoom': lambda: A.reverse_swell(0.36, 500, 7000) * 0.45,
+       'iris': lambda: A.whoosh(0.42, 1500, 7500, 0, 0) * 0.35, 'flash': lambda: A.boom(0.5, 1.4, 80, 45, 0.3) * 0.5,
+       'glitch': lambda: glitch_sfx(), 'punch': lambda: A.kick(0.55) * 0.5}
+
+
+def glitch_sfx():
+    n = int(0.24 * SR)
+    x = A.RNG.standard_normal(n) if hasattr(A, 'RNG') else np.random.default_rng(3).standard_normal(n)
+    gate = (np.floor(np.arange(n) / (SR * 0.018)) % 2).astype(np.float32)
+    return (A.filt(x * gate, 'bandpass', [900, 5000]) * np.exp(-np.arange(n) / (SR * 0.12)) * 0.35).astype(np.float32)
 
 
 def pop(f=1200, vel=1.0):
@@ -148,7 +157,7 @@ for i, s in enumerate(SH):
     if i == 0:
         continue
     tr = s['tr']
-    SFX.add(TRS[tr](), s['t0'] - (0.12 if tr in ('whipX', 'slide', 'zoom') else 0), 0.26, label=f"{tr} -> {s['scene']}")
+    SFX.add(TRS[tr](), s['t0'] - (0.0 if tr in ('punch', 'glitch') else 0.04), 0.26 if tr != 'punch' else 0.18, label=f"{tr} -> {s['scene']}")
     q = T['shots'][i]
     if q['g'] != q['s']:
         continue  # re-framed cut of the same beat: no new reveal sound
@@ -172,6 +181,17 @@ for i, s in enumerate(SH):
             SFX.add(A.bell(1760 + n * 80, 0.4, 0.15), t0 + 0.3 + n * min(0.35, d / 7), 0.06)
     elif sc in ('Display', 'Cite', 'ConsumeOwn', 'Neighbours', 'NowVsLater'):
         SFX.add(A.shimmer(['E6', 'B6'], 0.9, 0.02, 0.8), t0 + 0.1, 0.03, send=0.5)
+    elif sc == 'BigNumber':
+        for n in range(10):
+            SFX.add(A.tick(1.5 + 0.08 * n, 0.03, 0.1), t0 + 0.2 + n * min(0.15, d / 14), 0.09)
+        SFX.add(A.boom(0.6, 1.8, 70, 40, 0.5) * 0.5, t0 + min(1.8, d * 0.7), 0.35, send=0.3)
+        SFX.add(A.shimmer(['A6', 'E7'], 1.2, 0.02, 1.0), t0 + min(1.8, d * 0.7), 0.04, send=0.5)
+    elif sc in ('Vortex', 'Tunnel'):
+        SFX.add(A.riser(min(2.2, d * 0.8), 200, 1400) * 0.35, t0 + 0.1, 0.14)
+    elif sc == 'Flip':
+        SFX.add(A.whoosh(0.4, 600, 3000, -0.3, 0.3) * 0.4, t0 + d * 0.45, 0.22)
+    elif sc == 'Quote':
+        SFX.add(A.reverse_swell(0.5, 400, 5000) * 0.25, t0 - 0.1, 0.12)
     elif sc == 'Title':
         SFX.add(A.boom(1.0, 3.5, 55, 30, 1.0) * 0.7, t0 + 0.05, 0.45, send=0.35, label='TITLE')
         SFX.add(A.shimmer(['D6', 'A6', 'F#7'], 2.4, 0.2, 2.0), t0 + 0.3, 0.05, send=0.6)

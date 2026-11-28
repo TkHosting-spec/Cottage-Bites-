@@ -23,19 +23,23 @@ export const Stars: React.FC<{t: number; n?: number; seed?: number; o?: number}>
       : <circle key={i} cx={x} cy={y} r={r * 0.55} fill={C.silver} opacity={tw * 0.55} />;
   })}</g>
 );
-const BG: React.FC<{t: number; tone?: 'navy' | 'deep' | 'panel'; stars?: boolean}> = ({t, tone = 'navy', stars = true}) => (
-  <g>
-    <rect width={W} height={H} fill={tone === 'deep' ? C.bg2 : tone === 'panel' ? '#121826' : C.bg} />
-    <rect width={W} height={H} fill="url(#rBg)" />
-    {stars && <Stars t={t} o={0.6} />}
-  </g>
+/** scenes are transparent: the global aurora + starfield (Doc.tsx) live behind every shot */
+const BG: React.FC<{t: number; tone?: 'navy' | 'deep' | 'panel'; stars?: boolean}> = ({tone}) => (
+  tone === 'deep' ? <rect width={W} height={H} fill={C.bg2} opacity={0.35} /> : null
 );
-const Head: React.FC<{u: number; label?: string; title?: string; y?: number}> = ({u, label, title, y = 150}) => (
-  <g opacity={p(u, 0.1, 0.6)}>
-    {label && <Label x={CX} y={y - 50} s={22}>{label}</Label>}
-    {title && <Tx x={CX} y={y + 10} s={56} f="serif">{title}</Tx>}
-  </g>
-);
+const Head: React.FC<{u: number; label?: string; title?: string; y?: number}> = ({u, label, title, y = 150}) => {
+  const k = p(u, 0.05, 0.5), w = p(u, 0.1, 0.7);
+  return (
+    <g>
+      {label && <g opacity={k}>
+        <line x1={CX - 40 - 420 * w} y1={y - 58} x2={CX - 40 - 20 * w} y2={y - 58} stroke={C.blue} strokeWidth={2} opacity={0.8} />
+        <line x1={CX + 40 + 20 * w} y1={y - 58} x2={CX + 40 + 420 * w} y2={y - 58} stroke={C.blue} strokeWidth={2} opacity={0.8} />
+        <Label x={CX} y={y - 50 + (1 - k) * 14} s={24} c={C.blue2}>{label}</Label>
+      </g>}
+      {title && <Tx x={CX} y={y + 20 + (1 - p(u, 0.15, 0.6)) * 30} s={62} f="serif" o={p(u, 0.15, 0.6)}>{title}</Tx>}
+    </g>
+  );
+};
 const Icon: React.FC<{k: string; x: number; y: number; s?: number; c?: string; o?: number}> = ({k, x, y, s = 1, c = C.silver, o = 1}) => {
   const st = {fill: 'none', stroke: c, strokeWidth: 2.6 / s, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
   const sh: Record<string, React.ReactNode> = {
@@ -76,40 +80,154 @@ const fv = (pmt: number, rate: number, months: number, fee = 0) => { const r = M
 
 /* ===================================================================== scenes */
 
-/** chapter title: number badge, Prata title, moonlit mountain */
-export const Title: React.FC<SP> = ({u, d, t, P}) => (
-  <g>
-    <BG t={t} tone="deep" />
-    <Moon x={1450} y={lerp(420, 360, p(u, 0, d, lin))} r={90} />
-    <Mountain x={1380} base={1080} w={1500} h={lerp(440, 520, p(u, 0, d, inOut))} o={0.9} />
-    <rect x={0} y={0} width={W} height={H} fill="url(#rLeft)" />
-    <g opacity={p(u, 0.2, 0.9)} transform={`translate(${(1 - p(u, 0.2, 1.2)) * -30} 0)`}>
-      {P.n && <Badge x={200} y={440} n={P.n} r={38} />}
-      <Tx x={P.n ? 260 : 170} y={456} s={26} w={600} c={C.mute} ls={8} a="start">{P.kicker}</Tx>
-      <Tx x={170} y={580} s={P.big ? 96 : 80} f="serif" a="start">{P.l1}</Tx>
-      {P.l2 && <Tx x={170} y={P.big ? 690 : 680} s={P.big ? 96 : 80} f="serif" a="start" c={C.blue2}>{P.l2}</Tx>}
-    </g>
-  </g>
-);
-
-/** a single big line of type with an optional highlighted phrase */
-export const Quote: React.FC<SP> = ({u, d, t, P}) => {
-  const lines: string[] = P.lines;
-  const fs = (P.s ?? 70) * 1.2, y0 = 560 - ((lines.length - 1) * fs * 1.25) / 2 + fs * 0.3;
+/** chapter title: rushing perspective grid, giant outlined numeral, light sweep, masked type */
+export const Title: React.FC<SP> = ({u, d, t, P}) => {
+  const k = p(u, 0, 0.9), rush = u * 1.6;
+  const vy = 560;
   return (
     <g>
-      <BG t={t} tone={P.tone ?? 'navy'} />
-      {P.label && <Label x={CX} y={300} s={22} o={p(u, 0.1, 0.5)}>{P.label}</Label>}
-      {lines.map((l, i) => { const k = p(u, 0.15 + i * 0.35, 0.75 + i * 0.35); return (
-        <g key={i} opacity={k} transform={`translate(0 ${(1 - k) * 22})`}>
-          {P.hl === i && <Highlight x={CX - (l.length * fs * 0.25)} y={y0 + i * fs * 1.25 - fs * 0.85} w={l.length * fs * 0.5} h={fs * 1.15} k={p(u, 0.8 + i * 0.35, 1.4 + i * 0.35)} />}
-          <Tx x={CX} y={y0 + i * fs * 1.25} s={fs} f="serif" c={P.blue === i ? C.blue2 : C.silver}>{l}</Tx>
+      <rect width={W} height={H} fill={C.bg2} opacity={0.55} />
+      {/* perspective floor rushing toward camera */}
+      <g opacity={0.9 * k}>
+        {range(22).map((i) => { const x = -1600 + i * 240; return <line key={`v${i}`} x1={CX + (x - CX) * 0.04} y1={vy} x2={x + (x - CX) * 0.6} y2={H + 40} stroke={C.blue} strokeWidth={1.6} opacity={0.35} />; })}
+        {range(14).map((i) => { const z = ((i + rush) % 14) / 14; const y = vy + Math.pow(z, 2.6) * (H - vy + 60); return <line key={`h${i}`} x1={0} y1={y} x2={W} y2={y} stroke={C.blue2} strokeWidth={1 + z * 2.4} opacity={0.08 + z * 0.5} />; })}
+        <rect x={0} y={vy - 4} width={W} height={120} fill="url(#rHorizon)" />
+      </g>
+      {/* giant outline numeral */}
+      {P.n && <text x={W - 140} y={760} fontFamily={SERIF} fontSize={760} fill="none" stroke={C.blue} strokeWidth={3} strokeOpacity={0.55} textAnchor="end"
+        transform={`translate(${(1 - k) * 160} 0) scale(${1 + u * 0.012})`} style={{transformOrigin: '1600px 500px'}}>{P.n.padStart(2, '0')}</text>}
+      {!P.n && <Moon x={1500} y={lerp(380, 330, p(u, 0, d, inOut))} r={90} />}
+      {/* light sweep */}
+      <rect x={-600 + p(u, 0.25, 1.3, inOut) * 3000} y={-200} width={260} height={1500} fill="url(#rSweep)" transform="rotate(18 960 540)" />
+      <g>
+        {P.n && <Badge x={200} y={420} n={P.n} r={38} o={p(u, 0.15, 0.5)} />}
+        <Tx x={P.n ? 262 : 170} y={432} s={26} w={600} c={C.blue2} ls={10 - 4 * k} a="start" o={p(u, 0.2, 0.6)}>{P.kicker}</Tx>
+        <clipPath id={`tc${Math.round(d * 1000)}`}><rect x={100} y={480} width={1500} height={P.big ? 260 : 240} /></clipPath>
+        <g clipPath={`url(#tc${Math.round(d * 1000)})`}>
+          <g transform={`translate(0 ${(1 - p(u, 0.25, 0.85)) * 130})`}><Tx x={170} y={590} s={P.big ? 104 : 96} f="serif" a="start">{P.l1}</Tx></g>
+          {P.l2 && <g transform={`translate(0 ${(1 - p(u, 0.4, 1.0)) * 130})`}><Tx x={170} y={700} s={P.big ? 104 : 96} f="serif" a="start" c={C.blue2}>{P.l2}</Tx></g>}
         </g>
-      ); })}
+        <rect x={170} y={740} width={520 * p(u, 0.6, 1.3, inOut)} height={4} fill={C.blue} />
+      </g>
     </g>
   );
 };
 
+/** approximate Prata advance widths (em) for word layout */
+const pw = (w: string) => 1.12 * [...w].reduce((a, ch) => a + ("il.,'’!|:;".includes(ch) ? 0.28 : 'fjrt'.includes(ch) ? 0.36 : ch === 'I' ? 0.36 : 'mwMW'.includes(ch) ? 0.84 : /[A-Z]/.test(ch) ? 0.68 : /[0-9£]/.test(ch) ? 0.56 : '?'.includes(ch) ? 0.45 : 0.53), 0);
+
+/** kinetic type: words rise in one by one, keyword glows, a decorative motion layer behind keeps the frame alive */
+export const Quote: React.FC<SP> = ({u, d, t, P}) => {
+  const lines: string[] = P.lines;
+  const fs = (P.s ?? 70) * 1.3, lh = fs * 1.22;
+  const y0 = 560 - ((lines.length - 1) * lh) / 2 + fs * 0.32;
+  const deco = P.deco ?? ['rings', 'beam', 'orbit', 'grid'][Math.floor(hash(lines[0].length * 1.7) * 4)];
+  let wi = 0;
+  return (
+    <g>
+      {deco === 'rings' && <g opacity={0.5}>{range(5).map((i) => { const r = ((u * 120 + i * 180) % 900); return <circle key={i} cx={CX} cy={540} r={r} fill="none" stroke={C.blue} strokeWidth={2} opacity={(1 - r / 900) * 0.6} />; })}</g>}
+      {deco === 'beam' && <g><polygon points={`${CX - 40 + Math.sin(u) * 80},-20 ${CX + 40 + Math.sin(u) * 80},-20 ${CX + 520},${H} ${CX - 520},${H}`} fill="url(#qBlueCone)" opacity={0.7} /></g>}
+      {deco === 'orbit' && <g transform={`rotate(${u * 14} ${CX} 540)`} opacity={0.6}>
+        <ellipse cx={CX} cy={540} rx={760} ry={300} fill="none" stroke={C.blue} strokeWidth={1.6} strokeDasharray="4 14" />
+        <circle cx={CX + 760} cy={540} r={9} fill={C.blue2} /><circle cx={CX - 760} cy={540} r={6} fill={C.blue2} opacity={0.6} />
+        <ellipse cx={CX} cy={540} rx={560} ry={200} fill="none" stroke={C.blue2} strokeWidth={1} opacity={0.5} transform={`rotate(${-u * 30} ${CX} 540)`} />
+      </g>}
+      {deco === 'grid' && <g opacity={0.35} transform={`translate(${-(u * 40) % 60} ${-(u * 25) % 60})`}><rect x={-60} y={-60} width={W + 120} height={H + 120} fill="url(#rGrid)" /></g>}
+      <ellipse cx={CX} cy={540} rx={700} ry={220} fill="url(#qGlow)" opacity={0.5} />
+      {lines.map((l, li) => {
+        const words = l.split(' ');
+        const sp = 0.25 * fs, ws = words.map((w) => pw(w) * fs);
+        const tot = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+        let x = CX - tot / 2;
+        return words.map((w, j) => {
+          const wpx = ws[j], cx0 = x + wpx / 2; x += wpx + sp;
+          const k = p(u, 0.08 + wi * 0.07, 0.5 + wi * 0.07, snap); wi++;
+          const blue = P.blue === li, hl = P.hl === li;
+          return (
+            <g key={`${li}-${j}`} opacity={clamp(k * 1.4)} transform={`translate(${cx0} ${y0 + li * lh + (1 - k) * 50}) scale(${0.8 + 0.2 * k})`}>
+              {hl && <rect x={-wpx / 2 - 10} y={-fs * 0.86} width={(wpx + sp + 4) * p(u, 0.6 + wi * 0.05, 1.0 + wi * 0.05)} height={fs * 1.12} rx={6} fill={C.blue} opacity={0.4} />}
+              {blue && <text x={0} y={0} fontFamily={SERIF} fontSize={fs} fill={C.blue} textAnchor="middle" filter="url(#qBlur)" opacity={0.8}>{w}</text>}
+              <Tx x={0} y={0} s={fs} f="serif" c={blue ? C.blue2 : C.white}>{w}</Tx>
+            </g>
+          );
+        });
+      })}
+    </g>
+  );
+};
+
+/** giant rolling number with glow, burst ring and rising sparks */
+export const BigNumber: React.FC<SP> = ({u, d, t, P}) => {
+  const k = p(u, 0.2, Math.min(1.8, d * 0.7), out);
+  const v = (P.from ?? 0) + (P.value - (P.from ?? 0)) * k;
+  const txt = (P.prefix ?? '£') + (P.dec ? v.toFixed(P.dec) : Math.round(v).toLocaleString('en-GB')) + (P.suffix ?? '');
+  const burst = p(u, Math.min(1.8, d * 0.7), Math.min(1.8, d * 0.7) + 0.9, out);
+  return (
+    <g>
+      <ellipse cx={CX} cy={560} rx={900} ry={330} fill="url(#qGlow)" opacity={0.6 + 0.3 * Math.sin(u * 3)} />
+      {burst > 0 && burst < 1 && <circle cx={CX} cy={540} r={200 + burst * 900} fill="none" stroke={C.blue2} strokeWidth={6 * (1 - burst)} opacity={1 - burst} />}
+      {range(28).map((i) => { const ph = (u * (0.25 + hash(i) * 0.3) + hash(i * 3)) % 1; return <circle key={i} cx={260 + hash(i * 5) * 1400} cy={1000 - ph * 900} r={1.5 + hash(i) * 3} fill={C.blue2} opacity={Math.sin(ph * Math.PI) * 0.8} />; })}
+      {P.label && <Label x={CX} y={330} s={28} c={C.blue2} o={p(u, 0, 0.4)}>{P.label}</Label>}
+      <text x={CX} y={640} fontFamily={SERIF} fontSize={P.fs ?? 250} fill={C.blue} textAnchor="middle" filter="url(#qBlur)" opacity={0.75}>{txt}</text>
+      <Tx x={CX} y={640} s={P.fs ?? 250} f="serif" c={C.white}>{txt}</Tx>
+      {P.sub && <Tx x={CX} y={770} s={40} w={500} c={C.mute} o={p(u, 0.6, 1.1)}>{P.sub}</Tx>}
+    </g>
+  );
+};
+
+/** coins spiralling into a glowing core (compounding, retention) */
+export const Vortex: React.FC<SP> = ({u, d, t, P}) => {
+  const n = 46;
+  return (
+    <g>
+      <circle cx={CX} cy={540} r={260 + Math.sin(u * 2) * 20} fill="url(#qGlow)" />
+      <circle cx={CX} cy={540} r={70 + p(u, 0, d) * 60} fill="url(#qMoon)" />
+      {range(n).map((i) => {
+        const ph = (u * 0.22 + i / n) % 1, a = i * 2.4 + u * (1.2 + ph * 2.5), r = 820 * (1 - ph);
+        const x = CX + Math.cos(a) * r, y = 540 + Math.sin(a) * r * 0.48, s = 0.4 + (1 - ph) * 1.1;
+        return <g key={i} transform={`translate(${x} ${y}) scale(${s})`} opacity={Math.min(1, ph * 6) * (1 - ph * 0.3)}>
+          <ellipse cx={0} cy={5} rx={26} ry={9} fill={C.blue3} /><ellipse cx={0} cy={0} rx={26} ry={9} fill="url(#qBlueV)" stroke={C.blue2} strokeWidth={1.4} /></g>;
+      })}
+      {P.label && <Label x={CX} y={160} s={26} c={C.blue2} o={p(u, 0.1, 0.5)}>{P.label}</Label>}
+      {P.text && <Tx x={CX} y={960} s={54} f="serif" o={p(u, 0.6, 1.1)}>{P.text}</Tx>}
+    </g>
+  );
+};
+
+/** rushing tunnel of frames (momentum shots) */
+export const Tunnel: React.FC<SP> = ({u, d, t, P}) => (
+  <g>
+    {range(16).map((i) => {
+      const z = ((i / 16 + u * 0.45) % 1), s = Math.pow(z, 2.2) * 2.6;
+      return <rect key={i} x={CX - 480 * s} y={540 - 270 * s} width={960 * s} height={540 * s} rx={20 * s} fill="none" stroke={i % 4 === 0 ? C.blue2 : C.blue} strokeWidth={1 + z * 4} opacity={z * (1 - Math.max(0, z - 0.85) * 6)} transform={`rotate(${(1 - z) * 20 + u * 6} ${CX} 540)`} />;
+    })}
+    {range(40).map((i) => { const a = hash(i) * Math.PI * 2, ph = (u * 0.8 + hash(i * 7)) % 1, r0 = 80 + ph * 1100; return <line key={`s${i}`} x1={CX + Math.cos(a) * r0} y1={540 + Math.sin(a) * r0} x2={CX + Math.cos(a) * (r0 + 60 + ph * 200)} y2={540 + Math.sin(a) * (r0 + 60 + ph * 200)} stroke={C.blue2} strokeWidth={2} opacity={ph * 0.8} />; })}
+    {P.text && <g opacity={p(u, 0.3, 0.8)} transform={`translate(${CX} 560) scale(${0.85 + 0.15 * p(u, 0.3, 1.0, snap)})`}>
+      <text x={0} y={0} fontFamily={SERIF} fontSize={P.s ?? 110} fill={C.blue} textAnchor="middle" filter="url(#qBlur)">{P.text}</text>
+      <Tx x={0} y={0} s={P.s ?? 110} f="serif" c={C.white}>{P.text}</Tx></g>}
+  </g>
+);
+
+/** guide card flipping in 3D to reveal its other side */
+export const Flip: React.FC<SP> = ({u, d, t, P}) => {
+  const f = p(u, d * 0.45, d * 0.45 + 0.6, inOut), a = f * Math.PI, sx = Math.abs(Math.cos(a)), back = f > 0.5;
+  const s = back ? P.back : P.front;
+  const pop = p(u, 0, 0.5, snap);
+  return (
+    <g>
+      <ellipse cx={CX} cy={880} rx={700 * sx + 100} ry={50} fill="url(#qPool)" />
+      <g transform={`translate(${CX} 540) rotate(${Math.sin(u * 1.2) * 2}) scale(${Math.max(0.02, sx) * pop} ${pop})`}>
+        <rect x={-560} y={-260} width={1120} height={520} rx={28} fill={C.panel} stroke={back ? C.blue : C.line2} strokeWidth={3} />
+        <rect x={-560} y={-260} width={10} height={520} rx={4} fill={C.blue} />
+        <rect x={-560} y={-260} width={1120} height={520} rx={28} fill="url(#rSheen)" opacity={0.5 + 0.5 * Math.sin(a)} />
+        <Tx x={-480} y={-150} s={28} w={600} c={back ? C.blue2 : C.mute} ls={8} a="start">{s.k}</Tx>
+        <Tx x={-480} y={-30} s={76} f="serif" a="start">{s.l1}</Tx>
+        {s.l2 && <Tx x={-480} y={70} s={76} f="serif" a="start" c={back ? C.blue2 : C.silver}>{s.l2}</Tx>}
+        {s.src && <Tx x={-480} y={190} s={30} w={500} c={C.mute} a="start">{s.src}</Tx>}
+      </g>
+    </g>
+  );
+};
 /** salary rising year by year while the balance stays flat */
 export const SalaryVsBalance: React.FC<SP> = ({u, d, t, P}) => {
   const k = p(u, 0.3, d - 0.3, lin), yrs = 6;
@@ -583,4 +701,5 @@ export const MonthEnd: React.FC<SP> = ({u, d, t}) => {
 export const SCENES: Record<string, React.FC<SP>> = {
   Title, Quote, SalaryVsBalance, Tank, River, TwoTanks, Creep, Upgrades, RaiseSplit, Adaptation, Neighbours, Display, NowVsLater,
   ConsumeOwn, AssetLiability, TwoEarners, Flow, Resilience, Compound, Inflation, Risk, System, Jars, Automate, Starts, Finale, Cite, MonthEnd,
+  BigNumber, Vortex, Tunnel, Flip,
 };

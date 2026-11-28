@@ -107,6 +107,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="AutopilotBranded" component={Autopilot} durationInFrames={Math.round((AP_SECONDS + 3) * 60)} fps={60} width={1080} height={1920} defaultProps={{branded: true, audio: 'autopilot/final-fast-branded.wav'}} />
     <Composition id="AutopilotPreview" component={Autopilot} durationInFrames={Math.round(AP_SECONDS * 30)} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="RicherDoc" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 120)} fps={120} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="RicherDoc60" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="RicherThumb" component={RicherThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RicherDocPreview" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 30)} fps={30} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Quiet2" component={Quiet2} durationInFrames={Q2_DURATION * 60} fps={60} width={1080} height={1920} />
