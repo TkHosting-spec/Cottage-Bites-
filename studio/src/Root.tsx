@@ -37,6 +37,7 @@ import {Busy, BZ_DURATION} from './busy/Busy';
 import {PayFirst, PF_DURATION} from './payfirst/PayFirst';
 import {Quiet, QW_DURATION} from './quiet/Quiet';
 import {Quiet2, Q2_DURATION} from './quiet2/Quiet2';
+import {Autopilot, AP_SECONDS} from './autopilot/Autopilot';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -55,6 +56,8 @@ const faces: [string, string, string][] = [
   ['Barlow', 'fonts/barlow-400.woff2', '400'],
   ['Barlow', 'fonts/barlow-500.woff2', '500'],
   ['Barlow', 'fonts/barlow-600.woff2', '600'],
+  ['Barlow', 'fonts/barlow-700.woff2', '700'],
+  ['Barlow', 'fonts/barlow-800.woff2', '800'],
   ['Barlow', 'fonts/barlow-700.woff2', '700'],
   ['Barlow', 'fonts/barlow-800.woff2', '800'],
   ['Plus Jakarta Sans', 'fonts/jakarta-400.woff2', '400'],
@@ -98,6 +101,9 @@ Promise.all([
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="EnvTrain" component={EnvTrain} durationInFrames={ET_DURATION * 60} fps={60} width={1080} height={1920} />
+    <Composition id="Autopilot" component={Autopilot} durationInFrames={AP_SECONDS * 60} fps={60} width={1080} height={1920} />
+    <Composition id="AutopilotBranded" component={Autopilot} durationInFrames={(AP_SECONDS + 3) * 60} fps={60} width={1080} height={1920} defaultProps={{branded: true, audio: 'autopilot/mix-branded.wav'}} />
+    <Composition id="AutopilotPreview" component={Autopilot} durationInFrames={AP_SECONDS * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="Quiet2" component={Quiet2} durationInFrames={Q2_DURATION * 60} fps={60} width={1080} height={1920} />
     <Composition id="Quiet2Preview" component={Quiet2} durationInFrames={Q2_DURATION * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="Quiet" component={Quiet} durationInFrames={QW_DURATION * 60} fps={60} width={1080} height={1920} />

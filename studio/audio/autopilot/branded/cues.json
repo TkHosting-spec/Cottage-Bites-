@@ -1,0 +1,54 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 0.25,
+   "label": "lap click"
+  },
+  {
+   "t": 3.2,
+   "label": "YOUR LIFE IS ON AUTOPILOT"
+  },
+  {
+   "t": 9.8,
+   "label": "alarm"
+  },
+  {
+   "t": 15.1,
+   "label": "buzz"
+  },
+  {
+   "t": 20.4,
+   "label": "goal path"
+  },
+  {
+   "t": 24.2,
+   "label": "HABITS SAY ANOTHER"
+  },
+  {
+   "t": 41.9,
+   "label": "autopilot OFF"
+  },
+  {
+   "t": 45.3,
+   "label": "lens"
+  },
+  {
+   "t": 56.3,
+   "label": "step done"
+  },
+  {
+   "t": 64.2,
+   "label": "switch"
+  },
+  {
+   "t": 66.6,
+   "label": "CHOOSE THE DIRECTION"
+  },
+  {
+   "t": 70.3,
+   "label": "brand"
+  }
+ ]
+}
