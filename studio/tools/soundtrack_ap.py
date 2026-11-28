@@ -21,10 +21,17 @@ A.reseed(20261212)
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 import os as _os
-DUR = 73.0 if _os.environ.get("BRANDED") else 70.0
+_WARP = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src/autopilot/warp.json')))
+_KO = [q[0] for q in _WARP['knots']]
+_KN = [q[1] for q in _WARP['knots']]
+DUR = round(_WARP['duration'] + (3.0 if _os.environ.get("BRANDED") else 0.0), 2)
+
 
 def W(t):
-    return t
+    """original 70 s clock -> the faster, voice-timed clock"""
+    return float(np.interp(t, _KO, _KN))
+
+
 N = int(DUR * SR)
 CUES = []
 
@@ -53,7 +60,7 @@ class Bus:
 
 
 MUS, SFX = Bus(), Bus()
-BPM = 84
+BPM = 100
 b = 60 / BPM
 bar = 4 * b
 MIN = [['D2', 'A2', 'F3', 'A3'], ['A#1', 'F2', 'D3', 'F3'], ['G1', 'D2', 'A#2', 'D3'], ['A1', 'E2', 'C#3', 'E3']]
@@ -63,6 +70,7 @@ PMAJ = [['A4', 'D5', 'F#5'], ['B4', 'D5', 'F#5'], ['G4', 'B4', 'D5'], ['A4', 'C#
 
 
 def section(t0, t1, prog, piano, kick=False, pulse=True, vel=1.0, cut=(400, 1400), seed=1):
+    t0, t1 = W(t0), W(t1)
     t, n = t0, 0
     while t < t1 - 0.05:
         ch = prog[n % 4]
@@ -127,7 +135,7 @@ for k, nm in enumerate(['A4', 'D5', 'F#5', 'A5']):
     MUS.add(A.felt_piano(nm, 0.42, 3.2), 63.4 + k * 0.55, 0.22, send=0.65)
 MUS.add(A.bass_note('D1', 6.0, 160, 0.8), 63.0, 0.18)
 SFX.add(A.shimmer(['D6', 'A6', 'D7'], 3.0, 0.3, 2.0), 66.6, 0.05, send=0.6, label='CHOOSE THE DIRECTION')
-if DUR > 70:
+if _os.environ.get('BRANDED'):
     SFX.add(A.bell('D6', 3.0, 1.2), 70.3, 0.1, send=0.6, label='brand')
 
 # ------------------------------------------------------------------ mix & master
@@ -136,7 +144,7 @@ music = MUS.x + np.stack([fftconvolve(MUS.send[:, c], hall[:, c])[:N] for c in r
 sfx = SFX.x + np.stack([fftconvolve(SFX.send[:, c], hall[:, c])[:N] for c in range(2)], axis=1) * 0.4
 music, sfx = A.filt(music, 'highpass', 32, 2), A.filt(sfx, 'highpass', 30, 2)
 tt = np.arange(N) / SR
-ARC = [(0, -2.5), (9.6, -3.5), (30, -3.0), (41.9, -4.0), (52.4, -2.5), (63, -1.5), (69, -2.5), (DUR, -12)]
+ARC = [(0, -2.5), (W(9.6), -3.5), (W(30), -3.0), (W(41.9), -4.0), (W(52.4), -2.5), (W(63), -1.5), (W(69), -2.5), (DUR, -12)]
 music *= (10 ** (np.interp(tt, [a for a, _ in ARC], [b_ for _, b_ in ARC]) / 20))[:, None]
 music, sfx = A.master_eq(music), A.master_eq(sfx)
 mix = music + sfx

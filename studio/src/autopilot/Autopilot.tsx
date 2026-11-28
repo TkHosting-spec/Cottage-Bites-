@@ -10,7 +10,14 @@ import {Easing, interpolate} from 'remotion';
  * the loop on a new line. No human figures (project rule). `branded` adds the Tk♛ watermark and a 3 s crown card (off by default:
  * the brief asks for no logos or end card).
  */
-export const AP_SECONDS = 70;
+import WARP from './warp.json';
+/** Re-timed to the faster (1.12x) voiceover: scene timings below stay on the original 70 s clock and toOrig() maps real
+ *  time onto it; BEATS (sentence starts in the voice) drive a quick camera punch so something moves every ~2 s. */
+export const AP_SECONDS = Math.round(WARP.duration * 60) / 60;
+const KN = WARP.knots as [number, number][];
+const BEATS = WARP.beats as number[];
+const toOrig = (tn: number) => { let i = 0; while (i < KN.length - 2 && KN[i + 1][1] <= tn) i++; const [o0, n0] = KN[i], [o1, n1] = KN[i + 1]; return o0 + ((tn - n0) / (n1 - n0)) * (o1 - o0); };
+const punch = (tn: number) => BEATS.reduce((a, b) => { const d = tn - b; return d >= 0 && d < 0.6 ? Math.max(a, Math.sin(Math.min(1, d / 0.12) * Math.PI / 2) * Math.exp(-d * 6)) : a; }, 0);
 const W = 1080;
 const H = 1920;
 const F = '"Barlow", "Outfit", Helvetica, Arial, sans-serif';
@@ -323,8 +330,10 @@ const HUD: [number, number, string, (t: number) => string][] = [
 export const Autopilot: React.FC<{withAudio?: boolean; audio?: string; branded?: boolean}> = ({withAudio = true, audio = 'autopilot/mix.wav', branded = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = frame / fps;
-  const cam = camAt(t);
+  const tn = frame / fps;
+  const t = toOrig(tn);
+  const c0 = camAt(t);
+  const cam = {...c0, z: c0.z * (1 + 0.045 * punch(tn))};
   const endFade = branded ? p(t, 69.9, 70.7, inOut) : p(t, 69.25, 70.0, inOut);
   return (
     <AbsoluteFill style={{background: C.bg}}>

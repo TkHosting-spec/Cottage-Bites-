@@ -101,9 +101,9 @@ Promise.all([
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="EnvTrain" component={EnvTrain} durationInFrames={ET_DURATION * 60} fps={60} width={1080} height={1920} />
-    <Composition id="Autopilot" component={Autopilot} durationInFrames={AP_SECONDS * 60} fps={60} width={1080} height={1920} />
-    <Composition id="AutopilotBranded" component={Autopilot} durationInFrames={(AP_SECONDS + 3) * 60} fps={60} width={1080} height={1920} defaultProps={{branded: true, audio: 'autopilot/mix-branded.wav'}} />
-    <Composition id="AutopilotPreview" component={Autopilot} durationInFrames={AP_SECONDS * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
+    <Composition id="Autopilot" component={Autopilot} durationInFrames={Math.round(AP_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: 'autopilot/final-fast.wav'}} />
+    <Composition id="AutopilotBranded" component={Autopilot} durationInFrames={Math.round((AP_SECONDS + 3) * 60)} fps={60} width={1080} height={1920} defaultProps={{branded: true, audio: 'autopilot/final-fast-branded.wav'}} />
+    <Composition id="AutopilotPreview" component={Autopilot} durationInFrames={Math.round(AP_SECONDS * 30)} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="Quiet2" component={Quiet2} durationInFrames={Q2_DURATION * 60} fps={60} width={1080} height={1920} />
     <Composition id="Quiet2Preview" component={Quiet2} durationInFrames={Q2_DURATION * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="Quiet" component={Quiet} durationInFrames={QW_DURATION * 60} fps={60} width={1080} height={1920} />
