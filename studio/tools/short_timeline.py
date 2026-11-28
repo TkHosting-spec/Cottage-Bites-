@@ -41,7 +41,13 @@ TARGET = 2.3
 
 
 def main():
-    cfg = PLANS[sys.argv[1]]
+    cfg = dict(PLANS[sys.argv[1]])
+    if len(sys.argv) > 2:  # retime to a new voiceover: list of [start, end] per line
+        L = json.load(open(sys.argv[2]))
+        st = [a for a, _ in L]
+        cfg['lines'] = [(0.0 if i == 0 else st[i] - 0.3, (st[i + 1] - 0.3) if i + 1 < len(L) else L[-1][1] + 0.8) for i in range(len(L))]
+        cfg['brand'] = round(L[-1][1] + 0.8, 3)
+        cfg['duration'] = round(cfg['brand'] + 3.1, 3)
     shots = []
     for (a, b), beats in zip(cfg['lines'], cfg['beats']):
         tw = sum(w for _, _, w, _ in beats)
