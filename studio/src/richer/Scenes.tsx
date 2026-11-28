@@ -1,5 +1,14 @@
 import React from 'react';
-import {Badge, C, Card, Highlight, Label, Moon, Mountain, SERIF, Tx, clamp, hash, inOut, kf, lerp, out, p, range, snap} from '../quiet/kit';
+import {Badge, C, Card, Highlight, Moon, Mountain, SERIF, clamp, hash, inOut, kf, lerp, out, p, range, snap} from '../quiet/kit';
+
+/* type in the "glow" house style of Wealth Is Quieter v2: Outfit for labels and numbers, Prata for statements */
+const SANS2 = '"Outfit", "Plus Jakarta Sans", Helvetica, Arial, sans-serif';
+const Tx: React.FC<{x: number; y: number; s: number; f?: 'serif' | 'sans'; w?: number; c?: string; a?: 'start' | 'middle' | 'end'; ls?: number; o?: number; children: React.ReactNode}> = ({x, y, s, f = 'sans', w = 600, c = C.silver, a = 'middle', ls = 0, o = 1, children}) => (
+  <text x={x} y={y} fontFamily={f === 'serif' ? SERIF : SANS2} fontSize={s} fontWeight={f === 'serif' ? 400 : Math.max(500, w)} fill={c} textAnchor={a} letterSpacing={ls} opacity={o}>{children}</text>
+);
+const Label: React.FC<{x: number; y: number; children: React.ReactNode; c?: string; a?: 'start' | 'middle' | 'end'; o?: number; s?: number}> = ({x, y, children, c = C.mute, a = 'middle', o = 1, s = 24}) => (
+  <Tx x={x} y={y} s={s} w={700} c={c} a={a} ls={s * 0.3} o={o}>{children}</Tx>
+);
 
 /**
  * A BIGGER INCOME DOESN'T GUARANTEE A RICHER LIFE — scene library (1920×1080, rendered ×2 for 4K).
@@ -25,7 +34,7 @@ export const Stars: React.FC<{t: number; n?: number; seed?: number; o?: number}>
 );
 /** scenes are transparent: the global aurora + starfield (Doc.tsx) live behind every shot */
 const BG: React.FC<{t: number; tone?: 'navy' | 'deep' | 'panel'; stars?: boolean}> = ({tone}) => (
-  tone === 'deep' ? <rect width={W} height={H} fill={C.bg2} opacity={0.35} /> : null
+  null
 );
 const Head: React.FC<{u: number; label?: string; title?: string; y?: number}> = ({u, label, title, y = 150}) => {
   const k = p(u, 0.05, 0.5), w = p(u, 0.1, 0.7);
@@ -86,12 +95,11 @@ export const Title: React.FC<SP> = ({u, d, t, P}) => {
   const vy = 560;
   return (
     <g>
-      <rect width={W} height={H} fill={C.bg2} opacity={0.55} />
       {/* perspective floor rushing toward camera */}
       <g opacity={0.9 * k}>
         {range(22).map((i) => { const x = -1600 + i * 240; return <line key={`v${i}`} x1={CX + (x - CX) * 0.04} y1={vy} x2={x + (x - CX) * 0.6} y2={H + 40} stroke={C.blue} strokeWidth={1.6} opacity={0.35} />; })}
-        {range(14).map((i) => { const z = ((i + rush) % 14) / 14; const y = vy + Math.pow(z, 2.6) * (H - vy + 60); return <line key={`h${i}`} x1={0} y1={y} x2={W} y2={y} stroke={C.blue2} strokeWidth={1 + z * 2.4} opacity={0.08 + z * 0.5} />; })}
-        <rect x={0} y={vy - 4} width={W} height={120} fill="url(#rHorizon)" />
+        {range(14).map((i) => { const z = ((i + rush) % 14) / 14; const y = vy + Math.pow(z, 2.6) * (H - vy + 60); return <line key={`h${i}`} x1={-700} y1={y} x2={W + 700} y2={y} stroke={C.blue2} strokeWidth={1 + z * 2.4} opacity={0.08 + z * 0.5} />; })}
+        <rect x={-700} y={vy - 4} width={W + 1400} height={120} fill="url(#rHorizon)" />
       </g>
       {/* giant outline numeral */}
       {P.n && <text x={W - 140} y={760} fontFamily={SERIF} fontSize={760} fill="none" stroke={C.blue} strokeWidth={3} strokeOpacity={0.55} textAnchor="end"
@@ -121,7 +129,8 @@ export const Quote: React.FC<SP> = ({u, d, t, P}) => {
   const lines: string[] = P.lines;
   const fs = (P.s ?? 70) * 1.3, lh = fs * 1.22;
   const y0 = 560 - ((lines.length - 1) * lh) / 2 + fs * 0.32;
-  const deco = P.deco ?? ['rings', 'beam', 'orbit', 'grid'][Math.floor(hash(lines[0].length * 1.7) * 4)];
+  const deco0 = P.deco ?? ['rings', 'beam', 'orbit', 'grid'][Math.floor(hash(lines[0].length * 1.7) * 4)];
+  const deco = deco0 === 'grid' ? 'rings' : deco0;
   let wi = 0;
   return (
     <g>
@@ -168,8 +177,8 @@ export const BigNumber: React.FC<SP> = ({u, d, t, P}) => {
       {burst > 0 && burst < 1 && <circle cx={CX} cy={540} r={200 + burst * 900} fill="none" stroke={C.blue2} strokeWidth={6 * (1 - burst)} opacity={1 - burst} />}
       {range(28).map((i) => { const ph = (u * (0.25 + hash(i) * 0.3) + hash(i * 3)) % 1; return <circle key={i} cx={260 + hash(i * 5) * 1400} cy={1000 - ph * 900} r={1.5 + hash(i) * 3} fill={C.blue2} opacity={Math.sin(ph * Math.PI) * 0.8} />; })}
       {P.label && <Label x={CX} y={330} s={28} c={C.blue2} o={p(u, 0, 0.4)}>{P.label}</Label>}
-      <text x={CX} y={640} fontFamily={SERIF} fontSize={P.fs ?? 250} fill={C.blue} textAnchor="middle" filter="url(#qBlur)" opacity={0.75}>{txt}</text>
-      <Tx x={CX} y={640} s={P.fs ?? 250} f="serif" c={C.white}>{txt}</Tx>
+      <text x={CX} y={640} fontFamily={SANS2} fontWeight={800} fontSize={(P.fs ?? 250) * 0.92} fill={C.blue} textAnchor="middle" filter="url(#qBlur)" opacity={0.6}>{txt}</text>
+      <Tx x={CX} y={640} s={(P.fs ?? 250) * 0.92} w={800} c={C.white}>{txt}</Tx>
       {P.sub && <Tx x={CX} y={770} s={40} w={500} c={C.mute} o={p(u, 0.6, 1.1)}>{P.sub}</Tx>}
     </g>
   );
@@ -664,7 +673,6 @@ export const Finale: React.FC<SP> = ({u, d, t, P}) => (
     <BG t={t} tone="deep" />
     <Moon x={CX + 620} y={lerp(760, 600, p(u, 0, d, inOut))} r={80} />
     <Mountain x={CX} base={1080} w={2000} h={lerp(360, 460, p(u, 0, d, inOut))} />
-    <rect x={0} y={0} width={W} height={H} fill="url(#rTop)" />
     {(P.lines as string[]).map((l, i) => { const k = p(u, 0.4 + i * 0.6, 1.1 + i * 0.6); return <g key={i} opacity={k} transform={`translate(0 ${(1 - k) * 20})`}><Tx x={CX} y={230 + i * 92} s={P.s ?? 64} f="serif" c={i === (P.blue ?? -1) ? C.blue2 : C.silver}>{l}</Tx></g>; })}
   </g>
 );

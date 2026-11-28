@@ -8,10 +8,12 @@
 - EVERY video (long-form and short-form) must follow the client energy mandate in `studio/docs/VISUAL_PRODUCTION_STANDARD.md` §0:
   - fast phrase-synced cuts (about 2–2.5 s; short-form shorter);
   - no static shots, always dynamic camera;
-  - varied fluid transitions with SFX;
+  - house style = Wealth Is Quieter v2 (`studio/src/quiet2/`): monochrome glow, ONE continuous gliding camera between stages;
+  - house sound = its soundtrack (`tools/soundtrack_q2.py`);
+  - NEVER use pinch, zoom-pulse or beat-bump effects;
+  - fluid transitions only;
   - dazzling, high-end, alive visuals;
   - the brand stars clearly visible throughout but placed strategically at the edges, never overcrowded;
-  - energetic music.
   - Reference implementation: `studio/src/richer/`.
 - Audio must be original (procedural, `studio/tools/audiolib.py`) with credits in `studio/audio/<project>/AUDIO_CREDITS.md`.
 - Develop on branch `claude/millionaire-habits-motion-graphics-1oaiji`.

@@ -20,12 +20,13 @@ Each section is labelled by kind of evidence: **[Observed]** is directly visible
 The client rejected slow, static, predictable edits. These rules override anything gentler below.
 
 - **Pacing:** average shot 2–2.5 s (short-form 1.2–2 s), never over ~3.5 s without a new camera move. Cut on voice phrase onsets (silencedetect on the VO). No dead air, no lingering, no slow moments. If a long-form brief fixes the runtime, keep energy through cuts and motion rather than padding.
-- **Camera:** no static shots. Every shot opens with a fast, front-loaded move (push, pull, pan, tilt, slight roll) that settles into a drift, plus small zoom kicks on phrase beats.
-- **Transitions:** vary them and never repeat the same one back to back. Use whip pans with motion blur, zoom-throughs, light flashes with anamorphic streaks, RGB glitches, iris reveals, and punch cuts within a beat. Every transition has a matching SFX.
+- **House style (client favourite):** *Wealth Is Quieter v2* (`studio/src/quiet2/Quiet2.tsx`). It's the monochrome-glow look: near-black nebula, soft spotlight cones, glowing line-art, orbs, pills, Outfit type for numbers and labels, and live counters, all seen through ONE continuous camera that glides between stages. Its soundtrack style (`tools/soundtrack_q2.py`) is the house sound: felt-piano arpeggios, supersaw pad, sub bass, soft tick pulse, kick later, and a minor-to-major lift.
+- **Camera:** never static, always moving smoothly. Fly between stages and re-frame on the voice's phrases with eased glides. NEVER use pinch, zoom-pulse or beat-bump effects: the client finds them irritating. Avoid harsh glitch or flash cuts too; prefer continuous camera travel.
+- **Transitions:** use continuous camera flights between stages, like Quiet2, with a soft whoosh, plus elements animating in and out. Keep it fluid, never jarring.
 - **Visuals:** high-end and alive. Hero moments (giant rolling numbers with glow and burst, vortex/particle systems, tunnels, 3D card flips, perspective grid floors, light sweeps), kinetic type (word-by-word rise, glowing keywords), and moving atmosphere (aurora light, dust). Fill the frame; no small diagrams lost in empty space.
 - **Stars (brand signature):** always present and clearly visible in every video, as a parallax starfield plus a few twinkling four-point hero sparkles that flare on key moments. Distribute them strategically, weighted to the edges and corners so they frame the content. Never overcrowd or cover the subject.
-- **Music:** energetic and driving, roughly 100–125 BPM with pulse and hats, sections changing with the story, ducked under the voice.
-- **Reference implementation:** `studio/src/richer/Doc.tsx` (atmosphere, starfield, camera, transitions), `studio/src/richer/Scenes.tsx` (Quote, BigNumber, Vortex, Tunnel, Flip, Title), `studio/tools/richer_timeline.py` (phrase-synced cutting) and `studio/tools/soundtrack_richer.py`.
+- **Music:** the Quiet2 house sound (see above), ducked under the voice.
+- **Reference implementation:** `studio/src/quiet2/Quiet2.tsx` (portrait) and `studio/src/richer/Doc.tsx` v3 (16:9 long-form: stages along X, continuous camera, Quiet2 starfield, glow pass), `studio/src/richer/Scenes.tsx` (Quote, BigNumber, Vortex, Tunnel, Flip, Title), `studio/tools/richer_timeline.py` (phrase-synced cutting) and `studio/tools/soundtrack_richer.py`.
 - **Review flow:** for long renders, deliver a 1080p60 review cut first, then render the full-spec master once it's approved.
 
 ## A. Reference study

@@ -66,137 +66,88 @@ class Bus:
 
 MUS, SFX = Bus(), Bus()
 
-# ------------------------------------------------------------------ MUSIC: one character per section
-SEC = {
-    # sec: (bpm, chord progression, arpeggio velocity, pad cutoff, pulse level)
-    'intro': (100, [['D2', 'A2', 'F3', 'C4'], ['A#1', 'F2', 'D3', 'A3'], ['F1', 'C2', 'A2', 'E3'], ['C2', 'G2', 'E3', 'G3']], 0.18, (350, 1100), 0.35),
-    'ch1': (108, [['D2', 'A2', 'F3', 'C4'], ['A#1', 'F2', 'D3', 'A3'], ['G1', 'D2', 'A#2', 'F3'], ['A1', 'E2', 'C#3', 'E3']], 0.24, (400, 1300), 0.6),
-    'ch2': (114, [['A1', 'E2', 'C3', 'G3'], ['F1', 'C2', 'A2', 'E3'], ['D2', 'A2', 'F3', 'C4'], ['E2', 'B2', 'G#3', 'B3']], 0.28, (450, 1500), 0.8),
-    'ch3': (108, [['B1', 'F#2', 'D3', 'A3'], ['G1', 'D2', 'B2', 'F#3'], ['E2', 'B2', 'G3', 'D4'], ['F#2', 'C#3', 'A#3', 'C#4']], 0.24, (380, 1200), 0.65),
-    'ch4': (116, [['D2', 'A2', 'F#3', 'E4'], ['B1', 'F#2', 'D3', 'A3'], ['G1', 'D2', 'B2', 'F#3'], ['A1', 'E2', 'C#3', 'E3']], 0.32, (600, 2200), 0.85),
-    'ch5': (118, [['G2', 'D3', 'B3', 'F#4'], ['E2', 'B2', 'G3', 'D4'], ['C2', 'G2', 'E3', 'B3'], ['D2', 'A2', 'F#3', 'A3']], 0.3, (550, 2000), 0.9),
-    'ch6': (122, [['E2', 'B2', 'G#3', 'D#4'], ['C#2', 'G#2', 'E3', 'B3'], ['A1', 'E2', 'C#3', 'G#3'], ['B1', 'F#2', 'D#3', 'F#3']], 0.33, (700, 2600), 1.0),
-    'ch7': (124, [['D2', 'A2', 'F#3', 'D4'], ['A1', 'E2', 'C#3', 'A3'], ['B1', 'F#2', 'D3', 'B3'], ['G1', 'D2', 'B2', 'G3']], 0.34, (750, 2800), 1.0),
-    'concl': (112, [['D2', 'A2', 'F#3', 'E4'], ['G1', 'D2', 'B2', 'F#3'], ['B1', 'F#2', 'D3', 'A3'], ['A1', 'E2', 'C#3', 'E3']], 0.33, (800, 3200), 0.8),
-    }
-UP = {'1': '2', '2': '3', '3': '4', '4': '5', '5': '6'}
+# ------------------------------------------------------------------ MUSIC: the Wealth Is Quieter v2 sound
+# felt-piano chord arpeggios over a warm supersaw pad and sub bass, a soft tick pulse, kick added later;
+# D minor while the problem is explained (intro to ch3), lifting to D major for the answers (ch4 onwards).
+BPM = 84
+b = 60 / BPM
+bar = 4 * b
+MIN = [['D2', 'A2', 'F3', 'A3'], ['A#1', 'F2', 'D3', 'F3'], ['G1', 'D2', 'A#2', 'D3'], ['A1', 'E2', 'C#3', 'E3']]
+MAJ = [['D2', 'A2', 'F#3', 'A3'], ['B1', 'F#2', 'D3', 'F#3'], ['G1', 'D2', 'B2', 'D3'], ['A1', 'E2', 'C#3', 'E3']]
+PMIN = [['A4', 'D5', 'F5'], ['A#4', 'D5', 'F5'], ['G4', 'A#4', 'D5'], ['A4', 'C#5', 'E5']]
+PMAJ = [['A4', 'D5', 'F#5'], ['B4', 'D5', 'F#5'], ['G4', 'B4', 'D5'], ['A4', 'C#5', 'E5']]
 
 
-def up(n, o=1):
-    for _ in range(o):
-        n = n[:-1] + UP[n[-1]]
-    return n
-
-
-for k, (sec, (bpm, prog, vel, cut, pulse)) in enumerate(SEC.items()):
-    if sec not in secs:
-        continue
-    t0, t1 = secs[sec]
-    b = 60 / bpm
-    bar = 4 * b
-    nb = int(np.ceil((t1 - t0) / bar))
-    for j in range(nb):
-        tb = t0 + j * bar
-        if tb >= t1:
-            break
-        ch = prog[j % len(prog)]
-        L = min(bar, t1 - tb) + 0.6
-        MUS.add(A.supersaw_pad(ch[1:], L, 0.4 if j else 1.2, 0.6, cut, 100 + k * 10 + j), tb, 0.085, send=0.45)
-        MUS.add(A.bass_note(ch[0], min(bar, t1 - tb) * 0.95, 220 + 40 * pulse, 0.8), tb, 0.26)
-        # arpeggio (eighths; sixteenths in the driving chapters)
-        step = b / 4 if sec != 'intro' else b / 2
-        arp = [up(ch[1]), up(ch[2]), up(ch[3]), up(ch[2])]
-        for n in range(int(bar / step)):
-            tn = tb + n * step
-            if tn >= t1:
+def section(t0, t1, prog, piano, kick=False, pulse=True, vel=1.0, cut=(400, 1400), seed=1):
+    t, n = t0, 0
+    while t < t1 - 0.05:
+        ch = prog[n % 4]
+        dd = min(bar, t1 - t)
+        MUS.add(A.supersaw_pad(ch[1:], dd + 0.6, 0.6, 0.9, cut, seed + n), t, 0.07 * vel, send=0.55)
+        MUS.add(A.bass_note(ch[0], dd * 0.95, 180, 0.7), t, 0.18 * vel)
+        for j, nm in enumerate(piano[n % 4]):
+            if t + j * b * 0.66 < t1:
+                MUS.add(A.felt_piano(nm, 0.38, 3.0), t + j * b * 0.66, 0.19 * vel, pan=(j - 1) * 0.3, send=0.65)
+        for j in range(8):
+            tj = t + j * b / 2
+            if tj >= t1:
                 break
-            MUS.add(A.pluck(arp[n % 4], vel * (1.0 if n % 4 == 0 else 0.75), 0.9, 0.55), tn, 0.36, pan=((n % 4) - 1.5) * 0.22, send=0.3)
-        # pulse: soft kick + tick
-        if pulse > 0:
-            for n in range(4):
-                tn = tb + n * b
-                if tn >= t1:
-                    break
-                MUS.add(A.kick(0.45 + 0.35 * pulse), tn, 0.2 + 0.1 * pulse)
-                MUS.add(A.tick(1.9, 0.04, 0.12), tn + b / 2, 0.08 * pulse)
-                MUS.add(A.tick(2.6, 0.02, 0.05), tn + b / 4, 0.035 * pulse)
-                MUS.add(A.tick(2.6, 0.02, 0.05), tn + 3 * b / 4, 0.035 * pulse)
-        # felt-piano motif on every other bar
-        if j % 2 == 0:
-            for m_, dt in enumerate((0, b, b * 2.5)):
-                if tb + dt < t1:
-                    MUS.add(A.felt_piano(up(ch[(m_ + 1) % 4], 1 if m_ else 1), 0.32, 2.2), tb + dt, 0.22, send=0.55)
-    if sec in ('ch6', 'ch7', 'concl'):
-        MUS.add(A.strings([up(n_) for n_ in prog[0][1:]], t1 - t0, 3.0, 2.0, 3200, 300 + k), t0, 0.07, send=0.5)
-    MUS.add(A.reverse_swell(1.2, 300, 5000) * 0.5, t0 - 1.2, 0.3)
-    MUS.add(A.boom(0.7, 2.6, 58, 32, 0.8) * 0.6, t0, 0.42, send=0.3, label=f'section {sec}')
-MUS.add(A.rumble(DUR, 2.0, 3.0, 70) * 0.35, 0.0, 0.3)
-
-# ------------------------------------------------------------------ SOUND DESIGN: transitions + key reveals
-TRS = {'whipL': lambda: A.whoosh(0.34, 700, 6000, 0.7, -0.7) * 0.5, 'whipR': lambda: A.whoosh(0.34, 700, 6000, -0.7, 0.7) * 0.5,
-       'whipU': lambda: A.whoosh(0.34, 400, 4500, 0, 0) * 0.5, 'zoom': lambda: A.reverse_swell(0.36, 500, 7000) * 0.45,
-       'iris': lambda: A.whoosh(0.42, 1500, 7500, 0, 0) * 0.35, 'flash': lambda: A.boom(0.5, 1.4, 80, 45, 0.3) * 0.5,
-       'glitch': lambda: glitch_sfx(), 'punch': lambda: A.kick(0.55) * 0.5}
+            if pulse:
+                MUS.add(A.tick(1.5, 0.04, 0.2), tj, 0.03 * vel, pan=0.2 if j % 2 else -0.2)
+            if kick and j % 4 == 0:
+                MUS.add(A.kick(0.45), tj, 0.17 * vel)
+        t += bar
+        n += 1
 
 
-def glitch_sfx():
-    n = int(0.24 * SR)
-    x = A.RNG.standard_normal(n) if hasattr(A, 'RNG') else np.random.default_rng(3).standard_normal(n)
-    gate = (np.floor(np.arange(n) / (SR * 0.018)) % 2).astype(np.float32)
-    return (A.filt(x * gate, 'bandpass', [900, 5000]) * np.exp(-np.arange(n) / (SR * 0.12)) * 0.35).astype(np.float32)
+PLANS = {'intro': (MIN, PMIN, False, False, 0.8, (400, 1400)), 'ch1': (MIN, PMIN, False, True, 0.85, (400, 1400)),
+         'ch2': (MIN, PMIN, False, True, 0.9, (420, 1500)), 'ch3': (MIN, PMIN, False, True, 0.9, (420, 1500)),
+         'ch4': (MAJ, PMAJ, False, True, 0.9, (600, 2000)), 'ch5': (MAJ, PMAJ, True, True, 0.95, (700, 2400)),
+         'ch6': (MAJ, PMAJ, True, True, 1.0, (800, 2800)), 'ch7': (MAJ, PMAJ, True, True, 1.05, (900, 3000)),
+         'concl': (MAJ, PMAJ, False, True, 0.95, (900, 3200))}
+for k, sec in enumerate(order):
+    t0, t1 = secs[sec]
+    prog, pn, kick, pulse, vel, cut = PLANS[sec]
+    section(t0, t1, prog, pn, kick=kick, pulse=pulse, vel=vel, cut=cut, seed=10 + k * 10)
+    if k:
+        SFX.add(A.boom(0.5, 2.5, 46, 28), t0, 0.12, label=f'section {sec}')
+# closing swell
+tf = secs['concl'][1] - 9.0
+MUS.add(A.supersaw_pad(['D3', 'A3', 'D4', 'F#4'], 9.0, 0.8, 3.0, (900, 3400), 70), tf, 0.1, send=0.6)
+MUS.add(A.strings(['D4', 'A4', 'F#5'], 8.8, 1.6, 2.6, 3000, 71), tf + 0.2, 0.07, send=0.6)
+SFX.add(A.shimmer(['D6', 'A6', 'D7'], 3.0, 0.3, 2.0), tf + 3.0, 0.05, send=0.6)
 
-
-def pop(f=1200, vel=1.0):
-    n = int(0.2 * SR)
-    tt = np.arange(n) / SR
-    return (np.sin(2 * np.pi * f * tt * (1 + 0.6 * np.exp(-tt / 0.01))) * np.exp(-tt / 0.045)) * vel
-
-
-prev_g = None
+# ------------------------------------------------------------------ SOUND DESIGN (Quiet2 palette: soft and tactile)
 for i, s in enumerate(SH):
     if i == 0:
         continue
-    tr = s['tr']
-    SFX.add(TRS[tr](), s['t0'] - (0.0 if tr in ('punch', 'glitch') else 0.04), 0.26 if tr != 'punch' else 0.18, label=f"{tr} -> {s['scene']}")
     q = T['shots'][i]
     if q['g'] != q['s']:
-        continue  # re-framed cut of the same beat: no new reveal sound
-    sc, d, t0 = s['scene'], q['P'].get('__gd', s['t1'] - s['t0']), s['t0']
-    if sc in ('SalaryVsBalance', 'Upgrades', 'Automate', 'Starts'):
+        continue  # same stage, camera re-frame: silent
+    SFX.add(A.whoosh(0.9, 300, 1500, -0.3, 0.3) * 0.18, s['t0'] - 0.1, 0.07)  # camera flying to the next stage
+    sc, d, t0 = s['scene'], q['P'].get('__gd', s['t1'] - s['t0']), s['t0'] + 0.6
+    if sc in ('SalaryVsBalance', 'Upgrades', 'Automate', 'Starts', 'System'):
         for n in range(6):
-            SFX.add(pop(900 + n * 110, 0.4), t0 + 0.3 + n * min(0.4, d / 7), 0.14)
-    elif sc in ('System',):
-        for n in range(q['P'].get('upto', 4)):
-            SFX.add(A.wood_click(1.0 + 0.1 * n), t0 + 0.35 + n * d * 0.7 / 4, 0.16)
-    elif sc in ('Tank', 'River', 'TwoTanks', 'Jars', 'Flow'):
-        SFX.add(A.air(min(2.5, d), 0.4, 0.9)[:, 0] * 0.3, t0 + 0.2, 0.14)
-    elif sc in ('Compound', 'Creep', 'TwoEarners', 'Adaptation', 'Risk', 'MonthEnd'):
-        SFX.add(A.riser(min(2.4, d * 0.7), 180, 900) * 0.3, t0 + 0.3, 0.12)
+            SFX.add(A.wood_click(0.8 + n * 0.03), t0 + 0.2 + n * min(0.4, d / 7), 0.06, pan=(-1) ** n * 0.4)
+    elif sc in ('BigNumber',):
+        for n in range(12):
+            SFX.add(A.tick(2.2, 0.03, 0.4), t0 + 0.1 + n * min(0.12, d / 16), 0.04, pan=((n % 5) - 2) * 0.3)
+        SFX.add(A.bell('A6', 0.6, 0.15), t0 + min(1.8, d * 0.7) - 0.5, 0.04)
+    elif sc in ('Tank', 'River', 'TwoTanks', 'Jars', 'Flow', 'Vortex', 'Resilience', 'AssetLiability'):
+        for n in range(6):
+            SFX.add(A.bell('A6', 0.5, 0.12), t0 + 0.3 + n * 0.37, 0.025)
+    elif sc in ('Compound', 'Creep', 'TwoEarners', 'Risk', 'MonthEnd', 'Adaptation'):
+        SFX.add(A.riser(min(3.0, d * 0.7), 160, 1300), t0, 0.06)
     elif sc in ('RaiseSplit',):
-        for n in range(4):
-            SFX.add(A.whoosh(0.3, 500, 3000, -0.4 + n * 0.3, 0.4) * 0.3, t0 + d * 0.62 + n * 0.08, 0.16)
-        SFX.add(A.tick(1.4, 0.05, 0.25), t0 + 0.8, 0.12)
-    elif sc in ('Coin', 'AssetLiability', 'Resilience', 'Inflation'):
-        for n in range(5):
-            SFX.add(A.bell(1760 + n * 80, 0.4, 0.15), t0 + 0.3 + n * min(0.35, d / 7), 0.06)
-    elif sc in ('Display', 'Cite', 'ConsumeOwn', 'Neighbours', 'NowVsLater'):
-        SFX.add(A.shimmer(['E6', 'B6'], 0.9, 0.02, 0.8), t0 + 0.1, 0.03, send=0.5)
-    elif sc == 'BigNumber':
-        for n in range(10):
-            SFX.add(A.tick(1.5 + 0.08 * n, 0.03, 0.1), t0 + 0.2 + n * min(0.15, d / 14), 0.09)
-        SFX.add(A.boom(0.6, 1.8, 70, 40, 0.5) * 0.5, t0 + min(1.8, d * 0.7), 0.35, send=0.3)
-        SFX.add(A.shimmer(['A6', 'E7'], 1.2, 0.02, 1.0), t0 + min(1.8, d * 0.7), 0.04, send=0.5)
-    elif sc in ('Vortex', 'Tunnel'):
-        SFX.add(A.riser(min(2.2, d * 0.8), 200, 1400) * 0.35, t0 + 0.1, 0.14)
-    elif sc == 'Flip':
-        SFX.add(A.whoosh(0.4, 600, 3000, -0.3, 0.3) * 0.4, t0 + d * 0.45, 0.22)
-    elif sc == 'Quote':
-        SFX.add(A.reverse_swell(0.5, 400, 5000) * 0.25, t0 - 0.1, 0.12)
+        for n in range(8):
+            SFX.add(A.blip(1100 + (n * 83) % 500, 0.08), t0 + d * 0.55 + n * 0.12, 0.02, pan=((n % 7) - 3) * 0.2)
+    elif sc in ('Flip', 'Display', 'Cite', 'Neighbours', 'NowVsLater', 'ConsumeOwn', 'Inflation'):
+        SFX.add(A.bell('D6', 1.2, 0.5), t0 + 0.2, 0.04, send=0.5)
     elif sc == 'Title':
-        SFX.add(A.boom(1.0, 3.5, 55, 30, 1.0) * 0.7, t0 + 0.05, 0.45, send=0.35, label='TITLE')
-        SFX.add(A.shimmer(['D6', 'A6', 'F#7'], 2.4, 0.2, 2.0), t0 + 0.3, 0.05, send=0.6)
+        SFX.add(A.boom(0.6, 2.4, 50, 30), t0 - 0.5, 0.1, label='chapter')
+        SFX.add(A.shimmer(['D6', 'A6'], 1.6, 0.1, 1.4), t0, 0.035, send=0.6)
     elif sc == 'Finale':
-        SFX.add(A.shimmer(['D6', 'A6', 'F#7'], 3.0, 0.4, 2.4), t0 + 0.3, 0.05, send=0.6, label='finale')
+        SFX.add(A.bell('D6', 3.0, 1.2), t0, 0.06, send=0.6, label='finale')
 
 # ------------------------------------------------------------------ mix: duck + carve under narration, master narration-ready
 hall = A.make_ir(3.0, 1.0, 0.5, 0.02, 7).astype(np.float32)
