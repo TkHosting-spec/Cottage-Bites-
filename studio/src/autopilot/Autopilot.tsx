@@ -17,6 +17,13 @@ export const AP_SECONDS = Math.round(WARP.duration * 60) / 60;
 const KN = WARP.knots as [number, number][];
 const BEATS = WARP.beats as number[];
 const toOrig = (tn: number) => { let i = 0; while (i < KN.length - 2 && KN[i + 1][1] <= tn) i++; const [o0, n0] = KN[i], [o1, n1] = KN[i + 1]; return o0 + ((tn - n0) / (n1 - n0)) * (o1 - o0); };
+/** a new framing on every beat: like a cut to a different camera angle, so no composition holds longer than ~2 s */
+const framing = (tn: number) => {
+  let i = -1; while (i < BEATS.length - 1 && BEATS[i + 1] <= tn) i++;
+  const f = (k: number) => (k < 0 ? {dx: 0, dy: 0, dz: 1} : {dx: (hash(k * 7.3) - 0.5) * 170, dy: (hash(k * 3.1) - 0.5) * 220, dz: 1 + hash(k * 5.7) * 0.22});
+  const A = f(i - 1), B = f(i), k = i < 0 ? 1 : inOut(clamp((tn - BEATS[i]) / 0.28));
+  return {dx: lerp(A.dx, B.dx, k), dy: lerp(A.dy, B.dy, k), dz: lerp(A.dz, B.dz, k)};
+};
 const punch = (tn: number) => BEATS.reduce((a, b) => { const d = tn - b; return d >= 0 && d < 0.6 ? Math.max(a, Math.sin(Math.min(1, d / 0.12) * Math.PI / 2) * Math.exp(-d * 6)) : a; }, 0);
 const W = 1080;
 const H = 1920;
@@ -333,7 +340,8 @@ export const Autopilot: React.FC<{withAudio?: boolean; audio?: string; branded?:
   const tn = frame / fps;
   const t = toOrig(tn);
   const c0 = camAt(t);
-  const cam = {...c0, z: c0.z * (1 + 0.045 * punch(tn))};
+  const fr = tn > AP_SECONDS - 3.2 ? {dx: 0, dy: 0, dz: 1} : framing(tn);
+  const cam = {x: c0.x + fr.dx, y: c0.y + fr.dy, z: c0.z * fr.dz * (1 + 0.045 * punch(tn))};
   const endFade = branded ? p(t, 69.9, 70.7, inOut) : p(t, 69.25, 70.0, inOut);
   return (
     <AbsoluteFill style={{background: C.bg}}>
