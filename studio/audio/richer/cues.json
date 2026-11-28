@@ -1,37 +1,37 @@
 {
 "integrated_lufs": -20.0,
-"true_peak_dbtp": -2.24,
+"true_peak_dbtp": -2.63,
 "cues": [
 {
-"t": 51.945,
+"t": 61.528,
 "label": "section ch1"
 },
 {
-"t": 100.145,
+"t": 114.66,
 "label": "section ch2"
 },
 {
-"t": 176.595,
+"t": 202.31,
 "label": "section ch3"
 },
 {
-"t": 234.525,
+"t": 268.4,
 "label": "section ch4"
 },
 {
-"t": 284.58,
+"t": 335.019,
 "label": "section ch5"
 },
 {
-"t": 374.405,
+"t": 433.026,
 "label": "section ch6"
 },
 {
-"t": 436.222,
+"t": 503.465,
 "label": "section ch7"
 },
 {
-"t": 501.195,
+"t": 584.064,
 "label": "section concl"
 }
 ]

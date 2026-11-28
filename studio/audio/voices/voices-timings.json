@@ -1,0 +1,550 @@
+{
+ "voice_name": "Algenib",
+ "language_code": "en-GB",
+ "style_prompt": "calm, confident, unhurried documentary narration",
+ "files": {
+  "richer-doc.wav": {
+   "duration_seconds": 627.968333,
+   "sample_rate_hz": 48000,
+   "channels": 1,
+   "sample_format": "PCM 16-bit WAV",
+   "peak_dbfs": -3.0,
+   "normalization_gain_db": -3.0,
+   "paragraphs_or_lines": [
+    {
+     "paragraph_or_line": 1,
+     "start_seconds": 0.0,
+     "end_seconds": 15.619667,
+     "duration_seconds": 15.619667,
+     "source_clip": "richer-doc_p01.wav",
+     "trimmed_leading_seconds": 0.010708,
+     "trimmed_trailing_seconds": 0.089625
+    },
+    {
+     "paragraph_or_line": 2,
+     "start_seconds": 16.069667,
+     "end_seconds": 30.221542,
+     "duration_seconds": 14.151875,
+     "source_clip": "richer-doc_p02_regen.wav",
+     "trimmed_leading_seconds": 0.011458,
+     "trimmed_trailing_seconds": 0.076667
+    },
+    {
+     "paragraph_or_line": 3,
+     "start_seconds": 30.671542,
+     "end_seconds": 47.057208,
+     "duration_seconds": 16.385667,
+     "source_clip": "richer-doc_p03.wav",
+     "trimmed_leading_seconds": 0.010708,
+     "trimmed_trailing_seconds": 0.003625
+    },
+    {
+     "paragraph_or_line": 4,
+     "start_seconds": 47.507208,
+     "end_seconds": 61.228167,
+     "duration_seconds": 13.720958,
+     "source_clip": "richer-doc_p04.wav",
+     "trimmed_leading_seconds": 0.01075,
+     "trimmed_trailing_seconds": 0.268292
+    },
+    {
+     "paragraph_or_line": 5,
+     "start_seconds": 62.428167,
+     "end_seconds": 72.01525,
+     "duration_seconds": 9.587083,
+     "source_clip": "richer-doc_p05.wav",
+     "trimmed_leading_seconds": 0.010875,
+     "trimmed_trailing_seconds": 0.082042
+    },
+    {
+     "paragraph_or_line": 6,
+     "start_seconds": 72.46525,
+     "end_seconds": 84.244292,
+     "duration_seconds": 11.779042,
+     "source_clip": "richer-doc_p06.wav",
+     "trimmed_leading_seconds": 0.011,
+     "trimmed_trailing_seconds": 0.009958
+    },
+    {
+     "paragraph_or_line": 7,
+     "start_seconds": 84.694292,
+     "end_seconds": 100.199833,
+     "duration_seconds": 15.505542,
+     "source_clip": "richer-doc_p07.wav",
+     "trimmed_leading_seconds": 0.010917,
+     "trimmed_trailing_seconds": 0.003542
+    },
+    {
+     "paragraph_or_line": 8,
+     "start_seconds": 100.649833,
+     "end_seconds": 114.360458,
+     "duration_seconds": 13.710625,
+     "source_clip": "richer-doc_p08.wav",
+     "trimmed_leading_seconds": 0.011,
+     "trimmed_trailing_seconds": 0.318375
+    },
+    {
+     "paragraph_or_line": 9,
+     "start_seconds": 115.560458,
+     "end_seconds": 127.010542,
+     "duration_seconds": 11.450083,
+     "source_clip": "richer-doc_p09.wav",
+     "trimmed_leading_seconds": 0.01075,
+     "trimmed_trailing_seconds": 0.019167
+    },
+    {
+     "paragraph_or_line": 10,
+     "start_seconds": 127.460542,
+     "end_seconds": 143.574208,
+     "duration_seconds": 16.113667,
+     "source_clip": "richer-doc_p10.wav",
+     "trimmed_leading_seconds": 0.011792,
+     "trimmed_trailing_seconds": 0.154542
+    },
+    {
+     "paragraph_or_line": 11,
+     "start_seconds": 144.024208,
+     "end_seconds": 156.813125,
+     "duration_seconds": 12.788917,
+     "source_clip": "richer-doc_p11.wav",
+     "trimmed_leading_seconds": 0.010917,
+     "trimmed_trailing_seconds": 0.000167
+    },
+    {
+     "paragraph_or_line": 12,
+     "start_seconds": 157.263125,
+     "end_seconds": 169.237917,
+     "duration_seconds": 11.974792,
+     "source_clip": "richer-doc_p12.wav",
+     "trimmed_leading_seconds": 0.011,
+     "trimmed_trailing_seconds": 0.294208
+    },
+    {
+     "paragraph_or_line": 13,
+     "start_seconds": 169.687917,
+     "end_seconds": 180.588083,
+     "duration_seconds": 10.900167,
+     "source_clip": "richer-doc_p13.wav",
+     "trimmed_leading_seconds": 0.010917,
+     "trimmed_trailing_seconds": 0.288917
+    },
+    {
+     "paragraph_or_line": 14,
+     "start_seconds": 181.038083,
+     "end_seconds": 202.009583,
+     "duration_seconds": 20.9715,
+     "source_clip": "richer-doc_p14.wav",
+     "trimmed_leading_seconds": 0.010667,
+     "trimmed_trailing_seconds": 0.097833
+    },
+    {
+     "paragraph_or_line": 15,
+     "start_seconds": 203.209583,
+     "end_seconds": 220.429083,
+     "duration_seconds": 17.2195,
+     "source_clip": "richer-doc_p15_regen.wav",
+     "trimmed_leading_seconds": 0.010708,
+     "trimmed_trailing_seconds": 0.009792
+    },
+    {
+     "paragraph_or_line": 16,
+     "start_seconds": 220.879083,
+     "end_seconds": 239.787667,
+     "duration_seconds": 18.908583,
+     "source_clip": "richer-doc_p16.wav",
+     "trimmed_leading_seconds": 0.011375,
+     "trimmed_trailing_seconds": 0.120042
+    },
+    {
+     "paragraph_or_line": 17,
+     "start_seconds": 240.237667,
+     "end_seconds": 252.9855,
+     "duration_seconds": 12.747833,
+     "source_clip": "richer-doc_p17.wav",
+     "trimmed_leading_seconds": 0.009875,
+     "trimmed_trailing_seconds": 0.002292
+    },
+    {
+     "paragraph_or_line": 18,
+     "start_seconds": 253.4355,
+     "end_seconds": 268.099583,
+     "duration_seconds": 14.664083,
+     "source_clip": "richer-doc_p18.wav",
+     "trimmed_leading_seconds": 0.01075,
+     "trimmed_trailing_seconds": 0.125167
+    },
+    {
+     "paragraph_or_line": 19,
+     "start_seconds": 269.299583,
+     "end_seconds": 281.686833,
+     "duration_seconds": 12.38725,
+     "source_clip": "richer-doc_p19.wav",
+     "trimmed_leading_seconds": 0.011792,
+     "trimmed_trailing_seconds": 0.000958
+    },
+    {
+     "paragraph_or_line": 20,
+     "start_seconds": 282.136833,
+     "end_seconds": 289.056833,
+     "duration_seconds": 6.92,
+     "source_clip": "richer-doc_p20.wav",
+     "trimmed_leading_seconds": 0.009208,
+     "trimmed_trailing_seconds": 0.070792
+    },
+    {
+     "paragraph_or_line": 21,
+     "start_seconds": 289.506833,
+     "end_seconds": 304.020042,
+     "duration_seconds": 14.513208,
+     "source_clip": "richer-doc_p21.wav",
+     "trimmed_leading_seconds": 0.010625,
+     "trimmed_trailing_seconds": 0.076167
+    },
+    {
+     "paragraph_or_line": 22,
+     "start_seconds": 304.470042,
+     "end_seconds": 320.722208,
+     "duration_seconds": 16.252167,
+     "source_clip": "richer-doc_p22.wav",
+     "trimmed_leading_seconds": 0.011,
+     "trimmed_trailing_seconds": 0.256833
+    },
+    {
+     "paragraph_or_line": 23,
+     "start_seconds": 321.172208,
+     "end_seconds": 334.719125,
+     "duration_seconds": 13.546917,
+     "source_clip": "richer-doc_p23.wav",
+     "trimmed_leading_seconds": 0.010667,
+     "trimmed_trailing_seconds": 0.042417
+    },
+    {
+     "paragraph_or_line": 24,
+     "start_seconds": 335.919125,
+     "end_seconds": 353.196417,
+     "duration_seconds": 17.277292,
+     "source_clip": "richer-doc_p24.wav",
+     "trimmed_leading_seconds": 0.010375,
+     "trimmed_trailing_seconds": 0.072333
+    },
+    {
+     "paragraph_or_line": 25,
+     "start_seconds": 353.646417,
+     "end_seconds": 371.351375,
+     "duration_seconds": 17.704958,
+     "source_clip": "richer-doc_p25.wav",
+     "trimmed_leading_seconds": 0.005625,
+     "trimmed_trailing_seconds": 0.089417
+    },
+    {
+     "paragraph_or_line": 26,
+     "start_seconds": 371.801375,
+     "end_seconds": 385.098208,
+     "duration_seconds": 13.296833,
+     "source_clip": "richer-doc_p26.wav",
+     "trimmed_leading_seconds": 0.010542,
+     "trimmed_trailing_seconds": 0.092625
+    },
+    {
+     "paragraph_or_line": 27,
+     "start_seconds": 385.548208,
+     "end_seconds": 402.603542,
+     "duration_seconds": 17.055333,
+     "source_clip": "richer-doc_p27.wav",
+     "trimmed_leading_seconds": 0.010917,
+     "trimmed_trailing_seconds": 0.01375
+    },
+    {
+     "paragraph_or_line": 28,
+     "start_seconds": 403.053542,
+     "end_seconds": 410.965542,
+     "duration_seconds": 7.912,
+     "source_clip": "richer-doc_p28.wav",
+     "trimmed_leading_seconds": 0.010667,
+     "trimmed_trailing_seconds": 0.077333
+    },
+    {
+     "paragraph_or_line": 29,
+     "start_seconds": 411.415542,
+     "end_seconds": 432.72625,
+     "duration_seconds": 21.310708,
+     "source_clip": "richer-doc_p29_regen.wav",
+     "trimmed_leading_seconds": 0.010542,
+     "trimmed_trailing_seconds": 0.11875
+    },
+    {
+     "paragraph_or_line": 30,
+     "start_seconds": 433.92625,
+     "end_seconds": 438.645583,
+     "duration_seconds": 4.719333,
+     "source_clip": "richer-doc_p30.wav",
+     "trimmed_leading_seconds": 0.009042,
+     "trimmed_trailing_seconds": 0.031625
+    },
+    {
+     "paragraph_or_line": 31,
+     "start_seconds": 439.095583,
+     "end_seconds": 458.084917,
+     "duration_seconds": 18.989333,
+     "source_clip": "richer-doc_p31.wav",
+     "trimmed_leading_seconds": 0.010667,
+     "trimmed_trailing_seconds": 0.0
+    },
+    {
+     "paragraph_or_line": 32,
+     "start_seconds": 458.534917,
+     "end_seconds": 469.074,
+     "duration_seconds": 10.539083,
+     "source_clip": "richer-doc_p32.wav",
+     "trimmed_leading_seconds": 0.011,
+     "trimmed_trailing_seconds": 0.049917
+    },
+    {
+     "paragraph_or_line": 33,
+     "start_seconds": 469.524,
+     "end_seconds": 490.238042,
+     "duration_seconds": 20.714042,
+     "source_clip": "richer-doc_p33.wav",
+     "trimmed_leading_seconds": 0.010833,
+     "trimmed_trailing_seconds": 0.075125
+    },
+    {
+     "paragraph_or_line": 34,
+     "start_seconds": 490.688042,
+     "end_seconds": 503.16475,
+     "duration_seconds": 12.476708,
+     "source_clip": "richer-doc_p34.wav",
+     "trimmed_leading_seconds": 0.010375,
+     "trimmed_trailing_seconds": 0.112917
+    },
+    {
+     "paragraph_or_line": 35,
+     "start_seconds": 504.36475,
+     "end_seconds": 510.709292,
+     "duration_seconds": 6.344542,
+     "source_clip": "richer-doc_p35.wav",
+     "trimmed_leading_seconds": 0.010625,
+     "trimmed_trailing_seconds": 0.164833
+    },
+    {
+     "paragraph_or_line": 36,
+     "start_seconds": 511.159292,
+     "end_seconds": 540.196917,
+     "duration_seconds": 29.037625,
+     "source_clip": "richer-doc_p36.wav",
+     "trimmed_leading_seconds": 0.011458,
+     "trimmed_trailing_seconds": 0.030917
+    },
+    {
+     "paragraph_or_line": 37,
+     "start_seconds": 540.646917,
+     "end_seconds": 546.686083,
+     "duration_seconds": 6.039167,
+     "source_clip": "richer-doc_p37.wav",
+     "trimmed_leading_seconds": 0.010875,
+     "trimmed_trailing_seconds": 0.069958
+    },
+    {
+     "paragraph_or_line": 38,
+     "start_seconds": 547.136083,
+     "end_seconds": 564.322875,
+     "duration_seconds": 17.186792,
+     "source_clip": "richer-doc_p38.wav",
+     "trimmed_leading_seconds": 0.01075,
+     "trimmed_trailing_seconds": 0.042458
+    },
+    {
+     "paragraph_or_line": 39,
+     "start_seconds": 564.772875,
+     "end_seconds": 583.763708,
+     "duration_seconds": 18.990833,
+     "source_clip": "richer-doc_p39.wav",
+     "trimmed_leading_seconds": 0.108167,
+     "trimmed_trailing_seconds": 0.061
+    },
+    {
+     "paragraph_or_line": 40,
+     "start_seconds": 584.963708,
+     "end_seconds": 592.095958,
+     "duration_seconds": 7.13225,
+     "source_clip": "richer-doc_p40.wav",
+     "trimmed_leading_seconds": 0.01075,
+     "trimmed_trailing_seconds": 0.097
+    },
+    {
+     "paragraph_or_line": 41,
+     "start_seconds": 592.545958,
+     "end_seconds": 602.294125,
+     "duration_seconds": 9.748167,
+     "source_clip": "richer-doc_p41.wav",
+     "trimmed_leading_seconds": 0.01175,
+     "trimmed_trailing_seconds": 8.3e-05
+    },
+    {
+     "paragraph_or_line": 42,
+     "start_seconds": 602.744125,
+     "end_seconds": 614.716542,
+     "duration_seconds": 11.972417,
+     "source_clip": "richer-doc_p42.wav",
+     "trimmed_leading_seconds": 0.010917,
+     "trimmed_trailing_seconds": 0.176667
+    },
+    {
+     "paragraph_or_line": 43,
+     "start_seconds": 615.166542,
+     "end_seconds": 627.968333,
+     "duration_seconds": 12.801792,
+     "source_clip": "richer-doc_p43.wav",
+     "trimmed_leading_seconds": 0.011,
+     "trimmed_trailing_seconds": 0.027208
+    }
+   ]
+  },
+  "quiet.wav": {
+   "duration_seconds": 76.418792,
+   "sample_rate_hz": 48000,
+   "channels": 1,
+   "sample_format": "PCM 16-bit WAV",
+   "peak_dbfs": -3.0,
+   "normalization_gain_db": -3.0,
+   "paragraphs_or_lines": [
+    {
+     "paragraph_or_line": 1,
+     "start_seconds": 0.0,
+     "end_seconds": 9.000458,
+     "duration_seconds": 9.000458,
+     "source_clip": "quiet_p01.wav",
+     "trimmed_leading_seconds": 0.010875,
+     "trimmed_trailing_seconds": 0.068667
+    },
+    {
+     "paragraph_or_line": 2,
+     "start_seconds": 9.600458,
+     "end_seconds": 20.426458,
+     "duration_seconds": 10.826,
+     "source_clip": "quiet_p02_regen.wav",
+     "trimmed_leading_seconds": 0.011583,
+     "trimmed_trailing_seconds": 0.002417
+    },
+    {
+     "paragraph_or_line": 3,
+     "start_seconds": 21.026458,
+     "end_seconds": 30.873167,
+     "duration_seconds": 9.846708,
+     "source_clip": "quiet_p03.wav",
+     "trimmed_leading_seconds": 0.011458,
+     "trimmed_trailing_seconds": 0.101833
+    },
+    {
+     "paragraph_or_line": 4,
+     "start_seconds": 31.473167,
+     "end_seconds": 44.952583,
+     "duration_seconds": 13.479417,
+     "source_clip": "quiet_p04.wav",
+     "trimmed_leading_seconds": 0.010833,
+     "trimmed_trailing_seconds": 0.02975
+    },
+    {
+     "paragraph_or_line": 5,
+     "start_seconds": 45.552583,
+     "end_seconds": 57.53725,
+     "duration_seconds": 11.984667,
+     "source_clip": "quiet_p05.wav",
+     "trimmed_leading_seconds": 0.01075,
+     "trimmed_trailing_seconds": 0.084583
+    },
+    {
+     "paragraph_or_line": 6,
+     "start_seconds": 58.13725,
+     "end_seconds": 69.07125,
+     "duration_seconds": 10.934,
+     "source_clip": "quiet_p06.wav",
+     "trimmed_leading_seconds": 0.01075,
+     "trimmed_trailing_seconds": 0.29525
+    },
+    {
+     "paragraph_or_line": 7,
+     "start_seconds": 69.67125,
+     "end_seconds": 76.418792,
+     "duration_seconds": 6.747542,
+     "source_clip": "quiet_p07.wav",
+     "trimmed_leading_seconds": 0.010458,
+     "trimmed_trailing_seconds": 0.282
+    }
+   ]
+  },
+  "autopilot.wav": {
+   "duration_seconds": 77.526,
+   "sample_rate_hz": 48000,
+   "channels": 1,
+   "sample_format": "PCM 16-bit WAV",
+   "peak_dbfs": -3.0,
+   "normalization_gain_db": -3.0,
+   "paragraphs_or_lines": [
+    {
+     "paragraph_or_line": 1,
+     "start_seconds": 0.0,
+     "end_seconds": 8.347792,
+     "duration_seconds": 8.347792,
+     "source_clip": "autopilot_p01.wav",
+     "trimmed_leading_seconds": 0.010667,
+     "trimmed_trailing_seconds": 0.041542
+    },
+    {
+     "paragraph_or_line": 2,
+     "start_seconds": 8.947792,
+     "end_seconds": 20.560375,
+     "duration_seconds": 11.612583,
+     "source_clip": "autopilot_p02.wav",
+     "trimmed_leading_seconds": 0.011458,
+     "trimmed_trailing_seconds": 0.215958
+    },
+    {
+     "paragraph_or_line": 3,
+     "start_seconds": 21.160375,
+     "end_seconds": 32.485667,
+     "duration_seconds": 11.325292,
+     "source_clip": "autopilot_p03.wav",
+     "trimmed_leading_seconds": 0.00675,
+     "trimmed_trailing_seconds": 0.067958
+    },
+    {
+     "paragraph_or_line": 4,
+     "start_seconds": 33.085667,
+     "end_seconds": 44.764333,
+     "duration_seconds": 11.678667,
+     "source_clip": "autopilot_p04.wav",
+     "trimmed_leading_seconds": 0.011,
+     "trimmed_trailing_seconds": 0.110333
+    },
+    {
+     "paragraph_or_line": 5,
+     "start_seconds": 45.364333,
+     "end_seconds": 56.118208,
+     "duration_seconds": 10.753875,
+     "source_clip": "autopilot_p05.wav",
+     "trimmed_leading_seconds": 0.008792,
+     "trimmed_trailing_seconds": 0.317333
+    },
+    {
+     "paragraph_or_line": 6,
+     "start_seconds": 56.718208,
+     "end_seconds": 69.182833,
+     "duration_seconds": 12.464625,
+     "source_clip": "autopilot_p06.wav",
+     "trimmed_leading_seconds": 0.011,
+     "trimmed_trailing_seconds": 0.044375
+    },
+    {
+     "paragraph_or_line": 7,
+     "start_seconds": 69.782833,
+     "end_seconds": 77.526,
+     "duration_seconds": 7.743167,
+     "source_clip": "autopilot_p07.wav",
+     "trimmed_leading_seconds": 0.010625,
+     "trimmed_trailing_seconds": 0.086208
+    }
+   ]
+  }
+ }
+}

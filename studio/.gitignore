@@ -6,3 +6,4 @@ __pycache__/
 *.pyc
 public/autopilot/final3.wav
 public/quiet3/*.wav
+audio/voices/*.mp3

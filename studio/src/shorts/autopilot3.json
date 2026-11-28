@@ -1,257 +1,327 @@
 {
-"duration": 66.96,
-"brand": 63.21,
+"duration": 81.426,
+"brand": 78.326,
 "shots": [
 {
 "s": 0.0,
-"d": 2.3733,
+"d": 2.1619,
 "g": 0.0,
 "scene": "Loop",
 "P": {
 "goal": true,
-"__gd": 7.12,
+"__gd": 8.648,
 "narrow": true
 },
 "head": "YOUR LIFE IS ON|AUTOPILOT"
 },
 {
-"s": 2.3733,
-"d": 2.3733,
+"s": 2.1619,
+"d": 2.1619,
 "g": 0.0,
 "scene": "Loop",
 "P": {
 "goal": true,
-"__gd": 7.12,
+"__gd": 8.648,
 "narrow": true
 },
 "head": "YOUR LIFE IS ON|AUTOPILOT"
 },
 {
-"s": 4.7467,
-"d": 2.3733,
+"s": 4.3239,
+"d": 2.1619,
 "g": 0.0,
 "scene": "Loop",
 "P": {
 "goal": true,
-"__gd": 7.12,
+"__gd": 8.648,
 "narrow": true
 },
 "head": "YOUR LIFE IS ON|AUTOPILOT"
 },
 {
-"s": 7.12,
-"d": 2.0289,
-"g": 7.12,
+"s": 6.4858,
+"d": 2.1619,
+"g": 0.0,
+"scene": "Loop",
+"P": {
+"goal": true,
+"__gd": 8.648,
+"narrow": true
+},
+"head": "YOUR LIFE IS ON|AUTOPILOT"
+},
+{
+"s": 8.6478,
+"d": 2.0354,
+"g": 8.6478,
 "scene": "Morning",
 "P": {
-"__gd": 6.087,
+"__gd": 8.142,
 "narrow": true
 },
 "head": "HOW MUCH OF YOUR DAY|IS A DECISION?"
 },
 {
-"s": 9.1489,
-"d": 2.0289,
-"g": 7.12,
+"s": 10.6832,
+"d": 2.0354,
+"g": 8.6478,
 "scene": "Morning",
 "P": {
-"__gd": 6.087,
+"__gd": 8.142,
 "narrow": true
 },
 "head": "HOW MUCH OF YOUR DAY|IS A DECISION?"
 },
 {
-"s": 11.1778,
-"d": 2.0289,
-"g": 7.12,
+"s": 12.7187,
+"d": 2.0354,
+"g": 8.6478,
 "scene": "Morning",
 "P": {
-"__gd": 6.087,
+"__gd": 8.142,
 "narrow": true
 },
 "head": "HOW MUCH OF YOUR DAY|IS A DECISION?"
 },
 {
-"s": 13.2067,
-"d": 3.0433,
-"g": 13.2067,
+"s": 14.7541,
+"d": 2.0354,
+"g": 8.6478,
+"scene": "Morning",
+"P": {
+"__gd": 8.142,
+"narrow": true
+},
+"head": "HOW MUCH OF YOUR DAY|IS A DECISION?"
+},
+{
+"s": 16.7895,
+"d": 2.0354,
+"g": 16.7895,
 "scene": "Loop",
 "P": {
 "label": "SAME DAY, AGAIN",
 "lap0": 12,
-"__gd": 3.043,
+"__gd": 4.071,
 "narrow": true
 },
 "head": "NO CONSCIOUS|DECISION"
 },
 {
-"s": 16.25,
-"d": 2.6395,
-"g": 16.25,
+"s": 18.8249,
+"d": 2.0354,
+"g": 16.7895,
+"scene": "Loop",
+"P": {
+"label": "SAME DAY, AGAIN",
+"lap0": 12,
+"__gd": 4.071,
+"narrow": true
+},
+"head": "NO CONSCIOUS|DECISION"
+},
+{
+"s": 20.8604,
+"d": 2.0922,
+"g": 20.8604,
 "scene": "Wheel",
 "P": {
 "label": "WANTING MORE",
-"__gd": 5.279,
+"__gd": 6.276,
 "narrow": true
 },
 "head": "YOU WANT A|DIFFERENT LIFE"
 },
 {
-"s": 18.8895,
-"d": 2.6395,
-"g": 16.25,
+"s": 22.9525,
+"d": 2.0922,
+"g": 20.8604,
 "scene": "Wheel",
 "P": {
 "label": "WANTING MORE",
-"__gd": 5.279,
+"__gd": 6.276,
 "narrow": true
 },
 "head": "YOU WANT A|DIFFERENT LIFE"
 },
 {
-"s": 21.5289,
-"d": 2.3755,
-"g": 21.5289,
+"s": 25.0447,
+"d": 2.0922,
+"g": 20.8604,
+"scene": "Wheel",
+"P": {
+"label": "WANTING MORE",
+"__gd": 6.276,
+"narrow": true
+},
+"head": "YOU WANT A|DIFFERENT LIFE"
+},
+{
+"s": 27.1368,
+"d": 2.8244,
+"g": 27.1368,
 "scene": "Lockstep",
 "P": {
 "label": "HABITS KEEP YOU HERE",
-"__gd": 4.751,
+"__gd": 5.649,
 "narrow": true
 },
 "head": "BUT YOUR HABITS|KEEP YOU HERE"
 },
 {
-"s": 23.9045,
-"d": 2.3755,
-"g": 21.5289,
+"s": 29.9613,
+"d": 2.8244,
+"g": 27.1368,
 "scene": "Lockstep",
 "P": {
 "label": "HABITS KEEP YOU HERE",
-"__gd": 4.751,
+"__gd": 5.649,
 "narrow": true
 },
 "head": "BUT YOUR HABITS|KEEP YOU HERE"
 },
 {
-"s": 26.28,
-"d": 2.51,
-"g": 26.28,
+"s": 32.7857,
+"d": 2.4557,
+"g": 32.7857,
 "scene": "Rings",
 "P": {
-"__gd": 10.04,
+"__gd": 12.279,
 "narrow": true
 },
 "head": "A DECISION BECOMES|A ROUTINE"
 },
 {
-"s": 28.79,
-"d": 2.51,
-"g": 26.28,
+"s": 35.2414,
+"d": 2.4557,
+"g": 32.7857,
 "scene": "Rings",
 "P": {
-"__gd": 10.04,
+"__gd": 12.279,
 "narrow": true
 },
 "head": "A DECISION BECOMES|A ROUTINE"
 },
 {
-"s": 31.3,
-"d": 2.51,
-"g": 26.28,
+"s": 37.6971,
+"d": 2.4557,
+"g": 32.7857,
 "scene": "Rings",
 "P": {
-"__gd": 10.04,
+"__gd": 12.279,
 "narrow": true
 },
 "head": "A DECISION BECOMES|A ROUTINE"
 },
 {
-"s": 33.81,
-"d": 2.51,
-"g": 26.28,
+"s": 40.1529,
+"d": 2.4557,
+"g": 32.7857,
 "scene": "Rings",
 "P": {
-"__gd": 10.04,
+"__gd": 12.279,
 "narrow": true
 },
 "head": "A DECISION BECOMES|A ROUTINE"
 },
 {
-"s": 36.32,
-"d": 2.42,
-"g": 36.32,
+"s": 42.6086,
+"d": 2.4557,
+"g": 32.7857,
+"scene": "Rings",
+"P": {
+"__gd": 12.279,
+"narrow": true
+},
+"head": "A DECISION BECOMES|A ROUTINE"
+},
+{
+"s": 45.0643,
+"d": 2.8385,
+"g": 45.0643,
 "scene": "Switch",
 "P": {
-"__gd": 4.84,
+"__gd": 5.677,
 "narrow": true
 },
 "head": "GOALS AREN'T|ENOUGH"
 },
 {
-"s": 38.74,
-"d": 2.42,
-"g": 36.32,
+"s": 47.9028,
+"d": 2.8385,
+"g": 45.0643,
 "scene": "Switch",
 "P": {
-"__gd": 4.84,
+"__gd": 5.677,
 "narrow": true
 },
 "head": "GOALS AREN'T|ENOUGH"
 },
 {
-"s": 41.16,
-"d": 2.42,
-"g": 41.16,
+"s": 50.7413,
+"d": 2.8385,
+"g": 50.7413,
 "scene": "Question",
 "P": {
 "kicker": "ASK YOURSELF",
 "l1": "WHAT IS MY DAY",
 "l2": "TEACHING ME?",
-"__gd": 4.84,
+"__gd": 5.677,
 "narrow": true
 },
 "head": "EXAMINE|YOUR ORDINARY DAYS"
 },
 {
-"s": 43.58,
-"d": 2.42,
-"g": 41.16,
+"s": 53.5797,
+"d": 2.8385,
+"g": 50.7413,
 "scene": "Question",
 "P": {
 "kicker": "ASK YOURSELF",
 "l1": "WHAT IS MY DAY",
 "l2": "TEACHING ME?",
-"__gd": 4.84,
+"__gd": 5.677,
 "narrow": true
 },
 "head": "EXAMINE|YOUR ORDINARY DAYS"
 },
 {
-"s": 46.0,
-"d": 2.5326,
-"g": 46.0,
+"s": 56.4182,
+"d": 2.2811,
+"g": 56.4182,
 "scene": "Sweep",
 "P": {
-"__gd": 5.065,
+"__gd": 6.843,
 "narrow": true
 },
 "head": "CHANGE WHAT YOU|REPEATEDLY DO"
 },
 {
-"s": 48.5326,
-"d": 2.5326,
-"g": 46.0,
+"s": 58.6993,
+"d": 2.2811,
+"g": 56.4182,
 "scene": "Sweep",
 "P": {
-"__gd": 5.065,
+"__gd": 6.843,
 "narrow": true
 },
 "head": "CHANGE WHAT YOU|REPEATEDLY DO"
 },
 {
-"s": 51.0652,
-"d": 2.3024,
-"g": 51.0652,
+"s": 60.9805,
+"d": 2.2811,
+"g": 56.4182,
+"scene": "Sweep",
+"P": {
+"__gd": 6.843,
+"narrow": true
+},
+"head": "CHANGE WHAT YOU|REPEATEDLY DO"
+},
+{
+"s": 63.2616,
+"d": 2.0737,
+"g": 63.2616,
 "scene": "Stations",
 "P": {
 "items": [
@@ -271,15 +341,15 @@
 "EVERY DAY"
 ]
 ],
-"__gd": 4.605,
+"__gd": 6.221,
 "narrow": true
 },
 "head": "BUILD ROUTINES|THAT SUPPORT YOU"
 },
 {
-"s": 53.3676,
-"d": 2.3024,
-"g": 51.0652,
+"s": 65.3353,
+"d": 2.0737,
+"g": 63.2616,
 "scene": "Stations",
 "P": {
 "items": [
@@ -299,46 +369,87 @@
 "EVERY DAY"
 ]
 ],
-"__gd": 4.605,
+"__gd": 6.221,
 "narrow": true
 },
 "head": "BUILD ROUTINES|THAT SUPPORT YOU"
 },
 {
-"s": 55.67,
-"d": 2.5133,
-"g": 55.67,
+"s": 67.4091,
+"d": 2.0737,
+"g": 63.2616,
+"scene": "Stations",
+"P": {
+"items": [
+[
+"skill",
+"EASIER",
+"GOOD CHOICES FIRST"
+],
+[
+"shield",
+"FOCUSED",
+"NO DISTRACTIONS"
+],
+[
+"cal",
+"ROUTINE",
+"EVERY DAY"
+]
+],
+"__gd": 6.221,
+"narrow": true
+},
+"head": "BUILD ROUTINES|THAT SUPPORT YOU"
+},
+{
+"s": 69.4828,
+"d": 2.2108,
+"g": 69.4828,
 "scene": "Loop",
 "P": {
 "exit": true,
 "lap0": 365,
-"__gd": 7.54,
+"__gd": 8.843,
 "narrow": true
 },
 "head": "YOUR HABITS ARE|TAKING YOU SOMEWHERE"
 },
 {
-"s": 58.1833,
-"d": 2.5133,
-"g": 55.67,
+"s": 71.6936,
+"d": 2.2108,
+"g": 69.4828,
 "scene": "Loop",
 "P": {
 "exit": true,
 "lap0": 365,
-"__gd": 7.54,
+"__gd": 8.843,
 "narrow": true
 },
 "head": "YOUR HABITS ARE|TAKING YOU SOMEWHERE"
 },
 {
-"s": 60.6967,
-"d": 6.2633,
-"g": 55.67,
+"s": 73.9044,
+"d": 2.2108,
+"g": 69.4828,
 "scene": "Loop",
 "P": {
 "exit": true,
 "lap0": 365,
-"__gd": 7.54,
+"__gd": 8.843,
+"narrow": true
+},
+"head": "YOUR HABITS ARE|TAKING YOU SOMEWHERE"
+},
+{
+"s": 76.1152,
+"d": 5.3108,
+"g": 69.4828,
+"scene": "Loop",
+"P": {
+"exit": true,
+"lap0": 365,
+"__gd": 8.843,
 "narrow": true
 },
 "head": "YOUR HABITS ARE|TAKING YOU SOMEWHERE"
