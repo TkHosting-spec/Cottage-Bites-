@@ -36,11 +36,17 @@ import {Tonight, TN_DURATION} from './tonight/Tonight';
 import {Busy, BZ_DURATION} from './busy/Busy';
 import {PayFirst, PF_DURATION} from './payfirst/PayFirst';
 import {Quiet, QW_DURATION} from './quiet/Quiet';
+import {Quiet2, Q2_DURATION} from './quiet2/Quiet2';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
 const faces: [string, string, string][] = [
   ['Prata', 'fonts/prata.woff2', '400'],
+  ['Outfit', 'fonts3d/Outfit_300Light.ttf', '300'],
+  ['Outfit', 'fonts3d/Outfit_500Medium.ttf', '500'],
+  ['Outfit', 'fonts3d/Outfit_700Bold.ttf', '600'],
+  ['Outfit', 'fonts3d/Outfit_700Bold.ttf', '700'],
+  ['Outfit', 'fonts3d/Outfit_800ExtraBold.ttf', '800'],
   ['Raleway', 'fonts/raleway-200.woff2', '200'],
   ['Raleway', 'fonts/raleway-300.woff2', '300'],
   ['Raleway', 'fonts/raleway-500.woff2', '500'],
@@ -92,6 +98,8 @@ Promise.all([
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="EnvTrain" component={EnvTrain} durationInFrames={ET_DURATION * 60} fps={60} width={1080} height={1920} />
+    <Composition id="Quiet2" component={Quiet2} durationInFrames={Q2_DURATION * 60} fps={60} width={1080} height={1920} />
+    <Composition id="Quiet2Preview" component={Quiet2} durationInFrames={Q2_DURATION * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="Quiet" component={Quiet} durationInFrames={QW_DURATION * 60} fps={60} width={1080} height={1920} />
     <Composition id="QuietVO" component={Quiet} durationInFrames={QW_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{audio: 'quiet/final.wav'}} />
     <Composition id="QuietSilent" component={Quiet} durationInFrames={QW_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{withAudio: false}} />
