@@ -197,15 +197,16 @@ export const Agenda: React.FC<SP> = ({u, d, P}) => {
 
 /** fork in the road: earn more vs build wealth */
 export const Fork: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
   const f = useF(u, d), k = f(0.05, 0.4, inOut);
   return (
     <g>
       <Floor x1={CX - 100} />
-      <Draw d={`M${CX - 100},${F} C${CX + 100},${F} ${CX + 200},${F - 240} ${CX + 520},${F - 300}`} k={k} w={3} />
-      <Draw d={`M${CX - 100},${F} C${CX + 100},${F} ${CX + 200},${F + 0} ${CX + 620},${F}`} k={k} w={3} />
-      <g transform={`translate(${CX + 560} ${F - 300})`} opacity={f(0.3, 0.45, snap)}><line x1={0} y1={0} x2={0} y2={-120} stroke="#fff" strokeWidth={3} /><Pill x={0} y={-140} text={P.a ?? 'EARN MORE'} /></g>
-      <g transform={`translate(${CX + 640} ${F})`} opacity={f(0.4, 0.55, snap)}><line x1={0} y1={0} x2={0} y2={-120} stroke={C.blue2} strokeWidth={3} /><Pill x={0} y={-140} text={P.b ?? 'BUILD WEALTH'} blue /></g>
-      <Orb x={lerp(CX - 600, CX - 140, f(0.0, 0.5, inOut))} u={u} />
+      <Draw d={`M${CX - 100},${F} C${CX + 100},${F} ${CX + 200},${F - 240} ${CX + 520 * N},${F - 300}`} k={k} w={3} />
+      <Draw d={`M${CX - 100},${F} C${CX + 100},${F} ${CX + 200},${F + 0} ${CX + 620 * N},${F}`} k={k} w={3} />
+      <g transform={`translate(${CX + 560 * N} ${F - 300})`} opacity={f(0.3, 0.45, snap)}><line x1={0} y1={0} x2={0} y2={-120} stroke="#fff" strokeWidth={3} /><Pill x={0} y={-140} text={P.a ?? 'EARN MORE'} /></g>
+      <g transform={`translate(${CX + 640 * N} ${F})`} opacity={f(0.4, 0.55, snap)}><line x1={0} y1={0} x2={0} y2={-120} stroke={C.blue2} strokeWidth={3} /><Pill x={0} y={-140} text={P.b ?? 'BUILD WEALTH'} blue /></g>
+      <Orb x={lerp(CX - 600 * N, CX - 140, f(0.0, 0.5, inOut))} u={u} />
       {P.q && <g opacity={f(0.6, 0.7, snap)}><T x={CX - 140} y={F - 170} s={44} w={800}>?</T></g>}
     </g>
   );
@@ -354,6 +355,7 @@ export const Scale: React.FC<SP> = ({u, d, P}) => {
 
 /** spending and income rise in lockstep: the gap never widens */
 export const Lockstep: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
   const f = useF(u, d), k = f(0.05, 0.9, inOut);
   return (
     <g>
@@ -364,14 +366,15 @@ export const Lockstep: React.FC<SP> = ({u, d, P}) => {
       <Pill x={CX - 160} y={F + 60} text="INCOME" s={15} />
       <Pill x={CX + 160} y={F + 60} text="SPENDING" s={15} blue />
       <Pill x={CX} y={160} text={P.label ?? 'LIFESTYLE INFLATION'} blue o={f(0.1, 0.25, snap)} />
-      <Orb x={CX - 560} u={u} />
-      <Counter x={CX + 560} y={420} label="GAP" value={gbp(lerp(150, 180, k)) + ' / mo'} o={f(0.3, 0.45)} />
+      <Orb x={CX - 560 * N} u={u} />
+      <Counter x={CX + 560 * N} y={420} label="GAP" value={gbp(lerp(150, 180, k)) + ' / mo'} o={f(0.3, 0.45)} />
     </g>
   );
 };
 
 /** the orb runs in a wheel; the cost of life keeps climbing */
 export const Wheel: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
   const f = useF(u, d), r = 300, rot = u * 120;
   return (
     <g>
@@ -384,9 +387,9 @@ export const Wheel: React.FC<SP> = ({u, d, P}) => {
       <line x1={CX - 160} y1={F} x2={CX} y2={F - r - 20} stroke="#fff" strokeWidth={4} />
       <line x1={CX + 160} y1={F} x2={CX} y2={F - r - 20} stroke="#fff" strokeWidth={4} />
       <Orb x={CX + Math.sin(u * 8) * 10} y={F - 46} u={u} hop={0.6} />
-      <Counter x={CX + 600} y={360} label="COST OF LIFE" value={gbp(lerp(1800, 3600, f(0.05, 0.9, lin))) + ' / mo'} o={f(0.05, 0.15)} />
-      <Pill x={CX - 600} y={420} text={P.label ?? 'TWICE THE INCOME'} o={f(0.1, 0.25, snap)} />
-      <Pill x={CX - 600} y={480} text="NOTHING EXTRA KEPT" blue o={f(0.45, 0.6, snap)} />
+      <Counter x={CX + 600 * N} y={360} label="COST OF LIFE" value={gbp(lerp(1800, 3600, f(0.05, 0.9, lin))) + ' / mo'} o={f(0.05, 0.15)} />
+      <Pill x={CX - 600 * N} y={420} text={P.label ?? 'TWICE THE INCOME'} o={f(0.1, 0.25, snap)} />
+      <Pill x={CX - 600 * N} y={480} text="NOTHING EXTRA KEPT" blue o={f(0.45, 0.6, snap)} />
     </g>
   );
 };
@@ -417,20 +420,21 @@ export const Split: React.FC<SP> = ({u, d, P}) => {
 /* ============================================================ chapter 3 */
 /** a happiness battery: the win charges it, adaptation drains it back */
 export const Battery: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
   const f = useF(u, d), lvl = f(0.15, 0.4, inOut) * 0.62 + 0.3 - f(0.5, 0.92, inOut) * 0.4;
   const segs = 5;
   return (
     <g>
       <Floor />
-      <g transform={`translate(${CX - 300} 300)`}>
+      <g transform={`translate(${CX - 300 * N} 300)`}>
         <rect x={0} y={0} width={600} height={260} rx={30} fill="#0B0E14" stroke="#fff" strokeWidth={5} />
         <rect x={600} y={90} width={34} height={80} rx={8} fill="#fff" />
         {range(segs).map((i) => { const on = clamp(lvl * segs - i); return <rect key={i} x={24 + i * 112} y={24} width={100} height={212} rx={12} fill="#fff" opacity={0.12 + on * 0.85} />; })}
         <T x={300} y={330} s={20} c="#9AA6BC" ls={5}>{`${P.label ?? 'HAPPINESS'}  ${Math.round(lvl * 100)}%`}</T>
       </g>
-      <g opacity={f(0.08, 0.18, snap) * (1 - f(0.45, 0.55))} transform={`translate(${CX + 480} 380)`}><Icon k="ticket" x={0} y={0} s={2.6} c="#fff" /><Pill x={0} y={-90} text="THE WIN" s={15} blue /></g>
+      <g opacity={f(0.08, 0.18, snap) * (1 - f(0.45, 0.55))} transform={`translate(${CX + 480 * N} 380)`}><Icon k="ticket" x={0} y={0} s={2.6} c="#fff" /><Pill x={0} y={-90} text="THE WIN" s={15} blue /></g>
       <Pill x={CX} y={F - 120} text="THE NEW NORMAL" o={f(0.75, 0.85, snap)} />
-      <Orb x={CX - 560} u={u} hop={f(0.2, 0.3) * (1 - f(0.4, 0.5))} />
+      <Orb x={CX - 560 * N} u={u} hop={f(0.2, 0.3) * (1 - f(0.4, 0.5))} />
     </g>
   );
 };
@@ -456,16 +460,17 @@ export const Street: React.FC<SP> = ({u, d}) => {
 
 /** spotlit pedestal, camera flashes: spending to signal status */
 export const Showcase: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
   const f = useF(u, d);
   return (
     <g>
       <Floor />
-      <polygon points={`${CX - 70},-40 ${CX + 70},-40 ${CX + 300},${F} ${CX - 300},${F}`} fill="url(#mCone)" />
+      <polygon points={`${CX - 70},-40 ${CX + 70},-40 ${CX + 300 * N},${F} ${CX - 300 * N},${F}`} fill="url(#mCone)" />
       <rect x={CX - 170} y={F - 170} width={340} height={170} fill="#0B0E14" stroke="#fff" strokeWidth={3} />
       <g transform={`translate(${CX} ${F - 330 + Math.sin(u * 1.6) * 8}) rotate(${Math.sin(u) * 6})`}><Icon k={P.icon ?? 'diamond'} x={0} y={0} s={4.2} c="#fff" /></g>
       {range(10).map((i) => { const ph = (u * 1.6 + hash(i)) % 1, k = ph < 0.12 ? 1 - ph / 0.12 : 0, fx = CX + (hash(i * 3) - 0.5) * 900, fy = 400 + (hash(i * 5) - 0.5) * 500; return k > 0 ? <g key={i}><circle cx={fx} cy={fy} r={60 * k} fill="#fff" opacity={0.2 * k} /><path d={`M${fx - 26},${fy} L${fx + 26},${fy} M${fx},${fy - 26} L${fx},${fy + 26}`} stroke="#fff" strokeWidth={3} opacity={k} /></g> : null; })}
       <Pill x={CX} y={F + 70} text={P.label ?? 'CONSPICUOUS CONSUMPTION · VEBLEN 1899'} s={16} o={f(0.2, 0.35, snap)} />
-      <Orb x={CX - 520} u={u} />
+      <Orb x={CX - 520 * N} u={u} />
     </g>
   );
 };
@@ -512,6 +517,7 @@ export const GoodLife: React.FC<SP> = ({u, d}) => {
 
 /** a question card pointing to the future */
 export const Question: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
   const f = useF(u, d);
   return (
     <g>
@@ -522,9 +528,9 @@ export const Question: React.FC<SP> = ({u, d, P}) => {
         <T x={0} y={30} s={58} w={800} c="#fff">{P.l1 ?? 'WHAT DOES THIS'}</T>
         <T x={0} y={100} s={58} w={800} c={C.blue2}>{P.l2 ?? 'BUILD FOR ME?'}</T>
       </g>
-      <Draw d={`M${CX + 440},420 C${CX + 600},420 ${CX + 640},600 ${CX + 780},640`} k={f(0.4, 0.7)} w={3} c={C.blue2} />
-      <g opacity={f(0.65, 0.75, snap)}><Pill x={CX + 800} y={700} text="YOUR FUTURE" blue s={15} /></g>
-      <Orb x={CX - 620} u={u} />
+      <Draw d={`M${CX + 440 * N},420 C${CX + 600 * N},420 ${CX + 640 * N},600 ${CX + 780 * N},640`} k={f(0.4, 0.7)} w={3} c={C.blue2} />
+      <g opacity={f(0.65, 0.75, snap)}><Pill x={CX + 800 * N} y={700} text="YOUR FUTURE" blue s={15} /></g>
+      <Orb x={CX - 620 * N} u={u} />
     </g>
   );
 };
@@ -723,6 +729,7 @@ export const Hourglass: React.FC<SP> = ({u, d}) => {
 
 /** a snowball rolling down a hill, growing (compounding) */
 export const Snowball: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
   const f = useF(u, d), k = f(0.05, 0.92, inOut);
   const later = P.later;
   const fv = (m: number) => { const r = Math.pow(1.05, 1 / 12) - 1; let b = 0; for (let i = 0; i < m; i++) b = b * (1 + r) + 300; return b; };
@@ -734,10 +741,10 @@ export const Snowball: React.FC<SP> = ({u, d, P}) => {
       <line x1={-300} y1={hill(-300)} x2={2220} y2={hill(2220)} stroke="#fff" strokeWidth={4} />
       {ball(k, true, m)}
       {later && k > 0.33 && ball((k - 0.33) / 0.67 * 0.67, false, Math.max(0, m - 120))}
-      <Counter x={CX + 400} y={130} label="CONTRIBUTED" value={gbp(300 * m)} o={f(0.02, 0.12)} s={52} />
-      <Counter x={CX - 400} y={130} label="COULD GROW TO" value={gbp(fv(m))} blue o={f(0.02, 0.12)} s={52} />
+      {!P.plain && <Counter x={CX + 400 * N} y={130} label="CONTRIBUTED" value={gbp(300 * m)} o={f(0.02, 0.12)} s={52} />}
+      {!P.plain && <Counter x={CX - 400 * N} y={130} label="COULD GROW TO" value={gbp(fv(m))} blue o={f(0.02, 0.12)} s={52} />}
       {later && <Pill x={CX} y={320} text={`STARTED 10 YEARS LATER: ${gbp(fv(Math.max(0, m - 120)))}`} s={16} o={f(0.4, 0.55, snap)} />}
-      <Pill x={CX} y={F + 120} text={`£300 A MONTH · YEAR ${Math.round(k * 30)} · ILLUSTRATIVE 5%`} s={15} />
+      {P.plain ? <Pill x={CX} y={F + 120} text={P.label ?? 'GROWS OVER TIME'} blue s={18} o={f(0.3, 0.45, snap)} /> : <Pill x={CX} y={F + 120} text={`£300 A MONTH · YEAR ${Math.round(k * 30)} · ILLUSTRATIVE 5%`} s={15} />}
     </g>
   );
 };
@@ -812,14 +819,16 @@ export const Gears: React.FC<SP> = ({u, d, P}) => {
 
 /** four stations along the floor; the orb travels through them */
 export const Stations: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
   const f = useF(u, d);
-  const st: [string, string, string][] = [['skill', 'EARN', 'GROW SKILLS + INCOME'], ['shield', 'RETAIN', 'KEEP BEFORE YOU SPEND'], ['wallet', 'ALLOCATE', 'EVERY POUND A JOB'], ['chart', 'INVEST', 'DIVERSIFIED, LOW COST']];
-  const upto: number = P.upto ?? 4, from: number = P.from ?? 0;
+  const st: [string, string, string][] = P.items ?? [['skill', 'EARN', 'GROW SKILLS + INCOME'], ['shield', 'RETAIN', 'KEEP BEFORE YOU SPEND'], ['wallet', 'ALLOCATE', 'EVERY POUND A JOB'], ['chart', 'INVEST', 'DIVERSIFIED, LOW COST']];
+  const gap = (st.length === 3 ? 520 : 420) * N, x00 = CX - (gap * (st.length - 1)) / 2;
+  const upto: number = P.upto ?? st.length, from: number = P.from ?? 0;
   const k = f(0.05, 0.9, inOut), pos = from + (upto - 1 - from) * k;
   return (
     <g>
       <Floor />
-      {st.map(([ic, n, s], i) => { const x = 330 + i * 420, on = i <= pos + 0.05; return (
+      {st.map(([ic, n, s], i) => { const x = x00 + i * gap, on = i <= pos + 0.05; return (
         <g key={n} opacity={i < upto ? 1 : 0.25}>
           <rect x={x - 130} y={360} width={260} height={300} rx={20} fill="#0B0E14" stroke={on ? C.blue2 : '#fff'} strokeWidth={3} />
           <circle cx={x} cy={360} r={30} fill={on ? C.blue : '#0B0E14'} stroke="#fff" strokeWidth={3} />
@@ -829,7 +838,7 @@ export const Stations: React.FC<SP> = ({u, d, P}) => {
           <T x={x} y={615} s={13} c="#9AA6BC" ls={2}>{s}</T>
         </g>
       ); })}
-      <Orb x={330 + pos * 420} u={u} blue />
+      <Orb x={x00 + pos * gap} u={u} blue />
       {P.auto && <g opacity={f(0.2, 0.35, snap)}><Pill x={CX} y={220} text="THEN AUTOMATE IT" blue /></g>}
     </g>
   );
@@ -858,6 +867,7 @@ export const AutoPay: React.FC<SP> = ({u, d}) => {
 
 /** footprints up a mountain to a flag (small, boring, repeatable steps / building) */
 export const Mountain2: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
   const f = useF(u, d), k = f(0.1, 0.92, lin);
   const path = [[160, F], [520, 560], [700, 640], [1080, 300], [1180, 360], [1360, 180], [1600, 420], [2000, F]];
   const peak = {x: 1360, y: 180};
@@ -941,7 +951,194 @@ export const Doors: React.FC<SP> = ({u, d}) => {
   );
 };
 
+
+/* ============================================================ short-form extras (Quieter / Autopilot) */
+/** a blue orb quietly laying blocks into a growing wall */
+export const Bricks: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
+  const f = useF(u, d), n = Math.floor(f(0.05, 0.95, lin) * 18);
+  return (
+    <g>
+      <Floor />
+      {range(n).map((i) => { const row = Math.floor(i / 6), col = i % 6, off = row % 2 ? 40 : 0; return <rect key={i} x={CX - 240 + col * 82 + off} y={F - 60 - row * 62} width={76} height={56} rx={6} fill="#0B0E14" stroke={C.blue2} strokeWidth={3} />; })}
+      {n < 18 && <rect x={lerp(CX - 520 * N, CX - 240 + (n % 6) * 82 + (Math.floor(n / 6) % 2 ? 40 : 0), (u * 2) % 1)} y={F - 60 - Math.floor(n / 6) * 62 - Math.sin(((u * 2) % 1) * Math.PI) * 120} width={76} height={56} rx={6} fill="#0B0E14" stroke="#fff" strokeWidth={3} />}
+      <Orb x={CX - 560 * N} u={u} blue tag={P.tag ?? 'QUIETLY'} />
+      <Counter x={CX + 560 * N} y={420} label={P.label ?? 'QUIETLY OWNED'} value={gbp(f(0.05, 0.95, lin) * (P.to ?? 58000))} blue o={f(0.05, 0.2)} />
+    </g>
+  );
+};
+
+/** two identical houses; a scan line reveals what is behind each door */
+export const TwoHouses: React.FC<SP> = ({u, d}) => {
+  const f = useF(u, d), scan = f(0.3, 0.6, inOut);
+  const house = (x: number, blue: boolean, v: string, l: string) => (
+    <g>
+      <path d={`M${x - 220},${F} V430 L${x},300 L${x + 220},430 V${F} Z`} fill="#0B0E14" stroke="#fff" strokeWidth={3} />
+      {[[-140, 470], [40, 470], [-140, 610], [40, 610]].map(([dx, y], i) => <rect key={i} x={x + dx} y={y} width={100} height={100} rx={6} fill="none" stroke="#fff" strokeOpacity={0.4} strokeWidth={2} />)}
+      <clipPath id={`th${x}`}><rect x={x - 230} y={290} width={460} height={Math.max(0, (F - 290) * scan)} /></clipPath>
+      <g clipPath={`url(#th${x})`}><rect x={x - 216} y={300} width={432} height={F - 300} fill="#0B0E14" /><T x={x} y={520} s={18} c={blue ? C.blue2 : '#9AA6BC'} ls={4}>BEHIND THE DOOR</T><T x={x} y={600} s={56} w={800} c={blue ? C.blue2 : '#fff'}>{v}</T><T x={x} y={650} s={18} c="#9AA6BC">{l}</T></g>
+    </g>
+  );
+  return (
+    <g>
+      <Floor />
+      {house(CX - 300, false, '−£48,200', 'loans · card debt')}{house(CX + 300, true, '£212,000', 'savings · investments')}
+      {scan > 0 && scan < 1 && <rect x={CX - 560} y={290 + (F - 290) * scan - 3} width={1120} height={6} fill={C.blue} />}
+      <Pill x={CX} y={220} text="SAME FROM THE STREET" o={f(0.02, 0.15, snap)} />
+    </g>
+  );
+};
+
+/** hearts float up from a showy purchase: attention climbs, progress stays at zero */
+export const Attention: React.FC<SP> = ({u, d}) => {
+  const f = useF(u, d), n = Math.floor(f(0.05, 0.9, lin) * 26);
+  return (
+    <g>
+      <Floor />
+      <g transform={`translate(${CX} ${F - 200})`}><Icon k="car" x={0} y={0} s={5} c="#fff" /></g>
+      {range(n).map((i) => { const age = u - (0.05 * d + i * 0.85 * d / 26); return age > 0 && age < 2.4 ? <g key={i} opacity={clamp(1 - age / 2.4)} transform={`translate(${CX - 200 + hash(i) * 400} ${F - 320 - age * 160})`}><circle r={30} fill="#0B0E14" stroke="#fff" strokeOpacity={0.6} strokeWidth={2} /><path d="M0,12 C-18,0 -14,-13 -5,-11 C-2,-10 0,-7 0,-5 C0,-7 2,-10 5,-11 C14,-13 18,0 0,12 Z" fill="none" stroke="#fff" strokeWidth={2.5} /></g> : null; })}
+      <Counter x={CX - 380} y={200} label="ATTENTION" value={`${(f(0.05, 0.9, lin) * 24.8).toFixed(1)}K`} />
+      <Counter x={CX + 380} y={200} label="PROGRESS" value="£0" blue />
+      <Pill x={CX} y={F + 70} text="ATTENTION ≠ PROGRESS" blue o={f(0.55, 0.7, snap)} />
+    </g>
+  );
+};
+
+/** beneath the floor: four layers nobody sees fill in */
+export const Beneath: React.FC<SP> = ({u, d}) => {
+  const f = useF(u, d);
+  const L: [string, string][] = [['wallet', 'MONEY RETAINED'], ['house', 'ASSETS ACCUMULATED'], ['skill', 'OPPORTUNITIES CREATED'], ['shield', 'EXPENSES AVOIDED']];
+  return (
+    <g>
+      <line x1={-300} y1={300} x2={2220} y2={300} stroke="#fff" strokeOpacity={0.55} strokeWidth={2.5} />
+      <Orb x={CX} y={300} u={u} blue s={0.8} />
+      <Pill x={CX} y={130} text="THE THINGS NOBODY SEES" o={f(0.02, 0.12, snap)} />
+      {L.map(([k, l], i) => { const y = 340 + i * 175, kk = f(0.15 + i * 0.18, 0.32 + i * 0.18, inOut); return (
+        <g key={l}>
+          <rect x={CX - 520} y={y} width={1040} height={150} rx={14} fill="#0B0E14" stroke="#fff" strokeOpacity={0.3} strokeWidth={2} />
+          <rect x={CX - 520} y={y} width={1040 * kk} height={150} rx={14} fill="#121A2C" stroke={C.blue2} strokeWidth={kk > 0 ? 3 : 0} />
+          <Icon k={k} x={CX - 440} y={y + 75} s={1.4} c={kk > 0.1 ? C.blue2 : '#4A5670'} />
+          <T x={CX - 380} y={y + 86} s={30} w={800} a="start" c={kk > 0.1 ? '#fff' : '#4A5670'} ls={4}>{l}</T>
+        </g>
+      ); })}
+    </g>
+  );
+};
+
+/** a coin spins from SPEND to OWN */
+export const CoinFlip: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
+  const f = useF(u, d), turns = f(0.1, 0.55, out) * 3.5, cs = Math.cos(turns * Math.PI * 2), own = turns > 3.2;
+  return (
+    <g>
+      <Floor />
+      <g transform={`translate(${CX} ${440 - Math.sin(f(0.1, 0.55) * Math.PI) * 120}) scale(${Math.max(0.05, Math.abs(cs))} 1)`}>
+        <circle r={190} fill={own ? 'url(#mOrbB)' : 'url(#mOrbW)'} />
+        <T x={0} y={28} s={84} w={800} c="#0B0E14">{own ? 'OWN' : 'SPEND'}</T>
+      </g>
+      <Orb x={CX - 560 * N} u={u} blue={own} hop={f(0.6, 0.7) * (1 - f(0.8, 0.9))} />
+      <Pill x={CX} y={F + 70} text="A DIFFERENT RELATIONSHIP WITH MONEY" s={16} o={f(0.6, 0.75, snap)} />
+    </g>
+  );
+};
+
+/** the orb laps a closed track with an AUTO badge */
+export const Loop: React.FC<SP> = ({u, d, P}) => {
+  const f = useF(u, d), a = u * 2.2, rx = 520, ry = 210, cy = 560;
+  const exit = P.exit ? f(0.45, 0.95, inOut) : 0;
+  const ox = exit > 0 ? lerp(CX + rx, CX + rx + 700, exit) : CX + Math.cos(a) * rx, oy = exit > 0 ? lerp(cy, cy - 420, exit) : cy + Math.sin(a) * ry;
+  return (
+    <g>
+      <ellipse cx={CX} cy={cy} rx={rx} ry={ry} fill="none" stroke="#fff" strokeWidth={4} opacity={1 - exit * 0.6} />
+      <ellipse cx={CX} cy={cy} rx={rx - 40} ry={ry - 40} fill="none" stroke="#fff" strokeOpacity={0.3} strokeWidth={2} strokeDasharray="10 12" />
+      {P.exit && <Draw d={`M${CX + rx},${cy} C${CX + rx + 200},${cy} ${CX + rx + 300},${cy - 300} ${CX + rx + 700},${cy - 420}`} k={f(0.25, 0.5)} w={4} c={C.blue2} />}
+      {P.exit && <g opacity={f(0.5, 0.7)}><circle cx={CX + rx + 760} cy={cy - 470} r={110} fill="url(#qGlow)" /><circle cx={CX + rx + 760} cy={cy - 470} r={50} fill="url(#mOrbB)" /></g>}
+      {P.goal && <g opacity={f(0.05, 0.2)}><line x1={CX} y1={170} x2={CX} y2={90} stroke="#fff" strokeWidth={4} /><path d={`M${CX},90 L${CX + 50},106 L${CX},122 Z`} fill="#fff" /><Pill x={CX} y={210} text="YOUR BIGGEST GOALS" s={15} /></g>}
+      <Pill x={CX} y={cy + 8} text="AUTO" blue s={22} o={f(0.1, 0.25, snap) * (1 - exit)} />
+      <Orb x={ox} y={oy + 46} u={u} blue={!!P.exit} s={0.9} />
+      <Counter x={CX} y={F + 20} label={P.label ?? 'LAPS'} value={`${Math.floor(u * 2.2 / (Math.PI * 2)) + (P.lap0 ?? 0)}`} o={f(0.15, 0.3) * (1 - exit)} s={48} />
+    </g>
+  );
+};
+
+/** a morning in sequence: alarm, phone, postponed task, the decision counter stays at zero */
+export const Morning: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
+  const f = useF(u, d);
+  const it: [string, string, string][] = [['cal', '06:47', 'ALARM'], ['phone', '07:02', 'SCROLLING'], ['book', '09:30', 'TASK: LATER'], ['sub', '13:15', 'DISTRACTION']];
+  return (
+    <g>
+      <Floor />
+      {it.map(([k, tm, l], i) => { const x = CX + (i - 1.5) * 360, o = f(0.05 + i * 0.18, 0.18 + i * 0.18, snap); return (
+        <g key={l} opacity={clamp(o)} transform={`translate(${x} 470) scale(${0.8 + 0.2 * clamp(o)})`}>
+          <Box x={-130} y={-130} w={260} h={260} r={22} />
+          <T x={0} y={-70} s={38} w={800}>{tm}</T>
+          <Icon k={k} x={0} y={10} s={1.6} c="#fff" />
+          <Pill x={0} y={90} text={l} s={14} />
+        </g>
+      ); })}
+      <Orb x={lerp(CX - 540 * N, CX + 540 * N, f(0.05, 0.85, inOut))} u={u} />
+      <Counter x={CX} y={150} label="CONSCIOUS DECISIONS TODAY" value="0" blue o={f(0.1, 0.25)} />
+    </g>
+  );
+};
+
+/** repetition: effort ring empties, automatic ring fills, the groove deepens */
+export const Rings: React.FC<SP> = ({u, d}) => {
+  const f = useF(u, d), k = f(0.05, 0.92, inOut);
+  const ring = (x: number, v: number, l: string, blue: boolean) => (
+    <g transform={`translate(${x} 470)`}>
+      <circle r={170} fill="none" stroke="#fff" strokeOpacity={0.15} strokeWidth={22} />
+      <circle r={170} fill="none" stroke={blue ? C.blue2 : '#fff'} strokeWidth={22} strokeLinecap="round" pathLength={1} strokeDasharray={`${v} 1`} transform="rotate(-90)" />
+      <T x={0} y={22} s={70} w={800} c={blue ? C.blue2 : '#fff'}>{`${Math.round(v * 100)}%`}</T>
+      <Pill x={0} y={250} text={l} s={16} blue={blue} />
+    </g>
+  );
+  return (
+    <g>
+      <Floor />
+      {ring(CX - 360, lerp(1, 0.08, k), 'EFFORT', false)}{ring(CX + 360, lerp(0, 0.96, k), 'AUTOMATIC', true)}
+      <Counter x={CX} y={130} label="REPETITIONS" value={`${Math.round(k * 365)}`} />
+      <Pill x={CX} y={F + 70} text={k < 0.6 ? 'A DECISION' : 'A ROUTINE'} blue={k >= 0.6} s={18} />
+    </g>
+  );
+};
+
+/** a big switch flips from AUTO to OFF */
+export const Switch: React.FC<SP> = ({u, d}) => {
+  const f = useF(u, d), k = f(0.3, 0.45, snap);
+  return (
+    <g>
+      <Floor />
+      <rect x={CX - 260} y={360} width={520} height={220} rx={110} fill="#0B0E14" stroke="#fff" strokeWidth={5} />
+      <circle cx={lerp(CX - 150, CX + 150, k)} cy={470} r={86} fill={k > 0.5 ? 'url(#mOrbB)' : 'url(#mOrbW)'} />
+      <T x={CX - 340} y={490} s={40} w={800} a="end" c={k < 0.5 ? '#fff' : '#4A5670'}>AUTO</T>
+      <T x={CX + 340} y={490} s={40} w={800} a="start" c={k > 0.5 ? C.blue2 : '#4A5670'}>AWARE</T>
+      <Pill x={CX} y={190} text="GOALS AREN'T ENOUGH" o={f(0.05, 0.2, snap)} />
+      <Orb x={CX} u={u} blue={k > 0.5} />
+    </g>
+  );
+};
+
+/** distractions are swept off the floor; the good choices stay */
+export const Sweep: React.FC<SP> = ({u, d, P}) => {
+  const N = P.narrow ? 0.7 : 1;
+  const f = useF(u, d), sw = f(0.2, 0.5, inOut);
+  const bad = ['phone', 'sub', 'food', 'bag'], good = ['book', 'skill', 'cal'];
+  return (
+    <g>
+      <Floor />
+      {bad.map((k, i) => { const x = CX - 600 * N + i * 170, fl = clamp(sw * 2.2 - i * 0.25); return <g key={k} transform={`translate(${x + fl * 1400} ${F - 90 - fl * 300}) rotate(${fl * 200})`} opacity={1 - fl}><Box x={-60} y={-60} w={120} h={120} /><Icon k={k} x={0} y={0} s={1.3} c="#fff" /></g>; })}
+      {good.map((k, i) => { const x = CX + 260 + i * 170, o = f(0.45 + i * 0.1, 0.55 + i * 0.1, snap); return <g key={k} opacity={clamp(o)} transform={`translate(${x} ${F - 90})`}><Box x={-60} y={-60} w={120} h={120} blue /><Icon k={k} x={0} y={0} s={1.3} c={C.blue2} /></g>; })}
+      <Pill x={CX} y={300} text="REMOVE THE FRICTION" o={f(0.1, 0.25, snap)} />
+      <Pill x={CX} y={370} text="MAKE GOOD DECISIONS EASIER" blue o={f(0.5, 0.65, snap)} />
+      <Orb x={lerp(CX - 700 * N, CX + 100, sw)} u={u} />
+    </g>
+  );
+};
+
 export const META: Record<string, React.FC<SP>> = {
+  Bricks, TwoHouses, Attention, Beneath, CoinFlip, Loop, Morning, Rings, Switch, Sweep,
   Chapter, Paycheck, Orbiting, Gauge, Stairs, MonthLoop, Agenda, Fork, Bucket, Pipe, Vault, LeaveStay, TwoOrbs, Reservoir,
   Road, Scale, Lockstep, Wheel, Split, Battery, Street, Showcase, NowLater, GoodLife, Question, Shelves, WalletPipes, Conveyor,
   Earners, Race, Bumpy, Network, Umbrella, Gap, Half, Hourglass, Snowball, Leak, Shrink, Coaster, Gears, Stations, AutoPay,

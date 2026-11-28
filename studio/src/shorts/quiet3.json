@@ -1,0 +1,430 @@
+{
+"duration": 73.0,
+"brand": 69.9,
+"shots": [
+{
+"s": 0.0,
+"d": 2.381,
+"g": 0.0,
+"scene": "Showcase",
+"P": {
+"icon": "diamond",
+"label": "ON DISPLAY",
+"__gd": 4.762,
+"narrow": true
+},
+"head": "LOOKING WEALTHY"
+},
+{
+"s": 2.381,
+"d": 2.381,
+"g": 0.0,
+"scene": "Showcase",
+"P": {
+"icon": "diamond",
+"label": "ON DISPLAY",
+"__gd": 4.762,
+"narrow": true
+},
+"head": "LOOKING WEALTHY"
+},
+{
+"s": 4.7619,
+"d": 2.619,
+"g": 4.7619,
+"scene": "Bricks",
+"P": {
+"__gd": 5.238,
+"narrow": true
+},
+"head": "BUILDING WEALTH|QUIETLY"
+},
+{
+"s": 7.381,
+"d": 2.619,
+"g": 4.7619,
+"scene": "Bricks",
+"P": {
+"__gd": 5.238,
+"narrow": true
+},
+"head": "BUILDING WEALTH|QUIETLY"
+},
+{
+"s": 10.0,
+"d": 2.1739,
+"g": 10.0,
+"scene": "Orbiting",
+"P": {
+"items": [
+[
+"car",
+"CAR"
+],
+[
+"diamond",
+"JEWELLERY"
+],
+[
+"bag",
+"BAG"
+],
+[
+"phone",
+"PHONE"
+]
+],
+"__gd": 4.348,
+"narrow": true
+},
+"head": "APPEARANCES"
+},
+{
+"s": 12.1739,
+"d": 2.1739,
+"g": 10.0,
+"scene": "Orbiting",
+"P": {
+"items": [
+[
+"car",
+"CAR"
+],
+[
+"diamond",
+"JEWELLERY"
+],
+[
+"bag",
+"BAG"
+],
+[
+"phone",
+"PHONE"
+]
+],
+"__gd": 4.348,
+"narrow": true
+},
+"head": "APPEARANCES"
+},
+{
+"s": 14.3478,
+"d": 2.8261,
+"g": 14.3478,
+"scene": "Stations",
+"P": {
+"items": [
+[
+"house",
+"OWNERSHIP",
+"ASSETS THAT LAST"
+],
+[
+"shield",
+"DISCIPLINE",
+"KEEP BEFORE YOU SPEND"
+],
+[
+"chart",
+"VALUE",
+"GROWS OVER TIME"
+]
+],
+"__gd": 5.652,
+"narrow": true
+},
+"head": "OWNERSHIP. DISCIPLINE.|LASTING VALUE."
+},
+{
+"s": 17.1739,
+"d": 2.8261,
+"g": 14.3478,
+"scene": "Stations",
+"P": {
+"items": [
+[
+"house",
+"OWNERSHIP",
+"ASSETS THAT LAST"
+],
+[
+"shield",
+"DISCIPLINE",
+"KEEP BEFORE YOU SPEND"
+],
+[
+"chart",
+"VALUE",
+"GROWS OVER TIME"
+]
+],
+"__gd": 5.652,
+"narrow": true
+},
+"head": "OWNERSHIP. DISCIPLINE.|LASTING VALUE."
+},
+{
+"s": 20.0,
+"d": 2.619,
+"g": 20.0,
+"scene": "TwoHouses",
+"P": {
+"__gd": 5.238,
+"narrow": true
+},
+"head": "THE DIFFERENCE|ISN'T VISIBLE"
+},
+{
+"s": 22.619,
+"d": 2.619,
+"g": 20.0,
+"scene": "TwoHouses",
+"P": {
+"__gd": 5.238,
+"narrow": true
+},
+"head": "THE DIFFERENCE|ISN'T VISIBLE"
+},
+{
+"s": 25.2381,
+"d": 2.381,
+"g": 25.2381,
+"scene": "Attention",
+"P": {
+"__gd": 4.762,
+"narrow": true
+},
+"head": "ATTENTION ISN'T|PROGRESS"
+},
+{
+"s": 27.619,
+"d": 2.381,
+"g": 25.2381,
+"scene": "Attention",
+"P": {
+"__gd": 4.762,
+"narrow": true
+},
+"head": "ATTENTION ISN'T|PROGRESS"
+},
+{
+"s": 30.0,
+"d": 2.2,
+"g": 30.0,
+"scene": "Beneath",
+"P": {
+"__gd": 11.0,
+"narrow": true
+},
+"head": "REAL WEALTH|IS HIDDEN"
+},
+{
+"s": 32.2,
+"d": 2.2,
+"g": 30.0,
+"scene": "Beneath",
+"P": {
+"__gd": 11.0,
+"narrow": true
+},
+"head": "REAL WEALTH|IS HIDDEN"
+},
+{
+"s": 34.4,
+"d": 2.2,
+"g": 30.0,
+"scene": "Beneath",
+"P": {
+"__gd": 11.0,
+"narrow": true
+},
+"head": "REAL WEALTH|IS HIDDEN"
+},
+{
+"s": 36.6,
+"d": 2.2,
+"g": 30.0,
+"scene": "Beneath",
+"P": {
+"__gd": 11.0,
+"narrow": true
+},
+"head": "REAL WEALTH|IS HIDDEN"
+},
+{
+"s": 38.8,
+"d": 2.2,
+"g": 30.0,
+"scene": "Beneath",
+"P": {
+"__gd": 11.0,
+"narrow": true
+},
+"head": "REAL WEALTH|IS HIDDEN"
+},
+{
+"s": 41.0,
+"d": 2.475,
+"g": 41.0,
+"scene": "CoinFlip",
+"P": {
+"__gd": 4.95,
+"narrow": true
+},
+"head": "A NEW RELATIONSHIP|WITH MONEY"
+},
+{
+"s": 43.475,
+"d": 2.475,
+"g": 41.0,
+"scene": "CoinFlip",
+"P": {
+"__gd": 4.95,
+"narrow": true
+},
+"head": "A NEW RELATIONSHIP|WITH MONEY"
+},
+{
+"s": 45.95,
+"d": 2.0167,
+"g": 45.95,
+"scene": "Question",
+"P": {
+"kicker": "THE NEW QUESTION",
+"l1": "WHAT ARE MY",
+"l2": "DECISIONS BUILDING?",
+"__gd": 6.05,
+"narrow": true
+},
+"head": "STOP DISPLAYING.|START BUILDING."
+},
+{
+"s": 47.9667,
+"d": 2.0167,
+"g": 45.95,
+"scene": "Question",
+"P": {
+"kicker": "THE NEW QUESTION",
+"l1": "WHAT ARE MY",
+"l2": "DECISIONS BUILDING?",
+"__gd": 6.05,
+"narrow": true
+},
+"head": "STOP DISPLAYING.|START BUILDING."
+},
+{
+"s": 49.9833,
+"d": 2.0167,
+"g": 45.95,
+"scene": "Question",
+"P": {
+"kicker": "THE NEW QUESTION",
+"l1": "WHAT ARE MY",
+"l2": "DECISIONS BUILDING?",
+"__gd": 6.05,
+"narrow": true
+},
+"head": "STOP DISPLAYING.|START BUILDING."
+},
+{
+"s": 52.0,
+"d": 3.1429,
+"g": 52.0,
+"scene": "Fork",
+"P": {
+"a": "TEMPORARY",
+"b": "GROWS",
+"__gd": 3.143,
+"narrow": true
+},
+"head": "EVERY DECISION|HAS A CONSEQUENCE"
+},
+{
+"s": 55.1429,
+"d": 1.9643,
+"g": 55.1429,
+"scene": "Battery",
+"P": {
+"label": "SATISFACTION",
+"__gd": 3.929,
+"narrow": true
+},
+"head": "TEMPORARY|SATISFACTION"
+},
+{
+"s": 57.1071,
+"d": 1.9643,
+"g": 55.1429,
+"scene": "Battery",
+"P": {
+"label": "SATISFACTION",
+"__gd": 3.929,
+"narrow": true
+},
+"head": "TEMPORARY|SATISFACTION"
+},
+{
+"s": 59.0714,
+"d": 1.9643,
+"g": 59.0714,
+"scene": "Snowball",
+"P": {
+"plain": true,
+"label": "GROWS OVER TIME",
+"__gd": 3.929,
+"narrow": true
+},
+"head": "OPPORTUNITIES|THAT GROW"
+},
+{
+"s": 61.0357,
+"d": 1.9643,
+"g": 59.0714,
+"scene": "Snowball",
+"P": {
+"plain": true,
+"label": "GROWS OVER TIME",
+"__gd": 3.929,
+"narrow": true
+},
+"head": "OPPORTUNITIES|THAT GROW"
+},
+{
+"s": 63.0,
+"d": 2.3,
+"g": 63.0,
+"scene": "Mountain2",
+"P": {
+"flag": "FINANCIAL FREEDOM",
+"__gd": 6.9,
+"narrow": true
+},
+"head": "BUILD|FINANCIAL FREEDOM"
+},
+{
+"s": 65.3,
+"d": 2.3,
+"g": 63.0,
+"scene": "Mountain2",
+"P": {
+"flag": "FINANCIAL FREEDOM",
+"__gd": 6.9,
+"narrow": true
+},
+"head": "BUILD|FINANCIAL FREEDOM"
+},
+{
+"s": 67.6,
+"d": 5.4,
+"g": 63.0,
+"scene": "Mountain2",
+"P": {
+"flag": "FINANCIAL FREEDOM",
+"__gd": 6.9,
+"narrow": true
+},
+"head": "BUILD|FINANCIAL FREEDOM"
+}
+]
+}

@@ -39,6 +39,9 @@ import {Quiet, QW_DURATION} from './quiet/Quiet';
 import {Quiet2, Q2_DURATION} from './quiet2/Quiet2';
 import {Doc, DOC_SECONDS} from './richer/Doc';
 import {RicherThumb} from './richer/Thumb';
+import {Short} from './shorts/Short';
+import Q3TL from './shorts/quiet3.json';
+import AP3TL from './shorts/autopilot3.json';
 import {Autopilot, AP_SECONDS} from './autopilot/Autopilot';
 
 // Load the guide's typefaces before any frame is captured.
@@ -108,6 +111,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="AutopilotPreview" component={Autopilot} durationInFrames={Math.round(AP_SECONDS * 30)} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="RicherDoc" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 120)} fps={120} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="RicherDoc60" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Quiet3" component={Short} durationInFrames={Math.round(73 * 60)} fps={60} width={1080} height={1920} defaultProps={{tl: Q3TL as any, audio: 'quiet3/final.wav' as string | undefined}} />
+    <Composition id="Autopilot3" component={Short} durationInFrames={Math.round(66.96 * 60)} fps={60} width={1080} height={1920} defaultProps={{tl: AP3TL as any, audio: 'autopilot/final3.wav' as string | undefined}} />
     <Composition id="RicherThumb" component={RicherThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RicherDocPreview" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 30)} fps={30} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Quiet2" component={Quiet2} durationInFrames={Q2_DURATION * 60} fps={60} width={1080} height={1920} />
