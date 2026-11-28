@@ -4,3 +4,5 @@ audio/**/*.wav
 audio/**/*.tmp.wav
 __pycache__/
 *.pyc
+public/autopilot/final3.wav
+public/quiet3/*.wav
