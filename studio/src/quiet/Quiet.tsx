@@ -17,7 +17,7 @@ export const SHOTS: Shot[] = [
 ];
 const TR = 0.5;
 
-export const Quiet: React.FC<{withAudio?: boolean}> = ({withAudio = true}) => {
+export const Quiet: React.FC<{withAudio?: boolean; audio?: string}> = ({withAudio = true, audio = 'quiet/mix.wav'}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -40,7 +40,7 @@ export const Quiet: React.FC<{withAudio?: boolean}> = ({withAudio = true}) => {
         <rect width={W} height={H} fill="url(#qVig)" />
         <rect width={W} height={H} fill={C.bg} opacity={endFade} />
       </svg>
-      {withAudio && <Audio src={staticFile('quiet/mix.wav')} />}
+      {withAudio && <Audio src={staticFile(audio)} />}
     </AbsoluteFill>
   );
 };

@@ -1,0 +1,132 @@
+{
+  "audio_file": "qw-vo.wav",
+  "sample_rate_hz": 48000,
+  "channels": 1,
+  "sample_format": "PCM signed 16-bit little-endian",
+  "silence_between_sentences_seconds": 0.3,
+  "silence_between_lines_seconds": 0.6,
+  "lines": [
+    {
+      "line": 1,
+      "text": "Some people spend their lives trying to look wealthy, while others quietly spend their lives building wealth.",
+      "start": 0.0,
+      "end": 7.300083,
+      "sentences": [
+        {
+          "text": "Some people spend their lives trying to look wealthy, while others quietly spend their lives building wealth.",
+          "start": 0.0,
+          "end": 7.300083
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "text": "One prioritises appearances. The other prioritises ownership, financial discipline and decisions that create lasting value.",
+      "start": 7.900083,
+      "end": 17.433104,
+      "sentences": [
+        {
+          "text": "One prioritises appearances.",
+          "start": 7.900083,
+          "end": 10.288729
+        },
+        {
+          "text": "The other prioritises ownership, financial discipline and decisions that create lasting value.",
+          "start": 10.588729,
+          "end": 17.433104
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "text": "The difference isn't always visible. Expensive purchases can attract attention, but attention isn't the same as financial progress.",
+      "start": 18.033104,
+      "end": 26.813854,
+      "sentences": [
+        {
+          "text": "The difference isn't always visible.",
+          "start": 18.033104,
+          "end": 20.573062
+        },
+        {
+          "text": "Expensive purchases can attract attention, but attention isn't the same as financial progress.",
+          "start": 20.873062,
+          "end": 26.813854
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "text": "Real wealth is often found in the things nobody sees: money retained, assets accumulated, opportunities created and unnecessary expenses avoided.",
+      "start": 27.413854,
+      "end": 39.066708,
+      "sentences": [
+        {
+          "text": "Real wealth is often found in the things nobody sees: money retained, assets accumulated, opportunities created and unnecessary expenses avoided.",
+          "start": 27.413854,
+          "end": 39.066708
+        }
+      ]
+    },
+    {
+      "line": 5,
+      "text": "This requires a different relationship with money. You stop asking what you can afford to display and start asking what your decisions are building.",
+      "start": 39.666708,
+      "end": 50.708146,
+      "sentences": [
+        {
+          "text": "This requires a different relationship with money.",
+          "start": 39.666708,
+          "end": 43.094667
+        },
+        {
+          "text": "You stop asking what you can afford to display and start asking what your decisions are building.",
+          "start": 43.394667,
+          "end": 50.708146
+        }
+      ]
+    },
+    {
+      "line": 6,
+      "text": "Because every financial decision has a consequence. Some provide temporary satisfaction. Others create opportunities that grow over time.",
+      "start": 51.308146,
+      "end": 61.659479,
+      "sentences": [
+        {
+          "text": "Because every financial decision has a consequence.",
+          "start": 51.308146,
+          "end": 54.886833
+        },
+        {
+          "text": "Some provide temporary satisfaction.",
+          "start": 55.186833,
+          "end": 57.89425
+        },
+        {
+          "text": "Others create opportunities that grow over time.",
+          "start": 58.19425,
+          "end": 61.659479
+        }
+      ]
+    },
+    {
+      "line": 7,
+      "text": "Don't spend your life looking successful. Build something that gives you genuine financial freedom.",
+      "start": 62.259479,
+      "end": 69.057958,
+      "sentences": [
+        {
+          "text": "Don't spend your life looking successful.",
+          "start": 62.259479,
+          "end": 65.175958
+        },
+        {
+          "text": "Build something that gives you genuine financial freedom.",
+          "start": 65.475958,
+          "end": 69.057958
+        }
+      ]
+    }
+  ],
+  "total_duration_seconds": 69.057958
+}

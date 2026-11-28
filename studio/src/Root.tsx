@@ -93,6 +93,7 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="EnvTrain" component={EnvTrain} durationInFrames={ET_DURATION * 60} fps={60} width={1080} height={1920} />
     <Composition id="Quiet" component={Quiet} durationInFrames={QW_DURATION * 60} fps={60} width={1080} height={1920} />
+    <Composition id="QuietVO" component={Quiet} durationInFrames={QW_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{audio: 'quiet/final.wav'}} />
     <Composition id="QuietSilent" component={Quiet} durationInFrames={QW_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="QuietPreview" component={Quiet} durationInFrames={QW_DURATION * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="PayFirst" component={PayFirst} durationInFrames={Math.round(PF_DURATION * 60)} fps={60} width={1920} height={1080} />
