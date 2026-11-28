@@ -15,4 +15,4 @@ New subscribers instantly get `assets/free/millionaire-mindset-free-preview.pdf`
 In `page.html`, in the `EDIT HERE` block: set `LAUNCHED = true`, and give each guide its Payhip `link` and `price`.
 Buttons switch to "Buy now". Then run `python3 build.py` and redeploy.
 
-`page.html` is the source used for the claude.ai preview; `index.html` is the same page wrapped for normal hosting.
+`page.html` is the source used for the claude.ai preview; `index.html` is the same page wrapped for normal hosting. The 3D world uses three.js (r128) and Lenis from public CDNs, with an automatic fallback if WebGL is unavailable.
