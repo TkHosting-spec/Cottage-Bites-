@@ -7,3 +7,4 @@
 - No human figures, silhouettes, hands or characters in any production.
 - Audio must be original (procedural, `studio/tools/audiolib.py`) with credits in `studio/audio/<project>/AUDIO_CREDITS.md`.
 - Develop on branch `claude/millionaire-habits-motion-graphics-1oaiji`.
+- Brand website: live at https://themhos.netlify.app (Netlify project "themhos", site id 32d35603-2f69-48c1-8108-5c45cc47e000; "themhos-spare" is an unused placeholder). Source in `site/` (`page.html` → `python3 site/build.py` → `index.html`). Waitlist via Netlify Forms (form "waitlist"). Private preview artifact: https://claude.ai/artifact/GabDkp9X1TAYGiZAADxzq7

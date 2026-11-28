@@ -1,5 +1,7 @@
 # Millionaire Habits OS website
 
+Live site: https://themhos.netlify.app (Netlify project "themhos").
+
 Static site: `index.html` + `assets/`. No build tools needed to host it.
 
 ## Waitlist (current mode)
