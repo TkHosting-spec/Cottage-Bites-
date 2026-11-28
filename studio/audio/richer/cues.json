@@ -1,0 +1,698 @@
+{
+"integrated_lufs": -20.0,
+"true_peak_dbtp": -2.0,
+"cues": [
+{
+"t": 0.0,
+"label": "section intro"
+},
+{
+"t": 2.709,
+"label": "slide -> SalaryVsBalance"
+},
+{
+"t": 6.67,
+"label": "zoom -> Upgrades"
+},
+{
+"t": 10.066,
+"label": "whipX -> Quote"
+},
+{
+"t": 12.895,
+"label": "slide -> Upgrades"
+},
+{
+"t": 15.726,
+"label": "match -> Upgrades"
+},
+{
+"t": 18.316,
+"label": "whipX -> MonthEnd"
+},
+{
+"t": 22.773,
+"label": "match -> MonthEnd"
+},
+{
+"t": 27.11,
+"label": "flash -> Title"
+},
+{
+"t": 27.16,
+"label": "TITLE"
+},
+{
+"t": 30.282,
+"label": "whipX -> Quote"
+},
+{
+"t": 33.575,
+"label": "slide -> Quote"
+},
+{
+"t": 36.867,
+"label": "zoom -> Quote"
+},
+{
+"t": 40.16,
+"label": "whipX -> Quote"
+},
+{
+"t": 43.4,
+"label": "slide -> Quote"
+},
+{
+"t": 46.641,
+"label": "zoom -> Tank"
+},
+{
+"t": 51.945,
+"label": "section ch1"
+},
+{
+"t": 51.945,
+"label": "flash -> Title"
+},
+{
+"t": 51.995,
+"label": "TITLE"
+},
+{
+"t": 55.352,
+"label": "slide -> Tank"
+},
+{
+"t": 58.294,
+"label": "match -> Tank"
+},
+{
+"t": 60.995,
+"label": "whipX -> Cite"
+},
+{
+"t": 64.799,
+"label": "slide -> Tank"
+},
+{
+"t": 67.582,
+"label": "match -> Tank"
+},
+{
+"t": 70.125,
+"label": "whipX -> Tank"
+},
+{
+"t": 74.183,
+"label": "match -> Tank"
+},
+{
+"t": 78.002,
+"label": "zoom -> AssetLiability"
+},
+{
+"t": 82.061,
+"label": "match -> AssetLiability"
+},
+{
+"t": 85.88,
+"label": "slide -> TwoTanks"
+},
+{
+"t": 89.064,
+"label": "match -> TwoTanks"
+},
+{
+"t": 92.009,
+"label": "whipX -> River"
+},
+{
+"t": 96.137,
+"label": "match -> River"
+},
+{
+"t": 100.145,
+"label": "section ch2"
+},
+{
+"t": 100.145,
+"label": "flash -> Title"
+},
+{
+"t": 100.195,
+"label": "TITLE"
+},
+{
+"t": 103.715,
+"label": "whipX -> Creep"
+},
+{
+"t": 107.525,
+"label": "match -> Creep"
+},
+{
+"t": 111.095,
+"label": "zoom -> Upgrades"
+},
+{
+"t": 114.429,
+"label": "match -> Upgrades"
+},
+{
+"t": 117.644,
+"label": "match -> Upgrades"
+},
+{
+"t": 120.859,
+"label": "match -> Upgrades"
+},
+{
+"t": 123.953,
+"label": "whipX -> Quote"
+},
+{
+"t": 128.257,
+"label": "slide -> Creep"
+},
+{
+"t": 131.82,
+"label": "match -> Creep"
+},
+{
+"t": 135.143,
+"label": "whipX -> Cite"
+},
+{
+"t": 139.564,
+"label": "slide -> Creep"
+},
+{
+"t": 142.779,
+"label": "match -> Creep"
+},
+{
+"t": 145.753,
+"label": "whipX -> MonthEnd"
+},
+{
+"t": 148.896,
+"label": "match -> MonthEnd"
+},
+{
+"t": 151.799,
+"label": "zoom -> Quote"
+},
+{
+"t": 156.118,
+"label": "whipX -> RaiseSplit"
+},
+{
+"t": 159.631,
+"label": "match -> RaiseSplit"
+},
+{
+"t": 163.024,
+"label": "match -> RaiseSplit"
+},
+{
+"t": 166.417,
+"label": "match -> RaiseSplit"
+},
+{
+"t": 169.81,
+"label": "match -> RaiseSplit"
+},
+{
+"t": 173.202,
+"label": "match -> RaiseSplit"
+},
+{
+"t": 176.595,
+"label": "section ch3"
+},
+{
+"t": 176.595,
+"label": "flash -> Title"
+},
+{
+"t": 176.645,
+"label": "TITLE"
+},
+{
+"t": 180.052,
+"label": "slide -> Adaptation"
+},
+{
+"t": 183.271,
+"label": "match -> Adaptation"
+},
+{
+"t": 186.37,
+"label": "match -> Adaptation"
+},
+{
+"t": 189.349,
+"label": "slide -> Quote"
+},
+{
+"t": 192.925,
+"label": "zoom -> Neighbours"
+},
+{
+"t": 196.447,
+"label": "match -> Neighbours"
+},
+{
+"t": 199.85,
+"label": "match -> Neighbours"
+},
+{
+"t": 203.132,
+"label": "zoom -> Cite"
+},
+{
+"t": 206.228,
+"label": "match -> Cite"
+},
+{
+"t": 209.085,
+"label": "slide -> Display"
+},
+{
+"t": 212.913,
+"label": "match -> Display"
+},
+{
+"t": 216.5,
+"label": "whipX -> Quote"
+},
+{
+"t": 219.87,
+"label": "slide -> NowVsLater"
+},
+{
+"t": 223.321,
+"label": "match -> NowVsLater"
+},
+{
+"t": 226.652,
+"label": "match -> NowVsLater"
+},
+{
+"t": 229.863,
+"label": "slide -> Quote"
+},
+{
+"t": 234.525,
+"label": "section ch4"
+},
+{
+"t": 234.525,
+"label": "flash -> Title"
+},
+{
+"t": 234.575,
+"label": "TITLE"
+},
+{
+"t": 237.665,
+"label": "whipX -> Quote"
+},
+{
+"t": 240.925,
+"label": "slide -> Quote"
+},
+{
+"t": 244.185,
+"label": "zoom -> Quote"
+},
+{
+"t": 249.79,
+"label": "whipX -> ConsumeOwn"
+},
+{
+"t": 253.897,
+"label": "match -> ConsumeOwn"
+},
+{
+"t": 257.884,
+"label": "match -> ConsumeOwn"
+},
+{
+"t": 261.75,
+"label": "whipX -> AssetLiability"
+},
+{
+"t": 264.958,
+"label": "match -> AssetLiability"
+},
+{
+"t": 268.047,
+"label": "match -> AssetLiability"
+},
+{
+"t": 271.015,
+"label": "whipX -> Cite"
+},
+{
+"t": 274.875,
+"label": "slide -> Upgrades"
+},
+{
+"t": 278.869,
+"label": "zoom -> ConsumeOwn"
+},
+{
+"t": 281.785,
+"label": "match -> ConsumeOwn"
+},
+{
+"t": 284.58,
+"label": "section ch5"
+},
+{
+"t": 284.58,
+"label": "flash -> Title"
+},
+{
+"t": 284.63,
+"label": "TITLE"
+},
+{
+"t": 288.47,
+"label": "zoom -> TwoEarners"
+},
+{
+"t": 292.6,
+"label": "match -> TwoEarners"
+},
+{
+"t": 296.61,
+"label": "match -> TwoEarners"
+},
+{
+"t": 300.5,
+"label": "zoom -> TwoEarners"
+},
+{
+"t": 304.57,
+"label": "match -> TwoEarners"
+},
+{
+"t": 308.52,
+"label": "match -> TwoEarners"
+},
+{
+"t": 312.35,
+"label": "zoom -> Quote"
+},
+{
+"t": 315.835,
+"label": "whipX -> Cite"
+},
+{
+"t": 319.232,
+"label": "match -> Cite"
+},
+{
+"t": 322.389,
+"label": "zoom -> Quote"
+},
+{
+"t": 327.85,
+"label": "whipX -> Flow"
+},
+{
+"t": 331.036,
+"label": "match -> Flow"
+},
+{
+"t": 334.102,
+"label": "match -> Flow"
+},
+{
+"t": 337.048,
+"label": "whipX -> Resilience"
+},
+{
+"t": 340.234,
+"label": "match -> Resilience"
+},
+{
+"t": 343.18,
+"label": "zoom -> Quote"
+},
+{
+"t": 346.823,
+"label": "match -> Quote"
+},
+{
+"t": 350.225,
+"label": "slide -> RaiseSplit"
+},
+{
+"t": 353.883,
+"label": "match -> RaiseSplit"
+},
+{
+"t": 357.422,
+"label": "match -> RaiseSplit"
+},
+{
+"t": 360.96,
+"label": "match -> RaiseSplit"
+},
+{
+"t": 364.378,
+"label": "zoom -> Jars"
+},
+{
+"t": 367.8,
+"label": "match -> Jars"
+},
+{
+"t": 371.103,
+"label": "match -> Jars"
+},
+{
+"t": 374.405,
+"label": "section ch6"
+},
+{
+"t": 374.405,
+"label": "flash -> Title"
+},
+{
+"t": 374.455,
+"label": "TITLE"
+},
+{
+"t": 379.7,
+"label": "whipX -> Compound"
+},
+{
+"t": 383.461,
+"label": "match -> Compound"
+},
+{
+"t": 387.102,
+"label": "match -> Compound"
+},
+{
+"t": 390.743,
+"label": "match -> Compound"
+},
+{
+"t": 394.384,
+"label": "match -> Compound"
+},
+{
+"t": 397.905,
+"label": "zoom -> Compound"
+},
+{
+"t": 401.83,
+"label": "match -> Compound"
+},
+{
+"t": 405.515,
+"label": "slide -> Quote"
+},
+{
+"t": 408.685,
+"label": "zoom -> Compound"
+},
+{
+"t": 413.137,
+"label": "match -> Compound"
+},
+{
+"t": 417.349,
+"label": "slide -> Inflation"
+},
+{
+"t": 420.934,
+"label": "match -> Inflation"
+},
+{
+"t": 424.4,
+"label": "match -> Inflation"
+},
+{
+"t": 427.745,
+"label": "slide -> Risk"
+},
+{
+"t": 430.651,
+"label": "match -> Risk"
+},
+{
+"t": 433.317,
+"label": "whipX -> Quote"
+},
+{
+"t": 436.222,
+"label": "section ch7"
+},
+{
+"t": 436.222,
+"label": "flash -> Title"
+},
+{
+"t": 436.272,
+"label": "TITLE"
+},
+{
+"t": 439.152,
+"label": "zoom -> Quote"
+},
+{
+"t": 442.202,
+"label": "whipX -> System"
+},
+{
+"t": 445.775,
+"label": "match -> System"
+},
+{
+"t": 449.107,
+"label": "zoom -> System"
+},
+{
+"t": 453.711,
+"label": "whipX -> Jars"
+},
+{
+"t": 458.314,
+"label": "slide -> System"
+},
+{
+"t": 462.917,
+"label": "zoom -> System"
+},
+{
+"t": 465.722,
+"label": "match -> System"
+},
+{
+"t": 468.287,
+"label": "slide -> Automate"
+},
+{
+"t": 472.447,
+"label": "match -> Automate"
+},
+{
+"t": 476.487,
+"label": "match -> Automate"
+},
+{
+"t": 480.407,
+"label": "slide -> Quote"
+},
+{
+"t": 484.447,
+"label": "zoom -> Starts"
+},
+{
+"t": 487.685,
+"label": "match -> Starts"
+},
+{
+"t": 490.803,
+"label": "match -> Starts"
+},
+{
+"t": 493.921,
+"label": "match -> Starts"
+},
+{
+"t": 496.918,
+"label": "whipX -> Quote"
+},
+{
+"t": 501.195,
+"label": "section concl"
+},
+{
+"t": 501.195,
+"label": "flash -> Title"
+},
+{
+"t": 501.245,
+"label": "TITLE"
+},
+{
+"t": 505.165,
+"label": "zoom -> Quote"
+},
+{
+"t": 509.255,
+"label": "whipX -> Finale"
+},
+{
+"t": 509.675,
+"label": "finale"
+},
+{
+"t": 513.025,
+"label": "slide -> Finale"
+},
+{
+"t": 513.445,
+"label": "finale"
+},
+{
+"t": 517.55,
+"label": "zoom -> Quote"
+},
+{
+"t": 523.355,
+"label": "whipX -> Quote"
+},
+{
+"t": 529.16,
+"label": "slide -> Quote"
+},
+{
+"t": 534.372,
+"label": "zoom -> Finale"
+},
+{
+"t": 534.792,
+"label": "finale"
+},
+{
+"t": 537.619,
+"label": "match -> Finale"
+},
+{
+"t": 540.746,
+"label": "match -> Finale"
+},
+{
+"t": 543.873,
+"label": "match -> Finale"
+}
+]
+}
