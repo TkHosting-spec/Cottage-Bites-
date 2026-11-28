@@ -15,6 +15,19 @@ Each section is labelled by kind of evidence: **[Observed]** is directly visible
 
 ---
 
+## 0. Client energy mandate (applies to EVERY video: long-form and short-form) [Client directive, 2026-11-28]
+
+The client rejected slow, static, predictable edits. These rules override anything gentler below.
+
+- **Pacing:** average shot 2–2.5 s (short-form 1.2–2 s), never over ~3.5 s without a new camera move. Cut on voice phrase onsets (silencedetect on the VO). No dead air, no lingering, no slow moments. If a long-form brief fixes the runtime, keep energy through cuts and motion rather than padding.
+- **Camera:** no static shots. Every shot opens with a fast, front-loaded move (push, pull, pan, tilt, slight roll) that settles into a drift, plus small zoom kicks on phrase beats.
+- **Transitions:** vary them and never repeat the same one back to back. Use whip pans with motion blur, zoom-throughs, light flashes with anamorphic streaks, RGB glitches, iris reveals, and punch cuts within a beat. Every transition has a matching SFX.
+- **Visuals:** high-end and alive. Hero moments (giant rolling numbers with glow and burst, vortex/particle systems, tunnels, 3D card flips, perspective grid floors, light sweeps), kinetic type (word-by-word rise, glowing keywords), and moving atmosphere (aurora light, dust). Fill the frame; no small diagrams lost in empty space.
+- **Stars (brand signature):** always present and clearly visible in every video, as a parallax starfield plus a few twinkling four-point hero sparkles that flare on key moments. Distribute them strategically, weighted to the edges and corners so they frame the content. Never overcrowd or cover the subject.
+- **Music:** energetic and driving, roughly 100–125 BPM with pulse and hats, sections changing with the story, ducked under the voice.
+- **Reference implementation:** `studio/src/richer/Doc.tsx` (atmosphere, starfield, camera, transitions), `studio/src/richer/Scenes.tsx` (Quote, BigNumber, Vortex, Tunnel, Flip, Title), `studio/tools/richer_timeline.py` (phrase-synced cutting) and `studio/tools/soundtrack_richer.py`.
+- **Review flow:** for long renders, deliver a 1080p60 review cut first, then render the full-spec master once it's approved.
+
 ## A. Reference study
 
 ### A.0 The finding that matters most
