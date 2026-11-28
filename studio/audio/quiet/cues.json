@@ -1,0 +1,46 @@
+{
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.2,
+ "cues": [
+  {
+   "t": 0.4,
+   "label": "flash"
+  },
+  {
+   "t": 6.8,
+   "label": "vault"
+  },
+  {
+   "t": 13.9,
+   "label": "coins"
+  },
+  {
+   "t": 20.6,
+   "label": "scan"
+  },
+  {
+   "t": 30.0,
+   "label": "beneath"
+  },
+  {
+   "t": 41.2,
+   "label": "coin flip"
+  },
+  {
+   "t": 48.75,
+   "label": "blocks"
+  },
+  {
+   "t": 56.0,
+   "label": "burst"
+  },
+  {
+   "t": 59.6,
+   "label": "compound"
+  },
+  {
+   "t": 63.0,
+   "label": "final"
+  }
+ ]
+}

@@ -35,6 +35,7 @@ import {Beginner, BG_DURATION} from './beginner/Beginner';
 import {Tonight, TN_DURATION} from './tonight/Tonight';
 import {Busy, BZ_DURATION} from './busy/Busy';
 import {PayFirst, PF_DURATION} from './payfirst/PayFirst';
+import {Quiet, QW_DURATION} from './quiet/Quiet';
 
 // Load the guide's typefaces before any frame is captured.
 const fontHandle = delayRender('Loading fonts');
@@ -91,6 +92,9 @@ Promise.all([
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="EnvTrain" component={EnvTrain} durationInFrames={ET_DURATION * 60} fps={60} width={1080} height={1920} />
+    <Composition id="Quiet" component={Quiet} durationInFrames={QW_DURATION * 60} fps={60} width={1080} height={1920} />
+    <Composition id="QuietSilent" component={Quiet} durationInFrames={QW_DURATION * 60} fps={60} width={1080} height={1920} defaultProps={{withAudio: false}} />
+    <Composition id="QuietPreview" component={Quiet} durationInFrames={QW_DURATION * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
     <Composition id="PayFirst" component={PayFirst} durationInFrames={Math.round(PF_DURATION * 60)} fps={60} width={1920} height={1080} />
     <Composition id="PayFirstSilent" component={PayFirst} durationInFrames={Math.round(PF_DURATION * 60)} fps={60} width={1920} height={1080} defaultProps={{withAudio: false}} />
     <Composition id="PayFirstPreview" component={PayFirst} durationInFrames={Math.round(PF_DURATION * 30)} fps={30} width={1920} height={1080} defaultProps={{withAudio: false}} />
