@@ -203,7 +203,7 @@ main, footer { position: relative; z-index: 2; }
 .vault { min-height: 130vh; }
 .vault-head { text-align: center; display: grid; gap: 16px; justify-items: center; }
 .vault-head p { color: var(--mute); }
-.stage { position: relative; height: clamp(440px, 62vh, 620px); perspective: 1600px; margin-top: 40px; touch-action: pan-y; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.stage { position: relative; height: clamp(440px, 62vh, 620px); perspective: 1600px; margin-top: 40px; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; overflow: hidden; }
 .ring3d { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
 .vcard { position: absolute; width: var(--cw, 300px); left: calc(var(--cw, 300px) / -2); top: -210px; transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; cursor: pointer; border-radius: 20px; overflow: hidden; background: #0d1119; border: 1px solid var(--line); transition: border-color .4s, box-shadow .4s, filter .4s; }
 .vcard.front { border-color: rgba(57,125,255,.7); box-shadow: 0 0 80px rgba(57,125,255,.28); }
@@ -878,15 +878,29 @@ let lastFront = -1;
   const f = frontIndex(); if (f !== lastFront) { if (lastFront >= 0) Sound.blip(620 + f * 40, .05, .03); lastFront = f; }
   requestAnimationFrame(spin);
 })();
-let downCard = null;
-stage.addEventListener('pointerdown', (e) => { downCard = e.target.closest('.vcard'); dragging = true; moved = 0; lastX = e.clientX; vel = 0; stage.setPointerCapture(e.pointerId); $('.cur').classList.add('drag'); });
-stage.addEventListener('pointermove', (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); angle += dx * .25; angleT = angle; vel = dx * .25; });
-const endDrag = (e) => {
-  if (!dragging) return; dragging = false; $('.cur').classList.remove('drag');
-  angleT = Math.round((angleT + vel * 12) / STEP) * STEP; vel = 0;
-  if (moved < 6 && downCard) openDetail(+downCard.dataset.i, e.clientX, e.clientY);
+// Drag only after a clear sideways move; a vertical swipe scrolls the page; a card opens only on a real tap (click).
+let press = null, suppressClick = false;
+stage.addEventListener('pointerdown', (e) => { press = {x: e.clientX, y: e.clientY, sy: scrollY, id: e.pointerId, mode: 'pending'}; lastX = e.clientX; vel = 0; suppressClick = false; });
+stage.addEventListener('pointermove', (e) => {
+  if (!press || e.pointerId !== press.id) return;
+  const dx = e.clientX - press.x, dy = e.clientY - press.y;
+  if (press.mode === 'pending') {
+    if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { press.mode = 'scroll'; suppressClick = true; return; }
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { press.mode = 'drag'; dragging = true; suppressClick = true; try { stage.setPointerCapture(e.pointerId); } catch (_) {} $('.cur').classList.add('drag'); }
+  }
+  if (press.mode !== 'drag') return;
+  const step = e.clientX - lastX; lastX = e.clientX; angle += step * .25; angleT = angle; vel = step * .25;
+});
+const endDrag = () => {
+  if (press && Math.abs(scrollY - press.sy) > 2) suppressClick = true;
+  if (dragging) { dragging = false; $('.cur').classList.remove('drag'); angleT = Math.round((angleT + vel * 12) / STEP) * STEP; vel = 0; }
+  press = null;
 };
-stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', () => { suppressClick = true; endDrag(); });
+stage.addEventListener('click', (e) => {
+  if (suppressClick) { suppressClick = false; return; }
+  const c = e.target.closest('.vcard'); if (c) openDetail(+c.dataset.i, e.clientX, e.clientY);
+});
 stage.addEventListener('keydown', (e) => { const c = e.target.closest('.vcard'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const r = c.getBoundingClientRect(); openDetail(+c.dataset.i, r.left + r.width / 2, r.top + r.height / 2); } });
 const goTo = (i) => { const cur = angleT + scrollSpin; let target = -i * STEP - scrollSpin; let diff = ((target - angleT) % 360 + 540) % 360 - 180; angleT += diff; };
 $('#prevG').addEventListener('click', () => goTo((frontIndex() - 1 + cards.length) % cards.length));
