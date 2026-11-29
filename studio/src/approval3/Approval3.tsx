@@ -247,13 +247,16 @@ export const Approval3: React.FC<{audio?: string}> = ({audio}) => {
   let li = 0; while (li < lines.length - 1 && lines[li + 1].s <= t) li++;
   let di = 0; while (di < demos.length - 1 && demos[di + 1].s <= t) di++;
   const L = lines[li], dm = demos[di];
-  const Demo = D[dm.id];
-  const k = t - dm.s;
-  // demo transitions: exit with anticipation (swell then drop), enter with overshoot
-  const exitK = clamp((t - (dm.s + dm.d - 0.18)) / 0.18);
-  const enterS = antic(t, dm.s, 0.42, 0.06);
-  const sc = 1.2 * (exitK > 0 ? 1 + 0.05 * Math.sin(exitK * Math.PI / 2) - exitK * 0.25 : 0.88 + 0.12 * enterS);
-  const op = exitK > 0 ? 1 - exitK : clamp(enterS * 2.2);
+  // camera travels sideways between demo stages (like the Quieter / Autopilot shorts): each demo lives at its
+  // own spot along the world X axis; the camera glides to the next one (content slides off to the left),
+  // pulling back slightly mid-flight, then drifts gently while the demo plays.
+  const SPACE = 1150, GL = 0.6;
+  const smooth = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
+  const g = di > 0 ? smooth(clamp((t - dm.s + 0.05) / GL)) : 1;
+  const drift = 50 * clamp((t - dm.s) / Math.max(0.1, dm.d));
+  const camX = lerp((di - 1) * SPACE + 50, di * SPACE, g) + drift * g;
+  const camY = -Math.sin(Math.PI * g) * 30 * (di > 0 ? 1 : 0);
+  const zoom = 1.2 * (1 - 0.08 * Math.sin(Math.PI * g) * (di > 0 ? 1 : 0));
   // headline: two parts; *word* in italic serif
   const hk = antic(t, L.s - 0.08, 0.38, 0.05);
   const hout = clamp((t - (L.e - 0.1)) / 0.12);
@@ -276,10 +279,9 @@ export const Approval3: React.FC<{audio?: string}> = ({audio}) => {
         </defs>
         <rect width={W} height={H} fill={C.bg} />
         <rect width={W} height={H} fill="url(#a3Neb)" />
-        <polygon points={`${CX - 120},-200 ${CX + 120},-200 ${CX + 620},${SY + 420} ${CX - 620},${SY + 420}`} fill="url(#a3Spot)" />
-        <line x1={-50} y1={SY + 420} x2={W + 50} y2={SY + 420} stroke="#fff" strokeOpacity={0.28} strokeWidth={2} strokeDasharray="12 12" />
+        <line x1={-50} y1={SY + 420 + camY} x2={W + 50} y2={SY + 420 + camY} stroke="#fff" strokeOpacity={0.28} strokeWidth={2} strokeDasharray="12 12" strokeDashoffset={camX * zoom} />
         {range(3).map((q) => { const T0 = 6 + q * 11, a = clamp((t - T0) / 0.9); if (a <= 0 || a >= 1) return null; const x0 = 120 + q * 280, y0 = 200 + q * 170; return <line key={`sh${q}`} x1={x0 + a * 520 - 130} y1={y0 + a * 260 - 65} x2={x0 + a * 520} y2={y0 + a * 260} stroke="#D9E3F2" strokeWidth={2.5} strokeLinecap="round" opacity={Math.sin(a * Math.PI) * 0.85} />; })}
-        {STARS.map((s, i) => { const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * (0.9 + (i % 5) * 0.3) + s.ph)); return s.sp ? <path key={i} d={`M${s.x},${s.y - s.r * 5} L${s.x + s.r},${s.y} L${s.x},${s.y + s.r * 5} L${s.x - s.r},${s.y} Z M${s.x - s.r * 5},${s.y} L${s.x},${s.y + s.r} L${s.x + s.r * 5},${s.y} L${s.x},${s.y - s.r} Z`} fill={i % 3 ? '#D9E3F2' : C.glow} opacity={tw * 0.9} /> : <circle key={i} cx={s.x} cy={s.y} r={s.r * 0.8} fill={i % 7 ? '#D9E3F2' : C.glow} opacity={tw * 0.55} />; })}
+        {STARS.map((s0, i) => { const s = {...s0, x: ((s0.x - camX * (0.08 + (i % 3) * 0.06)) % W + W) % W}; const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * (0.9 + (i % 5) * 0.3) + s.ph)); return s.sp ? <path key={i} d={`M${s.x},${s.y - s.r * 5} L${s.x + s.r},${s.y} L${s.x},${s.y + s.r * 5} L${s.x - s.r},${s.y} Z M${s.x - s.r * 5},${s.y} L${s.x},${s.y + s.r} L${s.x + s.r * 5},${s.y} L${s.x},${s.y - s.r} Z`} fill={i % 3 ? '#D9E3F2' : C.glow} opacity={tw * 0.9} /> : <circle key={i} cx={s.x} cy={s.y} r={s.r * 0.8} fill={i % 7 ? '#D9E3F2' : C.glow} opacity={tw * 0.55} />; })}
 
         {/* headline (house style: white line, light-blue line, soft glow) */}
         <g opacity={clamp(hk * 2) * (1 - hout)} transform={`translate(0 ${(1 - clamp(hk)) * 24})`}>
@@ -293,7 +295,19 @@ export const Approval3: React.FC<{audio?: string}> = ({audio}) => {
           <text x={0} y={10} fontFamily={SANS} fontSize={26} fontWeight={800} fill={pillLow ? '#0B0E14' : '#fff'} textAnchor="middle" letterSpacing={4}>{L.pill}</text>
         </g>
         {/* demo */}
-        {Demo && <g opacity={op} filter="url(#g2)" transform={`translate(${CX} ${SY}) scale(${sc}) translate(${-CX} ${-SY})`}><Demo k={k} d={dm.d} /></g>}
+        {[di - 1, di, di + 1].map((j) => {
+          if (j < 0 || j >= demos.length) return null;
+          const dj = demos[j], Dj = D[dj.id];
+          const sx = (j * SPACE - camX) * zoom;
+          if (!Dj || Math.abs(sx) > W * 1.3) return null;
+          const kj = clamp(t - dj.s, 0, dj.d);
+          return (
+            <g key={j} transform={`translate(${CX + sx} ${SY + camY}) scale(${zoom}) translate(${-CX} ${-SY})`}>
+              <polygon points={`${CX - 100},${-SY - 300} ${CX + 100},${-SY - 300} ${CX + 520},${SY + 350} ${CX - 520},${SY + 350}`} fill="url(#a3Spot)" />
+              <g filter="url(#g2)"><Dj k={kj} d={dj.d} /></g>
+            </g>
+          );
+        })}
         <rect width={W} height={H} fill="url(#a3Vig)" />
         {brand > 0 && <rect width={W} height={H} fill={C.bg} opacity={brand} />}
         <g opacity={0.55 * (1 - brand)}><text x={128} y={168} fontFamily={SANS} fontSize={26} fontWeight={700} fill="#D9E3F2">Tk♛</text><text x={128} y={194} fontFamily={SANS} fontSize={13} fontWeight={600} fill="#8A96AD" letterSpacing={4}>MILLIONAIRE HABITS OS</text></g>
