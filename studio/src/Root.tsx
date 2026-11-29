@@ -114,7 +114,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="RicherDoc60" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Quiet3" component={Short} durationInFrames={Math.round((Q3TL as any).duration * 60)} fps={60} width={1080} height={1920} defaultProps={{tl: Q3TL as any, audio: 'quiet3/final.wav' as string | undefined}} />
     <Composition id="Autopilot3" component={Short} durationInFrames={Math.round((AP3TL as any).duration * 60)} fps={60} width={1080} height={1920} defaultProps={{tl: AP3TL as any, audio: 'autopilot/final3.wav' as string | undefined}} />
-    <Composition id="ApprovalTrap2" component={Approval2} durationInFrames={AP2_SECONDS * 60} fps={60} width={1080} height={1920} />
+    <Composition id="ApprovalTrap2" component={Approval2} durationInFrames={Math.round(AP2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="RicherThumb" component={RicherThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RicherDocPreview" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 30)} fps={30} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Quiet2" component={Quiet2} durationInFrames={Q2_DURATION * 60} fps={60} width={1080} height={1920} />

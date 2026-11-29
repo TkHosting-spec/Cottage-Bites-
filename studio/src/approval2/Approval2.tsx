@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 /**
  * THE APPROVAL TRAP (v2, faster) — Confidence Accelerator.
@@ -10,7 +10,12 @@ import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from
  * The "self" is an instrument — a compass core — that external approval signals keep turning.
  * Silent by request (client adds voiceover and audio).
  */
-export const AP2_SECONDS = 36;
+import WARP from './warp.json';
+/* time warp: the animation is authored on a 36 s clock; warp.json maps the real voiceover timing onto it
+   (knots of [real seconds, authored seconds]) so the visuals follow the voice's natural pace. */
+export const AP2_SECONDS: number = (WARP as any).duration ?? 36;
+const KNOTS: number[][] = (WARP as any).knots ?? [[0, 0], [36, 36]];
+const toAuth = (tr: number) => { let i = 0; while (i < KNOTS.length - 2 && KNOTS[i + 1][0] <= tr) i++; const [r0, a0] = KNOTS[i], [r1, a1] = KNOTS[i + 1]; return a0 + (a1 - a0) * Math.min(1, Math.max(0, (tr - r0) / (r1 - r0))); };
 const W = 1080, H = 1920, CX = 540, CY = 1080;
 const FONT = '"Plus Jakarta Sans", "Outfit", Helvetica, Arial, sans-serif';
 const C = {bg: '#020817', navy: '#091C53', deep: '#03274A', b2: '#064B8C', b3: '#086FCF', b4: '#3D92E0', glow: '#8CC4FF', card: '#CEE6FD', line: '#84C1FA', slate: '#495D89', white: '#FFFFFF', dim: '#2A3F6E'};
@@ -188,10 +193,11 @@ const Badge: React.FC<{x: number; y: number; n: string; o?: number}> = ({x, y, n
 );
 
 /* --------------------------------------------------------------- composition */
-export const Approval2: React.FC = () => {
+export const Approval2: React.FC<{audio?: string}> = ({audio}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const t = f / fps;
+  const treal = f / fps;
+  const t = toAuth(treal);
   const cm = cam(t);
 
   // phases
@@ -324,8 +330,9 @@ export const Approval2: React.FC = () => {
         <Headline t={t} />
         <rect width={W} height={H} fill="url(#apVig)" />
         {flash > 0 && <rect width={W} height={H} fill="#BFD9FF" opacity={flash * 0.45} />}
-        <rect width={W} height={H} fill="#000" opacity={1 - clamp(t / 0.35) * clamp((AP2_SECONDS - t) / 0.8)} />
+        <rect width={W} height={H} fill="#000" opacity={1 - clamp(treal / 0.35) * clamp((AP2_SECONDS - treal) / 0.8)} />
       </svg>
+      {audio && <Audio src={staticFile(audio)} />}
     </AbsoluteFill>
   );
 };
