@@ -300,14 +300,14 @@ export const Approval2: React.FC = () => {
             </g>); })()}
 
           {/* stand by your values: three pillars rise under the self (guide chart blues) */}
-          {(() => { const o = win(t, B.values, B.act + 0.5, 0.3, 0.4); if (o <= 0) return null; const cols = [C.deep, C.b2, C.b3]; const labels = ['BELIEFS', 'PRINCIPLES', 'BOUNDARIES']; return (
+          {(() => { const o = win(t, B.values, B.act + 0.15, 0.3, 0.35); if (o <= 0) return null; const cols = [C.deep, C.b2, C.b3]; const labels = ['BELIEFS', 'PRINCIPLES', 'BOUNDARIES']; return (
             <g opacity={o}>
               {labels.map((l, i) => { const k = p(t, B.values + 0.2 + i * 0.35, B.values + 0.9 + i * 0.35, out); const x = CX - 260 + i * 260, h = 360 * k; return <g key={l}><rect x={x - 90} y={CY + 700 - h} width={180} height={h} rx={14} fill={cols[i]} stroke={C.line} strokeWidth={2} /><text x={x} y={CY + 750} fontFamily={FONT} fontSize={24} fontWeight={800} fill={C.card} textAnchor="middle" letterSpacing={3} opacity={k}>{l}</text></g>; })}
               <line x1={CX - 400} y1={CY + 340} x2={CX + 400} y2={CY + 340} stroke={C.white} strokeWidth={3} opacity={p(t, B.values + 1.4, B.values + 1.8)} />
             </g>); })()}
 
           {/* actions build self-trust: action blocks stack, meter refills */}
-          {(() => { const o = win(t, B.act, B.final + 0.3, 0.3, 0.35); if (o <= 0) return null; const n = Math.floor(p(t, B.act + 0.2, B.final - 0.4, (x) => x) * 10); const v = Math.round(lerp(12, 100, p(t, B.act + 0.2, B.final - 0.4, inOut))); return (
+          {(() => { const o = win(t, B.act + 0.2, B.final + 0.3, 0.3, 0.35); if (o <= 0) return null; const n = Math.floor(p(t, B.act + 0.2, B.final - 0.4, (x) => x) * 10); const v = Math.round(lerp(12, 100, p(t, B.act + 0.2, B.final - 0.4, inOut))); return (
             <g opacity={o}>
               {range(n).map((i) => { const side = i % 2 ? 1 : -1, row = Math.floor(i / 2); return <g key={i}><rect x={CX + side * 330 - 70} y={CY + 300 - row * 76} width={140} height={64} rx={12} fill={C.card} stroke={C.line} strokeWidth={2} /><text x={CX + side * 330} y={CY + 342 - row * 76} fontFamily={FONT} fontSize={20} fontWeight={800} fill={C.navy} textAnchor="middle" letterSpacing={2}>ACTION</text></g>; })}
               <g transform={`translate(${CX} ${CY + 460})`}>
