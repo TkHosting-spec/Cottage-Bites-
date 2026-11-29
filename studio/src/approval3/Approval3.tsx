@@ -232,12 +232,77 @@ const D: Record<string, React.FC<DP>> = {
       <Lbl x={CX} y={SY + 450} t="STEADY" c={C.glow} o={p(k, 0.4, 0.8)} />
     </g>
   ),
+  // extra visuals (v7)
+  likes: ({k, d}) => { const n = Math.round(lerp(0, 4800, p(k, 0, d - 0.1, (x) => x))); return (
+    <g>
+      {range(14).map((i) => { const age = k - i * 0.07; if (age < 0) return null; const y = SY + 60 - age * 260, x = CX - 200 + hash(i) * 400; return <path key={i} d={`M${x},${y + 14} C${x - 22},${y} ${x - 16},${y - 16} ${x - 5},${y - 14} C${x - 2},${y - 13} ${x},${y - 9} ${x},${y - 7} C${x},${y - 9} ${x + 2},${y - 13} ${x + 5},${y - 14} C${x + 16},${y - 16} ${x + 22},${y} ${x},${y + 14} Z`} fill="none" stroke={C.white} strokeWidth={3} opacity={clamp(1 - age / 1.1)} />; })}
+      <text x={CX} y={SY + 150} fontFamily={SANS} fontSize={110} fontWeight={800} fill={C.white} textAnchor="middle">{n.toLocaleString('en-GB')}</text>
+      <Lbl x={CX} y={SY + 215} t="LIKES NEEDED TO FEEL OKAY" c={C.grey} />
+    </g>); },
+  eraser: ({k, d}) => { const full = 'MY CHOICE'; const ph = k / d; const n = ph < 0.5 ? Math.floor(full.length * ph / 0.5) : Math.max(0, full.length - Math.floor(full.length * (ph - 0.5) / 0.35)); return (
+    <g>
+      <rect x={CX - 330} y={SY - 70} width={660} height={140} rx={20} fill="#0B0E14" stroke={C.line} strokeWidth={3} />
+      <text x={CX - 290} y={SY + 25} fontFamily={SANS} fontSize={70} fontWeight={800} fill={C.white}>{full.slice(0, n)}</text>
+      <rect x={CX - 290 + n * 44} y={SY - 40} width={6} height={80} fill={C.glow} opacity={Math.floor(k * 4) % 2 ? 1 : 0.2} />
+      <Lbl x={CX} y={SY + 130} t={ph < 0.5 ? 'TYPING…' : 'DELETED'} c={ph < 0.5 ? C.line : C.grey} />
+    </g>); },
+  trim: ({k}) => { const c = p(k, 0.2, 0.7, back); return (
+    <g>
+      <rect x={CX - 90} y={SY - 140} width={180} height={180} rx={14} fill="none" stroke={C.grey} strokeWidth={5} strokeDasharray="14 10" />
+      <path d={`M${CX - 70},${SY - 120} H${CX + 70 + (1 - c) * 60} V${SY + 20 + (1 - c) * 50} H${CX - 70 - (1 - c) * 40} Z`} fill={C.b4} opacity={0.9} />
+      {c > 0.1 && range(3).map((i) => <path key={i} d={`M${CX + 120 + i * 40},${SY - 60 + i * 30} l20,-20`} stroke={C.grey} strokeWidth={4} opacity={1 - c} />)}
+      <Lbl x={CX} y={SY + 120} t="TRIMMED TO FIT" c={C.grey} o={p(k, 0.5, 0.8)} />
+    </g>); },
+  tilt: ({k}) => { const a = lerp(0, 16, p(k, 0.1, 0.8, back)); const r = (a * Math.PI) / 180; const L = {x: CX - Math.cos(r) * 300, y: SY - 80 - Math.sin(r) * 300}, R = {x: CX + Math.cos(r) * 300, y: SY - 80 + Math.sin(r) * 300}; return (
+    <g>
+      <line x1={CX} y1={SY - 80} x2={CX} y2={SY + 60} stroke={C.white} strokeWidth={5} /><polygon points={`${CX - 70},${SY + 60} ${CX + 70},${SY + 60} ${CX},${SY + 10}`} fill="none" stroke={C.white} strokeWidth={4} />
+      <line x1={L.x} y1={L.y} x2={R.x} y2={R.y} stroke={C.white} strokeWidth={6} strokeLinecap="round" />
+      <Dot x={L.x} y={L.y - 50} r={36} fill c={C.b4} /><Lbl x={L.x} y={L.y - 110} t="YOU" c={C.glow} />
+      {range(5).map((i) => <Eye key={i} x={R.x - 80 + (i % 3) * 80} y={R.y - 40 - Math.floor(i / 3) * 44} s={1} c={C.line} />)}<Lbl x={R.x} y={R.y - 150} t="THEM" c={C.grey} />
+    </g>); },
+  volume: ({k, d}) => { const v = lerp(1, 0.15, p(k, 0.05, d - 0.1, inOut)); return (
+    <g>
+      <path d={`M${CX - 250},${SY - 40} h50 l60,-50 v180 l-60,-50 h-50 Z`} fill="none" stroke={C.white} strokeWidth={5} strokeLinejoin="round" />
+      {range(8).map((i) => <rect key={i} x={CX - 100 + i * 50} y={SY + 50 - (i + 1) * 22} width={36} height={(i + 1) * 22} rx={6} fill={i / 8 < v ? C.b4 : C.dim} />)}
+      <Lbl x={CX} y={SY + 140} t="YOUR OWN VOICE" c={C.grey} />
+    </g>); },
+  notifs: ({k, d}) => { const off = Math.floor(p(k, 0.1, d * 0.85, (x) => x) * 6); return (
+    <g>
+      {range(6).map((i) => { const x = CX - 300 + (i % 3) * 300, y = SY - 110 + Math.floor(i / 3) * 170, on = i >= off; return <g key={i} opacity={on ? 1 : 0.3}><path d={`M${x - 30},${y + 22} h60 l-8,-12 v-26 a22,22 0 0 0 -44,0 v26 Z M${x - 8},${y + 28} a8,8 0 0 0 16,0`} fill="none" stroke={on ? C.white : C.grey} strokeWidth={4} strokeLinejoin="round" />{on && <circle cx={x + 26} cy={y - 32} r={14} fill={C.b3} />}</g>; })}
+      <Lbl x={CX} y={SY + 160} t="NOTIFICATIONS OFF" c={C.glow} o={p(k, d * 0.6, d * 0.85)} />
+    </g>); },
+  arrows: ({k}) => { const a = antic(k, 0.15, 0.6, 0.15); return (
+    <g>
+      {range(6).map((i) => { const ang = [-150, -110, -60, 30, 120, 160][i]; return <g key={i} transform={`translate(${CX + Math.cos((ang * Math.PI) / 180) * 260} ${SY - 40 + Math.sin((ang * Math.PI) / 180) * 160}) rotate(${ang + 90})`} opacity={0.55}><path d="M0,-34 L0,34 M-14,-18 L0,-34 L14,-18" stroke={C.grey} strokeWidth={5} fill="none" strokeLinecap="round" /></g>; })}
+      <g transform={`translate(${CX} ${SY - 40}) scale(${0.6 + 0.4 * Math.max(0, a)})`}><path d="M0,90 L0,-90 M-34,-52 L0,-90 L34,-52" stroke={C.glow} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>
+      <Lbl x={CX} y={SY + 110} t="YOUR DIRECTION" c={C.glow} o={p(k, 0.5, 0.8)} />
+    </g>); },
+  roots: ({k, d}) => { const g = p(k, 0.05, d - 0.1, inOut); return (
+    <g>
+      <Dot x={CX} y={SY - 40} r={52} fill c={C.b4} glow />
+      <line x1={CX - 300} y1={SY + 40} x2={CX + 300} y2={SY + 40} stroke={C.white} strokeWidth={4} />
+      {range(7).map((i) => { const dx = (i - 3) * 60; return <path key={i} d={`M${CX + dx * 0.2},${SY + 40} C${CX + dx * 0.5},${SY + 100} ${CX + dx},${SY + 120} ${CX + dx * 1.4},${SY + 200}`} pathLength={1} strokeDasharray={`${g} 1`} fill="none" stroke={C.glow} strokeWidth={3} />; })}
+      <Lbl x={CX} y={SY + 260} t="ROOTED IN WHAT YOU VALUE" c={C.glow} o={p(k, d * 0.5, d * 0.8)} />
+    </g>); },
+  streak: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.85, (x) => x) * 7); return (
+    <g>
+      {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((dd, i) => { const x = CX - 345 + i * 115; const on = i < n; return <g key={i}><rect x={x - 48} y={SY - 60} width={96} height={120} rx={16} fill={on ? C.b3 : '#0B0E14'} stroke={on ? C.b3 : C.line} strokeWidth={3} /><Lbl x={x} y={SY - 20} t={dd} c={on ? C.white : C.grey} s={22} />{on && <path d={`M${x - 18},${SY + 20} l12,12 l24,-26`} fill="none" stroke={C.white} strokeWidth={6} strokeLinecap="round" />}</g>; })}
+      <Lbl x={CX} y={SY + 130} t={`PROOF  ${n}/7`} c={C.glow} />
+    </g>); },
+  unhook: ({k}) => { const c = p(k, 0.2, 0.5); return (
+    <g>
+      <line x1={CX - 330} y1={SY - 260} x2={CX + 330} y2={SY - 260} stroke={C.grey} strokeWidth={6} />
+      {range(5).map((i) => { const x0 = CX - 240 + i * 120, fall = c * (100 + i * 30); return <g key={i}><line x1={x0} y1={SY - 260} x2={x0} y2={SY - 260 + 60 + fall * 0.2} stroke={C.line} strokeWidth={3} opacity={0.6} /><line x1={lerp(x0, CX, 0.85)} y1={SY - 100 + fall} x2={CX + (i - 2) * 10} y2={SY - 60 + fall} stroke={C.line} strokeWidth={3} opacity={1 - c} /></g>; })}
+      <Dot x={CX} y={SY - lerp(60, 0, p(k, 0.4, 0.8, back))} r={50} fill c={C.b4} glow />
+      <Lbl x={CX} y={SY + 120} t="CUT LOOSE" c={C.glow} o={p(k, 0.5, 0.8)} />
+    </g>); },
 };
 
 /* where each demo's base sits (local y offset below its centre): placed on the floor line */
 const FLOOR: Record<string, number> = {crowd: 300, needed: 80, checkbox: 115, swing: 40, square: 62, grey: 200, chat: 110, ready: 230, capable: 140,
   strings: 60, opinions: 140, drain: 160, shrink: 280, snap: 30, audience: 130, alone: 62, land: 42, stamp: 115, values: 145, wind: 120,
-  stack: 232, refill: 160, permission: 85, unsquare: 72, compass: 235, steady: 345};
+  stack: 232, refill: 160, permission: 85, unsquare: 72, compass: 235, steady: 345,
+  likes: 170, eraser: 75, trim: 45, tilt: 62, volume: 52, notifs: 120, arrows: 55, roots: 40, streak: 64, unhook: 52};
 
 /* ===================================================================== board */
 const STARS = range(220).map((i) => { const x = hash(i * 1.7) * W, y = hash(i * 3.3) * H; const edge = Math.abs(x - CX) / CX; return {x: edge < 0.55 ? (x < CX ? x * 0.3 : W - (W - x) * 0.3) : x, y, r: 0.7 + hash(i * 7.1) * 2, ph: hash(i) * 6.28, sp: hash(i * 2.2) > 0.9}; });
@@ -257,8 +322,11 @@ export const Approval3: React.FC<{audio?: string}> = ({audio}) => {
   const SPACE = 1100, GL = 0.8, FY = 1500, Z = 1.2;
   const smooth = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
   const lineOf = (tt: number) => { let q = 0; while (q < lines.length - 1 && lines[q + 1].s <= tt) q++; return q; };
-  const gl = li > 0 ? smooth(clamp((t - L.s + 0.05) / GL)) : 1;
-  const camX = lerp((li - 1) * SPACE, li * SPACE, gl) + 18 * Math.sin(t * 0.5);
+  const act = (q: number) => (q <= 5 ? 0 : q <= 7 ? 1 : 2);
+  const ai = act(li);
+  const actStart = lines[lines.findIndex((_, q) => act(q) === ai)].s;
+  const gl = ai > 0 ? smooth(clamp((t - actStart + 0.05) / GL)) : 1;
+  const camX = lerp((ai - 1) * SPACE, ai * SPACE, gl);
   // headline: two parts; *word* in italic serif
   const hk = antic(t, L.s - 0.08, 0.38, 0.05);
   const hout = clamp((t - (L.e - 0.1)) / 0.12);
@@ -301,15 +369,15 @@ export const Approval3: React.FC<{audio?: string}> = ({audio}) => {
           if (j < 0 || j >= demos.length) return null;
           const dj = demos[j], Dj = D[dj.id];
           if (!Dj) return null;
-          const lj = lineOf(dj.s + 0.001);
+          const lj = act(lineOf(dj.s + 0.001));
           const sx = (lj * SPACE - camX) * Z;
           const kj = clamp(t - dj.s, 0, dj.d);
           // within a line: previous demo fades/settles out, new one pops in with a small overshoot
           let o = 1, sc = 1;
-          if (j === di - 1) { if (lj === li) { const x = clamp((t - dm.s) / 0.22); o = 1 - x; sc = 1 - 0.06 * x; } else if (Math.abs(sx) > W * 1.2) return null; }
-          if (j === di && lj === lineOf(demos[Math.max(0, di - 1)].s + 0.001) && di > 0) { const e = antic(t, dm.s, 0.4, 0.05); o = clamp(e * 2.2); sc = 0.9 + 0.1 * e; }
+          if (j === di - 1) { if (lj === ai) { const x = clamp((t - dm.s) / 0.22); o = 1 - x; sc = 1 - 0.06 * x; } else if (Math.abs(sx) > W * 1.2) return null; }
+          if (j === di && lj === act(lineOf(demos[Math.max(0, di - 1)].s + 0.001)) && di > 0) { const e = antic(t, dm.s, 0.4, 0.05); o = clamp(e * 2.2); sc = 0.9 + 0.1 * e; }
           const fo = FLOOR[dj.id] ?? 120;
-          const bob = Math.sin(t * 1.6 + j) * 5;
+          const bob = Math.sin(t * 1.4 + j) * 3;
           return (
             <g key={j} opacity={o} transform={`translate(${CX + sx} ${FY - fo * Z * sc + bob}) scale(${Z * sc}) translate(${-CX} ${-SY})`}>
               <polygon points={`${CX - 90},${-SY - 400} ${CX + 90},${-SY - 400} ${CX + 460},${SY + fo} ${CX - 460},${SY + fo}`} fill="url(#a3Spot)" />

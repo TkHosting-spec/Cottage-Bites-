@@ -8,6 +8,7 @@
 "pill": "SELF-TRUST: LOW",
 "demos": [
 "crowd",
+"likes",
 "needed"
 ]
 },
@@ -18,6 +19,7 @@
 "pill": "SELF-TRUST: LOW",
 "demos": [
 "checkbox",
+"eraser",
 "swing"
 ]
 },
@@ -28,6 +30,7 @@
 "pill": "SELF-TRUST: LOW",
 "demos": [
 "square",
+"trim",
 "grey"
 ]
 },
@@ -49,6 +52,7 @@
 "pill": "SELF-TRUST: LOW",
 "demos": [
 "strings",
+"tilt",
 "opinions"
 ]
 },
@@ -59,6 +63,7 @@
 "pill": "SELF-TRUST: LOW",
 "demos": [
 "drain",
+"volume",
 "shrink"
 ]
 },
@@ -78,6 +83,7 @@
 "pill": "SELF-TRUST: ?",
 "demos": [
 "audience",
+"notifs",
 "alone"
 ]
 },
@@ -88,6 +94,7 @@
 "pill": "SELF-TRUST: RISING",
 "demos": [
 "land",
+"arrows",
 "stamp"
 ]
 },
@@ -98,6 +105,7 @@
 "pill": "SELF-TRUST: RISING",
 "demos": [
 "values",
+"roots",
 "wind"
 ]
 },
@@ -108,6 +116,7 @@
 "pill": "SELF-TRUST: HIGH",
 "demos": [
 "stack",
+"streak",
 "refill"
 ]
 },
@@ -118,6 +127,7 @@
 "pill": "SELF-TRUST: HIGH",
 "demos": [
 "permission",
+"unhook",
 "unsquare"
 ]
 },
@@ -135,12 +145,17 @@
 "demos": [
 {
 "s": 0.0,
-"d": 1.519,
+"d": 1.013,
 "id": "crowd"
 },
 {
-"s": 1.519,
-"d": 1.519,
+"s": 1.013,
+"d": 1.013,
+"id": "likes"
+},
+{
+"s": 2.026,
+"d": 1.013,
 "id": "needed"
 },
 {
@@ -151,16 +166,21 @@
 {
 "s": 4.3,
 "d": 1.261,
-"id": "swing"
+"id": "eraser"
 },
 {
 "s": 5.561,
-"d": 1.367,
+"d": 0.911,
 "id": "square"
 },
 {
-"s": 6.928,
-"d": 1.367,
+"s": 6.472,
+"d": 0.911,
+"id": "trim"
+},
+{
+"s": 7.383,
+"d": 0.911,
 "id": "grey"
 },
 {
@@ -180,12 +200,12 @@
 },
 {
 "s": 13.511,
-"d": 1.12,
+"d": 1.121,
 "id": "strings"
 },
 {
-"s": 14.632,
-"d": 1.12,
+"s": 14.631,
+"d": 1.121,
 "id": "opinions"
 },
 {
@@ -205,12 +225,17 @@
 },
 {
 "s": 18.199,
-"d": 1.603,
+"d": 1.069,
 "id": "audience"
 },
 {
-"s": 19.802,
-"d": 1.603,
+"s": 19.268,
+"d": 1.069,
+"id": "notifs"
+},
+{
+"s": 20.336,
+"d": 1.069,
 "id": "alone"
 },
 {
@@ -221,7 +246,7 @@
 {
 "s": 22.285,
 "d": 0.88,
-"id": "stamp"
+"id": "arrows"
 },
 {
 "s": 23.165,
@@ -235,32 +260,42 @@
 },
 {
 "s": 25.385,
-"d": 1.516,
+"d": 1.01,
 "id": "stack"
 },
 {
-"s": 26.901,
-"d": 1.516,
+"s": 26.395,
+"d": 1.01,
+"id": "streak"
+},
+{
+"s": 27.406,
+"d": 1.01,
 "id": "refill"
 },
 {
 "s": 28.416,
-"d": 1.709,
+"d": 1.14,
 "id": "permission"
 },
 {
-"s": 30.125,
-"d": 1.709,
+"s": 29.556,
+"d": 1.14,
+"id": "unhook"
+},
+{
+"s": 30.695,
+"d": 1.14,
 "id": "unsquare"
 },
 {
 "s": 31.835,
-"d": 1.999,
+"d": 1.799,
 "id": "compass"
 },
 {
-"s": 33.834,
-"d": 1.598,
+"s": 33.633,
+"d": 1.799,
 "id": "steady"
 }
 ],
