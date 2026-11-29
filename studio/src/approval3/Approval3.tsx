@@ -138,9 +138,9 @@ const D: Record<string, React.FC<DP>> = {
   drain: ({k, d}) => <g><Dot x={CX} y={SY - 90} r={lerp(70, 30, p(k, 0, d))} fill c={C.b4} o={lerp(1, 0.4, p(k, 0, d))} glow /><Meter v={lerp(1, 0.12, p(k, 0.05, d - 0.1, inOut))} label="SELF-TRUST" y={SY + 130} /></g>,
   shrink: ({k}) => (
     <g>
-      {range(8).map((i) => { const a = (i / 8) * Math.PI * 2; return <g key={i}><line x1={CX + Math.cos(a) * 320} y1={SY + Math.sin(a) * 320} x2={CX + Math.cos(a) * 60} y2={SY + Math.sin(a) * 60} stroke={C.line} strokeWidth={3} opacity={0.6} /><circle cx={CX + Math.cos(a) * 320} cy={SY + Math.sin(a) * 320} r={22} fill={C.line} /></g>; })}
+      {range(8).map((i) => { const a = (i / 8) * Math.PI * 2; return <g key={i}><line x1={CX + Math.cos(a) * 250} y1={SY + Math.sin(a) * 250} x2={CX + Math.cos(a) * 60} y2={SY + Math.sin(a) * 60} stroke={C.line} strokeWidth={3} opacity={0.6} /><circle cx={CX + Math.cos(a) * 250} cy={SY + Math.sin(a) * 250} r={22} fill={C.line} /></g>; })}
       <Dot x={CX} y={SY} r={lerp(48, 18, p(k, 0, 0.8))} fill c={C.grey} />
-      <Lbl x={CX} y={SY + 410} t="CONTROLLED FROM OUTSIDE" c={C.grey} />
+      <Lbl x={CX} y={SY + 330} t="CONTROLLED FROM OUTSIDE" c={C.grey} />
     </g>
   ),
   // interrupt
@@ -234,6 +234,11 @@ const D: Record<string, React.FC<DP>> = {
   ),
 };
 
+/* where each demo's base sits (local y offset below its centre): placed on the floor line */
+const FLOOR: Record<string, number> = {crowd: 300, needed: 80, checkbox: 115, swing: 40, square: 62, grey: 200, chat: 110, ready: 230, capable: 140,
+  strings: 60, opinions: 140, drain: 160, shrink: 280, snap: 30, audience: 130, alone: 62, land: 42, stamp: 115, values: 145, wind: 120,
+  stack: 232, refill: 160, permission: 85, unsquare: 72, compass: 235, steady: 345};
+
 /* ===================================================================== board */
 const STARS = range(220).map((i) => { const x = hash(i * 1.7) * W, y = hash(i * 3.3) * H; const edge = Math.abs(x - CX) / CX; return {x: edge < 0.55 ? (x < CX ? x * 0.3 : W - (W - x) * 0.3) : x, y, r: 0.7 + hash(i * 7.1) * 2, ph: hash(i) * 6.28, sp: hash(i * 2.2) > 0.9}; });
 
@@ -247,16 +252,13 @@ export const Approval3: React.FC<{audio?: string}> = ({audio}) => {
   let li = 0; while (li < lines.length - 1 && lines[li + 1].s <= t) li++;
   let di = 0; while (di < demos.length - 1 && demos[di + 1].s <= t) di++;
   const L = lines[li], dm = demos[di];
-  // camera travels sideways between demo stages (like the Quieter / Autopilot shorts): each demo lives at its
-  // own spot along the world X axis; the camera glides to the next one (content slides off to the left),
-  // pulling back slightly mid-flight, then drifts gently while the demo plays.
-  const SPACE = 1150, GL = 0.6;
+  // calm house movement: the camera only travels when the LINE changes (a short, gentle glide to the next
+  // stage); demos within a line swap in place. Everything rests on the floor line; a barely-there float.
+  const SPACE = 1100, GL = 0.8, FY = 1500, Z = 1.2;
   const smooth = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
-  const g = di > 0 ? smooth(clamp((t - dm.s + 0.05) / GL)) : 1;
-  const drift = 50 * clamp((t - dm.s) / Math.max(0.1, dm.d));
-  const camX = lerp((di - 1) * SPACE + 50, di * SPACE, g) + drift * g;
-  const camY = -Math.sin(Math.PI * g) * 30 * (di > 0 ? 1 : 0);
-  const zoom = 1.2 * (1 - 0.08 * Math.sin(Math.PI * g) * (di > 0 ? 1 : 0));
+  const lineOf = (tt: number) => { let q = 0; while (q < lines.length - 1 && lines[q + 1].s <= tt) q++; return q; };
+  const gl = li > 0 ? smooth(clamp((t - L.s + 0.05) / GL)) : 1;
+  const camX = lerp((li - 1) * SPACE, li * SPACE, gl) + 18 * Math.sin(t * 0.5);
   // headline: two parts; *word* in italic serif
   const hk = antic(t, L.s - 0.08, 0.38, 0.05);
   const hout = clamp((t - (L.e - 0.1)) / 0.12);
@@ -279,7 +281,7 @@ export const Approval3: React.FC<{audio?: string}> = ({audio}) => {
         </defs>
         <rect width={W} height={H} fill={C.bg} />
         <rect width={W} height={H} fill="url(#a3Neb)" />
-        <line x1={-50} y1={SY + 420 + camY} x2={W + 50} y2={SY + 420 + camY} stroke="#fff" strokeOpacity={0.28} strokeWidth={2} strokeDasharray="12 12" strokeDashoffset={camX * zoom} />
+        <line x1={-50} y1={FY} x2={W + 50} y2={FY} stroke="#fff" strokeOpacity={0.45} strokeWidth={2.5} strokeDasharray="12 12" strokeDashoffset={camX * Z} />
         {range(3).map((q) => { const T0 = 6 + q * 11, a = clamp((t - T0) / 0.9); if (a <= 0 || a >= 1) return null; const x0 = 120 + q * 280, y0 = 200 + q * 170; return <line key={`sh${q}`} x1={x0 + a * 520 - 130} y1={y0 + a * 260 - 65} x2={x0 + a * 520} y2={y0 + a * 260} stroke="#D9E3F2" strokeWidth={2.5} strokeLinecap="round" opacity={Math.sin(a * Math.PI) * 0.85} />; })}
         {STARS.map((s0, i) => { const s = {...s0, x: ((s0.x - camX * (0.08 + (i % 3) * 0.06)) % W + W) % W}; const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * (0.9 + (i % 5) * 0.3) + s.ph)); return s.sp ? <path key={i} d={`M${s.x},${s.y - s.r * 5} L${s.x + s.r},${s.y} L${s.x},${s.y + s.r * 5} L${s.x - s.r},${s.y} Z M${s.x - s.r * 5},${s.y} L${s.x},${s.y + s.r} L${s.x + s.r * 5},${s.y} L${s.x},${s.y - s.r} Z`} fill={i % 3 ? '#D9E3F2' : C.glow} opacity={tw * 0.9} /> : <circle key={i} cx={s.x} cy={s.y} r={s.r * 0.8} fill={i % 7 ? '#D9E3F2' : C.glow} opacity={tw * 0.55} />; })}
 
@@ -295,15 +297,23 @@ export const Approval3: React.FC<{audio?: string}> = ({audio}) => {
           <text x={0} y={10} fontFamily={SANS} fontSize={26} fontWeight={800} fill={pillLow ? '#0B0E14' : '#fff'} textAnchor="middle" letterSpacing={4}>{L.pill}</text>
         </g>
         {/* demo */}
-        {[di - 1, di, di + 1].map((j) => {
+        {[di - 1, di].map((j) => {
           if (j < 0 || j >= demos.length) return null;
           const dj = demos[j], Dj = D[dj.id];
-          const sx = (j * SPACE - camX) * zoom;
-          if (!Dj || Math.abs(sx) > W * 1.3) return null;
+          if (!Dj) return null;
+          const lj = lineOf(dj.s + 0.001);
+          const sx = (lj * SPACE - camX) * Z;
           const kj = clamp(t - dj.s, 0, dj.d);
+          // within a line: previous demo fades/settles out, new one pops in with a small overshoot
+          let o = 1, sc = 1;
+          if (j === di - 1) { if (lj === li) { const x = clamp((t - dm.s) / 0.22); o = 1 - x; sc = 1 - 0.06 * x; } else if (Math.abs(sx) > W * 1.2) return null; }
+          if (j === di && lj === lineOf(demos[Math.max(0, di - 1)].s + 0.001) && di > 0) { const e = antic(t, dm.s, 0.4, 0.05); o = clamp(e * 2.2); sc = 0.9 + 0.1 * e; }
+          const fo = FLOOR[dj.id] ?? 120;
+          const bob = Math.sin(t * 1.6 + j) * 5;
           return (
-            <g key={j} transform={`translate(${CX + sx} ${SY + camY}) scale(${zoom}) translate(${-CX} ${-SY})`}>
-              <polygon points={`${CX - 100},${-SY - 300} ${CX + 100},${-SY - 300} ${CX + 520},${SY + 350} ${CX - 520},${SY + 350}`} fill="url(#a3Spot)" />
+            <g key={j} opacity={o} transform={`translate(${CX + sx} ${FY - fo * Z * sc + bob}) scale(${Z * sc}) translate(${-CX} ${-SY})`}>
+              <polygon points={`${CX - 90},${-SY - 400} ${CX + 90},${-SY - 400} ${CX + 460},${SY + fo} ${CX - 460},${SY + fo}`} fill="url(#a3Spot)" />
+              <ellipse cx={CX} cy={SY + fo} rx={300} ry={14} fill="#fff" opacity={0.06} />
               <g filter="url(#g2)"><Dj k={kj} d={dj.d} /></g>
             </g>
           );
