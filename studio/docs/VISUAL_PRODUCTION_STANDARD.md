@@ -27,6 +27,7 @@ The client rejected slow, static, predictable edits. These rules override anythi
 - **Stars (brand signature):** always present and clearly visible in every video, as a parallax starfield plus a few twinkling four-point hero sparkles that flare on key moments. Distribute them strategically, weighted to the edges and corners so they frame the content. Never overcrowd or cover the subject.
 - **Music:** the Quiet2 house sound (see above), ducked under the voice.
 - **Reference implementation:** `studio/src/quiet2/Quiet2.tsx` (portrait) and `studio/src/richer/Doc.tsx` v3 (16:9 long-form: stages along X, continuous camera, Quiet2 starfield, glow pass), `studio/src/richer/Scenes.tsx` (Quote, BigNumber, Vortex, Tunnel, Flip, Title), `studio/tools/richer_timeline.py` (phrase-synced cutting) and `studio/tools/soundtrack_richer.py`.
+- **Retention board (client reference, Approval Trap v3):** a fixed board with a bold caps headline plus ONE italic serif accent word, a status pill under it, and a NEW visual demo every 1.5–2 s. Every element follows the motion rules: ease everything (start fast, finish slow), anticipate (pull back first), overshoot, then settle. Tiny caps labels annotate the action. Reference: `studio/src/approval3/`.
 - **Review flow:** for long renders, deliver a 1080p60 review cut first, then render the full-spec master once it's approved.
 
 ## A. Reference study

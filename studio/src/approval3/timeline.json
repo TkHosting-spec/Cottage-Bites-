@@ -1,0 +1,267 @@
+{
+"duration": 35.832,
+"lines": [
+{
+"s": 0,
+"e": 3.039,
+"head": "WHY DO YOU NEED|EVERYONE TO *approve?*",
+"pill": "SELF-TRUST: LOW",
+"demos": [
+"crowd",
+"needed"
+]
+},
+{
+"s": 3.039,
+"e": 5.561,
+"head": "YOU *question*|YOUR DECISIONS.",
+"pill": "SELF-TRUST: LOW",
+"demos": [
+"checkbox",
+"swing"
+]
+},
+{
+"s": 5.561,
+"e": 8.294,
+"head": "YOU CHANGE YOURSELF|TO *fit in.*",
+"pill": "SELF-TRUST: LOW",
+"demos": [
+"square",
+"grey"
+]
+},
+{
+"s": 8.294,
+"e": 13.511,
+"head": "YOU WAIT FOR|*reassurance.*",
+"pill": "SELF-TRUST: LOW",
+"demos": [
+"chat",
+"ready",
+"capable"
+]
+},
+{
+"s": 13.511,
+"e": 15.752,
+"head": "THE MORE YOU|SEEK *approval\u2026*",
+"pill": "SELF-TRUST: LOW",
+"demos": [
+"strings",
+"opinions"
+]
+},
+{
+"s": 15.752,
+"e": 17.919,
+"head": "THE LESS YOU|*trust yourself.*",
+"pill": "SELF-TRUST: LOW",
+"demos": [
+"drain",
+"shrink"
+]
+},
+{
+"s": 17.919,
+"e": 18.199,
+"head": " ",
+"pill": "SELF-TRUST: ?",
+"demos": [
+"snap"
+]
+},
+{
+"s": 18.199,
+"e": 21.405,
+"head": "NOT EVERY DECISION|NEEDS AN *audience.*",
+"pill": "SELF-TRUST: ?",
+"demos": [
+"audience",
+"alone"
+]
+},
+{
+"s": 21.405,
+"e": 23.165,
+"head": "MAKE YOUR OWN|*decisions.*",
+"pill": "SELF-TRUST: RISING",
+"demos": [
+"land",
+"stamp"
+]
+},
+{
+"s": 23.165,
+"e": 25.385,
+"head": "STAND BY|YOUR *values.*",
+"pill": "SELF-TRUST: RISING",
+"demos": [
+"values",
+"wind"
+]
+},
+{
+"s": 25.385,
+"e": 28.416,
+"head": "LET YOUR ACTIONS|BUILD *self-trust.*",
+"pill": "SELF-TRUST: HIGH",
+"demos": [
+"stack",
+"refill"
+]
+},
+{
+"s": 28.416,
+"e": 31.835,
+"head": "STOP SEEKING *permission*|TO BE YOURSELF.",
+"pill": "SELF-TRUST: HIGH",
+"demos": [
+"permission",
+"unsquare"
+]
+},
+{
+"s": 31.835,
+"e": 35.832,
+"head": "START TRUSTING|YOUR OWN *judgement.*",
+"pill": "SELF-TRUST: HIGH",
+"demos": [
+"compass",
+"steady"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 1.519,
+"id": "crowd"
+},
+{
+"s": 1.519,
+"d": 1.519,
+"id": "needed"
+},
+{
+"s": 3.039,
+"d": 1.261,
+"id": "checkbox"
+},
+{
+"s": 4.3,
+"d": 1.261,
+"id": "swing"
+},
+{
+"s": 5.561,
+"d": 1.367,
+"id": "square"
+},
+{
+"s": 6.928,
+"d": 1.367,
+"id": "grey"
+},
+{
+"s": 8.294,
+"d": 1.739,
+"id": "chat"
+},
+{
+"s": 10.033,
+"d": 1.739,
+"id": "ready"
+},
+{
+"s": 11.772,
+"d": 1.739,
+"id": "capable"
+},
+{
+"s": 13.511,
+"d": 1.12,
+"id": "strings"
+},
+{
+"s": 14.632,
+"d": 1.12,
+"id": "opinions"
+},
+{
+"s": 15.752,
+"d": 1.083,
+"id": "drain"
+},
+{
+"s": 16.835,
+"d": 1.083,
+"id": "shrink"
+},
+{
+"s": 17.919,
+"d": 0.28,
+"id": "snap"
+},
+{
+"s": 18.199,
+"d": 1.603,
+"id": "audience"
+},
+{
+"s": 19.802,
+"d": 1.603,
+"id": "alone"
+},
+{
+"s": 21.405,
+"d": 0.88,
+"id": "land"
+},
+{
+"s": 22.285,
+"d": 0.88,
+"id": "stamp"
+},
+{
+"s": 23.165,
+"d": 1.11,
+"id": "values"
+},
+{
+"s": 24.275,
+"d": 1.11,
+"id": "wind"
+},
+{
+"s": 25.385,
+"d": 1.516,
+"id": "stack"
+},
+{
+"s": 26.901,
+"d": 1.516,
+"id": "refill"
+},
+{
+"s": 28.416,
+"d": 1.709,
+"id": "permission"
+},
+{
+"s": 30.125,
+"d": 1.709,
+"id": "unsquare"
+},
+{
+"s": 31.835,
+"d": 1.999,
+"id": "compass"
+},
+{
+"s": 33.834,
+"d": 1.999,
+"id": "steady"
+}
+]
+}
