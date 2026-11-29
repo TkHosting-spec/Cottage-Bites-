@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import TL from './timeline.json';
 
 /**
@@ -14,10 +14,12 @@ import TL from './timeline.json';
  */
 const TLD = TL as any;
 export const AP3_SECONDS: number = TLD.duration;
+const BRAND: number = TLD.brand ?? TLD.duration;
 const W = 1080, H = 1920, CX = 540, SY = 1150; // demo stage centre
-const SANS = '"Plus Jakarta Sans", "Outfit", Helvetica, Arial, sans-serif';
+const SANS = '"Outfit", "Plus Jakarta Sans", Helvetica, Arial, sans-serif';
 const SERIF = '"BodoniIt", "Prata", Georgia, serif';
-const C = {bg: '#020817', navy: '#091C53', deep: '#03274A', b2: '#064B8C', b3: '#086FCF', b4: '#3D92E0', glow: '#8CC4FF', card: '#CEE6FD', line: '#84C1FA', grey: '#5C6B8A', dim: '#24355C', white: '#FFFFFF'};
+// house palette of the Wealth Is Quieter / Autopilot shorts: obsidian, white glow line-art, silver, Electric Blue
+const C = {bg: '#090B10', navy: '#0B0E14', deep: '#171D29', b2: '#1F4FB8', b3: '#397DFF', b4: '#397DFF', glow: '#8DB5FF', card: '#E9EEF6', line: '#C9D1DE', grey: '#4A5670', dim: '#2A3448', white: '#FFFFFF'};
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = Easing.bezier(0.16, 1, 0.3, 1); // start fast, finish slow
@@ -122,8 +124,8 @@ const D: Record<string, React.FC<DP>> = {
   // L5
   strings: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.8, (x) => x) * 6); const lift = n * 12; return (
     <g>
-      {range(n).map((i) => <line key={i} x1={CX - 250 + i * 100} y1={SY - 380} x2={CX + (i - 2.5) * 14} y2={SY - lift - 50} stroke={C.line} strokeWidth={3} opacity={0.8} />)}
-      <line x1={CX - 330} y1={SY - 380} x2={CX + 330} y2={SY - 380} stroke={C.grey} strokeWidth={6} />
+      {range(n).map((i) => <line key={i} x1={CX - 250 + i * 100} y1={SY - 300} x2={CX + (i - 2.5) * 14} y2={SY - lift - 50} stroke={C.line} strokeWidth={3} opacity={0.8} />)}
+      <line x1={CX - 330} y1={SY - 300} x2={CX + 330} y2={SY - 300} stroke={C.grey} strokeWidth={6} />
       <Dot x={CX} y={SY - lift} r={50} fill c={C.b4} glow />
       <Lbl x={CX} y={SY + 140} t={`STRINGS ATTACHED  ${n}`} />
     </g>); },
@@ -233,7 +235,7 @@ const D: Record<string, React.FC<DP>> = {
 };
 
 /* ===================================================================== board */
-const STARS = range(110).map((i) => { const x = hash(i * 1.7) * W, y = hash(i * 3.3) * H; const edge = Math.abs(x - CX) / CX; return {x: edge < 0.55 ? (x < CX ? x * 0.3 : W - (W - x) * 0.3) : x, y, r: 0.7 + hash(i * 7.1) * 2, ph: hash(i) * 6.28, sp: hash(i * 2.2) > 0.9}; });
+const STARS = range(220).map((i) => { const x = hash(i * 1.7) * W, y = hash(i * 3.3) * H; const edge = Math.abs(x - CX) / CX; return {x: edge < 0.55 ? (x < CX ? x * 0.3 : W - (W - x) * 0.3) : x, y, r: 0.7 + hash(i * 7.1) * 2, ph: hash(i) * 6.28, sp: hash(i * 2.2) > 0.9}; });
 
 export const Approval3: React.FC<{audio?: string}> = ({audio}) => {
   const f = useCurrentFrame();
@@ -258,39 +260,53 @@ export const Approval3: React.FC<{audio?: string}> = ({audio}) => {
   const parts = L.head.split('|');
   const fs = Math.min(92, 960 / (Math.max(...parts.map((x) => x.replace(/\*/g, '').length)) * 0.66));
   const pillLow = L.pill.includes('LOW');
+  const brand = p(t, BRAND - 0.3, BRAND + 0.5, inOut);
   return (
     <AbsoluteFill style={{background: C.bg}}>
       <style>{`@font-face{font-family:"BodoniIt";font-style:italic;src:url(${staticFile('fonts-editorial/bodoni-moda-latin-500-italic.woff2')}) format("woff2");}`}</style>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
         <defs>
           <radialGradient id="a3Halo"><stop offset={0} stopColor={C.b3} stopOpacity={0.5} /><stop offset={1} stopColor={C.b3} stopOpacity={0} /></radialGradient>
-          <radialGradient id="a3Neb" cx="50%" cy="58%" r="60%"><stop offset={0} stopColor={C.navy} stopOpacity={0.85} /><stop offset={1} stopColor={C.bg} stopOpacity={0} /></radialGradient>
+          <radialGradient id="a3Neb" cx="50%" cy="45%" r="70%"><stop offset={0} stopColor="#171D29" stopOpacity={0.95} /><stop offset={1} stopColor={C.bg} stopOpacity={0} /></radialGradient>
+          <linearGradient id="a3Spot" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#fff" stopOpacity={0.1} /><stop offset={1} stopColor="#fff" stopOpacity={0.012} /></linearGradient>
+          <filter id="g2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={6} result="b" /><feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.7 0" result="g" /><feMerge><feMergeNode in="g" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          <filter id="g2S" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation={9} result="b" /><feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.55 0" result="g" /><feMerge><feMergeNode in="g" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          <radialGradient id="a3Vig" cx="50%" cy="50%" r="75%"><stop offset={0.55} stopColor="#000" stopOpacity={0} /><stop offset={1} stopColor="#000" stopOpacity={0.7} /></radialGradient>
           <linearGradient id="a3Cone" x1={0} y1={0} x2={0} y2={1}><stop offset={0} stopColor="#fff" stopOpacity={0.22} /><stop offset={1} stopColor="#fff" stopOpacity={0.02} /></linearGradient>
         </defs>
         <rect width={W} height={H} fill={C.bg} />
         <rect width={W} height={H} fill="url(#a3Neb)" />
-        {STARS.map((s, i) => { const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * (0.9 + (i % 5) * 0.3) + s.ph)); return s.sp ? <path key={i} d={`M${s.x},${s.y - s.r * 5} L${s.x + s.r},${s.y} L${s.x},${s.y + s.r * 5} L${s.x - s.r},${s.y} Z M${s.x - s.r * 5},${s.y} L${s.x},${s.y + s.r} L${s.x + s.r * 5},${s.y} L${s.x},${s.y - s.r} Z`} fill={C.glow} opacity={tw * 0.9} /> : <circle key={i} cx={s.x} cy={s.y} r={s.r} fill={i % 4 ? C.white : C.glow} opacity={tw * 0.5} />; })}
+        <polygon points={`${CX - 120},-200 ${CX + 120},-200 ${CX + 620},${SY + 420} ${CX - 620},${SY + 420}`} fill="url(#a3Spot)" />
+        <line x1={-50} y1={SY + 420} x2={W + 50} y2={SY + 420} stroke="#fff" strokeOpacity={0.28} strokeWidth={2} strokeDasharray="12 12" />
+        {range(3).map((q) => { const T0 = 6 + q * 11, a = clamp((t - T0) / 0.9); if (a <= 0 || a >= 1) return null; const x0 = 120 + q * 280, y0 = 200 + q * 170; return <line key={`sh${q}`} x1={x0 + a * 520 - 130} y1={y0 + a * 260 - 65} x2={x0 + a * 520} y2={y0 + a * 260} stroke="#D9E3F2" strokeWidth={2.5} strokeLinecap="round" opacity={Math.sin(a * Math.PI) * 0.85} />; })}
+        {STARS.map((s, i) => { const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * (0.9 + (i % 5) * 0.3) + s.ph)); return s.sp ? <path key={i} d={`M${s.x},${s.y - s.r * 5} L${s.x + s.r},${s.y} L${s.x},${s.y + s.r * 5} L${s.x - s.r},${s.y} Z M${s.x - s.r * 5},${s.y} L${s.x},${s.y + s.r} L${s.x + s.r * 5},${s.y} L${s.x},${s.y - s.r} Z`} fill={i % 3 ? '#D9E3F2' : C.glow} opacity={tw * 0.9} /> : <circle key={i} cx={s.x} cy={s.y} r={s.r * 0.8} fill={i % 7 ? '#D9E3F2' : C.glow} opacity={tw * 0.55} />; })}
 
-        {/* headline */}
+        {/* headline (house style: white line, light-blue line, soft glow) */}
         <g opacity={clamp(hk * 2) * (1 - hout)} transform={`translate(0 ${(1 - clamp(hk)) * 24})`}>
-          {parts.map((ln, j) => {
-            const segs = ln.split('*');
-            return (
-              <text key={j} x={CX} y={430 + j * fs * 1.12} fontFamily={SANS} fontSize={fs} fontWeight={800} fill={C.white} textAnchor="middle" letterSpacing={0.5}>
-                {segs.map((sg, si) => si % 2 ? <tspan key={si} fontFamily={SERIF} fontStyle="italic" fontWeight={500} fill={C.glow} fontSize={fs * 1.08}>{sg}</tspan> : <tspan key={si}>{sg}</tspan>)}
-              </text>
-            );
-          })}
+          {parts.map((ln, j) => (
+            <text key={j} x={CX} y={430 + j * fs * 1.12} fontFamily={SANS} fontSize={fs} fontWeight={800} fill={j === 1 ? C.glow : C.white} textAnchor="middle" letterSpacing={1} filter="url(#g2S)">{ln.replace(/\*([^*]+)\*/g, (_m: string, w: string) => w.toUpperCase())}</text>
+          ))}
         </g>
         {/* status pill */}
         <g transform={`translate(${CX} ${430 + parts.length * fs * 1.12 + 40})`}>
-          <rect x={-200} y={-34} width={400} height={68} rx={34} fill={pillLow ? 'none' : C.card} stroke={pillLow ? C.line : C.card} strokeWidth={3} />
-          <text x={0} y={11} fontFamily={SANS} fontSize={28} fontWeight={800} fill={pillLow ? C.line : C.navy} textAnchor="middle" letterSpacing={4}>{L.pill}</text>
+          <rect x={-200} y={-30} width={400} height={60} rx={30} fill={pillLow ? '#E9EEF6' : C.b3} />
+          <text x={0} y={10} fontFamily={SANS} fontSize={26} fontWeight={800} fill={pillLow ? '#0B0E14' : '#fff'} textAnchor="middle" letterSpacing={4}>{L.pill}</text>
         </g>
         {/* demo */}
-        {Demo && <g opacity={op} transform={`translate(${CX} ${SY}) scale(${sc}) translate(${-CX} ${-SY})`}><Demo k={k} d={dm.d} /></g>}
-        <rect width={W} height={H} fill="#000" opacity={1 - clamp(t / 0.25) * clamp((AP3_SECONDS - t) / 0.6)} />
+        {Demo && <g opacity={op} filter="url(#g2)" transform={`translate(${CX} ${SY}) scale(${sc}) translate(${-CX} ${-SY})`}><Demo k={k} d={dm.d} /></g>}
+        <rect width={W} height={H} fill="url(#a3Vig)" />
+        {brand > 0 && <rect width={W} height={H} fill={C.bg} opacity={brand} />}
+        <g opacity={0.55 * (1 - brand)}><text x={128} y={168} fontFamily={SANS} fontSize={26} fontWeight={700} fill="#D9E3F2">Tk♛</text><text x={128} y={194} fontFamily={SANS} fontSize={13} fontWeight={600} fill="#8A96AD" letterSpacing={4}>MILLIONAIRE HABITS OS</text></g>
+        <rect width={W} height={H} fill="#000" opacity={1 - clamp(t / 0.25)} />
       </svg>
+      <Img src={staticFile('quiet2/crown.png')} style={{position: 'absolute', left: 52, top: 128, width: 66, height: 66, objectFit: 'contain', opacity: 0.55 * (1 - brand)}} />
+      {brand > 0 && (
+        <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity: p(t, BRAND + 0.2, BRAND + 1.0)}}>
+          <Img src={staticFile('quiet2/crown.png')} style={{width: 300, height: 300, objectFit: 'contain', transform: `scale(${0.92 + 0.08 * p(t, BRAND + 0.2, BRAND + 2)})`, filter: 'drop-shadow(0 0 40px rgba(57,125,255,.55))'}} />
+          <div style={{fontFamily: SANS, color: '#D9E3F2', fontSize: 64, fontWeight: 800, marginTop: 24}}>Tk♛</div>
+          <div style={{fontFamily: SANS, color: '#8A96AD', fontSize: 26, fontWeight: 700, letterSpacing: 10, marginTop: 12}}>MILLIONAIRE HABITS OS</div>
+        </AbsoluteFill>
+      )}
       {audio && <Audio src={staticFile(audio)} />}
     </AbsoluteFill>
   );

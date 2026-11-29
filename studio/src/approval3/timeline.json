@@ -1,5 +1,5 @@
 {
-"duration": 35.832,
+"duration": 38.532,
 "lines": [
 {
 "s": 0,
@@ -123,7 +123,7 @@
 },
 {
 "s": 31.835,
-"e": 35.832,
+"e": 35.432,
 "head": "START TRUSTING|YOUR OWN *judgement.*",
 "pill": "SELF-TRUST: HIGH",
 "demos": [
@@ -260,8 +260,9 @@
 },
 {
 "s": 33.834,
-"d": 1.999,
+"d": 1.598,
 "id": "steady"
 }
-]
+],
+"brand": 35.432
 }
