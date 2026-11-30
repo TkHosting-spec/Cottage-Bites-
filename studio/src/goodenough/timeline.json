@@ -1,10 +1,10 @@
 {
-"duration": 43.75,
-"brand": 40.65,
+"duration": 42.061,
+"brand": 38.961,
 "lines": [
 {
-"s": 0.15,
-"e": 3.3,
+"s": 0,
+"e": 2.758,
 "head": "WHY DO YOU NEVER|FEEL GOOD ENOUGH?",
 "pill": "PROGRESS: ?",
 "demos": [
@@ -13,8 +13,8 @@
 ]
 },
 {
-"s": 3.3,
-"e": 7.25,
+"s": 2.758,
+"e": 5.977,
 "head": "YOU'RE GROWING.|YOU'RE MOVING FORWARD.",
 "pill": "PROGRESS: REAL",
 "demos": [
@@ -23,8 +23,8 @@
 ]
 },
 {
-"s": 7.25,
-"e": 10.4,
+"s": 5.977,
+"e": 9.118,
 "head": "THEN YOU SEE|THEIR HIGHLIGHT REEL.",
 "pill": "PROGRESS: HIDDEN",
 "demos": [
@@ -33,8 +33,8 @@
 ]
 },
 {
-"s": 10.4,
-"e": 13.15,
+"s": 9.118,
+"e": 12.814,
 "head": "THEIR WINS.|THEIR CONFIDENCE.",
 "pill": "PROGRESS: HIDDEN",
 "demos": [
@@ -43,8 +43,8 @@
 ]
 },
 {
-"s": 13.15,
-"e": 16.3,
+"s": 12.814,
+"e": 15.954,
 "head": "YOUR PROGRESS|FEELS LIKE NOTHING.",
 "pill": "PROGRESS: HIDDEN",
 "demos": [
@@ -53,8 +53,8 @@
 ]
 },
 {
-"s": 16.3,
-"e": 20.25,
+"s": 15.954,
+"e": 19.893,
 "head": "YOUR CHAPTER 1|VS THEIR CHAPTER 20.",
 "pill": "PROGRESS: HIDDEN",
 "demos": [
@@ -63,8 +63,8 @@
 ]
 },
 {
-"s": 20.25,
-"e": 23.0,
+"s": 19.893,
+"e": 22.285,
 "head": "YOU QUESTION|YOUR POTENTIAL.",
 "pill": "PROGRESS: HIDDEN",
 "demos": [
@@ -73,8 +73,8 @@
 ]
 },
 {
-"s": 23.0,
-"e": 26.95,
+"s": 22.285,
+"e": 25.662,
 "head": "YOU SEE THEIR RESULTS,|NOT THEIR JOURNEY.",
 "pill": "PROGRESS: ?",
 "demos": [
@@ -83,8 +83,8 @@
 ]
 },
 {
-"s": 26.95,
-"e": 29.7,
+"s": 25.662,
+"e": 28.537,
 "head": "EVERYONE RUNS|A DIFFERENT RACE.",
 "pill": "PROGRESS: ?",
 "demos": [
@@ -93,8 +93,8 @@
 ]
 },
 {
-"s": 29.7,
-"e": 32.85,
+"s": 28.537,
+"e": 31.045,
 "head": "LOOK BACK AT|WHERE YOU STARTED.",
 "pill": "PROGRESS: SEEN",
 "demos": [
@@ -103,8 +103,8 @@
 ]
 },
 {
-"s": 32.85,
-"e": 36.0,
+"s": 31.045,
+"e": 34.593,
 "head": "MEASURE AGAINST|WHO YOU WERE YESTERDAY.",
 "pill": "PROGRESS: SEEN",
 "demos": [
@@ -113,8 +113,8 @@
 ]
 },
 {
-"s": 36.0,
-"e": 40.65,
+"s": 34.593,
+"e": 38.961,
 "head": "COMPARISON MAKES YOU|FORGET YOUR PROGRESS.",
 "pill": "PROGRESS: SEEN",
 "demos": [
@@ -125,146 +125,146 @@
 ],
 "demos": [
 {
-"s": 0.15,
-"d": 1.575,
+"s": 0.0,
+"d": 1.379,
 "id": "target",
 "fx": "pop"
 },
 {
-"s": 1.725,
-"d": 1.575,
+"s": 1.379,
+"d": 1.379,
 "id": "glitchme",
 "fx": "glitch"
 },
 {
-"s": 3.3,
-"d": 1.975,
+"s": 2.758,
+"d": 1.61,
 "id": "bars",
 "fx": "pop"
 },
 {
-"s": 5.275,
-"d": 1.975,
+"s": 4.367,
+"d": 1.61,
 "id": "trail",
 "fx": "wipe"
 },
 {
-"s": 7.25,
-"d": 1.575,
+"s": 5.977,
+"d": 1.571,
 "id": "phone",
 "fx": "pop"
 },
 {
-"s": 8.825,
-"d": 1.575,
+"s": 7.548,
+"d": 1.571,
 "id": "reel",
 "fx": "flip"
 },
 {
-"s": 10.4,
-"d": 1.375,
+"s": 9.118,
+"d": 1.848,
 "id": "trophies",
 "fx": "pop"
 },
 {
-"s": 11.775,
-"d": 1.375,
+"s": 10.966,
+"d": 1.848,
 "id": "split",
 "fx": "blur"
 },
 {
-"s": 13.15,
-"d": 1.575,
+"s": 12.814,
+"d": 1.57,
 "id": "dwarf",
 "fx": "pop"
 },
 {
-"s": 14.725,
-"d": 1.575,
+"s": 14.384,
+"d": 1.57,
 "id": "dust",
 "fx": "glitch"
 },
 {
-"s": 16.3,
-"d": 1.975,
+"s": 15.954,
+"d": 1.97,
 "id": "books",
 "fx": "pop"
 },
 {
-"s": 18.275,
-"d": 1.975,
+"s": 17.924,
+"d": 1.97,
 "id": "offsets",
 "fx": "wipe"
 },
 {
-"s": 20.25,
-"d": 1.375,
+"s": 19.893,
+"d": 1.196,
 "id": "qrain",
 "fx": "pop"
 },
 {
-"s": 21.625,
-"d": 1.375,
+"s": 21.089,
+"d": 1.196,
 "id": "ceiling",
 "fx": "flip"
 },
 {
-"s": 23.0,
-"d": 1.975,
+"s": 22.285,
+"d": 1.688,
 "id": "hidden",
 "fx": "pop"
 },
 {
-"s": 24.975,
-"d": 1.975,
+"s": 23.974,
+"d": 1.688,
 "id": "cardflip",
 "fx": "blur"
 },
 {
-"s": 26.95,
-"d": 1.375,
+"s": 25.662,
+"d": 1.438,
 "id": "lanes",
 "fx": "pop"
 },
 {
-"s": 28.325,
-"d": 1.375,
+"s": 27.099,
+"d": 1.438,
 "id": "clocks",
 "fx": "glitch"
 },
 {
-"s": 29.7,
-"d": 1.575,
+"s": 28.537,
+"d": 1.254,
 "id": "rewind",
 "fx": "pop"
 },
 {
-"s": 31.275,
-"d": 1.575,
+"s": 29.791,
+"d": 1.254,
 "id": "thennow",
 "fx": "wipe"
 },
 {
-"s": 32.85,
-"d": 1.575,
+"s": 31.045,
+"d": 1.774,
 "id": "ruler",
 "fx": "pop"
 },
 {
-"s": 34.425,
-"d": 1.575,
+"s": 32.819,
+"d": 1.774,
 "id": "ghosts",
 "fx": "flip"
 },
 {
-"s": 36.0,
-"d": 2.175,
+"s": 34.593,
+"d": 2.184,
 "id": "fadeothers",
 "fx": "pop"
 },
 {
-"s": 38.175,
-"d": 2.475,
+"s": 36.777,
+"d": 2.184,
 "id": "mychart",
 "fx": "blur"
 }
