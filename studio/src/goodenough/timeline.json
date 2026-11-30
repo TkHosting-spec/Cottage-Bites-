@@ -1,6 +1,6 @@
 {
-"duration": 42.061,
-"brand": 38.961,
+"duration": 43.646,
+"brand": 40.546,
 "lines": [
 {
 "s": 0,
@@ -114,7 +114,7 @@
 },
 {
 "s": 34.593,
-"e": 38.961,
+"e": 40.546,
 "head": "COMPARISON MAKES YOU|FORGET YOUR PROGRESS.",
 "pill": "PROGRESS: SEEN",
 "demos": [
@@ -258,13 +258,13 @@
 },
 {
 "s": 34.593,
-"d": 2.184,
+"d": 2.976,
 "id": "fadeothers",
 "fx": "pop"
 },
 {
-"s": 36.777,
-"d": 2.184,
+"s": 37.57,
+"d": 2.976,
 "id": "mychart",
 "fx": "blur"
 }
