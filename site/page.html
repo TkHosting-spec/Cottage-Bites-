@@ -398,7 +398,7 @@ dialog.wl::backdrop { background: rgba(5,6,10,.7); backdrop-filter: blur(8px); }
       <span class="pill-live"><i></i><span class="shimmer">Founding list now open</span></span>
       <h1 data-decode>Build the habits. <span class="thin">Become the</span> <em>person.</em></h1>
       <p class="lede">Nine guides on mindset, focus, discipline and money from Tk♛ are almost ready. Join the founding list to get in first with <b style="color:var(--silver);font-weight:600">20% off every guide</b>, and read a free preview today.</p>
-      <form class="wl-form" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-wl>
+      <form class="wl-form" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate data-wl>
         <input type="hidden" name="form-name" value="waitlist">
         <input type="hidden" name="interest" value="Founding list (arrival)">
         <input type="hidden" name="name" value="">
@@ -483,7 +483,7 @@ dialog.wl::backdrop { background: rgba(5,6,10,.7); backdrop-filter: blur(8px); }
         <div class="perk glass reveal"><span>Perk 02</span><b>20% off everything</b><p>Founding members get 20% off every guide when the doors open.</p></div>
         <div class="perk glass reveal"><span>Perk 03</span><b>Free preview today</b><p>Read the opening pages of Millionaire Mindset the moment you join.</p></div>
       </div>
-      <form class="wl-form stacked" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-wl id="portalForm">
+      <form class="wl-form stacked" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate data-wl id="portalForm">
         <input type="hidden" name="form-name" value="waitlist">
         <input type="hidden" name="interest" value="Founding list (portal)">
         <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -556,7 +556,7 @@ dialog.wl::backdrop { background: rgba(5,6,10,.7); backdrop-filter: blur(8px); }
       <span class="pill-live" style="margin-bottom:14px"><i></i>Founding list</span>
       <h3 id="wl-title">Be first when <span data-interest-title>the guides</span> <em>launch.</em></h3>
       <p class="wl-note" style="margin-block:10px 16px">Free to join. 20% off every guide, first access, and a free preview of Millionaire Mindset right now.</p>
-      <form class="wl-form stacked" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-wl>
+      <form class="wl-form stacked" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate data-wl>
         <input type="hidden" name="form-name" value="waitlist">
         <input type="hidden" name="interest" value="Founding list" data-interest>
         <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -585,14 +585,10 @@ dialog.wl::backdrop { background: rgba(5,6,10,.7); backdrop-filter: blur(8px); }
 <script>
 /* ============================== EDIT HERE ==============================
    Waitlist mode: every guide shows "Join the waitlist". Sign-ups go to Netlify Forms (form name "waitlist")
-   when the site is hosted on Netlify. Set FORM_ENDPOINT to a Formspree-style URL to use another service.
+   (see the submit handler near the end and forms.html).
    Launch day: set LAUNCHED = true and give each guide its Payhip link and price; buttons become "Buy now".
    ======================================================================= */
 const LAUNCHED = false;
-const FORM_ENDPOINT = '';
-/* Web3Forms (free, works on any host, no Netlify credits): paste the access key emailed by web3forms.com.
-   When set, sign-ups are emailed to you and Netlify Forms is not used. */
-const WEB3FORMS_KEY = '544f8d4e-d4e5-433d-8c0c-280c7cc8d6d0';
 const STORE = 'https://payhip.com/mhos';
 const SHARE_TEXT = "I just joined the founding list for Millionaire Habits OS by @_themhos: 20% off every guide at launch ♛";
 const GUIDES = [
@@ -1014,27 +1010,45 @@ async function celebrate() {
   if (World.ok && !REDUCE) { await tween(.7, (k) => (World.burst = k * .9)); await tween(1.8, (k) => (World.burst = .9 * (1 - k)), (x) => 1 - Math.pow(1 - x, 4)); }
   store.set('mhos-joined', '1');
 }
+/* Waitlist → Netlify Forms.
+   Netlify registers the form "waitlist" at deploy time from the static definitions in index.html and forms.html.
+   We POST url-encoded fields (incl. form-name) to /forms.html, a real static file, so the request is never
+   swallowed by a redirect or 404 page. Success is shown ONLY when Netlify answers 2xx (the entry is stored). */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+let submitting = false;
 $$('form[data-wl]').forEach((form) => form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (submitting) return;
   const err = form.nextElementSibling && form.nextElementSibling.classList.contains('wl-error') ? form.nextElementSibling : null;
+  const say = (m) => { if (err) err.textContent = m; };
   const email = form.querySelector('input[type=email]');
-  if (!email.value || !email.checkValidity()) { if (err) err.textContent = 'Enter a valid email address, like name@example.com.'; email.focus(); return; }
-  if (err) err.textContent = '';
-  const btn = form.querySelector('button[type=submit]'); const label = btn.innerHTML; btn.disabled = true; btn.textContent = 'Joining…';
-  const body = new URLSearchParams(new FormData(form)).toString();
-  let ok = false;
+  const value = (email.value || '').trim().toLowerCase();
+  if (!value || !EMAIL_RE.test(value) || !email.checkValidity()) { say('Enter a valid email address, like name@example.com.'); email.focus(); return; }
+  const trap = form.querySelector('[name="bot-field"]');
+  if (trap && trap.value) return;
+  const joined = (store.get('mhos-joined-emails') || '').split(',').filter(Boolean);
+  if (joined.includes(value)) { say("You're already on the list with that email."); return; }
+  const preview = !/^https?:/.test(location.protocol) || (/claude\.ai|claudeusercontent/.test(location.host));
+  if (preview) { say('Sign-ups only work on the live site (your Netlify link).'); return; }
+  say('');
+  submitting = true;
+  const btn = form.querySelector('button[type=submit]'); const label = btn.innerHTML;
+  btn.disabled = true; btn.textContent = 'Joining…'; form.setAttribute('aria-busy', 'true');
+  const data = new FormData(form); data.set('form-name', 'waitlist'); data.set('email', value);
+  const body = new URLSearchParams(data).toString();
+  let ok = false, status = 0;
   try {
-    const r = WEB3FORMS_KEY
-      ? await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Accept': 'application/json', 'Content-Type': 'application/json'}, body: JSON.stringify({...Object.fromEntries(new FormData(form)), access_key: WEB3FORMS_KEY, subject: 'New Millionaire Habits OS waitlist sign-up', from_name: 'MHOS waitlist'})})
-      : FORM_ENDPOINT
-      ? await fetch(FORM_ENDPOINT, {method: 'POST', headers: {'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded'}, body})
-      : await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body});
-    ok = r.ok;
+    const r = await fetch('/forms.html', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'text/html'}, body});
+    status = r.status; ok = r.ok;
   } catch (_) { ok = false; }
-  let framed = false; try { framed = window.self !== window.top; } catch (_) { framed = true; }
-  const preview = framed || !/^https?:/.test(location.protocol) || /claude\.ai|claudeusercontent|localhost/.test(location.host);
-  btn.disabled = false; btn.innerHTML = label;
-  if (!(ok || preview)) { if (err) err.textContent = "That didn't go through. Check your connection and try again."; return; }
+  submitting = false; btn.disabled = false; btn.innerHTML = label; form.removeAttribute('aria-busy');
+  if (!ok) {
+    say(status === 404 ? "Sign-ups aren't switched on yet. Please try again shortly."
+      : status ? 'Something went wrong (' + status + '). Please try again.'
+      : "That didn't go through. Check your connection and try again.");
+    return;
+  }
+  store.set('mhos-joined-emails', joined.concat(value).join(','));
   form.reset();
   if (form.id === 'portalForm') { form.hidden = true; $('#portalSuccess').hidden = false; }
   else { if (!dlg.open && typeof dlg.showModal === 'function') dlg.showModal(); dlg.querySelector('[data-form-view]').hidden = true; dlg.querySelector('[data-success]').hidden = false; }
