@@ -15,6 +15,7 @@
   - dazzling, high-end, alive visuals;
   - the brand stars clearly visible throughout but placed strategically at the edges, never overcrowded;
   - Reference implementation: `studio/src/richer/`.
+  - ONE PALETTE FOR EVERY VIDEO (client): always the house palette of Who Owns Your First Hour? (`studio/src/firsthour2/FirstHour.tsx`, const C): bg #090B10, navy #0B0E14, deep #171D29, Electric Blue #397DFF, glow #8DB5FF, card #E9EEF6, line #C9D1DE, grey #4A5670, dim #2A3448, stars #D9E3F2. Never take accent colours from a product guide (no violet/other blues), even if a brief says to match the guide.
 - Audio must be original (procedural, `studio/tools/audiolib.py`) with credits in `studio/audio/<project>/AUDIO_CREDITS.md`.
 - Develop on branch `claude/millionaire-habits-motion-graphics-1oaiji`.
 - Brand website: LIVE at https://mhos.mhos.workers.dev (Cloudflare Workers/Pages, uploaded by the client as a zip). Waitlist sign-ups go via Web3Forms (key in `site/page.html`, `WEB3FORMS_KEY`) to the client's email inbox; success is shown only on a confirmed `success: true`. Netlify projects (themhos, themhos-spare, mhoswaitlist) are out of credits and unused; the Netlify Forms fallback stays in code (`site/forms.html`). Source in `site/` (`page.html` → `python3 site/build.py` → `index.html`); the upload zip is index.html + 404.html + forms.html + assets/.
