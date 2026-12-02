@@ -1,0 +1,303 @@
+{
+"duration": 44.063,
+"brand": 40.963,
+"lines": [
+{
+"s": 0,
+"e": 2.468,
+"head": "EVERY INTERRUPTION|HAS A PRICE.",
+"pill": "FOCUS: 100%",
+"demos": [
+"receipt",
+"shatter"
+]
+},
+{
+"s": 2.468,
+"e": 6.08,
+"head": "ONE NOTIFICATION.|FIVE SECONDS.",
+"pill": "FOCUS: 92%",
+"demos": [
+"ping5",
+"crack"
+]
+},
+{
+"s": 6.08,
+"e": 8.896,
+"head": "BUT YOUR BRAIN|DOESN'T SNAP BACK.",
+"pill": "FOCUS: 71%",
+"demos": [
+"snap",
+"resume"
+]
+},
+{
+"s": 8.896,
+"e": 12.925,
+"head": "IT HAS TO REBUILD|WHERE IT WAS.",
+"pill": "FOCUS: 58%",
+"demos": [
+"rebuild",
+"threads"
+]
+},
+{
+"s": 12.925,
+"e": 16.058,
+"head": "MOMENTUM|RESTARTS FROM ZERO.",
+"pill": "FOCUS: 40%",
+"demos": [
+"flywheel",
+"odometer"
+]
+},
+{
+"s": 16.058,
+"e": 20.028,
+"head": "A MESSAGE. A TAB.|AN EMAIL. AGAIN.",
+"pill": "FOCUS: 23%",
+"demos": [
+"tabs",
+"splitn",
+"pingpong"
+]
+},
+{
+"s": 20.028,
+"e": 24.54,
+"head": "BUSY ALL DAY.|NOTHING FINISHED.",
+"pill": "FOCUS: 11%",
+"demos": [
+"unfinished",
+"activity"
+]
+},
+{
+"s": 24.54,
+"e": 26.83,
+"head": "YOU'RE NOT JUST|LOSING TIME.",
+"pill": "FOCUS: 4%",
+"demos": [
+"clockfall",
+"hourglass"
+]
+},
+{
+"s": 26.83,
+"e": 28.947,
+"head": "YOU'RE|LOSING FOCUS.",
+"pill": "FOCUS: 0%",
+"demos": [
+"lens",
+"shardword"
+]
+},
+{
+"s": 28.947,
+"e": 32.187,
+"head": "SILENCE THE PINGS.|CLOSE THE TABS.",
+"pill": "FOCUS: RESTORING",
+"demos": [
+"mute",
+"closetabs"
+]
+},
+{
+"s": 32.187,
+"e": 35.872,
+"head": "ONE TASK.|ONE PROTECTED BLOCK.",
+"pill": "FOCUS: PROTECTED",
+"demos": [
+"block",
+"tunnel"
+]
+},
+{
+"s": 35.872,
+"e": 40.963,
+"head": "PROTECT YOUR FOCUS,|AND THE WORK FOLLOWS.",
+"pill": "FOCUS: PROTECTED",
+"demos": [
+"beam",
+"complete"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 1.234,
+"id": "receipt",
+"fx": "pop"
+},
+{
+"s": 1.234,
+"d": 1.234,
+"id": "shatter",
+"fx": "glitch"
+},
+{
+"s": 2.468,
+"d": 1.806,
+"id": "ping5",
+"fx": "pop"
+},
+{
+"s": 4.274,
+"d": 1.806,
+"id": "crack",
+"fx": "wipe"
+},
+{
+"s": 6.08,
+"d": 1.408,
+"id": "snap",
+"fx": "pop"
+},
+{
+"s": 7.488,
+"d": 1.408,
+"id": "resume",
+"fx": "flip"
+},
+{
+"s": 8.896,
+"d": 2.014,
+"id": "rebuild",
+"fx": "pop"
+},
+{
+"s": 10.911,
+"d": 2.014,
+"id": "threads",
+"fx": "blur"
+},
+{
+"s": 12.925,
+"d": 1.566,
+"id": "flywheel",
+"fx": "pop"
+},
+{
+"s": 14.492,
+"d": 1.566,
+"id": "odometer",
+"fx": "glitch"
+},
+{
+"s": 16.058,
+"d": 1.323,
+"id": "tabs",
+"fx": "pop"
+},
+{
+"s": 17.381,
+"d": 1.323,
+"id": "splitn",
+"fx": "wipe"
+},
+{
+"s": 18.705,
+"d": 1.323,
+"id": "pingpong",
+"fx": "pop"
+},
+{
+"s": 20.028,
+"d": 2.256,
+"id": "unfinished",
+"fx": "flip"
+},
+{
+"s": 22.284,
+"d": 2.256,
+"id": "activity",
+"fx": "pop"
+},
+{
+"s": 24.54,
+"d": 1.145,
+"id": "clockfall",
+"fx": "blur"
+},
+{
+"s": 25.685,
+"d": 1.145,
+"id": "hourglass",
+"fx": "pop"
+},
+{
+"s": 26.83,
+"d": 1.059,
+"id": "lens",
+"fx": "glitch"
+},
+{
+"s": 27.889,
+"d": 1.059,
+"id": "shardword",
+"fx": "pop"
+},
+{
+"s": 28.947,
+"d": 1.62,
+"id": "mute",
+"fx": "wipe"
+},
+{
+"s": 30.567,
+"d": 1.62,
+"id": "closetabs",
+"fx": "pop"
+},
+{
+"s": 32.187,
+"d": 1.842,
+"id": "block",
+"fx": "flip"
+},
+{
+"s": 34.029,
+"d": 1.842,
+"id": "tunnel",
+"fx": "pop"
+},
+{
+"s": 35.872,
+"d": 2.546,
+"id": "beam",
+"fx": "blur"
+},
+{
+"s": 38.418,
+"d": 2.546,
+"id": "complete",
+"fx": "pop"
+}
+],
+"intr": [
+5.177,
+8.192,
+9.903,
+11.918,
+13.708,
+15.275,
+16.27,
+16.72,
+17.593,
+18.043,
+18.917,
+19.366,
+20.389,
+21.156,
+22.645,
+23.412,
+25.113,
+26.258,
+26.999,
+27.359,
+28.058,
+28.418
+]
+}

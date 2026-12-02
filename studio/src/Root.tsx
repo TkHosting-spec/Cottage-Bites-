@@ -22,6 +22,7 @@ import {Approval2, AP2_SECONDS} from './approval2/Approval2';
 import {Approval3, AP3_SECONDS} from './approval3/Approval3';
 import {GoodEnough, GE_SECONDS} from './goodenough/GoodEnough';
 import {FirstHour as FirstHour2, FH_SECONDS} from './firsthour2/FirstHour';
+import {Interrupt, EI_SECONDS} from './interrupt/Interrupt';
 import {ZeroDecision} from './zerodecision/ZeroDecision';
 import {ZeroDecisionSheet} from './zerodecision/Sheet';
 import {KnowDo, KnowDoSheet} from './knowdo/KnowDo';
@@ -117,6 +118,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="RicherDoc60" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Quiet3" component={Short} durationInFrames={Math.round((Q3TL as any).duration * 60)} fps={60} width={1080} height={1920} defaultProps={{tl: Q3TL as any, audio: 'quiet3/final.wav' as string | undefined}} />
     <Composition id="Autopilot3" component={Short} durationInFrames={Math.round((AP3TL as any).duration * 60)} fps={60} width={1080} height={1920} defaultProps={{tl: AP3TL as any, audio: 'autopilot/final3.wav' as string | undefined}} />
+    <Composition id="Interrupt" component={Interrupt} durationInFrames={Math.round(EI_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="FirstHour2" component={FirstHour2} durationInFrames={Math.round(FH_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="GoodEnough" component={GoodEnough} durationInFrames={Math.round(GE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="ApprovalTrap3" component={Approval3} durationInFrames={Math.round(AP3_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
