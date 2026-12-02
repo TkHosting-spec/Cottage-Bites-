@@ -1,0 +1,272 @@
+{
+"duration": 52.661,
+"brand": 49.561,
+"lines": [
+{
+"s": 0,
+"e": 2.842,
+"head": "WHO OWNS|YOUR FIRST HOUR?",
+"pill": "ATTENTION: ?",
+"demos": [
+"clock60",
+"tug"
+]
+},
+{
+"s": 2.842,
+"e": 8.142,
+"head": "YOUR ALARM GOES OFF.|YOU'RE ALREADY SCROLLING.",
+"pill": "ATTENTION: TAKEN",
+"demos": [
+"alarm",
+"scroll"
+]
+},
+{
+"s": 8.142,
+"e": 12.758,
+"head": "MESSAGES. NOTIFICATIONS.|OTHER PEOPLE'S PRIORITIES.",
+"pill": "ATTENTION: TAKEN",
+"demos": [
+"stack",
+"pings"
+]
+},
+{
+"s": 12.758,
+"e": 17.399,
+"head": "BEFORE YOU DECIDE,|YOUR ATTENTION IS GONE.",
+"pill": "ATTENTION: TAKEN",
+"demos": [
+"slices",
+"drain"
+]
+},
+{
+"s": 17.399,
+"e": 21.454,
+"head": "YOU DON'T DIRECT YOUR DAY.|YOU REACT TO IT.",
+"pill": "ATTENTION: TAKEN",
+"demos": [
+"pinball",
+"remote"
+]
+},
+{
+"s": 21.454,
+"e": 24.686,
+"head": "A REACTIVE MORNING|BECOMES A REACTIVE DAY.",
+"pill": "ATTENTION: TAKEN",
+"demos": [
+"dominoes",
+"daybar"
+]
+},
+{
+"s": 24.686,
+"e": 29.316,
+"head": "THE FIRST HOUR|IS STILL YOURS.",
+"pill": "ATTENTION: ?",
+"demos": [
+"sunrise",
+"lock"
+]
+},
+{
+"s": 29.316,
+"e": 31.889,
+"head": "LEAVE THE PHONE|IN ANOTHER ROOM.",
+"pill": "ATTENTION: YOURS",
+"demos": [
+"doorway",
+"vanish"
+]
+},
+{
+"s": 31.889,
+"e": 36.36,
+"head": "DECIDE YOUR ONE PRIORITY|FIRST.",
+"pill": "ATTENTION: YOURS",
+"demos": [
+"funnel",
+"bullseye"
+]
+},
+{
+"s": 36.36,
+"e": 41.251,
+"head": "MOVE. PLAN. THINK.|THEN OPEN THE DOOR.",
+"pill": "ATTENTION: YOURS",
+"demos": [
+"trio",
+"opendoor"
+]
+},
+{
+"s": 41.251,
+"e": 44.025,
+"head": "START WITH INTENTION,|NOT REACTION.",
+"pill": "ATTENTION: YOURS",
+"demos": [
+"versus",
+"heading"
+]
+},
+{
+"s": 44.025,
+"e": 49.561,
+"head": "IF YOU DON'T CONTROL YOUR MORNING,|SOMETHING ELSE WILL.",
+"pill": "ATTENTION: YOURS",
+"demos": [
+"takeover",
+"claim"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 1.421,
+"id": "clock60",
+"fx": "pop"
+},
+{
+"s": 1.421,
+"d": 1.421,
+"id": "tug",
+"fx": "glitch"
+},
+{
+"s": 2.842,
+"d": 2.65,
+"id": "alarm",
+"fx": "pop"
+},
+{
+"s": 5.492,
+"d": 2.65,
+"id": "scroll",
+"fx": "wipe"
+},
+{
+"s": 8.142,
+"d": 2.308,
+"id": "stack",
+"fx": "pop"
+},
+{
+"s": 10.45,
+"d": 2.308,
+"id": "pings",
+"fx": "flip"
+},
+{
+"s": 12.758,
+"d": 2.32,
+"id": "slices",
+"fx": "pop"
+},
+{
+"s": 15.078,
+"d": 2.32,
+"id": "drain",
+"fx": "blur"
+},
+{
+"s": 17.399,
+"d": 2.028,
+"id": "pinball",
+"fx": "pop"
+},
+{
+"s": 19.426,
+"d": 2.028,
+"id": "remote",
+"fx": "glitch"
+},
+{
+"s": 21.454,
+"d": 1.616,
+"id": "dominoes",
+"fx": "pop"
+},
+{
+"s": 23.07,
+"d": 1.616,
+"id": "daybar",
+"fx": "wipe"
+},
+{
+"s": 24.686,
+"d": 2.315,
+"id": "sunrise",
+"fx": "pop"
+},
+{
+"s": 27.001,
+"d": 2.315,
+"id": "lock",
+"fx": "flip"
+},
+{
+"s": 29.316,
+"d": 1.287,
+"id": "doorway",
+"fx": "pop"
+},
+{
+"s": 30.602,
+"d": 1.287,
+"id": "vanish",
+"fx": "blur"
+},
+{
+"s": 31.889,
+"d": 2.236,
+"id": "funnel",
+"fx": "pop"
+},
+{
+"s": 34.124,
+"d": 2.236,
+"id": "bullseye",
+"fx": "glitch"
+},
+{
+"s": 36.36,
+"d": 2.446,
+"id": "trio",
+"fx": "pop"
+},
+{
+"s": 38.806,
+"d": 2.446,
+"id": "opendoor",
+"fx": "wipe"
+},
+{
+"s": 41.251,
+"d": 1.387,
+"id": "versus",
+"fx": "pop"
+},
+{
+"s": 42.638,
+"d": 1.387,
+"id": "heading",
+"fx": "flip"
+},
+{
+"s": 44.025,
+"d": 2.768,
+"id": "takeover",
+"fx": "pop"
+},
+{
+"s": 46.793,
+"d": 2.768,
+"id": "claim",
+"fx": "blur"
+}
+]
+}
