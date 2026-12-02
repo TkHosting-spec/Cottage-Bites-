@@ -1,0 +1,12 @@
+[["SHOULD I WORK OUT TODAY?|NOW, OR LATER?","DECISIONS: 2",["repeatq","coin"]],
+["WHAT FIRST?|DO IT, OR PUSH IT BACK?","DECISIONS: 6",["junction","snooze"]],
+["SMALL QUESTIONS.|EVERY SINGLE DAY.","DECISIONS: 35",["calgrid","stackq"]],
+["EACH ONE REOPENS|A DECISION YOU MADE.","DECISIONS: 58",["reopen","sealbreak"]],
+["NOT A DISCIPLINE|PROBLEM.","DECISIONS: 96",["gates","maze"]],
+["IT'S A NEGOTIATION.|WITH YOURSELF.","DECISIONS: 140",["mirror","scales","bubbles"]],
+["FRICTION. HESITATION.|EXCUSES.","DECISIONS: 212",["gears","tangle"]],
+["SO DECIDE ONCE.|IN ADVANCE.","DECISIONS: 1",["stamp","lockin"]],
+["SAME TIME. SAME PLACE.|SAME FIRST STEP.","DECISIONS: 0",["triad","rails"]],
+["LET THE SYSTEM MAKE|THE NEXT MOVE OBVIOUS.","DECISIONS: 0",["prune","nextcard"]],
+["NO DEBATE.|JUST THE NEXT ACTION.","DECISIONS: 0",["path","streak"]],
+["STOP DECIDING WHAT|YOU'VE ALREADY DECIDED.","DECISIONS: 0",["collapse","zero"]]]
