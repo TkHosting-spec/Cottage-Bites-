@@ -598,6 +598,9 @@ dialog.wl::backdrop { background: rgba(5,6,10,.7); backdrop-filter: blur(8px); }
    ======================================================================= */
 const LAUNCHED = false;
 const FORM_ENDPOINT = '';
+/* Web3Forms (free, works on any host, no Netlify credits): paste the access key emailed by web3forms.com.
+   When set, sign-ups are emailed to you and Netlify Forms is not used. */
+const WEB3FORMS_KEY = '';
 const STORE = 'https://payhip.com/mhos';
 const SHARE_TEXT = "I just joined the founding list for Millionaire Habits OS by @_themhos: 20% off every guide at launch ♛";
 const GUIDES = [
@@ -1029,7 +1032,9 @@ $$('form[data-wl]').forEach((form) => form.addEventListener('submit', async (e) 
   const body = new URLSearchParams(new FormData(form)).toString();
   let ok = false;
   try {
-    const r = FORM_ENDPOINT
+    const r = WEB3FORMS_KEY
+      ? await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Accept': 'application/json', 'Content-Type': 'application/json'}, body: JSON.stringify({...Object.fromEntries(new FormData(form)), access_key: WEB3FORMS_KEY, subject: 'New Millionaire Habits OS waitlist sign-up', from_name: 'MHOS waitlist'})})
+      : FORM_ENDPOINT
       ? await fetch(FORM_ENDPOINT, {method: 'POST', headers: {'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded'}, body})
       : await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body});
     ok = r.ok;
