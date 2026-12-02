@@ -1018,10 +1018,11 @@ async function celebrate() {
   if (World.ok && !REDUCE) { await tween(.7, (k) => (World.burst = k * .9)); await tween(1.8, (k) => (World.burst = .9 * (1 - k)), (x) => 1 - Math.pow(1 - x, 4)); }
   store.set('mhos-joined', '1');
 }
-/* Waitlist → Netlify Forms.
-   Netlify registers the form "waitlist" at deploy time from the static definitions in index.html and forms.html.
-   We POST url-encoded fields (incl. form-name) to /forms.html, a real static file, so the request is never
-   swallowed by a redirect or 404 page. Success is shown ONLY when Netlify answers 2xx (the entry is stored). */
+/* Waitlist delivery.
+   Default: Web3Forms (free, works on any host, no Netlify credits) — every sign-up is emailed to the owner.
+   If WEB3FORMS_KEY is empty, it falls back to Netlify Forms (static definition in forms.html).
+   Success is shown ONLY after the service confirms the entry was received. */
+const WEB3FORMS_KEY = '544f8d4e-d4e5-433d-8c0c-280c7cc8d6d0';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 let submitting = false;
 $$('form[data-wl]').forEach((form) => form.addEventListener('submit', async (e) => {
@@ -1037,17 +1038,25 @@ $$('form[data-wl]').forEach((form) => form.addEventListener('submit', async (e) 
   const joined = (store.get('mhos-joined-emails') || '').split(',').filter(Boolean);
   if (joined.includes(value)) { say("You're already on the list with that email."); return; }
   const preview = !/^https?:/.test(location.protocol) || (/claude\.ai|claudeusercontent/.test(location.host));
-  if (preview) { say('Sign-ups only work on the live site (your Netlify link).'); return; }
+  if (preview) { say('Sign-ups only work on the live site.'); return; }
   say('');
   submitting = true;
   const btn = form.querySelector('button[type=submit]'); const label = btn.innerHTML;
   btn.disabled = true; btn.textContent = 'Joining…'; form.setAttribute('aria-busy', 'true');
-  const data = new FormData(form); data.set('form-name', 'waitlist'); data.set('email', value);
-  const body = new URLSearchParams(data).toString();
+  const data = new FormData(form); data.set('form-name', 'waitlist'); data.set('email', value); data.delete('bot-field');
   let ok = false, status = 0;
   try {
-    const r = await fetch('/forms.html', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'text/html'}, body});
-    status = r.status; ok = r.ok;
+    if (WEB3FORMS_KEY) {
+      const fields = Object.fromEntries(data);
+      const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({access_key: WEB3FORMS_KEY, subject: 'New Millionaire Habits OS waitlist sign-up', from_name: 'MHOS waitlist', email: value, name: fields.name || '', interest: fields.interest || '', botcheck: ''})});
+      status = r.status;
+      const j = await r.json().catch(() => ({}));
+      ok = r.ok && j.success === true;
+    } else {
+      const r = await fetch('/forms.html', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'text/html'}, body: new URLSearchParams(data).toString()});
+      status = r.status; ok = r.ok;
+    }
   } catch (_) { ok = false; }
   submitting = false; btn.disabled = false; btn.innerHTML = label; form.removeAttribute('aria-busy');
   if (!ok) {
