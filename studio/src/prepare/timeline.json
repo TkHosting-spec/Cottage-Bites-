@@ -1,0 +1,299 @@
+{
+"duration": 37.936,
+"brand": 34.836,
+"lines": [
+{
+"s": 0,
+"e": 2.13,
+"head": "RESEARCHING. PLANNING.|ORGANISING.",
+"pill": "PREP 14 \u00b7 DONE 0",
+"demos": [
+"notes",
+"folders"
+]
+},
+{
+"s": 2.13,
+"e": 4.13,
+"head": "ONE MORE|TUTORIAL.",
+"pill": "PREP 27 \u00b7 DONE 0",
+"demos": [
+"playlist",
+"loading"
+]
+},
+{
+"s": 4.13,
+"e": 6.385,
+"head": "IT FEELS LIKE|PROGRESS.",
+"pill": "PREP 41 \u00b7 DONE 0",
+"demos": [
+"treadmill",
+"busymeter"
+]
+},
+{
+"s": 6.385,
+"e": 10.296,
+"head": "THE ONE TASK THAT MATTERS|HASN'T BEEN TOUCHED.",
+"pill": "PREP 58 \u00b7 DONE 0",
+"demos": [
+"untouched",
+"spotlit"
+]
+},
+{
+"s": 10.296,
+"e": 12.551,
+"head": "BECAUSE PREPARING|IS COMFORTABLE.",
+"pill": "PREP 73 \u00b7 DONE 0",
+"demos": [
+"cocoon",
+"bubble"
+]
+},
+{
+"s": 12.551,
+"e": 15.633,
+"head": "MISTAKES. REJECTION.|THE CHANCE IT FAILS.",
+"pill": "PREP 96 \u00b7 DONE 0",
+"demos": [
+"ledge",
+"rejectx"
+]
+},
+{
+"s": 15.633,
+"e": 18.716,
+"head": "THE PLANS GET BETTER.|NOTHING SHIPS.",
+"pill": "PREP 124 \u00b7 DONE 0",
+"demos": [
+"blueprint",
+"outbox"
+]
+},
+{
+"s": 18.716,
+"e": 20.971,
+"head": "GETTING READY|ISN'T MOVING.",
+"pill": "PREP 124 \u00b7 DONE 0",
+"demos": [
+"loopcut",
+"splitready"
+]
+},
+{
+"s": 20.971,
+"e": 25.296,
+"head": "CLOSE THE TABS. PICK THE TASK.|START IT BADLY.",
+"pill": "PREP 0 \u00b7 DONE 1",
+"demos": [
+"sweep",
+"pick",
+"rough"
+]
+},
+{
+"s": 25.296,
+"e": 27.551,
+"head": "SHIP SOMETHING|SMALL TODAY.",
+"pill": "PREP 0 \u00b7 DONE 2",
+"demos": [
+"ship",
+"button"
+]
+},
+{
+"s": 27.551,
+"e": 30.22,
+"head": "RESULTS COME FROM|FINISHED WORK.",
+"pill": "PREP 0 \u00b7 DONE 4",
+"demos": [
+"versus",
+"bricks"
+]
+},
+{
+"s": 30.22,
+"e": 34.836,
+"head": "YOU CAN'T PREPARE YOUR|WAY INTO RESULTS.",
+"pill": "PREP 0 \u00b7 DONE 6",
+"demos": [
+"stairs",
+"result"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 1.065,
+"id": "notes",
+"fx": "pop"
+},
+{
+"s": 1.065,
+"d": 1.065,
+"id": "folders",
+"fx": "glitch"
+},
+{
+"s": 2.13,
+"d": 1.0,
+"id": "playlist",
+"fx": "pop"
+},
+{
+"s": 3.13,
+"d": 1.0,
+"id": "loading",
+"fx": "wipe"
+},
+{
+"s": 4.13,
+"d": 1.128,
+"id": "treadmill",
+"fx": "pop"
+},
+{
+"s": 5.258,
+"d": 1.128,
+"id": "busymeter",
+"fx": "flip"
+},
+{
+"s": 6.385,
+"d": 1.955,
+"id": "untouched",
+"fx": "pop"
+},
+{
+"s": 8.34,
+"d": 1.955,
+"id": "spotlit",
+"fx": "blur"
+},
+{
+"s": 10.296,
+"d": 1.128,
+"id": "cocoon",
+"fx": "pop"
+},
+{
+"s": 11.423,
+"d": 1.128,
+"id": "bubble",
+"fx": "glitch"
+},
+{
+"s": 12.551,
+"d": 1.541,
+"id": "ledge",
+"fx": "pop"
+},
+{
+"s": 14.092,
+"d": 1.541,
+"id": "rejectx",
+"fx": "wipe"
+},
+{
+"s": 15.633,
+"d": 1.541,
+"id": "blueprint",
+"fx": "pop"
+},
+{
+"s": 17.175,
+"d": 1.541,
+"id": "outbox",
+"fx": "flip"
+},
+{
+"s": 18.716,
+"d": 1.128,
+"id": "loopcut",
+"fx": "pop"
+},
+{
+"s": 19.844,
+"d": 1.128,
+"id": "splitready",
+"fx": "blur"
+},
+{
+"s": 20.971,
+"d": 1.441,
+"id": "sweep",
+"fx": "pop"
+},
+{
+"s": 22.413,
+"d": 1.441,
+"id": "pick",
+"fx": "glitch"
+},
+{
+"s": 23.854,
+"d": 1.441,
+"id": "rough",
+"fx": "pop"
+},
+{
+"s": 25.296,
+"d": 1.128,
+"id": "ship",
+"fx": "wipe"
+},
+{
+"s": 26.423,
+"d": 1.128,
+"id": "button",
+"fx": "pop"
+},
+{
+"s": 27.551,
+"d": 1.334,
+"id": "versus",
+"fx": "flip"
+},
+{
+"s": 28.885,
+"d": 1.334,
+"id": "bricks",
+"fx": "pop"
+},
+{
+"s": 30.22,
+"d": 2.308,
+"id": "stairs",
+"fx": "blur"
+},
+{
+"s": 32.528,
+"d": 2.308,
+"id": "result",
+"fx": "pop"
+}
+],
+"intr": [
+2.63,
+3.63,
+4.694,
+5.822,
+7.362,
+9.317,
+10.476,
+10.86,
+11.603,
+11.987,
+12.798,
+13.322,
+14.339,
+14.863,
+15.88,
+16.403,
+17.422,
+17.945
+]
+}
