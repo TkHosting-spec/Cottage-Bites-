@@ -25,6 +25,7 @@ import {FirstHour as FirstHour2, FH_SECONDS} from './firsthour2/FirstHour';
 import {Interrupt, EI_SECONDS} from './interrupt/Interrupt';
 import {Negotiate, NZ_SECONDS} from './negotiate/Negotiate';
 import {Prepare, HP_SECONDS} from './prepare/Prepare';
+import {Sabotage, SB_SECONDS} from './sabotage/Sabotage';
 import {ZeroDecision} from './zerodecision/ZeroDecision';
 import {ZeroDecisionSheet} from './zerodecision/Sheet';
 import {KnowDo, KnowDoSheet} from './knowdo/KnowDo';
@@ -124,6 +125,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Quiet3" component={Short} durationInFrames={Math.round((Q3TL as any).duration * 60)} fps={60} width={1080} height={1920} defaultProps={{tl: Q3TL as any, audio: 'quiet3/final.wav' as string | undefined}} />
     <Composition id="Autopilot3" component={Short} durationInFrames={Math.round((AP3TL as any).duration * 60)} fps={60} width={1080} height={1920} defaultProps={{tl: AP3TL as any, audio: 'autopilot/final3.wav' as string | undefined}} />
     <Composition id="Prepare" component={Prepare} durationInFrames={Math.round(HP_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Sabotage" component={Sabotage} durationInFrames={Math.round(SB_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Negotiate" component={Negotiate} durationInFrames={Math.round(NZ_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Interrupt" component={Interrupt} durationInFrames={Math.round(EI_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="FirstHour2" component={FirstHour2} durationInFrames={Math.round(FH_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />

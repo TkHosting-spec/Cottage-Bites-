@@ -1,0 +1,301 @@
+{
+"duration": 48.541,
+"brand": 45.441,
+"lines": [
+{
+"s": 0,
+"e": 2.505,
+"head": "YOU KNOW WHAT|YOU WANT.",
+"pill": "PULLED BACK 0 \u00b7 PROGRESS 0",
+"demos": [
+"target",
+"lockon"
+]
+},
+{
+"s": 2.505,
+"e": 5.22,
+"head": "SO WHY DO YOU KEEP|WALKING AWAY FROM IT?",
+"pill": "PULLED BACK 1 \u00b7 PROGRESS 0",
+"demos": [
+"uturn",
+"compass"
+]
+},
+{
+"s": 5.22,
+"e": 9.329,
+"head": "YOU DELAY THE DECISION.|YOU DODGE THE HARD TASK.",
+"pill": "PULLED BACK 3 \u00b7 PROGRESS 0",
+"demos": [
+"snooze",
+"dodge"
+]
+},
+{
+"s": 9.329,
+"e": 12.744,
+"head": "YOU DROP THE ROUTINE|WHEN IT GETS HARD.",
+"pill": "PULLED BACK 5 \u00b7 PROGRESS 0",
+"demos": [
+"streak",
+"climb"
+]
+},
+{
+"s": 12.744,
+"e": 16.315,
+"head": "YOU OVERTHINK IT|UNTIL IT'S GONE.",
+"pill": "PULLED BACK 7 \u00b7 PROGRESS 0",
+"demos": [
+"window",
+"analysis"
+]
+},
+{
+"s": 16.315,
+"e": 18.311,
+"head": "IT ISN'T|ABILITY.",
+"pill": "PULLED BACK 8 \u00b7 PROGRESS 0",
+"demos": [
+"capacity",
+"engine"
+]
+},
+{
+"s": 18.311,
+"e": 22.889,
+"head": "IT'S COMFORT NOW,|PAID FOR LATER.",
+"pill": "PULLED BACK 10 \u00b7 PROGRESS 0",
+"demos": [
+"scale",
+"receipt"
+]
+},
+{
+"s": 22.889,
+"e": 27.686,
+"head": "PROMISE. BREAK IT.|FRUSTRATION. REPEAT.",
+"pill": "PULLED BACK 12 \u00b7 PROGRESS 0",
+"demos": [
+"cycle",
+"tear"
+]
+},
+{
+"s": 27.686,
+"e": 31.019,
+"head": "UNTIL YOU|SEE THE PATTERN.",
+"pill": "PULLED BACK 12 \u00b7 PROGRESS 0",
+"demos": [
+"reveal",
+"trace"
+]
+},
+{
+"s": 31.019,
+"e": 34.512,
+"head": "A PATTERN YOU CAN SEE|IS ONE YOU CAN BREAK.",
+"pill": "PULLED BACK 0 \u00b7 PROGRESS 25",
+"demos": [
+"snap",
+"cut"
+]
+},
+{
+"s": 34.512,
+"e": 38.823,
+"head": "NAME IT. INTERRUPT IT.|ONE DELIBERATE STEP.",
+"pill": "PULLED BACK 0 \u00b7 PROGRESS 60",
+"demos": [
+"label",
+"stopblock",
+"step"
+]
+},
+{
+"s": 38.823,
+"e": 45.441,
+"head": "YOU CAN'T BUILD|THE LIFE YOU WANT|WHILE REPEATING WHAT|HOLDS YOU BACK.",
+"pill": "PULLED BACK 0 \u00b7 PROGRESS 100",
+"demos": [
+"build",
+"forward"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 1.252,
+"id": "target",
+"fx": "pop"
+},
+{
+"s": 1.252,
+"d": 1.252,
+"id": "lockon",
+"fx": "glitch"
+},
+{
+"s": 2.505,
+"d": 1.357,
+"id": "uturn",
+"fx": "pop"
+},
+{
+"s": 3.862,
+"d": 1.357,
+"id": "compass",
+"fx": "wipe"
+},
+{
+"s": 5.22,
+"d": 2.055,
+"id": "snooze",
+"fx": "pop"
+},
+{
+"s": 7.274,
+"d": 2.055,
+"id": "dodge",
+"fx": "flip"
+},
+{
+"s": 9.329,
+"d": 1.708,
+"id": "streak",
+"fx": "pop"
+},
+{
+"s": 11.037,
+"d": 1.708,
+"id": "climb",
+"fx": "blur"
+},
+{
+"s": 12.744,
+"d": 1.785,
+"id": "window",
+"fx": "pop"
+},
+{
+"s": 14.529,
+"d": 1.785,
+"id": "analysis",
+"fx": "glitch"
+},
+{
+"s": 16.315,
+"d": 0.998,
+"id": "capacity",
+"fx": "pop"
+},
+{
+"s": 17.313,
+"d": 0.998,
+"id": "engine",
+"fx": "wipe"
+},
+{
+"s": 18.311,
+"d": 2.289,
+"id": "scale",
+"fx": "pop"
+},
+{
+"s": 20.6,
+"d": 2.289,
+"id": "receipt",
+"fx": "flip"
+},
+{
+"s": 22.889,
+"d": 2.399,
+"id": "cycle",
+"fx": "pop"
+},
+{
+"s": 25.288,
+"d": 2.399,
+"id": "tear",
+"fx": "blur"
+},
+{
+"s": 27.686,
+"d": 1.666,
+"id": "reveal",
+"fx": "pop"
+},
+{
+"s": 29.352,
+"d": 1.666,
+"id": "trace",
+"fx": "glitch"
+},
+{
+"s": 31.019,
+"d": 1.747,
+"id": "snap",
+"fx": "pop"
+},
+{
+"s": 32.766,
+"d": 1.747,
+"id": "cut",
+"fx": "wipe"
+},
+{
+"s": 34.512,
+"d": 1.437,
+"id": "label",
+"fx": "pop"
+},
+{
+"s": 35.949,
+"d": 1.437,
+"id": "stopblock",
+"fx": "flip"
+},
+{
+"s": 37.386,
+"d": 1.437,
+"id": "step",
+"fx": "pop"
+},
+{
+"s": 38.823,
+"d": 3.309,
+"id": "build",
+"fx": "blur"
+},
+{
+"s": 42.132,
+"d": 3.309,
+"id": "forward",
+"fx": "pop"
+}
+],
+"intr": [
+3.183,
+4.54,
+6.247,
+8.302,
+10.183,
+11.891,
+13.636,
+15.421,
+16.475,
+16.814,
+17.473,
+17.812,
+18.677,
+19.456,
+20.966,
+21.745,
+23.273,
+24.088,
+25.672,
+26.488
+]
+}
