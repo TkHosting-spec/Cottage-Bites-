@@ -1,70 +1,66 @@
 {
 "integrated_lufs": -20.0,
-"true_peak_dbtp": -2.0,
+"true_peak_dbtp": -2.13,
 "cues": [
 {
-"t": 18.094,
+"t": 19.274,
 "label": "chapter"
 },
 {
-"t": 49.131,
+"t": 52.391,
 "label": "section ch1"
 },
 {
-"t": 49.131,
+"t": 52.391,
 "label": "chapter"
 },
 {
-"t": 130.682,
+"t": 137.722,
 "label": "section ch2"
 },
 {
-"t": 130.682,
+"t": 137.722,
 "label": "chapter"
 },
 {
-"t": 194.129,
+"t": 204.609,
 "label": "section ch3"
 },
 {
-"t": 194.129,
+"t": 204.609,
 "label": "chapter"
 },
 {
-"t": 270.049,
+"t": 284.649,
 "label": "section ch4"
 },
 {
-"t": 270.049,
+"t": 284.649,
 "label": "chapter"
 },
 {
-"t": 338.601,
+"t": 356.641,
 "label": "section ch5"
 },
 {
-"t": 338.601,
+"t": 356.641,
 "label": "chapter"
 },
 {
-"t": 424.803,
+"t": 446.963,
 "label": "section ch6"
 },
 {
-"t": 424.803,
+"t": 446.963,
 "label": "chapter"
 },
 {
-"t": 481.924,
+"t": 507.524,
 "label": "section concl"
 },
 {
-"t": 481.924,
+"t": 507.524,
 "label": "chapter"
-},
-{
-"t": 522.559,
-"label": "crown"
 }
 ]
 }
