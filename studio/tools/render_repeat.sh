@@ -16,9 +16,9 @@ for ((a=0; a<TOTAL; a+=STEP)); do
   echo "chunk $a-$b of $TOTAL done $(date +%T)"
 done
 ls $OUT/chunks/c*.mp4 | sort | sed "s#^#file '$PWD/#; s#\$#'#" > $OUT/chunks/list.txt
-# glow pass in post (same look as the in-browser SVG glow, ~8x cheaper), then the master encode with the final mix
+# glow pass in post: only the bright line-art glows (threshold), like the in-browser SVG glow on the scene layer, so the navy background stays deep (richer palette), then the master encode with the final mix
 ffmpeg -y -loglevel error -stats -f concat -safe 0 -i $OUT/chunks/list.txt -i public/repeat/final.wav \
-  -filter_complex "[0:v]format=gbrp,split[a][b];[b]gblur=sigma=12.6[g];[a][g]blend=all_mode=screen:all_opacity=0.6,format=yuv420p[v]" \
-  -map "[v]" -map 1:a -c:v libx264 -preset medium -crf 16 -profile:v high -r 60 -c:a aac -b:a 320k -movflags +faststart -shortest \
+  -filter_complex "[0:v]format=gbrp,split[a][b];[b]scale=1920:1080:flags=area,curves=all='0/0 0.33/0 1/1',gblur=sigma=6,scale=3840:2160:flags=bicubic[g];[a][g]blend=all_mode=screen:all_opacity=0.75,format=yuv420p[v]" \
+  -map "[v]" -map 1:a -c:v libx264 -preset medium -crf 19 -profile:v high -r 60 -c:a aac -b:a 320k -movflags +faststart -shortest \
   $OUT/the-habits-you-repeat-are-deciding-your-future-4k60.mp4
 echo "MASTER DONE $(date +%T)"

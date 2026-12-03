@@ -1,13 +1,14 @@
 """House pace for THE HABITS YOU REPEAT ARE DECIDING YOUR FUTURE.
-Per paragraph: trim only over-long internal pauses (>0.6 s to 0.5 s; long paragraphs already flow faster than short lines), one uniform pitch-preserving atempo 1.15x, join with 0.16 s gaps.
-Structural pauses of 1.2 s before chapter paragraphs (room for the chapter card). Final line: split at its sentence pause,
+Per paragraph: trim only over-long internal pauses (>0.6 s to 0.5 s; long paragraphs already flow faster than short lines), one uniform pitch-preserving atempo 1.15x, join with 0.5 s breaths between paragraphs (client: sound human, give it time to breathe).
+Breaks of 2.6 s at the end of each part, before the chapter card (room for the chapter card). Final line: split at its sentence pause,
 first sentence paced, 0.65 s pause, second sentence at 1.0x (house ending rule). 0.25 s lead-in.
 Usage: python3 tools/repeat_pace.py <raw.mp3> <lines.json> <out.wav> <out_lines.json>
 """
 import json, subprocess, sys, tempfile, os
 raw, lines_p, out_wav, out_json = sys.argv[1:5]
 L = json.load(open(lines_p))
-CH = {5, 13, 20, 29, 36, 45, 52}
+CH = {5, 13, 20, 29, 36, 45, 52}  # a real break after each part
+BREATH = {2}  # after the opening hook
 SR = 48000
 PACE = 'silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.6:stop_threshold=-42dB:stop_silence=0.5'
 tmp = tempfile.mkdtemp()
@@ -22,7 +23,7 @@ parts, times, t = [], [], 0.25
 p0 = os.path.join(tmp, 'lead.wav'); sil(0.25, p0); parts.append(p0)
 for i, (s, e) in enumerate(L):
     if i > 0:
-        g = 1.2 if i in CH else 0.16
+        g = 2.6 if i in CH else (1.0 if i in BREATH else 0.5)
         gp = os.path.join(tmp, f'g{i}.wav'); sil(g, gp); parts.append(gp); t += g
     if i == len(L) - 1:
         # find the sentence pause inside the last paragraph

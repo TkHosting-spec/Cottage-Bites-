@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, Defs as QDefs, clamp, hash, inOut, lerp, p, range} from '../quiet/kit';
 import {BigNumber, H, Quote, Title, W} from '../richer/Scenes';
 import {Chapter} from '../richer/Meta';
@@ -20,8 +20,6 @@ const SHOTS = (TL as any).shots as Shot[];
 export const HB_SECONDS: number = (TL as any).duration;
 const CX = W / 2, CY = H / 2;
 const BG = '#090B10';
-const SANS = '"Outfit", "Plus Jakarta Sans", Helvetica, Arial, sans-serif';
-const BRAND: number = (TL as any).brand;
 const SPACING = 2600;
 
 /* ---------------------------------------------------------------- stages + camera path */
@@ -148,8 +146,7 @@ export const HabitsDoc: React.FC<{audio?: string}> = ({audio}) => {
     const idx = Math.min(Math.max(lo, a), b);
     draw.push({i: idx, o: clamp(1.25 - Math.abs(sx - cam.x) / (SPACING * 0.8))});
   }
-  const fade = clamp(t / 0.8) * clamp((HB_SECONDS - t) / 1.2);
-  const brand = p(t, BRAND, BRAND + 1.0);
+  const fade = clamp(t / 0.8) * clamp((HB_SECONDS - t) / 1.8);
   const tr = `translate(${CX} ${CY}) rotate(${cam.r}) scale(${cam.z}) translate(${-cam.x} ${-cam.y})`;
   return (
     <AbsoluteFill style={{background: BG}}>
@@ -160,18 +157,8 @@ export const HabitsDoc: React.FC<{audio?: string}> = ({audio}) => {
         <Starfield t={t} cx={cam.x} cy={cam.y} />
         <g transform={tr}>{draw.map(({i, o}) => <Stage key={STAGE[i]} i={i} t={t} o={o} />)}</g>
         <rect width={W} height={H} fill="url(#g2Vig)" />
-        {brand > 0 && <rect width={W} height={H} fill={BG} opacity={brand} />}
-        <g opacity={0.5 * (1 - brand)}><text x={118} y={92} fontFamily={SANS} fontSize={24} fontWeight={700} fill="#D9E3F2">Tk♛</text><text x={118} y={116} fontFamily={SANS} fontSize={12} fontWeight={600} fill="#8A96AD" letterSpacing={4}>MILLIONAIRE HABITS OS</text></g>
         <rect width={W} height={H} fill="#000" opacity={1 - fade} />
       </svg>
-      <Img src={staticFile('quiet2/crown.png')} style={{position: 'absolute', left: '2.4%', top: '5.4%', width: '3.2%', objectFit: 'contain', opacity: 0.5 * (1 - brand)}} />
-      {brand > 0 && (
-        <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity: p(t, BRAND + 0.3, BRAND + 1.2) * fade}}>
-          <Img src={staticFile('quiet2/crown.png')} style={{width: '15%', objectFit: 'contain', transform: `scale(${0.92 + 0.08 * p(t, BRAND + 0.3, BRAND + 3)})`, filter: 'drop-shadow(0 0 40px rgba(57,125,255,.55))'}} />
-          <div style={{fontFamily: SANS, color: '#D9E3F2', fontSize: '3.3vw', fontWeight: 800, marginTop: '1.2vw'}}>Tk♛</div>
-          <div style={{fontFamily: SANS, color: '#8A96AD', fontSize: '1.3vw', fontWeight: 700, letterSpacing: '0.5vw', marginTop: '0.6vw'}}>MILLIONAIRE HABITS OS</div>
-        </AbsoluteFill>
-      )}
       {audio && <Audio src={staticFile(audio)} />}
     </AbsoluteFill>
   );

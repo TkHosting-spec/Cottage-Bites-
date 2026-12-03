@@ -86,8 +86,9 @@ def main():
     paras = json.load(open(sys.argv[1]))
     onsets = [float(x) for x in open(sys.argv[2]).read().split()] if len(sys.argv) > 2 else []
     assert len(paras) == len(PLAN), (len(paras), len(PLAN))
-    brand = paras[-1][1] + 1.0
-    total = brand + 5.0
+    # ending as in the richer doc: no end card, the last scene holds under the closing swell, then fades
+    brand = paras[-1][1] + 6.5
+    total = brand
     shots, last_cam = [], -1
 
     def cam():

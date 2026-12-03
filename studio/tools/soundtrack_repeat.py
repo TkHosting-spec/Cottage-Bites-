@@ -114,7 +114,7 @@ for k, sec in enumerate(order):
     if k:
         SFX.add(A.boom(0.5, 2.5, 46, 28), t0, 0.12, label=f'section {sec}')
 # closing swell
-tf = BRAND - 7.0
+tf = BRAND - 9.0
 MUS.add(A.supersaw_pad(['D3', 'A3', 'D4', 'F#4'], 9.0, 0.8, 3.0, (900, 3400), 70), tf, 0.1, send=0.6)
 MUS.add(A.strings(['D4', 'A4', 'F#5'], 8.8, 1.6, 2.6, 3000, 71), tf + 0.2, 0.07, send=0.6)
 SFX.add(A.shimmer(['D6', 'A6', 'D7'], 3.0, 0.3, 2.0), tf + 3.0, 0.05, send=0.6)
@@ -148,9 +148,6 @@ for i, s in enumerate(SH):
     elif sc == 'Chapter':
         SFX.add(A.boom(0.6, 2.4, 50, 30), t0 - 0.5, 0.1, label='chapter')
         SFX.add(A.shimmer(['D6', 'A6'], 1.6, 0.1, 1.4), t0, 0.035, send=0.6)
-# crown end card: bell + shimmer as the logo resolves
-SFX.add(A.bell('D6', 3.0, 1.2), BRAND + 0.3, 0.07, send=0.6, label='crown')
-SFX.add(A.shimmer(['D6', 'A6', 'D7'], 3.0, 0.2, 2.2), BRAND + 0.35, 0.05, send=0.6)
 
 # ------------------------------------------------------------------ mix: duck + carve under narration, master narration-ready
 hall = A.make_ir(3.0, 1.0, 0.5, 0.02, 7).astype(np.float32)
