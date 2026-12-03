@@ -37,7 +37,7 @@ export const HabitsThumb: React.FC = () => {
         <text x={64} y={410} fontFamily={SANS} fontWeight={800} fontSize={118} fill="#FFFFFF" letterSpacing={-1}>HABITS.</text>
         <text x={64} y={540} fontFamily={SANS} fontWeight={800} fontSize={118} fill="#397DFF" filter="url(#tBlur)" opacity={0.85} letterSpacing={-1}>FUTURE.</text>
         <text x={64} y={540} fontFamily={SANS} fontWeight={800} fontSize={118} fill="#8DB5FF" letterSpacing={-1}>FUTURE.</text>
-        <text x={66} y={448} fontFamily={SANS} fontWeight={700} fontSize={30} fill="#8A96AD" letterSpacing={8}>YOUR</text>
+        <text x={68} y={452} fontFamily={SANS} fontWeight={800} fontSize={38} fill="#D9E3F2" letterSpacing={9}>YOUR</text>
         <text x={66} y={112} fontFamily={SANS} fontWeight={700} fontSize={22} fill="#D9E3F2" opacity={0.75}>Tk♛</text>
       </svg>
     </AbsoluteFill>
