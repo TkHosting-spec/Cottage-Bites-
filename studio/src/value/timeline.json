@@ -1,0 +1,292 @@
+{
+"duration": 46.628,
+"brand": 43.528,
+"lines": [
+{
+"s": 0,
+"e": 3.253,
+"head": "FOLLOWERS. VIEWS.|LIKES.",
+"pill": "VIEWS 12 \u00b7 EARNED 0",
+"demos": [
+"metrics",
+"feed"
+]
+},
+{
+"s": 3.253,
+"e": 6.196,
+"head": "EVERYONE IS CHASING|ATTENTION.",
+"pill": "VIEWS 140 \u00b7 EARNED 0",
+"demos": [
+"chase",
+"crowd"
+]
+},
+{
+"s": 6.196,
+"e": 8.583,
+"head": "ATTENTION NEVER|SITS STILL.",
+"pill": "VIEWS 420 \u00b7 EARNED 0",
+"demos": [
+"pingpong",
+"swipe"
+]
+},
+{
+"s": 8.583,
+"e": 11.594,
+"head": "A MILLION VIEWS|CAN STILL PAY NOTHING.",
+"pill": "VIEWS 1000 \u00b7 EARNED 0",
+"demos": [
+"million",
+"hollow"
+]
+},
+{
+"s": 11.594,
+"e": 14.87,
+"head": "ATTENTION ISN'T|INCOME.",
+"pill": "VIEWS 1000 \u00b7 EARNED 0",
+"demos": [
+"notequal",
+"till"
+]
+},
+{
+"s": 14.87,
+"e": 18.404,
+"head": "LOOK PAST THE NOISE.|FIND ONE REAL PROBLEM.",
+"pill": "VIEWS 1000 \u00b7 EARNED 0",
+"demos": [
+"noise",
+"signal"
+]
+},
+{
+"s": 18.404,
+"e": 22.506,
+"head": "SOMETHING PEOPLE WOULD|GLADLY PAY TO FIX.",
+"pill": "VIEWS 2 \u00b7 EARNED 0",
+"demos": [
+"stuck",
+"demand"
+]
+},
+{
+"s": 22.506,
+"e": 25.439,
+"head": "TURN WHAT YOU KNOW|INTO THE ANSWER.",
+"pill": "VIEWS 2 \u00b7 EARNED 0",
+"demos": [
+"forge",
+"keyfit"
+]
+},
+{
+"s": 25.439,
+"e": 28.778,
+"head": "A GUIDE. A TEMPLATE.|A SERVICE.",
+"pill": "VIEWS 3 \u00b7 EARNED 1",
+"demos": [
+"products",
+"blueprint"
+]
+},
+{
+"s": 28.778,
+"e": 33.187,
+"head": "INCOME COMES FROM|SOLVED PROBLEMS.",
+"pill": "VIEWS 3 \u00b7 EARNED 12",
+"demos": [
+"bridge",
+"circuit"
+]
+},
+{
+"s": 33.187,
+"e": 38.209,
+"head": "ONE USEFUL THING|OUTWEIGHS 10,000 LIKES.",
+"pill": "VIEWS 4 \u00b7 EARNED 36",
+"demos": [
+"balance",
+"splitv"
+]
+},
+{
+"s": 38.209,
+"e": 43.528,
+"head": "STOP CHASING ATTENTION.|START CREATING VALUE.",
+"pill": "VIEWS 4 \u00b7 EARNED 90",
+"demos": [
+"convert",
+"valuecore"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 1.627,
+"id": "metrics",
+"fx": "pop"
+},
+{
+"s": 1.627,
+"d": 1.627,
+"id": "feed",
+"fx": "glitch"
+},
+{
+"s": 3.253,
+"d": 1.471,
+"id": "chase",
+"fx": "pop"
+},
+{
+"s": 4.724,
+"d": 1.471,
+"id": "crowd",
+"fx": "wipe"
+},
+{
+"s": 6.196,
+"d": 1.194,
+"id": "pingpong",
+"fx": "pop"
+},
+{
+"s": 7.389,
+"d": 1.194,
+"id": "swipe",
+"fx": "flip"
+},
+{
+"s": 8.583,
+"d": 1.506,
+"id": "million",
+"fx": "pop"
+},
+{
+"s": 10.088,
+"d": 1.506,
+"id": "hollow",
+"fx": "blur"
+},
+{
+"s": 11.594,
+"d": 1.638,
+"id": "notequal",
+"fx": "pop"
+},
+{
+"s": 13.232,
+"d": 1.638,
+"id": "till",
+"fx": "glitch"
+},
+{
+"s": 14.87,
+"d": 1.767,
+"id": "noise",
+"fx": "pop"
+},
+{
+"s": 16.637,
+"d": 1.767,
+"id": "signal",
+"fx": "wipe"
+},
+{
+"s": 18.404,
+"d": 2.051,
+"id": "stuck",
+"fx": "pop"
+},
+{
+"s": 20.455,
+"d": 2.051,
+"id": "demand",
+"fx": "flip"
+},
+{
+"s": 22.506,
+"d": 1.466,
+"id": "forge",
+"fx": "pop"
+},
+{
+"s": 23.973,
+"d": 1.466,
+"id": "keyfit",
+"fx": "blur"
+},
+{
+"s": 25.439,
+"d": 1.669,
+"id": "products",
+"fx": "pop"
+},
+{
+"s": 27.108,
+"d": 1.669,
+"id": "blueprint",
+"fx": "glitch"
+},
+{
+"s": 28.778,
+"d": 2.205,
+"id": "bridge",
+"fx": "pop"
+},
+{
+"s": 30.983,
+"d": 2.205,
+"id": "circuit",
+"fx": "wipe"
+},
+{
+"s": 33.187,
+"d": 2.511,
+"id": "balance",
+"fx": "pop"
+},
+{
+"s": 35.698,
+"d": 2.511,
+"id": "splitv",
+"fx": "flip"
+},
+{
+"s": 38.209,
+"d": 2.66,
+"id": "convert",
+"fx": "pop"
+},
+{
+"s": 40.869,
+"d": 2.66,
+"id": "valuecore",
+"fx": "blur"
+}
+],
+"intr": [
+0.814,
+2.441,
+3.488,
+3.989,
+4.959,
+5.46,
+6.387,
+6.793,
+7.58,
+7.986,
+8.824,
+9.336,
+10.329,
+10.841,
+11.856,
+12.413,
+13.494,
+14.051
+]
+}
