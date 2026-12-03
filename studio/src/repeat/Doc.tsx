@@ -106,7 +106,7 @@ const Defs: React.FC = () => (
   </>
 );
 
-/** one stage: soft spotlight from above, faint floor line, the beat's scene with a glow pass */
+/** one stage: soft spotlight from above, faint floor line, the beat's scene. The glow pass (blur 12.6 px at 4K, screen 0.6) is applied in post by tools/render_repeat.sh: the in-browser SVG blur made 4K frames ~8x slower. */
 const Stage: React.FC<{i: number; t: number; o: number}> = ({i, t, o}) => {
   const sh = SHOTS[i];
   const Scene = SCENES[sh.scene];
@@ -119,7 +119,7 @@ const Stage: React.FC<{i: number; t: number; o: number}> = ({i, t, o}) => {
     <g transform={`translate(${x0} 0)`} opacity={o}>
       <polygon points={`${CX - 120},-300 ${CX + 120},-300 ${CX + 760},${H + 60} ${CX - 760},${H + 60}`} fill={blue ? "url(#g2ConeB)" : "url(#g2Cone)"} opacity={0.55} />
       <line x1={-200} y1={1010} x2={W + 200} y2={1010} stroke="#fff" strokeOpacity={0.14} strokeWidth={2} strokeDasharray="12 12" />
-      <g filter="url(#g2)" transform={`translate(${CX} ${CY}) scale(${sc}) translate(${-CX} ${-CY})`}>
+      <g transform={`translate(${CX} ${CY}) scale(${sc}) translate(${-CX} ${-CY})`}>
         <Scene u={u} d={gd} t={t} P={sh.P} />
       </g>
     </g>
