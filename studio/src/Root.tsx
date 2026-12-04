@@ -33,6 +33,7 @@ import {Opinions, OP_SECONDS} from './opinions/Opinions';
 import {TimeFast, TF_SECONDS} from './timefast/TimeFast';
 import {Boredom, BO_SECONDS} from './boredom/Boredom';
 import {Boredom30, B30_SECONDS} from './boredom30/Boredom30';
+import {Overload, OV_SECONDS} from './overload/Overload';
 import {ZeroDecision} from './zerodecision/ZeroDecision';
 import {ZeroDecisionSheet} from './zerodecision/Sheet';
 import {KnowDo, KnowDoSheet} from './knowdo/KnowDo';
@@ -140,6 +141,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="TimeFast" component={TimeFast} durationInFrames={Math.round(TF_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Boredom" component={Boredom} durationInFrames={Math.round(BO_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Boredom30" component={Boredom30} durationInFrames={Math.round(B30_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Overload" component={Overload} durationInFrames={Math.round(OV_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Negotiate" component={Negotiate} durationInFrames={Math.round(NZ_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Interrupt" component={Interrupt} durationInFrames={Math.round(EI_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="FirstHour2" component={FirstHour2} durationInFrames={Math.round(FH_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />

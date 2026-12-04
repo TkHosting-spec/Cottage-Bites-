@@ -1,0 +1,276 @@
+{
+"duration": 56.654,
+"brand": 53.554,
+"lines": [
+{
+"s": 0,
+"e": 5.817,
+"head": "YOU OPEN YOUR LAPTOP|TO WORK.",
+"pill": "OPEN LOOPS 1 \u00b7 DONE 0%",
+"demos": [
+"desk",
+"folders",
+"clock20"
+]
+},
+{
+"s": 5.817,
+"e": 10.868,
+"head": "YOU PICK UP YOUR PHONE.|WHY?",
+"pill": "OPEN LOOPS 3 \u00b7 DONE 0%",
+"demos": [
+"phone",
+"pickup"
+]
+},
+{
+"s": 10.868,
+"e": 17.177,
+"head": "THE EMAIL. THE BILL.|THE TUESDAY THING.",
+"pill": "OPEN LOOPS 7 \u00b7 DONE 0%",
+"demos": [
+"remember",
+"stickies",
+"tabs"
+]
+},
+{
+"s": 17.177,
+"e": 20.147,
+"head": "YOU'RE NOT LAZY.|YOUR HEAD IS FULL.",
+"pill": "OPEN LOOPS 9 \u00b7 DONE 0%",
+"demos": [
+"lazy",
+"full"
+]
+},
+{
+"s": 20.147,
+"e": 26.829,
+"head": "A FEW SLOTS.|TOO MANY LOOPS.",
+"pill": "OPEN LOOPS 10 \u00b7 DONE 0%",
+"demos": [
+"slots",
+"overflow",
+"juggle"
+]
+},
+{
+"s": 26.829,
+"e": 34.078,
+"head": "SWITCH TASKS AND|PART OF YOU STAYS BEHIND.",
+"pill": "OPEN LOOPS 11 \u00b7 DONE 0%",
+"demos": [
+"residue",
+"pingpong",
+"splitbar"
+]
+},
+{
+"s": 34.078,
+"e": 40.379,
+"head": "EVERY 'WHAT FIRST?'|ADDS TO THE LOAD.",
+"pill": "OPEN LOOPS 12 \u00b7 DONE 0%",
+"demos": [
+"forks",
+"menu",
+"list"
+]
+},
+{
+"s": 40.379,
+"e": 46.021,
+"head": "GET IT OUT OF YOUR HEAD.|PICK ONE NEXT STEP.",
+"pill": "OPEN LOOPS 1 \u00b7 DONE 0%",
+"demos": [
+"writedown",
+"sort",
+"onestep"
+]
+},
+{
+"s": 46.021,
+"e": 53.554,
+"head": "NOT MORE MOTIVATION.|LESS MENTAL NOISE.",
+"pill": "OPEN LOOPS 1 \u00b7 DONE 40%",
+"demos": [
+"return",
+"single",
+"noise"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 1.939,
+"id": "desk",
+"fx": "pop"
+},
+{
+"s": 1.939,
+"d": 1.939,
+"id": "folders",
+"fx": "glitch"
+},
+{
+"s": 3.878,
+"d": 1.939,
+"id": "clock20",
+"fx": "pop"
+},
+{
+"s": 5.817,
+"d": 2.526,
+"id": "phone",
+"fx": "wipe"
+},
+{
+"s": 8.343,
+"d": 2.526,
+"id": "pickup",
+"fx": "pop"
+},
+{
+"s": 10.868,
+"d": 2.103,
+"id": "remember",
+"fx": "flip"
+},
+{
+"s": 12.971,
+"d": 2.103,
+"id": "stickies",
+"fx": "pop"
+},
+{
+"s": 15.074,
+"d": 2.103,
+"id": "tabs",
+"fx": "blur"
+},
+{
+"s": 17.177,
+"d": 1.485,
+"id": "lazy",
+"fx": "pop"
+},
+{
+"s": 18.662,
+"d": 1.485,
+"id": "full",
+"fx": "glitch"
+},
+{
+"s": 20.147,
+"d": 2.227,
+"id": "slots",
+"fx": "pop"
+},
+{
+"s": 22.374,
+"d": 2.227,
+"id": "overflow",
+"fx": "wipe"
+},
+{
+"s": 24.602,
+"d": 2.227,
+"id": "juggle",
+"fx": "pop"
+},
+{
+"s": 26.829,
+"d": 2.416,
+"id": "residue",
+"fx": "flip"
+},
+{
+"s": 29.245,
+"d": 2.416,
+"id": "pingpong",
+"fx": "pop"
+},
+{
+"s": 31.662,
+"d": 2.416,
+"id": "splitbar",
+"fx": "blur"
+},
+{
+"s": 34.078,
+"d": 2.1,
+"id": "forks",
+"fx": "pop"
+},
+{
+"s": 36.178,
+"d": 2.1,
+"id": "menu",
+"fx": "glitch"
+},
+{
+"s": 38.279,
+"d": 2.1,
+"id": "list",
+"fx": "pop"
+},
+{
+"s": 40.379,
+"d": 1.881,
+"id": "writedown",
+"fx": "wipe"
+},
+{
+"s": 42.26,
+"d": 1.881,
+"id": "sort",
+"fx": "pop"
+},
+{
+"s": 44.14,
+"d": 1.881,
+"id": "onestep",
+"fx": "flip"
+},
+{
+"s": 46.021,
+"d": 2.511,
+"id": "return",
+"fx": "pop"
+},
+{
+"s": 48.532,
+"d": 2.511,
+"id": "single",
+"fx": "blur"
+},
+{
+"s": 51.043,
+"d": 2.511,
+"id": "noise",
+"fx": "pop"
+}
+],
+"intr": [
+0.97,
+2.909,
+4.848,
+7.08,
+9.606,
+11.92,
+14.023,
+16.125,
+17.919,
+19.404,
+21.26,
+23.487,
+25.715,
+28.037,
+30.453,
+32.87,
+35.128,
+37.228,
+39.329
+]
+}
