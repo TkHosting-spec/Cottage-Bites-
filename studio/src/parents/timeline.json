@@ -1,0 +1,299 @@
+{
+"duration": 75.728,
+"brand": 72.628,
+"lines": [
+{
+"s": 0,
+"e": 9.846,
+"head": "GET A GOOD JOB.|DON'T TAKE RISKS.",
+"pill": "INHERITED RULES 4 \u00b7 UNDERSTOOD 0%",
+"demos": [
+"rules",
+"path",
+"blocks",
+"handed",
+"facts"
+]
+},
+{
+"s": 9.846,
+"e": 17.576,
+"head": "SOME OF IT|STILL HOLDS.",
+"pill": "INHERITED RULES 4 \u00b7 UNDERSTOOD 15%",
+"demos": [
+"keep",
+"budget",
+"patience"
+]
+},
+{
+"s": 17.576,
+"e": 21.355,
+"head": "SOME OF IT|WAS BUILT FOR THEN.",
+"pill": "INHERITED RULES 4 \u00b7 UNDERSTOOD 22%",
+"demos": [
+"eras",
+"mapmismatch"
+]
+},
+{
+"s": 21.355,
+"e": 31.137,
+"head": "STABILITY|ISN'T WEALTH.",
+"pill": "INHERITED RULES 4 \u00b7 UNDERSTOOD 35%",
+"demos": [
+"email",
+"stable",
+"streams",
+"unasked"
+]
+},
+{
+"s": 31.137,
+"e": 37.178,
+"head": "SAVING|ISN'T INVESTING.",
+"pill": "INHERITED RULES 4 \u00b7 UNDERSTOOD 48%",
+"demos": [
+"jar",
+"idlework"
+]
+},
+{
+"s": 37.178,
+"e": 45.606,
+"head": "INCOME|ISN'T OWNERSHIP.",
+"pill": "INHERITED RULES 4 \u00b7 UNDERSTOOD 60%",
+"demos": [
+"hours",
+"stake",
+"twoflows"
+]
+},
+{
+"s": 45.606,
+"e": 53.782,
+"head": "AVOIDING RISK|ISN'T SAFETY.",
+"pill": "INHERITED RULES 4 \u00b7 UNDERSTOOD 72%",
+"demos": [
+"shield",
+"doors",
+"manage"
+]
+},
+{
+"s": 53.782,
+"e": 60.526,
+"head": "THE BEST MAP|THEY HAD.",
+"pill": "INHERITED RULES 4 \u00b7 UNDERSTOOD 82%",
+"demos": [
+"oldmap",
+"security",
+"worlds"
+]
+},
+{
+"s": 60.526,
+"e": 66.58,
+"head": "ASK WHY|THE ADVICE EXISTS.",
+"pill": "INHERITED RULES 4 \u00b7 UNDERSTOOD 92%",
+"demos": [
+"why",
+"fit",
+"sort"
+]
+},
+{
+"s": 66.58,
+"e": 72.628,
+"head": "YOU CAN RESPECT YOUR PARENTS|WITHOUT REPEATING EVERY|FINANCIAL DECISION THEY MADE.",
+"pill": "INHERITED RULES 4 \u00b7 UNDERSTOOD 100%",
+"demos": [
+"branch",
+"understood"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 1.969,
+"id": "rules",
+"fx": "pop"
+},
+{
+"s": 1.969,
+"d": 1.969,
+"id": "path",
+"fx": "glitch"
+},
+{
+"s": 3.938,
+"d": 1.969,
+"id": "blocks",
+"fx": "pop"
+},
+{
+"s": 5.908,
+"d": 1.969,
+"id": "handed",
+"fx": "wipe"
+},
+{
+"s": 7.877,
+"d": 1.969,
+"id": "facts",
+"fx": "pop"
+},
+{
+"s": 9.846,
+"d": 2.577,
+"id": "keep",
+"fx": "flip"
+},
+{
+"s": 12.423,
+"d": 2.577,
+"id": "budget",
+"fx": "pop"
+},
+{
+"s": 14.999,
+"d": 2.577,
+"id": "patience",
+"fx": "blur"
+},
+{
+"s": 17.576,
+"d": 1.889,
+"id": "eras",
+"fx": "pop"
+},
+{
+"s": 19.465,
+"d": 1.889,
+"id": "mapmismatch",
+"fx": "glitch"
+},
+{
+"s": 21.355,
+"d": 2.446,
+"id": "email",
+"fx": "pop"
+},
+{
+"s": 23.8,
+"d": 2.446,
+"id": "stable",
+"fx": "wipe"
+},
+{
+"s": 26.246,
+"d": 2.446,
+"id": "streams",
+"fx": "pop"
+},
+{
+"s": 28.692,
+"d": 2.446,
+"id": "unasked",
+"fx": "flip"
+},
+{
+"s": 31.137,
+"d": 3.021,
+"id": "jar",
+"fx": "pop"
+},
+{
+"s": 34.157,
+"d": 3.021,
+"id": "idlework",
+"fx": "blur"
+},
+{
+"s": 37.178,
+"d": 2.809,
+"id": "hours",
+"fx": "pop"
+},
+{
+"s": 39.987,
+"d": 2.809,
+"id": "stake",
+"fx": "glitch"
+},
+{
+"s": 42.797,
+"d": 2.809,
+"id": "twoflows",
+"fx": "pop"
+},
+{
+"s": 45.606,
+"d": 2.725,
+"id": "shield",
+"fx": "wipe"
+},
+{
+"s": 48.331,
+"d": 2.725,
+"id": "doors",
+"fx": "pop"
+},
+{
+"s": 51.057,
+"d": 2.725,
+"id": "manage",
+"fx": "flip"
+},
+{
+"s": 53.782,
+"d": 2.248,
+"id": "oldmap",
+"fx": "pop"
+},
+{
+"s": 56.03,
+"d": 2.248,
+"id": "security",
+"fx": "blur"
+},
+{
+"s": 58.278,
+"d": 2.248,
+"id": "worlds",
+"fx": "pop"
+},
+{
+"s": 60.526,
+"d": 2.018,
+"id": "why",
+"fx": "glitch"
+},
+{
+"s": 62.544,
+"d": 2.018,
+"id": "fit",
+"fx": "pop"
+},
+{
+"s": 64.562,
+"d": 2.018,
+"id": "sort",
+"fx": "wipe"
+},
+{
+"s": 66.58,
+"d": 3.024,
+"id": "branch",
+"fx": "pop"
+},
+{
+"s": 69.604,
+"d": 3.024,
+"id": "understood",
+"fx": "flip"
+}
+],
+"intr": []
+}

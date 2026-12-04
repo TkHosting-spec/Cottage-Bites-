@@ -1,0 +1,347 @@
+/* ===================================================================== parents helpers */
+/* an inherited rule: a paper card with the advice written on it */
+const Rule: React.FC<{x: number; y: number; t: string; s?: number; rot?: number; o?: number; dark?: boolean; w?: number}> = ({x, y, t, s = 1, rot = 0, o = 1, dark, w = 400}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    <rect x={-w / 2} y={-40} width={w} height={80} rx={12} fill={dark ? C.deep : C.card} stroke={dark ? C.dim : 'none'} strokeWidth={2} />
+    <rect x={-w / 2} y={-40} width={10} height={80} rx={4} fill={dark ? C.grey : C.b3} />
+    <text x={10} y={10} fontFamily={SANS} fontSize={28} fontWeight={800} fill={dark ? C.line : C.bg} textAnchor="middle">{t}</text>
+  </g>
+);
+/* era marker */
+const Era: React.FC<{x: number; y: number; t: string; on?: boolean}> = ({x, y, t, on}) => (
+  <g transform={`translate(${x} ${y})`}><rect x={-80} y={-24} width={160} height={48} rx={24} fill={on ? C.b3 : 'none'} stroke={on ? C.b3 : C.grey} strokeWidth={3} /><text y={9} fontFamily={SANS} fontSize={22} fontWeight={800} fill={on ? '#fff' : C.line} textAnchor="middle" letterSpacing={5}>{t}</text></g>
+);
+const Jar: React.FC<{x: number; y: number; s?: number; fillK?: number; o?: number; dusty?: number}> = ({x, y, s = 1, fillK = 0.6, o = 1, dusty = 0}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <rect x={-60} y={-210} width={120} height={22} rx={6} fill={C.grey} />
+    <path d="M-80,-186 h160 v170 a16,16 0 0 1 -16,16 h-128 a16,16 0 0 1 -16,-16 Z" fill={C.navy} stroke="#fff" strokeWidth={4} />
+    {range(Math.round(fillK * 10)).map((i) => <ellipse key={i} cx={(i % 2 ? 18 : -18) + Math.sin(i) * 10} cy={-26 - i * 15} rx={44} ry={9} fill={C.glow} stroke="#fff" strokeWidth={1.5} opacity={0.85} />)}
+    {dusty > 0 && range(30).map((i) => <circle key={`d${i}`} cx={(hash(i) - 0.5) * 150} cy={-200 + hash(i * 3) * 190} r={1.6} fill={C.line} opacity={dusty * 0.6} />)}
+  </g>
+);
+const Shield: React.FC<{x: number; y: number; s?: number; o?: number; c?: string}> = ({x, y, s = 1, o = 1, c = C.deep}) => (
+  <path transform={`translate(${x} ${y}) scale(${s})`} opacity={o} d="M0,-110 L90,-74 V-4 C90,60 46,96 0,116 C-46,96 -90,60 -90,-4 V-74 Z" fill={c} stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
+);
+const Door: React.FC<{x: number; y: number; t: string; open?: number; lock?: boolean}> = ({x, y, t, open = 0, lock}) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x={-60} y={-170} width={120} height={170} fill={C.b3} opacity={0.25 + open * 0.6} />
+    <rect x={-60} y={-170} width={120} height={170} fill="none" stroke="#fff" strokeWidth={3.5} />
+    <path d={`M-60,-170 L${-60 + 120 * (1 - open * 0.7)},${-170 + open * 14} V${-open * 14} L-60,0 Z`} fill={C.deep} stroke="#fff" strokeWidth={3} />
+    {lock && <g transform="translate(20 -84)"><rect x={-14} y={-6} width={28} height={22} rx={4} fill={C.grey} /><path d="M-8,-6 v-8 a8,8 0 0 1 16,0 v8" fill="none" stroke={C.grey} strokeWidth={4} /></g>}
+    <text y={36} fontFamily={SANS} fontSize={18} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={3}>{t}</text>
+  </g>
+);
+/* an old folded paper map: roads drawn for a different terrain */
+const OldMap: React.FC<{x: number; y: number; s?: number; o?: number; k?: number; fold?: number}> = ({x, y, s = 1, o = 1, k = 0, fold = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s * fold} ${s})`} opacity={o}>
+    {range(4).map((i) => <path key={i} d={`M${-240 + i * 120},-170 h120 v340 h-120 Z`} fill={i % 2 ? C.deep : C.navy} stroke={C.line} strokeWidth={2.5} />)}
+    <path d="M-220,120 C-120,40 -60,90 0,10 S120,-90 220,-130" fill="none" stroke={C.line} strokeWidth={5} strokeDasharray="14 10" strokeDashoffset={-k * 30} />
+    <circle cx={-220} cy={120} r={10} fill={C.line} /><path d="M220,-130 m-12,-12 l24,24 m0,-24 l-24,24" stroke={C.line} strokeWidth={5} />
+    <g transform="translate(170 110)"><circle r={36} fill="none" stroke={C.line} strokeWidth={2.5} /><path d={`M0,-28 L8,0 L0,28 L-8,0 Z`} fill={C.line} transform={`rotate(${Math.sin(k * 2) * 20})`} /></g>
+  </g>
+);
+const HClock: React.FC<{x: number; y: number; r?: number; k: number; run?: boolean}> = ({x, y, r = 70, k, run = true}) => (
+  <g transform={`translate(${x} ${y})`}>
+    <circle r={r} fill={C.deep} stroke="#fff" strokeWidth={4} />
+    {range(12).map((i) => <line key={i} x1={0} y1={-r + 8} x2={0} y2={-r + 18} stroke={C.line} strokeWidth={3} transform={`rotate(${i * 30})`} />)}
+    <line x1={0} y1={0} x2={0} y2={-r * 0.7} stroke={C.glow} strokeWidth={4} strokeLinecap="round" transform={`rotate(${run ? k * 240 : 0})`} />
+    <line x1={0} y1={0} x2={0} y2={-r * 0.45} stroke="#fff" strokeWidth={5} strokeLinecap="round" transform={`rotate(${run ? k * 20 : 0})`} />
+  </g>
+);
+const RULES = ['Get a good job', 'Work hard', 'Save your money', "Don't take risks"];
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* the rules arrive one after another, stacked like notes on the fridge */
+  rules: ({k}) => (
+    <g>
+      {RULES.map((r, i) => { const a = antic(k, i * 0.32, 0.4, 0.1); return <Rule key={r} x={CX + (i % 2 ? 40 : -40)} y={SY - 300 + i * 100 + (1 - clamp(a)) * -60} t={r} rot={(i % 2 ? 1 : -1) * 3} o={clamp(a * 2)} s={0.94 + 0.06 * clamp(a)} />; })}
+      <Lbl x={CX} y={SY + 220} t="THE RULES" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="EVERYONE KNEW" c={C.glow} s={40} />
+    </g>),
+  /* the path: school, job, house, pension, one straight road */
+  path: ({k, d}) => { const S = ['SCHOOL', 'JOB', 'HOUSE', 'PENSION']; const u = p(k, 0.1, d * 0.9, inOut); return (
+    <g>
+      <line x1={CX - 380} y1={SY - 110} x2={CX + 380} y2={SY - 110} stroke={C.dim} strokeWidth={10} strokeLinecap="round" />
+      <line x1={CX - 380} y1={SY - 110} x2={CX - 380 + 760 * u} y2={SY - 110} stroke={C.b3} strokeWidth={10} strokeLinecap="round" />
+      {S.map((s, i) => { const x = CX - 380 + i * (760 / 3); const on = u >= i / 3 - 0.001; return <g key={s}><circle cx={x} cy={SY - 110} r={on ? 20 : 14} fill={on ? '#fff' : C.bg} stroke={on ? C.glow : C.grey} strokeWidth={4} /><Lbl x={x} y={SY - 160} t={s} c={on ? '#fff' : C.grey} s={20} /></g>; })}
+      <circle cx={CX - 380 + 760 * u} cy={SY - 110} r={60} fill="url(#eiHalo)" />
+      <Lbl x={CX} y={SY + 220} t="ONE ROAD" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="NO OTHER ROUTES" c={C.glow} s={40} />
+    </g>); },
+  /* before you could spell it: letter blocks stumble into MORTGAGE */
+  blocks: ({k}) => { const w = 'MORTGAGE'; return (
+    <g>
+      {w.split('').map((ch, i) => { const a = antic(k, 0.1 + i * 0.11, 0.4, 0.15); const wrong = k < 1.3 && (i === 3 || i === 4); const x = CX - 350 + i * 100 + (wrong ? (i === 3 ? 100 : -100) : 0); return <g key={i} transform={`translate(${x} ${SY - 140 - (1 - clamp(a)) * 200}) rotate(${(1 - clamp(a)) * 40 + (wrong ? 8 : 0)})`} opacity={clamp(a * 2)}><rect x={-44} y={-44} width={88} height={88} rx={10} fill={i % 2 ? C.deep : C.b3} stroke="#fff" strokeWidth={3.5} /><text y={18} fontFamily={SANS} fontSize={52} fontWeight={800} fill="#fff" textAnchor="middle">{ch}</text></g>; })}
+      <Lbl x={CX} y={SY + 220} t="BEFORE WE COULD" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="EVEN SPELL IT" c={C.glow} s={40} />
+    </g>); },
+  /* handed down: the rule book passes from THEN to NOW */
+  handed: ({k}) => { const u = p(k, 0.3, 1.4, inOut); const bx = lerp(CX - 270, CX + 270, u), by = SY - 150 - Math.sin(u * Math.PI) * 140; return (
+    <g>
+      <Era x={CX - 270} y={SY} t="THEN" /><Era x={CX + 270} y={SY} t="NOW" on={u > 0.95} />
+      <path d={`M${CX - 270},${SY - 150} Q${CX},${SY - 430} ${CX + 270},${SY - 150}`} fill="none" stroke={C.glow} strokeWidth={3} strokeOpacity={0.35} strokeDasharray="8 10" />
+      <g transform={`translate(${bx} ${by}) rotate(${u * 360})`}><rect x={-70} y={-90} width={140} height={180} rx={8} fill={C.card} /><rect x={-70} y={-90} width={18} height={180} fill={C.b3} />{range(5).map((i) => <rect key={i} x={-36} y={-56 + i * 26} width={86} height={8} rx={4} fill={C.grey} />)}</g>
+      <Lbl x={CX} y={SY + 220} t="HANDED DOWN" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="NEVER OPENED UP" c={C.glow} s={40} />
+    </g>); },
+  /* the rules get stamped FACT */
+  facts: ({k}) => (
+    <g>
+      {RULES.map((r, i) => { const st = p(k, 0.15 + i * 0.25, 0.35 + i * 0.25, back); return <g key={r}><Rule x={CX - 60} y={SY - 300 + i * 100} t={r} w={380} /><g transform={`translate(${CX + 250} ${SY - 300 + i * 100}) rotate(-10) scale(${1.6 - 0.6 * clamp(st)})`} opacity={clamp(st * 2)}><rect x={-62} y={-26} width={124} height={52} rx={6} fill="none" stroke={C.glow} strokeWidth={4} /><text y={11} fontFamily={SANS} fontSize={30} fontWeight={800} fill={C.glow} textAnchor="middle" letterSpacing={6}>FACT</text></g></g>; })}
+      <Lbl x={CX} y={SY + 220} t="NOT ADVICE" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="JUST HOW MONEY WORKED" c={C.glow} s={34} />
+    </g>),
+  /* the WHY? key that nobody pressed */
+  unasked: ({k}) => { const f = p(k, 0.6, 1.1); return (
+    <g>
+      <rect x={CX - 300} y={SY - 300} width={600} height={260} rx={30} fill={C.deep} stroke={C.dim} strokeWidth={3} />
+      <text x={CX} y={SY - 140} fontFamily={SANS} fontSize={120} fontWeight={800} fill={lerp(0, 1, f) > 0.5 ? C.grey : '#fff'} textAnchor="middle" opacity={1 - f * 0.55}>WHY?</text>
+      <line x1={CX - 230} y1={SY - 175} x2={CX - 230 + 460 * f} y2={SY - 175} stroke={C.grey} strokeWidth={8} strokeLinecap="round" />
+      <Cursor x={CX + 230 + Math.sin(k * 3) * 30} y={SY - 40 + Math.cos(k * 2) * 20} s={1.1} />
+      <Lbl x={CX} y={SY + 220} t="THE QUESTION" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="NOBODY ASKED" c={C.glow} s={40} />
+    </g>); },
+  /* the timeless ones get kept */
+  keep: ({k}) => { const T = ['Spend less than you earn', "Avoid debt you don't need", 'Be patient']; return (
+    <g>
+      {T.map((r, i) => { const e = p(k, 0.1 + i * 0.3, 0.45 + i * 0.3, back); return <g key={r} opacity={clamp(e * 2)}><Rule x={CX - 40} y={SY - 280 + i * 110} t={r} w={520} s={0.9 + 0.1 * e} /><circle cx={CX + 290} cy={SY - 280 + i * 110} r={30} fill={C.b3} stroke="#fff" strokeWidth={3} /><Tick x={CX + 290} y={SY - 278 + i * 110} s={0.9} k={p(k, 0.35 + i * 0.3, 0.6 + i * 0.3)} /></g>; })}
+      <Lbl x={CX} y={SY + 220} t="TIMELESS" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="STILL BRILLIANT" c={C.glow} s={40} />
+    </g>); },
+  /* spend less than you earn: the gap is the margin */
+  budget: ({k}) => { const g = p(k, 0.1, 0.8, inOut); const sp = p(k, 0.5, 1.2, inOut); return (
+    <g>
+      <Lbl x={CX - 380} y={SY - 250} t="IN" c={C.line} a="start" s={20} />
+      <rect x={CX - 380} y={SY - 230} width={760 * g} height={56} rx={14} fill={C.b3} />
+      <Lbl x={CX - 380} y={SY - 130} t="OUT" c={C.line} a="start" s={20} />
+      <rect x={CX - 380} y={SY - 110} width={560 * sp} height={56} rx={14} fill={C.grey} />
+      <rect x={CX + 180} y={SY - 110} width={200} height={56} rx={14} fill="none" stroke={C.glow} strokeWidth={3} strokeDasharray="8 6" opacity={p(k, 1.2, 1.5)} />
+      <text x={CX + 280} y={SY - 72} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.glow} textAnchor="middle" letterSpacing={3} opacity={p(k, 1.2, 1.5)}>MARGIN</text>
+      <Lbl x={CX} y={SY + 220} t="LIVE WITHIN" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="YOUR MEANS" c={C.glow} s={40} />
+    </g>); },
+  /* patience: a slow line that keeps climbing */
+  patience: ({k, d}) => { const u = p(k, 0, d * 0.95, lin); const pts = range(41).map((i) => { const x = i / 40; return [CX - 380 + x * 760, SY - 60 - (Math.pow(1.9, x * 3) - 1) / (Math.pow(1.9, 3) - 1) * 300 + Math.sin(i * 1.7) * 8]; }); const n = Math.max(2, Math.round(u * 41)); return (
+    <g>
+      <line x1={CX - 380} y1={SY - 50} x2={CX + 380} y2={SY - 50} stroke={C.dim} strokeWidth={3} />
+      <path d={`M${pts.slice(0, n).map((q) => q.join(',')).join(' L')}`} fill="none" stroke={C.glow} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={pts[n - 1][0]} cy={pts[n - 1][1]} r={50} fill="url(#eiHalo)" /><circle cx={pts[n - 1][0]} cy={pts[n - 1][1]} r={10} fill="#fff" />
+      <Lbl x={CX + 380} y={SY - 10} t="TIME" c={C.grey} a="end" s={18} />
+      <Lbl x={CX} y={SY + 220} t="BE PATIENT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="SLOW IS STILL GROWTH" c={C.glow} s={36} />
+    </g>); },
+  /* two economies: then and now */
+  eras: ({k}) => { const sp = p(k, 0, 0.5, inOut); return (
+    <g>
+      <line x1={CX} y1={SY - 330} x2={CX} y2={SY - 330 + 420 * sp} stroke={C.dim} strokeWidth={3} />
+      <g opacity={sp} transform={`translate(${-40 * (1 - sp)} 0)`}>
+        <Era x={CX - 210} y={SY - 300} t="THEN" />
+        <g transform={`translate(${CX - 210} ${SY - 150})`}><rect x={-120} y={-80} width={240} height={160} rx={6} fill={C.deep} stroke={C.line} strokeWidth={3} />{range(5).map((i) => <rect key={i} x={-100} y={-60 + i * 26} width={i === 0 ? 200 : 140 + hash(i) * 50} height={i === 0 ? 14 : 8} rx={3} fill={C.grey} />)}</g>
+        <Lbl x={CX - 210} y={SY + 20} t="ONE EMPLOYER" c={C.grey} s={17} /><Lbl x={CX - 210} y={SY + 52} t="LOCAL MARKETS" c={C.grey} s={17} />
+      </g>
+      <g opacity={sp} transform={`translate(${40 * (1 - sp)} 0)`}>
+        <Era x={CX + 210} y={SY - 300} t="NOW" on />
+        {range(9).map((i) => { const a = (i / 9) * Math.PI * 2 + k * 0.6; const x = CX + 210 + Math.cos(a) * 100, y = SY - 150 + Math.sin(a) * 80; return <g key={i}><line x1={CX + 210} y1={SY - 150} x2={x} y2={y} stroke={C.glow} strokeWidth={2} strokeOpacity={0.5} /><circle cx={x} cy={y} r={9} fill={C.glow} /></g>; })}
+        <circle cx={CX + 210} cy={SY - 150} r={22} fill={C.b3} stroke="#fff" strokeWidth={3} />
+        <Lbl x={CX + 210} y={SY + 20} t="ONLINE, GLOBAL" c={C.line} s={17} /><Lbl x={CX + 210} y={SY + 52} t="NEW WAYS TO EARN" c={C.glow} s={17} />
+      </g>
+      <Lbl x={CX} y={SY + 220} t="A DIFFERENT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="ECONOMY" c={C.glow} s={44} />
+    </g>); },
+  /* the old map no longer matches the terrain */
+  mapmismatch: ({k}) => { const nw = p(k, 0.5, 1.3, inOut); return (
+    <g>
+      <OldMap x={CX} y={SY - 140} k={k} s={0.95} />
+      <path d={`M${CX - 228},${SY - 26} C${CX - 100},${SY - 260} ${CX + 40},${SY + 0} ${CX + 228},${SY - 300}`} fill="none" stroke={C.glow} strokeWidth={6} strokeLinecap="round" strokeDasharray={900} strokeDashoffset={900 * (1 - nw)} />
+      <Lbl x={CX} y={SY + 220} t="THE ROADS" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="HAVE MOVED" c={C.glow} s={40} />
+    </g>); },
+  /* the restructure email */
+  email: ({k}) => { const a = p(k, 0.2, 0.6, back); return (
+    <g>
+      <Laptop y={SY + 20} s={0.95}>
+        <rect x={-260} y={-280} width={520} height={56} rx={10} fill={C.deep} />
+        <text x={-240} y={-244} fontFamily={SANS} fontSize={24} fontWeight={800} fill={C.line}>Inbox</text>
+        <g transform={`translate(0 ${-170 - (1 - clamp(a)) * 60})`} opacity={clamp(a * 2)}><rect x={-260} y={-44} width={520} height={88} rx={14} fill={C.card} /><circle cx={-222} cy={0} r={10} fill={C.b3} /><text x={-200} y={-6} fontFamily={SANS} fontSize={24} fontWeight={800} fill={C.bg}>Restructure: update</text><text x={-200} y={24} fontFamily={SANS} fontSize={19} fontWeight={600} fill={C.grey}>Please join a short call at 9:00</text></g>
+        <DocLines f={0} n={3} y0={-90} />
+      </Laptop>
+      <Lbl x={CX} y={SY + 220} t="SECURE" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="UNTIL THE EMAIL" c={C.glow} s={40} />
+    </g>); },
+  /* stability is a flat line; wealth is a different shape */
+  stable: ({k}) => { const u = p(k, 0.1, 1.3, inOut); return (
+    <g>
+      <line x1={CX - 380} y1={SY - 60} x2={CX + 380} y2={SY - 60} stroke={C.dim} strokeWidth={3} />
+      <path d={`M${CX - 380},${SY - 140} H${CX - 380 + 760 * u}`} stroke={C.line} strokeWidth={6} strokeLinecap="round" />
+      <path d={`M${CX - 380},${SY - 140} ${range(21).filter((i) => i / 20 <= u).map((i) => `L${CX - 380 + i * 38},${SY - 140 - Math.pow(i / 20, 2.2) * 200}`).join(' ')}`} fill="none" stroke={C.glow} strokeWidth={6} strokeLinecap="round" strokeDasharray="14 10" opacity={p(k, 0.6, 1.0)} />
+      <Lbl x={CX + 380} y={SY - 160} t="STABILITY" c={C.line} a="end" s={20} />
+      <Lbl x={CX + 380} y={SY - 360} t="WEALTH" c={C.glow} a="end" s={20} o={p(k, 1.0, 1.4)} />
+      <Lbl x={CX} y={SY + 220} t="NOT THE SAME" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THING" c={C.glow} s={44} />
+    </g>); },
+  /* one pipe of income vs several */
+  streams: ({k}) => { const sp = p(k, 0.2, 0.9, inOut); const T = ['SALARY', 'SKILL ONLINE', 'SMALL BUSINESS', 'INVESTMENTS']; return (
+    <g>
+      <Lbl x={CX - 380} y={SY - 320} t="ONE PIPE" c={C.grey} a="start" s={20} o={1 - sp * 0.5} />
+      {T.map((t, i) => { const on = i === 0 || p(k, 0.6 + i * 0.25, 0.9 + i * 0.25) > 0.5; const y = SY - 270 + i * 82; const flow = (k * 1.4 + i * 0.3) % 1; return <g key={t} opacity={i === 0 ? 1 : p(k, 0.5 + i * 0.25, 0.8 + i * 0.25)}><rect x={CX - 380} y={y} width={560} height={46} rx={23} fill={C.navy} stroke={on ? (i ? C.b3 : C.line) : C.dim} strokeWidth={3} /><circle cx={CX - 380 + 30 + flow * 500} cy={y + 23} r={8} fill={i ? C.glow : C.line} /><text x={CX - 350} y={y + 31} fontFamily={SANS} fontSize={20} fontWeight={800} fill={i ? '#fff' : C.line} letterSpacing={3}>{t}</text></g>; })}
+      <rect x={CX + 230} y={SY - 270} width={150} height={290} rx={20} fill={C.deep} stroke="#fff" strokeWidth={3} />
+      <rect x={CX + 244} y={SY + 6 - 270 * (0.25 + 0.7 * sp)} width={122} height={270 * (0.25 + 0.7 * sp) - 2} rx={12} fill={C.b3} opacity={0.8} />
+      <Lbl x={CX} y={SY + 220} t="THE OLD PATH" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="ISN'T THE ONLY ONE" c={C.glow} s={38} />
+    </g>); },
+  /* idle cash: buying power quietly shrinking */
+  jar: ({k, d}) => { const u = p(k, 0.2, d * 0.95, inOut); const items = 6 - Math.floor(u * 2.99); return (
+    <g>
+      <Jar x={CX - 230} y={SY - 30} s={1.05} fillK={0.7} dusty={u} />
+      <Lbl x={CX - 230} y={SY + 30} t="SAME CASH" c={C.line} s={20} />
+      {range(6).map((i) => { const on = i < items; return <rect key={i} x={CX + 80 + (i % 3) * 100} y={SY - 300 + Math.floor(i / 3) * 110} width={80} height={80} rx={14} fill={on ? C.b3 : 'none'} stroke={on ? '#fff' : C.dim} strokeWidth={3} strokeDasharray={on ? undefined : '6 6'} />; })}
+      <Lbl x={CX + 230} y={SY - 40} t="BUYS LESS" c={C.glow} s={20} />
+      <Lbl x={CX} y={SY + 220} t="CASH SITTING STILL" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="LOSES BUYING POWER" c={C.glow} s={36} />
+    </g>); },
+  /* idle vs put to work */
+  idlework: ({k}) => { const sp = p(k, 0, 0.4, inOut); return (
+    <g>
+      <line x1={CX} y1={SY - 330} x2={CX} y2={SY + 40} stroke={C.dim} strokeWidth={3} opacity={sp} />
+      <g opacity={sp}>
+        <rect x={CX - 360} y={SY - 270} width={260} height={220} rx={20} fill={C.deep} stroke={C.line} strokeWidth={3} />
+        <circle cx={CX - 230} cy={SY - 160} r={40} fill="none" stroke={C.line} strokeWidth={4} />{range(4).map((i) => <line key={i} x1={CX - 230} y1={SY - 160} x2={CX - 230 + Math.cos(i * 1.57) * 34} y2={SY - 160 + Math.sin(i * 1.57) * 34} stroke={C.line} strokeWidth={3} />)}
+        <Lbl x={CX - 230} y={SY + 20} t="SAVED" c={C.line} s={22} /><Lbl x={CX - 230} y={SY - 300} t="SITTING STILL" c={C.grey} s={18} />
+      </g>
+      <g opacity={sp}>
+        {[[CX + 190, SY - 180, 58, 1], [CX + 285, SY - 110, 40, -1.45]].map(([x, y, r, dir], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${k * 120 * dir})`}>{range(8).map((j) => <rect key={j} x={-8} y={-r - 12} width={16} height={18} rx={3} fill={C.b3} transform={`rotate(${j * 45})`} />)}<circle r={r} fill={C.b3} stroke="#fff" strokeWidth={3} /><circle r={r * 0.35} fill={C.bg} /></g>)}
+        {range(4).map((i) => { const u = (k * 0.9 + i * 0.25) % 1; return <Coin key={i} x={CX + 90 + u * 260} y={SY - 300 + u * 80} r={10} o={Math.sin(u * Math.PI)} />; })}
+        <Lbl x={CX + 230} y={SY + 20} t="INVESTED" c={C.glow} s={22} /><Lbl x={CX + 230} y={SY - 300} t="PUT TO WORK" c={C.glow} s={18} />
+      </g>
+      <Lbl x={CX} y={SY + 220} t="SAVING PROTECTS" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="INVESTING GROWS" c={C.glow} s={40} />
+    </g>); },
+  /* a salary: one hour, one payment */
+  hours: ({k}) => { const n = Math.min(6, Math.floor(k * 3.2)); return (
+    <g>
+      <HClock x={CX - 250} y={SY - 160} k={k} r={90} />
+      {range(n).map((i) => <Coin key={i} x={CX - 60 + (i % 3) * 110} y={SY - 230 + Math.floor(i / 3) * 110} r={22} />)}
+      <Lbl x={CX - 250} y={SY - 30} t="YOUR HOURS" c={C.line} s={20} /><Lbl x={CX + 50} y={SY - 30} t="YOUR PAY" c={C.glow} s={20} />
+      <Lbl x={CX} y={SY + 220} t="A SALARY" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="PAYS FOR YOUR TIME" c={C.glow} s={38} />
+    </g>); },
+  /* a stake: slices of a business */
+  stake: ({k}) => { const s = p(k, 0.2, 1.0, inOut); const arc = (a0: number, a1: number, r: number) => `M${CX},${SY - 150} L${CX + Math.cos(a0) * r},${SY - 150 + Math.sin(a0) * r} A${r},${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${CX + Math.cos(a1) * r},${SY - 150 + Math.sin(a1) * r} Z`; return (
+    <g>
+      <Store x={CX} y={SY - 150 + 120} s={0.75} o={0.25} />
+      <circle cx={CX} cy={SY - 150} r={160} fill="none" stroke={C.dim} strokeWidth={3} />
+      {range(5).map((i) => { const a0 = -Math.PI / 2 + i * (Math.PI * 2 / 5), a1 = a0 + Math.PI * 2 / 5 - 0.04; const mine = i === 0; const off = mine ? 30 * s : 0; return <path key={i} d={arc(a0, a1, 160)} transform={`translate(${Math.cos((a0 + a1) / 2) * off} ${Math.sin((a0 + a1) / 2) * off})`} fill={mine ? C.b3 : C.deep} stroke="#fff" strokeWidth={3} opacity={p(k, i * 0.08, 0.3 + i * 0.08)} />; })}
+      <Lbl x={CX + 250} y={SY - 300} t="YOUR STAKE" c={C.glow} s={20} o={s} />
+      <Lbl x={CX} y={SY + 220} t="OWNING" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="A STAKE IN SOMETHING" c={C.glow} s={36} />
+    </g>); },
+  /* stop the clock: the salary stops, the asset keeps going */
+  twoflows: ({k, d}) => { const stop = d * 0.4; const u = (x: number) => clamp(x); return (
+    <g>
+      <Lbl x={CX - 380} y={SY - 300} t="INCOME" c={C.line} a="start" s={20} />
+      <line x1={CX - 380} y1={SY - 260} x2={CX - 380 + 760 * u(Math.min(k, stop) / d)} y2={SY - 260} stroke={C.line} strokeWidth={8} strokeLinecap="round" />
+      {k > stop && <g opacity={p(k, stop, stop + 0.2)}><rect x={CX - 380 + 760 * stop / d + 16} y={SY - 284} width={140} height={48} rx={24} fill={C.deep} stroke={C.grey} strokeWidth={2} /><text x={CX - 380 + 760 * stop / d + 86} y={SY - 252} fontFamily={SANS} fontSize={18} fontWeight={800} fill={C.grey} textAnchor="middle" letterSpacing={3}>YOU STOP</text></g>}
+      <Lbl x={CX - 380} y={SY - 140} t="OWNERSHIP" c={C.glow} a="start" s={20} />
+      <line x1={CX - 380} y1={SY - 100} x2={CX - 380 + 760 * u(k / d)} y2={SY - 100} stroke={C.b3} strokeWidth={8} strokeLinecap="round" />
+      <circle cx={CX - 380 + 760 * u(k / d)} cy={SY - 100} r={40} fill="url(#eiHalo)" />
+      <Lbl x={CX} y={SY + 220} t="CAN KEEP WORKING" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="WHEN YOU STOP" c={C.glow} s={40} />
+    </g>); },
+  /* a shield that blocks every risk, and every opportunity with it */
+  shield: ({k}) => (
+    <g>
+      <Shield x={CX - 240} y={SY - 150} s={1.2} />
+      {range(6).map((i) => { const opp = i % 2 === 1; const u = ((k * 0.8 + i / 6) % 1); const x = CX + 380 - u * 520; const hit = x < CX - 120; const bx = hit ? CX - 120 + (CX - 120 - x) * 0.6 : x; const y = SY - 280 + (i % 3) * 120 + (hit ? -(CX - 120 - x) * 0.4 : 0); return <g key={i} opacity={hit ? clamp(1 - (CX - 120 - x) / 140) : 1}><rect x={bx - 70} y={y - 20} width={140} height={40} rx={20} fill={opp ? C.b3 : C.deep} stroke={opp ? '#fff' : C.grey} strokeWidth={2.5} /><text x={bx} y={y + 7} fontFamily={SANS} fontSize={17} fontWeight={800} fill={opp ? '#fff' : C.line} textAnchor="middle" letterSpacing={2}>{opp ? 'OPPORTUNITY' : 'RISK'}</text></g>; })}
+      <Lbl x={CX} y={SY + 220} t="BLOCK EVERY RISK" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="BLOCK EVERY CHANCE" c={C.glow} s={38} />
+    </g>),
+  /* every door locked, just in case */
+  doors: ({k}) => (
+    <g>
+      {['COURSE', 'SIDE PROJECT', 'INVESTING', 'NEW ROLE'].map((t, i) => { const lk = p(k, 0.2 + i * 0.25, 0.4 + i * 0.25, back); return <g key={t} transform={`translate(0 ${-(1 - clamp(lk)) * 20})`}><Door x={CX - 315 + i * 210} y={SY - 60} t={t} lock={lk > 0.3} /></g>; })}
+      <Lbl x={CX} y={SY + 220} t="EVERY DOOR LOCKED" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="JUST IN CASE" c={C.glow} s={40} />
+    </g>),
+  /* fear of all risk vs managing risk */
+  manage: ({k}) => { const sp = p(k, 0.2, 0.9, inOut); const S = ['EMERGENCY FUND', 'SPREAD IT OUT', 'ONLY WHAT YOU CAN LOSE']; return (
+    <g>
+      <Lbl x={CX - 380} y={SY - 300} t="FEAR ALL RISK" c={C.grey} a="start" s={20} o={1 - sp * 0.6} />
+      <rect x={CX - 380} y={SY - 280} width={760} height={50} rx={25} fill={C.deep} stroke={C.grey} strokeWidth={2} opacity={1 - sp * 0.6} />
+      <Lbl x={CX - 380} y={SY - 170} t="MANAGE RISK" c={C.glow} a="start" s={20} o={sp} />
+      {S.map((s, i) => { const e = p(k, 0.6 + i * 0.2, 0.9 + i * 0.2, back); return <g key={s} transform={`translate(${CX - 380} ${SY - 150 + i * 74}) scale(${e} 1)`} opacity={clamp(e)}><rect width={760} height={56} rx={16} fill={C.navy} stroke={C.b3} strokeWidth={3} /><circle cx={34} cy={28} r={14} fill={C.b3} /><text x={64} y={37} fontFamily={SANS} fontSize={24} fontWeight={800} fill="#fff" letterSpacing={2}>{s}</text></g>; })}
+      <Lbl x={CX} y={SY + 220} t="SENSIBLE RISK" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="ISN'T RECKLESS" c={C.glow} s={40} />
+    </g>); },
+  /* their world: an honest old map */
+  oldmap: ({k}) => (
+    <g>
+      <OldMap x={CX} y={SY - 140} k={k} s={0.95} fold={p(k, 0, 0.6, inOut)} />
+      <Lbl x={CX} y={SY + 220} t="THEY GAVE YOU" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THE BEST MAP THEY HAD" c={C.glow} s={36} />
+    </g>),
+  /* what they wanted: you, safe */
+  security: ({k}) => { const g = p(k, 0.1, 0.7, back); return (
+    <g>
+      <circle cx={CX} cy={SY - 140} r={220} fill="url(#eiHalo)" opacity={0.7 * g} />
+      <House x={CX} y={SY - 20} s={1.05 * g} lit />
+      <g transform={`translate(${CX} ${SY - 140})`}>{[0, 0.5].map((ph) => { const q = (k * 0.5 + ph) % 1; return <circle key={ph} r={200 + q * 60} fill="none" stroke={C.glow} strokeWidth={3 * (1 - q)} opacity={(1 - q) * g} />; })}</g>
+      <Lbl x={CX} y={SY + 220} t="WANTING SECURITY" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="WASN'T WRONG" c={C.glow} s={40} />
+    </g>); },
+  /* their world, your world: the map handed across */
+  worlds: ({k}) => { const u = p(k, 0.2, 1.2, inOut); return (
+    <g>
+      <OldMap x={lerp(CX - 180, CX + 160, u)} y={SY - 140} k={k} s={0.55} o={1 - u * 0.4} />
+      <g opacity={u}>{range(7).map((i) => { const a = (i / 7) * Math.PI * 2 + k * 0.3; return <line key={i} x1={CX + 160} y1={SY - 140} x2={CX + 160 + Math.cos(a) * 200} y2={SY - 140 + Math.sin(a) * 150} stroke={C.glow} strokeWidth={3} strokeOpacity={0.55} />; })}</g>
+      <Era x={CX - 260} y={SY + 60} t="THEIR WORLD" on={false} /><Era x={CX + 250} y={SY + 60} t="YOURS" on={u > 0.6} />
+      <Lbl x={CX} y={SY + 220} t="FOR THE WORLD" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THEY LIVED IN" c={C.glow} s={40} />
+    </g>); },
+  /* the same advice under a magnifier: the reason underneath */
+  why: ({k}) => { const m = p(k, 0.3, 1.1, inOut); const mx = lerp(CX - 300, CX + 80, m); return (
+    <g>
+      <Rule x={CX} y={SY - 250} t="Save your money" w={460} />
+      <g opacity={p(k, 0.6, 1.1)}><rect x={CX - 330} y={SY - 160} width={660} height={120} rx={18} fill={C.navy} stroke={C.b3} strokeWidth={3} /><text x={CX} y={SY - 112} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.glow} textAnchor="middle" letterSpacing={4}>THE REASON</text><text x={CX} y={SY - 72} fontFamily={SANS} fontSize={28} fontWeight={700} fill="#fff" textAnchor="middle">So one bad month can't sink you</text></g>
+      <g transform={`translate(${mx} ${SY - 110})`}><circle r={70} fill="none" stroke="#fff" strokeWidth={6} /><line x1={50} y1={50} x2={100} y2={100} stroke="#fff" strokeWidth={12} strokeLinecap="round" /></g>
+      <Lbl x={CX} y={SY + 220} t="ASK WHY" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THE ADVICE EXISTS" c={C.glow} s={40} />
+    </g>); },
+  /* does it still fit: a piece tested against today */
+  fit: ({k}) => { const u = p(k, 0.2, 1.0, inOut); const ok = k > 1.2; return (
+    <g>
+      <path d={`M${CX + 40},${SY - 300} h300 v300 h-300 v-110 a40,40 0 0 0 0,-80 Z`} fill={C.deep} stroke={ok ? C.glow : C.dim} strokeWidth={4} />
+      <g transform={`translate(${lerp(CX - 330, CX - 120, u)} ${SY - 150}) rotate(${(1 - u) * -20})`}><path d="M-140,-150 h180 v110 a40,40 0 0 1 0,80 v110 h-180 Z" fill={C.b3} stroke="#fff" strokeWidth={4} /><text x={-50} y={10} fontFamily={SANS} fontSize={22} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={2}>ADVICE</text></g>
+      <text x={CX + 200} y={SY - 140} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={3}>YOUR WORLD</text>
+      <Lbl x={CX} y={SY + 220} t="DOES IT STILL" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="FIT YOUR WORLD?" c={C.glow} s={40} />
+    </g>); },
+  /* sort: keep, rethink */
+  sort: ({k}) => { const R = [['Spend less than you earn', 0], ['Never take any risk', 1], ['Avoid needless debt', 0], ['Only one way to earn', 1], ['Be patient', 0]] as const; return (
+    <g>
+      <Lbl x={CX - 220} y={SY - 320} t="KEEP" c={C.glow} s={24} /><Lbl x={CX + 220} y={SY - 320} t="RETHINK" c={C.line} s={24} />
+      <line x1={CX} y1={SY - 340} x2={CX} y2={SY + 60} stroke={C.dim} strokeWidth={3} />
+      {R.map(([t, side], i) => { const u = p(k, 0.15 + i * 0.22, 0.55 + i * 0.22, inOut); const col = side ? 1 : -1; const tx = CX + col * 220; const ty = SY - 260 + (side ? (i === 1 ? 0 : 1) : (i === 0 ? 0 : i === 2 ? 1 : 2)) * 90; return <Rule key={t} x={lerp(CX, tx, u)} y={lerp(SY + 40, ty, u)} t={t} w={390} s={0.78} dark={side === 1} o={clamp(u * 3)} />; })}
+      <Lbl x={CX} y={SY + 220} t="KEEP THE PRINCIPLES" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="RETHINK THE ASSUMPTIONS" c={C.glow} s={34} />
+    </g>); },
+  /* the respected path and your own branching off */
+  branch: ({k}) => { const g = p(k, 0.1, 1.0, inOut); const b = p(k, 0.6, 1.6, inOut); return (
+    <g>
+      <path d={`M${CX - 380},${SY - 40} L${CX - 380 + 760 * g},${SY - 40}`} stroke={C.line} strokeWidth={8} strokeLinecap="round" strokeOpacity={0.6} />
+      <path d={`M${CX - 60},${SY - 40} C${CX + 60},${SY - 40} ${CX + 120},${SY - 300} ${CX + 380},${SY - 300}`} fill="none" stroke={C.glow} strokeWidth={8} strokeLinecap="round" strokeDasharray={600} strokeDashoffset={600 * (1 - b)} />
+      <circle cx={CX - 60} cy={SY - 40} r={16} fill="#fff" />
+      <Lbl x={CX - 250} y={SY + 10} t="THEIR PATH" c={C.line} s={18} /><Lbl x={CX + 300} y={SY - 340} t="YOUR DECISIONS" c={C.glow} s={18} o={b} />
+      <Lbl x={CX} y={SY + 220} t="RESPECT WHERE IT STARTED" c={C.line} s={24} />
+    </g>); },
+  /* the whole stack, understood: kept rules glow, the road goes on */
+  understood: ({k}) => (
+    <g>
+      {['Live within your means', 'Avoid needless debt', 'Be patient', 'Own, not just earn', 'Manage risk, not fear it'].map((t, i) => { const e = p(k, i * 0.18, 0.4 + i * 0.18, back); return <Rule key={t} x={CX} y={SY - 320 + i * 88} t={t} w={520} s={0.85 * clamp(e)} o={clamp(e * 2)} dark={i > 2} />; })}
+      <Lbl x={CX} y={SY + 220} t="YOUR UNDERSTANDING" c={C.line} s={24} />
+    </g>),
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};
+
