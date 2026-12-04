@@ -1,0 +1,149 @@
+{
+"duration": 29.266,
+"brand": 26.166,
+"lines": [
+{
+"s": 0,
+"e": 4.143,
+"head": "NOTHING TO DO?|YOU REACH FOR YOUR PHONE.",
+"pill": "INPUTS 24 \u00b7 STILLNESS 3s",
+"demos": [
+"still",
+"reach"
+]
+},
+{
+"s": 4.143,
+"e": 11.575,
+"head": "WAITING. ALONE. EATING.|PHONE. PHONE. PHONE.",
+"pill": "INPUTS 400 \u00b7 STILLNESS 1s",
+"demos": [
+"queue",
+"alone",
+"table",
+"silence"
+]
+},
+{
+"s": 11.575,
+"e": 14.859,
+"head": "WHY IS NOTHING|SO HARD?",
+"pill": "INPUTS 999 \u00b7 STILLNESS 0s",
+"demos": [
+"why"
+]
+},
+{
+"s": 14.859,
+"e": 17.984,
+"head": "NOW WATCH WHAT HAPPENS|WHEN THE INPUT STOPS.",
+"pill": "INPUTS 0 \u00b7 STILLNESS 0s",
+"demos": [
+"stop",
+"quiet"
+]
+},
+{
+"s": 17.984,
+"e": 20.344,
+"head": "THE MIND|STARTS TO WANDER.",
+"pill": "INPUTS 0 \u00b7 ROOM TO THINK 50%",
+"demos": [
+"wander"
+]
+},
+{
+"s": 20.344,
+"e": 26.166,
+"head": "IS ESCAPING BOREDOM|STEALING YOUR ABILITY TO THINK?",
+"pill": "INPUTS 0 \u00b7 ROOM TO THINK 100%",
+"demos": [
+"split",
+"bloom"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 2.071,
+"id": "still",
+"fx": "pop"
+},
+{
+"s": 2.071,
+"d": 2.071,
+"id": "reach",
+"fx": "glitch"
+},
+{
+"s": 4.143,
+"d": 1.858,
+"id": "queue",
+"fx": "pop"
+},
+{
+"s": 6.001,
+"d": 1.858,
+"id": "alone",
+"fx": "wipe"
+},
+{
+"s": 7.859,
+"d": 1.858,
+"id": "table",
+"fx": "pop"
+},
+{
+"s": 9.717,
+"d": 1.858,
+"id": "silence",
+"fx": "flip"
+},
+{
+"s": 11.575,
+"d": 3.284,
+"id": "why",
+"fx": "pop"
+},
+{
+"s": 14.859,
+"d": 1.562,
+"id": "stop",
+"fx": "blur"
+},
+{
+"s": 16.421,
+"d": 1.562,
+"id": "quiet",
+"fx": "pop"
+},
+{
+"s": 17.984,
+"d": 2.36,
+"id": "wander",
+"fx": "glitch"
+},
+{
+"s": 20.344,
+"d": 2.911,
+"id": "split",
+"fx": "pop"
+},
+{
+"s": 23.255,
+"d": 2.911,
+"id": "bloom",
+"fx": "wipe"
+}
+],
+"intr": [
+1.036,
+3.107,
+5.072,
+6.93,
+8.788,
+10.646,
+13.217
+]
+}
