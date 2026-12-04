@@ -1,0 +1,307 @@
+{
+"duration": 68.639,
+"brand": 65.539,
+"lines": [
+{
+"s": 0,
+"e": 6.02,
+"head": "THEY DON'T OWN|WHAT YOU BUY.",
+"pill": "CONNECTED 1 \u00b7 DEALS 1",
+"demos": [
+"kitchen",
+"hotel",
+"middle"
+]
+},
+{
+"s": 6.02,
+"e": 7.883,
+"head": "MILLIONS ARE MADE|IN THE MIDDLE.",
+"pill": "CONNECTED 2 \u00b7 DEALS 2",
+"demos": [
+"cut"
+]
+},
+{
+"s": 7.883,
+"e": 16.216,
+"head": "A SELLER. A BUYER.|NO WAY TO MEET.",
+"pill": "CONNECTED 0 \u00b7 DEALS 0",
+"demos": [
+"carsale",
+"search",
+"apart",
+"blind"
+]
+},
+{
+"s": 16.216,
+"e": 20.585,
+"head": "THAT GAP|IS A BUSINESS.",
+"pill": "CONNECTED 2 \u00b7 DEALS 0",
+"demos": [
+"gap",
+"bridge"
+]
+},
+{
+"s": 20.585,
+"e": 28.515,
+"head": "PAID WHEN|THE DEAL CLOSES.",
+"pill": "CONNECTED 6 \u00b7 DEALS 2",
+"demos": [
+"agent",
+"split",
+"recruit",
+"fee"
+]
+},
+{
+"s": 28.515,
+"e": 36.421,
+"head": "FEES. CUTS.|TRACKED LINKS.",
+"pill": "CONNECTED 24 \u00b7 DEALS 9",
+"demos": [
+"market",
+"grow",
+"link",
+"track"
+]
+},
+{
+"s": 36.421,
+"e": 41.473,
+"head": "NO TRUCKS.|JUST THE MATCH.",
+"pill": "CONNECTED 30 \u00b7 DEALS 12",
+"demos": [
+"freight",
+"ownvs"
+]
+},
+{
+"s": 41.473,
+"e": 50.595,
+"head": "AN INTRO ISN'T|THE VALUE.",
+"pill": "CONNECTED 30 \u00b7 DEALS 12",
+"demos": [
+"intro",
+"time",
+"trust",
+"easy"
+]
+},
+{
+"s": 50.595,
+"e": 56.65,
+"head": "FIND WHERE PEOPLE|CAN'T FIND EACH OTHER.",
+"pill": "CONNECTED 36 \u00b7 DEALS 16",
+"demos": [
+"demand",
+"struggle",
+"friction"
+]
+},
+{
+"s": 56.65,
+"e": 65.539,
+"head": "YOU DON'T ALWAYS NEED|TO OWN WHAT PEOPLE WANT.",
+"pill": "CONNECTED 48 \u00b7 DEALS 24",
+"demos": [
+"network",
+"hubfinal",
+"allconnected"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 2.007,
+"id": "kitchen",
+"fx": "pop"
+},
+{
+"s": 2.007,
+"d": 2.007,
+"id": "hotel",
+"fx": "glitch"
+},
+{
+"s": 4.013,
+"d": 2.007,
+"id": "middle",
+"fx": "pop"
+},
+{
+"s": 6.02,
+"d": 1.863,
+"id": "cut",
+"fx": "wipe"
+},
+{
+"s": 7.883,
+"d": 2.083,
+"id": "carsale",
+"fx": "pop"
+},
+{
+"s": 9.966,
+"d": 2.083,
+"id": "search",
+"fx": "flip"
+},
+{
+"s": 12.049,
+"d": 2.083,
+"id": "apart",
+"fx": "pop"
+},
+{
+"s": 14.133,
+"d": 2.083,
+"id": "blind",
+"fx": "blur"
+},
+{
+"s": 16.216,
+"d": 2.184,
+"id": "gap",
+"fx": "pop"
+},
+{
+"s": 18.4,
+"d": 2.184,
+"id": "bridge",
+"fx": "glitch"
+},
+{
+"s": 20.585,
+"d": 1.983,
+"id": "agent",
+"fx": "pop"
+},
+{
+"s": 22.567,
+"d": 1.983,
+"id": "split",
+"fx": "wipe"
+},
+{
+"s": 24.55,
+"d": 1.983,
+"id": "recruit",
+"fx": "pop"
+},
+{
+"s": 26.532,
+"d": 1.983,
+"id": "fee",
+"fx": "flip"
+},
+{
+"s": 28.515,
+"d": 1.976,
+"id": "market",
+"fx": "pop"
+},
+{
+"s": 30.492,
+"d": 1.976,
+"id": "grow",
+"fx": "blur"
+},
+{
+"s": 32.468,
+"d": 1.976,
+"id": "link",
+"fx": "pop"
+},
+{
+"s": 34.444,
+"d": 1.976,
+"id": "track",
+"fx": "glitch"
+},
+{
+"s": 36.421,
+"d": 2.526,
+"id": "freight",
+"fx": "pop"
+},
+{
+"s": 38.947,
+"d": 2.526,
+"id": "ownvs",
+"fx": "wipe"
+},
+{
+"s": 41.473,
+"d": 2.28,
+"id": "intro",
+"fx": "pop"
+},
+{
+"s": 43.754,
+"d": 2.28,
+"id": "time",
+"fx": "flip"
+},
+{
+"s": 46.034,
+"d": 2.28,
+"id": "trust",
+"fx": "pop"
+},
+{
+"s": 48.315,
+"d": 2.28,
+"id": "easy",
+"fx": "blur"
+},
+{
+"s": 50.595,
+"d": 2.018,
+"id": "demand",
+"fx": "pop"
+},
+{
+"s": 52.613,
+"d": 2.018,
+"id": "struggle",
+"fx": "glitch"
+},
+{
+"s": 54.632,
+"d": 2.018,
+"id": "friction",
+"fx": "pop"
+},
+{
+"s": 56.65,
+"d": 2.963,
+"id": "network",
+"fx": "wipe"
+},
+{
+"s": 59.613,
+"d": 2.963,
+"id": "hubfinal",
+"fx": "pop"
+},
+{
+"s": 62.576,
+"d": 2.963,
+"id": "allconnected",
+"fx": "flip"
+}
+],
+"intr": [
+8.925,
+11.008,
+13.09,
+15.174,
+17.308,
+19.492
+],
+"split": 60.279
+}

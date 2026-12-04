@@ -1,0 +1,92 @@
+[
+ [
+  "THEY DON'T OWN|WHAT YOU BUY.",
+  "CONNECTED 1 · DEALS 1",
+  [
+   "kitchen",
+   "hotel",
+   "middle"
+  ]
+ ],
+ [
+  "MILLIONS ARE MADE|IN THE MIDDLE.",
+  "CONNECTED 2 · DEALS 2",
+  [
+   "cut"
+  ]
+ ],
+ [
+  "A SELLER. A BUYER.|NO WAY TO MEET.",
+  "CONNECTED 0 · DEALS 0",
+  [
+   "carsale",
+   "search",
+   "apart",
+   "blind"
+  ]
+ ],
+ [
+  "THAT GAP|IS A BUSINESS.",
+  "CONNECTED 2 · DEALS 0",
+  [
+   "gap",
+   "bridge"
+  ]
+ ],
+ [
+  "PAID WHEN|THE DEAL CLOSES.",
+  "CONNECTED 6 · DEALS 2",
+  [
+   "agent",
+   "split",
+   "recruit",
+   "fee"
+  ]
+ ],
+ [
+  "FEES. CUTS.|TRACKED LINKS.",
+  "CONNECTED 24 · DEALS 9",
+  [
+   "market",
+   "grow",
+   "link",
+   "track"
+  ]
+ ],
+ [
+  "NO TRUCKS.|JUST THE MATCH.",
+  "CONNECTED 30 · DEALS 12",
+  [
+   "freight",
+   "ownvs"
+  ]
+ ],
+ [
+  "AN INTRO ISN'T|THE VALUE.",
+  "CONNECTED 30 · DEALS 12",
+  [
+   "intro",
+   "time",
+   "trust",
+   "easy"
+  ]
+ ],
+ [
+  "FIND WHERE PEOPLE|CAN'T FIND EACH OTHER.",
+  "CONNECTED 36 · DEALS 16",
+  [
+   "demand",
+   "struggle",
+   "friction"
+  ]
+ ],
+ [
+  "YOU DON'T ALWAYS NEED|TO OWN WHAT PEOPLE WANT.",
+  "CONNECTED 48 · DEALS 24",
+  [
+   "network",
+   "hubfinal",
+   "allconnected"
+  ]
+ ]
+]
