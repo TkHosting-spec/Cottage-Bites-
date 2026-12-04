@@ -1,0 +1,379 @@
+{
+"duration": 84.195,
+"brand": 81.095,
+"lines": [
+{
+"s": 0,
+"e": 3.916,
+"head": "WHY DID LIFE FEEL|SO MUCH LONGER?",
+"pill": "AGE 5 \u00b7 A YEAR = 20% OF LIFE",
+"demos": [
+"summer",
+"clockfast"
+]
+},
+{
+"s": 3.916,
+"e": 9.939,
+"head": "ONE SUMMER FELT ENDLESS.|NOW YEARS DISAPPEAR.",
+"pill": "AGE 30 \u00b7 A YEAR = 3% OF LIFE",
+"demos": [
+"why",
+"calpages",
+"vanish"
+]
+},
+{
+"s": 9.939,
+"e": 18.655,
+"head": "AT FIVE, A YEAR IS 1/5.|AT FIFTY, 1/50.",
+"pill": "AGE 50 \u00b7 A YEAR = 2% OF LIFE",
+"demos": [
+"fifth",
+"fiftieth",
+"bars",
+"lifeline"
+]
+},
+{
+"s": 18.655,
+"e": 24.608,
+"head": "A NEAT IDEA.|THE STRONGER CLUE: MEMORY.",
+"pill": "AGE 50 \u00b7 A YEAR = 2% OF LIFE",
+"demos": [
+"theory",
+"rewind",
+"archive"
+]
+},
+{
+"s": 24.608,
+"e": 31.231,
+"head": "WHEN YOU'RE YOUNG,|EVERYTHING IS NEW.",
+"pill": "DISTINCT DAYS 300 \u00b7 0",
+"demos": [
+"firsts",
+"novel",
+"burst"
+]
+},
+{
+"s": 31.231,
+"e": 38.588,
+"head": "NEW MOMENTS ARE STORED|IN RICH DETAIL.",
+"pill": "DISTINCT DAYS 280 \u00b7 0",
+"demos": [
+"detail",
+"drawers",
+"reel"
+]
+},
+{
+"s": 38.588,
+"e": 44.931,
+"head": "ROUTINE BLURS|THE DAYS TOGETHER.",
+"pill": "DISTINCT DAYS 24 \u00b7 0",
+"demos": [
+"blend",
+"stack",
+"fade"
+]
+},
+{
+"s": 44.931,
+"e": 50.251,
+"head": "TIME LIVED.|TIME REMEMBERED.",
+"pill": "DISTINCT DAYS 40 \u00b7 0",
+"demos": [
+"twolines",
+"retro",
+"twoclocks"
+]
+},
+{
+"s": 50.251,
+"e": 56.708,
+"head": "A NEW WEEK FLIES BY,|THEN FEELS LONG.",
+"pill": "DISTINCT DAYS 120 \u00b7 0",
+"demos": [
+"flyclock",
+"novelweek",
+"hindsight"
+]
+},
+{
+"s": 56.708,
+"e": 63.221,
+"head": "A DULL WEEK DRAGS,|THEN SHRINKS TO NOTHING.",
+"pill": "DISTINCT DAYS 18 \u00b7 0",
+"demos": [
+"dullweek",
+"drip",
+"shrinkweek"
+]
+},
+{
+"s": 63.221,
+"e": 68.225,
+"head": "THE LESS YOU NOTICE,|THE LESS YOU KEEP.",
+"pill": "DISTINCT DAYS 30 \u00b7 0",
+"demos": [
+"lens",
+"sieve"
+]
+},
+{
+"s": 68.225,
+"e": 73.994,
+"head": "TIME ISN'T SPEEDING UP.|YOU'RE KEEPING LESS.",
+"pill": "DISTINCT DAYS 60 \u00b7 0",
+"demos": [
+"tape",
+"emptyarchive",
+"notfaster"
+]
+},
+{
+"s": 73.994,
+"e": 81.095,
+"head": "BREAK THE PATTERN.|MAKE DAYS WORTH REMEMBERING.",
+"pill": "DISTINCT DAYS 240 \u00b7 0",
+"demos": [
+"breakgrid",
+"newroute",
+"longyear"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 1.958,
+"id": "summer",
+"fx": "pop"
+},
+{
+"s": 1.958,
+"d": 1.958,
+"id": "clockfast",
+"fx": "glitch"
+},
+{
+"s": 3.916,
+"d": 2.008,
+"id": "why",
+"fx": "pop"
+},
+{
+"s": 5.924,
+"d": 2.008,
+"id": "calpages",
+"fx": "wipe"
+},
+{
+"s": 7.931,
+"d": 2.008,
+"id": "vanish",
+"fx": "pop"
+},
+{
+"s": 9.939,
+"d": 2.179,
+"id": "fifth",
+"fx": "flip"
+},
+{
+"s": 12.118,
+"d": 2.179,
+"id": "fiftieth",
+"fx": "pop"
+},
+{
+"s": 14.297,
+"d": 2.179,
+"id": "bars",
+"fx": "blur"
+},
+{
+"s": 16.476,
+"d": 2.179,
+"id": "lifeline",
+"fx": "pop"
+},
+{
+"s": 18.655,
+"d": 1.984,
+"id": "theory",
+"fx": "glitch"
+},
+{
+"s": 20.639,
+"d": 1.984,
+"id": "rewind",
+"fx": "pop"
+},
+{
+"s": 22.624,
+"d": 1.984,
+"id": "archive",
+"fx": "wipe"
+},
+{
+"s": 24.608,
+"d": 2.208,
+"id": "firsts",
+"fx": "pop"
+},
+{
+"s": 26.816,
+"d": 2.208,
+"id": "novel",
+"fx": "flip"
+},
+{
+"s": 29.023,
+"d": 2.208,
+"id": "burst",
+"fx": "pop"
+},
+{
+"s": 31.231,
+"d": 2.452,
+"id": "detail",
+"fx": "blur"
+},
+{
+"s": 33.683,
+"d": 2.452,
+"id": "drawers",
+"fx": "pop"
+},
+{
+"s": 36.136,
+"d": 2.452,
+"id": "reel",
+"fx": "glitch"
+},
+{
+"s": 38.588,
+"d": 2.114,
+"id": "blend",
+"fx": "pop"
+},
+{
+"s": 40.702,
+"d": 2.114,
+"id": "stack",
+"fx": "wipe"
+},
+{
+"s": 42.817,
+"d": 2.114,
+"id": "fade",
+"fx": "pop"
+},
+{
+"s": 44.931,
+"d": 1.773,
+"id": "twolines",
+"fx": "flip"
+},
+{
+"s": 46.704,
+"d": 1.773,
+"id": "retro",
+"fx": "pop"
+},
+{
+"s": 48.478,
+"d": 1.773,
+"id": "twoclocks",
+"fx": "blur"
+},
+{
+"s": 50.251,
+"d": 2.152,
+"id": "flyclock",
+"fx": "pop"
+},
+{
+"s": 52.403,
+"d": 2.152,
+"id": "novelweek",
+"fx": "glitch"
+},
+{
+"s": 54.556,
+"d": 2.152,
+"id": "hindsight",
+"fx": "pop"
+},
+{
+"s": 56.708,
+"d": 2.171,
+"id": "dullweek",
+"fx": "wipe"
+},
+{
+"s": 58.879,
+"d": 2.171,
+"id": "drip",
+"fx": "pop"
+},
+{
+"s": 61.05,
+"d": 2.171,
+"id": "shrinkweek",
+"fx": "flip"
+},
+{
+"s": 63.221,
+"d": 2.502,
+"id": "lens",
+"fx": "pop"
+},
+{
+"s": 65.723,
+"d": 2.502,
+"id": "sieve",
+"fx": "blur"
+},
+{
+"s": 68.225,
+"d": 1.923,
+"id": "tape",
+"fx": "pop"
+},
+{
+"s": 70.148,
+"d": 1.923,
+"id": "emptyarchive",
+"fx": "glitch"
+},
+{
+"s": 72.071,
+"d": 1.923,
+"id": "notfaster",
+"fx": "pop"
+},
+{
+"s": 73.994,
+"d": 2.367,
+"id": "breakgrid",
+"fx": "wipe"
+},
+{
+"s": 76.361,
+"d": 2.367,
+"id": "newroute",
+"fx": "pop"
+},
+{
+"s": 78.728,
+"d": 2.367,
+"id": "longyear",
+"fx": "flip"
+}
+],
+"intr": []
+}
