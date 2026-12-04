@@ -1,0 +1,367 @@
+{
+"duration": 69.305,
+"brand": 66.205,
+"lines": [
+{
+"s": 0,
+"e": 3.656,
+"head": "YOU'RE PRACTISING THE LIFE|YOU'LL EVENTUALLY LIVE.",
+"pill": "DAY 1 \u00b7 SELF-TRUST 50",
+"demos": [
+"loop",
+"script"
+]
+},
+{
+"s": 3.656,
+"e": 8.745,
+"head": "EVERY MORNING IS|A REHEARSAL.",
+"pill": "DAY 7 \u00b7 SELF-TRUST 46",
+"demos": [
+"morning",
+"days",
+"rehearsal"
+]
+},
+{
+"s": 8.745,
+"e": 13.392,
+"head": "AVOID IT OFTEN ENOUGH.|YOU PRACTISE AVOIDANCE.",
+"pill": "DAY 30 \u00b7 SELF-TRUST 38",
+"demos": [
+"avoid",
+"groove"
+]
+},
+{
+"s": 13.392,
+"e": 17.679,
+"head": "POSTPONE THE DECISION.|YOU PRACTISE HESITATION.",
+"pill": "DAY 90 \u00b7 SELF-TRUST 30",
+"demos": [
+"postpone",
+"hover"
+]
+},
+{
+"s": 17.679,
+"e": 24.302,
+"head": "REPEAT IT ENOUGH.|IT RUNS ON AUTOPILOT.",
+"pill": "DAY 365 \u00b7 SELF-TRUST 21",
+"demos": [
+"autopilot",
+"cue",
+"wiring"
+]
+},
+{
+"s": 24.302,
+"e": 26.589,
+"head": "NOW FLIP|THE REHEARSAL.",
+"pill": "DAY 1 \u00b7 SELF-TRUST 21",
+"demos": [
+"flip",
+"rewind"
+]
+},
+{
+"s": 26.589,
+"e": 32.153,
+"head": "LEARN. KEEP YOUR WORD.|HARD THING FIRST.",
+"pill": "DAY 14 \u00b7 SELF-TRUST 30",
+"demos": [
+"triad",
+"split",
+"firstthing"
+]
+},
+{
+"s": 32.153,
+"e": 38.835,
+"head": "REINFORCED BY REPEATS.|READ AS IDENTITY.",
+"pill": "DAY 60 \u00b7 SELF-TRUST 41",
+"demos": [
+"strands",
+"skill",
+"mirror"
+]
+},
+{
+"s": 38.835,
+"e": 43.392,
+"head": "KEEP YOUR WORD TO YOURSELF.|START TRUSTING YOURSELF.",
+"pill": "DAY 120 \u00b7 SELF-TRUST 55",
+"demos": [
+"promises",
+"bridge"
+]
+},
+{
+"s": 43.392,
+"e": 48.615,
+"head": "YOUR SURROUNDINGS|WRITE PART OF THE SCRIPT.",
+"pill": "DAY 180 \u00b7 SELF-TRUST 63",
+"demos": [
+"environment",
+"tilt",
+"friction"
+]
+},
+{
+"s": 48.615,
+"e": 55.377,
+"head": "HABITS DON'T DECIDE|EVERYTHING.",
+"pill": "DAY 240 \u00b7 SELF-TRUST 70",
+"demos": [
+"factors",
+"terrain",
+"starts"
+]
+},
+{
+"s": 55.377,
+"e": 59.172,
+"head": "THEY DECIDE THE DIRECTION|YOU'RE PRACTISING IN.",
+"pill": "DAY 300 \u00b7 SELF-TRUST 77",
+"demos": [
+"trajectories",
+"vector"
+]
+},
+{
+"s": 59.172,
+"e": 66.205,
+"head": "EVERY DAY,|YOU'RE REHEARSING|YOUR FUTURE.",
+"pill": "DAY 365 \u00b7 SELF-TRUST 84",
+"demos": [
+"year",
+"pattern",
+"corridor"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 1.828,
+"id": "loop",
+"fx": "pop"
+},
+{
+"s": 1.828,
+"d": 1.828,
+"id": "script",
+"fx": "glitch"
+},
+{
+"s": 3.656,
+"d": 1.696,
+"id": "morning",
+"fx": "pop"
+},
+{
+"s": 5.352,
+"d": 1.696,
+"id": "days",
+"fx": "wipe"
+},
+{
+"s": 7.049,
+"d": 1.696,
+"id": "rehearsal",
+"fx": "pop"
+},
+{
+"s": 8.745,
+"d": 2.324,
+"id": "avoid",
+"fx": "flip"
+},
+{
+"s": 11.069,
+"d": 2.324,
+"id": "groove",
+"fx": "pop"
+},
+{
+"s": 13.392,
+"d": 2.143,
+"id": "postpone",
+"fx": "blur"
+},
+{
+"s": 15.535,
+"d": 2.143,
+"id": "hover",
+"fx": "pop"
+},
+{
+"s": 17.679,
+"d": 2.208,
+"id": "autopilot",
+"fx": "glitch"
+},
+{
+"s": 19.887,
+"d": 2.208,
+"id": "cue",
+"fx": "pop"
+},
+{
+"s": 22.094,
+"d": 2.208,
+"id": "wiring",
+"fx": "wipe"
+},
+{
+"s": 24.302,
+"d": 1.143,
+"id": "flip",
+"fx": "pop"
+},
+{
+"s": 25.445,
+"d": 1.143,
+"id": "rewind",
+"fx": "flip"
+},
+{
+"s": 26.589,
+"d": 1.855,
+"id": "triad",
+"fx": "pop"
+},
+{
+"s": 28.444,
+"d": 1.855,
+"id": "split",
+"fx": "blur"
+},
+{
+"s": 30.298,
+"d": 1.855,
+"id": "firstthing",
+"fx": "pop"
+},
+{
+"s": 32.153,
+"d": 2.227,
+"id": "strands",
+"fx": "glitch"
+},
+{
+"s": 34.38,
+"d": 2.227,
+"id": "skill",
+"fx": "pop"
+},
+{
+"s": 36.608,
+"d": 2.227,
+"id": "mirror",
+"fx": "wipe"
+},
+{
+"s": 38.835,
+"d": 2.279,
+"id": "promises",
+"fx": "pop"
+},
+{
+"s": 41.114,
+"d": 2.279,
+"id": "bridge",
+"fx": "flip"
+},
+{
+"s": 43.392,
+"d": 1.741,
+"id": "environment",
+"fx": "pop"
+},
+{
+"s": 45.133,
+"d": 1.741,
+"id": "tilt",
+"fx": "blur"
+},
+{
+"s": 46.874,
+"d": 1.741,
+"id": "friction",
+"fx": "pop"
+},
+{
+"s": 48.615,
+"d": 2.254,
+"id": "factors",
+"fx": "glitch"
+},
+{
+"s": 50.869,
+"d": 2.254,
+"id": "terrain",
+"fx": "pop"
+},
+{
+"s": 53.123,
+"d": 2.254,
+"id": "starts",
+"fx": "wipe"
+},
+{
+"s": 55.377,
+"d": 1.898,
+"id": "trajectories",
+"fx": "pop"
+},
+{
+"s": 57.275,
+"d": 1.898,
+"id": "vector",
+"fx": "flip"
+},
+{
+"s": 59.172,
+"d": 2.344,
+"id": "year",
+"fx": "pop"
+},
+{
+"s": 61.516,
+"d": 2.344,
+"id": "pattern",
+"fx": "blur"
+},
+{
+"s": 63.861,
+"d": 2.344,
+"id": "corridor",
+"fx": "pop"
+}
+],
+"intr": [
+0.914,
+2.742,
+3.927,
+4.504,
+5.623,
+6.2,
+7.32,
+7.897,
+9.117,
+9.907,
+11.441,
+12.231,
+13.735,
+14.463,
+15.878,
+16.607,
+18.032,
+18.783,
+20.24,
+20.991,
+22.447,
+23.198
+]
+}

@@ -1,0 +1,288 @@
+{
+"duration": 52.382,
+"brand": 49.282,
+"lines": [
+{
+"s": 0,
+"e": 2.298,
+"head": "LARP IT|TILL YOU MAKE IT.",
+"pill": "IMAGE 90 \u00b7 SUBSTANCE 8",
+"demos": [
+"facade",
+"stage"
+]
+},
+{
+"s": 2.298,
+"e": 6.518,
+"head": "NOT THE RENTED CAR.|NOT THE FAKE LIFESTYLE.",
+"pill": "IMAGE 94 \u00b7 SUBSTANCE 6",
+"demos": [
+"rented",
+"afford"
+]
+},
+{
+"s": 6.518,
+"e": 10.258,
+"head": "LOOKING SUCCESSFUL|IS A PERFORMANCE.",
+"pill": "IMAGE 97 \u00b7 SUBSTANCE 4",
+"demos": [
+"audience",
+"filter"
+]
+},
+{
+"s": 10.258,
+"e": 14.807,
+"head": "THEIR HIGHLIGHTS|DISTORT YOUR PICTURE.",
+"pill": "IMAGE 99 \u00b7 SUBSTANCE 3",
+"demos": [
+"highlights",
+"lens"
+]
+},
+{
+"s": 14.807,
+"e": 18.583,
+"head": "BORROW YOUR|FUTURE SELF'S STANDARDS.",
+"pill": "IMAGE 60 \u00b7 SUBSTANCE 18",
+"demos": [
+"future",
+"borrow"
+]
+},
+{
+"s": 18.583,
+"e": 22.999,
+"head": "GOOD WITH MONEY?|DECIDE DELIBERATELY TODAY.",
+"pill": "IMAGE 42 \u00b7 SUBSTANCE 32",
+"demos": [
+"decision",
+"jars"
+]
+},
+{
+"s": 22.999,
+"e": 26.638,
+"head": "WANT DISCIPLINE?|KEEP ONE PROMISE.",
+"pill": "IMAGE 30 \u00b7 SUBSTANCE 45",
+"demos": [
+"promise",
+"week"
+]
+},
+{
+"s": 26.638,
+"e": 30.544,
+"head": "WE LEARN WHO WE ARE|BY WATCHING WHAT WE DO.",
+"pill": "IMAGE 22 \u00b7 SUBSTANCE 57",
+"demos": [
+"observe",
+"identity"
+]
+},
+{
+"s": 30.544,
+"e": 35.23,
+"head": "EVERY REPEAT IS|EVIDENCE YOU CAN.",
+"pill": "IMAGE 15 \u00b7 SUBSTANCE 69",
+"demos": [
+"evidence",
+"efficacy"
+]
+},
+{
+"s": 35.23,
+"e": 39.205,
+"head": "IT WON'T REPLACE SKILL,|EFFORT OR TIME.",
+"pill": "IMAGE 10 \u00b7 SUBSTANCE 78",
+"demos": [
+"gears",
+"curve"
+]
+},
+{
+"s": 39.205,
+"e": 42.511,
+"head": "BUT IT POINTS THEM|THE RIGHT WAY.",
+"pill": "IMAGE 6 \u00b7 SUBSTANCE 88",
+"demos": [
+"aim",
+"compass"
+]
+},
+{
+"s": 42.511,
+"e": 49.282,
+"head": "DON'T PRETEND TO HAVE|THE RESULTS.|PRACTISE THE BEHAVIOURS|THAT CREATE THEM.",
+"pill": "IMAGE 2 \u00b7 SUBSTANCE 100",
+"demos": [
+"foundation",
+"built"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 1.149,
+"id": "facade",
+"fx": "pop"
+},
+{
+"s": 1.149,
+"d": 1.149,
+"id": "stage",
+"fx": "glitch"
+},
+{
+"s": 2.298,
+"d": 2.11,
+"id": "rented",
+"fx": "pop"
+},
+{
+"s": 4.408,
+"d": 2.11,
+"id": "afford",
+"fx": "wipe"
+},
+{
+"s": 6.518,
+"d": 1.87,
+"id": "audience",
+"fx": "pop"
+},
+{
+"s": 8.388,
+"d": 1.87,
+"id": "filter",
+"fx": "flip"
+},
+{
+"s": 10.258,
+"d": 2.274,
+"id": "highlights",
+"fx": "pop"
+},
+{
+"s": 12.533,
+"d": 2.274,
+"id": "lens",
+"fx": "blur"
+},
+{
+"s": 14.807,
+"d": 1.888,
+"id": "future",
+"fx": "pop"
+},
+{
+"s": 16.695,
+"d": 1.888,
+"id": "borrow",
+"fx": "glitch"
+},
+{
+"s": 18.583,
+"d": 2.208,
+"id": "decision",
+"fx": "pop"
+},
+{
+"s": 20.791,
+"d": 2.208,
+"id": "jars",
+"fx": "wipe"
+},
+{
+"s": 22.999,
+"d": 1.819,
+"id": "promise",
+"fx": "pop"
+},
+{
+"s": 24.819,
+"d": 1.819,
+"id": "week",
+"fx": "flip"
+},
+{
+"s": 26.638,
+"d": 1.953,
+"id": "observe",
+"fx": "pop"
+},
+{
+"s": 28.591,
+"d": 1.953,
+"id": "identity",
+"fx": "blur"
+},
+{
+"s": 30.544,
+"d": 2.343,
+"id": "evidence",
+"fx": "pop"
+},
+{
+"s": 32.887,
+"d": 2.343,
+"id": "efficacy",
+"fx": "glitch"
+},
+{
+"s": 35.23,
+"d": 1.988,
+"id": "gears",
+"fx": "pop"
+},
+{
+"s": 37.218,
+"d": 1.988,
+"id": "curve",
+"fx": "wipe"
+},
+{
+"s": 39.205,
+"d": 1.653,
+"id": "aim",
+"fx": "pop"
+},
+{
+"s": 40.858,
+"d": 1.653,
+"id": "compass",
+"fx": "flip"
+},
+{
+"s": 42.511,
+"d": 3.386,
+"id": "foundation",
+"fx": "pop"
+},
+{
+"s": 45.897,
+"d": 3.386,
+"id": "built",
+"fx": "blur"
+}
+],
+"intr": [
+0.575,
+1.724,
+2.636,
+3.353,
+4.746,
+5.463,
+6.817,
+7.453,
+8.687,
+9.323,
+10.622,
+11.395,
+12.897,
+13.67
+]
+}

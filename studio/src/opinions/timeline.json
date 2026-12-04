@@ -1,0 +1,368 @@
+{
+"duration": 67.634,
+"brand": 64.534,
+"lines": [
+{
+"s": 0,
+"e": 6.069,
+"head": "THEIR OPINIONS|MEAN NOTHING.",
+"pill": "OPINIONS 12 \u00b7 CLARITY 30",
+"demos": [
+"signals",
+"rent",
+"table"
+]
+},
+{
+"s": 6.069,
+"e": 9.856,
+"head": "THEY'RE NOT UP|AT 5 AM.",
+"pill": "OPINIONS 60 \u00b7 CLARITY 26",
+"demos": [
+"alarm5",
+"grind"
+]
+},
+{
+"s": 9.856,
+"e": 12.621,
+"head": "SO WHY LET THEM|RUN YOUR LIFE?",
+"pill": "OPINIONS 180 \u00b7 CLARITY 22",
+"demos": [
+"strings",
+"wheel"
+]
+},
+{
+"s": 12.621,
+"e": 19.786,
+"head": "YOU SHRINK TO AVOID|A JUDGEMENT THAT NEVER COMES.",
+"pill": "OPINIONS 480 \u00b7 CLARITY 16",
+"demos": [
+"draft",
+"shrink",
+"doors"
+]
+},
+{
+"s": 19.786,
+"e": 25.694,
+"head": "REJECTION FEELS LIKE THREAT.|APPROVAL FEELS LIKE SAFETY.",
+"pill": "OPINIONS 999 \u00b7 CLARITY 10",
+"demos": [
+"threat",
+"conform",
+"refill"
+]
+},
+{
+"s": 25.694,
+"e": 31.008,
+"head": "THE LOUDEST CRITIC|HAS OFTEN NEVER TRIED.",
+"pill": "OPINIONS 400 \u00b7 CLARITY 24",
+"demos": [
+"stairs",
+"shadow",
+"megaphone"
+]
+},
+{
+"s": 31.008,
+"e": 36.567,
+"head": "NOBODY'S WATCHING|AS CLOSELY AS YOU THINK.",
+"pill": "OPINIONS 120 \u00b7 CLARITY 38",
+"demos": [
+"spotlight",
+"cones",
+"estimate"
+]
+},
+{
+"s": 36.567,
+"e": 42.974,
+"head": "INFORMED FEEDBACK|MAKES YOU BETTER.",
+"pill": "OPINIONS 12 \u00b7 CLARITY 52",
+"demos": [
+"sieve",
+"loop",
+"sharpen"
+]
+},
+{
+"s": 42.974,
+"e": 48.748,
+"head": "THE REST|IS NOISE.",
+"pill": "OPINIONS 3 \u00b7 CLARITY 63",
+"demos": [
+"noise",
+"mute",
+"everyone"
+]
+},
+{
+"s": 48.748,
+"e": 52.184,
+"head": "NO PERMISSION|NEEDED.",
+"pill": "OPINIONS 2 \u00b7 CLARITY 74",
+"demos": [
+"stamp",
+"bigger"
+]
+},
+{
+"s": 52.184,
+"e": 55.589,
+"head": "NO VALIDATION|REQUIRED.",
+"pill": "OPINIONS 1 \u00b7 CLARITY 83",
+"demos": [
+"peak",
+"unplug"
+]
+},
+{
+"s": 55.589,
+"e": 59.531,
+"head": "THEIR LIMITS|AREN'T YOURS.",
+"pill": "OPINIONS 1 \u00b7 CLARITY 92",
+"demos": [
+"cage",
+"unlimited"
+]
+},
+{
+"s": 59.531,
+"e": 64.534,
+"head": "STOP LETTING|OTHER PEOPLE'S OPINIONS|WRITE YOUR LIFE.",
+"pill": "OPINIONS 1 \u00b7 CLARITY 100",
+"demos": [
+"pen",
+"clear"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 2.023,
+"id": "signals",
+"fx": "pop"
+},
+{
+"s": 2.023,
+"d": 2.023,
+"id": "rent",
+"fx": "glitch"
+},
+{
+"s": 4.046,
+"d": 2.023,
+"id": "table",
+"fx": "pop"
+},
+{
+"s": 6.069,
+"d": 1.894,
+"id": "alarm5",
+"fx": "wipe"
+},
+{
+"s": 7.963,
+"d": 1.894,
+"id": "grind",
+"fx": "pop"
+},
+{
+"s": 9.856,
+"d": 1.382,
+"id": "strings",
+"fx": "flip"
+},
+{
+"s": 11.239,
+"d": 1.382,
+"id": "wheel",
+"fx": "pop"
+},
+{
+"s": 12.621,
+"d": 2.388,
+"id": "draft",
+"fx": "blur"
+},
+{
+"s": 15.009,
+"d": 2.388,
+"id": "shrink",
+"fx": "pop"
+},
+{
+"s": 17.398,
+"d": 2.388,
+"id": "doors",
+"fx": "glitch"
+},
+{
+"s": 19.786,
+"d": 1.969,
+"id": "threat",
+"fx": "pop"
+},
+{
+"s": 21.755,
+"d": 1.969,
+"id": "conform",
+"fx": "wipe"
+},
+{
+"s": 23.725,
+"d": 1.969,
+"id": "refill",
+"fx": "pop"
+},
+{
+"s": 25.694,
+"d": 1.771,
+"id": "stairs",
+"fx": "flip"
+},
+{
+"s": 27.465,
+"d": 1.771,
+"id": "shadow",
+"fx": "pop"
+},
+{
+"s": 29.237,
+"d": 1.771,
+"id": "megaphone",
+"fx": "blur"
+},
+{
+"s": 31.008,
+"d": 1.853,
+"id": "spotlight",
+"fx": "pop"
+},
+{
+"s": 32.861,
+"d": 1.853,
+"id": "cones",
+"fx": "glitch"
+},
+{
+"s": 34.714,
+"d": 1.853,
+"id": "estimate",
+"fx": "pop"
+},
+{
+"s": 36.567,
+"d": 2.136,
+"id": "sieve",
+"fx": "wipe"
+},
+{
+"s": 38.703,
+"d": 2.136,
+"id": "loop",
+"fx": "pop"
+},
+{
+"s": 40.838,
+"d": 2.136,
+"id": "sharpen",
+"fx": "flip"
+},
+{
+"s": 42.974,
+"d": 1.925,
+"id": "noise",
+"fx": "pop"
+},
+{
+"s": 44.899,
+"d": 1.925,
+"id": "mute",
+"fx": "blur"
+},
+{
+"s": 46.823,
+"d": 1.925,
+"id": "everyone",
+"fx": "pop"
+},
+{
+"s": 48.748,
+"d": 1.718,
+"id": "stamp",
+"fx": "glitch"
+},
+{
+"s": 50.466,
+"d": 1.718,
+"id": "bigger",
+"fx": "pop"
+},
+{
+"s": 52.184,
+"d": 1.703,
+"id": "peak",
+"fx": "wipe"
+},
+{
+"s": 53.887,
+"d": 1.703,
+"id": "unplug",
+"fx": "pop"
+},
+{
+"s": 55.589,
+"d": 1.971,
+"id": "cage",
+"fx": "flip"
+},
+{
+"s": 57.56,
+"d": 1.971,
+"id": "unlimited",
+"fx": "pop"
+},
+{
+"s": 59.531,
+"d": 2.502,
+"id": "pen",
+"fx": "blur"
+},
+{
+"s": 62.033,
+"d": 2.502,
+"id": "clear",
+"fx": "pop"
+}
+],
+"intr": [
+1.012,
+3.035,
+5.058,
+6.372,
+7.016,
+8.266,
+8.91,
+10.077,
+10.547,
+11.46,
+11.93,
+13.003,
+13.815,
+15.391,
+16.203,
+17.78,
+18.592,
+20.101,
+20.771,
+22.07,
+22.739,
+24.04,
+24.71
+]
+}
