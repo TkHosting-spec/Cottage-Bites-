@@ -1,0 +1,90 @@
+[
+ [
+  "GET A JOB. SAVE.|DON'T TAKE RISKS.",
+  "KEEP 0 · UPDATE 0",
+  [
+   "rules",
+   "path",
+   "handed"
+  ]
+ ],
+ [
+  "SOME STILL WORKS.|SOME NEEDS AN UPDATE.",
+  "KEEP 0 · UPDATE 0",
+  [
+   "keepcol",
+   "updatecol"
+  ]
+ ],
+ [
+  "KEEP:|SPEND LESS THAN YOU EARN.",
+  "KEEP 1 · UPDATE 0",
+  [
+   "keep",
+   "budget"
+  ]
+ ],
+ [
+  "UPDATE:|A SALARY STOPS WHEN YOU DO.",
+  "KEEP 1 · UPDATE 1",
+  [
+   "hours",
+   "twoflows"
+  ]
+ ],
+ [
+  "SO ALSO|OWN SOMETHING.",
+  "KEEP 1 · UPDATE 1",
+  [
+   "stake",
+   "streams"
+  ]
+ ],
+ [
+  "UPDATE:|IDLE CASH LOSES VALUE.",
+  "KEEP 1 · UPDATE 2",
+  [
+   "jar",
+   "idlework"
+  ]
+ ],
+ [
+  "SAFETY NET FIRST.|THEN INVEST LONG TERM.",
+  "KEEP 1 · UPDATE 2",
+  [
+   "fund",
+   "patience"
+  ]
+ ],
+ [
+  "UPDATE:|NO RISK ISN'T SAFE.",
+  "KEEP 1 · UPDATE 3",
+  [
+   "shield",
+   "doors"
+  ]
+ ],
+ [
+  "TAKE SMALL RISKS|YOU CAN AFFORD.",
+  "KEEP 1 · UPDATE 3",
+  [
+   "manage"
+  ]
+ ],
+ [
+  "KEEP WHAT WORKS.|UPDATE THE REST.",
+  "KEEP 1 · UPDATE 3",
+  [
+   "oldmap",
+   "sort"
+  ]
+ ],
+ [
+  "YOU CAN RESPECT YOUR PARENTS|WITHOUT REPEATING EVERY|FINANCIAL DECISION THEY MADE.",
+  "KEEP 1 · UPDATE 3",
+  [
+   "branch",
+   "understood"
+  ]
+ ]
+]

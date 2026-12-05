@@ -1,0 +1,251 @@
+{
+"duration": 69.405,
+"brand": 66.305,
+"lines": [
+{
+"s": 0,
+"e": 6.155,
+"head": "GET A JOB. SAVE.|DON'T TAKE RISKS.",
+"pill": "KEEP 0 \u00b7 UPDATE 0",
+"demos": [
+"rules",
+"path",
+"handed"
+]
+},
+{
+"s": 6.155,
+"e": 12.571,
+"head": "SOME STILL WORKS.|SOME NEEDS AN UPDATE.",
+"pill": "KEEP 0 \u00b7 UPDATE 0",
+"demos": [
+"keepcol",
+"updatecol"
+]
+},
+{
+"s": 12.571,
+"e": 17.614,
+"head": "KEEP:|SPEND LESS THAN YOU EARN.",
+"pill": "KEEP 1 \u00b7 UPDATE 0",
+"demos": [
+"keep",
+"budget"
+]
+},
+{
+"s": 17.614,
+"e": 24.522,
+"head": "UPDATE:|A SALARY STOPS WHEN YOU DO.",
+"pill": "KEEP 1 \u00b7 UPDATE 1",
+"demos": [
+"hours",
+"twoflows"
+]
+},
+{
+"s": 24.522,
+"e": 30.173,
+"head": "SO ALSO|OWN SOMETHING.",
+"pill": "KEEP 1 \u00b7 UPDATE 1",
+"demos": [
+"stake",
+"streams"
+]
+},
+{
+"s": 30.173,
+"e": 37.136,
+"head": "UPDATE:|IDLE CASH LOSES VALUE.",
+"pill": "KEEP 1 \u00b7 UPDATE 2",
+"demos": [
+"jar",
+"idlework"
+]
+},
+{
+"s": 37.136,
+"e": 42.171,
+"head": "SAFETY NET FIRST.|THEN INVEST LONG TERM.",
+"pill": "KEEP 1 \u00b7 UPDATE 2",
+"demos": [
+"fund",
+"patience"
+]
+},
+{
+"s": 42.171,
+"e": 48.718,
+"head": "UPDATE:|NO RISK ISN'T SAFE.",
+"pill": "KEEP 1 \u00b7 UPDATE 3",
+"demos": [
+"shield",
+"doors"
+]
+},
+{
+"s": 48.718,
+"e": 52.998,
+"head": "TAKE SMALL RISKS|YOU CAN AFFORD.",
+"pill": "KEEP 1 \u00b7 UPDATE 3",
+"demos": [
+"manage"
+]
+},
+{
+"s": 52.998,
+"e": 60.012,
+"head": "KEEP WHAT WORKS.|UPDATE THE REST.",
+"pill": "KEEP 1 \u00b7 UPDATE 3",
+"demos": [
+"oldmap",
+"sort"
+]
+},
+{
+"s": 60.012,
+"e": 66.305,
+"head": "YOU CAN RESPECT YOUR PARENTS|WITHOUT REPEATING EVERY|FINANCIAL DECISION THEY MADE.",
+"pill": "KEEP 1 \u00b7 UPDATE 3",
+"demos": [
+"branch",
+"understood"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 2.052,
+"id": "rules",
+"fx": "pop"
+},
+{
+"s": 2.052,
+"d": 2.052,
+"id": "path",
+"fx": "glitch"
+},
+{
+"s": 4.103,
+"d": 2.052,
+"id": "handed",
+"fx": "pop"
+},
+{
+"s": 6.155,
+"d": 3.208,
+"id": "keepcol",
+"fx": "wipe"
+},
+{
+"s": 9.363,
+"d": 3.208,
+"id": "updatecol",
+"fx": "pop"
+},
+{
+"s": 12.571,
+"d": 2.521,
+"id": "keep",
+"fx": "flip"
+},
+{
+"s": 15.093,
+"d": 2.521,
+"id": "budget",
+"fx": "pop"
+},
+{
+"s": 17.614,
+"d": 3.454,
+"id": "hours",
+"fx": "blur"
+},
+{
+"s": 21.068,
+"d": 3.454,
+"id": "twoflows",
+"fx": "pop"
+},
+{
+"s": 24.522,
+"d": 2.825,
+"id": "stake",
+"fx": "glitch"
+},
+{
+"s": 27.347,
+"d": 2.825,
+"id": "streams",
+"fx": "pop"
+},
+{
+"s": 30.173,
+"d": 3.482,
+"id": "jar",
+"fx": "wipe"
+},
+{
+"s": 33.654,
+"d": 3.482,
+"id": "idlework",
+"fx": "pop"
+},
+{
+"s": 37.136,
+"d": 2.517,
+"id": "fund",
+"fx": "flip"
+},
+{
+"s": 39.654,
+"d": 2.517,
+"id": "patience",
+"fx": "pop"
+},
+{
+"s": 42.171,
+"d": 3.274,
+"id": "shield",
+"fx": "blur"
+},
+{
+"s": 45.445,
+"d": 3.274,
+"id": "doors",
+"fx": "pop"
+},
+{
+"s": 48.718,
+"d": 4.28,
+"id": "manage",
+"fx": "glitch"
+},
+{
+"s": 52.998,
+"d": 3.507,
+"id": "oldmap",
+"fx": "pop"
+},
+{
+"s": 56.505,
+"d": 3.507,
+"id": "sort",
+"fx": "wipe"
+},
+{
+"s": 60.012,
+"d": 3.147,
+"id": "branch",
+"fx": "pop"
+},
+{
+"s": 63.159,
+"d": 3.147,
+"id": "understood",
+"fx": "flip"
+}
+],
+"intr": []
+}
