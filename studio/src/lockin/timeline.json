@@ -1,0 +1,196 @@
+{
+"duration": 69.054,
+"brand": 65.954,
+"lines": [
+{
+"s": 0,
+"e": 5.324,
+"head": "PLANNING TO CHANGE|ON JANUARY 1ST.",
+"pill": "DAYS LEFT 27 \u00b7 DAYS DONE 0",
+"demos": [
+"jan1"
+]
+},
+{
+"s": 5.324,
+"e": 9.663,
+"head": "YOU COULD BE|WEEKS AHEAD.",
+"pill": "DAYS LEFT 27 \u00b7 DAYS DONE 0",
+"demos": [
+"ahead"
+]
+},
+{
+"s": 9.663,
+"e": 16.321,
+"head": "BE HONEST.|YOU'VE GOT THE LIST.",
+"pill": "DAYS LEFT 27 \u00b7 DAYS DONE 0",
+"demos": [
+"list"
+]
+},
+{
+"s": 16.321,
+"e": 22.871,
+"head": "RIGHT NOW?|IN BED, WATCHING THIS.",
+"pill": "DAYS LEFT 27 \u00b7 DAYS DONE 0",
+"demos": [
+"bed",
+"wrotebed"
+]
+},
+{
+"s": 22.871,
+"e": 29.689,
+"head": "A CLEAN SLATE|MAKES WAITING FEEL OKAY.",
+"pill": "DAYS LEFT 27 \u00b7 DAYS DONE 0",
+"demos": [
+"slate",
+"push"
+]
+},
+{
+"s": 29.689,
+"e": 37.343,
+"head": "TWO PEOPLE.|SAME FOUR WEEKS.",
+"pill": "DAYS LEFT 26 \u00b7 DAYS DONE 1",
+"demos": [
+"two"
+]
+},
+{
+"s": 37.343,
+"e": 43.805,
+"head": "SMALL. BORING.|EASIER EVERY TIME.",
+"pill": "DAYS LEFT 20 \u00b7 DAYS DONE 7",
+"demos": [
+"again"
+]
+},
+{
+"s": 43.805,
+"e": 49.904,
+"head": "BY JANUARY:|DAY ONE VS. WEEKS IN.",
+"pill": "DAYS LEFT 0 \u00b7 DAYS DONE 27",
+"demos": [
+"tracks"
+]
+},
+{
+"s": 49.904,
+"e": 55.009,
+"head": "YOUR PROGRESS,|NOT YOUR STARTING LINE.",
+"pill": "DAYS LEFT 0 \u00b7 DAYS DONE 27",
+"demos": [
+"line"
+]
+},
+{
+"s": 55.009,
+"e": 59.578,
+"head": "PHONE AWAY.|ONE THING. TODAY.",
+"pill": "DAYS LEFT 0 \u00b7 DAYS DONE 27",
+"demos": [
+"phoneaway",
+"onething"
+]
+},
+{
+"s": 59.578,
+"e": 65.954,
+"head": "LOCK IN NOW.",
+"pill": "DAYS LEFT 0 \u00b7 DAYS DONE 27",
+"demos": [
+"lockin"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 5.324,
+"id": "jan1",
+"fx": "pop"
+},
+{
+"s": 5.324,
+"d": 4.339,
+"id": "ahead",
+"fx": "glitch"
+},
+{
+"s": 9.663,
+"d": 6.658,
+"id": "list",
+"fx": "pop"
+},
+{
+"s": 16.321,
+"d": 3.275,
+"id": "bed",
+"fx": "wipe"
+},
+{
+"s": 19.596,
+"d": 3.275,
+"id": "wrotebed",
+"fx": "pop"
+},
+{
+"s": 22.871,
+"d": 3.409,
+"id": "slate",
+"fx": "flip"
+},
+{
+"s": 26.28,
+"d": 3.409,
+"id": "push",
+"fx": "pop"
+},
+{
+"s": 29.689,
+"d": 7.654,
+"id": "two",
+"fx": "blur"
+},
+{
+"s": 37.343,
+"d": 6.462,
+"id": "again",
+"fx": "pop"
+},
+{
+"s": 43.805,
+"d": 6.099,
+"id": "tracks",
+"fx": "glitch"
+},
+{
+"s": 49.904,
+"d": 5.105,
+"id": "line",
+"fx": "pop"
+},
+{
+"s": 55.009,
+"d": 2.285,
+"id": "phoneaway",
+"fx": "wipe"
+},
+{
+"s": 57.294,
+"d": 2.285,
+"id": "onething",
+"fx": "pop"
+},
+{
+"s": 59.578,
+"d": 6.376,
+"id": "lockin",
+"fx": "flip"
+}
+],
+"intr": [],
+"split": 61.289
+}

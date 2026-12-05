@@ -1,0 +1,208 @@
+/* ===================================================================== lock-in helpers */
+/* a sticky note */
+const Sticky: React.FC<{x: number; y: number; t: string; t2?: string; rot?: number; s?: number; o?: number}> = ({x, y, t, t2, rot = 0, s = 1, o = 1}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    <rect x={-95} y={-80} width={190} height={160} rx={6} fill={C.card} />
+    <rect x={-95} y={-80} width={190} height={22} rx={6} fill={C.line} />
+    <text y={t2 ? -2 : 18} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.bg} textAnchor="middle">{t}</text>
+    {t2 && <text y={36} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.b3} textAnchor="middle">{t2}</text>}
+  </g>
+);
+/* a month calendar page with an optional glowing day */
+const CalPage: React.FC<{x: number; y: number; mon: string; hi?: number; s?: number; o?: number; cross?: number; days?: number}> = ({x, y, mon, hi = -1, s = 1, o = 1, cross = 0, days = 31}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <rect x={-260} y={-230} width={520} height={460} rx={22} fill={C.deep} stroke={C.line} strokeWidth={3} />
+    <rect x={-260} y={-230} width={520} height={84} rx={22} fill={C.b3} />
+    <text y={-174} fontFamily={SANS} fontSize={40} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={8}>{mon}</text>
+    {range(days).map((i) => { const cx = -210 + (i % 7) * 70, cy = -100 + Math.floor(i / 7) * 62; const isHi = i + 1 === hi; const crossed = i < cross; return <g key={i}>
+      {isHi && <circle cx={cx} cy={cy - 8} r={30} fill={C.b3} stroke="#fff" strokeWidth={3} />}
+      <text x={cx} y={cy} fontFamily={SANS} fontSize={24} fontWeight={800} fill={isHi ? '#fff' : crossed ? C.grey : C.line} textAnchor="middle">{i + 1}</text>
+      {crossed && <path d={`M${cx - 14},${cy - 20} L${cx + 14},${cy + 4}`} stroke={C.grey} strokeWidth={3} strokeLinecap="round" />}
+    </g>; })}
+  </g>
+);
+/* a bed seen side-on (blanket + pillow), centred on x,y */
+const Bed: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-330} y={-10} width={660} height={90} rx={18} fill={C.navy} stroke={C.dim} strokeWidth={3} />
+    <path d="M-300,-10 C-200,-70 120,-80 310,-20 L310,-10 Z" fill={C.deep} stroke={C.grey} strokeWidth={3} />
+    <rect x={-320} y={-62} width={150} height={58} rx={26} fill={C.dim} stroke={C.grey} strokeWidth={3} />
+    <rect x={-330} y={80} width={20} height={40} rx={4} fill={C.dim} /><rect x={310} y={80} width={20} height={40} rx={4} fill={C.dim} />
+  </g>
+);
+/* a two-row timeline: today -> Jan 1 */
+const TRK = {x0: CX - 360, w: 720};
+const Track: React.FC<{y: number; lab: string; fill: number; dim?: boolean; badge?: string; bo?: number; n?: number}> = ({y, lab, fill, dim, badge, bo = 1, n = 27}) => (
+  <g>
+    <Lbl x={TRK.x0} y={y - 40} t={lab} c={dim ? C.line : C.glow} a="start" s={22} />
+    <rect x={TRK.x0} y={y - 18} width={TRK.w} height={36} rx={10} fill="none" stroke={C.dim} strokeWidth={2} strokeDasharray={dim ? '8 6' : undefined} />
+    {range(Math.round(fill * n)).map((i) => <rect key={i} x={TRK.x0 + 4 + i * (TRK.w - 8) / n} y={y - 13} width={(TRK.w - 8) / n - 3} height={26} rx={4} fill={C.b3} />)}
+    {badge && <g opacity={bo} transform={`translate(${TRK.x0 + TRK.w + 2} ${y})`}><rect x={-150} y={-62} width={150} height={40} rx={20} fill={dim ? C.deep : C.b3} stroke={dim ? C.grey : '#fff'} strokeWidth={2.5} /><text x={-75} y={-35} fontFamily={SANS} fontSize={18} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={2}>{badge}</text></g>}
+  </g>
+);
+const JanMark: React.FC<{y0: number; y1: number; o?: number}> = ({y0, y1, o = 1}) => (
+  <g opacity={o}><line x1={TRK.x0 + TRK.w} y1={y0} x2={TRK.x0 + TRK.w} y2={y1} stroke="#fff" strokeWidth={3} strokeDasharray="6 6" /><Lbl x={TRK.x0 + TRK.w} y={y1 + 30} t="JAN 1" c="#fff" s={20} /><Lbl x={TRK.x0} y={y1 + 30} t="TODAY" c={C.line} a="start" s={20} /></g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* January 1st circled, a NEW ME note pinned to it */
+  jan1: ({k, d}) => { const flip = p(k, d * 0.42, d * 0.55, inOut); return (
+    <g>
+      <CalPage x={CX} y={SY - 85} mon="DECEMBER" o={1 - flip} s={0.92} cross={Math.floor(p(k, 0.1, d * 0.42, lin) * 31)} />
+      <g opacity={flip} transform={`translate(0 ${(1 - flip) * -60})`}><CalPage x={CX} y={SY - 85} mon="JANUARY" hi={1} s={0.92} /></g>
+      <g opacity={p(k, d * 0.62, d * 0.7)}><Sticky x={CX + 230} y={SY - 230} t="NEW ME" t2="STARTS HERE" s={0.7} rot={8 - 6 * p(k, d * 0.62, d * 0.75, back)} /></g>
+      <Lbl x={CX} y={SY + 220} t="PLANNING TO CHANGE" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="ON JANUARY 1ST" c={C.glow} s={44} />
+    </g>); },
+  /* you start today; they start on Jan 1 */
+  ahead: ({k, d}) => { const g = p(k, 0.3, d * 0.9, inOut); return (
+    <g>
+      <Track y={SY - 200} lab="THEM" fill={0} dim badge="STARTS JAN 1" bo={p(k, 0.4, 0.8)} />
+      <Track y={SY - 60} lab="YOU" fill={g} badge={`WEEK ${Math.max(1, Math.ceil(g * 4))}`} bo={p(k, 0.4, 0.8)} />
+      <JanMark y0={SY - 250} y1={SY - 20} />
+      <Lbl x={CX} y={SY + 220} t="YOU COULD BE" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="WEEKS AHEAD" c={C.glow} s={44} />
+    </g>); },
+  /* the new-year list, every item starting January */
+  list: ({k, d}) => { const I = ['Gym', 'Read more', 'Less phone']; return (
+    <g>
+      <rect x={CX - 290} y={SY - 330} width={580} height={380} rx={18} fill={C.card} />
+      {range(9).map((i) => <circle key={i} cx={CX - 290 + 40 + i * 62} cy={SY - 330} r={9} fill={C.bg} stroke={C.line} strokeWidth={3} />)}
+      <text x={CX - 240} y={SY - 262} fontFamily={SANS} fontSize={34} fontWeight={800} fill={C.bg}>NEW YEAR GOALS</text>
+      {I.map((t, i) => { const e = p(k, d * (0.22 + i * 0.16), d * (0.3 + i * 0.16), back); return <g key={t} opacity={clamp(e * 2)} transform={`translate(${(1 - clamp(e)) * -40} 0)`}>
+        <rect x={CX - 240} y={SY - 222 + i * 80} width={30} height={30} rx={6} fill="none" stroke={C.grey} strokeWidth={3} />
+        <text x={CX - 190} y={SY - 197 + i * 80} fontFamily={SANS} fontSize={32} fontWeight={700} fill={C.bg}>{t}</text>
+        <g opacity={p(k, d * 0.72, d * 0.8)} transform={`translate(${CX + 160} ${SY - 205 + i * 80}) rotate(-6)`}><rect x={-80} y={-20} width={160} height={40} rx={8} fill="none" stroke={C.b3} strokeWidth={3} /><text y={8} fontFamily={SANS} fontSize={20} fontWeight={800} fill={C.b3} textAnchor="middle" letterSpacing={3}>FROM JAN 1</text></g>
+      </g>; })}
+      <Lbl x={CX} y={SY + 220} t="BE HONEST" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="YOU'VE GOT THE LIST" c={C.glow} s={42} />
+    </g>); },
+  /* right now: in bed, watching a video about it */
+  bed: ({k}) => { const pr = (k * 0.25) % 1; return (
+    <g>
+      <Bed x={CX} y={SY - 20} />
+      <circle cx={CX + 40} cy={SY - 250} r={180} fill="url(#eiHalo)" opacity={0.7} />
+      <g transform={`translate(${CX + 40} ${SY - 250}) rotate(-90)`}>
+        <rect x={-90} y={-160} width={180} height={320} rx={26} fill={C.navy} stroke="#fff" strokeWidth={5} />
+        <rect x={-76} y={-144} width={152} height={288} rx={16} fill={C.deep} />
+      </g>
+      <text x={CX + 40} y={SY - 262} fontFamily={SANS} fontSize={28} fontWeight={800} fill="#fff" textAnchor="middle">NEW YEAR, NEW YOU</text>
+      <rect x={CX - 90} y={SY - 214} width={260} height={6} rx={3} fill={C.dim} /><rect x={CX - 90} y={SY - 214} width={260 * pr} height={6} rx={3} fill={C.glow} />
+      <path d={`M${CX + 22},${SY - 312} l26,15 l-26,15 Z`} fill="#fff" opacity={0.6} />
+      <Lbl x={CX} y={SY + 220} t="AND RIGHT NOW?" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="IN BED, WATCHING THIS" c={C.glow} s={40} />
+    </g>); },
+  /* the joke: the script was written in bed too */
+  wrotebed: ({k}) => { const txt = 'I wrote this in bed.'; const n = Math.round(p(k, 0.3, 1.4, lin) * txt.length); return (
+    <g>
+      <Bed x={CX} y={SY + 40} s={0.9} />
+      <Laptop x={CX + 40} y={SY - 70} s={0.62}>
+        <text x={-240} y={-250} fontFamily={SANS} fontSize={30} fontWeight={800} fill="#fff">script.doc</text>
+        <text x={-240} y={-170} fontFamily={SANS} fontSize={40} fontWeight={700} fill={C.line}>{txt.slice(0, n)}</text>
+        <rect x={-240 + n * 19} y={-205} width={4} height={44} fill={C.glow} opacity={Math.floor(k * 3) % 2} />
+      </Laptop>
+      <Lbl x={CX} y={SY + 220} t="NO JUDGEMENT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="I WROTE THIS IN BED" c={C.glow} s={42} />
+    </g>); },
+  /* the dates that feel like a fresh start */
+  slate: ({k}) => { const T = [['MONDAY', 'EVERY WEEK'], ['JAN 1', 'EVERY YEAR'], ['THE 1ST', 'EVERY MONTH']]; return (
+    <g>
+      {T.map(([a, b], i) => { const e = p(k, 0.1 + i * 0.3, 0.45 + i * 0.3, back); const hi = i === 1; return <g key={a} opacity={clamp(e * 2)} transform={`translate(${CX - 250 + i * 250} ${SY - 170}) scale(${0.7 + 0.3 * e})`}>
+        <rect x={-110} y={-140} width={220} height={250} rx={18} fill={hi ? C.b3 : C.deep} stroke={hi ? '#fff' : C.line} strokeWidth={3} />
+        <text y={-30} fontFamily={SANS} fontSize={hi ? 48 : 36} fontWeight={800} fill="#fff" textAnchor="middle">{a}</text>
+        <text y={30} fontFamily={SANS} fontSize={18} fontWeight={800} fill={hi ? '#fff' : C.line} textAnchor="middle" letterSpacing={3}>{b}</text>
+        <text y={80} fontFamily={SANS} fontSize={18} fontWeight={800} fill={hi ? '#fff' : C.glow} textAnchor="middle" letterSpacing={2} opacity={p(k, 1.0, 1.3)}>FRESH START</text>
+      </g>; })}
+      <Lbl x={CX} y={SY + 220} t="JANUARY FEELS LIKE" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="A CLEAN SLATE" c={C.glow} s={44} />
+    </g>); },
+  /* the task keeps hopping to the next fresh start */
+  push: ({k, d}) => { const S = ['MON', 'NEXT MON', 'THE 1ST', 'JAN 1']; const st = Math.min(3, Math.floor(p(k, 0.2, d * 0.85, lin) * 4)); const hop = (k * 4 / Math.max(0.8, d * 0.85 / 4)) % 1; return (
+    <g>
+      <line x1={CX - 360} y1={SY - 110} x2={CX + 360} y2={SY - 110} stroke={C.dim} strokeWidth={4} />
+      {S.map((t, i) => <g key={t}><circle cx={CX - 300 + i * 200} cy={SY - 110} r={10} fill={i <= st ? C.glow : C.dim} /><Lbl x={CX - 300 + i * 200} y={SY - 60} t={t} c={i === st ? '#fff' : C.grey} s={20} /></g>)}
+      <g transform={`translate(${CX - 300 + st * 200} ${SY - 210 - Math.sin(clamp(hop) * Math.PI) * 30})`}><rect x={-90} y={-40} width={180} height={80} rx={14} fill={C.card} /><text y={10} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.bg} textAnchor="middle">Start gym</text></g>
+      <Lbl x={CX} y={SY + 220} t="THAT'S WHAT MAKES" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="WAITING FEEL OKAY" c={C.glow} s={42} />
+    </g>); },
+  /* two people: one rewrites the plan, one does twenty minutes */
+  two: ({k, d}) => { const v = 1 + Math.min(4, Math.floor(p(k, 0.3, d * 0.9, lin) * 5)); const saved = Math.round(p(k, 0.2, d * 0.9, lin) * 23); const tm = p(k, 0.4, d * 0.85, lin); return (
+    <g>
+      <line x1={CX} y1={SY - 340} x2={CX} y2={SY + 60} stroke={C.dim} strokeWidth={3} />
+      <Lbl x={CX - 200} y={SY - 300} t="PERSON A" c={C.grey} s={22} /><Lbl x={CX + 200} y={SY - 300} t="PERSON B" c={C.glow} s={22} />
+      {range(3).map((i) => <rect key={i} x={CX - 300 + i * 12} y={SY - 250 + i * 12} width={180} height={220} rx={12} fill={C.deep} stroke={C.grey} strokeWidth={2} />)}
+      <text x={CX - 186} y={SY - 160} fontFamily={SANS} fontSize={30} fontWeight={800} fill={C.line} textAnchor="middle">{`PLAN v${v}`}</text>
+      <Lbl x={CX - 200} y={SY + 20} t={`SAVED VIDEOS: ${saved}`} c={C.grey} s={20} />
+      <circle cx={CX + 200} cy={SY - 130} r={100} fill="none" stroke={C.dim} strokeWidth={14} />
+      <circle cx={CX + 200} cy={SY - 130} r={100} fill="none" stroke={C.b3} strokeWidth={14} strokeDasharray={628} strokeDashoffset={628 * (1 - tm)} transform={`rotate(-90 ${CX + 200} ${SY - 130})`} strokeLinecap="round" />
+      {tm < 1 ? <text x={CX + 200} y={SY - 116} fontFamily={SANS} fontSize={40} fontWeight={800} fill="#fff" textAnchor="middle">{`${Math.floor(tm * 20)} MIN`}</text> : <Tick x={CX + 200} y={SY - 130} s={2} />}
+      <Lbl x={CX + 200} y={SY + 20} t="TODAY" c={C.glow} s={20} />
+      <Lbl x={CX} y={SY + 220} t="ONE REWRITES THE PLAN" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="ONE DOES TWENTY MINUTES" c={C.glow} s={38} />
+    </g>); },
+  /* again tomorrow: each start costs less */
+  again: ({k, d}) => { const n = Math.min(7, 1 + Math.floor(p(k, 0.1, d * 0.85, lin) * 7)); return (
+    <g>
+      {DAYS.map((dd, i) => { const on = i < n; return <g key={dd}><rect x={CX - 385 + i * 110} y={SY - 300} width={100} height={110} rx={12} fill={on ? C.b3 : C.deep} stroke={on ? '#fff' : C.dim} strokeWidth={2.5} /><text x={CX - 335 + i * 110} y={SY - 268} fontFamily={SANS} fontSize={20} fontWeight={800} fill="#fff" textAnchor="middle">{dd}</text>{on && <Tick x={CX - 335 + i * 110} y={SY - 225} s={0.85} />}</g>; })}
+      <Lbl x={CX - 385} y={SY - 130} t="EFFORT TO START" c={C.line} a="start" s={20} />
+      {range(7).map((i) => { const h = 150 * Math.pow(0.8, i); const on = i < n; return <rect key={i} x={CX - 375 + i * 110} y={SY + 40 - h} width={80} height={h} rx={8} fill={on ? C.glow : C.dim} opacity={on ? 0.9 : 0.4} />; })}
+      <Lbl x={CX} y={SY + 220} t="SMALL AND BORING" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="STARTING GETS EASIER" c={C.glow} s={40} />
+    </g>); },
+  /* by January: one is on day one, the other is weeks in */
+  tracks: ({k, d}) => { const g = p(k, 0.1, d * 0.75, inOut); return (
+    <g>
+      <Track y={SY - 200} lab="PERSON A" fill={0} dim badge="DAY 1" bo={p(k, d * 0.7, d * 0.8)} />
+      <Track y={SY - 60} lab="PERSON B" fill={g} badge="WEEKS IN" bo={p(k, d * 0.7, d * 0.8)} />
+      <JanMark y0={SY - 250} y1={SY - 20} />
+      <Lbl x={CX} y={SY + 220} t="BY JANUARY" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="ONE STARTS. ONE IS WEEKS IN." c={C.glow} s={34} />
+    </g>); },
+  /* the starting line turns into a checkpoint on a longer road */
+  line: ({k, d}) => { const m = p(k, d * 0.3, d * 0.6, inOut); const slide = p(k, 0, d, lin); return (
+    <g>
+      <g transform={`translate(${-slide * 120} 0)`}>
+        {range(22).map((i) => <rect key={i} x={CX - 520 + i * 52} y={SY - 70} width={44} height={22} rx={5} fill={i < 11 ? C.b3 : C.dim} opacity={i < 11 ? 1 : 0.5} />)}
+        <line x1={CX + 52} y1={SY - 300} x2={CX + 52} y2={SY - 40} stroke="#fff" strokeWidth={4} />
+        <g transform={`translate(${CX + 56} ${SY - 300})`}><path d="M0,0 h170 l-24,34 l24,34 h-170 Z" fill={m > 0.5 ? C.b3 : C.card} stroke="#fff" strokeWidth={2.5} /><text x={78} y={44} fontFamily={SANS} fontSize={22} fontWeight={800} fill={m > 0.5 ? '#fff' : C.bg} textAnchor="middle" letterSpacing={2}>{m > 0.5 ? 'PROGRESS' : 'START'}</text></g>
+        <Lbl x={CX + 52} y={SY + 10} t="JAN 1" c="#fff" s={22} />
+      </g>
+      <Lbl x={CX} y={SY + 220} t="LET JANUARY BE YOUR PROGRESS" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="NOT YOUR STARTING LINE" c={C.glow} s={40} />
+    </g>); },
+  /* the phone goes into another room */
+  phoneaway: ({k}) => { const mv = p(k, 0.3, 1.1, inOut); const door = p(k, 1.1, 1.5, inOut); return (
+    <g>
+      <rect x={CX + 120} y={SY - 295} width={220} height={325} rx={10} fill={C.navy} stroke={C.line} strokeWidth={3} />
+      <Lbl x={CX + 230} y={SY + 70} t="ANOTHER ROOM" c={C.line} s={20} />
+      <Phone x={lerp(CX - 220, CX + 230, mv)} y={SY - 150} s={0.8} lit={1 - mv * 0.7} feed={k} o={1 - door} />
+      <rect x={CX + 120} y={SY - 295} width={220 * door} height={325} rx={10} fill={C.deep} stroke={C.line} strokeWidth={3} />
+      {door > 0.9 && <circle cx={CX + 120 + 220 * door - 26} cy={SY - 150} r={8} fill={C.glow} />}
+      <Lbl x={CX} y={SY + 220} t="PUT THE PHONE" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="IN ANOTHER ROOM" c={C.glow} s={44} />
+    </g>); },
+  /* one thing, done today */
+  onething: ({k}) => { const done = p(k, 1.0, 1.4, back); return (
+    <g>
+      <g transform={`translate(${CX} ${SY - 150}) scale(${0.9 + 0.1 * p(k, 0, 0.4, back)})`}>
+        <rect x={-300} y={-90} width={600} height={180} rx={24} fill={done > 0.5 ? C.b3 : C.deep} stroke="#fff" strokeWidth={3} />
+        <text x={-250} y={-20} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.line} letterSpacing={4}>TODAY</text>
+        <text x={-250} y={36} fontFamily={SANS} fontSize={46} fontWeight={800} fill="#fff">One thing</text>
+        <Tick x={220} y={6} s={2} k={done} />
+      </g>
+      <Lbl x={CX} y={SY + 220} t="PICK ONE THING" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="DO IT TODAY" c={C.glow} s={44} />
+    </g>); },
+  /* the ending: still preparing vs already started */
+  lockin: ({k}) => { const g = p(k, 0.2, 2.5, inOut); return (
+    <g>
+      <circle cx={CX} cy={SY - 120} r={320} fill="url(#eiHalo)" opacity={0.3 + 0.15 * Math.sin(k * 2)} />
+      <Track y={SY - 200} lab="STILL PREPARING TO START" fill={0} dim />
+      <Track y={SY - 60} lab="ALREADY STARTED" fill={0.55 + 0.45 * g} n={36} />
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};
+
