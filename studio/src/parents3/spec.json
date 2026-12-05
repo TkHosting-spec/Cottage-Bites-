@@ -1,0 +1,96 @@
+[
+ [
+  "GET A GOOD JOB.|SAVE. NEVER TAKE RISKS.",
+  "KEEP 0 · UPDATE 0",
+  [
+   "rules",
+   "handed"
+  ]
+ ],
+ [
+  "THEY WEREN'T WRONG.|BACK THEN, IT WORKED.",
+  "KEEP 0 · UPDATE 0",
+  [
+   "security"
+  ]
+ ],
+ [
+  "ONE JOB FOR DECADES.|SAVING WAS ENOUGH.",
+  "KEEP 0 · UPDATE 0",
+  [
+   "path",
+   "saved"
+  ]
+ ],
+ [
+  "THEN THE|WORLD CHANGED.",
+  "KEEP 0 · UPDATE 0",
+  [
+   "eras",
+   "email"
+  ]
+ ],
+ [
+  "ALL YOUR MONEY|FROM ONE JOB?",
+  "KEEP 0 · UPDATE 0",
+  [
+   "streams",
+   "twoflows"
+  ]
+ ],
+ [
+  "STILL TRUE:|SPEND LESS THAN YOU EARN.",
+  "KEEP 1 · UPDATE 0",
+  [
+   "keepcol",
+   "budget"
+  ]
+ ],
+ [
+  "A SALARY STOPS.|OWN SOMETHING TOO.",
+  "KEEP 1 · UPDATE 1",
+  [
+   "hours",
+   "stake",
+   "idlework"
+  ]
+ ],
+ [
+  "CASH IN THE BANK|CAN LOSE VALUE.",
+  "KEEP 1 · UPDATE 2",
+  [
+   "jar",
+   "fund"
+  ]
+ ],
+ [
+  "PLAYING IT SAFE|HAS A COST.",
+  "KEEP 1 · UPDATE 3",
+  [
+   "shield",
+   "doors"
+  ]
+ ],
+ [
+  "TAKE SMALL RISKS|YOU CAN AFFORD.",
+  "KEEP 1 · UPDATE 3",
+  [
+   "manage"
+  ]
+ ],
+ [
+  "KEEP WHAT WORKS.|UPDATE WHAT DOESN'T.",
+  "KEEP 1 · UPDATE 3",
+  [
+   "sort"
+  ]
+ ],
+ [
+  "YOU CAN RESPECT YOUR PARENTS|WITHOUT REPEATING EVERY|FINANCIAL DECISION THEY MADE.",
+  "KEEP 1 · UPDATE 3",
+  [
+   "branch",
+   "understood"
+  ]
+ ]
+]
