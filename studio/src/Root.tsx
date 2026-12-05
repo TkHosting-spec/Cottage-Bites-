@@ -43,6 +43,7 @@ import {Belief, BELIEF_SECONDS} from './belief/Belief';
 import {FiveAm, FIVEAM_SECONDS} from './fiveam/FiveAm';
 import {LockIn, LOCKIN_SECONDS} from './lockin/LockIn';
 import {Damn, DAMN_SECONDS} from './damn/Damn';
+import {Nobody, NOBODY_SECONDS} from './nobody/Nobody';
 import {ZeroDecision} from './zerodecision/ZeroDecision';
 import {ZeroDecisionSheet} from './zerodecision/Sheet';
 import {KnowDo, KnowDoSheet} from './knowdo/KnowDo';
@@ -160,6 +161,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="FiveAm" component={FiveAm} durationInFrames={Math.round(FIVEAM_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="LockIn" component={LockIn} durationInFrames={Math.round(LOCKIN_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Damn" component={Damn} durationInFrames={Math.round(DAMN_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Nobody" component={Nobody} durationInFrames={Math.round(NOBODY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Negotiate" component={Negotiate} durationInFrames={Math.round(NZ_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Interrupt" component={Interrupt} durationInFrames={Math.round(EI_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="FirstHour2" component={FirstHour2} durationInFrames={Math.round(FH_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />

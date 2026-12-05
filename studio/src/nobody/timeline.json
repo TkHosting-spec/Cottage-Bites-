@@ -1,0 +1,182 @@
+{
+"duration": 63.835,
+"brand": 60.735,
+"lines": [
+{
+"s": 0,
+"e": 7.739,
+"head": "NOBODY IS COMING|TO DO THE WORK.",
+"pill": "MONDAYS 0 \u00b7 MOVES 0",
+"demos": [
+"nobody",
+"work"
+]
+},
+{
+"s": 7.739,
+"e": 13.269,
+"head": "WAITING FOR SOMEONE|TO NOTICE YOU.",
+"pill": "MONDAYS 12 \u00b7 MOVES 0",
+"demos": [
+"notice"
+]
+},
+{
+"s": 13.269,
+"e": 16.865,
+"head": "\"I'LL START MONDAY.\"|FORTY MONDAYS AGO.",
+"pill": "MONDAYS 40 \u00b7 MOVES 0",
+"demos": [
+"mondays"
+]
+},
+{
+"s": 16.865,
+"e": 21.104,
+"head": "WAITING TO FEEL|MOTIVATED.",
+"pill": "MONDAYS 40 \u00b7 MOVES 0",
+"demos": [
+"motivation"
+]
+},
+{
+"s": 21.104,
+"e": 27.877,
+"head": "THEY'RE MOVING.|YOU'RE NOT.",
+"pill": "MONDAYS 40 \u00b7 MOVES 0",
+"demos": [
+"routine"
+]
+},
+{
+"s": 27.877,
+"e": 33.037,
+"head": "LIFE ISN'T FAIR.|THAT'S REAL.",
+"pill": "MONDAYS 40 \u00b7 MOVES 0",
+"demos": [
+"fair"
+]
+},
+{
+"s": 33.037,
+"e": 37.07,
+"head": "NOT BLAME.|YOUR NEXT DECISION.",
+"pill": "MONDAYS 40 \u00b7 MOVES 0",
+"demos": [
+"next"
+]
+},
+{
+"s": 37.07,
+"e": 42.019,
+"head": "NO PERFECT PLAN.|START WITH WHAT YOU HAVE.",
+"pill": "MONDAYS 40 \u00b7 MOVES 1",
+"demos": [
+"start"
+]
+},
+{
+"s": 42.019,
+"e": 47.927,
+"head": "ONE EMAIL. ONE HOUR.|LEARN AS YOU GO.",
+"pill": "MONDAYS 40 \u00b7 MOVES 3",
+"demos": [
+"small"
+]
+},
+{
+"s": 47.927,
+"e": 54.085,
+"head": "SMALL MOVES|ADD UP.",
+"pill": "MONDAYS 40 \u00b7 MOVES 12",
+"demos": [
+"decide"
+]
+},
+{
+"s": 54.085,
+"e": 60.735,
+"head": "NOBODY IS COMING|TO SAVE YOU.",
+"pill": "MONDAYS 40 \u00b7 MOVES 13",
+"demos": [
+"move"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 3.869,
+"id": "nobody",
+"fx": "pop"
+},
+{
+"s": 3.869,
+"d": 3.869,
+"id": "work",
+"fx": "glitch"
+},
+{
+"s": 7.739,
+"d": 5.53,
+"id": "notice",
+"fx": "pop"
+},
+{
+"s": 13.269,
+"d": 3.596,
+"id": "mondays",
+"fx": "wipe"
+},
+{
+"s": 16.865,
+"d": 4.239,
+"id": "motivation",
+"fx": "pop"
+},
+{
+"s": 21.104,
+"d": 6.773,
+"id": "routine",
+"fx": "flip"
+},
+{
+"s": 27.877,
+"d": 5.16,
+"id": "fair",
+"fx": "pop"
+},
+{
+"s": 33.037,
+"d": 4.033,
+"id": "next",
+"fx": "blur"
+},
+{
+"s": 37.07,
+"d": 4.949,
+"id": "start",
+"fx": "pop"
+},
+{
+"s": 42.019,
+"d": 5.908,
+"id": "small",
+"fx": "glitch"
+},
+{
+"s": 47.927,
+"d": 6.158,
+"id": "decide",
+"fx": "pop"
+},
+{
+"s": 54.085,
+"d": 6.65,
+"id": "move",
+"fx": "wipe"
+}
+],
+"intr": [],
+"split": 56.454
+}
