@@ -1,0 +1,182 @@
+{
+"duration": 65.229,
+"brand": 62.129,
+"lines": [
+{
+"s": 0,
+"e": 6.026,
+"head": "IMAGINE HOW MUCH|YOU COULD GET DONE.",
+"pill": "OPEN LOOPS 0 \u00b7 LET GO 0",
+"demos": [
+"worries",
+"done"
+]
+},
+{
+"s": 6.026,
+"e": 11.183,
+"head": "THEY TEXT BACK \"OK\".|NOW YOU'RE A DETECTIVE.",
+"pill": "OPEN LOOPS 1 \u00b7 LET GO 0",
+"demos": [
+"ok"
+]
+},
+{
+"s": 11.183,
+"e": 18.073,
+"head": "2 A.M. YOUR BRAIN|REPLAYS IT. IN HD.",
+"pill": "OPEN LOOPS 2 \u00b7 LET GO 0",
+"demos": [
+"replay"
+]
+},
+{
+"s": 18.073,
+"e": 22.743,
+"head": "EXPLAINING A|NORMAL DECISION.",
+"pill": "OPEN LOOPS 3 \u00b7 LET GO 0",
+"demos": [
+"rehearse"
+]
+},
+{
+"s": 22.743,
+"e": 28.058,
+"head": "A WHOLE EVENING|ON A PROBLEM THAT NEVER HAPPENS.",
+"pill": "OPEN LOOPS 4 \u00b7 LET GO 0",
+"demos": [
+"evening"
+]
+},
+{
+"s": 28.058,
+"e": 33.549,
+"head": "MOST OF IT|ISN'T UP TO YOU.",
+"pill": "OPEN LOOPS 9 \u00b7 LET GO 0",
+"demos": [
+"control"
+]
+},
+{
+"s": 33.549,
+"e": 38.082,
+"head": "REPLAYING IT|DOESN'T FIX IT.",
+"pill": "OPEN LOOPS 9 \u00b7 LET GO 0",
+"demos": [
+"loop"
+]
+},
+{
+"s": 38.082,
+"e": 44.067,
+"head": "THIS ISN'T ABOUT|NOT CARING.",
+"pill": "OPEN LOOPS 9 \u00b7 LET GO 0",
+"demos": [
+"care"
+]
+},
+{
+"s": 44.067,
+"e": 48.926,
+"head": "A TWO-LETTER TEXT|VS. YOUR FUTURE.",
+"pill": "OPEN LOOPS 9 \u00b7 LET GO 0",
+"demos": [
+"scale"
+]
+},
+{
+"s": 48.926,
+"e": 54.452,
+"head": "CAN'T CONTROL IT?|LET IT GO.",
+"pill": "OPEN LOOPS 2 \u00b7 LET GO 7",
+"demos": [
+"filter"
+]
+},
+{
+"s": 54.452,
+"e": 62.129,
+"head": "NOT EVERYTHING DESERVES|YOUR ATTENTION.",
+"pill": "OPEN LOOPS 1 \u00b7 LET GO 8",
+"demos": [
+"clarity"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 3.013,
+"id": "worries",
+"fx": "pop"
+},
+{
+"s": 3.013,
+"d": 3.013,
+"id": "done",
+"fx": "glitch"
+},
+{
+"s": 6.026,
+"d": 5.157,
+"id": "ok",
+"fx": "pop"
+},
+{
+"s": 11.183,
+"d": 6.89,
+"id": "replay",
+"fx": "wipe"
+},
+{
+"s": 18.073,
+"d": 4.67,
+"id": "rehearse",
+"fx": "pop"
+},
+{
+"s": 22.743,
+"d": 5.315,
+"id": "evening",
+"fx": "flip"
+},
+{
+"s": 28.058,
+"d": 5.491,
+"id": "control",
+"fx": "pop"
+},
+{
+"s": 33.549,
+"d": 4.533,
+"id": "loop",
+"fx": "blur"
+},
+{
+"s": 38.082,
+"d": 5.985,
+"id": "care",
+"fx": "pop"
+},
+{
+"s": 44.067,
+"d": 4.859,
+"id": "scale",
+"fx": "glitch"
+},
+{
+"s": 48.926,
+"d": 5.526,
+"id": "filter",
+"fx": "pop"
+},
+{
+"s": 54.452,
+"d": 7.677,
+"id": "clarity",
+"fx": "wipe"
+}
+],
+"intr": [],
+"split": 57.651
+}

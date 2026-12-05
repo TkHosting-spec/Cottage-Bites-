@@ -1,0 +1,152 @@
+/* ===================================================================== damn helpers */
+const Digi: React.FC<{x: number; y: number; t: string; s?: number; lit?: boolean; o?: number; blink?: boolean; k?: number}> = ({x, y, t, s = 1, lit = true, o = 1, blink, k = 0}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <rect x={-210} y={-90} width={420} height={180} rx={26} fill={C.navy} stroke={lit ? '#fff' : C.grey} strokeWidth={4} />
+    <text y={44} fontFamily={SANS} fontSize={124} fontWeight={800} fill={lit ? '#fff' : C.grey} textAnchor="middle" letterSpacing={4} opacity={blink ? (Math.floor(k * 4) % 2 ? 1 : 0.35) : 1}>{t}</text>
+  </g>
+);
+/* a thought chip: a small rounded tag with one worry in it */
+const Chip: React.FC<{x: number; y: number; t: string; o?: number; s?: number; lit?: boolean; rot?: number}> = ({x, y, t, o = 1, s = 1, lit, rot = 0}) => { const w = t.length * 13 + 44; return (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    <rect x={-w / 2} y={-24} width={w} height={48} rx={24} fill={lit ? C.b3 : C.deep} stroke={lit ? '#fff' : C.grey} strokeWidth={2} />
+    <text y={8} fontFamily={SANS} fontSize={22} fontWeight={700} fill={lit ? '#fff' : C.line} textAnchor="middle">{t}</text>
+  </g>); };
+const WORRIES = ['Was that weird?', 'What if it fails?', 'Did I upset them?', 'Reply now?', 'They think I\'m...', 'Should I have...', 'What did they mean?', 'Too much?', 'Everyone saw that'];
+/* chip positions around a centre, deterministic */
+const ring = (i: number, n: number, r: number, cx: number, cy: number, sp = 0) => { const a = (i / n) * Math.PI * 2 + sp - Math.PI / 2; return {x: cx + Math.cos(a) * r * 1.25, y: cy + Math.sin(a) * r * 0.75}; };
+/* a chat bubble */
+const Bubble: React.FC<{x: number; y: number; t: string; me?: boolean; s?: number; o?: number}> = ({x, y, t, me, s = 1, o = 1}) => { const w = Math.max(90, t.length * 16 + 50); return (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <rect x={me ? -w : 0} y={-30} width={w} height={60} rx={22} fill={me ? C.b3 : C.card} />
+    <text x={me ? -w / 2 : w / 2} y={10} fontFamily={SANS} fontSize={28} fontWeight={700} fill={me ? '#fff' : C.bg} textAnchor="middle">{t}</text>
+  </g>); };
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* worries pile up around one small dot of attention */
+  worries: ({k, d}) => { const n = Math.min(WORRIES.length, Math.floor(p(k, 0.2, d * 0.85, lin) * WORRIES.length) + 1); return (
+    <g>
+      <circle cx={CX} cy={SY - 150} r={110} fill="url(#eiHalo)" opacity={0.6} />
+      <circle cx={CX} cy={SY - 150} r={26} fill="#fff" />
+      {range(n).map((i) => { const q = ring(i, WORRIES.length, 230, CX, SY - 150, k * 0.15); const e = p(k, 0.2 + i * (d * 0.85 / WORRIES.length), 0.5 + i * (d * 0.85 / WORRIES.length), back); return <g key={i}><line x1={CX} y1={SY - 150} x2={q.x} y2={q.y} stroke={C.dim} strokeWidth={2} opacity={e} /><Chip x={q.x} y={q.y + Math.sin(k * 2 + i) * 5} t={WORRIES[i]} s={0.85 * e} o={clamp(e * 2)} /></g>; })}
+      <Lbl x={CX} y={SY + 220} t="IF YOU STOPPED WORRYING ABOUT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="EVERY LITTLE THING" c={C.glow} s={42} />
+    </g>); },
+  /* the worries clear and the actual list gets done */
+  done: ({k, d}) => { const clear = p(k, 0, d * 0.35, inOut); const T = ['Finish the project', 'Gym', 'Call Mum back', 'Plan tomorrow']; return (
+    <g>
+      {range(WORRIES.length).map((i) => { const q = ring(i, WORRIES.length, 230, CX, SY - 150); return <Chip key={i} x={q.x + (q.x - CX) * clear * 0.6} y={q.y} t={WORRIES[i]} s={0.85} o={1 - clear} />; })}
+      <g opacity={p(k, d * 0.25, d * 0.4)}>
+        <rect x={CX - 280} y={SY - 320} width={560} height={340} rx={20} fill={C.deep} stroke={C.line} strokeWidth={3} />
+        {T.map((t, i) => { const tk = p(k, d * (0.42 + i * 0.12), d * (0.5 + i * 0.12)); return <g key={t}><rect x={CX - 240} y={SY - 280 + i * 76} width={36} height={36} rx={8} fill={tk > 0.5 ? C.b3 : 'none'} stroke={tk > 0.5 ? '#fff' : C.grey} strokeWidth={3} /><Tick x={CX - 222} y={SY - 262 + i * 76} s={0.7} k={tk} /><text x={CX - 184} y={SY - 252 + i * 76} fontFamily={SANS} fontSize={30} fontWeight={700} fill={tk > 0.5 ? '#fff' : C.line}>{t}</text></g>; })}
+      </g>
+      <Lbl x={CX} y={SY + 220} t="IMAGINE HOW MUCH" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="YOU COULD GET DONE" c={C.glow} s={42} />
+    </g>); },
+  /* "ok": the detective work begins */
+  ok: ({k, d}) => { const web = p(k, d * 0.35, d * 0.8, inOut); const I = ['Are they annoyed?', 'Was it my message?', 'No full stop. Bad sign?', 'Do they hate me?']; return (
+    <g>
+      <rect x={CX - 200} y={SY - 330} width={400} height={170} rx={24} fill={C.navy} stroke={C.dim} strokeWidth={2} />
+      <Bubble x={CX - 170} y={SY - 270} t="ok" s={p(k, 0.1, 0.4, back)} />
+      <text x={CX + 170} y={SY - 190} fontFamily={SANS} fontSize={18} fontWeight={700} fill={C.grey} textAnchor="end">Read 21:47</text>
+      {I.map((t, i) => { const q = {x: CX + (i % 2 ? 210 : -210), y: SY - 90 + Math.floor(i / 2) * 90}; const e = clamp(web * 4 - i); return <g key={t} opacity={e}><line x1={CX - 130} y1={SY - 250} x2={q.x} y2={q.y} stroke={C.glow} strokeWidth={2} strokeDasharray="6 6" /><Chip x={q.x} y={q.y} t={t} s={0.8} /></g>; })}
+      <g transform={`translate(${CX + 250 + Math.sin(k * 2) * 20} ${SY - 290}) rotate(-20)`} opacity={p(k, d * 0.2, d * 0.35)}><circle r={40} fill="none" stroke="#fff" strokeWidth={6} /><line x1={28} y1={28} x2={64} y2={64} stroke="#fff" strokeWidth={10} strokeLinecap="round" /></g>
+      <Lbl x={CX} y={SY + 220} t="NOT 'OKAY'. JUST 'OK'." c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="NOW YOU'RE A DETECTIVE" c={C.glow} s={40} />
+    </g>); },
+  /* 2 a.m.: the lunch moment replays in HD */
+  replay: ({k, d}) => { const pb = (k * 0.7) % 1; const reps = 1 + Math.floor(k * 0.7 * 2.2); return (
+    <g>
+      <Digi x={CX - 200} y={SY - 270} t="2:07" s={0.5} />
+      <Lbl x={CX - 200} y={SY - 200} t="AM" c={C.grey} s={20} />
+      <rect x={CX - 330} y={SY - 160} width={660} height={200} rx={18} fill={C.navy} stroke={C.line} strokeWidth={3} />
+      <rect x={CX + 230} y={SY - 145} width={70} height={36} rx={8} fill={C.b3} /><text x={CX + 265} y={SY - 119} fontFamily={SANS} fontSize={20} fontWeight={800} fill="#fff" textAnchor="middle">HD</text>
+      <text x={CX} y={SY - 70} fontFamily={SANS} fontSize={30} fontWeight={700} fill={C.line} textAnchor="middle">"You too!" (to the waiter)</text>
+      <rect x={CX - 290} y={SY} width={580} height={8} rx={4} fill={C.dim} /><rect x={CX - 290} y={SY} width={580 * pb} height={8} rx={4} fill={C.glow} /><circle cx={CX - 290 + 580 * pb} cy={SY + 4} r={10} fill="#fff" />
+      <Lbl x={CX + 200} y={SY - 230} t={`REPLAY ×${reps}`} c="#fff" s={26} />
+      <Lbl x={CX} y={SY + 220} t="SOMETHING WEIRD AT LUNCH" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="REPLAYED AT 2AM. IN HD." c={C.glow} s={40} />
+    </g>); },
+  /* rehearsing an explanation nobody will ask for */
+  rehearse: ({k, d}) => { const S = ['"I was tired, and..."', '"It just made sense to..."', '"Honestly, anyone would..."', '"Let me explain..."']; const n = Math.min(4, 1 + Math.floor(p(k, 0.2, d * 0.8, lin) * 4)); return (
+    <g>
+      <g transform={`translate(${CX} ${SY - 280})`}><rect x={-230} y={-40} width={460} height={80} rx={16} fill={C.card} /><text y={10} fontFamily={SANS} fontSize={28} fontWeight={800} fill={C.bg} textAnchor="middle">Skipped the party</text></g>
+      {range(n).map((i) => <g key={i} opacity={p(k, i * 0.4, 0.3 + i * 0.4)}><text x={CX - 300} y={SY - 170 + i * 52} fontFamily={SANS} fontSize={26} fontWeight={600} fill={C.line}>{S[i]}</text></g>)}
+      <Lbl x={CX + 230} y={SY + 50} t="ASKED BY: 0" c={C.glow} s={26} o={p(k, d * 0.6, d * 0.7)} />
+      <Lbl x={CX} y={SY + 220} t="REHEARSING A NORMAL DECISION" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="FOR PEOPLE WHO'LL NEVER ASK" c={C.glow} s={34} />
+    </g>); },
+  /* a whole evening on a problem that never happens */
+  evening: ({k, d}) => { const hr = p(k, 0.1, d * 0.75, inOut) * 5; const st = p(k, d * 0.78, d * 0.9, back); return (
+    <g>
+      <Clock x={CX - 200} y={SY - 170} r={130} m={hr} h={(6 + hr) / 12} trail={0.6} />
+      <Lbl x={CX - 200} y={SY + 10} t={`${6 + Math.floor(hr)}PM`} c="#fff" s={28} />
+      <g transform={`translate(${CX + 190} ${SY - 170})`}><rect x={-150} y={-90} width={300} height={180} rx={18} fill={C.deep} stroke={C.grey} strokeWidth={3} strokeDasharray="10 8" /><text y={-10} fontFamily={SANS} fontSize={30} fontWeight={800} fill={C.line} textAnchor="middle">What if...</text><text y={34} fontFamily={SANS} fontSize={20} fontWeight={700} fill={C.grey} textAnchor="middle">a problem</text></g>
+      {st > 0 && <g transform={`translate(${CX + 190} ${SY - 150}) rotate(-10) scale(${1.5 - 0.5 * st})`} opacity={clamp(st)}><rect x={-160} y={-34} width={320} height={68} rx={10} fill={C.bg} stroke={C.glow} strokeWidth={5} /><text y={12} fontFamily={SANS} fontSize={28} fontWeight={800} fill={C.glow} textAnchor="middle" letterSpacing={3}>NEVER HAPPENED</text></g>}
+      <Lbl x={CX} y={SY + 220} t="A WHOLE EVENING ON A PROBLEM" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THAT NEVER EVEN HAPPENS" c={C.glow} s={38} />
+    </g>); },
+  /* what you control vs what you don't */
+  control: ({k, d}) => { const sort = p(k, 0.35, d * 0.6, inOut); const OUT = ['What they meant', 'What they think', 'What might happen']; return (
+    <g>
+      <ellipse cx={CX} cy={SY - 140} rx={390} ry={210} fill="none" stroke={C.grey} strokeWidth={3} strokeDasharray="12 10" />
+      <circle cx={CX} cy={SY - 140} r={95} fill={C.b3} stroke="#fff" strokeWidth={3} opacity={0.9} />
+      <text x={CX} y={SY - 148} fontFamily={SANS} fontSize={20} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={2}>UP TO</text>
+      <text x={CX} y={SY - 120} fontFamily={SANS} fontSize={20} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={2}>YOU</text>
+      {OUT.map((t, i) => { const tgt = [{x: CX - 250, y: SY - 280}, {x: CX + 250, y: SY - 260}, {x: CX, y: SY + 20}][i]; return <Chip key={t} x={lerp(CX + (tgt.x - CX) * 0.45, tgt.x, sort)} y={lerp(SY - 140 + (tgt.y - SY + 140) * 0.9, tgt.y, sort)} t={t} s={0.85} o={p(k, 0.1 + i * 0.15, 0.3 + i * 0.15)} />; })}
+      <Lbl x={CX} y={SY + 95} t="NOT UP TO YOU" c={C.line} s={20} o={sort} />
+      <Lbl x={CX} y={SY + 220} t="MOST OF IT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="ISN'T UP TO YOU" c={C.glow} s={44} />
+    </g>); },
+  /* the same thought going round the same loop */
+  loop: ({k}) => { const a = k * 3.2; const reps = 1 + Math.floor(k * 3.2 / (Math.PI * 2) * 3); return (
+    <g>
+      <ellipse cx={CX} cy={SY - 150} rx={300} ry={150} fill="none" stroke={C.dim} strokeWidth={8} />
+      <Chip x={CX + Math.cos(a) * 300} y={SY - 150 + Math.sin(a) * 150} t="Was that weird?" s={0.9} />
+      <text x={CX} y={SY - 140} fontFamily={SANS} fontSize={44} fontWeight={800} fill="#fff" textAnchor="middle">{`×${reps}`}</text>
+      <Lbl x={CX} y={SY - 92} t="NEW ANSWERS: 0" c={C.line} s={20} />
+      <Lbl x={CX} y={SY + 220} t="REPLAYING IT DOESN'T FIX IT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="IT JUST KEEPS YOU STUCK" c={C.glow} s={38} />
+    </g>); },
+  /* the things worth caring about */
+  care: ({k}) => { const T = ['YOUR HEALTH', 'YOUR PEOPLE', 'YOUR CHOICES']; return (
+    <g>
+      {T.map((t, i) => { const e = p(k, 0.3 + i * 0.35, 0.6 + i * 0.35, back); return <g key={t} opacity={clamp(e * 2)} transform={`translate(${CX} ${SY - 280 + i * 110}) scale(${0.8 + 0.2 * e})`}><rect x={-280} y={-42} width={560} height={84} rx={20} fill={C.b3} stroke="#fff" strokeWidth={3} /><text x={-240} y={12} fontFamily={SANS} fontSize={32} fontWeight={800} fill="#fff" letterSpacing={3}>{t}</text><Tick x={230} y={2} s={1.1} k={e} /></g>; })}
+      <Lbl x={CX} y={SY + 220} t="THIS ISN'T ABOUT NOT CARING" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="CARE ABOUT THESE" c={C.glow} s={44} />
+    </g>); },
+  /* a two-letter text vs your future */
+  scale: ({k}) => { const tip = p(k, 0.6, 1.6, inOut); const ang = lerp(-10, 12, tip); return (
+    <g>
+      <line x1={CX} y1={SY - 60} x2={CX} y2={SY + 40} stroke={C.line} strokeWidth={6} />
+      <path d={`M${CX - 60},${SY + 50} h120`} stroke={C.line} strokeWidth={6} strokeLinecap="round" />
+      <g transform={`rotate(${ang} ${CX} ${SY - 60})`}>
+        <line x1={CX - 300} y1={SY - 60} x2={CX + 300} y2={SY - 60} stroke="#fff" strokeWidth={6} strokeLinecap="round" />
+        <g transform={`translate(${CX - 300} ${SY - 60}) rotate(${-ang})`}><line x1={0} y1={0} x2={0} y2={-60} stroke={C.grey} strokeWidth={3} /><Bubble x={-50} y={-90} t="ok" s={0.8} /></g>
+        <g transform={`translate(${CX + 300} ${SY - 60}) rotate(${-ang})`}><line x1={0} y1={0} x2={0} y2={-40} stroke={C.grey} strokeWidth={3} /><rect x={-120} y={-200} width={240} height={160} rx={18} fill={C.b3} stroke="#fff" strokeWidth={3} /><text y={-110} fontFamily={SANS} fontSize={30} fontWeight={800} fill="#fff" textAnchor="middle">YOUR</text><text y={-74} fontFamily={SANS} fontSize={30} fontWeight={800} fill="#fff" textAnchor="middle">FUTURE</text></g>
+      </g>
+      <Lbl x={CX} y={SY + 220} t="DON'T GIVE A TWO-LETTER TEXT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THE SAME ENERGY AS YOUR FUTURE" c={C.glow} s={30} />
+    </g>); },
+  /* two questions filter the worries */
+  filter: ({k, d}) => { const T = ['What they meant', 'Was that weird?', 'Finish the project', 'What they think']; const fall = p(k, 0.3, d * 0.8, lin); return (
+    <g>
+      {['CAN YOU CONTROL IT?', 'WILL IT MATTER IN A YEAR?'].map((q, i) => <g key={q}><rect x={CX - 330} y={SY - 250 + i * 150} width={660} height={56} rx={14} fill="none" stroke={C.glow} strokeWidth={3} /><text x={CX} y={SY - 213 + i * 150} fontFamily={SANS} fontSize={24} fontWeight={800} fill={C.glow} textAnchor="middle" letterSpacing={3}>{q}</text></g>)}
+      {T.map((t, i) => { const keep = i === 2; const u = clamp(fall * 4 - i * 0.9); const y = SY - 290 + u * (keep ? 340 : 140); const x = CX - 240 + i * 160; return <Chip key={t} x={x} y={y} t={t} s={0.7} lit={keep && u > 0.9} o={keep ? 1 : 1 - clamp((u - 0.7) * 3)} />; })}
+      <Lbl x={CX} y={SY + 220} t="CAN'T CONTROL IT? WON'T MATTER IN A YEAR?" c={C.line} s={20} />
+      <Lbl x={CX} y={SY + 290} t="LET IT GO" c={C.glow} s={46} />
+    </g>); },
+  /* the ending: reacting to everything vs choosing where attention goes */
+  clarity: ({k}) => { const g = p(k, 0.3, 2.5, inOut); return (
+    <g>
+      <Lbl x={CX - 360} y={SY - 230} t="REACTING TO EVERYTHING" c={C.grey} a="start" s={20} />
+      {range(WORRIES.length).map((i) => <Chip key={i} x={CX - 270 + (i % 3) * 270} y={SY - 185 + Math.floor(i / 3) * 52} t={WORRIES[i]} s={0.6} o={0.7 - 0.45 * g} />)}
+      <circle cx={CX} cy={SY + 60} r={170} fill="url(#eiHalo)" opacity={0.3 + 0.5 * g} />
+      <g transform={`translate(${CX} ${SY + 60}) scale(${0.9 + 0.1 * g})`}><rect x={-230} y={-50} width={460} height={100} rx={22} fill={C.b3} stroke="#fff" strokeWidth={3} /><text y={12} fontFamily={SANS} fontSize={32} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={3}>WHAT MATTERS</text></g>
+      <Lbl x={CX} y={SY + 160} t="CHOOSING WHERE IT GOES" c={C.glow} s={22} o={g} />
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};
+

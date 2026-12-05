@@ -1,0 +1,80 @@
+[
+ [
+  "IMAGINE HOW MUCH|YOU COULD GET DONE.",
+  "OPEN LOOPS 0 · LET GO 0",
+  [
+   "worries",
+   "done"
+  ]
+ ],
+ [
+  "THEY TEXT BACK \"OK\".|NOW YOU'RE A DETECTIVE.",
+  "OPEN LOOPS 1 · LET GO 0",
+  [
+   "ok"
+  ]
+ ],
+ [
+  "2 A.M. YOUR BRAIN|REPLAYS IT. IN HD.",
+  "OPEN LOOPS 2 · LET GO 0",
+  [
+   "replay"
+  ]
+ ],
+ [
+  "EXPLAINING A|NORMAL DECISION.",
+  "OPEN LOOPS 3 · LET GO 0",
+  [
+   "rehearse"
+  ]
+ ],
+ [
+  "A WHOLE EVENING|ON A PROBLEM THAT NEVER HAPPENS.",
+  "OPEN LOOPS 4 · LET GO 0",
+  [
+   "evening"
+  ]
+ ],
+ [
+  "MOST OF IT|ISN'T UP TO YOU.",
+  "OPEN LOOPS 9 · LET GO 0",
+  [
+   "control"
+  ]
+ ],
+ [
+  "REPLAYING IT|DOESN'T FIX IT.",
+  "OPEN LOOPS 9 · LET GO 0",
+  [
+   "loop"
+  ]
+ ],
+ [
+  "THIS ISN'T ABOUT|NOT CARING.",
+  "OPEN LOOPS 9 · LET GO 0",
+  [
+   "care"
+  ]
+ ],
+ [
+  "A TWO-LETTER TEXT|VS. YOUR FUTURE.",
+  "OPEN LOOPS 9 · LET GO 0",
+  [
+   "scale"
+  ]
+ ],
+ [
+  "CAN'T CONTROL IT?|LET IT GO.",
+  "OPEN LOOPS 2 · LET GO 7",
+  [
+   "filter"
+  ]
+ ],
+ [
+  "NOT EVERYTHING DESERVES|YOUR ATTENTION.",
+  "OPEN LOOPS 1 · LET GO 8",
+  [
+   "clarity"
+  ]
+ ]
+]
