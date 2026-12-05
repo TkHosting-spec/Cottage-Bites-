@@ -1,0 +1,258 @@
+{
+"duration": 75.917,
+"brand": 72.817,
+"lines": [
+{
+"s": 0,
+"e": 6.901,
+"head": "NOT WHAT YOU PLAN.|WHAT YOU REPEAT.",
+"pill": "SHOWED UP 0 \u00b7 SKIPPED 0",
+"demos": [
+"plando",
+"again"
+]
+},
+{
+"s": 6.901,
+"e": 12.486,
+"head": "\"I'LL START MONDAY.\"|IT RAINED.",
+"pill": "SHOWED UP 0 \u00b7 SKIPPED 1",
+"demos": [
+"monday"
+]
+},
+{
+"s": 12.486,
+"e": 18.943,
+"head": "TEN PAGES.|EVERY NIGHT.",
+"pill": "SHOWED UP 3 \u00b7 SKIPPED 1",
+"demos": [
+"pages",
+"nightly"
+]
+},
+{
+"s": 18.943,
+"e": 23.96,
+"head": "A YEAR LATER:|PLANS VS. BOOKS.",
+"pill": "SHOWED UP 10 \u00b7 SKIPPED 4",
+"demos": [
+"yearlater"
+]
+},
+{
+"s": 23.96,
+"e": 30.46,
+"head": "REPEATING IT|MAKES IT EASIER.",
+"pill": "SHOWED UP 14 \u00b7 SKIPPED 5",
+"demos": [
+"groove",
+"effort",
+"both"
+]
+},
+{
+"s": 30.46,
+"e": 39.679,
+"head": "CUE. ACTION.|REWARD. REPEAT.",
+"pill": "SHOWED UP 16 \u00b7 SKIPPED 7",
+"demos": [
+"loop",
+"buzz",
+"meta"
+]
+},
+{
+"s": 39.679,
+"e": 47.666,
+"head": "YOU SEE YOURSELF|THROUGH WHAT YOU DO.",
+"pill": "SHOWED UP 20 \u00b7 SKIPPED 8",
+"demos": [
+"selfsee",
+"skips",
+"showsup"
+]
+},
+{
+"s": 47.666,
+"e": 52.598,
+"head": "YOUR HABITS ARE VOTES|FOR THE PERSON|YOU'RE BECOMING.",
+"pill": "SHOWED UP 24 \u00b7 SKIPPED 9",
+"demos": [
+"ballot",
+"tally"
+]
+},
+{
+"s": 52.598,
+"e": 58.607,
+"head": "ONE VOTE: NOTHING.|THE TOTAL: EVERYTHING.",
+"pill": "SHOWED UP 30 \u00b7 SKIPPED 10",
+"demos": [
+"streak",
+"addup"
+]
+},
+{
+"s": 58.607,
+"e": 68.389,
+"head": "START SMALL.|KEEP TINY PROMISES.",
+"pill": "SHOWED UP 38 \u00b7 SKIPPED 10",
+"demos": [
+"small",
+"promises",
+"steps"
+]
+},
+{
+"s": 68.389,
+"e": 72.817,
+"head": "YOU ARE BECOMING|THE RESULT OF|WHAT YOU REPEAT.",
+"pill": "SHOWED UP 48 \u00b7 SKIPPED 10",
+"demos": [
+"structure"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 3.45,
+"id": "plando",
+"fx": "pop"
+},
+{
+"s": 3.45,
+"d": 3.45,
+"id": "again",
+"fx": "glitch"
+},
+{
+"s": 6.901,
+"d": 5.585,
+"id": "monday",
+"fx": "pop"
+},
+{
+"s": 12.486,
+"d": 3.228,
+"id": "pages",
+"fx": "wipe"
+},
+{
+"s": 15.714,
+"d": 3.228,
+"id": "nightly",
+"fx": "pop"
+},
+{
+"s": 18.943,
+"d": 5.017,
+"id": "yearlater",
+"fx": "flip"
+},
+{
+"s": 23.96,
+"d": 2.167,
+"id": "groove",
+"fx": "pop"
+},
+{
+"s": 26.127,
+"d": 2.167,
+"id": "effort",
+"fx": "blur"
+},
+{
+"s": 28.293,
+"d": 2.167,
+"id": "both",
+"fx": "pop"
+},
+{
+"s": 30.46,
+"d": 3.073,
+"id": "loop",
+"fx": "glitch"
+},
+{
+"s": 33.533,
+"d": 3.073,
+"id": "buzz",
+"fx": "pop"
+},
+{
+"s": 36.606,
+"d": 3.073,
+"id": "meta",
+"fx": "wipe"
+},
+{
+"s": 39.679,
+"d": 2.662,
+"id": "selfsee",
+"fx": "pop"
+},
+{
+"s": 42.341,
+"d": 2.662,
+"id": "skips",
+"fx": "flip"
+},
+{
+"s": 45.004,
+"d": 2.662,
+"id": "showsup",
+"fx": "pop"
+},
+{
+"s": 47.666,
+"d": 2.466,
+"id": "ballot",
+"fx": "blur"
+},
+{
+"s": 50.132,
+"d": 2.466,
+"id": "tally",
+"fx": "pop"
+},
+{
+"s": 52.598,
+"d": 3.004,
+"id": "streak",
+"fx": "glitch"
+},
+{
+"s": 55.603,
+"d": 3.004,
+"id": "addup",
+"fx": "pop"
+},
+{
+"s": 58.607,
+"d": 3.261,
+"id": "small",
+"fx": "wipe"
+},
+{
+"s": 61.868,
+"d": 3.261,
+"id": "promises",
+"fx": "pop"
+},
+{
+"s": 65.128,
+"d": 3.261,
+"id": "steps",
+"fx": "flip"
+},
+{
+"s": 68.389,
+"d": 4.428,
+"id": "structure",
+"fx": "pop"
+}
+],
+"intr": []
+}

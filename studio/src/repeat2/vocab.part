@@ -1,0 +1,229 @@
+/* ===================================================================== repeat helpers */
+/* one vote: a small block. on = showed up (glow), off = skipped (grey) */
+const Vote: React.FC<{x: number; y: number; on?: boolean; s?: number; o?: number}> = ({x, y, on = true, s = 1, o = 1}) => (
+  <rect x={x - 16 * s} y={y - 16 * s} width={32 * s} height={32 * s} rx={7 * s} fill={on ? C.b3 : C.deep} stroke={on ? '#fff' : C.grey} strokeWidth={2.5} opacity={o} />
+);
+/* a sticky note */
+const Sticky: React.FC<{x: number; y: number; t: string; t2?: string; rot?: number; s?: number; o?: number}> = ({x, y, t, t2, rot = 0, s = 1, o = 1}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    <rect x={-95} y={-80} width={190} height={160} rx={6} fill={C.card} />
+    <rect x={-95} y={-80} width={190} height={22} rx={6} fill={C.line} />
+    <text y={t2 ? -2 : 18} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.bg} textAnchor="middle">{t}</text>
+    {t2 && <text y={36} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.b3} textAnchor="middle">{t2}</text>}
+  </g>
+);
+const Book: React.FC<{x: number; y: number; w?: number; h?: number; c?: string; o?: number}> = ({x, y, w = 220, h = 34, c = C.b3, o = 1}) => (
+  <g opacity={o}><rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={5} fill={c} stroke="#fff" strokeWidth={2.5} /><rect x={x - w / 2 + 14} y={y - h / 2 + 6} width={8} height={h - 12} rx={3} fill="#fff" opacity={0.7} /></g>
+);
+const DAYS7 = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+/* the votes that build the final staircase: column c has c+1 blocks */
+const STAIR = range(8).flatMap((c) => range(c + 1).map((r) => ({c, r})));
+const Stair: React.FC<{g: number; x0?: number; y0?: number; sz?: number}> = ({g, x0 = CX - 300, y0 = SY + 40, sz = 72}) => (
+  <g>{STAIR.map(({c, r}, i) => { const a = clamp(g * STAIR.length - i); if (a <= 0) return null; return <rect key={i} x={x0 + c * (sz + 6)} y={y0 - (r + 1) * (sz * 0.55 + 6) - (1 - a) * 40} width={sz} height={sz * 0.55} rx={7} fill={C.b3} stroke="#fff" strokeWidth={2.5} opacity={a} />; })}</g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* plans vs what actually happens */
+  plando: ({k}) => { const P = ['Run 3x a week', 'Read more', 'Sleep by 11', 'Learn Spanish', 'Drink water']; return (
+    <g>
+      <Lbl x={CX - 200} y={SY - 320} t="PLANNED" c={C.line} s={24} /><Lbl x={CX + 200} y={SY - 320} t="DONE" c={C.glow} s={24} />
+      <line x1={CX} y1={SY - 340} x2={CX} y2={SY + 60} stroke={C.dim} strokeWidth={3} />
+      {P.map((t, i) => { const e = p(k, i * 0.12, 0.3 + i * 0.12, back); return <g key={t} opacity={clamp(e * 2)} transform={`translate(${CX - 200} ${SY - 250 + i * 66}) scale(${e})`}><rect x={-170} y={-24} width={340} height={48} rx={12} fill={C.deep} stroke={C.dim} strokeWidth={2} /><text y={9} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.line} textAnchor="middle">{t}</text></g>; })}
+      <g opacity={p(k, 1.0, 1.3)} transform={`translate(${CX + 200} ${SY - 250})`}><rect x={-170} y={-24} width={340} height={48} rx={12} fill={C.b3} /><text y={9} fontFamily={SANS} fontSize={22} fontWeight={800} fill="#fff" textAnchor="middle">Drink water</text></g>
+      <Lbl x={CX} y={SY + 220} t="NOT WHAT YOU PLAN" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="WHAT YOU DO" c={C.glow} s={44} />
+    </g>); },
+  /* one action, then the same action again and again */
+  again: ({k, d}) => { const n = Math.min(40, Math.floor(p(k, 0.1, d * 0.85, lin) * 40) + 1); return (
+    <g>
+      {range(n).map((i) => <Vote key={i} x={CX - 342 + (i % 10) * 76} y={SY - 280 + Math.floor(i / 10) * 76} s={1.3} o={i === n - 1 ? clamp((k * 20) % 1 + 0.3) : 1} />)}
+      <Lbl x={CX} y={SY + 220} t="AGAIN" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="AND AGAIN" c={C.glow} s={44} />
+    </g>); },
+  /* the Monday plan; it rains; the note slides to Tuesday */
+  monday: ({k}) => { const slide = p(k, 1.3, 1.8, inOut); return (
+    <g>
+      {DAYS7.map((dd, i) => <g key={dd}><rect x={CX - 385 + i * 110} y={SY - 160} width={100} height={130} rx={12} fill={C.deep} stroke={i === 0 ? C.glow : C.dim} strokeWidth={i === 0 ? 3 : 2} /><text x={CX - 335 + i * 110} y={SY - 128} fontFamily={SANS} fontSize={20} fontWeight={800} fill={C.line} textAnchor="middle">{dd}</text></g>)}
+      {range(14).map((i) => { const y = ((k * 600 + hash(i) * 300) % 300); return k > 0.5 && <line key={i} x1={CX - 375 + hash(i * 3) * 80} y1={SY - 340 + y} x2={CX - 380 + hash(i * 3) * 80} y2={SY - 318 + y} stroke={C.glow} strokeWidth={3} strokeLinecap="round" opacity={0.7 * (1 - slide)} />; })}
+      <g transform={`translate(${CX - 335 + slide * 110} ${SY - 260})`}><path d="M-46,10 a26,26 0 0 1 22,-34 a32,32 0 0 1 58,6 a22,22 0 0 1 10,28 Z" fill={C.grey} opacity={p(k, 0.4, 0.7) * (1 - slide)} /></g>
+      <Sticky x={CX - 335 + slide * 110} y={SY + 60} t="START" t2="RUNNING" s={0.62} rot={-4 + slide * 8} />
+      <Lbl x={CX} y={SY + 220} t="MONDAY CAME. IT RAINED." c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="VERY CONVENIENT" c={C.glow} s={40} />
+    </g>); },
+  /* ten pages, every night */
+  pages: ({k}) => { const fl = (k * 1.6) % 1; return (
+    <g>
+      <circle cx={CX + 280} cy={SY - 300} r={40} fill={C.line} opacity={0.9} /><circle cx={CX + 300} cy={SY - 312} r={36} fill={C.bg} />
+      <path d={`M${CX},${SY - 60} C${CX - 120},${SY - 100} ${CX - 240},${SY - 90} ${CX - 300},${SY - 70} V${SY - 280} C${CX - 240},${SY - 300} ${CX - 120},${SY - 310} ${CX},${SY - 270} Z`} fill={C.card} />
+      <path d={`M${CX},${SY - 60} C${CX + 120},${SY - 100} ${CX + 240},${SY - 90} ${CX + 300},${SY - 70} V${SY - 280} C${CX + 240},${SY - 300} ${CX + 120},${SY - 310} ${CX},${SY - 270} Z`} fill={C.line} />
+      <path d={`M${CX},${SY - 60} C${CX + 120 * (1 - fl * 2)},${SY - 100 - Math.sin(fl * Math.PI) * 60} ${CX + 240 * (1 - fl * 2)},${SY - 90 - Math.sin(fl * Math.PI) * 60} ${CX + 300 * (1 - fl * 2)},${SY - 70} V${SY - 280} C${CX + 240 * (1 - fl * 2)},${SY - 300} ${CX + 120 * (1 - fl * 2)},${SY - 310} ${CX},${SY - 270} Z`} fill="#fff" opacity={0.85} />
+      {range(5).map((i) => <rect key={i} x={CX - 260} y={SY - 240 + i * 30} width={200} height={6} rx={3} fill={C.grey} />)}
+      <text x={CX} y={SY + 40} fontFamily={SANS} fontSize={60} fontWeight={800} fill="#fff" textAnchor="middle">{`${Math.min(10, 1 + Math.floor(k * 4.5))} / 10`}</text>
+      <Lbl x={CX} y={SY + 220} t="NOT A HUNDRED" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="TEN PAGES" c={C.glow} s={44} />
+    </g>); },
+  /* every night of the week gets a tick */
+  nightly: ({k}) => (
+    <g>
+      {DAYS7.map((dd, i) => { const on = p(k, 0.15 + i * 0.22, 0.35 + i * 0.22, back); return <g key={dd}><rect x={CX - 385 + i * 110} y={SY - 230} width={100} height={130} rx={12} fill={on > 0.5 ? C.b3 : C.deep} stroke={on > 0.5 ? '#fff' : C.dim} strokeWidth={2.5} /><text x={CX - 335 + i * 110} y={SY - 198} fontFamily={SANS} fontSize={20} fontWeight={800} fill="#fff" textAnchor="middle">{dd}</text><Tick x={CX - 335 + i * 110} y={SY - 150} s={0.9} k={on} /></g>; })}
+      <Lbl x={CX} y={SY + 220} t="NOTHING DRAMATIC" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="ANNOYINGLY SIMPLE" c={C.glow} s={40} />
+    </g>),
+  /* a year later: a pile of Monday notes vs a stack of books */
+  yearlater: ({k, d}) => { const g = p(k, 0.1, d * 0.9, inOut); return (
+    <g>
+      <line x1={CX} y1={SY - 340} x2={CX} y2={SY + 60} stroke={C.dim} strokeWidth={3} />
+      {range(Math.round(g * 9)).map((i) => <Sticky key={i} x={CX - 210 + (hash(i) - 0.5) * 120} y={SY - 40 - i * 26} t="MONDAY" s={0.55} rot={(hash(i * 3) - 0.5) * 30} />)}
+      {range(Math.round(g * 12)).map((i) => <Book key={i} x={CX + 210 + (hash(i * 5) - 0.5) * 30} y={SY - 10 - i * 36} w={200 + hash(i) * 40} c={i % 3 ? C.b3 : C.deep} />)}
+      <Lbl x={CX - 210} y={SY + 50} t="STILL PLANNING" c={C.grey} s={20} /><Lbl x={CX + 210} y={SY + 50} t="A STACK OF BOOKS" c={C.glow} s={20} />
+      <Lbl x={CX} y={SY + 220} t="ONE YEAR LATER" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="SAME 365 DAYS" c={C.glow} s={40} />
+    </g>); },
+  /* each repetition wears the path deeper */
+  groove: ({k, d}) => { const reps = Math.min(8, Math.floor(p(k, 0, d * 0.95, lin) * 8) + 1); const path = `M${CX - 360},${SY - 80} C${CX - 180},${SY - 300} ${CX + 180},${SY + 120} ${CX + 360},${SY - 120}`; const u = (k * 4.2) % 1; return (
+    <g>
+      <path d={path} fill="none" stroke={C.b3} strokeWidth={4 + reps * 4} strokeLinecap="round" opacity={0.25 + reps * 0.08} />
+      <path d={path} fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" strokeDasharray={1000} strokeDashoffset={1000 * (1 - u)} />
+      <text x={CX} y={SY + 80} fontFamily={SANS} fontSize={34} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={4}>{`REPEAT ${reps}`}</text>
+      <Lbl x={CX} y={SY + 220} t="EVERY REPEAT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="MAKES IT EASIER" c={C.glow} s={40} />
+    </g>); },
+  /* effort needed drops with every repeat */
+  effort: ({k}) => (
+    <g>
+      {range(6).map((i) => { const h = 300 * Math.pow(0.72, i); const e = p(k, i * 0.2, 0.3 + i * 0.2, back); return <g key={i}><rect x={CX - 330 + i * 120} y={SY - 40 - h * e} width={80} height={h * e} rx={10} fill={i ? C.b3 : C.grey} /><Lbl x={CX - 290 + i * 120} y={SY - 6} t={`#${i + 1}`} c={C.line} s={18} /></g>; })}
+      <Lbl x={CX - 380} y={SY - 360} t="EFFORT IT TAKES" c={C.line} a="start" s={20} />
+      <Lbl x={CX} y={SY + 220} t="THE MORE YOU DO IT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THE LESS IT COSTS" c={C.glow} s={40} />
+    </g>),
+  /* good and bad habits deepen the same way */
+  both: ({k}) => { const g = p(k, 0.1, 1.6, inOut); return (
+    <g>
+      {[0, 1].map((j) => { const y = SY - 230 + j * 170; return <g key={j}><Lbl x={CX - 380} y={y - 30} t={j ? 'SCROLLING IN BED' : 'TEN PAGES'} c={j ? C.grey : C.glow} a="start" s={20} /><line x1={CX - 380} y1={y + 10} x2={CX - 380 + 760 * g} y2={y + 10} stroke={j ? C.grey : C.b3} strokeWidth={6 + g * 22} strokeLinecap="round" /></g>; })}
+      <Lbl x={CX} y={SY + 220} t="GOOD HABITS" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="AND BAD ONES" c={C.glow} s={40} />
+    </g>); },
+  /* the loop: cue, action, reward */
+  loop: ({k}) => { const N = [['CUE', -Math.PI / 2], ['ACTION', Math.PI / 6], ['REWARD', (5 * Math.PI) / 6]] as const; const a = -Math.PI / 2 + k * 2.6; return (
+    <g>
+      <circle cx={CX} cy={SY - 140} r={200} fill="none" stroke={C.dim} strokeWidth={6} />
+      <path d={`M${CX + Math.cos(a - 0.9) * 200},${SY - 140 + Math.sin(a - 0.9) * 200} A200,200 0 0 1 ${CX + Math.cos(a) * 200},${SY - 140 + Math.sin(a) * 200}`} fill="none" stroke={C.glow} strokeWidth={6} strokeLinecap="round" />
+      {N.map(([t, an], i) => { const x = CX + Math.cos(an) * 200, y = SY - 140 + Math.sin(an) * 200; const e = p(k, i * 0.25, 0.35 + i * 0.25, back); return <g key={t} transform={`translate(${x} ${y}) scale(${e})`}><rect x={-80} y={-30} width={160} height={60} rx={30} fill={C.b3} stroke="#fff" strokeWidth={3} /><text y={9} fontFamily={SANS} fontSize={22} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={3}>{t}</text></g>; })}
+      <Lbl x={CX} y={SY + 220} t="HABITS RUN" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="ON A LOOP" c={C.glow} s={44} />
+    </g>); },
+  /* phone buzzes (cue), you check it (action), tiny reward */
+  buzz: ({k}) => { const st = k < 0.8 ? 0 : k < 1.6 ? 1 : 2; const shake = st === 0 ? Math.sin(k * 60) * 6 : 0; return (
+    <g>
+      <Phone x={CX - 150 + shake} y={SY - 140} s={0.9} lit={st >= 1 ? 1 : 0.3} feed={k} />
+      {st === 0 && [0, 1].map((j) => <path key={j} d={`M${CX - 30 + j * 20},${SY - 200} q14,20 0,40`} fill="none" stroke={C.glow} strokeWidth={4} strokeLinecap="round" />)}
+      {['CUE', 'ACTION', 'REWARD'].map((t, i) => <g key={t}><rect x={CX + 80} y={SY - 270 + i * 90} width={250} height={60} rx={30} fill={st >= i ? C.b3 : C.deep} stroke={st >= i ? '#fff' : C.dim} strokeWidth={2.5} /><text x={CX + 205} y={SY - 231 + i * 90} fontFamily={SANS} fontSize={22} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={3}>{['BUZZ', 'CHECK IT', 'TINY REWARD'][i]}</text></g>)}
+      <Lbl x={CX} y={SY + 220} t="CUE · ACTION · REWARD" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THEN REPEAT" c={C.glow} s={44} />
+    </g>); },
+  /* the joke: writing this line, phone checked twice */
+  meta: ({k}) => { const c = k < 0.7 ? 0 : k < 1.4 ? 1 : 2; return (
+    <g>
+      <Laptop y={SY + 20} s={0.9}>
+        <text x={-240} y={-250} fontFamily={SANS} fontSize={28} fontWeight={800} fill="#fff">script_final.doc</text>
+        <text x={-240} y={-190} fontFamily={SANS} fontSize={24} fontWeight={600} fill={C.line}>Habits run on a loop. Your phone</text>
+        <rect x={-240 + 400} y={-212} width={3} height={28} fill={C.glow} opacity={Math.floor(k * 3) % 2} />
+      </Laptop>
+      <g transform={`translate(${CX + 290} ${SY - 300}) scale(${p(k, 0.6, 0.9, back)})`}><circle r={46} fill={C.b3} stroke="#fff" strokeWidth={3} /><text y={18} fontFamily={SANS} fontSize={50} fontWeight={800} fill="#fff" textAnchor="middle">{`${c}`}</text></g>
+      <Lbl x={CX} y={SY + 220} t="PHONE CHECKS WHILE WRITING THIS" c={C.line} s={22} />
+      <Lbl x={CX} y={SY + 290} t="TWO. SO FAR." c={C.glow} s={40} />
+    </g>); },
+  /* you watch your own actions and draw a conclusion */
+  selfsee: ({k}) => (
+    <g>
+      {range(14).map((i) => { const on = hash(i * 7) > 0.45; return <Vote key={i} x={CX - 330 + (i % 7) * 110} y={SY - 300 + Math.floor(i / 7) * 80} on={on} s={1.4} o={p(k, i * 0.05, 0.2 + i * 0.05)} />; })}
+      <g transform={`translate(${CX} ${SY - 60})`} opacity={p(k, 0.8, 1.2)}><ellipse rx={110} ry={60} fill="none" stroke="#fff" strokeWidth={5} /><circle r={36} fill={C.b3} /><circle r={14} fill={C.bg} /></g>
+      <Lbl x={CX} y={SY + 220} t="YOU START TO SEE YOURSELF" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THROUGH WHAT YOU DO" c={C.glow} s={38} />
+    </g>),
+  /* skipped votes spell out a belief */
+  skips: ({k}) => (
+    <g>
+      {range(21).map((i) => <Vote key={i} x={CX - 330 + (i % 7) * 110} y={SY - 300 + Math.floor(i / 7) * 70} on={false} s={1.3} o={p(k, i * 0.03, 0.15 + i * 0.03)} />)}
+      <g opacity={p(k, 0.8, 1.2)}><rect x={CX - 330} y={SY - 110} width={660} height={86} rx={18} fill={C.deep} stroke={C.grey} strokeWidth={3} /><text x={CX} y={SY - 56} fontFamily={SANS} fontSize={34} fontWeight={800} fill={C.line} textAnchor="middle">"I'm someone who skips."</text></g>
+      <Lbl x={CX} y={SY + 220} t="SKIP ENOUGH TIMES" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="AND YOU BELIEVE IT" c={C.glow} s={38} />
+    </g>),
+  /* kept votes spell out a different one */
+  showsup: ({k}) => (
+    <g>
+      {range(21).map((i) => <Vote key={i} x={CX - 330 + (i % 7) * 110} y={SY - 300 + Math.floor(i / 7) * 70} on s={1.3} o={p(k, i * 0.03, 0.15 + i * 0.03)} />)}
+      <g opacity={p(k, 0.8, 1.2)}><circle cx={CX} cy={SY - 67} r={200} fill="url(#eiHalo)" opacity={0.5} /><rect x={CX - 330} y={SY - 110} width={660} height={86} rx={18} fill={C.b3} stroke="#fff" strokeWidth={3} /><text x={CX} y={SY - 56} fontFamily={SANS} fontSize={34} fontWeight={800} fill="#fff" textAnchor="middle">"I'm someone who shows up."</text></g>
+      <Lbl x={CX} y={SY + 220} t="OR SHOW UP ENOUGH" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="AND YOU BELIEVE THAT" c={C.glow} s={38} />
+    </g>),
+  /* votes dropping into a ballot box */
+  ballot: ({k}) => (
+    <g>
+      <rect x={CX - 170} y={SY - 160} width={340} height={200} rx={16} fill={C.deep} stroke="#fff" strokeWidth={4} />
+      <rect x={CX - 70} y={SY - 168} width={140} height={14} rx={7} fill={C.bg} stroke="#fff" strokeWidth={3} />
+      <text x={CX} y={SY - 50} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.glow} textAnchor="middle" letterSpacing={3}>WHO YOU'RE</text><text x={CX} y={SY - 18} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.glow} textAnchor="middle" letterSpacing={3}>BECOMING</text>
+      {range(5).map((i) => { const u = clamp((k - i * 0.35) / 0.5); if (u <= 0 || u >= 1) return null; return <Vote key={i} x={CX + (i % 2 ? 20 : -20)} y={SY - 360 + u * 200} on={i !== 2} s={1.4} />; })}
+      <Lbl x={CX} y={SY + 220} t="EVERY HABIT IS A VOTE" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="FOR WHO YOU'RE BECOMING" c={C.glow} s={34} />
+    </g>),
+  /* two piles: the tally */
+  tally: ({k, d}) => { const g = p(k, 0, d * 0.9, lin); const a = Math.round(g * 18), b = Math.round(g * 7); return (
+    <g>
+      {range(a).map((i) => <Vote key={`a${i}`} x={CX + 120 + (i % 3) * 40} y={SY - 40 - Math.floor(i / 3) * 40} on s={1.1} />)}
+      {range(b).map((i) => <Vote key={`b${i}`} x={CX - 200 + (i % 3) * 40} y={SY - 40 - Math.floor(i / 3) * 40} on={false} s={1.1} />)}
+      <Lbl x={CX - 160} y={SY + 30} t="SKIPPED" c={C.grey} s={20} /><Lbl x={CX + 160} y={SY + 30} t="SHOWED UP" c={C.glow} s={20} />
+      <Lbl x={CX} y={SY + 220} t="NOBODY ELSE COUNTS" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="BUT YOU DO" c={C.glow} s={44} />
+    </g>); },
+  /* a long streak with one gap: fine */
+  streak: ({k}) => (
+    <g>
+      {range(28).map((i) => { const miss = i === 11; const e = p(k, i * 0.04, 0.15 + i * 0.04); return <Vote key={i} x={CX - 330 + (i % 7) * 110} y={SY - 300 + Math.floor(i / 7) * 80} on={!miss} s={1.4} o={e} />; })}
+      <circle cx={CX - 330 + 4 * 110} cy={SY - 300 + 80} r={40} fill="none" stroke={C.glow} strokeWidth={3} strokeDasharray="6 6" opacity={p(k, 1.3, 1.6)} />
+      <Lbl x={CX} y={SY + 220} t="MISS A DAY" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="YOU'RE FINE" c={C.glow} s={44} />
+    </g>),
+  /* the votes add up: blocks become steps */
+  addup: ({k, d}) => (
+    <g>
+      <Stair g={p(k, 0, d * 0.95, inOut)} />
+      <Lbl x={CX} y={SY + 220} t="BUT THE VOTES" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="ADD UP" c={C.glow} s={44} />
+    </g>),
+  /* start embarrassingly small */
+  small: ({k}) => { const T = ['1 page', '5 push-ups', '2 minutes']; return (
+    <g>
+      {T.map((t, i) => { const e = p(k, 0.1 + i * 0.3, 0.45 + i * 0.3, back); return <g key={t} transform={`translate(${CX} ${SY - 270 + i * 100}) scale(${e})`} opacity={clamp(e * 2)}><rect x={-230} y={-38} width={460} height={76} rx={38} fill={C.deep} stroke={C.b3} strokeWidth={3} /><circle cx={-180} cy={0} r={22} fill={C.b3} /><Tick x={-180} y={2} s={0.7} k={p(k, 0.4 + i * 0.3, 0.6 + i * 0.3)} /><text x={-140} y={11} fontFamily={SANS} fontSize={32} fontWeight={800} fill="#fff">{t}</text></g>; })}
+      <Lbl x={CX} y={SY + 220} t="START" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="EMBARRASSINGLY SMALL" c={C.glow} s={38} />
+    </g>); },
+  /* tiny promises kept fill the trust meter */
+  promises: ({k, d}) => { const n = Math.min(7, Math.floor(p(k, 0.1, d * 0.8, lin) * 7) + 1); return (
+    <g>
+      {range(7).map((i) => <g key={i}><circle cx={CX - 330 + i * 110} cy={SY - 240} r={34} fill={i < n ? C.b3 : 'none'} stroke={i < n ? '#fff' : C.dim} strokeWidth={3} />{i < n && <Tick x={CX - 330 + i * 110} y={SY - 238} s={0.8} />}</g>)}
+      <Lbl x={CX - 380} y={SY - 120} t="SELF-TRUST" c={C.line} a="start" s={20} />
+      <rect x={CX - 380} y={SY - 100} width={760} height={34} rx={17} fill={C.deep} /><rect x={CX - 380} y={SY - 100} width={760 * (n / 7)} height={34} rx={17} fill={C.b3} />
+      <Lbl x={CX} y={SY + 220} t="KEEP TINY PROMISES" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="TRUST YOURSELF AGAIN" c={C.glow} s={38} />
+    </g>); },
+  /* the staircase builds itself, step by step */
+  steps: ({k, d}) => (
+    <g>
+      <Stair g={0.45 + 0.55 * p(k, 0, d * 0.9, inOut)} />
+      <Lbl x={CX} y={SY + 220} t="NO BIG TRANSFORMATION" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="JUST THE NEXT STEP" c={C.glow} s={40} />
+    </g>),
+  /* the ending: the finished structure of everything repeated */
+  structure: ({k}) => (
+    <g>
+      <circle cx={CX + 150} cy={SY - 250} r={320} fill="url(#eiHalo)" opacity={0.5 + 0.2 * Math.sin(k * 2)} />
+      <Stair g={1} />
+      <circle cx={CX - 300 + 7 * 78 + 36} cy={SY + 40 - 8 * (72 * 0.55 + 6) - 30} r={14} fill="#fff" opacity={p(k, 0.3, 0.8)} />
+    </g>),
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};
+
