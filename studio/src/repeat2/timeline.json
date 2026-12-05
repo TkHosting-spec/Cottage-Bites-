@@ -1,6 +1,6 @@
 {
-"duration": 75.917,
-"brand": 72.817,
+"duration": 69.418,
+"brand": 66.318,
 "lines": [
 {
 "s": 0,
@@ -42,18 +42,7 @@
 },
 {
 "s": 23.96,
-"e": 30.46,
-"head": "REPEATING IT|MAKES IT EASIER.",
-"pill": "SHOWED UP 14 \u00b7 SKIPPED 5",
-"demos": [
-"groove",
-"effort",
-"both"
-]
-},
-{
-"s": 30.46,
-"e": 39.679,
+"e": 33.179,
 "head": "CUE. ACTION.|REWARD. REPEAT.",
 "pill": "SHOWED UP 16 \u00b7 SKIPPED 7",
 "demos": [
@@ -63,8 +52,8 @@
 ]
 },
 {
-"s": 39.679,
-"e": 47.666,
+"s": 33.179,
+"e": 41.166,
 "head": "YOU SEE YOURSELF|THROUGH WHAT YOU DO.",
 "pill": "SHOWED UP 20 \u00b7 SKIPPED 8",
 "demos": [
@@ -74,8 +63,8 @@
 ]
 },
 {
-"s": 47.666,
-"e": 52.598,
+"s": 41.166,
+"e": 46.099,
 "head": "YOUR HABITS ARE VOTES|FOR THE PERSON|YOU'RE BECOMING.",
 "pill": "SHOWED UP 24 \u00b7 SKIPPED 9",
 "demos": [
@@ -84,8 +73,8 @@
 ]
 },
 {
-"s": 52.598,
-"e": 58.607,
+"s": 46.099,
+"e": 52.107,
 "head": "ONE VOTE: NOTHING.|THE TOTAL: EVERYTHING.",
 "pill": "SHOWED UP 30 \u00b7 SKIPPED 10",
 "demos": [
@@ -94,8 +83,8 @@
 ]
 },
 {
-"s": 58.607,
-"e": 68.389,
+"s": 52.107,
+"e": 61.889,
 "head": "START SMALL.|KEEP TINY PROMISES.",
 "pill": "SHOWED UP 38 \u00b7 SKIPPED 10",
 "demos": [
@@ -105,8 +94,8 @@
 ]
 },
 {
-"s": 68.389,
-"e": 72.817,
+"s": 61.889,
+"e": 66.318,
 "head": "YOU ARE BECOMING|THE RESULT OF|WHAT YOU REPEAT.",
 "pill": "SHOWED UP 48 \u00b7 SKIPPED 10",
 "demos": [
@@ -153,105 +142,87 @@
 },
 {
 "s": 23.96,
-"d": 2.167,
-"id": "groove",
-"fx": "pop"
-},
-{
-"s": 26.127,
-"d": 2.167,
-"id": "effort",
-"fx": "blur"
-},
-{
-"s": 28.293,
-"d": 2.167,
-"id": "both",
-"fx": "pop"
-},
-{
-"s": 30.46,
 "d": 3.073,
 "id": "loop",
-"fx": "glitch"
+"fx": "pop"
 },
 {
-"s": 33.533,
+"s": 27.033,
 "d": 3.073,
 "id": "buzz",
-"fx": "pop"
-},
-{
-"s": 36.606,
-"d": 3.073,
-"id": "meta",
-"fx": "wipe"
-},
-{
-"s": 39.679,
-"d": 2.662,
-"id": "selfsee",
-"fx": "pop"
-},
-{
-"s": 42.341,
-"d": 2.662,
-"id": "skips",
-"fx": "flip"
-},
-{
-"s": 45.004,
-"d": 2.662,
-"id": "showsup",
-"fx": "pop"
-},
-{
-"s": 47.666,
-"d": 2.466,
-"id": "ballot",
 "fx": "blur"
 },
 {
-"s": 50.132,
-"d": 2.466,
-"id": "tally",
+"s": 30.106,
+"d": 3.073,
+"id": "meta",
 "fx": "pop"
 },
 {
-"s": 52.598,
-"d": 3.004,
-"id": "streak",
+"s": 33.179,
+"d": 2.662,
+"id": "selfsee",
 "fx": "glitch"
 },
 {
-"s": 55.603,
-"d": 3.004,
-"id": "addup",
+"s": 35.841,
+"d": 2.662,
+"id": "skips",
 "fx": "pop"
 },
 {
-"s": 58.607,
-"d": 3.261,
-"id": "small",
+"s": 38.504,
+"d": 2.662,
+"id": "showsup",
 "fx": "wipe"
 },
 {
-"s": 61.868,
-"d": 3.261,
-"id": "promises",
+"s": 41.166,
+"d": 2.466,
+"id": "ballot",
 "fx": "pop"
 },
 {
-"s": 65.128,
-"d": 3.261,
-"id": "steps",
+"s": 43.633,
+"d": 2.466,
+"id": "tally",
 "fx": "flip"
 },
 {
-"s": 68.389,
-"d": 4.428,
-"id": "structure",
+"s": 46.099,
+"d": 3.004,
+"id": "streak",
 "fx": "pop"
+},
+{
+"s": 49.103,
+"d": 3.004,
+"id": "addup",
+"fx": "blur"
+},
+{
+"s": 52.107,
+"d": 3.261,
+"id": "small",
+"fx": "pop"
+},
+{
+"s": 55.368,
+"d": 3.261,
+"id": "promises",
+"fx": "glitch"
+},
+{
+"s": 58.628,
+"d": 3.261,
+"id": "steps",
+"fx": "pop"
+},
+{
+"s": 61.889,
+"d": 4.429,
+"id": "structure",
+"fx": "wipe"
 }
 ],
 "intr": []

@@ -1,0 +1,282 @@
+/* ===================================================================== belief helpers */
+/* the core image: a small solid square (where you are) inside a much bigger dashed square (what you could become) */
+const Vision: React.FC<{x: number; y: number; big?: number; small?: number; g?: number; fill?: number; o?: number; lit?: boolean}> = ({x, y, big = 420, small = 70, g = 1, fill = 0, o = 1, lit = true}) => (
+  <g opacity={o}>
+    {g > 0 && <rect x={x} y={y - big * g} width={big * g} height={big * g} rx={18} fill="none" stroke={lit ? C.glow : C.grey} strokeWidth={4} strokeDasharray="16 12" />}
+    {fill > 0 && <rect x={x} y={y - big * fill} width={big} height={big * fill} rx={18} fill={C.b3} opacity={0.55} />}
+    <rect x={x} y={y - small} width={small} height={small} rx={12} fill={lit ? C.b3 : C.grey} stroke="#fff" strokeWidth={3} />
+  </g>
+);
+/* a sticky note */
+const Sticky: React.FC<{x: number; y: number; t: string; t2?: string; rot?: number; s?: number; o?: number}> = ({x, y, t, t2, rot = 0, s = 1, o = 1}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    <rect x={-95} y={-80} width={190} height={160} rx={6} fill={C.card} />
+    <rect x={-95} y={-80} width={190} height={22} rx={6} fill={C.line} />
+    <text y={t2 ? -2 : 18} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.bg} textAnchor="middle">{t}</text>
+    {t2 && <text y={36} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.b3} textAnchor="middle">{t2}</text>}
+  </g>
+);
+/* a pill button */
+const Btn: React.FC<{x: number; y: number; t: string; on?: boolean; w?: number; s?: number; o?: number}> = ({x, y, t, on = true, w = 260, s = 1, o = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <rect x={-w / 2} y={-34} width={w} height={68} rx={34} fill={on ? C.b3 : C.deep} stroke={on ? '#fff' : C.grey} strokeWidth={3} />
+    <text y={10} fontFamily={SANS} fontSize={26} fontWeight={800} fill={on ? '#fff' : C.line} textAnchor="middle" letterSpacing={4}>{t}</text>
+  </g>
+);
+/* a form field row */
+const Field: React.FC<{x: number; y: number; lab: string; val: string; f?: number; hi?: boolean}> = ({x, y, lab, val, f = 1, hi}) => (
+  <g>
+    <text x={x} y={y} fontFamily={SANS} fontSize={18} fontWeight={800} fill={C.grey} letterSpacing={3}>{lab}</text>
+    <rect x={x} y={y + 12} width={500} height={52} rx={10} fill={C.navy} stroke={hi ? C.glow : C.dim} strokeWidth={2.5} />
+    <text x={x + 18} y={y + 46} fontFamily={SANS} fontSize={24} fontWeight={700} fill={hi ? C.glow : C.line}>{val.slice(0, Math.round(val.length * clamp(f)))}</text>
+  </g>
+);
+/* a speech card from someone else */
+const Say: React.FC<{x: number; y: number; t: string; s?: number; o?: number; big?: boolean}> = ({x, y, t, s = 1, o = 1, big}) => { const w = t.length * (big ? 24 : 17) + 60; return (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <path d={`M${-w / 2},-34 h${w} a10,10 0 0 1 10,10 v48 a10,10 0 0 1 -10,10 h${-w + 50} l-22,18 v-18 h-28 a10,10 0 0 1 -10,-10 v-48 a10,10 0 0 1 10,-10 Z`} fill={big ? C.card : C.deep} stroke={big ? '#fff' : C.grey} strokeWidth={2.5} />
+    <text y={big ? 14 : 10} fontFamily={SANS} fontSize={big ? 38 : 26} fontWeight={800} fill={big ? C.bg : C.line} textAnchor="middle">{t}</text>
+  </g>); };
+/* the path of steps: only the steps you've reached are lit, the rest are still dark */
+const STEPS = range(7).map((i) => ({x: CX - 360 + i * 110, y: SY + 40 - i * 52}));
+const Path: React.FC<{n: number; k: number}> = ({n, k}) => (
+  <g>
+    {STEPS.map((s, i) => { const lit = i < n; const vis = i <= n; return <g key={i} opacity={vis ? 1 : 0.18}><rect x={s.x - 46} y={s.y - 14} width={92} height={28} rx={8} fill={lit ? C.b3 : C.deep} stroke={lit ? '#fff' : C.dim} strokeWidth={2.5} strokeDasharray={vis && !lit ? '8 6' : undefined} /></g>; })}
+    {n > 0 && <g><circle cx={STEPS[n - 1].x} cy={STEPS[n - 1].y - 42} r={50} fill="url(#eiHalo)" /><circle cx={STEPS[n - 1].x} cy={STEPS[n - 1].y - 42 + Math.sin(k * 6) * 3} r={16} fill="#fff" /></g>}
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* belief fills up while the evidence bar is still empty */
+  proof: ({k}) => { const b = p(k, 0.25, 1.5, inOut); return (
+    <g>
+      {[0, 1].map((i) => { const y = SY - 250 + i * 170; return <g key={i}>
+        <Lbl x={CX - 360} y={y - 22} t={i ? 'EVIDENCE' : 'BELIEF'} c={i ? C.grey : C.glow} a="start" s={26} />
+        <Lbl x={CX + 360} y={y - 22} t={i ? 'NONE YET' : `${Math.round(b * 100)}%`} c={i ? C.grey : '#fff'} a="end" s={26} />
+        <rect x={CX - 360} y={y} width={720} height={46} rx={23} fill={C.deep} stroke={C.dim} strokeWidth={2} />
+        {!i && b > 0.02 && <rect x={CX - 360} y={y} width={720 * b} height={46} rx={23} fill={C.b3} />}
+      </g>; })}
+      <Lbl x={CX} y={SY + 220} t="BELIEVE IN YOURSELF" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="BEFORE THE EVIDENCE" c={C.glow} s={40} />
+    </g>); },
+  /* an empty profile: nothing to prove anything yet */
+  blank: ({k}) => (
+    <g><g transform="translate(0 40)">
+      <rect x={CX - 300} y={SY - 340} width={600} height={400} rx={22} fill={C.deep} stroke={C.dim} strokeWidth={3} />
+      {['EXPERIENCE', 'RESULTS', 'PROOF'].map((t, i) => <g key={t} opacity={p(k, 0.1 + i * 0.2, 0.4 + i * 0.2)}><Field x={CX - 250} y={SY - 290 + i * 112} lab={t} val="—" /></g>)}
+      <g opacity={p(k, 0.9, 1.2)} transform={`translate(${CX + 150} ${SY - 40}) rotate(-8) scale(${1.25 - 0.25 * p(k, 0.9, 1.2, back)})`}><rect x={-150} y={-36} width={300} height={72} rx={12} fill="none" stroke={C.glow} strokeWidth={4} /><text y={12} fontFamily={SANS} fontSize={30} fontWeight={800} fill={C.glow} textAnchor="middle" letterSpacing={4}>NOTHING YET</text></g>
+      </g>
+      <Lbl x={CX} y={SY + 220} t="NO PROOF THAT YOU SHOULD" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="BELIEVE IT ANYWAY" c={C.glow} s={40} />
+    </g>),
+  /* the order: try first, then the evidence appears */
+  order: ({k, d}) => { const tri = p(k, 0.3, 0.6, back); const n = Math.floor(p(k, 0.7, d * 0.9, lin) * 6); return (
+    <g>
+      <line x1={CX - 380} y1={SY - 140} x2={CX + 380} y2={SY - 140} stroke={C.dim} strokeWidth={4} />
+      <line x1={CX - 160} y1={SY - 140} x2={CX - 160 + 540 * p(k, 0.6, d * 0.9, lin)} y2={SY - 140} stroke={C.glow} strokeWidth={4} />
+      <Lbl x={CX - 290} y={SY - 190} t="BEFORE" c={C.grey} s={20} /><Lbl x={CX - 290} y={SY - 70} t="NOTHING" c={C.grey} s={22} />
+      <g transform={`translate(${CX - 160} ${SY - 140}) scale(${tri})`}><circle r={52} fill={C.b3} stroke="#fff" strokeWidth={4} /><text y={10} fontFamily={SANS} fontSize={26} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={3}>TRY</text></g>
+      {range(n).map((i) => <g key={i} transform={`translate(${CX - 40 + i * 76} ${SY - 140})`}><rect x={-22} y={-22} width={44} height={44} rx={9} fill={C.card} /><Tick x={0} y={2} s={0.75} c={C.b3} /></g>)}
+      <Lbl x={CX + 150} y={SY - 70} t="EVIDENCE" c={C.glow} s={22} o={p(k, 0.9, 1.2)} />
+      <Lbl x={CX} y={SY + 220} t="THE EVIDENCE SHOWS UP" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="AFTER YOU TRY" c={C.glow} s={44} />
+    </g>); },
+  /* the first logo: every letter from a different magazine */
+  logo: ({k}) => { const T = 'MY BRAND'.split(''); return (
+    <g><g transform="translate(0 40)">
+      <rect x={CX - 360} y={SY - 330} width={720} height={330} rx={22} fill={C.navy} stroke={C.dim} strokeWidth={3} />
+      <Lbl x={CX - 330} y={SY - 290} t="LOGO_FINAL_v1.png" c={C.grey} a="start" s={18} />
+      {T.map((ch, i) => { if (ch === ' ') return null; const e = p(k, 0.1 + i * 0.1, 0.35 + i * 0.1, back); const st = i % 3; const sz = 64 + hash(i * 3) * 34; const x = CX - 290 + i * 84; return <g key={i} transform={`translate(${x} ${SY - 160 + (hash(i * 5) - 0.5) * 50}) rotate(${(hash(i * 7) - 0.5) * 26}) scale(${e})`}><rect x={-38} y={-sz / 2 - 6} width={76} height={sz + 12} rx={6} fill={st === 0 ? C.card : st === 1 ? C.b3 : C.deep} stroke={st === 2 ? C.line : 'none'} strokeWidth={2} /><text y={sz * 0.34} fontFamily={st === 1 ? 'Georgia, serif' : SANS} fontSize={sz} fontWeight={st === 2 ? 400 : 800} fill={st === 0 ? C.bg : '#fff'} textAnchor="middle">{ch}</text></g>; })}
+      </g>
+      <Lbl x={CX} y={SY + 220} t="THEIR LOGO" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="LOOKS LIKE A RANSOM NOTE" c={C.glow} s={34} />
+    </g>); },
+  /* they press launch anyway: a small dot sets off upward */
+  launch: ({k, d}) => { const cur = p(k, 0.1, 0.7, inOut); const press = p(k, 0.7, 0.8) * (1 - p(k, 0.8, 0.95)); const go = p(k, 0.85, d * 0.95, inOut); return (
+    <g>
+      <path d={`M${CX},${SY - 20} C${CX + 40},${SY - 120} ${CX + 160},${SY - 200} ${CX + 300},${SY - 340}`} fill="none" stroke={C.glow} strokeWidth={4} strokeDasharray={520} strokeDashoffset={520 * (1 - go)} />
+      {go > 0 && <g><circle cx={lerp(CX, CX + 300, go)} cy={lerp(SY - 20, SY - 340, go * go)} r={60} fill="url(#eiHalo)" /><circle cx={lerp(CX, CX + 300, go)} cy={lerp(SY - 20, SY - 340, go * go)} r={14} fill="#fff" /></g>}
+      <Btn x={CX} y={SY + 20} t="LAUNCH" w={320} s={1 - 0.08 * press} on={k > 0.75} />
+      <Cursor x={lerp(CX - 320, CX + 40, cur)} y={lerp(SY - 200, SY + 24, cur)} s={1.4} />
+      <Lbl x={CX - 220} y={SY - 300} t="EXPERIENCE: 0" c={C.grey} s={22} />
+      <Lbl x={CX} y={SY + 220} t="ZERO EXPERIENCE" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THEY LAUNCH ANYWAY" c={C.glow} s={40} />
+    </g>); },
+  /* the application form they aren't quite qualified for */
+  form: ({k}) => (
+    <g><g transform="translate(0 55)">
+      <rect x={CX - 300} y={SY - 345} width={600} height={400} rx={22} fill={C.deep} stroke={C.line} strokeWidth={3} />
+      <Lbl x={CX - 250} y={SY - 300} t="JOB APPLICATION" c="#fff" a="start" s={24} />
+      <Field x={CX - 250} y={SY - 270} lab="ROLE" val="The one you want" f={p(k, 0.1, 0.6, lin)} />
+      <Field x={CX - 250} y={SY - 170} lab="EXPERIENCE NEEDED" val="5 years" f={p(k, 0.5, 0.8, lin)} />
+      <Field x={CX - 250} y={SY - 70} lab="YOUR EXPERIENCE" val="Not quite" f={p(k, 0.9, 1.3, lin)} hi />
+      </g>
+      <Lbl x={CX} y={SY + 220} t="A JOB YOU'RE NOT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="QUALIFIED FOR" c={C.glow} s={44} />
+    </g>),
+  /* most of us close the tab; they press submit */
+  tab: ({k, d}) => { const h = d * 0.45; const A = k < h; const kk = A ? k : k - h; const cur = p(kk, 0.1, 0.6, inOut); const shut = A ? p(k, 0.7, 1.0, inOut) : 0; const sent = !A && kk > 0.75; const tx = A ? CX + 250 : CX + 120, ty = A ? SY - 300 : SY - 40; return (
+    <g><g transform="translate(0 55)">
+      <g opacity={1 - shut} transform={`translate(${CX} ${SY - 150}) scale(${1 - 0.3 * shut}) translate(${-CX} ${-(SY - 150)})`}>
+        <rect x={CX - 330} y={SY - 330} width={660} height={360} rx={18} fill={C.deep} stroke={C.line} strokeWidth={3} />
+        <rect x={CX - 330} y={SY - 330} width={660} height={56} rx={18} fill={C.navy} />
+        <rect x={CX - 300} y={SY - 318} width={240} height={36} rx={9} fill={C.deep} /><text x={CX - 284} y={SY - 293} fontFamily={SANS} fontSize={18} fontWeight={700} fill={C.line}>Application</text>
+        <text x={CX + 260} y={SY - 290} fontFamily={SANS} fontSize={30} fontWeight={800} fill={A && cur > 0.95 ? C.glow : C.line} textAnchor="middle">×</text>
+        <DocLines f={1} n={4} x0={CX - 290} y0={SY - 240} />
+        <Btn x={CX + 140} y={SY - 40} t={sent ? 'SENT ✓' : 'SUBMIT'} w={240} on={sent || A} s={sent ? 1 + 0.06 * (1 - p(kk, 0.75, 1.0)) : 1} />
+      </g>
+      <Cursor x={lerp(CX - 120, tx, cur)} y={lerp(SY + 40, ty, cur)} s={1.3} o={1 - shut} />
+      {A && <Lbl x={CX} y={SY - 150} t="I KNOW I HAVE" c={C.grey} s={30} o={p(k, 0.9, 1.1)} />}
+      </g>
+      <Lbl x={CX} y={SY + 220} t="MOST OF US CLOSE THE TAB" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THEY PRESS SUBMIT" c={C.glow} s={42} o={A ? 0.25 : 1} />
+    </g>); },
+  /* other people's reactions pile up around a small plan */
+  delusional: ({k}) => (
+    <g>
+      <Vision x={CX - 35} y={SY - 120} g={0} small={70} />
+      <circle cx={CX} cy={SY - 155} r={110} fill="url(#eiHalo)" opacity={0.6} />
+      <Say x={CX - 220} y={SY - 300} t="Really?" o={p(k, 0.1, 0.3)} s={p(k, 0.1, 0.35, back)} />
+      <Say x={CX + 200} y={SY - 250} t="Bit unrealistic." o={p(k, 0.4, 0.6)} s={p(k, 0.4, 0.65, back)} />
+      <Say x={CX - 40} y={SY - 10} t="Delusional." big o={p(k, 0.8, 1.0)} s={p(k, 0.8, 1.05, back)} />
+      <Lbl x={CX} y={SY + 220} t="TELL PEOPLE YOUR PLAN" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="SOMEONE CALLS IT DELUSIONAL" c={C.glow} s={32} />
+    </g>),
+  /* same starting point; they see a small square, you see what it could become */
+  seeing: ({k}) => { const g = p(k, 0.5, 1.5, inOut); return (
+    <g>
+      <line x1={CX} y1={SY - 340} x2={CX} y2={SY + 60} stroke={C.dim} strokeWidth={3} />
+      <Lbl x={CX - 200} y={SY - 300} t="WHAT THEY SEE" c={C.grey} s={22} /><Lbl x={CX + 200} y={SY - 300} t="WHAT YOU SEE" c={C.glow} s={22} />
+      <Vision x={CX - 235} y={SY + 20} g={0} small={70} lit={false} />
+      <Vision x={CX + 40} y={SY + 20} big={300} g={g} small={70} />
+      <Lbl x={CX} y={SY + 220} t="FAIR." c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THEY CAN'T SEE WHAT YOU SEE" c={C.glow} s={32} />
+    </g>); },
+  /* the rejection email lands */
+  reject: ({k}) => { const st = p(k, 0.8, 1.0, back); return (
+    <g><g transform="translate(0 55)">
+      <g transform={`translate(0 ${(1 - p(k, 0, 0.4)) * 60})`} opacity={p(k, 0, 0.3)}>
+        <rect x={CX - 330} y={SY - 330} width={660} height={360} rx={20} fill={C.card} />
+        <Envl x={CX - 270} y={SY - 280} s={0.9} c={C.b3} />
+        <text x={CX - 230} y={SY - 270} fontFamily={SANS} fontSize={24} fontWeight={800} fill={C.bg}>Re: Your application</text>
+        <text x={CX - 290} y={SY - 200} fontFamily={SANS} fontSize={24} fontWeight={600} fill={C.grey}>Unfortunately, we've decided</text>
+        <text x={CX - 290} y={SY - 164} fontFamily={SANS} fontSize={24} fontWeight={600} fill={C.grey}>to go with other candidates.</text>
+        {range(2).map((i) => <rect key={i} x={CX - 290} y={SY - 120 + i * 34} width={[480, 360][i]} height={12} rx={6} fill={C.line} />)}
+      </g>
+      {st > 0 && <g transform={`translate(${CX + 110} ${SY - 60}) rotate(-10) scale(${1.6 - 0.6 * st})`} opacity={clamp(st)}><rect x={-150} y={-40} width={300} height={80} rx={10} fill="none" stroke={C.grey} strokeWidth={6} /><text y={14} fontFamily={SANS} fontSize={40} fontWeight={800} fill={C.grey} textAnchor="middle" letterSpacing={6}>REJECTED</text></g>}
+      </g>
+      <Lbl x={CX} y={SY + 220} t="THEN" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THE REJECTION COMES" c={C.glow} s={40} />
+    </g>); },
+  /* the same rejection, two readings: proof (stop) or feedback (try again) */
+  fork: ({k, d}) => { const g = p(k, 0.2, 0.8, inOut); const lp = (k * 0.9) % 1; const tries = 2 + Math.floor(p(k, 1.0, d * 0.95, lin) * 3); return (
+    <g>
+      <g transform={`translate(${CX} ${SY - 300})`}><rect x={-120} y={-34} width={240} height={68} rx={12} fill={C.card} /><text y={10} fontFamily={SANS} fontSize={24} fontWeight={800} fill={C.bg} textAnchor="middle" letterSpacing={3}>REJECTED</text></g>
+      <path d={`M${CX},${SY - 266} C${CX},${SY - 180} ${CX - 220},${SY - 200} ${CX - 220},${SY - 110}`} fill="none" stroke={C.grey} strokeWidth={4} strokeDasharray={300} strokeDashoffset={300 * (1 - g)} />
+      <path d={`M${CX},${SY - 266} C${CX},${SY - 180} ${CX + 220},${SY - 200} ${CX + 220},${SY - 110}`} fill="none" stroke={C.glow} strokeWidth={4} strokeDasharray={300} strokeDashoffset={300 * (1 - g)} />
+      <g opacity={g}>
+        <Btn x={CX - 220} y={SY - 70} t="PROOF" on={false} w={220} />
+        <Lbl x={CX - 220} y={SY + 20} t="STOP" c={C.grey} s={30} />
+        <Btn x={CX + 220} y={SY - 70} t="FEEDBACK" w={240} />
+        <g transform={`translate(${CX + 220} ${SY + 40})`}><circle r={44} fill="none" stroke={C.dim} strokeWidth={4} /><path d={`M${Math.cos(lp * 6.28) * 44},${Math.sin(lp * 6.28) * 44} A44,44 0 0 1 ${Math.cos(lp * 6.28 + 1.4) * 44},${Math.sin(lp * 6.28 + 1.4) * 44}`} fill="none" stroke={C.glow} strokeWidth={5} strokeLinecap="round" /><text y={9} fontFamily={SANS} fontSize={22} fontWeight={800} fill="#fff" textAnchor="middle">{`#${tries}`}</text></g>
+      </g>
+      <Lbl x={CX} y={SY + 220} t="ONE TAKES IT AS PROOF" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="ONE TRIES AGAIN" c={C.glow} s={44} />
+    </g>); },
+  /* pretending vs believing you can learn */
+  pretend: ({k}) => { const g = p(k, 0.4, 1.6, inOut); return (
+    <g>
+      <line x1={CX} y1={SY - 340} x2={CX} y2={SY + 60} stroke={C.dim} strokeWidth={3} />
+      <Lbl x={CX - 200} y={SY - 300} t="PRETENDING" c={C.grey} s={24} /><Lbl x={CX + 200} y={SY - 300} t="SELF-BELIEF" c={C.glow} s={24} />
+      <Say x={CX - 200} y={SY - 210} t="I know it all." s={0.85} />
+      <Say x={CX + 200} y={SY - 210} t="I can learn it." s={0.85} />
+      <line x1={CX - 340} y1={SY - 30} x2={CX - 340 + 280 * g} y2={SY - 30} stroke={C.grey} strokeWidth={6} strokeLinecap="round" />
+      <path d={range(6).map((i) => `${i ? 'L' : 'M'}${CX + 60 + i * 56},${SY - 10 - i * 36} h56`).join(' ')} fill="none" stroke={C.glow} strokeWidth={6} strokeLinejoin="round" strokeDasharray={700} strokeDashoffset={700 * (1 - g)} />
+      <Lbl x={CX - 200} y={SY + 30} t="STAYS FLAT" c={C.grey} s={20} /><Lbl x={CX + 200} y={SY + 30} t="KEEPS GROWING" c={C.glow} s={20} />
+      <Lbl x={CX} y={SY + 220} t="SELF-BELIEF ISN'T" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="PRETENDING" c={C.glow} s={44} />
+    </g>); },
+  /* learning, level by level */
+  learn: ({k, d}) => { const lv = Math.min(5, 1 + Math.floor(p(k, 0.2, d * 0.9, lin) * 5)); return (
+    <g>
+      <Lbl x={CX - 360} y={SY - 300} t="NEW SKILL" c={C.line} a="start" s={24} />
+      <Lbl x={CX + 360} y={SY - 300} t={`LEVEL ${lv}`} c="#fff" a="end" s={24} />
+      {range(5).map((i) => { const on = i < lv; return <rect key={i} x={CX - 360 + i * 148} y={SY - 260} width={128} height={46} rx={12} fill={on ? C.b3 : C.deep} stroke={on ? '#fff' : C.dim} strokeWidth={2.5} />; })}
+      {['TRY', 'MESS UP', 'ADJUST', 'AGAIN'].map((t, i) => <Btn key={t} x={CX - 270 + i * 180} y={SY - 110} t={t} w={160} s={0.8} on={(Math.floor(k * 2.2) % 4) === i} />)}
+      <Lbl x={CX} y={SY + 220} t="IT'S BELIEVING" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="YOU CAN LEARN" c={C.glow} s={44} />
+    </g>); },
+  /* criticism notes turn a draft into a better one */
+  criticism: ({k, d}) => { const v = Math.min(3, 1 + Math.floor(p(k, 0.6, d * 0.95, lin) * 3)); return (
+    <g>
+      <rect x={CX - 170} y={SY - 320} width={340} height={340} rx={18} fill={v === 3 ? C.b3 : C.deep} stroke={v > 1 ? '#fff' : C.grey} strokeWidth={3} />
+      <text x={CX} y={SY - 250} fontFamily={SANS} fontSize={34} fontWeight={800} fill="#fff" textAnchor="middle">{`DRAFT v${v}`}</text>
+      <DocLines f={1} n={4} x0={CX - 130} y0={SY - 200} />
+      {['Too long', 'Unclear', 'Try again'].map((t, i) => { const side = i % 2 ? 1 : -1; return <g key={t} opacity={p(k, i * 0.25, 0.25 + i * 0.25) * (1 - p(k, 0.6 + i * 0.35, 0.9 + i * 0.35))}><Sticky x={CX + side * 300} y={SY - 260 + i * 110} t={t} s={0.6} rot={side * 6} /></g>; })}
+      <Lbl x={CX} y={SY + 220} t="YOU STILL TAKE CRITICISM" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="YOU STILL DO THE WORK" c={C.glow} s={40} />
+    </g>); },
+  /* the ready meter never fills; start anyway */
+  ready: ({k, d}) => { const lvl = 0.36 + Math.sin(k * 3) * 0.04; const go = p(k, d * 0.5, d * 0.62, back); const a = Math.PI * (1 + lvl); return (
+    <g>
+      <path d={`M${CX - 240},${SY - 110} A240,240 0 0 1 ${CX + 240},${SY - 110}`} fill="none" stroke={C.dim} strokeWidth={26} strokeLinecap="round" />
+      <path d={`M${CX - 240},${SY - 110} A240,240 0 0 1 ${CX + Math.cos(a) * 240},${SY - 110 + Math.sin(a) * 240}`} fill="none" stroke={C.grey} strokeWidth={26} strokeLinecap="round" />
+      <line x1={CX} y1={SY - 110} x2={CX + Math.cos(a) * 200} y2={SY - 110 + Math.sin(a) * 200} stroke="#fff" strokeWidth={6} strokeLinecap="round" />
+      <circle cx={CX} cy={SY - 110} r={14} fill="#fff" />
+      <Lbl x={CX} y={SY - 40} t="FEELING READY" c={C.line} s={24} />
+      <Lbl x={CX + 280} y={SY - 90} t="100%" c={C.grey} s={20} />
+      <Btn x={CX} y={SY + 80} t="START" w={280} on={go > 0.5} s={0.9 + 0.1 * go} />
+      {go > 0 && <circle cx={CX} cy={SY + 80} r={160} fill="url(#eiHalo)" opacity={go * 0.8} />}
+      <Lbl x={CX} y={SY + 220} t="YOU JUST DON'T WAIT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="TO FEEL READY" c={C.glow} s={40} />
+    </g>); },
+  /* only the first step is visible */
+  first: ({k}) => (
+    <g>
+      <Path n={k > 0.5 ? 1 : 0} k={k} />
+      <Lbl x={CX + 200} y={SY - 320} t="THE WHOLE PLAN?" c={C.grey} s={22} />
+      <text x={CX + 200} y={SY - 260} fontFamily={SANS} fontSize={40} fontWeight={800} fill={C.grey} textAnchor="middle">???</text>
+      <Lbl x={CX} y={SY + 220} t="YOU DON'T NEED" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THE WHOLE PLAN" c={C.glow} s={44} />
+    </g>),
+  /* then the next one lights up, and the next */
+  next: ({k, d}) => { const n = Math.min(7, 2 + Math.floor(p(k, 0.1, d * 0.9, lin) * 6)); return (
+    <g>
+      <Path n={n} k={k} />
+      <Lbl x={CX} y={SY + 220} t="JUST ENOUGH BELIEF" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="FOR THE FIRST STEP" c={C.glow} s={42} />
+    </g>); },
+  /* is the goal really too high? */
+  aim: ({k}) => { const g = p(k, 0.2, 1.2, inOut); const strike = p(k, 1.3, 1.6); return (
+    <g>
+      {[90, 60, 30].map((r, i) => <circle key={r} cx={CX + 200} cy={SY - 250} r={r} fill={i === 2 ? C.b3 : 'none'} stroke={i === 2 ? '#fff' : C.glow} strokeWidth={4} />)}
+      <path d={`M${CX - 260},${SY + 20} Q${CX - 160},${SY - 260} ${CX + 120},${SY - 250}`} fill="none" stroke="#fff" strokeWidth={4} strokeDasharray="14 12" opacity={0.6} strokeDashoffset={-k * 40} />
+      <rect x={CX - 295} y={SY - 15} width={70} height={70} rx={12} fill={C.b3} stroke="#fff" strokeWidth={3} transform={`translate(0 ${-g * 6})`} />
+      <g transform={`translate(${CX - 140} ${SY - 300})`}><Lbl x={0} y={0} t="TOO HIGH?" c={C.line} s={30} /><line x1={-110} y1={-10} x2={-110 + 220 * strike} y2={-10} stroke={C.glow} strokeWidth={5} /></g>
+      <Lbl x={CX} y={SY + 220} t="MAYBE YOU'RE NOT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="AIMING TOO HIGH" c={C.glow} s={44} />
+    </g>); },
+  /* the permission switch flips on and the gate opens */
+  permission: ({k, d}) => { const on = p(k, d * 0.35, d * 0.5, inOut); const gate = p(k, d * 0.45, d * 0.85, inOut); return (
+    <g>
+      <rect x={CX - 300} y={SY - 340} width={600} height={260} rx={16} fill="url(#eiHalo)" opacity={gate} />
+      <rect x={CX - 300} y={SY - 340} width={300 - 260 * gate} height={260} rx={12} fill={C.deep} stroke={C.dim} strokeWidth={3} />
+      <rect x={CX + 260 * gate} y={SY - 340} width={300 - 260 * gate} height={260} rx={12} fill={C.deep} stroke={C.dim} strokeWidth={3} />
+      {gate > 0.3 && <Vision x={CX - 35} y={SY - 110} g={0} small={70} o={p(gate, 0.3, 0.8)} />}
+      <Lbl x={CX - 130} y={SY + 20} t="PERMISSION TO TRY" c={on > 0.5 ? '#fff' : C.line} s={24} />
+      <g transform={`translate(${CX + 200} ${SY + 12})`}><rect x={-60} y={-32} width={120} height={64} rx={32} fill={on > 0.5 ? C.b3 : C.deep} stroke={on > 0.5 ? '#fff' : C.grey} strokeWidth={3} /><circle cx={-28 + 56 * on} cy={0} r={24} fill="#fff" /></g>
+      <Lbl x={CX} y={SY + 220} t="MAYBE YOU JUST HAVEN'T GIVEN YOURSELF" c={C.line} s={20} />
+      <Lbl x={CX} y={SY + 290} t="PERMISSION TO TRY" c={C.glow} s={44} />
+    </g>); },
+  /* the ending: the small square starts to fill the big outline */
+  reveal: ({k}) => { const g = p(k, 0.1, 1.2, inOut); const fl = p(k, 0.8, 3.2, inOut); return (
+    <g>
+      <circle cx={CX} cy={SY - 150} r={320} fill="url(#eiHalo)" opacity={0.4 + 0.2 * Math.sin(k * 2)} />
+      <Vision x={CX - 180} y={SY + 90} big={360} g={g} fill={fl * 0.6} small={70 + fl * 50} />
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};
+

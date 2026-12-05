@@ -1,0 +1,88 @@
+[
+ [
+  "BELIEVE IN YOURSELF|BEFORE THERE'S EVIDENCE.",
+  "ATTEMPTS 0 · REJECTED 0",
+  [
+   "proof",
+   "blank"
+  ]
+ ],
+ [
+  "THE EVIDENCE COMES|AFTER YOU TRY.",
+  "ATTEMPTS 1 · REJECTED 0",
+  [
+   "order"
+  ]
+ ],
+ [
+  "ZERO EXPERIENCE.|LAUNCH ANYWAY.",
+  "ATTEMPTS 2 · REJECTED 0",
+  [
+   "logo",
+   "launch"
+  ]
+ ],
+ [
+  "NOT QUALIFIED?|PRESS SUBMIT.",
+  "ATTEMPTS 3 · REJECTED 0",
+  [
+   "form",
+   "tab"
+  ]
+ ],
+ [
+  "\"DELUSIONAL.\"|THEY CAN'T SEE IT YET.",
+  "ATTEMPTS 4 · REJECTED 1",
+  [
+   "delusional",
+   "seeing"
+  ]
+ ],
+ [
+  "REJECTED.|TRY AGAIN.",
+  "ATTEMPTS 6 · REJECTED 3",
+  [
+   "reject",
+   "fork"
+  ]
+ ],
+ [
+  "BELIEF ISN'T PRETENDING.|IT'S LEARNING.",
+  "ATTEMPTS 8 · REJECTED 4",
+  [
+   "pretend",
+   "learn"
+  ]
+ ],
+ [
+  "TAKE CRITICISM. DO THE WORK.|DON'T WAIT TO FEEL READY.",
+  "ATTEMPTS 10 · REJECTED 5",
+  [
+   "criticism",
+   "ready"
+  ]
+ ],
+ [
+  "NO WHOLE PLAN.|JUST THE FIRST STEP.",
+  "ATTEMPTS 12 · REJECTED 6",
+  [
+   "first",
+   "next"
+  ]
+ ],
+ [
+  "NOT TOO HIGH.|JUST NO PERMISSION YET.",
+  "ATTEMPTS 14 · REJECTED 7",
+  [
+   "aim",
+   "permission"
+  ]
+ ],
+ [
+  "BELIEVE IN YOURSELF|BEFORE EVERYONE ELSE|CAN SEE IT.",
+  "ATTEMPTS 17 · REJECTED 8",
+  [
+   "reveal"
+  ]
+ ]
+]

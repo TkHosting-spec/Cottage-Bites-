@@ -39,6 +39,7 @@ import {Parents, PA_SECONDS} from './parents/Parents';
 import {Parents2, PA2_SECONDS} from './parents2/Parents2';
 import {Parents3, PA3_SECONDS} from './parents3/Parents3';
 import {Repeat2, R2_SECONDS} from './repeat2/Repeat2';
+import {Belief, BELIEF_SECONDS} from './belief/Belief';
 import {ZeroDecision} from './zerodecision/ZeroDecision';
 import {ZeroDecisionSheet} from './zerodecision/Sheet';
 import {KnowDo, KnowDoSheet} from './knowdo/KnowDo';
@@ -152,6 +153,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Parents2" component={Parents2} durationInFrames={Math.round(PA2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Parents3" component={Parents3} durationInFrames={Math.round(PA3_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Repeat2" component={Repeat2} durationInFrames={Math.round(R2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Belief" component={Belief} durationInFrames={Math.round(BELIEF_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Negotiate" component={Negotiate} durationInFrames={Math.round(NZ_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Interrupt" component={Interrupt} durationInFrames={Math.round(EI_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="FirstHour2" component={FirstHour2} durationInFrames={Math.round(FH_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />

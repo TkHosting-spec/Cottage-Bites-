@@ -1,0 +1,237 @@
+{
+"duration": 67.138,
+"brand": 64.038,
+"lines": [
+{
+"s": 0,
+"e": 4.788,
+"head": "BELIEVE IN YOURSELF|BEFORE THERE'S EVIDENCE.",
+"pill": "ATTEMPTS 0 \u00b7 REJECTED 0",
+"demos": [
+"proof",
+"blank"
+]
+},
+{
+"s": 4.788,
+"e": 8.087,
+"head": "THE EVIDENCE COMES|AFTER YOU TRY.",
+"pill": "ATTEMPTS 1 \u00b7 REJECTED 0",
+"demos": [
+"order"
+]
+},
+{
+"s": 8.087,
+"e": 15.294,
+"head": "ZERO EXPERIENCE.|LAUNCH ANYWAY.",
+"pill": "ATTEMPTS 2 \u00b7 REJECTED 0",
+"demos": [
+"logo",
+"launch"
+]
+},
+{
+"s": 15.294,
+"e": 23.273,
+"head": "NOT QUALIFIED?|PRESS SUBMIT.",
+"pill": "ATTEMPTS 3 \u00b7 REJECTED 0",
+"demos": [
+"form",
+"tab"
+]
+},
+{
+"s": 23.273,
+"e": 29.492,
+"head": "\"DELUSIONAL.\"|THEY CAN'T SEE IT YET.",
+"pill": "ATTEMPTS 4 \u00b7 REJECTED 1",
+"demos": [
+"delusional",
+"seeing"
+]
+},
+{
+"s": 29.492,
+"e": 35.79,
+"head": "REJECTED.|TRY AGAIN.",
+"pill": "ATTEMPTS 6 \u00b7 REJECTED 3",
+"demos": [
+"reject",
+"fork"
+]
+},
+{
+"s": 35.79,
+"e": 41.409,
+"head": "BELIEF ISN'T PRETENDING.|IT'S LEARNING.",
+"pill": "ATTEMPTS 8 \u00b7 REJECTED 4",
+"demos": [
+"pretend",
+"learn"
+]
+},
+{
+"s": 41.409,
+"e": 47.103,
+"head": "TAKE CRITICISM. DO THE WORK.|DON'T WAIT TO FEEL READY.",
+"pill": "ATTEMPTS 10 \u00b7 REJECTED 5",
+"demos": [
+"criticism",
+"ready"
+]
+},
+{
+"s": 47.103,
+"e": 51.659,
+"head": "NO WHOLE PLAN.|JUST THE FIRST STEP.",
+"pill": "ATTEMPTS 12 \u00b7 REJECTED 6",
+"demos": [
+"first",
+"next"
+]
+},
+{
+"s": 51.659,
+"e": 57.643,
+"head": "NOT TOO HIGH.|JUST NO PERMISSION YET.",
+"pill": "ATTEMPTS 14 \u00b7 REJECTED 7",
+"demos": [
+"aim",
+"permission"
+]
+},
+{
+"s": 57.643,
+"e": 64.038,
+"head": "BELIEVE IN YOURSELF|BEFORE EVERYONE ELSE|CAN SEE IT.",
+"pill": "ATTEMPTS 17 \u00b7 REJECTED 8",
+"demos": [
+"reveal"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 2.394,
+"id": "proof",
+"fx": "pop"
+},
+{
+"s": 2.394,
+"d": 2.394,
+"id": "blank",
+"fx": "glitch"
+},
+{
+"s": 4.788,
+"d": 3.299,
+"id": "order",
+"fx": "pop"
+},
+{
+"s": 8.087,
+"d": 3.603,
+"id": "logo",
+"fx": "wipe"
+},
+{
+"s": 11.691,
+"d": 3.603,
+"id": "launch",
+"fx": "pop"
+},
+{
+"s": 15.294,
+"d": 3.989,
+"id": "form",
+"fx": "flip"
+},
+{
+"s": 19.284,
+"d": 3.989,
+"id": "tab",
+"fx": "pop"
+},
+{
+"s": 23.273,
+"d": 3.109,
+"id": "delusional",
+"fx": "blur"
+},
+{
+"s": 26.383,
+"d": 3.109,
+"id": "seeing",
+"fx": "pop"
+},
+{
+"s": 29.492,
+"d": 3.149,
+"id": "reject",
+"fx": "glitch"
+},
+{
+"s": 32.641,
+"d": 3.149,
+"id": "fork",
+"fx": "pop"
+},
+{
+"s": 35.79,
+"d": 2.81,
+"id": "pretend",
+"fx": "wipe"
+},
+{
+"s": 38.6,
+"d": 2.81,
+"id": "learn",
+"fx": "pop"
+},
+{
+"s": 41.409,
+"d": 2.847,
+"id": "criticism",
+"fx": "flip"
+},
+{
+"s": 44.256,
+"d": 2.847,
+"id": "ready",
+"fx": "pop"
+},
+{
+"s": 47.103,
+"d": 2.278,
+"id": "first",
+"fx": "blur"
+},
+{
+"s": 49.381,
+"d": 2.278,
+"id": "next",
+"fx": "pop"
+},
+{
+"s": 51.659,
+"d": 2.992,
+"id": "aim",
+"fx": "glitch"
+},
+{
+"s": 54.651,
+"d": 2.992,
+"id": "permission",
+"fx": "pop"
+},
+{
+"s": 57.643,
+"d": 6.395,
+"id": "reveal",
+"fx": "wipe"
+}
+],
+"intr": []
+}
