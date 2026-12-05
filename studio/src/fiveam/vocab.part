@@ -1,0 +1,196 @@
+/* ===================================================================== five-am helpers */
+/* a big digital clock readout */
+const Digi: React.FC<{x: number; y: number; t: string; s?: number; lit?: boolean; o?: number; blink?: boolean; k?: number}> = ({x, y, t, s = 1, lit = true, o = 1, blink, k = 0}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <rect x={-210} y={-90} width={420} height={180} rx={26} fill={C.navy} stroke={lit ? '#fff' : C.grey} strokeWidth={4} />
+    <text y={44} fontFamily={SANS} fontSize={124} fontWeight={800} fill={lit ? '#fff' : C.grey} textAnchor="middle" letterSpacing={4} opacity={blink ? (Math.floor(k * 4) % 2 ? 1 : 0.35) : 1}>{t}</text>
+  </g>
+);
+/* an energy battery: level 0..1 */
+const Battery: React.FC<{x: number; y: number; lv: number; s?: number; o?: number}> = ({x, y, lv, s = 1, o = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <rect x={-110} y={-50} width={210} height={100} rx={18} fill="none" stroke="#fff" strokeWidth={5} />
+    <rect x={104} y={-20} width={14} height={40} rx={4} fill="#fff" />
+    <rect x={-98} y={-38} width={186 * clamp(lv)} height={76} rx={10} fill={lv > 0.4 ? C.b3 : C.grey} />
+  </g>
+);
+/* a labelled horizontal meter */
+const Meter: React.FC<{x: number; y: number; lab: string; v: number; w?: number; dim?: boolean}> = ({x, y, lab, v, w = 640, dim}) => (
+  <g>
+    <Lbl x={x} y={y - 18} t={lab} c={dim ? C.grey : C.line} a="start" s={22} />
+    <rect x={x} y={y} width={w} height={34} rx={17} fill={C.deep} stroke={C.dim} strokeWidth={2} />
+    {v > 0.02 && <rect x={x} y={y} width={w * clamp(v)} height={34} rx={17} fill={dim ? C.grey : C.b3} />}
+  </g>
+);
+/* alertness through the day: one curve peaking early, one later */
+const curve = (peak: number, x0: number, w: number, y0: number, h: number) => range(49).map((i) => { const u = i / 48; const v = Math.exp(-Math.pow((u - peak) / 0.2, 2)); return `${i ? 'L' : 'M'}${x0 + u * w},${y0 - v * h}`; }).join(' ');
+/* a row of seven days with ticks or misses */
+const Streak: React.FC<{x: number; y: number; marks: number[]; g: number; lab: string; dim?: boolean}> = ({x, y, marks, g, lab, dim}) => (
+  <g>
+    <Lbl x={x} y={y - 46} t={lab} c={dim ? C.grey : C.glow} a="start" s={22} />
+    {marks.map((m, i) => { const e = clamp(g * marks.length - i); return <g key={i} opacity={e}><rect x={x + i * 100} y={y - 30} width={84} height={60} rx={12} fill={m ? (dim ? C.dim : C.b3) : C.deep} stroke={m ? '#fff' : C.grey} strokeWidth={2.5} />{m ? <Tick x={x + i * 100 + 42} y={y + 2} s={0.8} k={e} /> : <text x={x + i * 100 + 42} y={y + 12} fontFamily={SANS} fontSize={30} fontWeight={800} fill={C.grey} textAnchor="middle">×</text>}</g>; })}
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* the 5:00 alarm goes off */
+  alarm: ({k}) => { const ring = k < 1.6 ? Math.sin(k * 50) * 5 * (1 - k / 1.6) : 0; return (
+    <g>
+      <g transform={`translate(${ring} 0)`}><Digi x={CX} y={SY - 170} t="5:00" blink k={k} /></g>
+      {k < 1.6 && [0, 1, 2].map((j) => <circle key={j} cx={CX} cy={SY - 170} r={230 + ((k * 260 + j * 90) % 270)} fill="none" stroke={C.glow} strokeWidth={3} opacity={0.4 * (1 - ((k * 260 + j * 90) % 270) / 270)} />)}
+      <Lbl x={CX} y={SY + 220} t="WAKING UP AT 5AM" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="DOESN'T MAKE YOU DISCIPLINED" c={C.glow} s={32} />
+    </g>); },
+  /* the energy drains */
+  tired: ({k}) => { const lv = lerp(0.9, 0.18, p(k, 0.2, 1.8, inOut)); return (
+    <g>
+      <Battery x={CX} y={SY - 170} lv={lv} s={1.5} />
+      <Lbl x={CX} y={SY - 20} t={`ENERGY ${Math.round(lv * 100)}%`} c={lv > 0.4 ? C.glow : C.grey} s={28} />
+      <Lbl x={CX} y={SY + 220} t="IT MIGHT JUST" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="MAKE YOU TIRED" c={C.glow} s={44} />
+    </g>); },
+  /* someone successful posts their 5am secret */
+  post: ({k}) => { const likes = Math.round(p(k, 0.4, 2.0, lin) * 48); return (
+    <g>
+      <g transform={`translate(0 ${(1 - p(k, 0, 0.4)) * 50})`} opacity={p(k, 0, 0.3)}>
+        <rect x={CX - 300} y={SY - 320} width={600} height={340} rx={22} fill={C.card} />
+        <circle cx={CX - 240} cy={SY - 262} r={30} fill={C.b3} /><text x={CX - 240} y={SY - 252} fontFamily={SANS} fontSize={24} fontWeight={800} fill="#fff" textAnchor="middle">★</text>
+        <text x={CX - 194} y={SY - 270} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.bg}>Very Successful Account</text>
+        <text x={CX - 194} y={SY - 244} fontFamily={SANS} fontSize={18} fontWeight={600} fill={C.grey}>4:58 AM</text>
+        <text x={CX - 260} y={SY - 170} fontFamily={SANS} fontSize={34} fontWeight={800} fill={C.bg}>I wake up at 5am.</text>
+        <text x={CX - 260} y={SY - 124} fontFamily={SANS} fontSize={34} fontWeight={800} fill={C.b3}>That's the secret.</text>
+        <text x={CX - 260} y={SY - 30} fontFamily={SANS} fontSize={24} fontWeight={800} fill={C.grey}>{`♥ ${likes}K`}</text>
+      </g>
+      <Lbl x={CX} y={SY + 220} t="A SUCCESSFUL PERSON SAYS" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THEY WAKE UP AT FIVE" c={C.glow} s={40} />
+    </g>); },
+  /* so you set yours */
+  setalarm: ({k}) => { const on = p(k, 0.6, 0.9, inOut); return (
+    <g>
+      {['7:30', '7:00', '5:00'].map((t, i) => { const me = i === 2; const o2 = me ? on : 0; return <g key={t} transform={`translate(0 ${30 + i * 110})`}>
+        <rect x={CX - 300} y={SY - 330} width={600} height={90} rx={18} fill={C.deep} stroke={me && on > 0.5 ? C.glow : C.dim} strokeWidth={2.5} />
+        <text x={CX - 260} y={SY - 268} fontFamily={SANS} fontSize={50} fontWeight={800} fill={me ? '#fff' : C.grey}>{t}</text>
+        <g transform={`translate(${CX + 210} ${SY - 285})`}><rect x={-50} y={-26} width={100} height={52} rx={26} fill={o2 > 0.5 ? C.b3 : C.dim} /><circle cx={-24 + 48 * o2} r={20} fill="#fff" /></g>
+      </g>; })}
+      <Lbl x={CX} y={SY + 220} t="SO YOU SET YOUR ALARM" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="FOR FIVE" c={C.glow} s={44} />
+    </g>); },
+  /* day one, two, three: energy falling, to-do list untouched */
+  days: ({k}) => (
+    <g>
+      {['DAY 1', 'DAY 2', 'DAY 3'].map((t, i) => { const e = p(k, i * 0.45, 0.4 + i * 0.45, back); const lv = [0.85, 0.5, 0.15][i]; return <g key={t} opacity={clamp(e * 2)} transform={`translate(${CX - 240 + i * 240} ${SY - 160}) scale(${0.6 + 0.4 * e})`}>
+        <Lbl x={0} y={-100} t={t} c={i === 2 ? '#fff' : C.line} s={26} />
+        <Battery x={0} y={0} lv={lv} s={0.85} />
+      </g>; })}
+      <g opacity={p(k, 1.3, 1.6)}><rect x={CX - 200} y={SY - 90} width={400} height={150} rx={16} fill={C.deep} stroke={C.dim} strokeWidth={2.5} />{['To-do list', '', ''].map((t, i) => <g key={i}><rect x={CX - 170} y={SY - 70 + i * 42} width={24} height={24} rx={5} fill="none" stroke={C.grey} strokeWidth={2.5} />{t ? <text x={CX - 130} y={SY - 50} fontFamily={SANS} fontSize={22} fontWeight={700} fill={C.line}>{t}</text> : <rect x={CX - 130} y={SY - 62 + i * 42} width={200 - i * 30} height={10} rx={5} fill={C.grey} />}</g>)}</g>
+      <Lbl x={CX} y={SY + 220} t="BY DAY THREE" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="A ZOMBIE WITH A TO-DO LIST" c={C.glow} s={34} />
+    </g>),
+  /* midnight to five: the sleep bar is short */
+  sleepbar: ({k}) => { const g = p(k, 0.3, 1.5, inOut); const X0 = CX - 360, WW = 720; const hx = (h: number) => X0 + (h / 10) * WW; return (
+    <g>
+      {['10PM', '12AM', '2AM', '4AM', '6AM', '8AM'].map((t, i) => <g key={t}><line x1={hx(i * 2)} y1={SY - 230} x2={hx(i * 2)} y2={SY - 70} stroke={C.dim} strokeWidth={2} /><Lbl x={hx(i * 2)} y={SY - 40} t={t} c={C.grey} s={18} /></g>)}
+      <rect x={hx(2)} y={SY - 190} width={(hx(7) - hx(2)) * g} height={80} rx={16} fill={C.b3} stroke="#fff" strokeWidth={2.5} />
+      <text x={(hx(2) + hx(7)) / 2} y={SY - 138} fontFamily={SANS} fontSize={34} fontWeight={800} fill="#fff" textAnchor="middle" opacity={g}>5 HOURS</text>
+      <Lbl x={hx(2)} y={SY - 250} t="BED" c={C.line} s={20} /><Lbl x={hx(7)} y={SY - 250} t="ALARM" c={C.glow} s={20} />
+      <Lbl x={CX} y={SY + 220} t="THAT'S NOT DISCIPLINE" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="IT'S LESS SLEEP" c={C.glow} s={44} />
+    </g>); },
+  /* less sleep: focus, mood and memory drop */
+  drop: ({k}) => (
+    <g>
+      {['FOCUS', 'MOOD', 'MEMORY'].map((t, i) => <Meter key={t} x={CX - 320} y={SY - 280 + i * 110} lab={t} v={lerp(0.85, 0.35 - i * 0.04, p(k, 0.2 + i * 0.2, 1.2 + i * 0.2, inOut))} />)}
+      <Lbl x={CX} y={SY + 220} t="LESS SLEEP MEANS WORSE" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="FOCUS, MOOD AND MEMORY" c={C.glow} s={36} />
+    </g>),
+  /* up at five, scrolling till six */
+  scroll: ({k, d}) => { const hr = p(k, 0.2, d * 0.9, lin); const mm = Math.round(hr * 60); return (
+    <g>
+      <Phone x={CX - 170} y={SY - 160} s={1.1} lit={1} feed={k * 2.2} />
+      <Clock x={CX + 190} y={SY - 190} r={110} m={hr} h={(5 + hr) / 12} />
+      <text x={CX + 190} y={SY - 20} fontFamily={SANS} fontSize={40} fontWeight={800} fill="#fff" textAnchor="middle">{mm >= 60 ? '6:00' : `5:${String(mm).padStart(2, '0')}`}</text>
+      <Lbl x={CX} y={SY + 220} t="UP AT FIVE, FIRST HOUR SCROLLING" c={C.line} s={22} />
+      <Lbl x={CX} y={SY + 290} t="TECHNICALLY AWAKE" c={C.glow} s={42} />
+    </g>); },
+  /* up at eight, rested, the one thing done first */
+  rested: ({k}) => { const done = p(k, 1.2, 1.6, back); return (
+    <g>
+      <Digi x={CX - 170} y={SY - 250} t="8:00" s={0.6} />
+      <Battery x={CX + 200} y={SY - 250} lv={0.95} s={0.85} />
+      <g transform={`translate(${CX} ${SY - 80})`} opacity={p(k, 0.4, 0.8)}>
+        <rect x={-300} y={-60} width={600} height={120} rx={20} fill={done > 0.5 ? C.b3 : C.deep} stroke="#fff" strokeWidth={3} />
+        <text x={-240} y={12} fontFamily={SANS} fontSize={34} fontWeight={800} fill="#fff">The one thing that matters</text>
+        <Tick x={250} y={4} s={1.2} k={done} />
+      </g>
+      <Lbl x={CX} y={SY + 220} t="MEANWHILE, SOMEONE UP AT EIGHT" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="PROPERLY RESTED" c={C.glow} s={44} />
+    </g>); },
+  /* two body clocks: one peaks early, one later */
+  chrono: ({k, d}) => { const g = p(k, 0.2, d * 0.45, inOut); const X0 = CX - 360, WW = 720, Y0 = SY - 10; return (
+    <g>
+      <line x1={X0} y1={Y0} x2={X0 + WW} y2={Y0} stroke={C.dim} strokeWidth={3} />
+      {['6AM', '12PM', '6PM', '12AM'].map((t, i) => <Lbl key={t} x={X0 + (i / 3) * WW} y={Y0 + 40} t={t} c={C.grey} s={18} />)}
+      <path d={curve(0.2, X0, WW, Y0, 200)} fill="none" stroke={C.line} strokeWidth={5} strokeDasharray={1400} strokeDashoffset={1400 * (1 - g)} />
+      <path d={curve(0.62, X0, WW, Y0, 200)} fill="none" stroke={C.glow} strokeWidth={5} strokeDasharray={1400} strokeDashoffset={1400 * (1 - p(k, d * 0.35, d * 0.85, inOut))} />
+      <Lbl x={X0 + 0.2 * WW} y={Y0 - 225} t="SHARP EARLY" c={C.line} s={20} o={g} />
+      <Lbl x={X0 + 0.62 * WW} y={Y0 - 225} t="ALIVE LATER" c={C.glow} s={20} o={p(k, d * 0.6, d * 0.7)} />
+      <Lbl x={CX} y={SY + 220} t="SOME PEOPLE ARE SHARP EARLY" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="OTHERS COME ALIVE LATER" c={C.glow} s={36} />
+    </g>); },
+  /* someone else's glasses: their schedule is a blur to you */
+  glasses: ({k}) => { const bl = p(k, 0.6, 1.2); const gx = Math.sin(k * 0.9) * 90; return (
+    <g>
+      <rect x={CX - 260} y={SY - 330} width={520} height={300} rx={18} fill={C.deep} stroke={C.dim} strokeWidth={2.5} />
+      <Lbl x={CX - 220} y={SY - 290} t="THEIR MORNING" c={C.line} a="start" s={20} />
+      <g filter={bl > 0.05 ? 'url(#tfSoft)' : undefined} opacity={1 - 0.4 * bl}>{['5:00  Wake', '5:10  Cold shower', '5:30  Run 10K', '6:30  Journal'].map((t, i) => <text key={t} x={CX - 220} y={SY - 240 + i * 50} fontFamily={SANS} fontSize={26} fontWeight={700} fill={C.line}>{t}</text>)}</g>
+      <g transform={`translate(${CX + gx} ${SY - 180 + (1 - p(k, 0, 0.6, back)) * -120})`} opacity={p(k, 0, 0.3)}>
+        <circle cx={-110} r={86} fill="none" stroke="#fff" strokeWidth={8} /><circle cx={110} r={86} fill="none" stroke="#fff" strokeWidth={8} />
+        <path d="M-24,-10 q24,-22 48,0" fill="none" stroke="#fff" strokeWidth={8} />
+      </g>
+      <Lbl x={CX} y={SY + 220} t="COPYING SOMEONE ELSE'S MORNING" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="IS BORROWING THEIR GLASSES" c={C.glow} s={34} />
+    </g>); },
+  /* a routine you keep vs an extreme one you keep quitting */
+  consist: ({k, d}) => { const g = p(k, 0.1, d * 0.8, lin); return (
+    <g>
+      <Streak x={CX - 340} y={SY - 260} marks={[1, 1, 0, 0, 1, 0, 0]} g={g} lab="EXTREME: 5:00" dim />
+      <Streak x={CX - 340} y={SY - 90} marks={[1, 1, 1, 1, 1, 1, 1]} g={g} lab="REALISTIC: 7:00" />
+      <Lbl x={CX} y={SY + 220} t="A ROUTINE YOU CAN KEEP BEATS" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="ONE YOU KEEP QUITTING" c={C.glow} s={40} />
+    </g>); },
+  /* the three things that make a morning: plan, priority, phone away */
+  plan: ({k, d}) => { const st = Math.min(2, Math.floor(p(k, 0.1, d * 0.85, lin) * 3)); const I = ['PLAN THE NIGHT BEFORE', 'PICK ONE PRIORITY', 'PHONE AWAY FOR AN HOUR']; return (
+    <g>
+      {I.map((t, i) => { const on = i <= st; return <g key={t} transform={`translate(0 ${i * 110})`} opacity={on ? 1 : 0.35}>
+        <rect x={CX - 330} y={SY - 330} width={660} height={86} rx={18} fill={on ? C.b3 : C.deep} stroke={on ? '#fff' : C.dim} strokeWidth={2.5} />
+        <text x={CX - 290} y={SY - 275} fontFamily={SANS} fontSize={28} fontWeight={800} fill="#fff" letterSpacing={2}>{t}</text>
+        <Tick x={CX + 270} y={SY - 288} s={1} k={on ? p(k, i * d * 0.28 + 0.2, i * d * 0.28 + 0.5) : 0} />
+      </g>; })}
+      <Lbl x={CX} y={SY + 220} t="PLAN · ONE PRIORITY" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="PHONE AWAY FOR THE FIRST HOUR" c={C.glow} s={32} />
+    </g>); },
+  /* a chaotic morning vs an intentional one */
+  mornings: ({k, d}) => { const g = p(k, 0.1, d * 0.7, inOut); const CH = [['Scroll', 0, 0.12], ['Email', 0.15, 0.1], ['News', 0.28, 0.08], ['Scroll', 0.4, 0.14], ['Snooze', 0.58, 0.1], ['Scroll', 0.72, 0.12]]; const X0 = CX - 340, WW = 680; return (
+    <g>
+      <Lbl x={X0} y={SY - 300} t="CHAOTIC MORNING" c={C.grey} a="start" s={22} />
+      <rect x={X0} y={SY - 280} width={WW} height={90} rx={14} fill="none" stroke={C.dim} strokeWidth={2} />
+      {CH.map(([t, a, w], i) => (g > (a as number)) && <g key={i} transform={`translate(0 ${Math.sin(k * 3 + i) * 6})`}><rect x={X0 + (a as number) * WW + 4} y={SY - 270 + (i % 2) * 34} width={(w as number) * WW} height={36} rx={8} fill={C.dim} stroke={C.grey} strokeWidth={1.5} /><text x={X0 + (a as number) * WW + 14} y={SY - 245 + (i % 2) * 34} fontFamily={SANS} fontSize={17} fontWeight={700} fill={C.line}>{t}</text></g>)}
+      <Lbl x={X0} y={SY - 130} t="INTENTIONAL MORNING" c={C.glow} a="start" s={22} />
+      <rect x={X0} y={SY - 110} width={WW} height={90} rx={14} fill="none" stroke={C.dim} strokeWidth={2} />
+      <rect x={X0 + 8} y={SY - 100} width={(WW * 0.55 - 8) * g} height={70} rx={12} fill={C.b3} stroke="#fff" strokeWidth={2.5} />
+      <text x={X0 + 30} y={SY - 55} fontFamily={SANS} fontSize={26} fontWeight={800} fill="#fff" opacity={p(g, 0.4, 0.7)}>The one thing</text>
+      <Lbl x={CX} y={SY + 220} t="DOES THE ONE THING" c={C.line} s={24} />
+      <Lbl x={CX} y={SY + 290} t="THAT MATTERS FIRST" c={C.glow} s={42} />
+    </g>); },
+  /* the ending: the day's hours, and how many of them count */
+  hours: ({k}) => { const g = p(k, 0.3, 3.5, inOut); return (
+    <g>
+      <circle cx={CX} cy={SY - 120} r={300} fill="url(#eiHalo)" opacity={0.35 + 0.15 * Math.sin(k * 2)} />
+      {range(16).map((i) => { const x = CX - 330 + (i % 8) * 94, y = SY - 230 + Math.floor(i / 8) * 110; const on = i / 16 < g; return <g key={i}><rect x={x - 38} y={y - 38} width={76} height={76} rx={14} fill={on ? C.b3 : C.deep} stroke={on ? '#fff' : C.dim} strokeWidth={2.5} /><text x={x} y={y + 9} fontFamily={SANS} fontSize={22} fontWeight={800} fill={on ? '#fff' : C.grey} textAnchor="middle">{`${((i + 7) % 12) + 1}`}</text></g>; })}
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};
+

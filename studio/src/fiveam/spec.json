@@ -1,0 +1,83 @@
+[
+ [
+  "5AM DOESN'T MAKE YOU|DISCIPLINED. IT MIGHT|JUST MAKE YOU TIRED.",
+  "ALARM 5:00 · HOURS USED 0",
+  [
+   "alarm",
+   "tired"
+  ]
+ ],
+ [
+  "\"I WAKE UP AT FIVE.\"|SO YOU DO TOO.",
+  "ALARM 5:00 · HOURS USED 0",
+  [
+   "post",
+   "setalarm"
+  ]
+ ],
+ [
+  "DAY THREE:|ZOMBIE MODE.",
+  "ALARM 5:00 · HOURS USED 0",
+  [
+   "days"
+  ]
+ ],
+ [
+  "NOT DISCIPLINE.|JUST LESS SLEEP.",
+  "ALARM 5:00 · HOURS USED 0",
+  [
+   "sleepbar",
+   "drop"
+  ]
+ ],
+ [
+  "UP AT FIVE.|SCROLLING TILL SIX.",
+  "ALARM 5:00 · HOURS USED 0",
+  [
+   "scroll"
+  ]
+ ],
+ [
+  "UP AT EIGHT.|ONE THING DONE.",
+  "ALARM 8:00 · HOURS USED 1",
+  [
+   "rested",
+   "mornings"
+  ]
+ ],
+ [
+  "BODY CLOCKS|REALLY DIFFER.",
+  "ALARM 8:00 · HOURS USED 1",
+  [
+   "chrono"
+  ]
+ ],
+ [
+  "COPYING THEIR MORNING|= BORROWED GLASSES.",
+  "ALARM 8:00 · HOURS USED 1",
+  [
+   "glasses"
+  ]
+ ],
+ [
+  "A ROUTINE YOU CAN KEEP|BEATS AN EXTREME ONE.",
+  "ALARM 7:00 · HOURS USED 2",
+  [
+   "consist"
+  ]
+ ],
+ [
+  "PLAN. ONE PRIORITY.|PHONE AWAY.",
+  "ALARM 7:00 · HOURS USED 3",
+  [
+   "plan"
+  ]
+ ],
+ [
+  "NOT WAKING UP FIRST.|MAKING YOUR HOURS COUNT.",
+  "ALARM 7:00 · HOURS USED 6",
+  [
+   "hours"
+  ]
+ ]
+]

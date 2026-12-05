@@ -1,0 +1,202 @@
+{
+"duration": 68.146,
+"brand": 65.046,
+"lines": [
+{
+"s": 0,
+"e": 6.96,
+"head": "5AM DOESN'T MAKE YOU|DISCIPLINED. IT MIGHT|JUST MAKE YOU TIRED.",
+"pill": "ALARM 5:00 \u00b7 HOURS USED 0",
+"demos": [
+"alarm",
+"tired"
+]
+},
+{
+"s": 6.96,
+"e": 11.989,
+"head": "\"I WAKE UP AT FIVE.\"|SO YOU DO TOO.",
+"pill": "ALARM 5:00 \u00b7 HOURS USED 0",
+"demos": [
+"post",
+"setalarm"
+]
+},
+{
+"s": 11.989,
+"e": 15.83,
+"head": "DAY THREE:|ZOMBIE MODE.",
+"pill": "ALARM 5:00 \u00b7 HOURS USED 0",
+"demos": [
+"days"
+]
+},
+{
+"s": 15.83,
+"e": 24.294,
+"head": "NOT DISCIPLINE.|JUST LESS SLEEP.",
+"pill": "ALARM 5:00 \u00b7 HOURS USED 0",
+"demos": [
+"sleepbar",
+"drop"
+]
+},
+{
+"s": 24.294,
+"e": 29.284,
+"head": "UP AT FIVE.|SCROLLING TILL SIX.",
+"pill": "ALARM 5:00 \u00b7 HOURS USED 0",
+"demos": [
+"scroll"
+]
+},
+{
+"s": 29.284,
+"e": 36.636,
+"head": "UP AT EIGHT.|ONE THING DONE.",
+"pill": "ALARM 8:00 \u00b7 HOURS USED 1",
+"demos": [
+"rested",
+"mornings"
+]
+},
+{
+"s": 36.636,
+"e": 42.643,
+"head": "BODY CLOCKS|REALLY DIFFER.",
+"pill": "ALARM 8:00 \u00b7 HOURS USED 1",
+"demos": [
+"chrono"
+]
+},
+{
+"s": 42.643,
+"e": 48.076,
+"head": "COPYING THEIR MORNING|= BORROWED GLASSES.",
+"pill": "ALARM 8:00 \u00b7 HOURS USED 1",
+"demos": [
+"glasses"
+]
+},
+{
+"s": 48.076,
+"e": 53.102,
+"head": "A ROUTINE YOU CAN KEEP|BEATS AN EXTREME ONE.",
+"pill": "ALARM 7:00 \u00b7 HOURS USED 2",
+"demos": [
+"consist"
+]
+},
+{
+"s": 53.102,
+"e": 58.799,
+"head": "PLAN. ONE PRIORITY.|PHONE AWAY.",
+"pill": "ALARM 7:00 \u00b7 HOURS USED 3",
+"demos": [
+"plan"
+]
+},
+{
+"s": 58.799,
+"e": 65.046,
+"head": "NOT WAKING UP FIRST.|MAKING YOUR HOURS COUNT.",
+"pill": "ALARM 7:00 \u00b7 HOURS USED 6",
+"demos": [
+"hours"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 3.48,
+"id": "alarm",
+"fx": "pop"
+},
+{
+"s": 3.48,
+"d": 3.48,
+"id": "tired",
+"fx": "glitch"
+},
+{
+"s": 6.96,
+"d": 2.515,
+"id": "post",
+"fx": "pop"
+},
+{
+"s": 9.475,
+"d": 2.515,
+"id": "setalarm",
+"fx": "wipe"
+},
+{
+"s": 11.989,
+"d": 3.841,
+"id": "days",
+"fx": "pop"
+},
+{
+"s": 15.83,
+"d": 4.232,
+"id": "sleepbar",
+"fx": "flip"
+},
+{
+"s": 20.062,
+"d": 4.232,
+"id": "drop",
+"fx": "pop"
+},
+{
+"s": 24.294,
+"d": 4.99,
+"id": "scroll",
+"fx": "blur"
+},
+{
+"s": 29.284,
+"d": 3.676,
+"id": "rested",
+"fx": "pop"
+},
+{
+"s": 32.96,
+"d": 3.676,
+"id": "mornings",
+"fx": "glitch"
+},
+{
+"s": 36.636,
+"d": 6.007,
+"id": "chrono",
+"fx": "pop"
+},
+{
+"s": 42.643,
+"d": 5.433,
+"id": "glasses",
+"fx": "wipe"
+},
+{
+"s": 48.076,
+"d": 5.026,
+"id": "consist",
+"fx": "pop"
+},
+{
+"s": 53.102,
+"d": 5.697,
+"id": "plan",
+"fx": "flip"
+},
+{
+"s": 58.799,
+"d": 6.247,
+"id": "hours",
+"fx": "pop"
+}
+],
+"intr": []
+}
