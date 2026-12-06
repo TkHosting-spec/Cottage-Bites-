@@ -100,17 +100,17 @@ for s in T['shots']:
     t0, sc = s['g'], s['scene']
     if t0 > 0.2:
         SFX.add(A.whoosh(0.9, 300, 1500, -0.3, 0.3) * 0.2, t0 - 0.15, 0.08)
-    if sc in ('folder', 'spend', 'skill'):
+    if sc in ('folder', 'spend', 'skill', 'saves', 'practice', 'repeat', 'build'):
         for n in range(6):
             SFX.add(A.wood_click(0.8 + n * 0.03), t0 + 0.3 + n * 0.2, 0.06, pan=(-1) ** n * 0.4)
-    elif sc in ('rumour', 'misfit'):
+    elif sc in ('rumour', 'misfit', 'ask'):
         for k in range(12):
             SFX.add(A.tick(2.4, 0.03, 0.4), t0 + 0.15 + k * 0.11, 0.05, pan=((k % 5) - 2) * 0.3)
-    elif sc in ('create', 'change'):
+    elif sc in ('create', 'change', 'ten'):
         SFX.add(A.riser(1.6, 160, 1300), t0 + 0.2, 0.06)
-    elif sc in ('problem', 'chain'):
+    elif sc in ('problem', 'chain', 'bed', 'scan', 'wait'):
         SFX.add(A.whoosh(1.0, 400, 2400, 0.4, -0.4) * 0.3, t0 + 0.5, 0.08)
-    elif sc in ('paid',):
+    elif sc in ('paid', 'buzz'):
         SFX.add(A.boom(0.25, 0.9, 70, 40), t0 + 0.7, 0.07)
         SFX.add(A.bell('D6', 1.2, 0.4), t0 + 0.72, 0.05, send=0.5)
         SFX.add(A.bell('A6', 0.8, 0.2), t0 + 0.9, 0.03, send=0.5)

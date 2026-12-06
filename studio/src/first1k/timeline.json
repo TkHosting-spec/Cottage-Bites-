@@ -8,7 +8,8 @@
 "head": "THE FIRST $1,000|TEACHES YOU MORE.",
 "pill": "SALES 0 \u00b7 TRIES 0",
 "demos": [
-"stairs"
+"stairs",
+"ten"
 ]
 },
 {
@@ -17,6 +18,7 @@
 "head": "YOU WATCH OTHERS DO IT.|FROM BED.",
 "pill": "SALES 0 \u00b7 TRIES 0",
 "demos": [
+"bed",
 "rumour"
 ]
 },
@@ -26,6 +28,7 @@
 "head": "A VERY ORGANISED|FOLDER.",
 "pill": "SALES 0 \u00b7 TRIES 0",
 "demos": [
+"saves",
 "folder"
 ]
 },
@@ -35,6 +38,7 @@
 "head": "PICK A|REAL PROBLEM.",
 "pill": "SALES 0 \u00b7 TRIES 1",
 "demos": [
+"scan",
 "problem"
 ]
 },
@@ -44,6 +48,7 @@
 "head": "NOBODY BUYS|THE FIRST VERSION.",
 "pill": "SALES 0 \u00b7 TRIES 1",
 "demos": [
+"build",
 "misfit"
 ]
 },
@@ -53,6 +58,7 @@
 "head": "ASK WHAT THEY NEED.|CHANGE IT.",
 "pill": "SALES 0 \u00b7 TRIES 2",
 "demos": [
+"ask",
 "change"
 ]
 },
@@ -62,6 +68,7 @@
 "head": "SOMEONE|PAID YOU.",
 "pill": "SALES 1 \u00b7 TRIES 2",
 "demos": [
+"buzz",
 "paid"
 ]
 },
@@ -71,7 +78,8 @@
 "head": "A PROBLEM. A FIX.|SOMEONE WHO PAYS.",
 "pill": "SALES 1 \u00b7 TRIES 2",
 "demos": [
-"chain"
+"chain",
+"repeat"
 ]
 },
 {
@@ -89,7 +97,8 @@
 "head": "NOT EASY. NOT GUARANTEED.|BUT A SKILL.",
 "pill": "SALES 3 \u00b7 TRIES 5",
 "demos": [
-"skill"
+"skill",
+"practice"
 ]
 },
 {
@@ -98,6 +107,7 @@
 "head": "DON'T WAIT|FOR INCOME.",
 "pill": "SALES 5 \u00b7 TRIES 7",
 "demos": [
+"wait",
 "create"
 ]
 }
@@ -105,50 +115,98 @@
 "demos": [
 {
 "s": 0.0,
-"d": 7.058,
+"d": 3.529,
 "id": "stairs",
 "fx": "pop"
 },
 {
-"s": 7.058,
-"d": 6.848,
-"id": "rumour",
+"s": 3.529,
+"d": 3.529,
+"id": "ten",
 "fx": "glitch"
 },
 {
-"s": 13.906,
-"d": 5.328,
-"id": "folder",
+"s": 7.058,
+"d": 3.424,
+"id": "bed",
 "fx": "pop"
 },
 {
-"s": 19.234,
-"d": 6.591,
-"id": "problem",
+"s": 10.482,
+"d": 3.424,
+"id": "rumour",
 "fx": "wipe"
 },
 {
-"s": 25.825,
-"d": 4.885,
-"id": "misfit",
+"s": 13.906,
+"d": 2.664,
+"id": "saves",
 "fx": "pop"
 },
 {
-"s": 30.71,
-"d": 4.662,
-"id": "change",
+"s": 16.57,
+"d": 2.664,
+"id": "folder",
 "fx": "flip"
 },
 {
-"s": 35.372,
-"d": 6.335,
-"id": "paid",
+"s": 19.234,
+"d": 3.296,
+"id": "scan",
 "fx": "pop"
 },
 {
+"s": 22.529,
+"d": 3.296,
+"id": "problem",
+"fx": "blur"
+},
+{
+"s": 25.825,
+"d": 2.442,
+"id": "build",
+"fx": "pop"
+},
+{
+"s": 28.267,
+"d": 2.442,
+"id": "misfit",
+"fx": "glitch"
+},
+{
+"s": 30.71,
+"d": 2.331,
+"id": "ask",
+"fx": "pop"
+},
+{
+"s": 33.041,
+"d": 2.331,
+"id": "change",
+"fx": "wipe"
+},
+{
+"s": 35.372,
+"d": 3.168,
+"id": "buzz",
+"fx": "pop"
+},
+{
+"s": 38.54,
+"d": 3.168,
+"id": "paid",
+"fx": "flip"
+},
+{
 "s": 41.707,
-"d": 7.1,
+"d": 3.55,
 "id": "chain",
+"fx": "pop"
+},
+{
+"s": 45.257,
+"d": 3.55,
+"id": "repeat",
 "fx": "blur"
 },
 {
@@ -159,13 +217,25 @@
 },
 {
 "s": 52.797,
-"d": 6.969,
+"d": 3.485,
 "id": "skill",
 "fx": "glitch"
 },
 {
+"s": 56.282,
+"d": 3.485,
+"id": "practice",
+"fx": "pop"
+},
+{
 "s": 59.766,
-"d": 6.426,
+"d": 2.763,
+"id": "wait",
+"fx": "wipe"
+},
+{
+"s": 62.529,
+"d": 3.663,
 "id": "create",
 "fx": "pop"
 }

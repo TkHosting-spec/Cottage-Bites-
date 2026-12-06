@@ -73,6 +73,76 @@ const D: Record<string, React.FC<DP>> = {
       <text x={CX - 140} y={SY - 50} fontFamily={SANS} fontSize={90} fontWeight={800} fill={C.grey} textAnchor="middle" opacity={0.5 + 0.5 * Math.sin(k * 4)}>?</text>
       <Lock x={CX + 130} y={SY - 60} s={0.65 * e} o={clamp(e * 2)} />
     </g>); },
+  /* zoom out: after the tall first step, ten easy ones */
+  ten: ({k, d}) => { const u = p(k, 0.3, d * 0.95, inOut); const x0 = CX - 360, y0 = SY + 200; const n = 10; const sw = 58, sh = 26; const pos = u * n; const i = Math.floor(Math.min(n - 1, pos)); const f = pos - i; const px = x0 + 90 + (i + f) * sw + sw / 2, py = y0 - 220 - (i + f) * sh - Math.sin(f * Math.PI) * 18 - 22; return (
+    <g>
+      <line x1={x0 - 80} y1={y0} x2={x0 + 90 + n * sw + 40} y2={y0} stroke={C.grey} strokeWidth={3} />
+      <path d={`M${x0},${y0} V${y0 - 220} H${x0 + 90}`} fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" />
+      <path d={range(n).map((j) => `M${x0 + 90 + j * sw},${y0 - 220 - j * sh} V${y0 - 220 - (j + 1) * sh} H${x0 + 90 + (j + 1) * sw}`).join(' ')} fill="none" stroke={C.line} strokeWidth={4} strokeLinecap="round" />
+      {range(i + 1).map((j) => <circle key={j} cx={x0 + 90 + j * sw + sw / 2} cy={y0 - 220 - (j + 1) * sh} r={22} fill="url(#eiHalo)" opacity={0.6} />)}
+      <Orb x={u > 0 ? px : x0 + 45} y={u > 0 ? py : y0 - 250} r={22} />
+    </g>); },
+  /* in bed at night, the phone is the only light */
+  bed: ({k}) => (
+    <g transform={`translate(${CX} ${SY}) scale(0.84) translate(${-CX} ${-SY})`}>
+      <circle cx={CX + 270} cy={SY - 260} r={44} fill="none" stroke={C.line} strokeWidth={3} /><circle cx={CX + 290} cy={SY - 272} r={40} fill={C.bg} />
+      <rect x={CX - 380} y={SY - 160} width={30} height={330} rx={8} fill={C.navy} stroke={C.line} strokeWidth={4} />
+      <path d={`M${CX - 350},${SY + 40} H${CX + 380} M${CX - 350},${SY + 170} H${CX + 380} M${CX + 380},${SY + 40} V${SY + 200}`} stroke={C.line} strokeWidth={4} />
+      <rect x={CX - 330} y={SY - 30} width={200} height={70} rx={30} fill={C.deep} stroke={C.line} strokeWidth={3} />
+      <path d={`M${CX - 120},${SY + 40} C${CX - 60},${SY - 70} ${CX + 140},${SY - 60} ${CX + 380},${SY + 10}`} fill={C.navy} stroke={C.grey} strokeWidth={3} />
+      <polygon points={`${CX - 150},${SY - 60} ${CX - 330},${SY - 330} ${CX + 30},${SY - 330}`} fill={C.b3} opacity={0.08 + 0.03 * Math.sin(k * 5)} />
+      <g transform={`translate(${CX - 150} ${SY - 70}) rotate(-12)`}><rect x={-34} y={-58} width={68} height={116} rx={12} fill={C.b3} stroke="#fff" strokeWidth={3} />{range(4).map((i) => <circle key={i} cx={-14 + (i % 2) * 28} cy={-30 + ((k * 40 + i * 25) % 90)} r={7} fill="#fff" />)}</g>
+    </g>),
+  /* saving tutorials: a grid of videos, each one bookmarked */
+  saves: ({k, d}) => { const n = Math.floor(p(k, 0.1, d * 0.9, lin) * 10); return (
+    <g>
+      {range(9).map((i) => { const x = CX - 230 + (i % 3) * 230, y = SY - 200 + Math.floor(i / 3) * 160; const on = i < n; return <g key={i}><rect x={x - 95} y={y - 60} width={190} height={120} rx={14} fill={C.navy} stroke={on ? C.line : C.dim} strokeWidth={3} /><path d={`M${x - 14},${y - 22} L${x + 22},${y} L${x - 14},${y + 22} Z`} fill={on ? '#fff' : C.grey} /><g transform={`translate(${x + 66} ${y - 60})`} opacity={on ? 1 : 0}><path d="M-14,0 h28 v40 l-14,-12 l-14,12 Z" fill={C.b3} stroke="#fff" strokeWidth={2.5} /></g></g>; })}
+    </g>); },
+  /* scanning a street of shops until one has a real gap */
+  scan: ({k, d}) => { const sx = lerp(CX - 360, CX, p(k, 0.2, d * 0.8, inOut)); const W5 = [-360, -180, 0, 180, 360]; return (
+    <g>
+      <line x1={CX - 480} y1={SY + 120} x2={CX + 480} y2={SY + 120} stroke={C.grey} strokeWidth={3} />
+      {W5.map((dx, i) => { const x = CX + dx; const me = i === 2; const near = Math.abs(sx - x) < 40; return <g key={i} opacity={me ? 1 : 0.55}><path d={`M${x - 80},${SY - 140} h160 l-12,34 h-136 Z`} fill={me ? C.b3 : C.deep} stroke={C.line} strokeWidth={2.5} /><rect x={x - 74} y={SY - 106} width={148} height={226} fill={C.navy} stroke={C.line} strokeWidth={2.5} /><rect x={x - 54} y={SY - 80} width={50} height={70} rx={4} fill="none" stroke={me ? C.glow : C.grey} strokeWidth={2.5} strokeDasharray={me ? '6 5' : undefined} />{!me && range(3).map((r) => <line key={r} x1={x - 48} y1={SY - 64 + r * 18} x2={x - 10} y2={SY - 64 + r * 18} stroke={C.grey} strokeWidth={3} />)}<rect x={x + 10} y={SY + 20} width={44} height={100} fill={C.deep} stroke={C.line} strokeWidth={2} />{me && near && <text x={x - 29} y={SY - 30} fontFamily={SANS} fontSize={40} fontWeight={800} fill={C.glow} textAnchor="middle">?</text>}</g>; })}
+      <circle cx={sx} cy={SY - 40} r={120} fill="none" stroke={C.glow} strokeWidth={4} /><line x1={sx + 85} y1={SY + 45} x2={sx + 140} y2={SY + 100} stroke={C.glow} strokeWidth={8} strokeLinecap="round" />
+    </g>); },
+  /* building something small: pieces fly together into a first key */
+  build: ({k, d}) => { const e = p(k, 0.1, d * 0.8, inOut); return (
+    <g>
+      {range(10).map((i) => { const a = hash(i * 3.7) * Math.PI * 2; const r = 380 * (1 - e); return <rect key={i} x={CX - 60 + (i % 5) * 34 + Math.cos(a) * r} y={SY - 40 + Math.floor(i / 5) * 26 + Math.sin(a) * r} width={28} height={20} rx={4} fill={C.deep} stroke={C.line} strokeWidth={2} opacity={1 - e} transform={`rotate(${(1 - e) * 200 * (hash(i) - 0.5)} ${CX} ${SY})`} />; })}
+      <Key x={CX + 150} y={SY - 30} teeth={[12, 40, 18, 30]} s={1.3} o={e} />
+    </g>); },
+  /* asking: a back-and-forth, then the key starts to change */
+  ask: ({k, d}) => { const B = [0, 1, 0, 1]; return (
+    <g>
+      {B.map((me, i) => { const e = p(k, 0.1 + i * d * 0.2, 0.4 + i * d * 0.2, back); const w = [260, 320, 200, 300][i]; return <g key={i} opacity={clamp(e * 2)} transform={`translate(${me ? CX + 330 - w : CX - 330} ${SY - 300 + i * 100}) scale(${clamp(e)})`}><rect x={0} y={-34} width={w} height={68} rx={26} fill={me ? C.b3 : C.card} />{range(Math.round(w / 70)).map((j) => <rect key={j} x={24 + j * 60} y={-6} width={44} height={12} rx={6} fill={me ? '#fff' : C.grey} opacity={0.8} />)}</g>; })}
+      <Key x={CX + 120} y={SY + 150} teeth={[12, 40, 18, 30].map((v, i) => lerp(v, PINS[i], p(k, d * 0.75, d)))} s={0.9} />
+    </g>); },
+  /* the buzz: a phone face-up on a table lights with a payment */
+  buzz: ({k, d}) => { const on = p(k, 0.5, 0.9); const sh = k > 0.5 && k < 1.3 ? Math.sin(k * 70) * 6 : 0; const card = p(k, 0.9, 1.5, back); return (
+    <g>
+      <path d={`M${CX - 420},${SY + 160} L${CX - 300},${SY - 40} H${CX + 300} L${CX + 420},${SY + 160} Z`} fill={C.navy} stroke={C.dim} strokeWidth={3} />
+      <g transform={`translate(${CX + sh} ${SY + 60}) skewX(-8)`}><rect x={-110} y={-60} width={220} height={120} rx={20} fill={on > 0.5 ? C.deep : '#05070B'} stroke="#fff" strokeWidth={4} />{on > 0 && <rect x={-90} y={-44} width={180} height={88} rx={12} fill={C.b3} opacity={0.3 * on} />}</g>
+      {sh !== 0 && range(3).map((i) => <path key={i} d={`M${CX - 150 - i * 22},${SY + 20} q-10,40 0,80 M${CX + 150 + i * 22},${SY + 20} q10,40 0,80`} fill="none" stroke={C.glow} strokeWidth={3} opacity={0.7 - i * 0.2} />)}
+      <g transform={`translate(${CX} ${SY - 200 + (1 - card) * 60}) scale(${0.85 + 0.15 * card})`} opacity={clamp(card * 2)}><rect x={-260} y={-60} width={520} height={120} rx={26} fill={C.card} /><circle cx={-195} cy={0} r={34} fill={C.b3} /><text x={-195} y={12} fontFamily={SANS} fontSize={32} fontWeight={800} fill="#fff" textAnchor="middle">$</text><text x={-140} y={-6} fontFamily={SANS} fontSize={28} fontWeight={800} fill={C.bg}>Payment received</text><text x={-140} y={30} fontFamily={SANS} fontSize={22} fontWeight={600} fill={C.grey}>for the café menu page</text></g>
+    </g>); },
+  /* the connection repeats: a grid of little problem-fix-payment units lighting one after another */
+  repeat: ({k, d}) => (
+    <g>
+      {range(9).map((i) => { const x = CX - 260 + (i % 3) * 260, y = SY - 230 + Math.floor(i / 3) * 180; const t0 = 0.2 + i * (d * 0.75 / 9); const e = p(k, t0, t0 + 0.4, back); return <g key={i}><Lock x={x - 40} y={y} s={0.32} open={e} lit={e} /><Cn x={x + 60} y={y + 10} r={20} o={0.25 + 0.75 * clamp(e)} lit={e > 0.5} /></g>; })}
+    </g>),
+  /* practice: each new key is cut a little closer to the lock */
+  practice: ({k, d}) => (
+    <g>
+      {range(4).map((r) => { const e = p(k, 0.15 + r * d * 0.2, 0.5 + r * d * 0.2, inOut); const err = [1, 0.6, 0.25, 0][r]; const T = PINS.map((v, i) => v + (hash(i * 9 + r) - 0.5) * 60 * err); const lit = r === 3 ? e : 0; return <g key={r} opacity={clamp(e * 2)} transform={`translate(${(1 - e) * -80} 0)`}><Key x={CX + 120} y={SY - 230 + r * 120} teeth={T} s={0.8} lit={lit} /><path d={steps(CX + 120 - 150 * 0.8, SY - 230 + r * 120 - 4 * 0.8, PINS.map((v) => v * 0.8), 34 * 0.8)} fill="none" stroke={C.glow} strokeWidth={2} strokeDasharray="5 5" opacity={0.6} /></g>; })}
+    </g>),
+  /* waiting: a dot under an empty sky; the coin above never drops */
+  wait: ({k}) => (
+    <g>
+      {range(5).map((i) => <circle key={i} cx={CX - 250 + i * 125} cy={SY - 250 + Math.sin(k * 1.5 + i) * 6} r={26} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="5 6" />)}
+      <line x1={CX - 400} y1={SY + 120} x2={CX + 400} y2={SY + 120} stroke={C.grey} strokeWidth={3} />
+      <Orb x={CX} y={SY + 80} r={30} dim={0.7} />
+      <Clock x={CX + 280} y={SY - 30} r={70} m={k * 0.8} trail={0.4} />
+    </g>),
   /* the first key doesn't fit: it slides in and bounces back */
   misfit: ({k}) => { const ph = (k * 0.55) % 1; const push = ph < 0.5 ? inOut(ph / 0.5) : 1 - inOut((ph - 0.5) / 0.5) * 1; const bump = ph > 0.45 && ph < 0.55; return (
     <g>
@@ -111,7 +181,7 @@ const D: Record<string, React.FC<DP>> = {
       <ellipse cx={CX - 200} cy={SY} rx={70} ry={16} fill="#05070B" stroke={C.grey} strokeWidth={3} />
       <line x1={CX} y1={SY - 330} x2={CX} y2={SY + 40} stroke={C.dim} strokeWidth={2} strokeDasharray="6 8" />
       <Cn x={CX + 200} y={SY - 260} r={36} o={br > 0 ? 0.4 : 1} />
-      {range(br).map((i) => { const row = i < 3 ? 0 : i < 5 ? 1 : 2; const col = i < 3 ? i : i < 5 ? i - 3 : 0; return <rect key={i} x={CX + 110 + col * 64 + row * 32} y={SY - 34 - row * 44} width={60} height={40} rx={6} fill={C.b3} stroke="#fff" strokeWidth={3} />; })}
+      {range(br).map((i) => { const row = i < 3 ? 0 : i < 5 ? 1 : 2; const col = i < 3 ? i : i < 5 ? i - 3 : 0; return <rect key={i} x={CX + 90 + col * 80 + row * 40} y={SY - 44 - row * 54} width={76} height={50} rx={7} fill={C.b3} stroke="#fff" strokeWidth={3} />; })}
     </g>); },
   /* a skill: each new lock opens faster than the last */
   skill: ({k, d}) => { const T = [0.15, 0.45, 0.72].map((v) => v * d); return (
