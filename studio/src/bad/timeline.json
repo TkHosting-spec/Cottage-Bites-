@@ -1,0 +1,238 @@
+{
+"duration": 65.64,
+"brand": 62.54,
+"lines": [
+{
+"s": 0,
+"e": 7.114,
+"head": "AFRAID OF|BEING BAD AT IT.",
+"pill": "TRIES 0 \u00b7 AVOIDED 1",
+"demos": [
+"edge",
+"wall"
+]
+},
+{
+"s": 7.114,
+"e": 11.773,
+"head": "THE GYM. SPEAKING UP.|THAT GUITAR.",
+"pill": "TRIES 0 \u00b7 AVOIDED 3",
+"demos": [
+"items",
+"guitar"
+]
+},
+{
+"s": 11.773,
+"e": 17.547,
+"head": "SUDDENLY YOUR DESKTOP|NEEDS SORTING.",
+"pill": "TRIES 0 \u00b7 AVOIDED 4",
+"demos": [
+"veer",
+"desktop"
+]
+},
+{
+"s": 17.547,
+"e": 23.801,
+"head": "CONFIDENCE COMES|AFTER YOU TRY.",
+"pill": "TRIES 0 \u00b7 AVOIDED 4",
+"demos": [
+"sensor",
+"sensor2"
+]
+},
+{
+"s": 23.801,
+"e": 29.673,
+"head": "EVERYONE STARTS|AWKWARD.",
+"pill": "TRIES 0 \u00b7 AVOIDED 4",
+"demos": [
+"curves",
+"wobbly"
+]
+},
+{
+"s": 29.673,
+"e": 35.743,
+"head": "THE TENTH TRY IS|LESS CLUMSY.",
+"pill": "TRIES 10 \u00b7 AVOIDED 4",
+"demos": [
+"circles",
+"darts"
+]
+},
+{
+"s": 35.743,
+"e": 40.454,
+"head": "SKIP THE BEGINNING?|NEVER BEGIN.",
+"pill": "TRIES 10 \u00b7 AVOIDED 4",
+"demos": [
+"skip",
+"first"
+]
+},
+{
+"s": 40.454,
+"e": 46.355,
+"head": "NOBODY'S WATCHING.|THEY'RE BUSY WITH THEMSELVES.",
+"pill": "TRIES 10 \u00b7 AVOIDED 4",
+"demos": [
+"onyou",
+"own"
+]
+},
+{
+"s": 46.355,
+"e": 51.641,
+"head": "PICK ONE THING.|BE BAD AT IT ON PURPOSE.",
+"pill": "TRIES 20 \u00b7 AVOIDED 4",
+"demos": [
+"pick",
+"weeks"
+]
+},
+{
+"s": 51.641,
+"e": 56.134,
+"head": "NEW ISN'T|INCAPABLE.",
+"pill": "TRIES 20 \u00b7 AVOIDED 4",
+"demos": [
+"sapling"
+]
+},
+{
+"s": 56.134,
+"e": 62.54,
+"head": "LET YOURSELF BE|A BEGINNER.",
+"pill": "TRIES 30 \u00b7 AVOIDED 4",
+"demos": [
+"through"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 3.557,
+"id": "edge",
+"fx": "pop"
+},
+{
+"s": 3.557,
+"d": 3.557,
+"id": "wall",
+"fx": "glitch"
+},
+{
+"s": 7.114,
+"d": 2.33,
+"id": "items",
+"fx": "pop"
+},
+{
+"s": 9.444,
+"d": 2.33,
+"id": "guitar",
+"fx": "wipe"
+},
+{
+"s": 11.773,
+"d": 2.887,
+"id": "veer",
+"fx": "pop"
+},
+{
+"s": 14.66,
+"d": 2.887,
+"id": "desktop",
+"fx": "flip"
+},
+{
+"s": 17.547,
+"d": 3.127,
+"id": "sensor",
+"fx": "pop"
+},
+{
+"s": 20.674,
+"d": 3.127,
+"id": "sensor2",
+"fx": "blur"
+},
+{
+"s": 23.801,
+"d": 2.936,
+"id": "curves",
+"fx": "pop"
+},
+{
+"s": 26.737,
+"d": 2.936,
+"id": "wobbly",
+"fx": "glitch"
+},
+{
+"s": 29.673,
+"d": 3.035,
+"id": "circles",
+"fx": "pop"
+},
+{
+"s": 32.708,
+"d": 3.035,
+"id": "darts",
+"fx": "wipe"
+},
+{
+"s": 35.743,
+"d": 2.355,
+"id": "skip",
+"fx": "pop"
+},
+{
+"s": 38.099,
+"d": 2.355,
+"id": "first",
+"fx": "flip"
+},
+{
+"s": 40.454,
+"d": 2.951,
+"id": "onyou",
+"fx": "pop"
+},
+{
+"s": 43.404,
+"d": 2.951,
+"id": "own",
+"fx": "blur"
+},
+{
+"s": 46.355,
+"d": 2.643,
+"id": "pick",
+"fx": "pop"
+},
+{
+"s": 48.998,
+"d": 2.643,
+"id": "weeks",
+"fx": "glitch"
+},
+{
+"s": 51.641,
+"d": 4.493,
+"id": "sapling",
+"fx": "pop"
+},
+{
+"s": 56.134,
+"d": 6.406,
+"id": "through",
+"fx": "wipe"
+}
+],
+"intr": [],
+"split": 58.461
+}

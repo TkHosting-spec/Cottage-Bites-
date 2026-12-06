@@ -1,0 +1,167 @@
+/* ===================================================================== bad helpers */
+/* one metaphor per shot: a ledge you keep stepping back from, a glass wall that is only fear, a motion-sensor light
+   that only turns on once you step in, wobbly circles getting rounder, everyone's spotlight on themselves. */
+/* a wobbly circle; w = wobble 0..1 */
+const wob = (cx: number, cy: number, r: number, w: number, seed: number) => range(41).map((i) => { const a = (i / 40) * Math.PI * 2; const rr = r * (1 + w * 0.28 * (Math.sin(a * 3 + seed) * 0.6 + Math.sin(a * 7 + seed * 2) * 0.4)); return `${i ? 'L' : 'M'}${cx + Math.cos(a) * rr},${cy + Math.sin(a) * rr}`; }).join(' ') + ' Z';
+const Guitar: React.FC<{x: number; y: number; s?: number; o?: number; lit?: number; rot?: number}> = ({x, y, s = 1, o = 1, lit = 0, rot = 0}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    {lit > 0 && <circle r={170} fill="url(#eiHalo)" opacity={lit} />}
+    <path d="M0,20 C-70,20 -80,90 -50,120 C-20,150 20,150 50,120 C80,90 70,20 0,20 Z M0,20 C-44,20 -50,-30 -30,-50 C-10,-70 10,-70 30,-50 C50,-30 44,20 0,20" fill={lit > 0.4 ? C.b3 : C.deep} stroke="#fff" strokeWidth={4} />
+    <circle cx={0} cy={50} r={18} fill="#05070B" stroke="#fff" strokeWidth={3} />
+    <rect x={-8} y={-210} width={16} height={170} fill={C.navy} stroke="#fff" strokeWidth={3} />
+    <rect x={-14} y={-250} width={28} height={44} rx={6} fill={C.navy} stroke="#fff" strokeWidth={3} />
+  </g>
+);
+const Mic: React.FC<{x: number; y: number; s?: number; o?: number}> = ({x, y, s = 1, o = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o} fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round"><rect x={-24} y={-80} width={48} height={80} rx={24} /><path d="M-40,-30 a40,40 0 0 0 80,0 M0,10 V60 M-30,60 H30" /></g>
+);
+const Bell2: React.FC<{x: number; y: number; s?: number; o?: number}> = ({x, y, s = 1, o = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o} fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round"><path d="M-60,0 H60" strokeWidth={10} /><rect x={-90} y={-40} width={30} height={80} rx={6} /><rect x={60} y={-40} width={30} height={80} rx={6} /></g>
+);
+/* the ledge: a platform ending at an edge with open space beyond */
+const Ledge: React.FC = () => (
+  <g>
+    <path d={`M${CX - 460},${SY + 40} H${CX + 60} V${SY + 260}`} fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" />
+    <path d={`M${CX + 240},${SY + 40} H${CX + 460}`} fill="none" stroke={C.line} strokeWidth={6} strokeLinecap="round" />
+    {range(6).map((i) => <circle key={i} cx={CX + 150} cy={SY + 90 + i * 30} r={2} fill={C.grey} />)}
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* walking up to the edge, then stepping back, again */
+  edge: ({k}) => { const ph = (k * 0.55) % 1; const x = CX - 300 + Math.sin(ph * Math.PI) * 330; return (
+    <g>
+      <Ledge />
+      <Orb x={x} y={SY + 8} r={28} />
+      {ph > 0.4 && ph < 0.6 && <circle cx={CX + 40} cy={SY} r={50} fill="none" stroke={C.glow} strokeWidth={2} opacity={0.6} />}
+    </g>); },
+  /* the barrier: a glass wall that only appears when you get close; it's the fear, not the gap */
+  wall: ({k}) => { const ph = (k * 0.5) % 1; const x = CX - 300 + Math.sin(ph * Math.PI) * 290; const near = clamp((x - (CX - 120)) / 160); return (
+    <g>
+      <Ledge />
+      <rect x={CX + 10} y={SY - 300} width={14} height={340} fill={C.glow} opacity={0.08 + 0.5 * near} />
+      {range(5).map((i) => <line key={i} x1={CX + 17} y1={SY - 280 + i * 70} x2={CX + 17} y2={SY - 240 + i * 70} stroke="#fff" strokeWidth={3} opacity={near} />)}
+      <Orb x={x} y={SY + 8} r={28} />
+    </g>); },
+  /* the gym, speaking up, the guitar */
+  items: ({k, d}) => { const e = (i: number) => p(k, 0.15 + i * d * 0.25, 0.5 + i * d * 0.25, back); return (
+    <g>
+      <g transform={`translate(${CX - 280} ${SY - 80}) scale(${e(0)})`} opacity={clamp(e(0) * 2)}><Bell2 x={0} y={0} s={1} /></g>
+      <g transform={`translate(${CX} ${SY - 80}) scale(${e(1)})`} opacity={clamp(e(1) * 2)}><Mic x={0} y={0} s={1.4} /></g>
+      <g opacity={clamp(e(2) * 2)}><Guitar x={CX + 280} y={SY - 40} s={0.8 * e(2)} rot={12} /></g>
+    </g>); },
+  /* the guitar in the corner: dust settles, it doesn't move */
+  guitar: ({k}) => (
+    <g>
+      <path d={`M${CX - 420},${SY + 200} L${CX + 120},${SY + 200} L${CX + 420},${SY - 60} M${CX + 120},${SY + 200} V${SY - 360}`} fill="none" stroke={C.dim} strokeWidth={3} />
+      <Guitar x={CX + 90} y={SY + 20} s={1.1} rot={10} />
+      {range(24).map((i) => { const ph = (k * 0.12 + hash(i * 3.1)) % 1; return <circle key={i} cx={CX - 200 + hash(i * 5.3) * 500} cy={SY - 340 + ph * 520} r={2 + hash(i) * 2} fill={C.line} opacity={0.5 * Math.sin(ph * Math.PI)} />; })}
+    </g>),
+  /* you walk up to it, then veer off */
+  veer: ({k, d}) => { const u = p(k, 0.1, d * 0.95, inOut); const x = u < 0.5 ? lerp(CX - 360, CX + 60, u * 2) : lerp(CX + 60, CX - 260, (u - 0.5) * 2); const y = u < 0.5 ? SY + 120 : lerp(SY + 120, SY - 230, (u - 0.5) * 2); return (
+    <g>
+      <Guitar x={CX + 260} y={SY + 10} s={0.8} rot={10} />
+      <path d={`M${CX - 360},${SY + 120} L${CX + 60},${SY + 120} Q${CX + 120},${SY + 120} ${CX - 260},${SY - 230}`} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="6 8" />
+      <Orb x={x} y={y} r={24} />
+    </g>); },
+  /* suddenly reorganising your desktop feels urgent */
+  desktop: ({k, d}) => (
+    <g>
+      <rect x={CX - 400} y={SY - 300} width={800} height={480} rx={20} fill={C.navy} stroke={C.line} strokeWidth={4} />
+      {range(12).map((i) => { const tgt = i; const src = (i * 7) % 12; const ph = clamp((k - 0.2 - i * 0.12) / 0.5); const pos = inOut(ph); const pc = (q: number) => ({x: CX - 300 + (q % 4) * 200, y: SY - 210 + Math.floor(q / 4) * 140}); const a = pc(src), b = pc(tgt); return <g key={i} transform={`translate(${lerp(a.x, b.x, pos)} ${lerp(a.y, b.y, pos)})`}><path d="M-44,-30 h30 l10,10 h48 v56 h-88 Z" fill={i % 3 ? C.deep : C.b3} stroke="#fff" strokeWidth={3} /></g>; })}
+    </g>),
+  /* a motion-sensor light: the room stays dark until you step in */
+  sensor: ({k, d}) => { const step = p(k, d * 0.45, d * 0.7, inOut); const on = p(k, d * 0.62, d * 0.75); return (
+    <g>
+      <rect x={CX - 380} y={SY - 320} width={760} height={520} fill="#05070B" stroke={C.dim} strokeWidth={3} />
+      <polygon points={`${CX - 30},${SY - 300} ${CX + 30},${SY - 300} ${CX + 300},${SY + 200} ${CX - 300},${SY + 200}`} fill={C.glow} opacity={0.22 * on} />
+      <rect x={CX - 40} y={SY - 320} width={80} height={24} rx={6} fill={on > 0.5 ? '#fff' : C.grey} />
+      <Orb x={lerp(CX - 520, CX - 60, step)} y={SY + 160} r={28} dim={on > 0.5 ? 0 : 0.6} />
+    </g>); },
+  /* the more you step in, the more of the room lights */
+  sensor2: ({k, d}) => { const u = p(k, 0.1, d * 0.9, inOut); return (
+    <g>
+      {range(4).map((i) => { const x = CX - 300 + i * 200; const on = u * 4 > i + 0.3; return <g key={i}><polygon points={`${x - 16},${SY - 300} ${x + 16},${SY - 300} ${x + 100},${SY + 200} ${x - 100},${SY + 200}`} fill={C.glow} opacity={on ? 0.2 : 0} /><rect x={x - 26} y={SY - 316} width={52} height={18} rx={5} fill={on ? '#fff' : C.grey} /></g>; })}
+      <line x1={CX - 420} y1={SY + 200} x2={CX + 420} y2={SY + 200} stroke={C.grey} strokeWidth={3} />
+      <Orb x={lerp(CX - 360, CX + 300, u)} y={SY + 160} r={28} />
+    </g>); },
+  /* everyone's curve starts at the bottom */
+  curves: ({k, d}) => { const u = p(k, 0.1, d * 0.9, inOut); return (
+    <g>
+      <line x1={CX - 400} y1={SY + 180} x2={CX + 400} y2={SY + 180} stroke={C.grey} strokeWidth={3} />
+      {range(5).map((i) => { const N = 30; const pts = range(N + 1).filter((j) => j / N <= u).map((j) => { const x = CX - 380 + (j / N) * 760; const y = SY + 170 - Math.pow(j / N, 1.6 + i * 0.3) * (380 - i * 40) + Math.sin(j * 1.7 + i) * 8 * (1 - j / N); return `${x},${y}`; }); return pts.length > 1 ? <polyline key={i} points={pts.join(' ')} fill="none" stroke={i === 2 ? C.glow : C.line} strokeWidth={i === 2 ? 6 : 3} opacity={i === 2 ? 1 : 0.5} strokeLinejoin="round" /> : null; })}
+      <circle cx={CX - 380} cy={SY + 170} r={14} fill="#fff" />
+    </g>); },
+  /* a first wobbly line on its way to steady */
+  wobbly: ({k, d}) => { const u = p(k, 0.1, d * 0.9, lin); return (
+    <g>{range(4).map((r) => { const w = 1 - r / 3; const N = 40; const pts = range(N + 1).filter((j) => j / N <= clamp(u * 4 - r)).map((j) => `${CX - 340 + (j / N) * 680},${SY - 240 + r * 120 + Math.sin(j * 1.3 + r) * 26 * w + Math.sin(j * 3.7) * 10 * w}`); return pts.length > 1 ? <polyline key={r} points={pts.join(' ')} fill="none" stroke={r === 3 ? C.glow : C.line} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" /> : null; })}</g>); },
+  /* try after try: the circle gets rounder */
+  circles: ({k, d}) => { const n = Math.min(10, Math.floor(p(k, 0.1, d * 0.9, lin) * 10) + 1); return (
+    <g>{range(n).map((i) => { const x = CX - 320 + (i % 5) * 160, y = SY - 190 + Math.floor(i / 5) * 200; const w = 1 - i / 9; return <path key={i} d={wob(x, y, 62, w, i * 2.3)} fill={i === 9 ? C.b3 : 'none'} fillOpacity={0.4} stroke={i === 9 ? '#fff' : i > 6 ? C.glow : C.line} strokeWidth={4} strokeLinejoin="round" />; })}</g>); },
+  /* darts: each throw lands a little closer */
+  darts: ({k, d}) => { const n = Math.min(6, Math.floor(p(k, 0.1, d * 0.9, lin) * 6) + 1); return (
+    <g>
+      {[200, 140, 80, 26].map((r, i) => <circle key={r} cx={CX} cy={SY - 80} r={r} fill={i === 3 ? C.b3 : 'none'} stroke={i === 3 ? '#fff' : C.line} strokeWidth={3} />)}
+      {range(n).map((i) => { const dist = 260 * Math.pow(0.55, i); const a = hash(i * 3.3) * Math.PI * 2; return <circle key={i} cx={CX + Math.cos(a) * dist} cy={SY - 80 + Math.sin(a) * dist} r={10} fill="#fff" stroke={C.glow} strokeWidth={3} />; })}
+    </g>); },
+  /* the only way to skip step one: never leave the start line */
+  skip: ({k}) => (
+    <g>
+      {range(6).map((i) => <rect key={i} x={CX - 260 + i * 110} y={SY + 120 - (i + 1) * 50} width={110} height={(i + 1) * 50} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="6 8" />)}
+      <line x1={CX - 420} y1={SY + 120} x2={CX - 260} y2={SY + 120} stroke="#fff" strokeWidth={6} />
+      <Orb x={CX - 340} y={SY + 90} r={26} dim={0.6 + 0.2 * Math.sin(k * 2)} />
+    </g>),
+  /* step one or nothing: the first step lights only when you take it */
+  first: ({k, d}) => { const u = p(k, 0.3, d * 0.8, inOut); return (
+    <g>
+      {range(6).map((i) => <rect key={i} x={CX - 260 + i * 110} y={SY + 120 - (i + 1) * 50} width={110} height={(i + 1) * 50} fill={i === 0 && u > 0.6 ? C.b3 : 'none'} fillOpacity={0.4} stroke={i === 0 && u > 0.6 ? '#fff' : C.dim} strokeWidth={3} strokeDasharray={i === 0 && u > 0.6 ? undefined : '6 8'} />)}
+      <line x1={CX - 420} y1={SY + 120} x2={CX - 260} y2={SY + 120} stroke="#fff" strokeWidth={6} />
+      <Orb x={lerp(CX - 340, CX - 205, u)} y={lerp(SY + 90, SY + 40, u) - Math.sin(u * Math.PI) * 50} r={26} />
+    </g>); },
+  /* it feels like a spotlight is on you, with every eye watching */
+  onyou: ({k}) => (
+    <g>
+      <polygon points={`${CX - 30},${SY - 330} ${CX + 30},${SY - 330} ${CX + 170},${SY + 120} ${CX - 170},${SY + 120}`} fill={C.glow} opacity={0.25} />
+      <Orb x={CX} y={SY + 80} r={30} />
+      {range(10).map((i) => { const a = Math.PI * (0.1 + 0.8 * (i / 9)); const x = CX + Math.cos(a) * 380, y = SY + 160 - Math.sin(a) * 140; return <g key={i}><circle cx={x} cy={y} r={20} fill={C.deep} stroke={C.line} strokeWidth={3} /><circle cx={x + (CX - x) * 0.04} cy={y - 2} r={6} fill="#fff" /></g>; })}
+    </g>),
+  /* the reveal: everyone else has a spotlight of their own, pointed at themselves */
+  own: ({k, d}) => { const e = p(k, 0.3, d * 0.6, inOut); return (
+    <g>
+      {range(5).map((i) => { const x = CX - 360 + i * 180; const me = i === 2; return <g key={i}><polygon points={`${x - 12},${SY - 300} ${x + 12},${SY - 300} ${x + 70},${SY + 120} ${x - 70},${SY + 120}`} fill={C.glow} opacity={me ? 0.25 : 0.2 * e} /><Orb x={x} y={SY + 84} r={me ? 28 : 22} dim={me ? 0 : 0.4} /></g>; })}
+    </g>); },
+  /* pick one thing */
+  pick: ({k, d}) => { const e = p(k, d * 0.3, d * 0.7, inOut); return (
+    <g>
+      <g opacity={1 - 0.75 * e}><Bell2 x={CX - 290} y={SY - 80} s={0.9} /></g>
+      <g opacity={1 - 0.75 * e}><Mic x={CX + 290} y={SY - 60} s={1.2} /></g>
+      <Guitar x={CX} y={SY - 40} s={0.9 + 0.2 * e} lit={e} />
+    </g>); },
+  /* a few weeks of being bad at it on purpose: practice days, not perfect, still going */
+  weeks: ({k, d}) => { const n = Math.floor(p(k, 0.1, d * 0.9, lin) * 21); return (
+    <g>{range(21).map((i) => { const x = CX - 330 + (i % 7) * 110, y = SY - 220 + Math.floor(i / 7) * 130; const w = 1 - i / 20; return <g key={i} opacity={i < n ? 1 : 0.25}><path d={wob(x, y, 34, w, i * 1.7)} fill={i < n ? C.b3 : 'none'} fillOpacity={0.15 + 0.5 * (1 - w)} stroke={i < n ? '#fff' : C.dim} strokeWidth={3} /></g>; })}</g>); },
+  /* new isn't incapable: a sapling, with the tree it will be drawn faintly around it */
+  sapling: ({k, d}) => { const g = p(k, 0.2, d * 0.9, inOut); return (
+    <g>
+      <line x1={CX - 400} y1={SY + 180} x2={CX + 400} y2={SY + 180} stroke={C.grey} strokeWidth={3} />
+      <g opacity={0.5}><path d={`M${CX},${SY + 180} V${SY - 20}`} stroke={C.grey} strokeWidth={10} strokeDasharray="10 10" /><circle cx={CX} cy={SY - 140} r={170} fill="none" stroke={C.grey} strokeWidth={4} strokeDasharray="12 10" /></g>
+      <path d={`M${CX},${SY + 180} V${SY + 180 - 140 * g}`} stroke="#fff" strokeWidth={8} strokeLinecap="round" />
+      <path d={`M${CX},${SY + 180 - 100 * g} C${CX - 60 * g},${SY + 170 - 120 * g} ${CX - 80 * g},${SY + 120 - 150 * g} ${CX - 70 * g},${SY + 100 - 170 * g} C${CX - 20 * g},${SY + 110 - 160 * g} ${CX},${SY + 150 - 120 * g} ${CX},${SY + 180 - 100 * g}`} fill={C.b3} stroke="#fff" strokeWidth={3} />
+      <path d={`M${CX},${SY + 180 - 130 * g} C${CX + 50 * g},${SY + 170 - 160 * g} ${CX + 80 * g},${SY + 120 - 190 * g} ${CX + 70 * g},${SY + 100 - 200 * g} C${CX + 20 * g},${SY + 110 - 190 * g} ${CX},${SY + 150 - 150 * g} ${CX},${SY + 180 - 130 * g}`} fill={C.b3} stroke="#fff" strokeWidth={3} />
+    </g>); },
+  /* the ending: back at the ledge; this time the dot walks through the glass and it shatters into light */
+  through: ({k}) => { const u = p(k, 0.8, 3.2, inOut); const x = lerp(CX - 300, CX + 330, u); const sh = clamp((x - (CX + 10)) / 120); return (
+    <g>
+      <Ledge />
+      <path d={`M${CX + 60},${SY + 40} Q${CX + 150},${SY + 10} ${CX + 240},${SY + 40}`} fill="none" stroke={C.glow} strokeWidth={6} opacity={u > 0.4 ? 1 : 0} />
+      {sh < 1 && <rect x={CX + 10} y={SY - 300} width={14} height={340} fill={C.glow} opacity={0.5 * (1 - sh)} />}
+      {sh > 0 && range(10).map((i) => <rect key={i} x={CX + 17 + Math.cos(i) * 200 * sh} y={SY - 280 + i * 32 + Math.sin(i * 2) * 120 * sh} width={10} height={20} fill={C.glow} opacity={1 - sh} transform={`rotate(${i * 40 * sh} ${CX + 17} ${SY - 280 + i * 32})`} />)}
+      <Orb x={x} y={SY + 8 - (x > CX + 60 && x < CX + 240 ? Math.sin(((x - CX - 60) / 180) * Math.PI) * 50 : 0)} r={28} />
+      {u >= 1 && <circle cx={x} cy={SY} r={140} fill="url(#eiHalo)" opacity={0.6} />}
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};
+

@@ -1,0 +1,88 @@
+[
+ [
+  "AFRAID OF|BEING BAD AT IT.",
+  "TRIES 0 · AVOIDED 1",
+  [
+   "edge",
+   "wall"
+  ]
+ ],
+ [
+  "THE GYM. SPEAKING UP.|THAT GUITAR.",
+  "TRIES 0 · AVOIDED 3",
+  [
+   "items",
+   "guitar"
+  ]
+ ],
+ [
+  "SUDDENLY YOUR DESKTOP|NEEDS SORTING.",
+  "TRIES 0 · AVOIDED 4",
+  [
+   "veer",
+   "desktop"
+  ]
+ ],
+ [
+  "CONFIDENCE COMES|AFTER YOU TRY.",
+  "TRIES 0 · AVOIDED 4",
+  [
+   "sensor",
+   "sensor2"
+  ]
+ ],
+ [
+  "EVERYONE STARTS|AWKWARD.",
+  "TRIES 0 · AVOIDED 4",
+  [
+   "curves",
+   "wobbly"
+  ]
+ ],
+ [
+  "THE TENTH TRY IS|LESS CLUMSY.",
+  "TRIES 10 · AVOIDED 4",
+  [
+   "circles",
+   "darts"
+  ]
+ ],
+ [
+  "SKIP THE BEGINNING?|NEVER BEGIN.",
+  "TRIES 10 · AVOIDED 4",
+  [
+   "skip",
+   "first"
+  ]
+ ],
+ [
+  "NOBODY'S WATCHING.|THEY'RE BUSY WITH THEMSELVES.",
+  "TRIES 10 · AVOIDED 4",
+  [
+   "onyou",
+   "own"
+  ]
+ ],
+ [
+  "PICK ONE THING.|BE BAD AT IT ON PURPOSE.",
+  "TRIES 20 · AVOIDED 4",
+  [
+   "pick",
+   "weeks"
+  ]
+ ],
+ [
+  "NEW ISN'T|INCAPABLE.",
+  "TRIES 20 · AVOIDED 4",
+  [
+   "sapling"
+  ]
+ ],
+ [
+  "LET YOURSELF BE|A BEGINNER.",
+  "TRIES 30 · AVOIDED 4",
+  [
+   "through"
+  ]
+ ]
+]
