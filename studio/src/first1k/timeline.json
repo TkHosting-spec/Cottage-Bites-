@@ -1,0 +1,175 @@
+{
+"duration": 69.292,
+"brand": 66.192,
+"lines": [
+{
+"s": 0,
+"e": 7.058,
+"head": "THE FIRST $1,000|TEACHES YOU MORE.",
+"pill": "SALES 0 \u00b7 TRIES 0",
+"demos": [
+"stairs"
+]
+},
+{
+"s": 7.058,
+"e": 13.906,
+"head": "YOU WATCH OTHERS DO IT.|FROM BED.",
+"pill": "SALES 0 \u00b7 TRIES 0",
+"demos": [
+"rumour"
+]
+},
+{
+"s": 13.906,
+"e": 19.234,
+"head": "A VERY ORGANISED|FOLDER.",
+"pill": "SALES 0 \u00b7 TRIES 0",
+"demos": [
+"folder"
+]
+},
+{
+"s": 19.234,
+"e": 25.825,
+"head": "PICK A|REAL PROBLEM.",
+"pill": "SALES 0 \u00b7 TRIES 1",
+"demos": [
+"problem"
+]
+},
+{
+"s": 25.825,
+"e": 30.71,
+"head": "NOBODY BUYS|THE FIRST VERSION.",
+"pill": "SALES 0 \u00b7 TRIES 1",
+"demos": [
+"misfit"
+]
+},
+{
+"s": 30.71,
+"e": 35.372,
+"head": "ASK WHAT THEY NEED.|CHANGE IT.",
+"pill": "SALES 0 \u00b7 TRIES 2",
+"demos": [
+"change"
+]
+},
+{
+"s": 35.372,
+"e": 41.707,
+"head": "SOMEONE|PAID YOU.",
+"pill": "SALES 1 \u00b7 TRIES 2",
+"demos": [
+"paid"
+]
+},
+{
+"s": 41.707,
+"e": 48.807,
+"head": "A PROBLEM. A FIX.|SOMEONE WHO PAYS.",
+"pill": "SALES 1 \u00b7 TRIES 2",
+"demos": [
+"chain"
+]
+},
+{
+"s": 48.807,
+"e": 52.797,
+"head": "SPEND IT,|OR BUILD ON IT.",
+"pill": "SALES 1 \u00b7 TRIES 2",
+"demos": [
+"spend"
+]
+},
+{
+"s": 52.797,
+"e": 59.766,
+"head": "NOT EASY. NOT GUARANTEED.|BUT A SKILL.",
+"pill": "SALES 3 \u00b7 TRIES 5",
+"demos": [
+"skill"
+]
+},
+{
+"s": 59.766,
+"e": 66.192,
+"head": "DON'T WAIT|FOR INCOME.",
+"pill": "SALES 5 \u00b7 TRIES 7",
+"demos": [
+"create"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 7.058,
+"id": "stairs",
+"fx": "pop"
+},
+{
+"s": 7.058,
+"d": 6.848,
+"id": "rumour",
+"fx": "glitch"
+},
+{
+"s": 13.906,
+"d": 5.328,
+"id": "folder",
+"fx": "pop"
+},
+{
+"s": 19.234,
+"d": 6.591,
+"id": "problem",
+"fx": "wipe"
+},
+{
+"s": 25.825,
+"d": 4.885,
+"id": "misfit",
+"fx": "pop"
+},
+{
+"s": 30.71,
+"d": 4.662,
+"id": "change",
+"fx": "flip"
+},
+{
+"s": 35.372,
+"d": 6.335,
+"id": "paid",
+"fx": "pop"
+},
+{
+"s": 41.707,
+"d": 7.1,
+"id": "chain",
+"fx": "blur"
+},
+{
+"s": 48.807,
+"d": 3.99,
+"id": "spend",
+"fx": "pop"
+},
+{
+"s": 52.797,
+"d": 6.969,
+"id": "skill",
+"fx": "glitch"
+},
+{
+"s": 59.766,
+"d": 6.426,
+"id": "create",
+"fx": "pop"
+}
+],
+"intr": [],
+"split": 62.539
+}

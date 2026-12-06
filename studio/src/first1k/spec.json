@@ -1,0 +1,79 @@
+[
+ [
+  "THE FIRST $1,000|TEACHES YOU MORE.",
+  "SALES 0 · TRIES 0",
+  [
+   "stairs"
+  ]
+ ],
+ [
+  "YOU WATCH OTHERS DO IT.|FROM BED.",
+  "SALES 0 · TRIES 0",
+  [
+   "rumour"
+  ]
+ ],
+ [
+  "A VERY ORGANISED|FOLDER.",
+  "SALES 0 · TRIES 0",
+  [
+   "folder"
+  ]
+ ],
+ [
+  "PICK A|REAL PROBLEM.",
+  "SALES 0 · TRIES 1",
+  [
+   "problem"
+  ]
+ ],
+ [
+  "NOBODY BUYS|THE FIRST VERSION.",
+  "SALES 0 · TRIES 1",
+  [
+   "misfit"
+  ]
+ ],
+ [
+  "ASK WHAT THEY NEED.|CHANGE IT.",
+  "SALES 0 · TRIES 2",
+  [
+   "change"
+  ]
+ ],
+ [
+  "SOMEONE|PAID YOU.",
+  "SALES 1 · TRIES 2",
+  [
+   "paid"
+  ]
+ ],
+ [
+  "A PROBLEM. A FIX.|SOMEONE WHO PAYS.",
+  "SALES 1 · TRIES 2",
+  [
+   "chain"
+  ]
+ ],
+ [
+  "SPEND IT,|OR BUILD ON IT.",
+  "SALES 1 · TRIES 2",
+  [
+   "spend"
+  ]
+ ],
+ [
+  "NOT EASY. NOT GUARANTEED.|BUT A SKILL.",
+  "SALES 3 · TRIES 5",
+  [
+   "skill"
+  ]
+ ],
+ [
+  "DON'T WAIT|FOR INCOME.",
+  "SALES 5 · TRIES 7",
+  [
+   "create"
+  ]
+ ]
+]

@@ -1,0 +1,132 @@
+/* ===================================================================== first1k helpers */
+/* one metaphor per shot: stairs (the first step is the hard one), a lock (a real problem), a key (what you make),
+   a coin (someone paying). No concept words on screen. */
+const PINS = [34, 12, 46, 22];
+const steps = (x0: number, y0: number, h: number[], w = 34) => { let d = `M${x0},${y0}`; h.forEach((v, i) => { d += ` L${x0 + i * w},${y0 - v} L${x0 + (i + 1) * w},${y0 - v}`; }); return d + ` L${x0 + h.length * w},${y0}`; };
+/* a key pointing right; its tip sits at (x, y); teeth on top */
+const Key: React.FC<{x: number; y: number; teeth: number[]; lit?: number; o?: number; s?: number}> = ({x, y, teeth, lit = 0, o = 1, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {lit > 0 && <circle cx={-120} cy={0} r={140} fill="url(#eiHalo)" opacity={lit} />}
+    <circle cx={-250} cy={0} r={46} fill="none" stroke="#fff" strokeWidth={8} />
+    <circle cx={-250} cy={0} r={14} fill="none" stroke={C.grey} strokeWidth={4} />
+    <rect x={-204} y={-4} width={204} height={26} rx={6} fill={lit > 0.5 ? C.b3 : C.deep} stroke="#fff" strokeWidth={4} />
+    <path d={steps(-150, -4, teeth)} fill={lit > 0.5 ? C.b3 : C.deep} stroke="#fff" strokeWidth={4} strokeLinejoin="round" />
+  </g>
+);
+/* a padlock; the keyway opens to the left at (x - 110, y + 30); shackle lifts with open */
+const Lock: React.FC<{x: number; y: number; open?: number; lit?: number; o?: number; s?: number}> = ({x, y, open = 0, lit = 0, o = 1, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {lit > 0 && <circle cx={0} cy={0} r={190} fill="url(#eiHalo)" opacity={lit} />}
+    <path d={`M-62,${-90 - 50 * open} v-50 a62,62 0 0 1 124,0 v${50 + 40 * (1 - open)}`} fill="none" stroke={lit > 0.5 ? C.glow : C.line} strokeWidth={16} strokeLinecap="round" transform={`rotate(${-18 * open} -62 -90)`} />
+    <rect x={-110} y={-90} width={220} height={190} rx={26} fill={C.navy} stroke={lit > 0.5 ? '#fff' : C.line} strokeWidth={5} />
+    <path d={steps(-56, 30, PINS)} fill="none" stroke={lit > 0.5 ? C.glow : C.grey} strokeWidth={3} strokeDasharray="5 5" />
+    <rect x={-110} y={26} width={196} height={30} rx={6} fill="#05070B" stroke={C.dim} strokeWidth={2} />
+  </g>
+);
+/* a coin face-on */
+const Cn: React.FC<{x: number; y: number; r?: number; o?: number; lit?: boolean}> = ({x, y, r = 34, o = 1, lit = true}) => (
+  <g opacity={o}>{lit && <circle cx={x} cy={y} r={r * 2.4} fill="url(#eiHalo)" />}<circle cx={x} cy={y} r={r} fill={lit ? C.b3 : C.dim} stroke="#fff" strokeWidth={4} /><circle cx={x} cy={y} r={r * 0.62} fill="none" stroke="#fff" strokeWidth={2.5} opacity={0.7} /><text x={x} y={y + r * 0.3} fontFamily={SANS} fontSize={r * 0.85} fontWeight={800} fill="#fff" textAnchor="middle">$</text></g>
+);
+/* a staircase: first step tall, the rest shallow; returns the top-left corner of step i */
+const STX = CX - 330, STY = SY + 110, STW = 110, ST_H = [170, 34, 34, 34, 34, 34];
+const stepTop = (i: number) => { let y = STY; for (let j = 0; j <= i; j++) y -= ST_H[j]; return {x: STX + i * STW, y}; };
+const Stairs: React.FC<{lit?: number; o?: number}> = ({lit = 0, o = 1}) => (
+  <g opacity={o}>
+    <line x1={STX - 120} y1={STY} x2={STX + STW * ST_H.length + 20} y2={STY} stroke={C.grey} strokeWidth={3} />
+    {ST_H.map((_, i) => { const t = stepTop(i); const b = i ? stepTop(i - 1).y : STY; return <g key={i}><line x1={t.x} y1={b} x2={t.x} y2={t.y} stroke={i === 0 ? '#fff' : C.line} strokeWidth={i === 0 ? 6 : 4} strokeLinecap="round" /><line x1={t.x} y1={t.y} x2={t.x + STW} y2={t.y} stroke={i < lit ? C.glow : C.line} strokeWidth={i < lit ? 6 : 4} strokeLinecap="round" />{i < lit && <circle cx={t.x + STW / 2} cy={t.y} r={50} fill="url(#eiHalo)" opacity={0.5} />}</g>; })}
+  </g>
+);
+/* the climber's position on the stairs at progress u (0..1): a long struggle on step one, then quick hops */
+const climb = (u: number) => { const n = ST_H.length; if (u < 0.55) { const a = u / 0.55; const t0 = stepTop(0); return {x: STX - 50 + 30 * Math.sin(a * 9) * (1 - a), y: STY - 30 - a * a * (STY - t0.y), top: 0}; } const q = (u - 0.55) / 0.45 * (n - 1); const i = Math.min(n - 2, Math.floor(q)); const f = q - i; const a = stepTop(i), b = stepTop(i + 1); return {x: lerp(a.x + STW / 2, b.x + STW / 2, f), y: lerp(a.y, b.y, f) - 30 - Math.sin(f * Math.PI) * 30, top: i + f}; };
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* the first step is the tall one; after it, every step is easy */
+  stairs: ({k, d}) => { const c = climb(p(k, 0.2, d * 0.95, lin)); return (
+    <g>
+      <Stairs lit={c.top + (c.top > 0 ? 1 : 0)} />
+      <Orb x={c.x} y={c.y} r={26} />
+    </g>); },
+  /* watching from bed: coins fall behind the glass of a phone, you stay outside it */
+  rumour: ({k}) => (
+    <g>
+      <g transform={`translate(${CX + 40} ${SY - 60}) scale(0.8)`}>
+        <rect x={-160} y={-300} width={320} height={560} rx={44} fill={C.navy} stroke={C.line} strokeWidth={5} />
+        <clipPath id="f1scr"><rect x={-140} y={-270} width={280} height={500} rx={24} /></clipPath>
+        <g clipPath="url(#f1scr)">{range(14).map((i) => { const ph = (k * 0.6 + hash(i * 3.3)) % 1; const x = -110 + hash(i * 7.1) * 220; const y = -290 + ph * 560; return <Cn key={i} x={x} y={Math.min(y, 200 - (i % 4) * 22)} r={18} lit />; })}</g>
+      </g>
+      <Orb x={CX - 260} y={SY + 30} r={30} dim={0.7} lbl />
+    </g>),
+  /* tutorials pile into a folder; nothing comes out */
+  folder: ({k, d}) => { const n = Math.min(12, Math.floor(p(k, 0.1, d * 0.85, lin) * 12) + 1); const bulge = n / 12; return (
+    <g>
+      {range(n).map((i) => { const e = p(k, 0.1 + i * d * 0.07, 0.4 + i * d * 0.07, inOut); const x = lerp(CX + (i % 2 ? 380 : -380), CX + (hash(i) - 0.5) * 30, e); const y = lerp(SY - 220, SY - 140 - i * 6, e); return <g key={i} transform={`translate(${x} ${y}) rotate(${(hash(i * 2) - 0.5) * 16})`} opacity={1 - e * 0.5}><rect x={-80} y={-50} width={160} height={100} rx={10} fill={C.deep} stroke={C.line} strokeWidth={2.5} /><path d="M-12,-18 L18,0 L-12,18 Z" fill="#fff" /></g>; })}
+      <path d={`M${CX - 230},${SY - 120} h150 l30,-36 h280 v${230 + 30 * bulge} q-230,${30 * bulge} -460,0 Z`} fill={C.navy} stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
+    </g>); },
+  /* a real problem: the café menu frame is empty and its door is locked */
+  problem: ({k, d}) => { const e = p(k, 0.2, 1.0, back); return (
+    <g>
+      <path d={`M${CX - 300},${SY - 300} h600 l-30,70 h-540 Z`} fill={C.b3} stroke="#fff" strokeWidth={4} />
+      {range(6).map((i) => <path key={i} d={`M${CX - 300 + i * 100 + 50},${SY - 300} l-15,70`} stroke="#fff" strokeWidth={2} opacity={0.5} />)}
+      <rect x={CX - 270} y={SY - 230} width={540} height={300} fill={C.navy} stroke={C.line} strokeWidth={4} />
+      <rect x={CX - 230} y={SY - 190} width={180} height={230} rx={10} fill="none" stroke={C.grey} strokeWidth={4} strokeDasharray="10 8" />
+      <text x={CX - 140} y={SY - 50} fontFamily={SANS} fontSize={90} fontWeight={800} fill={C.grey} textAnchor="middle" opacity={0.5 + 0.5 * Math.sin(k * 4)}>?</text>
+      <Lock x={CX + 130} y={SY - 60} s={0.65 * e} o={clamp(e * 2)} />
+    </g>); },
+  /* the first key doesn't fit: it slides in and bounces back */
+  misfit: ({k}) => { const ph = (k * 0.55) % 1; const push = ph < 0.5 ? inOut(ph / 0.5) : 1 - inOut((ph - 0.5) / 0.5) * 1; const bump = ph > 0.45 && ph < 0.55; return (
+    <g>
+      <Lock x={CX + 200} y={SY - 80} />
+      <Key x={CX - 20 + 70 * push} y={SY - 80 + 30 + (bump ? Math.sin(k * 80) * 4 : 0)} teeth={[12, 40, 18, 30]} />
+      {bump && <circle cx={CX + 60} cy={SY - 70} r={30} fill="none" stroke={C.glow} strokeWidth={3} opacity={0.7} />}
+    </g>); },
+  /* listen, change it: the teeth reshape until they match, then it slides in */
+  change: ({k, d}) => { const m = p(k, 0.3, d * 0.6, inOut); const T = [12, 40, 18, 30].map((v, i) => lerp(v, PINS[i], m)); const ins = p(k, d * 0.65, d * 0.9, inOut); return (
+    <g>
+      <Lock x={CX + 200} y={SY - 80} lit={ins} />
+      <Key x={CX - 20 + 74 * ins} y={SY - 50} teeth={T} lit={ins} />
+    </g>); },
+  /* someone paid: the lock opens and one coin rolls out into your hands' reach (a glowing dish) */
+  paid: ({k, d}) => { const op = p(k, 0.15, 0.7, back); const roll = p(k, 0.6, 1.6, inOut); const land = p(k, 1.5, 1.9); return (
+    <g>
+      <Lock x={CX - 150} y={SY - 110} open={op} lit={op} s={0.8} />
+      <ellipse cx={CX + 190} cy={SY + 30} rx={150} ry={34} fill={C.navy} stroke={C.line} strokeWidth={4} />
+      <circle cx={CX + 190} cy={SY + 30} r={40 + 120 * land} fill="none" stroke={C.glow} strokeWidth={3} opacity={(1 - land) * (land > 0 ? 1 : 0)} />
+      <Cn x={lerp(CX - 150, CX + 190, roll)} y={lerp(SY - 90, SY - 10, roll) - Math.sin(roll * Math.PI) * 90} r={44} o={roll > 0 ? 1 : 0} />
+      <g transform={`translate(${CX + 260} ${SY - 200}) rotate(${Math.sin(k * 40) * 6 * (k > 1.6 && k < 2.2 ? 1 : 0)})`} opacity={p(k, 1.6, 1.9)}><rect x={-34} y={-58} width={68} height={116} rx={14} fill={C.navy} stroke="#fff" strokeWidth={4} /><circle cx={0} cy={0} r={12} fill={C.b3} /></g>
+    </g>); },
+  /* the connection: a problem, a fix, someone who pays, on a loop */
+  chain: ({k, d}) => { const cyc = (k * 0.45) % 1; const a = p(cyc, 0.05, 0.3, inOut), b = p(cyc, 0.35, 0.6, inOut), c = p(cyc, 0.6, 0.85, back); return (
+    <g>
+      <Lock x={CX - 250} y={SY - 160} s={0.55} lit={a} />
+      <Key x={CX + 70} y={SY - 140} teeth={PINS} s={0.6} lit={b} />
+      <Cn x={CX + 270} y={SY - 160} r={40} o={0.3 + 0.7 * c} lit={c > 0.5} />
+      <path d={`M${CX - 170},${SY - 30} Q${CX},${SY + 40} ${CX + 270},${SY - 100}`} fill="none" stroke={C.dim} strokeWidth={4} strokeDasharray="8 10" />
+      <path d={`M${CX - 170},${SY - 30} Q${CX},${SY + 40} ${CX + 270},${SY - 100}`} fill="none" stroke={C.glow} strokeWidth={4} pathLength={1} strokeDasharray={`${clamp(cyc / 0.85)} 1`} />
+    </g>); },
+  /* spend it and it's gone; build on it and it becomes the first brick */
+  spend: ({k, d}) => { const go = p(k, 0.4, d * 0.5, inOut); const br = Math.floor(p(k, d * 0.45, d * 0.95, lin) * 6); return (
+    <g>
+      <Cn x={CX - 200} y={lerp(SY - 260, SY - 20, go)} r={36} o={1 - go} lit={false} />
+      <ellipse cx={CX - 200} cy={SY} rx={70} ry={16} fill="#05070B" stroke={C.grey} strokeWidth={3} />
+      <line x1={CX} y1={SY - 330} x2={CX} y2={SY + 40} stroke={C.dim} strokeWidth={2} strokeDasharray="6 8" />
+      <Cn x={CX + 200} y={SY - 260} r={36} o={br > 0 ? 0.4 : 1} />
+      {range(br).map((i) => { const row = i < 3 ? 0 : i < 5 ? 1 : 2; const col = i < 3 ? i : i < 5 ? i - 3 : 0; return <rect key={i} x={CX + 110 + col * 64 + row * 32} y={SY - 34 - row * 44} width={60} height={40} rx={6} fill={C.b3} stroke="#fff" strokeWidth={3} />; })}
+    </g>); },
+  /* a skill: each new lock opens faster than the last */
+  skill: ({k, d}) => { const T = [0.15, 0.45, 0.72].map((v) => v * d); return (
+    <g>
+      {range(3).map((i) => { const t0 = T[i]; const dur = [1.4, 0.8, 0.35][i]; const ins = p(k, t0, t0 + dur, inOut); const wob = i === 0 && ins < 0.7 ? Math.sin(k * 14) * 10 * (1 - ins) : 0; return <g key={i}><Lock x={CX - 230 + i * 230} y={SY - 200} s={0.5} open={p(k, t0 + dur, t0 + dur + 0.3, back)} lit={ins} /><Key x={CX - 285 + i * 230 + 30 * ins + wob} y={SY - 185} teeth={PINS} s={0.42} lit={ins} o={0.3 + 0.7 * clamp(ins * 3)} /></g>; })}
+    </g>); },
+  /* the ending: back on the stairs, now climbing with a coin on every step */
+  create: ({k}) => { const u = p(k, 0.4, 5.5, inOut); const c = climb(0.55 + 0.45 * u); return (
+    <g>
+      <Stairs lit={c.top + 1} />
+      {range(ST_H.length).map((i) => { const t = stepTop(i); return i <= c.top + 0.5 ? <Cn key={i} x={t.x + STW / 2} y={t.y - 70} r={16} /> : null; })}
+      <Orb x={c.x} y={c.y} r={26} />
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};
+
