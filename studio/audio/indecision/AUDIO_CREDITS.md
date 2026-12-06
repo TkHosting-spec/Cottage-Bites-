@@ -2,7 +2,7 @@
 
 All audio is original. There are no samples, loops, stock music or third-party recordings.
 
-- **Mix (client: no background sound, always):** voice only. There is no music, no sound effects and no ambience; the crown card is silent. `tools/soundtrack_indecision.py` normalises the narrator to −14 LUFS / −1.2 dBTP with a short end fade.
-- **Voice:** the series narrator (Algenib, en-GB, same style prompt) via the Manus "Claude voices" chat, with a motivational delivery (client request).
-  - House pace with `tools/indecision_pace.py`: pauses inside lines tightened, a uniform pitch-preserving 1.15× tempo and short joins, timed to the client's target length.
+- **Score (client, 6 Dec 2026: background sound back):** the house score generated in code by `tools/soundtrack_indecision.py` (template `soundtrack_first1k.py`): felt-piano arpeggios over a supersaw pad and sub bass with a soft tick pulse, one steady section, soft whooshes and tactile reveals, crown bell on the end card. Voice at −16 LUFS, score 8 dB under, master −14 LUFS / −1.2 dBTP.
+- **Voice:** the series narrator (Algenib, en-GB, same style prompt) via the Manus "Claude voices" chat, with an inspirational motivational-speaker delivery (client request). The opening hook was re-recorded in the same session and spliced in as line 1.
+  - House pace with `tools/indecision_pace.py`: builder default pauses, uniform pitch-preserving 1.15× tempo, natural length.
   - The last line splits at its first sentence pause and holds briefly before the crown card.

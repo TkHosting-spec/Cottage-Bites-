@@ -457,12 +457,12 @@ export const Ideas: React.FC<{audio?: string}> = ({audio}) => {
   // headline: words rise in one after another (kinetic), RGB-split on interruptions
   const hout = clamp((t - (L.e - 0.1)) / 0.12);
   const parts = L.head.split('|');
-  const fs = Math.min(92, 960 / (Math.max(...parts.map((x) => x.length)) * 0.66));
+  const fs = Math.min(68, 900 / (Math.max(...parts.map((x) => x.length)) * 0.66));
   let wi = 0;
   const headline = (fill2: string | null, dx: number, op: number) => (
     <g opacity={op * (1 - hout)} transform={`translate(${dx} 0)`}>
       {parts.map((ln, j) => (
-        <text key={j} x={CX} y={430 + j * fs * 1.12} fontFamily={SANS} fontSize={fs} fontWeight={800} fill={fill2 ?? (j >= 1 ? C.glow : C.white)} textAnchor="middle" letterSpacing={1} filter={fill2 ? undefined : 'url(#g2S)'}>
+        <text key={j} x={CX} y={500 + j * fs * 1.12} fontFamily={SANS} fontSize={fs} fontWeight={800} fill={fill2 ?? (j >= 1 ? C.glow : C.white)} textAnchor="middle" letterSpacing={1} filter={fill2 ? undefined : 'url(#g2S)'}>
           {(() => { let prev = 0; return ln.split(' ').map((w, q) => { const a = antic(t, L.s - 0.08 + (wi++) * 0.05, 0.36, 0.06); const off = (1 - clamp(a)) * 36; const dy = off - prev; prev = off; return <tspan key={q} dy={dy} opacity={clamp(a * 2.2)}>{w + (q < ln.split(' ').length - 1 ? ' ' : '')}</tspan>; }); })()}
         </text>
       ))}
@@ -551,11 +551,13 @@ export const Ideas: React.FC<{audio?: string}> = ({audio}) => {
         {frag > 0.05 && headline(C.b3, -frag * 16, 0.7)}
         {frag > 0.05 && headline(C.cyan, frag * 16, 0.55)}
         <g transform={`translate(${frag > 0.05 ? Math.sin(seed * 7.3) * frag * 10 : 0} 0)`}>{headline(null, 0, 1)}</g>
-        {/* status pill: the FOCUS meter */}
-        <g transform={`translate(${CX} ${430 + parts.length * fs * 1.12 + 40})`}>
-          <rect x={-290} y={-30} width={580} height={60} rx={30} fill={pillHi ? C.b3 : C.card} />
-          {!pillHi && <rect x={-276} y={20} width={552 * clamp(doneN)} height={5} rx={2.5} fill={C.grey} />}
-          <text x={0} y={10} fontFamily={SANS} fontSize={26} fontWeight={800} fill={pillHi ? '#fff' : C.bg} textAnchor="middle" letterSpacing={4}>{`IDEAS ${prepN} · FINISHED ${doneN}`}</text>
+        {/* Wealth Is Quieter HUD: two live counters (left grey, right blue) */}
+        <g opacity={1 - brand}>
+          <text x={300} y={250} fontFamily={SANS} fontSize={22} fontWeight={700} fill={C.line} textAnchor="middle" letterSpacing={6}>IDEAS</text>
+          <text x={300} y={335} fontFamily={SANS} fontSize={76} fontWeight={800} fill={C.white} textAnchor="middle" filter="url(#g2S)">{`${prepN}`}</text>
+          <text x={780} y={250} fontFamily={SANS} fontSize={22} fontWeight={700} fill={C.glow} textAnchor="middle" letterSpacing={6}>FINISHED</text>
+          <text x={780} y={335} fontFamily={SANS} fontSize={76} fontWeight={800} fill={pillHi ? C.glow : C.white} textAnchor="middle" filter="url(#g2S)">{`${doneN}`}</text>
+          <line x1={540} y1={215} x2={540} y2={345} stroke={C.dim} strokeWidth={2} />
         </g>
 
         {/* stage: displaced + sliced into offset strips while an interruption hits */}

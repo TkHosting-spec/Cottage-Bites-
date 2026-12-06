@@ -1,11 +1,11 @@
 {
-"duration": 58.998,
-"brand": 55.898,
+"duration": 61.612,
+"brand": 58.512,
 "lines": [
 {
 "s": 0,
-"e": 6.538,
-"head": "TEN BRILLIANT IDEAS.|NO MONEY.",
+"e": 5.692,
+"head": "YOUR BEST IDEA IS WORTH|EXACTLY NOTHING.",
 "pill": "IDEAS 10 \u00b7 FINISHED 0",
 "demos": [
 "bulbs",
@@ -13,8 +13,8 @@
 ]
 },
 {
-"s": 6.538,
-"e": 12.213,
+"s": 5.692,
+"e": 11.167,
 "head": "PLANS. TUTORIALS.|SIX PROJECTS STARTED.",
 "pill": "IDEAS 10 \u00b7 FINISHED 0",
 "demos": [
@@ -24,8 +24,8 @@
 ]
 },
 {
-"s": 12.213,
-"e": 15.742,
+"s": 11.167,
+"e": 15.197,
 "head": "NONE FINISHED.|NONE IN FRONT OF A CUSTOMER.",
 "pill": "IDEAS 10 \u00b7 FINISHED 0",
 "demos": [
@@ -34,8 +34,8 @@
 ]
 },
 {
-"s": 15.742,
-"e": 21.049,
+"s": 15.197,
+"e": 20.511,
 "head": "IDEAS ARE EASY.|BUILDING IS HARD.",
 "pill": "IDEAS 11 \u00b7 FINISHED 0",
 "demos": [
@@ -44,8 +44,8 @@
 ]
 },
 {
-"s": 21.049,
-"e": 25.668,
+"s": 20.511,
+"e": 25.249,
 "head": "A NEW IDEA.|THE OLD ONE DROPPED. AGAIN.",
 "pill": "IDEAS 12 \u00b7 FINISHED 0",
 "demos": [
@@ -54,8 +54,8 @@
 ]
 },
 {
-"s": 25.668,
-"e": 31.561,
+"s": 25.249,
+"e": 31.419,
 "head": "ONE IDEA. ONE PROBLEM.|ONE SIMPLE FIX.",
 "pill": "IDEAS 12 \u00b7 FINISHED 0",
 "demos": [
@@ -64,8 +64,8 @@
 ]
 },
 {
-"s": 31.561,
-"e": 35.551,
+"s": 31.419,
+"e": 35.909,
 "head": "IN FRONT OF REAL PEOPLE.|LEARN FROM THEM.",
 "pill": "IDEAS 12 \u00b7 FINISHED 1",
 "demos": [
@@ -74,8 +74,8 @@
 ]
 },
 {
-"s": 35.551,
-"e": 40.096,
+"s": 35.909,
+"e": 40.957,
 "head": "NOT EVERY IDEA PAYS.|AN UNFINISHED ONE NEVER CAN.",
 "pill": "IDEAS 12 \u00b7 FINISHED 1",
 "demos": [
@@ -83,8 +83,8 @@
 ]
 },
 {
-"s": 40.096,
-"e": 44.206,
+"s": 40.957,
+"e": 45.314,
 "head": "THE MARKET CAN'T SEE|WHAT'S IN YOUR HEAD.",
 "pill": "IDEAS 12 \u00b7 FINISHED 1",
 "demos": [
@@ -92,8 +92,8 @@
 ]
 },
 {
-"s": 44.206,
-"e": 49.257,
+"s": 45.314,
+"e": 50.724,
 "head": "NOT A NEW IDEA.|FINISH THE ONE YOU STARTED.",
 "pill": "IDEAS 12 \u00b7 FINISHED 1",
 "demos": [
@@ -101,8 +101,8 @@
 ]
 },
 {
-"s": 49.257,
-"e": 55.898,
+"s": 50.724,
+"e": 58.512,
 "head": "IDEAS ARE|POSSIBILITIES.",
 "pill": "IDEAS 12 \u00b7 FINISHED 1",
 "demos": [
@@ -113,119 +113,119 @@
 "demos": [
 {
 "s": 0.0,
-"d": 3.269,
+"d": 2.846,
 "id": "bulbs",
 "fx": "pop"
 },
 {
-"s": 3.269,
-"d": 3.269,
+"s": 2.846,
+"d": 2.846,
 "id": "zero",
 "fx": "glitch"
 },
 {
-"s": 6.538,
-"d": 1.892,
+"s": 5.692,
+"d": 1.825,
 "id": "notebook",
 "fx": "pop"
 },
 {
-"s": 8.43,
-"d": 1.892,
+"s": 7.517,
+"d": 1.825,
 "id": "saved",
 "fx": "wipe"
 },
 {
-"s": 10.321,
-"d": 1.892,
+"s": 9.342,
+"d": 1.825,
 "id": "six",
 "fx": "pop"
 },
 {
-"s": 12.213,
-"d": 1.764,
+"s": 11.167,
+"d": 2.015,
 "id": "unfinished",
 "fx": "flip"
 },
 {
-"s": 13.978,
-"d": 1.764,
+"s": 13.182,
+"d": 2.015,
 "id": "shop",
 "fx": "pop"
 },
 {
-"s": 15.742,
-"d": 2.653,
+"s": 15.197,
+"d": 2.657,
 "id": "pop",
 "fx": "blur"
 },
 {
-"s": 18.395,
-"d": 2.653,
+"s": 17.854,
+"d": 2.657,
 "id": "hill",
 "fx": "pop"
 },
 {
-"s": 21.049,
-"d": 2.309,
+"s": 20.511,
+"d": 2.369,
 "id": "drop",
 "fx": "glitch"
 },
 {
-"s": 23.358,
-"d": 2.309,
+"s": 22.88,
+"d": 2.369,
 "id": "pile",
 "fx": "pop"
 },
 {
-"s": 25.668,
-"d": 2.947,
+"s": 25.249,
+"d": 3.085,
 "id": "one",
 "fx": "wipe"
 },
 {
-"s": 28.614,
-"d": 2.947,
+"s": 28.334,
+"d": 3.085,
 "id": "problem",
 "fx": "pop"
 },
 {
-"s": 31.561,
-"d": 1.995,
+"s": 31.419,
+"d": 2.245,
 "id": "stage",
 "fx": "flip"
 },
 {
-"s": 33.556,
-"d": 1.995,
+"s": 33.664,
+"d": 2.245,
 "id": "learn",
 "fx": "pop"
 },
 {
-"s": 35.551,
-"d": 4.545,
+"s": 35.909,
+"d": 5.048,
 "id": "chance",
 "fx": "blur"
 },
 {
-"s": 40.096,
-"d": 4.11,
+"s": 40.957,
+"d": 4.357,
 "id": "bubble",
 "fx": "pop"
 },
 {
-"s": 44.206,
-"d": 5.051,
+"s": 45.314,
+"d": 5.41,
 "id": "finish",
 "fx": "glitch"
 },
 {
-"s": 49.257,
-"d": 6.641,
+"s": 50.724,
+"d": 7.788,
 "id": "final",
 "fx": "pop"
 }
 ],
 "intr": [],
-"split": 51.767
+"split": 53.547
 }

@@ -1,11 +1,11 @@
 {
-"duration": 54.986,
-"brand": 51.886,
+"duration": 56.307,
+"brand": 53.207,
 "lines": [
 {
 "s": 0,
-"e": 5.548,
-"head": "STILL DECIDING?|SOMEONE'S ALREADY DOING.",
+"e": 3.608,
+"head": "EVERY WEEK YOU DECIDE,|SOMEONE ELSE GETS PAID.",
 "pill": "DAYS DECIDING 21 \u00b7 LESSONS 0",
 "demos": [
 "paths",
@@ -13,8 +13,8 @@
 ]
 },
 {
-"s": 5.548,
-"e": 10.355,
+"s": 3.608,
+"e": 8.982,
 "head": "THREE WEEKS. FIVE TOOLS.|NOTHING LAUNCHED.",
 "pill": "DAYS DECIDING 21 \u00b7 LESSONS 0",
 "demos": [
@@ -23,8 +23,18 @@
 ]
 },
 {
-"s": 10.355,
-"e": 15.006,
+"s": 8.982,
+"e": 12.567,
+"head": "YOU CALL IT PREPARING.|NOTHING IS BEING BUILT.",
+"pill": "DAYS DECIDING 26 \u00b7 LESSONS 0",
+"demos": [
+"notes",
+"empty"
+]
+},
+{
+"s": 12.567,
+"e": 17.339,
 "head": "A BETTER IDEA?|START OVER. AGAIN.",
 "pill": "DAYS DECIDING 30 \u00b7 LESSONS 0",
 "demos": [
@@ -33,8 +43,8 @@
 ]
 },
 {
-"s": 15.006,
-"e": 21.174,
+"s": 17.339,
+"e": 23.415,
 "head": "LESS INFORMATION.|LAUNCHED ANYWAY.",
 "pill": "DAYS DECIDING 30 \u00b7 LESSONS 1",
 "demos": [
@@ -43,8 +53,8 @@
 ]
 },
 {
-"s": 21.174,
-"e": 25.556,
+"s": 23.415,
+"e": 27.934,
 "head": "NOT SMARTER.|JUST WILLING TO DECIDE.",
 "pill": "DAYS DECIDING 30 \u00b7 LESSONS 2",
 "demos": [
@@ -52,8 +62,8 @@
 ]
 },
 {
-"s": 25.556,
-"e": 31.591,
+"s": 27.934,
+"e": 33.407,
 "head": "A REACTION. A MISTAKE.|A BETTER NEXT STEP.",
 "pill": "DAYS DECIDING 30 \u00b7 LESSONS 5",
 "demos": [
@@ -63,8 +73,8 @@
 ]
 },
 {
-"s": 31.591,
-"e": 35.055,
+"s": 33.407,
+"e": 37.185,
 "head": "THINKING CAN'T.|DOING CAN.",
 "pill": "DAYS DECIDING 30 \u00b7 LESSONS 7",
 "demos": [
@@ -73,8 +83,8 @@
 ]
 },
 {
-"s": 35.055,
-"e": 39.968,
+"s": 37.185,
+"e": 42.186,
 "head": "NOT RECKLESS.|CHOOSE, ACT, ADJUST.",
 "pill": "DAYS DECIDING 30 \u00b7 LESSONS 9",
 "demos": [
@@ -83,8 +93,8 @@
 ]
 },
 {
-"s": 39.968,
-"e": 45.111,
+"s": 42.186,
+"e": 47.204,
 "head": "NOT PERFECT DECISIONS.|LEARN FAST.",
 "pill": "DAYS DECIDING 30 \u00b7 LESSONS 14",
 "demos": [
@@ -92,8 +102,8 @@
 ]
 },
 {
-"s": 45.111,
-"e": 51.886,
+"s": 47.204,
+"e": 53.207,
 "head": "MAKE|THE CALL.",
 "pill": "DAYS DECIDING 30 \u00b7 LESSONS 20",
 "demos": [
@@ -104,113 +114,125 @@
 "demos": [
 {
 "s": 0.0,
-"d": 2.774,
+"d": 1.804,
 "id": "paths",
 "fx": "pop"
 },
 {
-"s": 2.774,
-"d": 2.774,
+"s": 1.804,
+"d": 1.804,
 "id": "circle",
 "fx": "glitch"
 },
 {
-"s": 5.548,
-"d": 2.404,
+"s": 3.608,
+"d": 2.687,
 "id": "calendar",
 "fx": "pop"
 },
 {
-"s": 7.952,
-"d": 2.404,
+"s": 6.295,
+"d": 2.687,
 "id": "tools",
 "fx": "wipe"
 },
 {
-"s": 10.355,
-"d": 2.325,
+"s": 8.982,
+"d": 1.792,
+"id": "notes",
+"fx": "pop"
+},
+{
+"s": 10.774,
+"d": 1.792,
+"id": "empty",
+"fx": "flip"
+},
+{
+"s": 12.567,
+"d": 2.386,
 "id": "bulb",
 "fx": "pop"
 },
 {
-"s": 12.681,
-"d": 2.325,
+"s": 14.953,
+"d": 2.386,
 "id": "reset",
-"fx": "flip"
+"fx": "blur"
 },
 {
-"s": 15.006,
-"d": 3.084,
+"s": 17.339,
+"d": 3.038,
 "id": "pick",
 "fx": "pop"
 },
 {
-"s": 18.09,
-"d": 3.084,
+"s": 20.377,
+"d": 3.038,
 "id": "launch",
-"fx": "blur"
+"fx": "glitch"
 },
 {
-"s": 21.174,
-"d": 4.382,
+"s": 23.415,
+"d": 4.519,
 "id": "fork",
 "fx": "pop"
 },
 {
-"s": 25.556,
-"d": 2.012,
+"s": 27.934,
+"d": 1.824,
 "id": "reaction",
-"fx": "glitch"
+"fx": "wipe"
 },
 {
-"s": 27.568,
-"d": 2.012,
+"s": 29.758,
+"d": 1.824,
 "id": "mistake",
 "fx": "pop"
 },
 {
-"s": 29.579,
-"d": 2.012,
+"s": 31.583,
+"d": 1.824,
 "id": "step",
-"fx": "wipe"
+"fx": "flip"
 },
 {
-"s": 31.591,
-"d": 1.732,
+"s": 33.407,
+"d": 1.889,
 "id": "think",
 "fx": "pop"
 },
 {
-"s": 33.323,
-"d": 1.732,
+"s": 35.296,
+"d": 1.889,
 "id": "doing",
-"fx": "flip"
+"fx": "blur"
 },
 {
-"s": 35.055,
-"d": 2.457,
+"s": 37.185,
+"d": 2.5,
 "id": "reckless",
 "fx": "pop"
 },
 {
-"s": 37.511,
-"d": 2.457,
+"s": 39.686,
+"d": 2.5,
 "id": "steer",
-"fx": "blur"
+"fx": "glitch"
 },
 {
-"s": 39.968,
-"d": 5.143,
+"s": 42.186,
+"d": 5.018,
 "id": "loopfast",
 "fx": "pop"
 },
 {
-"s": 45.111,
-"d": 6.775,
+"s": 47.204,
+"d": 6.003,
 "id": "final",
-"fx": "glitch"
+"fx": "wipe"
 }
 ],
 "intr": [],
-"split": 47.067
+"split": 48.709
 }

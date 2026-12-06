@@ -7,7 +7,7 @@ subprocess.run([sys.executable, __file__.replace('busymoney_timeline', 'board_ti
 tl = json.load(open(args[1]))
 tl['intr'] = []
 tl['split'] = json.load(open(args[2].replace('.json', '-split.json')))['split']
-HOLD = 0.45  # 60 s cut (client)
+HOLD = 0.8
 tl['lines'][-1]['e'] = round(tl['lines'][-1]['e'] + HOLD, 3); tl['demos'][-1]['d'] = round(tl['demos'][-1]['d'] + HOLD, 3)
 tl['brand'] = round(tl['brand'] + HOLD, 3); tl['duration'] = round(tl['duration'] + HOLD, 3)
 json.dump(tl, open(args[1], 'w'), indent=0)

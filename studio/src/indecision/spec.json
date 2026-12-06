@@ -1,7 +1,7 @@
 [
  [
-  "STILL DECIDING?|SOMEONE'S ALREADY DOING.",
-  "DAYS DECIDING 21 · LESSONS 0",
+  "EVERY WEEK YOU DECIDE,|SOMEONE ELSE GETS PAID.",
+  "DAYS DECIDING 21 \u00b7 LESSONS 0",
   [
    "paths",
    "circle"
@@ -9,15 +9,23 @@
  ],
  [
   "THREE WEEKS. FIVE TOOLS.|NOTHING LAUNCHED.",
-  "DAYS DECIDING 21 · LESSONS 0",
+  "DAYS DECIDING 21 \u00b7 LESSONS 0",
   [
    "calendar",
    "tools"
   ]
  ],
  [
+  "YOU CALL IT PREPARING.|NOTHING IS BEING BUILT.",
+  "DAYS DECIDING 26 \u00b7 LESSONS 0",
+  [
+   "notes",
+   "empty"
+  ]
+ ],
+ [
   "A BETTER IDEA?|START OVER. AGAIN.",
-  "DAYS DECIDING 30 · LESSONS 0",
+  "DAYS DECIDING 30 \u00b7 LESSONS 0",
   [
    "bulb",
    "reset"
@@ -25,7 +33,7 @@
  ],
  [
   "LESS INFORMATION.|LAUNCHED ANYWAY.",
-  "DAYS DECIDING 30 · LESSONS 1",
+  "DAYS DECIDING 30 \u00b7 LESSONS 1",
   [
    "pick",
    "launch"
@@ -33,14 +41,14 @@
  ],
  [
   "NOT SMARTER.|JUST WILLING TO DECIDE.",
-  "DAYS DECIDING 30 · LESSONS 2",
+  "DAYS DECIDING 30 \u00b7 LESSONS 2",
   [
    "fork"
   ]
  ],
  [
   "A REACTION. A MISTAKE.|A BETTER NEXT STEP.",
-  "DAYS DECIDING 30 · LESSONS 5",
+  "DAYS DECIDING 30 \u00b7 LESSONS 5",
   [
    "reaction",
    "mistake",
@@ -49,7 +57,7 @@
  ],
  [
   "THINKING CAN'T.|DOING CAN.",
-  "DAYS DECIDING 30 · LESSONS 7",
+  "DAYS DECIDING 30 \u00b7 LESSONS 7",
   [
    "think",
    "doing"
@@ -57,7 +65,7 @@
  ],
  [
   "NOT RECKLESS.|CHOOSE, ACT, ADJUST.",
-  "DAYS DECIDING 30 · LESSONS 9",
+  "DAYS DECIDING 30 \u00b7 LESSONS 9",
   [
    "reckless",
    "steer"
@@ -65,14 +73,14 @@
  ],
  [
   "NOT PERFECT DECISIONS.|LEARN FAST.",
-  "DAYS DECIDING 30 · LESSONS 14",
+  "DAYS DECIDING 30 \u00b7 LESSONS 14",
   [
    "loopfast"
   ]
  ],
  [
   "MAKE|THE CALL.",
-  "DAYS DECIDING 30 · LESSONS 20",
+  "DAYS DECIDING 30 \u00b7 LESSONS 20",
   [
    "final"
   ]

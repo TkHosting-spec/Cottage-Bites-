@@ -10,7 +10,7 @@ L = json.load(open(lines_p))
 CH = {1: 0.5, 3: 0.4, 5: 0.5, 7: 0.4, 9: 0.4, 10: 0.6}  # breathing pauses (line index: gap before it)
 BREATH = set()
 SR = 48000
-PACE = 'silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.35:stop_threshold=-42dB:stop_silence=0.14'
+PACE = 'silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.35:stop_threshold=-42dB:stop_silence=0.24'
 tmp = tempfile.mkdtemp()
 def run(*a): subprocess.run(a, check=True, capture_output=True)
 def dur(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
@@ -23,7 +23,7 @@ parts, times, t = [], [], 0.25
 p0 = os.path.join(tmp, 'lead.wav'); sil(0.25, p0); parts.append(p0)
 for i, (s, e) in enumerate(L):
     if i > 0:
-        g = CH.get(i, 0.18)
+        g = CH.get(i, 0.24)
         gp = os.path.join(tmp, f'g{i}.wav'); sil(g, gp); parts.append(gp); t += g
     if i == len(L) - 1:  # house ending rule: split at the sentence pause, second part at natural pace
         # find the sentence pause inside the last paragraph
