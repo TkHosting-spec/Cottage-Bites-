@@ -45,6 +45,7 @@ import {LockIn, LOCKIN_SECONDS} from './lockin/LockIn';
 import {Damn, DAMN_SECONDS} from './damn/Damn';
 import {Nobody, NOBODY_SECONDS} from './nobody/Nobody';
 import {First1k, FIRST1K_SECONDS} from './first1k/First1k';
+import {ComfortCost, COMFORTCOST_SECONDS} from './comfortcost/ComfortCost';
 import {Ideas, IDEAS_SECONDS} from './ideas/Ideas';
 import {Indecision, INDECISION_SECONDS} from './indecision/Indecision';
 import {BusyMoney, BUSYMONEY_SECONDS} from './busymoney/BusyMoney';
@@ -170,6 +171,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Damn" component={Damn} durationInFrames={Math.round(DAMN_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Nobody" component={Nobody} durationInFrames={Math.round(NOBODY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="First1k" component={First1k} durationInFrames={Math.round(FIRST1K_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="ComfortCost" component={ComfortCost} durationInFrames={Math.round(COMFORTCOST_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ideas" component={Ideas} durationInFrames={Math.round(IDEAS_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Indecision" component={Indecision} durationInFrames={Math.round(INDECISION_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="BusyMoney" component={BusyMoney} durationInFrames={Math.round(BUSYMONEY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />

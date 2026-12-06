@@ -1,0 +1,122 @@
+/* ===================================================================== comfort-cost helpers */
+/* one metaphor per shot: a jar of coins that quietly leaks one coin per easy choice; a launch that keeps resetting;
+   a start date sliding to next week; doors closing; a dot that takes the lower branch at every fork; one grey tile
+   in a repeating row turning into a step. No concept words on screen. Safe stage: x within CX±300. */
+/* the jar: n coins left inside (out of 15), a leak at the bottom dripping when `leak` */
+const Jar: React.FC<{x: number; y: number; n: number; s?: number; k?: number; leak?: boolean; o?: number}> = ({x, y, n, s = 1, k = 0, leak, o = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <path d="M-120,-170 V140 a30,30 0 0 0 30,30 H90 a30,30 0 0 0 30,-30 V-170" fill="none" stroke="#fff" strokeWidth={5} />
+    <rect x={-140} y={-200} width={280} height={30} rx={10} fill={C.navy} stroke="#fff" strokeWidth={4} />
+    {range(Math.max(0, Math.min(15, Math.round(n)))).map((i) => <Coin key={i} x={-60 + (i % 3) * 60 + (Math.floor(i / 3) % 2 ? 14 : 0)} y={140 - Math.floor(i / 3) * 50} r={22} />)}
+    {leak && <g>{range(3).map((j) => { const ph = (k * 0.9 + j / 3) % 1; return <Coin key={j} x={0} y={175 + ph * 200} r={16} o={1 - ph} c={C.grey} />; })}</g>}
+  </g>
+);
+const Door: React.FC<{x: number; y: number; open: number; s?: number; o?: number}> = ({x, y, open, s = 1, o = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <rect x={-70} y={-130} width={140} height={260} rx={8} fill={open > 0.05 ? C.b3 : C.bg} stroke="#fff" strokeWidth={4} />
+    {open > 0.05 && <rect x={-70} y={-130} width={140} height={260} rx={8} fill="url(#eiHalo)" opacity={open} />}
+    <path d={`M-70,-130 L${-70 + 140 * (1 - open)},${-130 + 20 * open} L${-70 + 140 * (1 - open)},${130 - 20 * open} L-70,130 Z`} fill={C.navy} stroke="#fff" strokeWidth={4} strokeLinejoin="round" />
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* every easy choice: a soft button gets pressed, and a coin slips out of the jar */
+  tap: ({k, d}) => { const n = Math.floor(p(k, 0.2, d * 0.95, lin) * 4); const press = Math.max(0, Math.sin(((k * 4) / d) * Math.PI * 2)); return (
+    <g>
+      <Jar x={CX + 120} y={SY - 30} n={15 - n} s={0.95} k={k} leak />
+      <g transform={`translate(${CX - 200} ${SY + 60})`}><ellipse cx={0} cy={30} rx={90} ry={26} fill={C.dim} /><ellipse cx={0} cy={10 + press * 14} rx={80} ry={24} fill={C.b3} stroke="#fff" strokeWidth={3} /></g>
+    </g>); },
+  /* the cost builds even when nothing seems wrong: an invisible ledger fills, line by line */
+  meter: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.95, lin) * 12); return (
+    <g>
+      <rect x={CX - 240} y={SY - 280} width={480} height={460} rx={20} fill={C.navy} stroke={C.line} strokeWidth={3} />
+      {range(n).map((i) => <g key={i}><rect x={CX - 200} y={SY - 250 + i * 34} width={220} height={10} rx={5} fill={C.line} opacity={0.6} /><rect x={CX + 120} y={SY - 252 + i * 34} width={70} height={14} rx={7} fill={C.grey} /></g>)}
+      <rect x={CX - 200} y={SY + 150} width={400} height={4} fill={C.glow} opacity={0.6} />
+    </g>); },
+  /* not one big mistake: a slow drip, drop after drop, filling a basin */
+  drip: ({k, d}) => { const lvl = p(k, 0, d, lin); return (
+    <g>
+      <path d={`M${CX - 30},${SY - 300} h60 v40 h-60 Z`} fill={C.navy} stroke="#fff" strokeWidth={4} />
+      {range(3).map((j) => { const ph = (k * 1.4 + j / 3) % 1; return <ellipse key={j} cx={CX} cy={SY - 250 + ph * 380} rx={9} ry={13} fill={C.glow} opacity={ph < 0.95 ? 0.9 : 0} />; })}
+      <path d={`M${CX - 220},${SY + 40} V${SY + 190} H${CX + 220} V${SY + 40}`} fill="none" stroke="#fff" strokeWidth={5} />
+      <rect x={CX - 215} y={SY + 185 - 140 * lvl} width={430} height={140 * lvl} fill={C.b3} opacity={0.5} />
+    </g>); },
+  /* small choices, repeated: identical little marks, one after another, a long row building */
+  marks: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.95, lin) * 40); return (
+    <g>{range(n).map((i) => <rect key={i} x={CX - 280 + (i % 10) * 60} y={SY - 200 + Math.floor(i / 10) * 90} width={14} height={60} rx={7} fill={i % 10 === 9 ? C.glow : C.line} opacity={0.85} />)}</g>); },
+  /* the product you don't launch: a countdown that resets, the box never lifts */
+  launchpad: ({k}) => { const ph = (k * 0.5) % 1; const cnt = 3 - Math.floor(ph * 4); return (
+    <g>
+      <rect x={CX - 200} y={SY + 140} width={400} height={30} rx={8} fill={C.navy} stroke="#fff" strokeWidth={4} />
+      <rect x={CX - 90} y={SY - 40} width={180} height={180} rx={18} fill={C.b3} stroke="#fff" strokeWidth={4} />
+      <g transform={`translate(${CX + 220} ${SY - 200})`}><circle r={60} fill="none" stroke="#fff" strokeWidth={4} /><text y={22} fontFamily={SANS} fontSize={64} fontWeight={800} fill={cnt > 0 ? '#fff' : C.grey} textAnchor="middle">{cnt > 0 ? cnt : '–'}</text></g>
+      {ph > 0.75 && <path d={`M${CX + 160},${SY - 120} a70,70 0 1 1 30,40`} fill="none" stroke={C.grey} strokeWidth={4} />}
+    </g>); },
+  /* the money you spend on a bad day: a bag drops in, three coins leave the jar */
+  cart: ({k, d}) => { const e = p(k, 0.1, d * 0.5, back); const n = Math.floor(p(k, d * 0.4, d * 0.9, lin) * 3); return (
+    <g>
+      <Jar x={CX - 140} y={SY - 20} n={11 - n} s={0.85} k={k} leak={n < 3} />
+      <g transform={`translate(${CX + 170} ${SY - 300 + e * 360})`}><path d="M-80,-60 h160 l-14,180 h-132 Z" fill={C.navy} stroke="#fff" strokeWidth={4} strokeLinejoin="round" /><path d="M-40,-60 v-24 a40,40 0 0 1 80,0 v24" fill="none" stroke="#fff" strokeWidth={4} /></g>
+    </g>); },
+  /* to feel better for an hour: the bag's glow drains with an hourglass */
+  hourglass: ({k, d}) => { const u = p(k, 0.1, d * 0.95, lin); return (
+    <g>
+      <g transform={`translate(${CX - 140} ${SY - 40})`}>
+        <path d="M-80,-160 h160 M-80,160 h160 M-70,-160 C-70,-40 70,-40 70,0 C70,40 -70,40 -70,160 M70,-160 C70,-40 -70,-40 -70,0 C-70,40 70,40 70,160" fill="none" stroke="#fff" strokeWidth={4} />
+        <path d={`M${-60 * (1 - u)},${-150 + 120 * u} L${60 * (1 - u)},${-150 + 120 * u} L0,-10 Z`} fill={C.b3} />
+        <path d={`M-60,150 L60,150 L${60 * (1 - u * 0.6)},${150 - 110 * u} L${-60 * (1 - u * 0.6)},${150 - 110 * u} Z`} fill={C.b3} />
+      </g>
+      <g transform={`translate(${CX + 170} ${SY - 20})`} opacity={1 - u * 0.6}>{(1 - u) > 0.1 && <circle r={170} fill="url(#eiHalo)" opacity={1 - u} />}<path d="M-80,-60 h160 l-14,180 h-132 Z" fill={u > 0.6 ? C.navy : C.b3} stroke="#fff" strokeWidth={4} strokeLinejoin="round" /><path d="M-40,-60 v-24 a40,40 0 0 1 80,0 v24" fill="none" stroke="#fff" strokeWidth={4} /></g>
+    </g>); },
+  /* the project you drop when the excitement wears off: sparkles fade, the bar stalls and dims */
+  fizz: ({k, d}) => { const g = p(k, 0.05, d * 0.45, ease) * 0.32; const fade = p(k, d * 0.45, d * 0.9, inOut); return (
+    <g>
+      {range(14).map((i) => { const ph = (k * 0.8 + hash(i * 2.1)) % 1; return <circle key={i} cx={CX - 300 + 600 * g + (hash(i * 5.7) - 0.5) * 160} cy={SY - 40 - ph * 200} r={4 + hash(i) * 5} fill={C.glow} opacity={(1 - fade) * Math.sin(ph * Math.PI)} />; })}
+      <rect x={CX - 300} y={SY - 30} width={600} height={60} rx={30} fill={C.bg} stroke={C.line} strokeWidth={3} />
+      <rect x={CX - 294} y={SY - 24} width={588 * g} height={48} rx={24} fill={fade > 0.5 ? C.grey : C.b3} />
+    </g>); },
+  /* the skill you keep putting off: the start date slides on to next week, again and again */
+  slide: ({k}) => { const u = (k * 0.8) % 1; const wk = Math.floor(k * 0.8); return (
+    <g>
+      <line x1={CX - 320} y1={SY + 120} x2={CX + 320} y2={SY + 120} stroke={C.grey} strokeWidth={3} />
+      {range(4).map((i) => <line key={i} x1={CX - 300 + i * 200} y1={SY + 105} x2={CX - 300 + i * 200} y2={SY + 135} stroke={C.line} strokeWidth={3} />)}
+      <Page x={lerp(CX - 200, CX + 200, inOut(clamp(u * 1.5)))} y={SY - 40} top={`WEEK ${wk + 2}`} big="GO" w={170} h={200} glow />
+    </g>); },
+  /* each one feels free: a tag reads zero, then a receipt rolls out and keeps rolling */
+  free: ({k, d}) => { const r = p(k, d * 0.3, d * 0.95, lin); return (
+    <g>
+      <g transform={`translate(${CX - 150} ${SY - 150}) rotate(-12)`}><path d="M-80,-50 h120 l50,50 l-50,50 h-120 Z" fill={C.card} /><circle cx={30} cy={0} r={10} fill={C.bg} /><text x={-30} y={18} fontFamily={SANS} fontSize={52} fontWeight={800} fill={C.bg} textAnchor="middle">£0</text></g>
+      <g transform={`translate(${CX + 120} ${SY - 260})`}><rect x={-90} y={0} width={180} height={30 + r * 420} fill={C.card} />{range(Math.floor(r * 12)).map((i) => <g key={i}><rect x={-70} y={30 + i * 34} width={80} height={8} rx={4} fill={C.grey} /><rect x={30} y={30 + i * 34} width={40} height={8} rx={4} fill={C.bg} /></g>)}<rect x={-110} y={-14} width={220} height={20} rx={8} fill={C.navy} stroke="#fff" strokeWidth={3} /></g>
+    </g>); },
+  /* over time it costs opportunities, experience and income: three lit doors close, one by one */
+  doors: ({k, d}) => (
+    <g>{range(3).map((i) => { const c = p(k, 0.3 + i * d * 0.22, 0.8 + i * d * 0.22, inOut); return <Door key={i} x={CX - 210 + i * 210} y={SY - 30} open={1 - c} s={0.95} />; })}</g>),
+  /* self-sabotage is quiet: at every fork, the dot takes the easier, lower branch */
+  quiet: ({k, d}) => { const u = p(k, 0.05, d * 0.95, lin); const pts = [[CX - 300, SY - 220], [CX - 150, SY - 220], [CX - 150, SY - 100], [CX, SY - 100], [CX, SY + 20], [CX + 150, SY + 20], [CX + 150, SY + 140], [CX + 300, SY + 140]]; const [x, y] = along(pts, u); return (
+    <g>
+      {[[CX - 150, SY - 220], [CX, SY - 100], [CX + 150, SY + 20]].map(([fx, fy], i) => <path key={i} d={`M${fx},${fy} L${fx + 120},${fy - 90}`} stroke={C.dim} strokeWidth={6} strokeLinecap="round" strokeDasharray="10 10" />)}
+      <polyline points={pts.map((q) => q.join(',')).join(' ')} fill="none" stroke={C.line} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round" />
+      <Orb x={x} y={y} r={24} dim={0.4} />
+    </g>); },
+  /* break the pattern once: a row of identical grey tiles, one lifts and turns into a lit step */
+  break: ({k, d}) => { const e = p(k, d * 0.35, d * 0.75, back); return (
+    <g>{range(7).map((i) => { const up = i === 4; const x = CX - 270 + i * 90; return <rect key={i} x={x - 36} y={SY + 40 - (up ? e * 120 : 0)} width={72} height={72 + (up ? e * 120 : 0)} rx={12} fill={up && e > 0.5 ? C.b3 : C.navy} stroke={up && e > 0.5 ? '#fff' : C.grey} strokeWidth={3} />; })}</g>); },
+  /* take the step you keep postponing: the dot hops up onto it */
+  stepup: ({k, d}) => { const e = p(k, d * 0.2, d * 0.6, inOut); return (
+    <g>
+      <line x1={CX - 300} y1={SY + 150} x2={CX + 300} y2={SY + 150} stroke={C.grey} strokeWidth={3} />
+      <rect x={CX - 20} y={SY - 30} width={260} height={180} rx={16} fill={C.b3} stroke="#fff" strokeWidth={4} />
+      {e >= 1 && <circle cx={CX + 110} cy={SY - 80} r={180} fill="url(#eiHalo)" opacity={0.7} />}
+      <Orb x={lerp(CX - 200, CX + 110, e)} y={lerp(SY + 116, SY - 64, e) - Math.sin(e * Math.PI) * 120} r={32} />
+    </g>); },
+  /* the ending: the jar from the opening, nearly empty, and the long trail of every coin that slipped out */
+  final: ({k}) => { const e = p(k, 0.3, 3.5, inOut); const n = Math.floor(e * 26); return (
+    <g>
+      <Jar x={CX} y={SY - 120} n={2} s={0.7} />
+      {range(n).map((i) => { const x = CX - 280 + (i % 13) * 46, y = SY + 120 + Math.floor(i / 13) * 50; return <Coin key={i} x={x} y={y} r={16} c={C.grey} o={0.85} />; })}
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};

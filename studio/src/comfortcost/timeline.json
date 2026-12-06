@@ -1,0 +1,195 @@
+{
+"duration": 59.032,
+"brand": 55.932,
+"lines": [
+{
+"s": 0,
+"e": 9.278,
+"head": "THE EASY CHOICE|HAS A PRICE.",
+"pill": "EASY CHOICES 1 \u00b7 COINS LEFT 99",
+"demos": [
+"tap",
+"meter"
+]
+},
+{
+"s": 9.278,
+"e": 13.827,
+"head": "NOT ONE BIG MISTAKE.|SMALL CHOICES, REPEATED.",
+"pill": "EASY CHOICES 6 \u00b7 COINS LEFT 94",
+"demos": [
+"drip",
+"marks"
+]
+},
+{
+"s": 13.827,
+"e": 17.482,
+"head": "THE PRODUCT|YOU DON'T LAUNCH.",
+"pill": "EASY CHOICES 9 \u00b7 COINS LEFT 91",
+"demos": [
+"launchpad"
+]
+},
+{
+"s": 17.482,
+"e": 21.48,
+"head": "THE MONEY YOU SPEND|TO FEEL BETTER.",
+"pill": "EASY CHOICES 14 \u00b7 COINS LEFT 86",
+"demos": [
+"cart",
+"hourglass"
+]
+},
+{
+"s": 21.48,
+"e": 24.654,
+"head": "THE PROJECT|YOU DROP.",
+"pill": "EASY CHOICES 18 \u00b7 COINS LEFT 82",
+"demos": [
+"fizz"
+]
+},
+{
+"s": 24.654,
+"e": 29.329,
+"head": "THE SKILL YOU|KEEP PUTTING OFF.",
+"pill": "EASY CHOICES 23 \u00b7 COINS LEFT 77",
+"demos": [
+"slide"
+]
+},
+{
+"s": 29.329,
+"e": 35.938,
+"head": "FEELS FREE.|COSTS YOU OVER TIME.",
+"pill": "EASY CHOICES 30 \u00b7 COINS LEFT 70",
+"demos": [
+"free",
+"doors"
+]
+},
+{
+"s": 35.938,
+"e": 42.222,
+"head": "NOT DRAMATIC.|JUST THE EASY OPTION, AGAIN.",
+"pill": "EASY CHOICES 38 \u00b7 COINS LEFT 62",
+"demos": [
+"quiet"
+]
+},
+{
+"s": 42.222,
+"e": 46.842,
+"head": "BREAK THE PATTERN.|TAKE THE STEP.",
+"pill": "EASY CHOICES 38 \u00b7 COINS LEFT 62",
+"demos": [
+"break",
+"stepup"
+]
+},
+{
+"s": 46.842,
+"e": 55.932,
+"head": "NOT THE DECISIONS|YOU MAKE.",
+"pill": "EASY CHOICES 40 \u00b7 COINS LEFT 60",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 4.639,
+"id": "tap",
+"fx": "pop"
+},
+{
+"s": 4.639,
+"d": 4.639,
+"id": "meter",
+"fx": "glitch"
+},
+{
+"s": 9.278,
+"d": 2.274,
+"id": "drip",
+"fx": "pop"
+},
+{
+"s": 11.553,
+"d": 2.274,
+"id": "marks",
+"fx": "wipe"
+},
+{
+"s": 13.827,
+"d": 3.655,
+"id": "launchpad",
+"fx": "pop"
+},
+{
+"s": 17.482,
+"d": 1.999,
+"id": "cart",
+"fx": "flip"
+},
+{
+"s": 19.481,
+"d": 1.999,
+"id": "hourglass",
+"fx": "pop"
+},
+{
+"s": 21.48,
+"d": 3.174,
+"id": "fizz",
+"fx": "blur"
+},
+{
+"s": 24.654,
+"d": 4.675,
+"id": "slide",
+"fx": "pop"
+},
+{
+"s": 29.329,
+"d": 3.305,
+"id": "free",
+"fx": "glitch"
+},
+{
+"s": 32.633,
+"d": 3.305,
+"id": "doors",
+"fx": "pop"
+},
+{
+"s": 35.938,
+"d": 6.284,
+"id": "quiet",
+"fx": "wipe"
+},
+{
+"s": 42.222,
+"d": 2.31,
+"id": "break",
+"fx": "pop"
+},
+{
+"s": 44.532,
+"d": 2.31,
+"id": "stepup",
+"fx": "flip"
+},
+{
+"s": 46.842,
+"d": 9.09,
+"id": "final",
+"fx": "pop"
+}
+],
+"intr": [],
+"split": 50.606
+}
