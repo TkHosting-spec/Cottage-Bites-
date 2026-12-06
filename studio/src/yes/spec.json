@@ -1,0 +1,89 @@
+[
+ [
+  "SAY YES TO ONE THING,|SAY NO TO ANOTHER.",
+  "YES 1 · NO 1",
+  [
+   "fork",
+   "doors"
+  ]
+ ],
+ [
+  "WHAT YOU GET.|WHAT IT COSTS.",
+  "YES 1 · NO 1",
+  [
+   "iceberg",
+   "tag"
+  ]
+ ],
+ [
+  "A FOURTH HOODIE|AT MIDNIGHT.",
+  "YES 2 · NO 2",
+  [
+   "rail",
+   "fade"
+  ]
+ ],
+ [
+  "A TRIP. A BUFFER.|A FIRST INVESTMENT.",
+  "YES 2 · NO 5",
+  [
+   "split3",
+   "seed"
+  ]
+ ],
+ [
+  "\"ONE MORE EPISODE.\"|THE EVENING'S GONE.",
+  "YES 3 · NO 8",
+  [
+   "autoplay",
+   "evening"
+  ]
+ ],
+ [
+  "REPEAT IT.|IT BECOMES YOUR YEAR.",
+  "YES 30 · NO 90",
+  [
+   "onedrop",
+   "year"
+  ]
+ ],
+ [
+  "BUY THE HOODIE.|ENJOY YOUR LIFE.",
+  "YES 30 · NO 90",
+  [
+   "enjoy",
+   "jars"
+  ]
+ ],
+ [
+  "WHAT AM I|SAYING NO TO?",
+  "YES 30 · NO 90",
+  [
+   "flash",
+   "weigh"
+  ]
+ ],
+ [
+  "MONEY. TIME.|ATTENTION.",
+  "YES 30 · NO 90",
+  [
+   "three",
+   "pie"
+  ]
+ ],
+ [
+  "CHOOSE ON PURPOSE.|KEEP DOORS OPEN.",
+  "YES 30 · NO 90",
+  [
+   "corridor",
+   "branches"
+  ]
+ ],
+ [
+  "EVERY YES|HAS A PRICE.",
+  "YES 30 · NO 90",
+  [
+   "fork2"
+  ]
+ ]
+]

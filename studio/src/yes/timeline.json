@@ -1,0 +1,245 @@
+{
+"duration": 64.736,
+"brand": 61.636,
+"lines": [
+{
+"s": 0,
+"e": 6.922,
+"head": "SAY YES TO ONE THING,|SAY NO TO ANOTHER.",
+"pill": "YES 1 \u00b7 NO 1",
+"demos": [
+"fork",
+"doors"
+]
+},
+{
+"s": 6.922,
+"e": 11.598,
+"head": "WHAT YOU GET.|WHAT IT COSTS.",
+"pill": "YES 1 \u00b7 NO 1",
+"demos": [
+"iceberg",
+"tag"
+]
+},
+{
+"s": 11.598,
+"e": 17.721,
+"head": "A FOURTH HOODIE|AT MIDNIGHT.",
+"pill": "YES 2 \u00b7 NO 2",
+"demos": [
+"rail",
+"fade"
+]
+},
+{
+"s": 17.721,
+"e": 22.149,
+"head": "A TRIP. A BUFFER.|A FIRST INVESTMENT.",
+"pill": "YES 2 \u00b7 NO 5",
+"demos": [
+"split3",
+"seed"
+]
+},
+{
+"s": 22.149,
+"e": 27.765,
+"head": "\"ONE MORE EPISODE.\"|THE EVENING'S GONE.",
+"pill": "YES 3 \u00b7 NO 8",
+"demos": [
+"autoplay",
+"evening"
+]
+},
+{
+"s": 27.765,
+"e": 34.606,
+"head": "REPEAT IT.|IT BECOMES YOUR YEAR.",
+"pill": "YES 30 \u00b7 NO 90",
+"demos": [
+"onedrop",
+"year"
+]
+},
+{
+"s": 34.606,
+"e": 38.521,
+"head": "BUY THE HOODIE.|ENJOY YOUR LIFE.",
+"pill": "YES 30 \u00b7 NO 90",
+"demos": [
+"enjoy",
+"jars"
+]
+},
+{
+"s": 38.521,
+"e": 44.967,
+"head": "WHAT AM I|SAYING NO TO?",
+"pill": "YES 30 \u00b7 NO 90",
+"demos": [
+"flash",
+"weigh"
+]
+},
+{
+"s": 44.967,
+"e": 49.575,
+"head": "MONEY. TIME.|ATTENTION.",
+"pill": "YES 30 \u00b7 NO 90",
+"demos": [
+"three",
+"pie"
+]
+},
+{
+"s": 49.575,
+"e": 54.841,
+"head": "CHOOSE ON PURPOSE.|KEEP DOORS OPEN.",
+"pill": "YES 30 \u00b7 NO 90",
+"demos": [
+"corridor",
+"branches"
+]
+},
+{
+"s": 54.841,
+"e": 61.636,
+"head": "EVERY YES|HAS A PRICE.",
+"pill": "YES 30 \u00b7 NO 90",
+"demos": [
+"fork2"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 3.461,
+"id": "fork",
+"fx": "pop"
+},
+{
+"s": 3.461,
+"d": 3.461,
+"id": "doors",
+"fx": "glitch"
+},
+{
+"s": 6.922,
+"d": 2.338,
+"id": "iceberg",
+"fx": "pop"
+},
+{
+"s": 9.26,
+"d": 2.338,
+"id": "tag",
+"fx": "wipe"
+},
+{
+"s": 11.598,
+"d": 3.061,
+"id": "rail",
+"fx": "pop"
+},
+{
+"s": 14.66,
+"d": 3.061,
+"id": "fade",
+"fx": "flip"
+},
+{
+"s": 17.721,
+"d": 2.214,
+"id": "split3",
+"fx": "pop"
+},
+{
+"s": 19.935,
+"d": 2.214,
+"id": "seed",
+"fx": "blur"
+},
+{
+"s": 22.149,
+"d": 2.808,
+"id": "autoplay",
+"fx": "pop"
+},
+{
+"s": 24.957,
+"d": 2.808,
+"id": "evening",
+"fx": "glitch"
+},
+{
+"s": 27.765,
+"d": 3.421,
+"id": "onedrop",
+"fx": "pop"
+},
+{
+"s": 31.186,
+"d": 3.421,
+"id": "year",
+"fx": "wipe"
+},
+{
+"s": 34.606,
+"d": 1.957,
+"id": "enjoy",
+"fx": "pop"
+},
+{
+"s": 36.564,
+"d": 1.957,
+"id": "jars",
+"fx": "flip"
+},
+{
+"s": 38.521,
+"d": 3.223,
+"id": "flash",
+"fx": "pop"
+},
+{
+"s": 41.744,
+"d": 3.223,
+"id": "weigh",
+"fx": "blur"
+},
+{
+"s": 44.967,
+"d": 2.304,
+"id": "three",
+"fx": "pop"
+},
+{
+"s": 47.271,
+"d": 2.304,
+"id": "pie",
+"fx": "glitch"
+},
+{
+"s": 49.575,
+"d": 2.633,
+"id": "corridor",
+"fx": "pop"
+},
+{
+"s": 52.208,
+"d": 2.633,
+"id": "branches",
+"fx": "wipe"
+},
+{
+"s": 54.841,
+"d": 6.795,
+"id": "fork2",
+"fx": "pop"
+}
+],
+"intr": [],
+"split": 57.264
+}

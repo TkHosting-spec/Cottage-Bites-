@@ -1,0 +1,238 @@
+{
+"duration": 66.133,
+"brand": 63.033,
+"lines": [
+{
+"s": 0,
+"e": 6.428,
+"head": "MISSING ONE DAY|WON'T RUIN IT.",
+"pill": "DAYS DONE 20 \u00b7 COMEBACKS 0",
+"demos": [
+"rhythm",
+"chain"
+]
+},
+{
+"s": 6.428,
+"e": 13.175,
+"head": "THREE WEEKS.|THEN TUESDAY'S GONE.",
+"pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
+"demos": [
+"mornings",
+"late"
+]
+},
+{
+"s": 13.175,
+"e": 17.704,
+"head": "\"THAT'S THE|STREAK RUINED.\"",
+"pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
+"demos": [
+"crack",
+"zero"
+]
+},
+{
+"s": 17.704,
+"e": 24.54,
+"head": "\"I'LL RESTART|ON MONDAY.\"",
+"pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
+"demos": [
+"monday",
+"drift"
+]
+},
+{
+"s": 24.54,
+"e": 29.872,
+"head": "ONE MISS IS AN INTERRUPTION.|TWO IS A PATTERN.",
+"pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
+"demos": [
+"onegap",
+"pattern"
+]
+},
+{
+"s": 29.872,
+"e": 36.486,
+"head": "CRACKED SCREEN?|DON'T SMASH THE PHONE.",
+"pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
+"demos": [
+"phonecrack",
+"smash"
+]
+},
+{
+"s": 36.486,
+"e": 42.306,
+"head": "NOT A PERFECT RECORD.|A QUICK RETURN.",
+"pill": "DAYS DONE 21 \u00b7 COMEBACKS 1",
+"demos": [
+"record",
+"bounce"
+]
+},
+{
+"s": 42.306,
+"e": 46.402,
+"head": "MISSED THE GYM?|GO TOMORROW.",
+"pill": "DAYS DONE 22 \u00b7 COMEBACKS 1",
+"demos": [
+"gym",
+"timer"
+]
+},
+{
+"s": 46.402,
+"e": 50.016,
+"head": "MISSED THE MORNING?|THE AFTERNOON COUNTS.",
+"pill": "DAYS DONE 23 \u00b7 COMEBACKS 2",
+"demos": [
+"dayring"
+]
+},
+{
+"s": 50.016,
+"e": 55.742,
+"head": "A BAD DAY IS ALLOWED.|NOT A NEW NORMAL.",
+"pill": "DAYS DONE 24 \u00b7 COMEBACKS 2",
+"demos": [
+"badday",
+"normal"
+]
+},
+{
+"s": 55.742,
+"e": 63.033,
+"head": "NEVER|MISS TWICE.",
+"pill": "DAYS DONE 28 \u00b7 COMEBACKS 3",
+"demos": [
+"finale"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 3.214,
+"id": "rhythm",
+"fx": "pop"
+},
+{
+"s": 3.214,
+"d": 3.214,
+"id": "chain",
+"fx": "glitch"
+},
+{
+"s": 6.428,
+"d": 3.374,
+"id": "mornings",
+"fx": "pop"
+},
+{
+"s": 9.802,
+"d": 3.374,
+"id": "late",
+"fx": "wipe"
+},
+{
+"s": 13.175,
+"d": 2.264,
+"id": "crack",
+"fx": "pop"
+},
+{
+"s": 15.44,
+"d": 2.264,
+"id": "zero",
+"fx": "flip"
+},
+{
+"s": 17.704,
+"d": 3.418,
+"id": "monday",
+"fx": "pop"
+},
+{
+"s": 21.122,
+"d": 3.418,
+"id": "drift",
+"fx": "blur"
+},
+{
+"s": 24.54,
+"d": 2.666,
+"id": "onegap",
+"fx": "pop"
+},
+{
+"s": 27.206,
+"d": 2.666,
+"id": "pattern",
+"fx": "glitch"
+},
+{
+"s": 29.872,
+"d": 3.307,
+"id": "phonecrack",
+"fx": "pop"
+},
+{
+"s": 33.179,
+"d": 3.307,
+"id": "smash",
+"fx": "wipe"
+},
+{
+"s": 36.486,
+"d": 2.91,
+"id": "record",
+"fx": "pop"
+},
+{
+"s": 39.396,
+"d": 2.91,
+"id": "bounce",
+"fx": "flip"
+},
+{
+"s": 42.306,
+"d": 2.048,
+"id": "gym",
+"fx": "pop"
+},
+{
+"s": 44.354,
+"d": 2.048,
+"id": "timer",
+"fx": "blur"
+},
+{
+"s": 46.402,
+"d": 3.614,
+"id": "dayring",
+"fx": "pop"
+},
+{
+"s": 50.016,
+"d": 2.863,
+"id": "badday",
+"fx": "glitch"
+},
+{
+"s": 52.879,
+"d": 2.863,
+"id": "normal",
+"fx": "pop"
+},
+{
+"s": 55.742,
+"d": 7.291,
+"id": "finale",
+"fx": "wipe"
+}
+],
+"intr": [],
+"split": 58.016
+}
