@@ -16,7 +16,7 @@
   ]
  ],
  [
-  "SUDDENLY YOUR DESKTOP|NEEDS SORTING.",
+  "GET CLOSE, AND EVERYTHING|ELSE FEELS URGENT.",
   "TRIES 0 · AVOIDED 4",
   [
    "veer",
@@ -24,7 +24,7 @@
   ]
  ],
  [
-  "CONFIDENCE COMES|AFTER YOU TRY.",
+  "CONFIDENCE COMES|FROM DOING.",
   "TRIES 0 · AVOIDED 4",
   [
    "sensor",
@@ -32,7 +32,7 @@
   ]
  ],
  [
-  "EVERYONE STARTS|AWKWARD.",
+  "EVERYONE YOU ADMIRE|WAS A BEGINNER.",
   "TRIES 0 · AVOIDED 4",
   [
    "curves",
@@ -40,7 +40,7 @@
   ]
  ],
  [
-  "THE TENTH TRY IS|LESS CLUMSY.",
+  "THE FIRST TRY IS CLUMSY.|THE HUNDREDTH IS YOURS.",
   "TRIES 10 · AVOIDED 4",
   [
    "circles",
@@ -48,15 +48,7 @@
   ]
  ],
  [
-  "SKIP THE BEGINNING?|NEVER BEGIN.",
-  "TRIES 10 · AVOIDED 4",
-  [
-   "skip",
-   "first"
-  ]
- ],
- [
-  "NOBODY'S WATCHING.|THEY'RE BUSY WITH THEMSELVES.",
+  "NOBODY'S WATCHING|THAT CLOSELY.",
   "TRIES 10 · AVOIDED 4",
   [
    "onyou",
@@ -64,7 +56,7 @@
   ]
  ],
  [
-  "PICK ONE THING.|BE BAD AT IT ON PURPOSE.",
+  "PICK ONE THING.|SHOW UP ANYWAY.",
   "TRIES 20 · AVOIDED 4",
   [
    "pick",
@@ -72,7 +64,7 @@
   ]
  ],
  [
-  "NEW ISN'T|INCAPABLE.",
+  "BEING NEW IS|PROOF YOU STARTED.",
   "TRIES 20 · AVOIDED 4",
   [
    "sapling"

@@ -1,10 +1,10 @@
 {
-"duration": 65.64,
-"brand": 62.54,
+"duration": 59.894,
+"brand": 56.794,
 "lines": [
 {
 "s": 0,
-"e": 7.114,
+"e": 6.572,
 "head": "AFRAID OF|BEING BAD AT IT.",
 "pill": "TRIES 0 \u00b7 AVOIDED 1",
 "demos": [
@@ -13,8 +13,8 @@
 ]
 },
 {
-"s": 7.114,
-"e": 11.773,
+"s": 6.572,
+"e": 12.198,
 "head": "THE GYM. SPEAKING UP.|THAT GUITAR.",
 "pill": "TRIES 0 \u00b7 AVOIDED 3",
 "demos": [
@@ -23,9 +23,9 @@
 ]
 },
 {
-"s": 11.773,
-"e": 17.547,
-"head": "SUDDENLY YOUR DESKTOP|NEEDS SORTING.",
+"s": 12.198,
+"e": 17.035,
+"head": "GET CLOSE, AND EVERYTHING|ELSE FEELS URGENT.",
 "pill": "TRIES 0 \u00b7 AVOIDED 4",
 "demos": [
 "veer",
@@ -33,9 +33,9 @@
 ]
 },
 {
-"s": 17.547,
-"e": 23.801,
-"head": "CONFIDENCE COMES|AFTER YOU TRY.",
+"s": 17.035,
+"e": 23.153,
+"head": "CONFIDENCE COMES|FROM DOING.",
 "pill": "TRIES 0 \u00b7 AVOIDED 4",
 "demos": [
 "sensor",
@@ -43,9 +43,9 @@
 ]
 },
 {
-"s": 23.801,
-"e": 29.673,
-"head": "EVERYONE STARTS|AWKWARD.",
+"s": 23.153,
+"e": 28.801,
+"head": "EVERYONE YOU ADMIRE|WAS A BEGINNER.",
 "pill": "TRIES 0 \u00b7 AVOIDED 4",
 "demos": [
 "curves",
@@ -53,9 +53,9 @@
 ]
 },
 {
-"s": 29.673,
-"e": 35.743,
-"head": "THE TENTH TRY IS|LESS CLUMSY.",
+"s": 28.801,
+"e": 34.918,
+"head": "THE FIRST TRY IS CLUMSY.|THE HUNDREDTH IS YOURS.",
 "pill": "TRIES 10 \u00b7 AVOIDED 4",
 "demos": [
 "circles",
@@ -63,19 +63,9 @@
 ]
 },
 {
-"s": 35.743,
-"e": 40.454,
-"head": "SKIP THE BEGINNING?|NEVER BEGIN.",
-"pill": "TRIES 10 \u00b7 AVOIDED 4",
-"demos": [
-"skip",
-"first"
-]
-},
-{
-"s": 40.454,
-"e": 46.355,
-"head": "NOBODY'S WATCHING.|THEY'RE BUSY WITH THEMSELVES.",
+"s": 34.918,
+"e": 40.21,
+"head": "NOBODY'S WATCHING|THAT CLOSELY.",
 "pill": "TRIES 10 \u00b7 AVOIDED 4",
 "demos": [
 "onyou",
@@ -83,9 +73,9 @@
 ]
 },
 {
-"s": 46.355,
-"e": 51.641,
-"head": "PICK ONE THING.|BE BAD AT IT ON PURPOSE.",
+"s": 40.21,
+"e": 45.241,
+"head": "PICK ONE THING.|SHOW UP ANYWAY.",
 "pill": "TRIES 20 \u00b7 AVOIDED 4",
 "demos": [
 "pick",
@@ -93,17 +83,17 @@
 ]
 },
 {
-"s": 51.641,
-"e": 56.134,
-"head": "NEW ISN'T|INCAPABLE.",
+"s": 45.241,
+"e": 49.873,
+"head": "BEING NEW IS|PROOF YOU STARTED.",
 "pill": "TRIES 20 \u00b7 AVOIDED 4",
 "demos": [
 "sapling"
 ]
 },
 {
-"s": 56.134,
-"e": 62.54,
+"s": 49.873,
+"e": 56.794,
 "head": "LET YOURSELF BE|A BEGINNER.",
 "pill": "TRIES 30 \u00b7 AVOIDED 4",
 "demos": [
@@ -114,125 +104,113 @@
 "demos": [
 {
 "s": 0.0,
-"d": 3.557,
+"d": 3.286,
 "id": "edge",
 "fx": "pop"
 },
 {
-"s": 3.557,
-"d": 3.557,
+"s": 3.286,
+"d": 3.286,
 "id": "wall",
 "fx": "glitch"
 },
 {
-"s": 7.114,
-"d": 2.33,
+"s": 6.572,
+"d": 2.813,
 "id": "items",
 "fx": "pop"
 },
 {
-"s": 9.444,
-"d": 2.33,
+"s": 9.385,
+"d": 2.813,
 "id": "guitar",
 "fx": "wipe"
 },
 {
-"s": 11.773,
-"d": 2.887,
+"s": 12.198,
+"d": 2.418,
 "id": "veer",
 "fx": "pop"
 },
 {
-"s": 14.66,
-"d": 2.887,
+"s": 14.617,
+"d": 2.418,
 "id": "desktop",
 "fx": "flip"
 },
 {
-"s": 17.547,
-"d": 3.127,
+"s": 17.035,
+"d": 3.059,
 "id": "sensor",
 "fx": "pop"
 },
 {
-"s": 20.674,
-"d": 3.127,
+"s": 20.094,
+"d": 3.059,
 "id": "sensor2",
 "fx": "blur"
 },
 {
-"s": 23.801,
-"d": 2.936,
+"s": 23.153,
+"d": 2.824,
 "id": "curves",
 "fx": "pop"
 },
 {
-"s": 26.737,
-"d": 2.936,
+"s": 25.977,
+"d": 2.824,
 "id": "wobbly",
 "fx": "glitch"
 },
 {
-"s": 29.673,
-"d": 3.035,
+"s": 28.801,
+"d": 3.059,
 "id": "circles",
 "fx": "pop"
 },
 {
-"s": 32.708,
-"d": 3.035,
+"s": 31.859,
+"d": 3.059,
 "id": "darts",
 "fx": "wipe"
 },
 {
-"s": 35.743,
-"d": 2.355,
-"id": "skip",
-"fx": "pop"
-},
-{
-"s": 38.099,
-"d": 2.355,
-"id": "first",
-"fx": "flip"
-},
-{
-"s": 40.454,
-"d": 2.951,
+"s": 34.918,
+"d": 2.646,
 "id": "onyou",
 "fx": "pop"
 },
 {
-"s": 43.404,
-"d": 2.951,
+"s": 37.564,
+"d": 2.646,
 "id": "own",
-"fx": "blur"
+"fx": "flip"
 },
 {
-"s": 46.355,
-"d": 2.643,
+"s": 40.21,
+"d": 2.515,
 "id": "pick",
 "fx": "pop"
 },
 {
-"s": 48.998,
-"d": 2.643,
+"s": 42.725,
+"d": 2.515,
 "id": "weeks",
-"fx": "glitch"
+"fx": "blur"
 },
 {
-"s": 51.641,
-"d": 4.493,
+"s": 45.241,
+"d": 4.632,
 "id": "sapling",
 "fx": "pop"
 },
 {
-"s": 56.134,
-"d": 6.406,
+"s": 49.873,
+"d": 6.921,
 "id": "through",
-"fx": "wipe"
+"fx": "glitch"
 }
 ],
 "intr": [],
-"split": 58.461
+"split": 52.679
 }

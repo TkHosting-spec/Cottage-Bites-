@@ -428,7 +428,7 @@ const D: Record<string, React.FC<DP>> = {
 const FLOOR: Record<string, number> = {};
 
 /* ===================================================================== board */
-const ALT = "THAT'S WHERE|CONFIDENCE|COMES FROM.";
+const ALT = "THAT'S WHERE|CONFIDENCE|IS BORN.";
 const STARS = range(220).map((i) => { const x = hash(i * 1.7) * W, y = hash(i * 3.3) * H; const edge = Math.abs(x - CX) / CX; return {x: edge < 0.55 ? (x < CX ? x * 0.3 : W - (W - x) * 0.3) : x, y, r: 0.7 + hash(i * 7.1) * 2, ph: hash(i) * 6.28, sp: hash(i * 2.2) > 0.9}; });
 const CHAOS: number[] = [];
 
@@ -447,7 +447,7 @@ export const Bad: React.FC<{audio?: string}> = ({audio}) => {
   const SPACE = 1100, GL = 0.8, FY = 1500, Z = 1.2;
   const smooth = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
   const lineOf = (tt: number) => { let q = 0; while (q < lines.length - 1 && lines[q + 1].s <= tt) q++; return q; };
-  const act = (q: number) => (q <= 3 ? 0 : q <= 6 ? 1 : 2);
+  const act = (q: number) => (q <= 3 ? 0 : q <= 5 ? 1 : 2);
   const ai = act(li);
   const actStart = lines[lines.findIndex((_, q) => act(q) === ai)].s;
   const gl = ai > 0 ? smooth(clamp((t - actStart + 0.05) / GL)) : 1;

@@ -7,7 +7,7 @@ Usage: python3 tools/repeat_pace.py <raw.mp3> <lines.json> <out.wav> <out_lines.
 import json, subprocess, sys, tempfile, os
 raw, lines_p, out_wav, out_json = sys.argv[1:5]
 L = json.load(open(lines_p))
-CH = {1: 1.4, 3: 0.8, 5: 0.7, 8: 0.9, 10: 1.1}  # breathing pauses (line index: gap before it)
+CH = {1: 0.6, 3: 0.5, 7: 0.5, 9: 0.8}  # 60 s cut (client): breathing pauses (line index: gap before it)
 BREATH = set()
 SR = 48000
 PACE = 'silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.35:stop_threshold=-42dB:stop_silence=0.24'
@@ -23,7 +23,7 @@ parts, times, t = [], [], 0.25
 p0 = os.path.join(tmp, 'lead.wav'); sil(0.25, p0); parts.append(p0)
 for i, (s, e) in enumerate(L):
     if i > 0:
-        g = CH.get(i, 0.24)
+        g = CH.get(i, 0.18)
         gp = os.path.join(tmp, f'g{i}.wav'); sil(g, gp); parts.append(gp); t += g
     if i == len(L) - 1:  # house ending rule: split at the sentence pause, second part at natural pace
         # find the sentence pause inside the last paragraph
