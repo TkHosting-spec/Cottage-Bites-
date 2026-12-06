@@ -1,0 +1,232 @@
+/* ===================================================================== busy helpers */
+/* one metaphor per shot: a to-do list that fills with ticks while the bank balance and the one big project stay
+   still; attention splitting into beams; a thread cut by every ping; blueprints stacking while nothing gets built;
+   then the noise falls away and one block grows. No concept words on screen. */
+/* a to-do card centred on x,y: n rows, `done` rows ticked (fractional = the next one ticking) */
+const Todo: React.FC<{x: number; y: number; n?: number; done: number; s?: number; o?: number; w?: number}> = ({x, y, n = 6, done, s = 1, o = 1, w = 560}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <rect x={-w / 2} y={-n * 37 - 30} width={w} height={n * 74 + 60} rx={26} fill={C.navy} stroke="#fff" strokeWidth={4} />
+    {range(n).map((i) => { const yy = -n * 37 + i * 74 + 30; const k = clamp(done - i); const lw = [300, 240, 330, 210, 280, 250, 310, 230][i % 8]; return (
+      <g key={i}>
+        <rect x={-w / 2 + 34} y={yy - 22} width={44} height={44} rx={10} fill={k >= 1 ? C.b3 : 'none'} stroke={k > 0 ? '#fff' : C.grey} strokeWidth={3} />
+        {k > 0 && <Tick x={-w / 2 + 56} y={yy + 2} s={0.95} k={k} />}
+        <rect x={-w / 2 + 104} y={yy - 7} width={lw} height={14} rx={7} fill={k >= 1 ? C.grey : C.line} opacity={k >= 1 ? 0.6 : 0.85} />
+        {k > 0 && <line x1={-w / 2 + 96} y1={yy} x2={-w / 2 + 96 + (lw + 16) * k} y2={yy} stroke={C.glow} strokeWidth={3} />}
+      </g>); })}
+  </g>
+);
+/* a horizontal progress bar, f = 0..1 */
+const PBar: React.FC<{x: number; y: number; w?: number; h?: number; f: number; o?: number; glow?: boolean}> = ({x, y, w = 700, h = 56, f, o = 1, glow}) => (
+  <g opacity={o}>
+    {glow && <ellipse cx={x - w / 2 + w * f} cy={y} rx={160} ry={90} fill="url(#eiHalo)" />}
+    <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={h / 2} fill={C.bg} stroke={C.line} strokeWidth={3} />
+    <rect x={x - w / 2 + 6} y={y - h / 2 + 6} width={Math.max(0, (w - 12) * f)} height={h - 12} rx={(h - 12) / 2} fill={C.b3} />
+  </g>
+);
+/* a small task tile (message / folder / tab glyph) */
+const Tile: React.FC<{x: number; y: number; i: number; s?: number; o?: number; lit?: boolean}> = ({x, y, i, s = 1, o = 1, lit}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <rect x={-40} y={-40} width={80} height={80} rx={18} fill={lit ? C.b3 : C.deep} stroke={lit ? '#fff' : C.line} strokeWidth={3} />
+    {i % 4 === 0 && <Chat x={0} y={0} s={0.9} c="#fff" />}
+    {i % 4 === 1 && <path d="M-24,-14 h16 l6,6 h26 v26 h-48 Z" fill="none" stroke="#fff" strokeWidth={3.5} strokeLinejoin="round" />}
+    {i % 4 === 2 && <Envl x={0} y={0} s={0.9} c="#fff" />}
+    {i % 4 === 3 && <path d="M-12,-16 L16,0 L-12,16 Z" fill="none" stroke="#fff" strokeWidth={3.5} strokeLinejoin="round" />}
+  </g>
+);
+/* the one big project: a heavy block with its own bar */
+const Block: React.FC<{x: number; y: number; f: number; s?: number; o?: number; lit?: number}> = ({x, y, f, s = 1, o = 1, lit = 0}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {lit > 0 && <circle r={260} fill="url(#eiHalo)" opacity={lit} />}
+    <rect x={-150} y={-150} width={300} height={300} rx={30} fill={C.deep} stroke="#fff" strokeWidth={5} />
+    <rect x={-150} y={150 - 300 * f} width={300} height={300 * f} rx={f > 0.9 ? 30 : 6} fill={C.b3} opacity={0.9} />
+    <rect x={-150} y={-150} width={300} height={300} rx={30} fill="none" stroke="#fff" strokeWidth={5} />
+    <path d="M-60,-20 h120 M-60,20 h80" stroke={C.line} strokeWidth={8} strokeLinecap="round" opacity={0.5} />
+  </g>
+);
+
+const PINS = [34, 12, 46, 22];
+const steps = (x0: number, y0: number, h: number[], w = 34) => { let d = `M${x0},${y0}`; h.forEach((v, i) => { d += ` L${x0 + i * w},${y0 - v} L${x0 + (i + 1) * w},${y0 - v}`; }); return d + ` L${x0 + h.length * w},${y0}`; };
+const Key: React.FC<{x: number; y: number; teeth: number[]; lit?: number; o?: number; s?: number}> = ({x, y, teeth, lit = 0, o = 1, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {lit > 0 && <circle cx={-120} cy={0} r={140} fill="url(#eiHalo)" opacity={lit} />}
+    <circle cx={-250} cy={0} r={46} fill="none" stroke="#fff" strokeWidth={8} />
+    <circle cx={-250} cy={0} r={14} fill="none" stroke={C.grey} strokeWidth={4} />
+    <rect x={-204} y={-4} width={204} height={26} rx={6} fill={lit > 0.5 ? C.b3 : C.deep} stroke="#fff" strokeWidth={4} />
+    <path d={steps(-150, -4, teeth)} fill={lit > 0.5 ? C.b3 : C.deep} stroke="#fff" strokeWidth={4} strokeLinejoin="round" />
+  </g>
+);
+const Lock: React.FC<{x: number; y: number; open?: number; lit?: number; o?: number; s?: number}> = ({x, y, open = 0, lit = 0, o = 1, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {lit > 0 && <circle cx={0} cy={0} r={190} fill="url(#eiHalo)" opacity={lit} />}
+    <path d={`M-62,${-90 - 50 * open} v-50 a62,62 0 0 1 124,0 v${50 + 40 * (1 - open)}`} fill="none" stroke={lit > 0.5 ? C.glow : C.line} strokeWidth={16} strokeLinecap="round" transform={`rotate(${-18 * open} -62 -90)`} />
+    <rect x={-110} y={-90} width={220} height={190} rx={26} fill={C.navy} stroke={lit > 0.5 ? '#fff' : C.line} strokeWidth={5} />
+    <path d={steps(-56, 30, PINS)} fill="none" stroke={lit > 0.5 ? C.glow : C.grey} strokeWidth={3} strokeDasharray="5 5" />
+    <rect x={-110} y={26} width={196} height={30} rx={6} fill="#05070B" stroke={C.dim} strokeWidth={2} />
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* the to-do list empties: every row ticks off */
+  todo: ({k, d}) => <Todo x={CX} y={SY - 40} n={6} done={p(k, 0.1, d * 0.9, lin) * 6} s={1.1} />,
+  /* the bank balance: the same number, a flat line */
+  bank: ({k, d}) => { const u = p(k, 0.1, d * 0.9, lin); const N = 40; const pts = range(N + 1).map((i) => `${CX - 270 + (i / N) * 540 * u},${SY + 60 + Math.sin(i * 1.7) * 3}`).join(' '); return (
+    <g>
+      <rect x={CX - 320} y={SY - 270} width={640} height={460} rx={30} fill={C.navy} stroke="#fff" strokeWidth={4} />
+      <rect x={CX - 280} y={SY - 230} width={180} height={18} rx={9} fill={C.grey} />
+      <text x={CX} y={SY - 90} fontFamily={SANS} fontSize={110} fontWeight={800} fill="#fff" textAnchor="middle">£2,340</text>
+      <line x1={CX - 270} y1={SY + 60} x2={CX + 270} y2={SY + 60} stroke={C.dim} strokeWidth={2} strokeDasharray="6 10" />
+      <polyline points={pts} fill="none" stroke={C.glow} strokeWidth={5} strokeLinecap="round" />
+      <circle cx={CX - 270 + 540 * u} cy={SY + 60} r={9} fill="#fff" />
+      <rect x={CX - 280} y={SY + 120} width={560} height={2} fill={C.dim} />
+    </g>); },
+  /* messages answered: notifications land, tick, slide away */
+  inbox: ({k}) => (
+    <g>{range(4).map((j) => { const ph = (k * 0.9 + j / 4) % 1; const n = Math.floor(k * 0.9 + j / 4); const y = SY - 230 + j * 120; const x = CX + (ph > 0.75 ? (ph - 0.75) * 4 * 900 : 0); return (
+      <g key={j} transform={`translate(${x} ${y})`} opacity={clamp(ph * 6) * (1 - clamp((ph - 0.85) * 6))}>
+        <Notif w={560} title={['New message', 'Re: quick question', 'Reminder', 'New comment'][(n + j) % 4]} sub="answered" ic={(n + j) % 3} />
+        <Tick x={225} y={0} s={1.1} k={p(ph, 0.35, 0.6)} c={C.b3} />
+      </g>); })}</g>),
+  /* another tutorial: browser tabs multiply until they're slivers */
+  tabs: ({k, d}) => { const n = 2 + Math.floor(p(k, 0.1, d * 0.9, lin) * 22); const tw = 600 / n; return (
+    <g>
+      <rect x={CX - 320} y={SY - 260} width={640} height={460} rx={24} fill={C.navy} stroke="#fff" strokeWidth={4} />
+      {range(n).map((i) => <rect key={i} x={CX - 300 + i * tw} y={SY - 244} width={tw - 4} height={34} rx={8} fill={i === n - 1 ? C.b3 : C.deep} stroke={C.line} strokeWidth={2} />)}
+      <rect x={CX - 300} y={SY - 196} width={600} height={380} rx={12} fill={C.deep} />
+      <circle cx={CX} cy={SY - 10} r={70} fill="none" stroke="#fff" strokeWidth={5} />
+      <path d={`M${CX - 22},${SY - 46} L${CX + 34},${SY - 10} L${CX - 22},${SY + 26} Z`} fill="#fff" />
+      <rect x={CX - 280} y={SY + 140} width={560} height={8} rx={4} fill={C.dim} />
+      <rect x={CX - 280} y={SY + 140} width={560 * ((k * 0.7) % 1)} height={8} rx={4} fill={C.glow} />
+    </g>); },
+  /* the one project that matters: tasks swarm around it, its bar doesn't move */
+  project: ({k}) => (
+    <g>
+      {range(10).map((i) => { const a = k * 1.4 + (i / 10) * Math.PI * 2; const r = 250 + Math.sin(k * 2 + i) * 24; return <Tile key={i} x={CX + Math.cos(a) * r} y={SY - 40 + Math.sin(a) * r * 0.85} i={i} s={0.72} />; })}
+      <Block x={CX} y={SY - 40} f={0.02} s={0.7} />
+    </g>),
+  /* the schedule fills up around it; the block stays dark */
+  crowd: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.9, lin) * 40); const cells = range(48).filter((i) => { const c = i % 8, r = Math.floor(i / 8); return !(c >= 2 && c <= 5 && r >= 1 && r <= 4); }); return (
+    <g>
+      {cells.slice(0, n).map((i, j) => <Tile key={i} x={CX - 322 + (i % 8) * 92} y={SY - 300 + Math.floor(i / 8) * 92} i={j} s={0.7} o={clamp((n - j) / 2)} />)}
+      <Block x={CX} y={SY - 70} f={0.02} s={0.75} />
+    </g>); },
+  /* easy tasks: big ticks pop, one after another, a little burst each time */
+  ticks: ({k}) => (
+    <g>{range(3).map((i) => { const ph = clamp((k - 0.2 - i * 0.55) / 0.5); const x = CX - 220 + i * 220; return (
+      <g key={i}>
+        {ph > 0.6 && range(8).map((r) => { const a = (r / 8) * Math.PI * 2; const e = clamp((ph - 0.6) / 0.4); return <line key={r} x1={x + Math.cos(a) * (90 + e * 40)} y1={SY - 40 + Math.sin(a) * (90 + e * 40)} x2={x + Math.cos(a) * (110 + e * 70)} y2={SY - 40 + Math.sin(a) * (110 + e * 70)} stroke={C.glow} strokeWidth={4} strokeLinecap="round" opacity={1 - e} />; })}
+        <rect x={x - 70} y={SY - 110} width={140} height={140} rx={26} fill={ph >= 1 ? C.b3 : C.navy} stroke="#fff" strokeWidth={5} />
+        <Tick x={x} y={SY - 38} s={2.8} k={ph} />
+      </g>); })}</g>),
+  /* real work: the dot rolls up to the heavy block, then veers off to another small tick */
+  heavy: ({k}) => { const ph = (k * 0.42) % 1; const toB = Math.sin(clamp(ph / 0.7) * Math.PI); const x = CX - 230 + toB * 220; const y = SY + 150 - (ph > 0.55 ? Math.sin(clamp((ph - 0.55) / 0.45) * Math.PI) * 140 : 0); return (
+    <g>
+      <line x1={CX - 340} y1={SY + 180} x2={CX + 340} y2={SY + 180} stroke={C.grey} strokeWidth={3} />
+      <Block x={CX + 160} y={SY + 52} f={0.02} s={0.85} />
+      {range(3).map((i) => <g key={i}><rect x={CX - 310 + i * 64} y={SY + 120} width={50} height={50} rx={10} fill={C.b3} stroke="#fff" strokeWidth={3} /><Tick x={CX - 285 + i * 64} y={SY + 147} s={0.8} /></g>)}
+      <Orb x={x} y={y} r={30} />
+    </g>); },
+  /* every notification splits your focus: one beam becomes many thin ones */
+  split: ({k, d}) => { const n = 1 + Math.floor(p(k, 0.2, d * 0.85, lin) * 7); return (
+    <g>
+      <Orb x={CX} y={SY + 170} r={34} />
+      {range(n).map((i) => { const a = n === 1 ? -Math.PI / 2 : -Math.PI + 0.35 + (i / (n - 1)) * (Math.PI - 0.7); const x2 = CX + Math.cos(a) * 290, y2 = SY + 170 + Math.sin(a) * 380; return (
+        <g key={i}>
+          <line x1={CX} y1={SY + 170} x2={x2} y2={y2} stroke={C.glow} strokeWidth={Math.max(2, 22 / n)} opacity={0.8} />
+          <g transform={`translate(${x2} ${y2})`}><circle r={34} fill={C.navy} stroke="#fff" strokeWidth={3} /><Icon n={i} x={0} y={0} s={0.8} c="#fff" /></g>
+        </g>); })}
+    </g>); },
+  /* every switch costs you the thread: a line being drawn, cut by each ping, restarting lower */
+  thread: ({k, d}) => { const cuts = [0.25, 0.45, 0.62, 0.8]; const u = p(k, 0.1, d * 0.95, lin); const segs: number[][] = []; let s0 = 0; cuts.forEach((c, i) => { if (u > s0) segs.push([s0, Math.min(u, c), i]); s0 = c + 0.03; }); if (u > s0) segs.push([s0, u, 4]); return (
+    <g>
+      {segs.map(([a, b, i]) => <line key={i} x1={CX - 300 + a * 600} y1={SY - 60 + i * 26} x2={CX - 300 + b * 600} y2={SY - 60 + i * 26} stroke="#fff" strokeWidth={6} strokeLinecap="round" />)}
+      {cuts.map((c, i) => u > c && <g key={i} opacity={1 - clamp((u - c) * 6)}><circle cx={CX - 300 + c * 600} cy={SY - 60 + i * 26} r={40} fill="url(#eiHalo)" /><g transform={`translate(${CX - 300 + c * 600} ${SY - 150})`}><circle r={30} fill={C.b3} stroke="#fff" strokeWidth={3} /><Bell x={0} y={0} s={0.8} c="#fff" /></g></g>)}
+      <line x1={CX - 300} y1={SY + 180} x2={CX + 300} y2={SY + 180} stroke={C.dim} strokeWidth={3} strokeDasharray="8 10" />
+    </g>); },
+  /* planning feels like progress: blueprint sheets stack up, the plot beside them stays empty */
+  plan: ({k, d}) => { const n = Math.floor(p(k, 0.1, d * 0.9, lin) * 9); return (
+    <g>
+      <line x1={CX - 420} y1={SY + 200} x2={CX + 420} y2={SY + 200} stroke={C.grey} strokeWidth={3} />
+      {range(n).map((i) => <g key={i} transform={`translate(${CX - 150 + Math.sin(i * 2.1) * 10} ${SY + 180 - i * 30}) rotate(${Math.sin(i * 1.3) * 4})`}><rect x={-140} y={-14} width={280} height={26} rx={4} fill={C.navy} stroke={C.glow} strokeWidth={2} /><path d="M-115,0 h70 M-30,0 h100" stroke={C.glow} strokeWidth={2} opacity={0.6} /></g>)}
+      <rect x={CX + 80} y={SY - 30} width={220} height={220} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="10 12" />
+    </g>); },
+  /* building is: bricks go down one by one and a wall rises */
+  build: ({k, d}) => { const n = p(k, 0.1, d * 0.95, lin) * 20; return (
+    <g>
+      <line x1={CX - 420} y1={SY + 200} x2={CX + 420} y2={SY + 200} stroke={C.grey} strokeWidth={3} />
+      {range(20).map((i) => { const r = Math.floor(i / 5), c = i % 5; const e = clamp(n - i); if (e <= 0) return null; const x = CX - 290 + c * 108 + (r % 2 ? 54 : 0), y = SY + 140 - r * 62 - (1 - back(e)) * 120; return <rect key={i} x={x} y={y} width={100} height={58} rx={8} fill={C.b3} stroke="#fff" strokeWidth={3} opacity={clamp(e * 3)} />; })}
+    </g>); },
+  /* focused work: the noise falls away and one block remains */
+  clear: ({k, d}) => { const f = p(k, 0.2, d * 0.8, inOut); return (
+    <g>
+      {range(14).map((i) => { const a = (i / 14) * Math.PI * 2; return <Tile key={i} x={CX + Math.cos(a) * 280} y={SY - 40 + Math.sin(a) * 250 + f * f * 700} i={i} s={0.78} o={1 - f} />; })}
+      <Block x={CX} y={SY - 40} f={0.08 + f * 0.12} s={0.9 + f * 0.15} lit={f * 0.8} />
+    </g>); },
+  /* moves you forward: the dot travels a straight line, markers pass, the trail fills */
+  forward: ({k, d}) => { const u = p(k, 0.05, d * 0.95, inOut); return (
+    <g>
+      <line x1={CX - 300} y1={SY} x2={CX + 300} y2={SY} stroke={C.dim} strokeWidth={6} strokeLinecap="round" />
+      <line x1={CX - 300} y1={SY} x2={CX - 300 + u * 600} y2={SY} stroke={C.b3} strokeWidth={10} strokeLinecap="round" />
+      {range(5).map((i) => { const x = CX - 300 + (i + 1) * 120; const on = u * 600 >= (i + 1) * 120; return <circle key={i} cx={x} cy={SY} r={on ? 16 : 11} fill={on ? '#fff' : C.navy} stroke={on ? C.glow : C.grey} strokeWidth={3} />; })}
+      <Orb x={CX - 300 + u * 600} y={SY} r={34} />
+    </g>); },
+  /* one hour on the product: a box assembles, panel by panel */
+  product: ({k, d}) => { const e = (i: number) => p(k, 0.1 + i * d * 0.16, 0.45 + i * d * 0.16, back); return (
+    <g transform={`translate(${CX} ${SY - 30})`}>
+      <g opacity={clamp(e(0) * 2)} transform={`translate(0 ${(1 - e(0)) * 200})`}><path d="M-170,0 L0,90 L170,0 L0,-90 Z" fill={C.deep} stroke="#fff" strokeWidth={4} /></g>
+      <g opacity={clamp(e(1) * 2)} transform={`translate(${-(1 - e(1)) * 220} 0)`}><path d="M-170,0 L0,90 L0,280 L-170,190 Z" fill={C.navy} stroke="#fff" strokeWidth={4} /></g>
+      <g opacity={clamp(e(2) * 2)} transform={`translate(${(1 - e(2)) * 220} 0)`}><path d="M170,0 L0,90 L0,280 L170,190 Z" fill={C.b3} stroke="#fff" strokeWidth={4} /></g>
+      <g opacity={clamp(e(3) * 2)} transform={`translate(0 ${-(1 - e(3)) * 200})`}><path d="M-170,-60 L0,30 L170,-60 L0,-150 Z" fill={C.dim} stroke="#fff" strokeWidth={4} transform="translate(0 -40)" /></g>
+    </g>); },
+  /* one hour on the skill: a key's teeth get cut, one by one, until it fits */
+  skill: ({k, d}) => { const n = Math.floor(p(k, 0.1, d * 0.75, lin) * 5); const T = [30, 60, 20, 50, 40]; const fit = p(k, d * 0.75, d * 0.95, inOut); return (
+    <g>
+      <Key x={CX - 90} y={SY - 40} teeth={T.map((t, i) => (i < n ? t : 0))} s={1.0} lit={fit} />
+      <Lock x={CX + 200} y={SY - 40} open={fit} lit={fit} s={0.8} />
+    </g>); },
+  /* one offer finished and sent: an envelope seals and flies off to a waiting inbox */
+  offer: ({k, d}) => { const fly = p(k, d * 0.35, d * 0.9, inOut); const x = lerp(CX - 180, CX + 200, fly), y = SY - 40 - Math.sin(fly * Math.PI) * 180; return (
+    <g>
+      <g transform={`translate(${CX + 200} ${SY - 40})`}><circle r={95} fill="none" stroke={fly > 0.95 ? C.glow : C.line} strokeWidth={4} />{fly > 0.95 && <circle r={150} fill="url(#eiHalo)" />}</g>
+      <g transform={`translate(${x} ${y}) rotate(${fly * 10})`}><Envl x={0} y={0} s={3.6 - fly * 1.4} c="#fff" /></g>
+      <path d={`M${CX - 180},${SY - 40} Q${CX + 10},${SY - 300} ${CX + 200},${SY - 40}`} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="8 12" opacity={1 - fly} />
+    </g>); },
+  /* it won't pay you tomorrow: a jar fills one slow coin at a time */
+  jar: ({k, d}) => { const n = p(k, 0.1, d * 0.95, lin) * 9; return (
+    <g>
+      <path d={`M${CX - 160},${SY - 220} V${SY + 160} a30,30 0 0 0 30,30 H${CX + 130} a30,30 0 0 0 30,-30 V${SY - 220}`} fill="none" stroke="#fff" strokeWidth={5} />
+      <rect x={CX - 180} y={SY - 250} width={360} height={30} rx={10} fill={C.navy} stroke="#fff" strokeWidth={4} />
+      {range(9).map((i) => { const e = clamp(n - i); if (e <= 0) return null; const ty = SY + 150 - Math.floor(i / 3) * 52; const y = lerp(SY - 360, ty, Math.min(1, e * 1.6)); return <Coin key={i} x={CX - 80 + (i % 3) * 80} y={y} r={24} />; })}
+    </g>); },
+  /* but it builds income over time: a long flat curve that finally lifts */
+  curve: ({k, d}) => { const u = p(k, 0.05, d * 0.95, lin); const N = 60; const pts = range(Math.floor(N * u) + 1).map((i) => { const t = i / N; return [CX - 300 + t * 600, SY + 150 - Math.pow(t, 3.2) * 400]; }); const last = pts[pts.length - 1]; return (
+    <g>
+      <line x1={CX - 300} y1={SY + 150} x2={CX + 300} y2={SY + 150} stroke={C.dim} strokeWidth={3} />
+      {range(7).map((i) => <line key={i} x1={CX - 300 + i * 100} y1={SY + 140} x2={CX - 300 + i * 100} y2={SY + 160} stroke={C.grey} strokeWidth={2} />)}
+      <polyline points={pts.map((q) => q.join(',')).join(' ')} fill="none" stroke={C.b3} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+      <Coin x={last[0]} y={last[1]} r={16} />
+    </g>); },
+  /* before your next task: tasks drop towards a gate; only one fits through */
+  gate: ({k}) => (
+    <g>
+      <path d={`M${CX - 330},${SY + 40} H${CX - 60} M${CX + 60},${SY + 40} H${CX + 330}`} stroke="#fff" strokeWidth={8} strokeLinecap="round" />
+      {range(6).map((i) => { const ph = (k * 0.6 + i / 6) % 1; const pass = i === 2; const x = pass ? CX : CX - 280 + i * 112; const y = SY - 320 + ph * (pass ? 560 : 330); return <g key={i} opacity={pass ? clamp((1 - ph) * 8) : clamp((1 - ph) * 5) * 0.8}><Tile x={x} y={pass ? y : Math.min(y, SY - 10)} i={i} s={0.7} lit={pass} /></g>; })}
+      <circle cx={CX} cy={SY + 40} r={60} fill="url(#eiHalo)" opacity={0.6} />
+    </g>),
+  /* does this move me towards the result: an arrow flies into the centre of a target */
+  aim: ({k, d}) => { const f = p(k, 0.15, d * 0.55, inOut); const x = lerp(CX - 110, CX + 110, f); return (
+    <g>
+      {[120, 80, 40].map((r, i) => <circle key={r} cx={CX + 160} cy={SY - 40} r={r} fill={i === 2 && f >= 1 ? C.b3 : 'none'} stroke="#fff" strokeWidth={4} />)}
+      {f >= 1 && <circle cx={CX + 160} cy={SY - 40} r={190} fill="url(#eiHalo)" opacity={0.7} />}
+      <g transform={`translate(${x} ${SY - 40})`}><line x1={-170} y1={0} x2={30} y2={0} stroke="#fff" strokeWidth={6} strokeLinecap="round" /><path d="M30,-16 L60,0 L30,16 Z" fill="#fff" /><path d="M-170,0 l-24,-18 M-170,0 l-24,18 M-146,0 l-24,-18 M-146,0 l-24,18" stroke={C.glow} strokeWidth={4} strokeLinecap="round" /></g>
+    </g>); },
+  /* the ending: back to the opening list (all ticked, small, fading) vs the progress bar filling to the end */
+  final: ({k}) => { const f = p(k, 0.6, 4.2, inOut); return (
+    <g>
+      <Todo x={CX} y={SY - 150} n={6} done={6} s={0.62} o={1 - f * 0.65} />
+      <PBar x={CX} y={SY + 170} w={600} h={60} f={0.03 + f * 0.97} glow />
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};

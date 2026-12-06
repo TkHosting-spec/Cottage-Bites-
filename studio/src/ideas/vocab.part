@@ -1,0 +1,157 @@
+/* ===================================================================== ideas helpers */
+/* one metaphor per shot: bulbs popping on (ideas are cheap), six progress bars all stuck, half-built shapes, an
+   empty shop shelf, a block pushed uphill, one bulb chosen and turned into a finished box that people answer.
+   No concept words on screen. Safe stage: x within CX±300. */
+const Bulb: React.FC<{x: number; y: number; s?: number; lit?: number; o?: number}> = ({x, y, s = 1, lit = 0, o = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {lit > 0 && <circle r={150} fill="url(#eiHalo)" opacity={lit} />}
+    <path d="M-50,-10 a50,50 0 1 1 100,0 c0,30 -22,40 -22,62 h-56 c0,-22 -22,-32 -22,-62 Z" fill={lit > 0.5 ? C.b3 : C.deep} stroke="#fff" strokeWidth={4} />
+    <path d="M-24,62 h48 M-20,78 h40" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
+  </g>
+);
+const PBar: React.FC<{x: number; y: number; w?: number; h?: number; f: number; o?: number; glow?: boolean}> = ({x, y, w = 600, h = 40, f, o = 1, glow}) => (
+  <g opacity={o}>
+    {glow && <ellipse cx={x - w / 2 + w * f} cy={y} rx={140} ry={70} fill="url(#eiHalo)" />}
+    <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={h / 2} fill={C.bg} stroke={C.line} strokeWidth={3} />
+    <rect x={x - w / 2 + 5} y={y - h / 2 + 5} width={Math.max(0, (w - 10) * f)} height={h - 10} rx={(h - 10) / 2} fill={C.b3} />
+  </g>
+);
+/* a product box: finished (solid) or only an outline */
+const Box: React.FC<{x: number; y: number; s?: number; o?: number; done?: boolean; lit?: number}> = ({x, y, s = 1, o = 1, done = true, lit = 0}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {lit > 0 && <circle r={200} fill="url(#eiHalo)" opacity={lit} />}
+    <path d="M-110,-40 L0,-95 L110,-40 L0,15 Z" fill={done ? C.dim : 'none'} stroke={done ? '#fff' : C.grey} strokeWidth={4} strokeDasharray={done ? undefined : '10 10'} strokeLinejoin="round" />
+    <path d="M-110,-40 L0,15 L0,140 L-110,85 Z" fill={done ? C.navy : 'none'} stroke={done ? '#fff' : C.grey} strokeWidth={4} strokeDasharray={done ? undefined : '10 10'} strokeLinejoin="round" />
+    <path d="M110,-40 L0,15 L0,140 L110,85 Z" fill={done ? C.b3 : 'none'} stroke={done ? '#fff' : C.grey} strokeWidth={4} strokeDasharray={done ? undefined : '10 10'} strokeLinejoin="round" />
+  </g>
+);
+const BULBS = range(12).map((i) => ({x: CX - 260 + (i % 4) * 173 + (Math.floor(i / 4) % 2 ? 40 : 0) - 20, y: SY - 220 + Math.floor(i / 4) * 150}));
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* ten brilliant ideas: bulbs pop on one after another until the space is crowded */
+  bulbs: ({k, d}) => { const n = p(k, 0.1, d * 0.85, lin) * 10; return (
+    <g>{BULBS.slice(0, 10).map((b, i) => { const e = clamp(n - i); return e > 0 && <Bulb key={i} x={b.x} y={b.y} s={0.62 * back(e)} lit={e} />; })}</g>); },
+  /* and no money: the bulbs dim over an empty coin tray */
+  zero: ({k, d}) => { const dim = p(k, 0.2, d * 0.7, inOut); return (
+    <g>
+      {BULBS.slice(0, 10).map((b, i) => <Bulb key={i} x={b.x} y={b.y - 60} s={0.5} lit={1 - dim} o={1 - dim * 0.5} />)}
+      <path d={`M${CX - 220},${SY + 150} h440 l-40,70 h-360 Z`} fill={C.navy} stroke="#fff" strokeWidth={4} strokeLinejoin="round" />
+      {range(5).map((i) => <circle key={i} cx={CX - 120 + i * 60} cy={SY + 185} r={18} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="5 6" />)}
+    </g>); },
+  /* a notebook full of plans: pages flip, each one another sketch */
+  notebook: ({k}) => { const fl = (k * 1.4) % 1; const pg = Math.floor(k * 1.4); return (
+    <g>
+      <rect x={CX - 280} y={SY - 230} width={560} height={400} rx={18} fill={C.navy} stroke="#fff" strokeWidth={4} />
+      <line x1={CX} y1={SY - 230} x2={CX} y2={SY + 170} stroke={C.line} strokeWidth={3} />
+      {range(5).map((i) => <rect key={i} x={CX - 250} y={SY - 190 + i * 50} width={[200, 160, 220, 140, 180][(i + pg) % 5]} height={10} rx={5} fill={C.line} opacity={0.7} />)}
+      <g transform={`translate(${CX} 0) scale(${Math.cos(fl * Math.PI)} 1) translate(${-CX} 0)`}>
+        <rect x={CX} y={SY - 230} width={280} height={400} rx={14} fill={C.deep} stroke="#fff" strokeWidth={3} />
+        {fl < 0.5 && <g stroke={C.glow} strokeWidth={4} fill="none"><circle cx={CX + 140} cy={SY - 70} r={50 + (pg % 3) * 10} /><path d={`M${CX + 60},${SY + 60} l80,-50 l80,50`} /></g>}
+      </g>
+    </g>); },
+  /* a folder of saved tutorials: bookmark ribbons drop onto more and more video cards */
+  saved: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.9, lin) * 9); return (
+    <g>{range(n).map((i) => { const x = CX - 220 + (i % 3) * 220, y = SY - 170 + Math.floor(i / 3) * 150; return (
+      <g key={i}>
+        <rect x={x - 90} y={y - 55} width={180} height={110} rx={14} fill={C.navy} stroke={C.line} strokeWidth={3} />
+        <path d={`M${x - 14},${y - 18} L${x + 18},${y} L${x - 14},${y + 18} Z`} fill="#fff" />
+        <path d={`M${x + 52},${y - 55} v44 l14,-12 l14,12 v-44`} fill={C.b3} stroke="#fff" strokeWidth={2} />
+      </g>); })}</g>); },
+  /* six projects started: six bars, each stuck somewhere short */
+  six: ({k, d}) => { const F = [0.32, 0.18, 0.45, 0.1, 0.27, 0.38]; const g = p(k, 0.1, d * 0.6, ease); return (
+    <g>{F.map((f, i) => <PBar key={i} x={CX} y={SY - 200 + i * 72} w={580} h={40} f={f * g} />)}</g>); },
+  /* none of them finished: half-built shapes, outlines only */
+  unfinished: ({k}) => (
+    <g>{range(6).map((i) => { const x = CX - 200 + (i % 3) * 200, y = SY - 130 + Math.floor(i / 3) * 210; const f = [0.4, 0.25, 0.55, 0.3, 0.6, 0.2][i]; return (
+      <g key={i}>
+        <rect x={x - 70} y={y - 70} width={140} height={140} rx={16} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="8 10" />
+        <rect x={x - 70} y={y + 70 - 140 * f} width={140} height={140 * f} rx={10} fill={C.navy} stroke={C.line} strokeWidth={3} />
+        {Math.floor(k * 2 + i) % 2 === 0 && <rect x={x - 3} y={y + 70 - 140 * f - 26} width={6} height={20} fill={C.glow} />}
+      </g>); })}</g>),
+  /* none in front of a customer: an empty shelf under a spotlight */
+  shop: ({k}) => (
+    <g>
+      <path d={`M${CX - 70},${SY - 300} L${CX - 260},${SY + 160} H${CX + 260} L${CX + 70},${SY - 300} Z`} fill={C.glow} opacity={0.07 + Math.sin(k * 2) * 0.02} />
+      <rect x={CX - 90} y={SY - 320} width={180} height={24} rx={8} fill={C.line} />
+      {[SY - 60, SY + 80].map((y) => <rect key={y} x={CX - 260} y={y} width={520} height={16} rx={6} fill={C.navy} stroke="#fff" strokeWidth={3} />)}
+      {range(4).map((i) => <rect key={i} x={CX - 220 + i * 120} y={SY - 150} width={80} height={86} rx={10} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="6 8" />)}
+    </g>),
+  /* ideas are easy: bulbs float up and pop like bubbles, effortless */
+  pop: ({k}) => (
+    <g>{range(8).map((i) => { const ph = (k * 0.6 + hash(i * 3.3)) % 1; const x = CX - 260 + hash(i * 7.1) * 520; const y = SY + 200 - ph * 480; const popd = ph > 0.85; return popd ? <g key={i}>{range(6).map((r) => { const a = (r / 6) * Math.PI * 2; const e = (ph - 0.85) / 0.15; return <line key={r} x1={x + Math.cos(a) * 30 * (1 + e)} y1={y + Math.sin(a) * 30 * (1 + e)} x2={x + Math.cos(a) * 50 * (1 + e)} y2={y + Math.sin(a) * 50 * (1 + e)} stroke={C.glow} strokeWidth={3} opacity={1 - e} />; })}</g> : <Bulb key={i} x={x} y={y} s={0.45} lit={0.8} />; })}</g>),
+  /* building is hard: the dot pushes a heavy block up a slope, slowly */
+  hill: ({k}) => { const u = 0.2 + ((k * 0.12) % 0.6); const x = CX - 280 + u * 560, y = SY + 180 - u * 300; const ang = -Math.atan2(300, 560) * 180 / Math.PI; return (
+    <g>
+      <line x1={CX - 300} y1={SY + 190} x2={CX + 300} y2={SY - 130} stroke="#fff" strokeWidth={5} />
+      <g transform={`translate(${x + 60} ${y - 70}) rotate(${ang})`}><rect x={-60} y={-60} width={120} height={120} rx={14} fill={C.navy} stroke="#fff" strokeWidth={4} /></g>
+      <Orb x={x - 30} y={y - 36} r={26} />
+    </g>); },
+  /* a new idea shows up and the old half-built one is dropped */
+  drop: ({k, d}) => { const e = p(k, d * 0.3, d * 0.75, inOut); return (
+    <g>
+      <g transform={`translate(${CX - 120} ${SY + e * 380}) rotate(${e * 40})`} opacity={1 - e}><rect x={-90} y={-30} width={180} height={140} rx={14} fill={C.navy} stroke={C.line} strokeWidth={3} /><rect x={-90} y={-110} width={180} height={80} rx={14} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="8 8" /></g>
+      <Bulb x={CX + 140} y={SY - 80 + (1 - e) * 60} s={0.5 + e * 0.5} lit={e} o={clamp(e * 2 + 0.2)} />
+    </g>); },
+  /* again: the pile of abandoned half-builds grows */
+  pile: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.9, lin) * 9); return (
+    <g>
+      <line x1={CX - 300} y1={SY + 200} x2={CX + 300} y2={SY + 200} stroke={C.grey} strokeWidth={3} />
+      {range(n).map((i) => { const r = i < 4 ? 0 : i < 7 ? 1 : 2; const c = i < 4 ? i : i < 7 ? i - 4 : i - 7; const x = CX - 180 + c * 120 + r * 60, y = SY + 150 - r * 90; return <g key={i} transform={`rotate(${Math.sin(i * 2.7) * 12} ${x} ${y})`}><rect x={x - 55} y={y - 45} width={110} height={90} rx={10} fill={C.navy} stroke={C.line} strokeWidth={3} /><rect x={x - 55} y={y - 45} width={110} height={36} rx={10} fill="none" stroke={C.dim} strokeWidth={2} strokeDasharray="6 6" /></g>; })}
+    </g>); },
+  /* someone else takes one idea: one bulb lights and moves forward, the rest fade back */
+  one: ({k, d}) => { const e = p(k, 0.1, d * 0.6, inOut); return (
+    <g>{BULBS.slice(0, 10).map((b, i) => i === 5 ? <Bulb key={i} x={lerp(b.x, CX, e)} y={lerp(b.y, SY - 60, e)} s={0.6 + e * 0.6} lit={1} /> : <Bulb key={i} x={b.x} y={b.y} s={0.6 - e * 0.15} o={1 - e * 0.75} />)}</g>); },
+  /* finds the problem, builds a simple fix: a gap in a line, a piece slots in */
+  problem: ({k, d}) => { const e = p(k, d * 0.35, d * 0.75, back); return (
+    <g>
+      <path d={`M${CX - 300},${SY} H${CX - 60} M${CX + 60},${SY} H${CX + 300}`} stroke="#fff" strokeWidth={10} strokeLinecap="round" />
+      {e < 0.95 && <circle cx={CX} cy={SY} r={70 + Math.sin(k * 6) * 6} fill="none" stroke={C.glow} strokeWidth={3} strokeDasharray="6 8" />}
+      <rect x={CX - 56} y={SY - 20 - (1 - e) * 220} width={112} height={40} rx={10} fill={C.b3} stroke="#fff" strokeWidth={3} />
+      <Orb x={CX - 300 + clamp((k - d * 0.75) / (d * 0.25)) * 560} y={SY - 44} r={22} o={e > 0.95 ? 1 : 0} />
+    </g>); },
+  /* in front of real people: the finished box on a lit stand, replies arriving */
+  stage: ({k}) => (
+    <g>
+      <ellipse cx={CX} cy={SY + 170} rx={230} ry={36} fill="none" stroke={C.line} strokeWidth={3} />
+      <Box x={CX} y={SY + 20} s={0.95} lit={0.6} />
+      {range(4).map((i) => { const ph = (k * 0.6 + i / 4) % 1; const sx = i % 2 ? CX + 280 : CX - 280; const x = lerp(sx, CX + (i % 2 ? 80 : -80), ph); const y = SY - 220 + i * 40 + ph * 60; return <g key={i} opacity={Math.sin(ph * Math.PI)}><Chat x={x} y={y} s={1.8} c="#fff" /></g>; })}
+    </g>),
+  /* and learns: a rough shape gets smoother with each round of feedback */
+  learn: ({k, d}) => { const w = 1 - p(k, 0.1, d * 0.9, inOut); const pts = range(41).map((i) => { const a = (i / 40) * Math.PI * 2; const r = 170 * (1 + w * 0.3 * (Math.sin(a * 3 + 1) * 0.6 + Math.sin(a * 7) * 0.4)); return `${i ? 'L' : 'M'}${CX + Math.cos(a) * r},${SY - 40 + Math.sin(a) * r}`; }).join(' ') + ' Z'; return (
+    <g>
+      <path d={pts} fill={w < 0.2 ? C.b3 : C.navy} stroke="#fff" strokeWidth={5} opacity={0.95} />
+      {range(3).map((i) => <circle key={i} cx={CX - 60 + i * 60} cy={SY + 200} r={10} fill={1 - w > (i + 1) / 3.2 ? C.glow : C.dim} />)}
+    </g>); },
+  /* not every idea pays, but an unfinished one never can: finished box with a maybe-coin vs an outline with nothing */
+  chance: ({k}) => (
+    <g>
+      <Box x={CX - 150} y={SY + 20} s={0.8} />
+      <circle cx={CX - 150} cy={SY - 170} r={34} fill="none" stroke={C.glow} strokeWidth={4} strokeDasharray="8 8" transform={`rotate(${k * 60} ${CX - 150} ${SY - 170})`} />
+      <circle cx={CX - 150} cy={SY - 170} r={60} fill="url(#eiHalo)" opacity={0.4 + Math.sin(k * 3) * 0.2} />
+      <Box x={CX + 160} y={SY + 20} s={0.8} done={false} />
+    </g>),
+  /* the market can't respond to what's only in your head: replies bounce off a thought bubble, then reach the box once it's out */
+  bubble: ({k, d}) => { const out = p(k, d * 0.5, d * 0.75, inOut); return (
+    <g>
+      <g opacity={1 - out}>
+        <ellipse cx={CX} cy={SY - 80} rx={230} ry={150} fill={C.navy} stroke={C.line} strokeWidth={3} />
+        {range(3).map((i) => <circle key={i} cx={CX - 40 + i * 30} cy={SY + 100 + i * 34} r={12 + i * 5} fill={C.navy} stroke={C.line} strokeWidth={3} />)}
+      </g>
+      <Box x={CX} y={lerp(SY - 100, SY + 30, out)} s={lerp(0.6, 0.9, out)} lit={out * 0.6} />
+      {range(3).map((i) => { const ph = (k * 0.8 + i / 3) % 1; const x = lerp(CX + 300, CX + 120, ph * (out > 0.5 ? 1 : 0.55)); return <g key={i} opacity={out > 0.5 ? Math.sin(ph * Math.PI) : Math.sin(ph * Math.PI) * 0.5}><Chat x={x} y={SY - 200 + i * 90} s={1.5} c={out > 0.5 ? '#fff' : C.grey} /></g>; })}
+    </g>); },
+  /* finish the one you started: of the six stuck bars, one fills to the end */
+  finish: ({k, d}) => { const F = [0.32, 0.18, 0.45, 0.1, 0.27, 0.38]; const e = p(k, 0.2, d * 0.85, inOut); return (
+    <g>{F.map((f, i) => i === 2 ? <PBar key={i} x={CX} y={SY - 200 + i * 72} w={580} h={40} f={lerp(f, 1, e)} glow={e > 0.9} /> : <PBar key={i} x={CX} y={SY - 200 + i * 72} w={580} h={40} f={f} o={1 - e * 0.6} />)}</g>); },
+  /* the ending: back to the crowd of bulbs, now dim, and one finished box that holds a coin */
+  final: ({k}) => { const e = p(k, 0.3, 3.0, inOut); return (
+    <g>
+      {BULBS.slice(0, 10).map((b, i) => <Bulb key={i} x={b.x} y={b.y - 90} s={0.4} o={0.4} />)}
+      <Box x={CX} y={SY + 90} s={0.8 + e * 0.15} lit={e * 0.8} />
+      <Coin x={CX} y={SY - 40 - e * 20} r={22 * e + 2} o={e} />
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};

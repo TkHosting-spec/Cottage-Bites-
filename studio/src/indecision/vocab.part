@@ -1,0 +1,186 @@
+/* ===================================================================== indecision helpers */
+/* one metaphor per shot: two paths (a dot circling in place vs a dot climbing steps), research piling up beside an
+   empty foundation, a progress bar that resets with every new idea, a fork where one dot simply goes, launches that
+   send back reactions. No concept words on screen. Safe stage: x within CX±300. */
+/* a small tool / option card */
+const OCard: React.FC<{x: number; y: number; i: number; s?: number; o?: number; lit?: boolean; rot?: number}> = ({x, y, i, s = 1, o = 1, lit, rot = 0}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    {lit && <circle r={120} fill="url(#eiHalo)" />}
+    <rect x={-60} y={-80} width={120} height={160} rx={18} fill={lit ? C.b3 : C.navy} stroke="#fff" strokeWidth={3} />
+    <circle cx={0} cy={-30} r={22} fill="none" stroke="#fff" strokeWidth={3} />
+    {i % 3 === 0 && <path d="M-10,-30 h20 M0,-40 v20" stroke="#fff" strokeWidth={3} />}
+    {i % 3 === 1 && <rect x={-9} y={-39} width={18} height={18} fill="#fff" />}
+    {i % 3 === 2 && <path d="M-10,-22 L0,-40 L10,-22 Z" fill="#fff" />}
+    <rect x={-40} y={18} width={80} height={9} rx={4} fill={C.line} opacity={0.8} />
+    <rect x={-40} y={38} width={56} height={9} rx={4} fill={C.grey} />
+  </g>
+);
+/* a lightbulb (an idea), lit 0..1 */
+const Bulb: React.FC<{x: number; y: number; s?: number; lit?: number; o?: number}> = ({x, y, s = 1, lit = 0, o = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {lit > 0 && <circle r={150} fill="url(#eiHalo)" opacity={lit} />}
+    <path d="M-50,-10 a50,50 0 1 1 100,0 c0,30 -22,40 -22,62 h-56 c0,-22 -22,-32 -22,-62 Z" fill={lit > 0.5 ? C.b3 : C.deep} stroke="#fff" strokeWidth={4} />
+    <path d="M-24,62 h48 M-20,78 h40" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
+  </g>
+);
+/* a staircase of n steps from (x0,y0) going up-right; lit steps glow */
+const Steps: React.FC<{x0: number; y0: number; n: number; lit: number; w?: number; h?: number}> = ({x0, y0, n, lit, w = 60, h = 40}) => (
+  <g>{range(n).map((i) => <rect key={i} x={x0 + i * w} y={y0 - (i + 1) * h} width={w - 6} height={(i + 1) * h} rx={6} fill={i < lit ? C.b3 : 'none'} stroke={i < lit ? '#fff' : C.dim} strokeWidth={3} />)}</g>
+);
+/* a research note */
+const Note: React.FC<{x: number; y: number; rot?: number; o?: number; s?: number}> = ({x, y, rot = 0, o = 1, s = 1}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    <rect x={-70} y={-50} width={140} height={100} rx={8} fill={C.card} />
+    <rect x={-54} y={-30} width={90} height={8} rx={4} fill={C.grey} />
+    <rect x={-54} y={-10} width={108} height={8} rx={4} fill={C.line} />
+    <rect x={-54} y={10} width={70} height={8} rx={4} fill={C.line} />
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* two paths: left, a dot circles in place; right, a dot climbs step by step */
+  paths: ({k, d}) => { const a = k * 2.6; const st = Math.min(5, Math.floor(p(k, 0.2, d * 0.95, lin) * 5.99)); return (
+    <g>
+      <line x1={CX} y1={SY - 280} x2={CX} y2={SY + 200} stroke={C.dim} strokeWidth={2} strokeDasharray="6 10" />
+      <circle cx={CX - 160} cy={SY - 20} r={90} fill="none" stroke={C.grey} strokeWidth={3} strokeDasharray="8 10" />
+      <Orb x={CX - 160 + Math.cos(a) * 90} y={SY - 20 + Math.sin(a) * 90} r={22} dim={0.6} />
+      <Steps x0={CX + 40} y0={SY + 160} n={5} lit={st} w={52} h={50} />
+      <Orb x={CX + 40 + Math.max(0, st - 0.5) * 52 + 23} y={SY + 160 - st * 50 - 24} r={22} />
+    </g>); },
+  /* the one doing it collects lessons: every step lights a new block above it */
+  circle: ({k, d}) => { const n = Math.floor(p(k, 0.1, d * 0.9, lin) * 8); return (
+    <g>
+      <circle cx={CX - 170} cy={SY - 20} r={90} fill="none" stroke={C.grey} strokeWidth={3} strokeDasharray="8 10" transform={`rotate(${k * 120} ${CX - 170} ${SY - 20})`} />
+      <Orb x={CX - 170} y={SY - 20} r={24} dim={0.6} />
+      {range(8).map((i) => <rect key={i} x={CX + 40 + (i % 4) * 64} y={SY + 60 - Math.floor(i / 4) * 64} width={54} height={54} rx={10} fill={i < n ? C.b3 : 'none'} stroke={i < n ? '#fff' : C.dim} strokeWidth={3} />)}
+      <Orb x={CX + 170} y={SY - 140} r={24} />
+    </g>); },
+  /* three weeks of research: 21 days, each one a magnifier, none a build */
+  calendar: ({k, d}) => { const n = Math.floor(p(k, 0.1, d * 0.9, lin) * 21); return (
+    <g>{range(21).map((i) => { const x = CX - 270 + (i % 7) * 90, y = SY - 180 + Math.floor(i / 7) * 110; const on = i < n; return (
+      <g key={i}>
+        <rect x={x - 36} y={y - 40} width={72} height={80} rx={12} fill={on ? C.navy : 'none'} stroke={on ? C.line : C.dim} strokeWidth={3} />
+        {on && <g stroke="#fff" strokeWidth={3.5} fill="none" strokeLinecap="round"><circle cx={x - 4} cy={y - 4} r={13} /><path d={`M${x + 6},${y + 6} l12,12`} /></g>}
+      </g>); })}</g>); },
+  /* five tools compared: cards shuffle and swap places, none gets picked */
+  tools: ({k}) => (
+    <g>{range(5).map((i) => { const ph = k * 0.9 + i * 0.2; const slot = (i + Math.floor(k * 1.2)) % 5; const x = CX - 240 + slot * 120; return <OCard key={i} x={x} y={SY - 40 + Math.sin(ph * 4) * 20} i={i} s={0.85} rot={Math.sin(ph * 3) * 6} />; })}
+      <g stroke={C.glow} strokeWidth={3} fill="none" opacity={0.7}><path d={`M${CX - 200},${SY + 110} q 200,60 400,0`} /><path d={`M${CX + 190},${SY + 100} l14,12 l-18,8`} /></g>
+    </g>),
+  /* you call it preparing: notes pile up beside an empty foundation */
+  notes: ({k, d}) => { const n = Math.floor(p(k, 0.1, d * 0.9, lin) * 10); return (
+    <g>
+      <line x1={CX - 320} y1={SY + 180} x2={CX + 320} y2={SY + 180} stroke={C.grey} strokeWidth={3} />
+      {range(n).map((i) => <Note key={i} x={CX - 160 + Math.sin(i * 2.3) * 14} y={SY + 140 - i * 26} rot={Math.sin(i * 1.7) * 8} s={0.95} />)}
+      <rect x={CX + 70} y={SY - 40} width={220} height={220} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="10 12" />
+    </g>); },
+  /* nothing is being built: an empty frame and a blinking cursor */
+  empty: ({k}) => (
+    <g>
+      <rect x={CX - 280} y={SY - 230} width={560} height={400} rx={24} fill={C.navy} stroke="#fff" strokeWidth={4} />
+      <rect x={CX - 250} y={SY - 200} width={500} height={340} rx={12} fill={C.deep} />
+      {Math.floor(k * 2.2) % 2 === 0 && <rect x={CX - 200} y={SY - 150} width={6} height={44} fill="#fff" />}
+      <rect x={CX - 200} y={SY + 100} width={400} height={8} rx={4} fill={C.dim} />
+    </g>),
+  /* a better idea shows up: the new bulb lights, the old one goes dark */
+  bulb: ({k, d}) => { const sw = p(k, d * 0.3, d * 0.65, inOut); return (
+    <g>
+      <Bulb x={CX - 140 - sw * 60} y={SY - 60} s={1.1 - sw * 0.25} lit={1 - sw} o={1 - sw * 0.5} />
+      <Bulb x={CX + 150} y={SY - 60 + (1 - sw) * 40} s={0.6 + sw * 0.6} lit={sw} o={clamp(sw * 2)} />
+    </g>); },
+  /* start all over again: the research bar fills, then snaps back to zero */
+  reset: ({k}) => { const ph = (k * 0.55) % 1; const f = ph < 0.8 ? ph / 0.8 : 1 - (ph - 0.8) / 0.2; return (
+    <g>
+      <rect x={CX - 300} y={SY - 40} width={600} height={60} rx={30} fill={C.bg} stroke={C.line} strokeWidth={3} />
+      <rect x={CX - 294} y={SY - 34} width={588 * f} height={48} rx={24} fill={C.b3} />
+      <g stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" transform={`translate(${CX} ${SY + 130}) rotate(${-k * 140})`}><path d="M-40,0 a40,40 0 1 1 12,28" /><path d="M-40,0 l-10,-16 M-40,0 l16,-6" /></g>
+    </g>); },
+  /* someone picks one: five options, one lifts and glows, the rest fall away */
+  pick: ({k, d}) => { const e = p(k, d * 0.3, d * 0.7, inOut); return (
+    <g>{range(5).map((i) => i === 2 ? <OCard key={i} x={CX} y={SY - 40 - e * 60} i={i} s={0.85 + e * 0.35} lit={e > 0.5} /> : <OCard key={i} x={CX - 240 + i * 120} y={SY - 40 + e * 260} i={i} s={0.85} o={1 - e} />)}</g>); },
+  /* launches something imperfect: a slightly dented box slides onto a lit stage */
+  launch: ({k, d}) => { const e = p(k, 0.1, d * 0.6, ease); return (
+    <g>
+      <ellipse cx={CX} cy={SY + 150} rx={260} ry={40} fill="none" stroke={C.line} strokeWidth={3} />
+      <path d={`M${CX - 200},${SY - 300} L${CX - 260},${SY + 150} M${CX + 200},${SY - 300} L${CX + 260},${SY + 150}`} stroke={C.glow} strokeWidth={2} opacity={0.4 * e} />
+      <g transform={`translate(${lerp(CX - 500, CX, e)} ${SY + 20})`}>
+        <path d="M-110,-120 L110,-120 L110,130 L-110,130 L-110,-60 L-90,-40 L-110,-20 Z" fill={C.b3} stroke="#fff" strokeWidth={4} strokeLinejoin="round" />
+        <path d="M-60,-30 h120 M-60,10 h80" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.6} />
+      </g>
+    </g>); },
+  /* just willing to decide: at the fork, one dot simply goes */
+  fork: ({k, d}) => { const u = p(k, d * 0.25, d * 0.9, inOut); const path = [[CX, SY + 200], [CX, SY + 40], [CX + 220, SY - 220]]; const [x, y] = along(path, u); return (
+    <g>
+      <path d={`M${CX},${SY + 200} V${SY + 40} L${CX - 220},${SY - 220} M${CX},${SY + 40} L${CX + 220},${SY - 220}`} fill="none" stroke={C.line} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+      {u > 0 && <path d={`M${CX},${SY + 200} V${Math.max(y, SY + 40)} ${u > 0.5 ? `L${x},${y}` : ''}`} fill="none" stroke={C.b3} strokeWidth={12} strokeLinecap="round" />}
+      <Orb x={x} y={y} r={30} />
+    </g>); },
+  /* a reaction: chat bubbles come back from the launched box */
+  reaction: ({k}) => (
+    <g>
+      <rect x={CX - 90} y={SY + 20} width={180} height={180} rx={20} fill={C.b3} stroke="#fff" strokeWidth={4} />
+      {range(4).map((i) => { const ph = (k * 0.7 + i / 4) % 1; const x = CX + (i % 2 ? 1 : -1) * (60 + ph * 160); const y = SY - ph * 250; return <g key={i} opacity={Math.sin(ph * Math.PI)}><Chat x={x} y={y} s={2.2} c="#fff" /></g>; })}
+    </g>),
+  /* a mistake: one block is marked wrong and swaps for a better one */
+  mistake: ({k, d}) => { const sw = p(k, d * 0.45, d * 0.8, inOut); return (
+    <g>{range(3).map((i) => { const x = CX - 200 + i * 200; const bad = i === 1; return (
+      <g key={i}>
+        {bad ? <g>
+          <g transform={`translate(${x} ${SY - 40 + sw * 300})`} opacity={1 - sw}><rect x={-70} y={-70} width={140} height={140} rx={18} fill={C.navy} stroke={C.grey} strokeWidth={4} /><path d="M-26,-26 L26,26 M26,-26 L-26,26" stroke={C.grey} strokeWidth={8} strokeLinecap="round" /></g>
+          <g transform={`translate(${x} ${SY - 40 - (1 - sw) * 300})`} opacity={sw}><rect x={-70} y={-70} width={140} height={140} rx={18} fill={C.b3} stroke="#fff" strokeWidth={4} /><Tick x={0} y={4} s={2.4} k={sw} /></g>
+        </g> : <g transform={`translate(${x} ${SY - 40})`}><rect x={-70} y={-70} width={140} height={140} rx={18} fill={C.b3} stroke="#fff" strokeWidth={4} /><Tick x={0} y={4} s={2.4} /></g>}
+      </g>); })}</g>); },
+  /* a better next step: the dot steps up to a new, higher block */
+  step: ({k, d}) => { const e = p(k, d * 0.2, d * 0.7, inOut); return (
+    <g>
+      <Steps x0={CX - 240} y0={SY + 180} n={4} lit={3 + (e > 0.6 ? 1 : 0)} w={120} h={70} />
+      <Orb x={lerp(CX - 240 + 2 * 120 + 57, CX - 240 + 3 * 120 + 57, e)} y={SY + 180 - lerp(3, 4, e) * 70 - 28 - Math.sin(e * Math.PI) * 80} r={28} />
+    </g>); },
+  /* thinking can't give you that: an empty thought cloud circling over a still dot */
+  think: ({k}) => (
+    <g>
+      <g transform={`translate(${CX} ${SY - 110})`}>{range(9).map((i) => { const a = (i / 9) * Math.PI * 2 + k * 0.6; return <circle key={i} cx={Math.cos(a) * 170} cy={Math.sin(a) * 100} r={44} fill={C.navy} stroke={C.line} strokeWidth={3} />; })}<ellipse rx={170} ry={100} fill={C.navy} /></g>
+      {range(3).map((i) => <circle key={i} cx={CX - 30 + i * 18} cy={SY + 40 + i * 40} r={10 + i * 4} fill={C.navy} stroke={C.line} strokeWidth={3} />)}
+      <Orb x={CX + 30} y={SY + 170} r={26} dim={0.6} />
+    </g>),
+  /* only doing can: the dot rolls forward and every tile it touches lights up */
+  doing: ({k, d}) => { const u = p(k, 0.05, d * 0.95, lin); const x = CX - 300 + u * 600; return (
+    <g>
+      {range(8).map((i) => { const tx = CX - 262 + i * 75; const on = x > tx; return <rect key={i} x={tx - 32} y={SY + 50} width={64} height={64} rx={12} fill={on ? C.b3 : 'none'} stroke={on ? '#fff' : C.dim} strokeWidth={3} />; })}
+      <Orb x={x} y={SY + 10} r={30} />
+    </g>); },
+  /* not reckless: a dot ricochets blindly off the walls */
+  reckless: ({k}) => { const tx = (k * 1.3) % 2, ty = (k * 0.9) % 2; const x = CX - 260 + (tx < 1 ? tx : 2 - tx) * 520, y = SY - 230 + (ty < 1 ? ty : 2 - ty) * 400; return (
+    <g>
+      <rect x={CX - 290} y={SY - 260} width={580} height={460} rx={20} fill="none" stroke={C.grey} strokeWidth={3} />
+      {range(10).map((i) => { const kk = k - i * 0.05; const ax = (kk * 1.3) % 2, ay = (kk * 0.9) % 2; return <circle key={i} cx={CX - 260 + (ax < 1 ? ax : 2 - ax) * 520} cy={SY - 230 + (ay < 1 ? ay : 2 - ay) * 400} r={20 - i * 1.6} fill={C.grey} opacity={0.4 - i * 0.035} />; })}
+      <Orb x={x} y={y} r={22} dim={0.6} />
+    </g>); },
+  /* choose, act, adjust: a steady path with small course corrections into the target */
+  steer: ({k, d}) => { const u = p(k, 0.05, d * 0.9, inOut); const N = 50; const pt = (t: number) => [CX - 280 + t * 520, SY + 120 - t * 260 + Math.sin(t * 9) * 40 * (1 - t)]; const pts = range(Math.floor(N * u) + 1).map((i) => pt(i / N)); const [x, y] = pt(u); return (
+    <g>
+      {[90, 55, 22].map((r, i) => <circle key={r} cx={CX + 240} cy={SY - 140} r={r} fill={i === 2 && u > 0.98 ? C.b3 : 'none'} stroke="#fff" strokeWidth={3} />)}
+      <polyline points={pts.map((q) => q.join(',')).join(' ')} fill="none" stroke={C.glow} strokeWidth={5} strokeLinecap="round" />
+      <Orb x={x} y={y} r={24} />
+    </g>); },
+  /* learn fast: build → feedback → improve, a loop spinning faster as the centre grows */
+  loopfast: ({k, d}) => { const sp = 1 + p(k, 0, d, lin) * 3; const a = k * sp * 1.6; const g = p(k, 0, d, lin); return (
+    <g>
+      <circle cx={CX} cy={SY - 40} r={210} fill="none" stroke={C.dim} strokeWidth={4} />
+      {range(3).map((i) => { const b = a + (i / 3) * Math.PI * 2; return <g key={i}><path d={`M${CX + Math.cos(b) * 210},${SY - 40 + Math.sin(b) * 210} A210,210 0 0 1 ${CX + Math.cos(b + 1.4) * 210},${SY - 40 + Math.sin(b + 1.4) * 210}`} fill="none" stroke={C.b3} strokeWidth={10} strokeLinecap="round" /><circle cx={CX + Math.cos(b + 1.4) * 210} cy={SY - 40 + Math.sin(b + 1.4) * 210} r={14} fill="#fff" /></g>; })}
+      <Coin x={CX} y={SY - 40} r={30 + g * 50} />
+    </g>); },
+  /* the ending: back to the two paths. Left: still circling, options piling up. Right: high up a lit staircase */
+  final: ({k}) => { const a = k * 2.6; const st = Math.min(7, Math.floor(p(k, 0.2, 3.5, lin) * 7.99)); return (
+    <g>
+      <line x1={CX} y1={SY - 280} x2={CX} y2={SY + 200} stroke={C.dim} strokeWidth={2} strokeDasharray="6 10" />
+      {range(8).map((i) => <OCard key={i} x={CX - 160 + Math.cos(i * 0.8 + k * 0.3) * 110} y={SY - 30 + Math.sin(i * 0.8 + k * 0.3) * 150} i={i} s={0.38} o={0.5} />)}
+      <Orb x={CX - 160 + Math.cos(a) * 60} y={SY - 30 + Math.sin(a) * 60} r={18} dim={0.6} />
+      <Steps x0={CX + 30} y0={SY + 190} n={7} lit={st} w={38} h={52} />
+      <Orb x={CX + 30 + Math.max(0, st - 0.5) * 38 + 16} y={SY + 190 - st * 52 - 20} r={18} />
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};

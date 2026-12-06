@@ -1,0 +1,231 @@
+{
+"duration": 58.998,
+"brand": 55.898,
+"lines": [
+{
+"s": 0,
+"e": 6.538,
+"head": "TEN BRILLIANT IDEAS.|NO MONEY.",
+"pill": "IDEAS 10 \u00b7 FINISHED 0",
+"demos": [
+"bulbs",
+"zero"
+]
+},
+{
+"s": 6.538,
+"e": 12.213,
+"head": "PLANS. TUTORIALS.|SIX PROJECTS STARTED.",
+"pill": "IDEAS 10 \u00b7 FINISHED 0",
+"demos": [
+"notebook",
+"saved",
+"six"
+]
+},
+{
+"s": 12.213,
+"e": 15.742,
+"head": "NONE FINISHED.|NONE IN FRONT OF A CUSTOMER.",
+"pill": "IDEAS 10 \u00b7 FINISHED 0",
+"demos": [
+"unfinished",
+"shop"
+]
+},
+{
+"s": 15.742,
+"e": 21.049,
+"head": "IDEAS ARE EASY.|BUILDING IS HARD.",
+"pill": "IDEAS 11 \u00b7 FINISHED 0",
+"demos": [
+"pop",
+"hill"
+]
+},
+{
+"s": 21.049,
+"e": 25.668,
+"head": "A NEW IDEA.|THE OLD ONE DROPPED. AGAIN.",
+"pill": "IDEAS 12 \u00b7 FINISHED 0",
+"demos": [
+"drop",
+"pile"
+]
+},
+{
+"s": 25.668,
+"e": 31.561,
+"head": "ONE IDEA. ONE PROBLEM.|ONE SIMPLE FIX.",
+"pill": "IDEAS 12 \u00b7 FINISHED 0",
+"demos": [
+"one",
+"problem"
+]
+},
+{
+"s": 31.561,
+"e": 35.551,
+"head": "IN FRONT OF REAL PEOPLE.|LEARN FROM THEM.",
+"pill": "IDEAS 12 \u00b7 FINISHED 1",
+"demos": [
+"stage",
+"learn"
+]
+},
+{
+"s": 35.551,
+"e": 40.096,
+"head": "NOT EVERY IDEA PAYS.|AN UNFINISHED ONE NEVER CAN.",
+"pill": "IDEAS 12 \u00b7 FINISHED 1",
+"demos": [
+"chance"
+]
+},
+{
+"s": 40.096,
+"e": 44.206,
+"head": "THE MARKET CAN'T SEE|WHAT'S IN YOUR HEAD.",
+"pill": "IDEAS 12 \u00b7 FINISHED 1",
+"demos": [
+"bubble"
+]
+},
+{
+"s": 44.206,
+"e": 49.257,
+"head": "NOT A NEW IDEA.|FINISH THE ONE YOU STARTED.",
+"pill": "IDEAS 12 \u00b7 FINISHED 1",
+"demos": [
+"finish"
+]
+},
+{
+"s": 49.257,
+"e": 55.898,
+"head": "IDEAS ARE|POSSIBILITIES.",
+"pill": "IDEAS 12 \u00b7 FINISHED 1",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 3.269,
+"id": "bulbs",
+"fx": "pop"
+},
+{
+"s": 3.269,
+"d": 3.269,
+"id": "zero",
+"fx": "glitch"
+},
+{
+"s": 6.538,
+"d": 1.892,
+"id": "notebook",
+"fx": "pop"
+},
+{
+"s": 8.43,
+"d": 1.892,
+"id": "saved",
+"fx": "wipe"
+},
+{
+"s": 10.321,
+"d": 1.892,
+"id": "six",
+"fx": "pop"
+},
+{
+"s": 12.213,
+"d": 1.764,
+"id": "unfinished",
+"fx": "flip"
+},
+{
+"s": 13.978,
+"d": 1.764,
+"id": "shop",
+"fx": "pop"
+},
+{
+"s": 15.742,
+"d": 2.653,
+"id": "pop",
+"fx": "blur"
+},
+{
+"s": 18.395,
+"d": 2.653,
+"id": "hill",
+"fx": "pop"
+},
+{
+"s": 21.049,
+"d": 2.309,
+"id": "drop",
+"fx": "glitch"
+},
+{
+"s": 23.358,
+"d": 2.309,
+"id": "pile",
+"fx": "pop"
+},
+{
+"s": 25.668,
+"d": 2.947,
+"id": "one",
+"fx": "wipe"
+},
+{
+"s": 28.614,
+"d": 2.947,
+"id": "problem",
+"fx": "pop"
+},
+{
+"s": 31.561,
+"d": 1.995,
+"id": "stage",
+"fx": "flip"
+},
+{
+"s": 33.556,
+"d": 1.995,
+"id": "learn",
+"fx": "pop"
+},
+{
+"s": 35.551,
+"d": 4.545,
+"id": "chance",
+"fx": "blur"
+},
+{
+"s": 40.096,
+"d": 4.11,
+"id": "bubble",
+"fx": "pop"
+},
+{
+"s": 44.206,
+"d": 5.051,
+"id": "finish",
+"fx": "glitch"
+},
+{
+"s": 49.257,
+"d": 6.641,
+"id": "final",
+"fx": "pop"
+}
+],
+"intr": [],
+"split": 51.767
+}

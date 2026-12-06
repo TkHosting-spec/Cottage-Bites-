@@ -1,0 +1,216 @@
+{
+"duration": 54.986,
+"brand": 51.886,
+"lines": [
+{
+"s": 0,
+"e": 5.548,
+"head": "STILL DECIDING?|SOMEONE'S ALREADY DOING.",
+"pill": "DAYS DECIDING 21 \u00b7 LESSONS 0",
+"demos": [
+"paths",
+"circle"
+]
+},
+{
+"s": 5.548,
+"e": 10.355,
+"head": "THREE WEEKS. FIVE TOOLS.|NOTHING LAUNCHED.",
+"pill": "DAYS DECIDING 21 \u00b7 LESSONS 0",
+"demos": [
+"calendar",
+"tools"
+]
+},
+{
+"s": 10.355,
+"e": 15.006,
+"head": "A BETTER IDEA?|START OVER. AGAIN.",
+"pill": "DAYS DECIDING 30 \u00b7 LESSONS 0",
+"demos": [
+"bulb",
+"reset"
+]
+},
+{
+"s": 15.006,
+"e": 21.174,
+"head": "LESS INFORMATION.|LAUNCHED ANYWAY.",
+"pill": "DAYS DECIDING 30 \u00b7 LESSONS 1",
+"demos": [
+"pick",
+"launch"
+]
+},
+{
+"s": 21.174,
+"e": 25.556,
+"head": "NOT SMARTER.|JUST WILLING TO DECIDE.",
+"pill": "DAYS DECIDING 30 \u00b7 LESSONS 2",
+"demos": [
+"fork"
+]
+},
+{
+"s": 25.556,
+"e": 31.591,
+"head": "A REACTION. A MISTAKE.|A BETTER NEXT STEP.",
+"pill": "DAYS DECIDING 30 \u00b7 LESSONS 5",
+"demos": [
+"reaction",
+"mistake",
+"step"
+]
+},
+{
+"s": 31.591,
+"e": 35.055,
+"head": "THINKING CAN'T.|DOING CAN.",
+"pill": "DAYS DECIDING 30 \u00b7 LESSONS 7",
+"demos": [
+"think",
+"doing"
+]
+},
+{
+"s": 35.055,
+"e": 39.968,
+"head": "NOT RECKLESS.|CHOOSE, ACT, ADJUST.",
+"pill": "DAYS DECIDING 30 \u00b7 LESSONS 9",
+"demos": [
+"reckless",
+"steer"
+]
+},
+{
+"s": 39.968,
+"e": 45.111,
+"head": "NOT PERFECT DECISIONS.|LEARN FAST.",
+"pill": "DAYS DECIDING 30 \u00b7 LESSONS 14",
+"demos": [
+"loopfast"
+]
+},
+{
+"s": 45.111,
+"e": 51.886,
+"head": "MAKE|THE CALL.",
+"pill": "DAYS DECIDING 30 \u00b7 LESSONS 20",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 2.774,
+"id": "paths",
+"fx": "pop"
+},
+{
+"s": 2.774,
+"d": 2.774,
+"id": "circle",
+"fx": "glitch"
+},
+{
+"s": 5.548,
+"d": 2.404,
+"id": "calendar",
+"fx": "pop"
+},
+{
+"s": 7.952,
+"d": 2.404,
+"id": "tools",
+"fx": "wipe"
+},
+{
+"s": 10.355,
+"d": 2.325,
+"id": "bulb",
+"fx": "pop"
+},
+{
+"s": 12.681,
+"d": 2.325,
+"id": "reset",
+"fx": "flip"
+},
+{
+"s": 15.006,
+"d": 3.084,
+"id": "pick",
+"fx": "pop"
+},
+{
+"s": 18.09,
+"d": 3.084,
+"id": "launch",
+"fx": "blur"
+},
+{
+"s": 21.174,
+"d": 4.382,
+"id": "fork",
+"fx": "pop"
+},
+{
+"s": 25.556,
+"d": 2.012,
+"id": "reaction",
+"fx": "glitch"
+},
+{
+"s": 27.568,
+"d": 2.012,
+"id": "mistake",
+"fx": "pop"
+},
+{
+"s": 29.579,
+"d": 2.012,
+"id": "step",
+"fx": "wipe"
+},
+{
+"s": 31.591,
+"d": 1.732,
+"id": "think",
+"fx": "pop"
+},
+{
+"s": 33.323,
+"d": 1.732,
+"id": "doing",
+"fx": "flip"
+},
+{
+"s": 35.055,
+"d": 2.457,
+"id": "reckless",
+"fx": "pop"
+},
+{
+"s": 37.511,
+"d": 2.457,
+"id": "steer",
+"fx": "blur"
+},
+{
+"s": 39.968,
+"d": 5.143,
+"id": "loopfast",
+"fx": "pop"
+},
+{
+"s": 45.111,
+"d": 6.775,
+"id": "final",
+"fx": "glitch"
+}
+],
+"intr": [],
+"split": 47.067
+}

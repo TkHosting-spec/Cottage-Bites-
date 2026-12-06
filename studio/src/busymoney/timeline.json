@@ -1,0 +1,252 @@
+{
+"duration": 60.038,
+"brand": 56.938,
+"lines": [
+{
+"s": 0,
+"e": 5.838,
+"head": "TO-DO LIST: EMPTY.|BANK ACCOUNT: THE SAME.",
+"pill": "TASKS DONE 24 \u00b7 PROGRESS 0%",
+"demos": [
+"todo",
+"bank"
+]
+},
+{
+"s": 5.838,
+"e": 11.401,
+"head": "MESSAGES. FOLDERS.|ANOTHER TUTORIAL.",
+"pill": "TASKS DONE 37 \u00b7 PROGRESS 0%",
+"demos": [
+"inbox",
+"tabs"
+]
+},
+{
+"s": 11.401,
+"e": 15.878,
+"head": "THE PROJECT THAT MATTERS|HASN'T MOVED.",
+"pill": "TASKS DONE 41 \u00b7 PROGRESS 2%",
+"demos": [
+"project",
+"crowd"
+]
+},
+{
+"s": 15.878,
+"e": 21.131,
+"head": "EASY TASKS|FEEL GOOD.",
+"pill": "TASKS DONE 48 \u00b7 PROGRESS 2%",
+"demos": [
+"ticks",
+"heavy"
+]
+},
+{
+"s": 21.131,
+"e": 26.217,
+"head": "EVERY SWITCH|COSTS YOU THE THREAD.",
+"pill": "TASKS DONE 52 \u00b7 PROGRESS 2%",
+"demos": [
+"split",
+"thread"
+]
+},
+{
+"s": 26.217,
+"e": 30.307,
+"head": "PLANNING ISN'T PROGRESS.|BUILDING IS.",
+"pill": "TASKS DONE 54 \u00b7 PROGRESS 2%",
+"demos": [
+"plan",
+"build"
+]
+},
+{
+"s": 30.307,
+"e": 34.727,
+"head": "BUSY KEEPS YOU OCCUPIED.|FOCUS MOVES YOU FORWARD.",
+"pill": "TASKS DONE 3 \u00b7 PROGRESS 20%",
+"demos": [
+"clear",
+"forward"
+]
+},
+{
+"s": 34.727,
+"e": 40.624,
+"head": "THE PRODUCT. THE SKILL.|THE OFFER.",
+"pill": "TASKS DONE 3 \u00b7 PROGRESS 45%",
+"demos": [
+"product",
+"skill",
+"offer"
+]
+},
+{
+"s": 40.624,
+"e": 45.567,
+"head": "NOT PAID TOMORROW.|BUILT OVER TIME.",
+"pill": "TASKS DONE 3 \u00b7 PROGRESS 60%",
+"demos": [
+"jar",
+"curve"
+]
+},
+{
+"s": 45.567,
+"e": 51.259,
+"head": "DOES THIS MOVE ME|TOWARDS THE RESULT?",
+"pill": "TASKS DONE 1 \u00b7 PROGRESS 80%",
+"demos": [
+"gate",
+"aim"
+]
+},
+{
+"s": 51.259,
+"e": 56.938,
+"head": "STOP COUNTING|TASKS.",
+"pill": "TASKS DONE 1 \u00b7 PROGRESS 100%",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 2.919,
+"id": "todo",
+"fx": "pop"
+},
+{
+"s": 2.919,
+"d": 2.919,
+"id": "bank",
+"fx": "glitch"
+},
+{
+"s": 5.838,
+"d": 2.782,
+"id": "inbox",
+"fx": "pop"
+},
+{
+"s": 8.62,
+"d": 2.782,
+"id": "tabs",
+"fx": "wipe"
+},
+{
+"s": 11.401,
+"d": 2.238,
+"id": "project",
+"fx": "pop"
+},
+{
+"s": 13.64,
+"d": 2.238,
+"id": "crowd",
+"fx": "flip"
+},
+{
+"s": 15.878,
+"d": 2.627,
+"id": "ticks",
+"fx": "pop"
+},
+{
+"s": 18.505,
+"d": 2.627,
+"id": "heavy",
+"fx": "blur"
+},
+{
+"s": 21.131,
+"d": 2.543,
+"id": "split",
+"fx": "pop"
+},
+{
+"s": 23.674,
+"d": 2.543,
+"id": "thread",
+"fx": "glitch"
+},
+{
+"s": 26.217,
+"d": 2.045,
+"id": "plan",
+"fx": "pop"
+},
+{
+"s": 28.262,
+"d": 2.045,
+"id": "build",
+"fx": "wipe"
+},
+{
+"s": 30.307,
+"d": 2.21,
+"id": "clear",
+"fx": "pop"
+},
+{
+"s": 32.517,
+"d": 2.21,
+"id": "forward",
+"fx": "flip"
+},
+{
+"s": 34.727,
+"d": 1.966,
+"id": "product",
+"fx": "pop"
+},
+{
+"s": 36.693,
+"d": 1.966,
+"id": "skill",
+"fx": "blur"
+},
+{
+"s": 38.658,
+"d": 1.966,
+"id": "offer",
+"fx": "pop"
+},
+{
+"s": 40.624,
+"d": 2.471,
+"id": "jar",
+"fx": "glitch"
+},
+{
+"s": 43.096,
+"d": 2.471,
+"id": "curve",
+"fx": "pop"
+},
+{
+"s": 45.567,
+"d": 2.846,
+"id": "gate",
+"fx": "wipe"
+},
+{
+"s": 48.413,
+"d": 2.846,
+"id": "aim",
+"fx": "pop"
+},
+{
+"s": 51.259,
+"d": 5.679,
+"id": "final",
+"fx": "flip"
+}
+],
+"intr": [],
+"split": 53.654
+}
