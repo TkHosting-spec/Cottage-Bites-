@@ -415,7 +415,7 @@ export const Twice: React.FC<{audio?: string}> = ({audio}) => {
   const SPACE = 1100, GL = 0.8, FY = 1500, Z = 1.2;
   const smooth = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
   const lineOf = (tt: number) => { let q = 0; while (q < lines.length - 1 && lines[q + 1].s <= tt) q++; return q; };
-  const act = (q: number) => (q <= 5 ? 0 : q <= 6 ? 1 : 2);
+  const act = (q: number) => (q <= 4 ? 0 : q <= 5 ? 1 : 2);
   const ai = act(li);
   const actStart = lines[lines.findIndex((_, q) => act(q) === ai)].s;
   const gl = ai > 0 ? smooth(clamp((t - actStart + 0.05) / GL)) : 1;

@@ -1,10 +1,10 @@
 {
-"duration": 57.923,
-"brand": 54.823,
+"duration": 44.909,
+"brand": 41.809,
 "lines": [
 {
 "s": 0,
-"e": 6.62,
+"e": 5.92,
 "head": "MISSING ONE DAY|WON'T RUIN IT.",
 "pill": "DAYS DONE 20 \u00b7 COMEBACKS 0",
 "demos": [
@@ -13,8 +13,8 @@
 ]
 },
 {
-"s": 6.62,
-"e": 11.161,
+"s": 5.92,
+"e": 10.401,
 "head": "THREE WEEKS STRAIGHT.|THEN ONE DAY SLIPS.",
 "pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
 "demos": [
@@ -23,8 +23,8 @@
 ]
 },
 {
-"s": 11.161,
-"e": 15.948,
+"s": 10.401,
+"e": 14.888,
 "head": "\"IT'S OVER.|THE STREAK IS GONE.\"",
 "pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
 "demos": [
@@ -33,8 +33,8 @@
 ]
 },
 {
-"s": 15.948,
-"e": 21.307,
+"s": 14.888,
+"e": 19.827,
 "head": "IT'S NOT OVER.|START AGAIN TOMORROW.",
 "pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
 "demos": [
@@ -43,8 +43,8 @@
 ]
 },
 {
-"s": 21.307,
-"e": 25.673,
+"s": 19.827,
+"e": 24.133,
 "head": "ONE MISS IS A STUMBLE.|TWO IS A PATTERN.",
 "pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
 "demos": [
@@ -53,18 +53,8 @@
 ]
 },
 {
-"s": 25.673,
-"e": 32.55,
-"head": "CRACKED SCREEN?|DON'T SMASH THE PHONE.",
-"pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
-"demos": [
-"phonecrack",
-"smash"
-]
-},
-{
-"s": 32.55,
-"e": 37.058,
+"s": 24.133,
+"e": 28.121,
 "head": "NO PERFECT RECORD.|A FAST COMEBACK.",
 "pill": "DAYS DONE 21 \u00b7 COMEBACKS 1",
 "demos": [
@@ -73,8 +63,8 @@
 ]
 },
 {
-"s": 37.058,
-"e": 40.712,
+"s": 28.121,
+"e": 31.715,
 "head": "MISSED THE GYM?|GO TOMORROW.",
 "pill": "DAYS DONE 22 \u00b7 COMEBACKS 1",
 "demos": [
@@ -83,17 +73,8 @@
 ]
 },
 {
-"s": 40.712,
-"e": 43.229,
-"head": "MISSED THE MORNING?|WIN THE AFTERNOON.",
-"pill": "DAYS DONE 23 \u00b7 COMEBACKS 2",
-"demos": [
-"dayring"
-]
-},
-{
-"s": 43.229,
-"e": 47.048,
+"s": 31.715,
+"e": 34.834,
 "head": "BAD DAYS WILL COME.|DON'T LET THEM STAY.",
 "pill": "DAYS DONE 24 \u00b7 COMEBACKS 2",
 "demos": [
@@ -102,8 +83,8 @@
 ]
 },
 {
-"s": 47.048,
-"e": 54.823,
+"s": 34.834,
+"e": 41.809,
 "head": "NEVER|MISS TWICE.",
 "pill": "DAYS DONE 28 \u00b7 COMEBACKS 3",
 "demos": [
@@ -114,125 +95,107 @@
 "demos": [
 {
 "s": 0.0,
-"d": 3.31,
+"d": 2.96,
 "id": "rhythm",
 "fx": "pop"
 },
 {
-"s": 3.31,
-"d": 3.31,
+"s": 2.96,
+"d": 2.96,
 "id": "chain",
 "fx": "glitch"
 },
 {
-"s": 6.62,
-"d": 2.271,
+"s": 5.92,
+"d": 2.241,
 "id": "mornings",
 "fx": "pop"
 },
 {
-"s": 8.891,
-"d": 2.271,
+"s": 8.161,
+"d": 2.241,
 "id": "late",
 "fx": "wipe"
 },
 {
-"s": 11.161,
-"d": 2.394,
+"s": 10.401,
+"d": 2.243,
 "id": "crack",
 "fx": "pop"
 },
 {
-"s": 13.555,
-"d": 2.394,
+"s": 12.645,
+"d": 2.243,
 "id": "zero",
 "fx": "flip"
 },
 {
-"s": 15.948,
-"d": 2.679,
+"s": 14.888,
+"d": 2.469,
 "id": "monday",
 "fx": "pop"
 },
 {
-"s": 18.628,
-"d": 2.679,
+"s": 17.357,
+"d": 2.469,
 "id": "tomorrow",
 "fx": "blur"
 },
 {
-"s": 21.307,
-"d": 2.183,
+"s": 19.827,
+"d": 2.153,
 "id": "onegap",
 "fx": "pop"
 },
 {
-"s": 23.49,
-"d": 2.183,
+"s": 21.98,
+"d": 2.153,
 "id": "pattern",
 "fx": "glitch"
 },
 {
-"s": 25.673,
-"d": 3.439,
-"id": "phonecrack",
-"fx": "pop"
-},
-{
-"s": 29.111,
-"d": 3.439,
-"id": "smash",
-"fx": "wipe"
-},
-{
-"s": 32.55,
-"d": 2.254,
+"s": 24.133,
+"d": 1.994,
 "id": "record",
 "fx": "pop"
 },
 {
-"s": 34.804,
-"d": 2.254,
+"s": 26.127,
+"d": 1.994,
 "id": "bounce",
-"fx": "flip"
+"fx": "wipe"
 },
 {
-"s": 37.058,
-"d": 1.827,
+"s": 28.121,
+"d": 1.797,
 "id": "gym",
 "fx": "pop"
 },
 {
-"s": 38.885,
-"d": 1.827,
+"s": 29.918,
+"d": 1.797,
 "id": "timer",
+"fx": "flip"
+},
+{
+"s": 31.715,
+"d": 1.56,
+"id": "badday",
+"fx": "pop"
+},
+{
+"s": 33.275,
+"d": 1.56,
+"id": "normal",
 "fx": "blur"
 },
 {
-"s": 40.712,
-"d": 2.517,
-"id": "dayring",
-"fx": "pop"
-},
-{
-"s": 43.229,
-"d": 1.91,
-"id": "badday",
-"fx": "glitch"
-},
-{
-"s": 45.139,
-"d": 1.91,
-"id": "normal",
-"fx": "pop"
-},
-{
-"s": 47.048,
-"d": 7.775,
+"s": 34.834,
+"d": 6.975,
 "id": "finale",
-"fx": "wipe"
+"fx": "pop"
 }
 ],
 "intr": [],
-"split": 49.306
+"split": 37.092
 }
