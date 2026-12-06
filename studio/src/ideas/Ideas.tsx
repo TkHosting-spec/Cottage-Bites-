@@ -309,7 +309,7 @@ const D: Record<string, React.FC<DP>> = {
       {range(5).map((i) => <rect key={i} x={CX - 250} y={SY - 190 + i * 50} width={[200, 160, 220, 140, 180][(i + pg) % 5]} height={10} rx={5} fill={C.line} opacity={0.7} />)}
       <g transform={`translate(${CX} 0) scale(${Math.cos(fl * Math.PI)} 1) translate(${-CX} 0)`}>
         <rect x={CX} y={SY - 230} width={280} height={400} rx={14} fill={C.deep} stroke="#fff" strokeWidth={3} />
-        {fl < 0.5 && <g stroke={C.glow} strokeWidth={4} fill="none"><circle cx={CX + 140} cy={SY - 70} r={50 + (pg % 3) * 10} /><path d={`M${CX + 60},${SY + 60} l80,-50 l80,50`} /></g>}
+        {fl < 0.5 && <g stroke={C.glow} strokeWidth={4} fill="none"><rect x={CX + 50} y={SY - 150} width={70} height={50} rx={8} /><rect x={CX + 160} y={SY - 150} width={70} height={50} rx={8} /><rect x={CX + 105} y={SY + 10 + (pg % 3) * 10} width={70} height={50} rx={8} /><path d={`M${CX + 85},${SY - 100} L${CX + 130},${SY + 10} M${CX + 195},${SY - 100} L${CX + 150},${SY + 10}`} /></g>}
       </g>
     </g>); },
   /* a folder of saved tutorials: bookmark ribbons drop onto more and more video cards */
