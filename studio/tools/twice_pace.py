@@ -7,7 +7,7 @@ Usage: python3 tools/repeat_pace.py <raw.mp3> <lines.json> <out.wav> <out_lines.
 import json, subprocess, sys, tempfile, os
 raw, lines_p, out_wav, out_json = sys.argv[1:5]
 L = json.load(open(lines_p))
-CH = {1: 1.3, 4: 0.8, 6: 1.0, 7: 0.7, 10: 1.1}  # breathing pauses (line index: gap before it)
+CH = {1: 1.3, 3: 0.8, 4: 0.6, 6: 0.9, 7: 0.7, 10: 1.2}  # breathing pauses (line index: gap before it)
 BREATH = set()
 SR = 48000
 PACE = 'silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.35:stop_threshold=-42dB:stop_silence=0.24'

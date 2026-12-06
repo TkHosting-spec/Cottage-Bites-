@@ -1,11 +1,11 @@
-"""THEIR OPINIONS MEAN NOTHING: house-sound score + SFX + voiceover mix (series short engine, Wealth Is Quieter v3 palette).
-Never Miss Twice: one steady D major section from start to finish (client: no changing energy).
-Cards land with swishes and taps; signals tick; builds get clicks; reveals chime.
+"""NEVER MISS TWICE (motivational re-cut): house-sound score + voiceover mix (series short engine).
+Client: no background noise, peak inspirational. Every layer is tonal and clean: no noise beds, no whooshes,
+no risers, no tick pulse, no bow noise. Felt-piano arpeggios, clean string ensemble and sub bass on an uplifting
+D major I-V-vi-IV loop, one continuous build (piano and strings from the start, a soft kick after the turn,
+high strings for the comeback, taiko and full chords on the last line), crown bell on the end card.
+100 % original, generated in code (tools/audiolib.py). Voice at -16 LUFS, score under it, master -14 LUFS / -1.2 dBTP.
 
-usage: python3 tools/soundtrack_short.py <timeline.json> <voiceover.wav> <out_dir> <public_wav>
-100 % original, generated in code (tools/audiolib.py). Felt-piano arpeggios over a supersaw pad and sub bass with a soft
-tick pulse: D minor for the problem, lifting to D major with a kick for the answer; soft whoosh on every camera flight,
-tactile reveals, crown bell on the end card. Voice at −16 LUFS, score 8 dB under, master −14 LUFS / −1.2 dBTP.
+usage: python3 tools/soundtrack_twice.py <timeline.json> <voiceover.wav> <out_dir> <public_wav>
 """
 import json
 import os
@@ -54,74 +54,92 @@ MUS, SFX = Bus(), Bus()
 BPM = 88
 b = 60 / BPM
 bar = 4 * b
-MIN = [['D2', 'A2', 'F3', 'A3'], ['A#1', 'F2', 'D3', 'F3'], ['G1', 'D2', 'A#2', 'D3'], ['A1', 'E2', 'C#3', 'E3']]
-MAJ = [['D2', 'A2', 'F#3', 'A3'], ['B1', 'F#2', 'D3', 'F#3'], ['G1', 'D2', 'B2', 'D3'], ['A1', 'E2', 'C#3', 'E3']]
-PMIN = [['A4', 'D5', 'F5'], ['A#4', 'D5', 'F5'], ['G4', 'A#4', 'D5'], ['A4', 'C#5', 'E5']]
-PMAJ = [['A4', 'D5', 'F#5'], ['B4', 'D5', 'F#5'], ['G4', 'B4', 'D5'], ['A4', 'C#5', 'E5']]
+PROG = [['D2', 'A2', 'D3', 'F#3', 'A3'], ['A1', 'E2', 'C#3', 'E3', 'A3'], ['B1', 'F#2', 'B2', 'D3', 'F#3'], ['G1', 'D2', 'B2', 'D3', 'G3']]
+ARP = [['D4', 'F#4', 'A4', 'D5', 'A4', 'F#4', 'A4', 'D5'], ['C#4', 'E4', 'A4', 'C#5', 'A4', 'E4', 'A4', 'C#5'],
+       ['B3', 'D4', 'F#4', 'B4', 'F#4', 'D4', 'F#4', 'B4'], ['B3', 'D4', 'G4', 'B4', 'G4', 'D4', 'G4', 'D5']]
+TOP = [['D5', 'F#5', 'A5'], ['C#5', 'E5', 'A5'], ['B4', 'D5', 'F#5'], ['B4', 'D5', 'G5']]
 
 
-def section(t0, t1, prog, piano, kick=False, pulse=True, vel=1.0, cut=(400, 1400), seed=1):
-    t, n = t0, 0
-    while t < t1 - 0.05:
-        ch = prog[n % 4]
-        dd = min(bar, t1 - t)
-        MUS.add(A.supersaw_pad(ch[1:], dd + 0.6, 0.6, 0.9, cut, seed + n), t, 0.07 * vel, send=0.55)
-        MUS.add(A.bass_note(ch[0], dd * 0.95, 180, 0.7), t, 0.18 * vel)
-        for j, nm in enumerate(piano[n % 4]):
-            if t + j * b * 0.66 < t1:
-                MUS.add(A.felt_piano(nm, 0.38, 3.0), t + j * b * 0.66, 0.19 * vel, pan=(j - 1) * 0.3, send=0.65)
-        for j in range(8):
-            tj = t + j * b / 2
-            if tj >= t1:
-                break
-            if pulse:
-                MUS.add(A.tick(1.5, 0.04, 0.2), tj, 0.03 * vel, pan=0.2 if j % 2 else -0.2)
-            if kick and j % 4 == 0:
-                MUS.add(A.kick(0.45), tj, 0.17 * vel)
-        t += bar
-        n += 1
+def clean_strings(notes, dur, a, r, cutoff, seed, vib=6.0):
+    """Ensemble strings without bow noise (client: no background noise)."""
+    n = int(dur * SR)
+    r_ = np.random.default_rng(seed)
+    t = np.arange(n) / SR
+    vib_amt = np.clip((t - 0.4) / 1.2, 0, 1) * vib
+    L, R = np.zeros(n), np.zeros(n)
+    for nm in notes:
+        f0 = A.note_hz(nm)
+        for k in range(4):
+            rate = r_.uniform(4.6, 5.8)
+            cents = r_.uniform(-5, 5) + vib_amt * np.sin(2 * np.pi * rate * t + r_.uniform(0, 6)) / 6
+            v = A.polyblep_saw(f0 * 2 ** (cents / 1200), n, r_.random())
+            pan = ((k % 2) * 2 - 1) * 0.6
+            L += v * (1 - pan) * 0.5
+            R += v * (1 + pan) * 0.5
+    st = A.stereo_spread(L, R) / (len(notes) * 4) ** 0.5
+    st = A.filt(st, 'lowpass', cutoff, 2)
+    st = st + A.filt(st, 'bandpass', [700, 1600]) * 0.3
+    st = A.filt(st, 'highpass', 90, 2)
+    return st * A.env_adsr(n, a, r, 1.4)[:, None]
 
 
-turn = LN[3]['s']
-section(0.0, BRAND - 0.2, MAJ, PMAJ, pulse=True, vel=0.9, cut=(800, 2800), seed=30)  # v3: one steady section, no mood switch
-# end card
-MUS.add(A.supersaw_pad(['D3', 'A3', 'D4', 'F#4'], DUR - BRAND + 0.5, 0.5, 2.0, (900, 3400), 70), BRAND - 0.3, 0.1, send=0.6)
-for k, nm in enumerate(['A4', 'D5', 'F#5']):
-    MUS.add(A.felt_piano(nm, 0.42, 3.0), BRAND + k * 0.4, 0.2, send=0.65)
+def sub_hit(dur=2.5, f0=70, f1=40):
+    """A clean tonal low impact (sine sweep, no noise)."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = f1 + (f0 - f1) * np.exp(-t / 0.15)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.8)
+    return np.tanh(y * 1.8) * np.minimum(1, t / 0.004)
+
+
+turn = LN[3]['s']          # "No. It's not over."
+comeback = LN[6]['s']      # "You need a fast comeback."
+final = LN[-1]['s']        # "Never miss twice."
+END = BRAND - 0.2
+
+
+def energy(t):  # one continuous build from 0.62 to 1.0, a touch more on the last line
+    return 0.62 + 0.33 * min(1.0, t / final) + (0.08 if t >= final else 0.0)
+
+
+t, n = 0.0, 0
+while t < END - 0.05:
+    ch, e = PROG[n % 4], energy(t)
+    dd = min(bar, END - t)
+    cut = 1100 + 2400 * (e - 0.62) / 0.43
+    MUS.add(clean_strings(ch[1:], dd + 0.7, 0.5, 1.0, cut, 40 + n), t, 0.16 * e, send=0.5)
+    MUS.add(A.bass_note(ch[0], dd * 0.95, 200, 0.8), t, 0.22 * e)
+    for j, nm in enumerate(ARP[n % 4]):
+        tj = t + j * b / 2
+        if tj < END:
+            MUS.add(A.felt_piano(nm, 0.36 + 0.06 * (j % 4 == 0), 2.6), tj, 0.16 * e, pan=((j % 4) - 1.5) * 0.25, send=0.6)
+    if t >= comeback:  # high strings carry the comeback
+        MUS.add(clean_strings(TOP[n % 4], dd + 0.7, 0.8, 1.2, 4200, 90 + n), t, 0.08 * e, send=0.6)
+    for j in range(4):
+        tj = t + j * b
+        if tj >= END:
+            break
+        if t >= turn and j in (0, 2):
+            MUS.add(A.kick(0.5), tj, 0.16 * e)
+        if t >= final and j == 0:
+            MUS.add(A.taiko(0.8), tj, 0.14)
+    t += bar
+    n += 1
+
+# the turn ("No.") and the last line land on a clean low hit and a bell
+for tt, g in ((turn, 0.12), (final, 0.16)):
+    SFX.add(sub_hit(), tt, g)
+    SFX.add(A.bell('D6', 2.4, 0.9), tt + 0.02, 0.05, send=0.6)
+# soft bell accents on the comeback beats
+for d in T['demos']:
+    if d['id'] in ('tomorrow', 'bounce', 'finale'):
+        SFX.add(A.bell('A6', 1.4, 0.5), d['s'] + 0.6, 0.035, send=0.6)
+# end card: full chord, piano, crown bell
+MUS.add(clean_strings(['D3', 'A3', 'D4', 'F#4', 'A4'], DUR - BRAND + 0.6, 0.4, 2.0, 3600, 70), BRAND - 0.3, 0.16, send=0.6)
+for k, nm in enumerate(['A4', 'D5', 'F#5', 'A5']):
+    MUS.add(A.felt_piano(nm, 0.42, 3.0), BRAND + k * 0.3, 0.2, send=0.65)
 SFX.add(A.bell('D6', 3.0, 1.2), BRAND + 0.3, 0.1, send=0.6)
 SFX.add(A.shimmer(['A6', 'D7'], 2.4, 0.1, 1.8), BRAND + 0.3, 0.04, send=0.6)
-
-# camera flights + reveals
-seen = set()
-for s in T['shots']:
-    if s['g'] in seen:
-        continue
-    seen.add(s['g'])
-    t0, sc = s['g'], s['scene']
-    if t0 > 0.2:
-        SFX.add(A.whoosh(0.9, 300, 1500, -0.3, 0.3) * 0.2, t0 - 0.15, 0.08)
-    if sc in ('rhythm', 'mornings', 'drift', 'normal', 'finale'):
-        for n in range(6):
-            SFX.add(A.wood_click(0.8 + n * 0.03), t0 + 0.3 + n * 0.2, 0.06, pan=(-1) ** n * 0.4)
-    elif sc in ('late', 'monday', 'timer'):
-        for k in range(12):
-            SFX.add(A.tick(2.4, 0.03, 0.4), t0 + 0.15 + k * 0.11, 0.05, pan=((k % 5) - 2) * 0.3)
-    elif sc in ('bounce', 'record', 'dayring'):
-        SFX.add(A.riser(1.6, 160, 1300), t0 + 0.2, 0.06)
-    elif sc in ('chain', 'onegap', 'pattern', 'badday', 'gym'):
-        SFX.add(A.whoosh(1.0, 400, 2400, 0.4, -0.4) * 0.3, t0 + 0.5, 0.08)
-    elif sc in ('crack', 'zero', 'smash', 'phonecrack'):
-        SFX.add(A.boom(0.25, 0.9, 70, 40), t0 + 0.7, 0.07)
-        SFX.add(A.bell('D6', 1.2, 0.4), t0 + 0.72, 0.05, send=0.5)
-        SFX.add(A.bell('A6', 0.8, 0.2), t0 + 0.9, 0.03, send=0.5)
-    elif sc in ('unasked', 'email', 'shield', 'oldmap'):
-        for k in range(4):
-            SFX.add(A.bell('A6', 0.5, 0.12), t0 + 0.4 + k * 0.3, 0.022)
-# notifications: a filtered swish as each one slides in, a soft tap as it lands
-for ti in INTR:
-    SFX.add(A.whoosh(0.35, 900, 5200, -0.5, 0.5) * 0.35, ti - 0.12, 0.09)
-    SFX.add(A.wood_click(1.3), ti + 0.4, 0.035)
-# the turn: shockwave as the rethink begins
 
 
 hall = A.make_ir(2.4, 0.9, 0.45, 0.02, 9).astype(np.float32)
@@ -132,7 +150,7 @@ M = int(DUR * SR)
 bed = (music + sfx)[:M]
 for c in range(2):
     bed[:, c] -= A.filt(bed[:, c], 'bandpass', [1500, 4500]) * 0.45
-g = 10 ** ((-24.0 - A.lufs_integrated(bed)) / 20)
+g = 10 ** ((-23.0 - A.lufs_integrated(bed)) / 20)
 bed *= g
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', VO, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
 vo = np.frombuffer(raw, np.float32).copy()

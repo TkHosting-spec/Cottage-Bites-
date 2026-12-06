@@ -56,6 +56,12 @@ const D: Record<string, React.FC<DP>> = {
       {range(5).map((i) => { const x = CX - 300 + (i - u) * 220; const o = clamp(1 - Math.abs(x - CX) / 520); return <g key={i} opacity={o}><Page x={x} y={SY - 110} top="RESTART" big="MON" glow={i === Math.round(u)} /></g>; })}
       <Orb x={CX - 330} y={SY + 4} r={24} dim={0.6} />
     </g>); },
+  /* start again tomorrow: past the missed day, the Orb hops onto the next one and it lights up */
+  tomorrow: ({k, d}) => { const l = p(k, d * 0.3, d * 0.7, inOut); return (
+    <g>
+      {range(5).map((i) => <Day key={i} x={CX - 280 + i * 140} y={SY - 40} s={1.5} st={i < 2 ? 'on' : i === 2 ? 'miss' : i === 3 ? (l > 0.9 ? 'on' : 'next') : 'off'} />)}
+      <Orb x={lerp(CX, CX + 140, l)} y={SY - 140 - Math.sin(l * Math.PI) * 100} r={24} />
+    </g>); },
   /* Monday turns into next month: weeks of empty days roll past */
   drift: ({k, d}) => { const n = Math.floor(p(k, 0.1, d * 0.9, lin) * 28); return (
     <g>{range(28).map((i) => <Day key={i} x={CX - 330 + (i % 7) * 110} y={SY - 260 + Math.floor(i / 7) * 110} s={1.2} st={i < n ? 'miss' : 'off'} />)}</g>); },

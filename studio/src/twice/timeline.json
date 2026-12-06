@@ -1,10 +1,10 @@
 {
-"duration": 66.133,
-"brand": 63.033,
+"duration": 57.923,
+"brand": 54.823,
 "lines": [
 {
 "s": 0,
-"e": 6.428,
+"e": 6.62,
 "head": "MISSING ONE DAY|WON'T RUIN IT.",
 "pill": "DAYS DONE 20 \u00b7 COMEBACKS 0",
 "demos": [
@@ -13,9 +13,9 @@
 ]
 },
 {
-"s": 6.428,
-"e": 13.175,
-"head": "THREE WEEKS.|THEN TUESDAY'S GONE.",
+"s": 6.62,
+"e": 11.161,
+"head": "THREE WEEKS STRAIGHT.|THEN ONE DAY SLIPS.",
 "pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
 "demos": [
 "mornings",
@@ -23,9 +23,9 @@
 ]
 },
 {
-"s": 13.175,
-"e": 17.704,
-"head": "\"THAT'S THE|STREAK RUINED.\"",
+"s": 11.161,
+"e": 15.948,
+"head": "\"IT'S OVER.|THE STREAK IS GONE.\"",
 "pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
 "demos": [
 "crack",
@@ -33,19 +33,19 @@
 ]
 },
 {
-"s": 17.704,
-"e": 24.54,
-"head": "\"I'LL RESTART|ON MONDAY.\"",
+"s": 15.948,
+"e": 21.307,
+"head": "IT'S NOT OVER.|START AGAIN TOMORROW.",
 "pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
 "demos": [
 "monday",
-"drift"
+"tomorrow"
 ]
 },
 {
-"s": 24.54,
-"e": 29.872,
-"head": "ONE MISS IS AN INTERRUPTION.|TWO IS A PATTERN.",
+"s": 21.307,
+"e": 25.673,
+"head": "ONE MISS IS A STUMBLE.|TWO IS A PATTERN.",
 "pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
 "demos": [
 "onegap",
@@ -53,8 +53,8 @@
 ]
 },
 {
-"s": 29.872,
-"e": 36.486,
+"s": 25.673,
+"e": 32.55,
 "head": "CRACKED SCREEN?|DON'T SMASH THE PHONE.",
 "pill": "DAYS DONE 21 \u00b7 COMEBACKS 0",
 "demos": [
@@ -63,9 +63,9 @@
 ]
 },
 {
-"s": 36.486,
-"e": 42.306,
-"head": "NOT A PERFECT RECORD.|A QUICK RETURN.",
+"s": 32.55,
+"e": 37.058,
+"head": "NO PERFECT RECORD.|A FAST COMEBACK.",
 "pill": "DAYS DONE 21 \u00b7 COMEBACKS 1",
 "demos": [
 "record",
@@ -73,8 +73,8 @@
 ]
 },
 {
-"s": 42.306,
-"e": 46.402,
+"s": 37.058,
+"e": 40.712,
 "head": "MISSED THE GYM?|GO TOMORROW.",
 "pill": "DAYS DONE 22 \u00b7 COMEBACKS 1",
 "demos": [
@@ -83,18 +83,18 @@
 ]
 },
 {
-"s": 46.402,
-"e": 50.016,
-"head": "MISSED THE MORNING?|THE AFTERNOON COUNTS.",
+"s": 40.712,
+"e": 43.229,
+"head": "MISSED THE MORNING?|WIN THE AFTERNOON.",
 "pill": "DAYS DONE 23 \u00b7 COMEBACKS 2",
 "demos": [
 "dayring"
 ]
 },
 {
-"s": 50.016,
-"e": 55.742,
-"head": "A BAD DAY IS ALLOWED.|NOT A NEW NORMAL.",
+"s": 43.229,
+"e": 47.048,
+"head": "BAD DAYS WILL COME.|DON'T LET THEM STAY.",
 "pill": "DAYS DONE 24 \u00b7 COMEBACKS 2",
 "demos": [
 "badday",
@@ -102,8 +102,8 @@
 ]
 },
 {
-"s": 55.742,
-"e": 63.033,
+"s": 47.048,
+"e": 54.823,
 "head": "NEVER|MISS TWICE.",
 "pill": "DAYS DONE 28 \u00b7 COMEBACKS 3",
 "demos": [
@@ -114,125 +114,125 @@
 "demos": [
 {
 "s": 0.0,
-"d": 3.214,
+"d": 3.31,
 "id": "rhythm",
 "fx": "pop"
 },
 {
-"s": 3.214,
-"d": 3.214,
+"s": 3.31,
+"d": 3.31,
 "id": "chain",
 "fx": "glitch"
 },
 {
-"s": 6.428,
-"d": 3.374,
+"s": 6.62,
+"d": 2.271,
 "id": "mornings",
 "fx": "pop"
 },
 {
-"s": 9.802,
-"d": 3.374,
+"s": 8.891,
+"d": 2.271,
 "id": "late",
 "fx": "wipe"
 },
 {
-"s": 13.175,
-"d": 2.264,
+"s": 11.161,
+"d": 2.394,
 "id": "crack",
 "fx": "pop"
 },
 {
-"s": 15.44,
-"d": 2.264,
+"s": 13.555,
+"d": 2.394,
 "id": "zero",
 "fx": "flip"
 },
 {
-"s": 17.704,
-"d": 3.418,
+"s": 15.948,
+"d": 2.679,
 "id": "monday",
 "fx": "pop"
 },
 {
-"s": 21.122,
-"d": 3.418,
-"id": "drift",
+"s": 18.628,
+"d": 2.679,
+"id": "tomorrow",
 "fx": "blur"
 },
 {
-"s": 24.54,
-"d": 2.666,
+"s": 21.307,
+"d": 2.183,
 "id": "onegap",
 "fx": "pop"
 },
 {
-"s": 27.206,
-"d": 2.666,
+"s": 23.49,
+"d": 2.183,
 "id": "pattern",
 "fx": "glitch"
 },
 {
-"s": 29.872,
-"d": 3.307,
+"s": 25.673,
+"d": 3.439,
 "id": "phonecrack",
 "fx": "pop"
 },
 {
-"s": 33.179,
-"d": 3.307,
+"s": 29.111,
+"d": 3.439,
 "id": "smash",
 "fx": "wipe"
 },
 {
-"s": 36.486,
-"d": 2.91,
+"s": 32.55,
+"d": 2.254,
 "id": "record",
 "fx": "pop"
 },
 {
-"s": 39.396,
-"d": 2.91,
+"s": 34.804,
+"d": 2.254,
 "id": "bounce",
 "fx": "flip"
 },
 {
-"s": 42.306,
-"d": 2.048,
+"s": 37.058,
+"d": 1.827,
 "id": "gym",
 "fx": "pop"
 },
 {
-"s": 44.354,
-"d": 2.048,
+"s": 38.885,
+"d": 1.827,
 "id": "timer",
 "fx": "blur"
 },
 {
-"s": 46.402,
-"d": 3.614,
+"s": 40.712,
+"d": 2.517,
 "id": "dayring",
 "fx": "pop"
 },
 {
-"s": 50.016,
-"d": 2.863,
+"s": 43.229,
+"d": 1.91,
 "id": "badday",
 "fx": "glitch"
 },
 {
-"s": 52.879,
-"d": 2.863,
+"s": 45.139,
+"d": 1.91,
 "id": "normal",
 "fx": "pop"
 },
 {
-"s": 55.742,
-"d": 7.291,
+"s": 47.048,
+"d": 7.775,
 "id": "finale",
 "fx": "wipe"
 }
 ],
 "intr": [],
-"split": 58.016
+"split": 49.306
 }
