@@ -1,0 +1,225 @@
+{
+"duration": 69.89,
+"brand": 66.79,
+"lines": [
+{
+"s": 0,
+"e": 8.505,
+"head": "SOMEONE NEWER IS ALREADY|EARNING ONLINE.",
+"pill": "TABS OPEN 2 \u00b7 STEPS TAKEN 0",
+"demos": [
+"twopaths",
+"dollar"
+]
+},
+{
+"s": 8.505,
+"e": 14.401,
+"head": "COMPARING. WATCHING.|REDESIGNING THE LOGO.",
+"pill": "TABS OPEN 9 \u00b7 STEPS TAKEN 0",
+"demos": [
+"compare",
+"logo"
+]
+},
+{
+"s": 14.401,
+"e": 18.974,
+"head": "WEEKS GO BY.|NOTHING GOES OUT.",
+"pill": "TABS OPEN 18 \u00b7 STEPS TAKEN 0",
+"demos": [
+"weeks",
+"outbox"
+]
+},
+{
+"s": 18.974,
+"e": 24.21,
+"head": "NO PERFECT PLAN.|ONE SIMPLE PROBLEM.",
+"pill": "TABS OPEN 18 \u00b7 STEPS TAKEN 1",
+"demos": [
+"spot"
+]
+},
+{
+"s": 24.21,
+"e": 28.799,
+"head": "A MESSY MENU.|A FRIEND WHO HATES EMAILS.",
+"pill": "TABS OPEN 18 \u00b7 STEPS TAKEN 1",
+"demos": [
+"menu",
+"emails"
+]
+},
+{
+"s": 28.799,
+"e": 36.115,
+"head": "FREE TOOLS. A BIT OF AI.|SOMETHING USEFUL.",
+"pill": "TABS OPEN 18 \u00b7 STEPS TAKEN 2",
+"demos": [
+"tidy",
+"template"
+]
+},
+{
+"s": 36.115,
+"e": 40.111,
+"head": "THE SCARY PART:|SHOW REAL PEOPLE.",
+"pill": "TABS OPEN 18 \u00b7 STEPS TAKEN 3",
+"demos": [
+"show"
+]
+},
+{
+"s": 40.111,
+"e": 45.223,
+"head": "SOME SAID NO.|ONE SAID YES.",
+"pill": "TABS OPEN 18 \u00b7 STEPS TAKEN 4",
+"demos": [
+"replies"
+]
+},
+{
+"s": 45.223,
+"e": 48.67,
+"head": "EVERY REPLY|MAKES IT BETTER.",
+"pill": "TABS OPEN 18 \u00b7 STEPS TAKEN 4",
+"demos": [
+"improve"
+]
+},
+{
+"s": 48.67,
+"e": 53.072,
+"head": "NOT EFFORTLESS.|BUT REAL.",
+"pill": "TABS OPEN 18 \u00b7 STEPS TAKEN 5",
+"demos": [
+"uphill"
+]
+},
+{
+"s": 53.072,
+"e": 57.727,
+"head": "YOU DON'T NEED IT ALL.|JUST THE FIRST STEP.",
+"pill": "TABS OPEN 18 \u00b7 STEPS TAKEN 5",
+"demos": [
+"fog"
+]
+},
+{
+"s": 57.727,
+"e": 66.79,
+"head": "YOUR FIRST ONLINE DOLLAR|ISN'T JUST MONEY.",
+"pill": "TABS OPEN 18 \u00b7 STEPS TAKEN 6",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 4.253,
+"id": "twopaths",
+"fx": "pop"
+},
+{
+"s": 4.253,
+"d": 4.253,
+"id": "dollar",
+"fx": "glitch"
+},
+{
+"s": 8.505,
+"d": 2.948,
+"id": "compare",
+"fx": "pop"
+},
+{
+"s": 11.453,
+"d": 2.948,
+"id": "logo",
+"fx": "wipe"
+},
+{
+"s": 14.401,
+"d": 2.286,
+"id": "weeks",
+"fx": "pop"
+},
+{
+"s": 16.688,
+"d": 2.286,
+"id": "outbox",
+"fx": "flip"
+},
+{
+"s": 18.974,
+"d": 5.236,
+"id": "spot",
+"fx": "pop"
+},
+{
+"s": 24.21,
+"d": 2.295,
+"id": "menu",
+"fx": "blur"
+},
+{
+"s": 26.505,
+"d": 2.295,
+"id": "emails",
+"fx": "pop"
+},
+{
+"s": 28.799,
+"d": 3.658,
+"id": "tidy",
+"fx": "glitch"
+},
+{
+"s": 32.457,
+"d": 3.658,
+"id": "template",
+"fx": "pop"
+},
+{
+"s": 36.115,
+"d": 3.996,
+"id": "show",
+"fx": "wipe"
+},
+{
+"s": 40.111,
+"d": 5.112,
+"id": "replies",
+"fx": "pop"
+},
+{
+"s": 45.223,
+"d": 3.447,
+"id": "improve",
+"fx": "flip"
+},
+{
+"s": 48.67,
+"d": 4.402,
+"id": "uphill",
+"fx": "pop"
+},
+{
+"s": 53.072,
+"d": 4.655,
+"id": "fog",
+"fx": "blur"
+},
+{
+"s": 57.727,
+"d": 9.063,
+"id": "final",
+"fx": "pop"
+}
+],
+"intr": [],
+"split": 60.946
+}

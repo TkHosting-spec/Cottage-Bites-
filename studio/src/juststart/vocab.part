@@ -1,0 +1,138 @@
+/* ===================================================================== just-start helpers */
+/* one metaphor per shot: two paths (tabs piling up vs a first step), a logo redrawn forever, weeks flipping by an
+   empty outbox, a magnifier finding one cracked tile, a messy menu tidied into a clean template, a card carried out
+   into the light, replies coming back as shapes (no, ?, yes). No concept words on screen. Safe stage: CX±300. */
+const Tab: React.FC<{x: number; y: number; s?: number; o?: number; rot?: number}> = ({x, y, s = 1, o = 1, rot = 0}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    <rect x={-80} y={-55} width={160} height={110} rx={10} fill={C.navy} stroke={C.line} strokeWidth={3} />
+    <rect x={-80} y={-55} width={60} height={18} rx={6} fill={C.dim} />
+    <rect x={-64} y={-20} width={110} height={8} rx={4} fill={C.line} opacity={0.6} /><rect x={-64} y={0} width={80} height={8} rx={4} fill={C.grey} />
+  </g>
+);
+/* the useful thing: a clean template card; mess 0..1 jumbles its lines */
+const Tmpl: React.FC<{x: number; y: number; s?: number; mess?: number; o?: number; lit?: number}> = ({x, y, s = 1, mess = 0, o = 1, lit = 0}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    {lit > 0 && <circle r={220} fill="url(#eiHalo)" opacity={lit} />}
+    <rect x={-130} y={-170} width={260} height={340} rx={18} fill={C.card} />
+    <rect x={-130} y={-170} width={260} height={56} rx={18} fill={mess > 0.5 ? C.grey : C.b3} />
+    {range(6).map((i) => { const w = [180, 140, 190, 120, 170, 150][i]; const jx = Math.sin(i * 2.7) * 40 * mess, jy = Math.cos(i * 1.9) * 12 * mess, jr = Math.sin(i * 3.1) * 14 * mess; return <rect key={i} x={-100 + jx} y={-80 + i * 40 + jy} width={w} height={12} rx={6} fill={i % 3 === 0 ? C.bg : C.grey} transform={`rotate(${jr} ${-100 + jx} ${-80 + i * 40})`} />; })}
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* two paths: left, tabs keep piling up; right, a dot takes one step and a small thing appears */
+  twopaths: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.9, lin) * 8); const st = p(k, d * 0.3, d * 0.7, inOut); return (
+    <g>
+      <line x1={CX} y1={SY - 280} x2={CX} y2={SY + 200} stroke={C.dim} strokeWidth={2} strokeDasharray="6 10" />
+      {range(n).map((i) => <Tab key={i} x={CX - 160 + Math.sin(i * 2.1) * 30} y={SY + 100 - i * 40} s={0.8} rot={Math.sin(i * 1.4) * 6} />)}
+      <Orb x={CX - 160} y={SY + 170} r={18} dim={0.6} />
+      <line x1={CX + 40} y1={SY + 190} x2={CX + 300} y2={SY + 190} stroke={C.grey} strokeWidth={3} />
+      <rect x={CX + 150} y={SY + 120} width={120} height={70} rx={10} fill={C.b3} stroke="#fff" strokeWidth={3} opacity={clamp(st * 2 - 1)} />
+      <Orb x={lerp(CX + 80, CX + 210, st)} y={lerp(SY + 166, SY + 96, st) - Math.sin(st * Math.PI) * 60} r={22} />
+    </g>); },
+  /* not because they know more: the one who started gets a first coin */
+  dollar: ({k, d}) => { const e = p(k, d * 0.2, d * 0.6, back); return (
+    <g>
+      {range(8).map((i) => <Tab key={i} x={CX - 160 + Math.sin(i * 2.1) * 30} y={SY + 100 - i * 40} s={0.8} rot={Math.sin(i * 1.4) * 6} o={0.6} />)}
+      <line x1={CX} y1={SY - 280} x2={CX} y2={SY + 200} stroke={C.dim} strokeWidth={2} strokeDasharray="6 10" />
+      <rect x={CX + 110} y={SY + 60} width={160} height={110} rx={12} fill={C.b3} stroke="#fff" strokeWidth={3} />
+      <Coin x={CX + 190} y={lerp(SY - 260, SY + 10, e)} r={30} />
+    </g>); },
+  /* comparing business models: three cards flick past, again and again */
+  compare: ({k}) => (
+    <g>{range(3).map((i) => { const ph = (k * 0.8 + i / 3) % 1; const x = lerp(CX + 320, CX - 320, ph); return <g key={i} opacity={Math.sin(ph * Math.PI)}><Tab x={x} y={SY - 40} s={1.4} /></g>; })}
+      <g stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round"><path d={`M${CX - 60},${SY + 140} h120`} /><path d={`M${CX + 40},${SY + 124} l20,16 l-20,16`} /></g>
+    </g>),
+  /* redesigning a logo for a business that doesn't exist: the mark keeps morphing */
+  logo: ({k}) => { const ph = (k * 0.7) % 3; const a = Math.floor(ph); const f = inOut(clamp((ph - a) * 1.6)); const shapes = [(t: number) => range(41).map((i) => { const q = (i / 40) * Math.PI * 2; return [Math.cos(q) * 150, Math.sin(q) * 150]; }), (t: number) => range(41).map((i) => { const q = (i / 40) * Math.PI * 2; const r = 150 / Math.max(Math.abs(Math.cos(q)), Math.abs(Math.sin(q))) * 0.8; return [Math.cos(q) * r, Math.sin(q) * r]; }), (t: number) => range(41).map((i) => { const q = (i / 40) * Math.PI * 2; const r = 150 * (0.7 + 0.3 * Math.cos(3 * q)); return [Math.cos(q) * r, Math.sin(q) * r]; })]; const A0 = shapes[a](0), B0 = shapes[(a + 1) % 3](0); const pts = A0.map((pa, i) => `${i ? 'L' : 'M'}${CX + lerp(pa[0], B0[i][0], f)},${SY - 40 + lerp(pa[1], B0[i][1], f)}`).join(' ') + ' Z'; return (
+    <g>
+      <path d={pts} fill={C.navy} stroke="#fff" strokeWidth={6} />
+      <circle cx={CX} cy={SY - 40} r={40} fill={C.b3} />
+      <Cursor x={CX + 150} y={SY + 90} s={1.6} />
+    </g>); },
+  /* weeks go by: the week card flips, 1, 2, 3, 4… */
+  weeks: ({k, d}) => { const n = 1 + Math.floor(p(k, 0.05, d * 0.95, lin) * 6); return (
+    <g>{range(n).map((i) => <Page key={i} x={CX - 200 + i * 80} y={SY - 40 - i * 6} top="WEEK" big={`${i + 1}`} w={150} h={180} dark={i < n - 1} />)}</g>); },
+  /* nothing goes out: an outbox tray, empty, the send arrow only dashed */
+  outbox: ({k}) => (
+    <g>
+      <path d={`M${CX - 220},${SY + 40} h120 l30,50 h140 l30,-50 h120 v130 h-440 Z`} fill={C.navy} stroke="#fff" strokeWidth={4} strokeLinejoin="round" />
+      <path d={`M${CX},${SY - 20} V${SY - 260} M${CX - 40},${SY - 220} L${CX},${SY - 260} L${CX + 40},${SY - 220}`} fill="none" stroke={C.dim} strokeWidth={6} strokeDasharray="12 12" strokeDashoffset={-k * 30} strokeLinecap="round" />
+    </g>),
+  /* one simple problem: a magnifier sweeps a grid of tiles and stops on the one cracked tile */
+  spot: ({k, d}) => { const u = p(k, 0.05, d * 0.7, inOut); const tx = CX + 90, ty = SY + 30; const mx = lerp(CX - 220, tx, u) + Math.sin(u * 9) * 60 * (1 - u), my = lerp(SY - 170, ty, u); const found = u >= 1; return (
+    <g>
+      {range(20).map((i) => { const x = CX - 270 + (i % 5) * 135, y = SY - 170 + Math.floor(i / 5) * 100; const bad = i === 13; return <g key={i}><rect x={x - 50} y={y - 36} width={100} height={72} rx={10} fill={bad && found ? C.b3 : C.navy} stroke={bad && found ? '#fff' : C.line} strokeWidth={3} />{bad && <path d={`M${x - 20},${y - 30} l14,22 l-10,10 l18,26`} fill="none" stroke={found ? '#fff' : C.grey} strokeWidth={3} />}</g>; })}
+      <g transform={`translate(${mx} ${my})`} stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round"><circle r={58} fill={C.glow} fillOpacity={0.12} /><path d="M42,42 l52,52" strokeWidth={10} /></g>
+    </g>); },
+  /* a café with a messy menu: the lines are all over the place */
+  menu: ({k}) => <Tmpl x={CX} y={SY - 30} s={1.15} mess={0.85 + Math.sin(k * 3) * 0.15} />,
+  /* a friend who hates writing emails: a pile of unanswered envelopes, a scribbled draft */
+  emails: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.9, lin) * 8); return (
+    <g>
+      {range(n).map((i) => <g key={i} transform={`translate(${CX - 120 + Math.sin(i * 2.3) * 40} ${SY + 150 - i * 34}) rotate(${Math.sin(i * 1.7) * 10})`}><Envl x={0} y={0} s={3} c="#fff" /></g>)}
+      <g transform={`translate(${CX + 170} ${SY - 80})`}><rect x={-90} y={-110} width={180} height={220} rx={12} fill={C.card} /><path d={range(6).map((i) => `M-60,${-70 + i * 32} q20,-16 40,0 t40,0 t40,0`).join(' ')} fill="none" stroke={C.grey} strokeWidth={4} /></g>
+    </g>); },
+  /* free tools and a bit of AI: a sparkle sweeps the mess into clean lines */
+  tidy: ({k, d}) => { const u = p(k, 0.15, d * 0.8, inOut); return (
+    <g>
+      <Tmpl x={CX} y={SY - 30} s={1.15} mess={1 - u} lit={u * 0.5} />
+      <g transform={`translate(${CX - 180 + u * 360} ${SY - 210 + u * 340})`}><path d="M0,-34 L8,-8 L34,0 L8,8 L0,34 L-8,8 L-34,0 L-8,-8 Z" fill="#fff" /><circle r={50} fill="url(#eiHalo)" /></g>
+    </g>); },
+  /* a clean template, a simple service: the finished card, plus a second one beside it */
+  template: ({k, d}) => { const e = p(k, 0.1, d * 0.6, back); return (
+    <g>
+      <Tmpl x={CX - 130} y={SY - 30} s={0.95} lit={0.4} />
+      <g opacity={clamp(e * 2)} transform={`translate(${CX + 150} ${SY - 30}) scale(${e})`}><rect x={-110} y={-110} width={220} height={220} rx={24} fill={C.navy} stroke="#fff" strokeWidth={4} /><Envl x={0} y={-10} s={3} c="#fff" /><Tick x={60} y={60} s={1.4} c={C.glow} /></g>
+    </g>); },
+  /* the scary part: the card leaves the dark room through a door into the light */
+  show: ({k, d}) => { const u = p(k, 0.1, d * 0.85, inOut); return (
+    <g>
+      <rect x={CX + 80} y={SY - 230} width={200} height={380} rx={10} fill={C.b3} opacity={0.25 + u * 0.4} />
+      <rect x={CX + 80} y={SY - 230} width={200} height={380} rx={10} fill="url(#eiHalo)" />
+      <rect x={CX + 80} y={SY - 230} width={200} height={380} rx={10} fill="none" stroke="#fff" strokeWidth={4} />
+      <Tmpl x={lerp(CX - 180, CX + 180, u)} y={SY - 30} s={0.7} />
+    </g>); },
+  /* some said no, some asked questions, one said yes: replies come back as shapes */
+  replies: ({k, d}) => (
+    <g>{range(3).map((i) => { const e = p(k, 0.2 + i * d * 0.25, 0.6 + i * d * 0.25, back); const x = CX - 210 + i * 210, y = SY - 40; const yes = i === 2; return (
+      <g key={i} transform={`translate(${x} ${y}) scale(${e})`} opacity={clamp(e * 2)}>
+        {yes && <circle r={140} fill="url(#eiHalo)" />}
+        <path d="M-80,-70 h160 a14,14 0 0 1 14,14 v100 a14,14 0 0 1 -14,14 h-110 l-30,28 v-28 h-20 a14,14 0 0 1 -14,-14 v-100 a14,14 0 0 1 14,-14 Z" fill={yes ? C.b3 : C.navy} stroke="#fff" strokeWidth={4} strokeLinejoin="round" />
+        {i === 0 && <path d="M-22,-24 L22,20 M22,-24 L-22,20" stroke={C.grey} strokeWidth={8} strokeLinecap="round" />}
+        {i === 1 && <text y={22} fontFamily={SANS} fontSize={70} fontWeight={800} fill={C.line} textAnchor="middle">?</text>}
+        {yes && <Tick x={0} y={2} s={2.6} />}
+      </g>); })}</g>),
+  /* every reply improves it: the card's version marks fill and its lines sharpen */
+  improve: ({k, d}) => { const u = p(k, 0.1, d * 0.9, lin); const v = Math.floor(u * 4); return (
+    <g>
+      <Tmpl x={CX} y={SY - 40} s={1.0 + u * 0.12} mess={0.4 * (1 - u)} lit={u * 0.6} />
+      {range(4).map((i) => <circle key={i} cx={CX - 90 + i * 60} cy={SY + 190} r={13} fill={i <= v ? C.glow : C.dim} />)}
+    </g>); },
+  /* not effortless, but real: the dot works its way up a bumpy slope */
+  uphill: ({k}) => { const u = (k * 0.14) % 1; const f = (t: number) => [CX - 300 + t * 600, SY + 170 - t * 300 - Math.abs(Math.sin(t * 14)) * 18]; const pts = range(61).map((i) => f(i / 60)); const [x, y] = f(u); return (
+    <g>
+      <polyline points={pts.map((q) => q.join(',')).join(' ')} fill="none" stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
+      <polyline points={pts.filter((_, i) => i / 60 <= u).map((q) => q.join(',')).join(' ')} fill="none" stroke={C.b3} strokeWidth={9} strokeLinejoin="round" />
+      <Orb x={x} y={y - 30} r={26} />
+    </g>); },
+  /* the first practical step: a path into darkness where only the next step lights up */
+  fog: ({k, d}) => { const st = Math.floor(p(k, 0.15, d * 0.95, lin) * 4.99); return (
+    <g>
+      {range(5).map((i) => { const y = SY + 180 - i * 95, w = 300 - i * 40; const lit = i <= st; return <rect key={i} x={CX - w / 2} y={y - 22} width={w} height={44} rx={12} fill={lit ? C.b3 : 'none'} stroke={lit ? '#fff' : C.dim} strokeWidth={3} strokeDasharray={lit ? undefined : '8 10'} opacity={lit ? 1 : 0.6} />; })}
+      <Orb x={CX} y={SY + 180 - st * 95 - 50} r={24} />
+    </g>); },
+  /* the ending: back to the two paths: tabs still piling up vs a finished card holding a coin, an arrow carrying on */
+  final: ({k}) => { const e = p(k, 0.3, 3.5, inOut); return (
+    <g>
+      <line x1={CX} y1={SY - 280} x2={CX} y2={SY + 200} stroke={C.dim} strokeWidth={2} strokeDasharray="6 10" />
+      {range(10).map((i) => <Tab key={i} x={CX - 160 + Math.sin(i * 2.1) * 30} y={SY + 120 - i * 36} s={0.7} rot={Math.sin(i * 1.4) * 6} o={0.5} />)}
+      <Tmpl x={CX + 160} y={SY + 10} s={0.6} lit={e * 0.7} />
+      <Coin x={CX + 160} y={SY - 140} r={10 + 20 * e} o={e} />
+      <path d={`M${CX + 60},${SY + 180} H${CX + 60 + 230 * e}`} stroke={C.glow} strokeWidth={6} strokeLinecap="round" />
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};
