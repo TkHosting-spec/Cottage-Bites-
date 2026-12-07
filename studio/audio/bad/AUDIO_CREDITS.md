@@ -7,3 +7,5 @@ All audio is original. There are no samples, loops, stock music or third-party r
   - House pace with `tools/bad_pace.py`: long pauses trimmed, a uniform pitch-preserving 1.15× tempo and short joins.
   - One line was dropped from the read to fit 60 s ("There's no shortcut past the beginning. The only way out is through."); the full timings are in `audio/bad/bad-raw-full.json`.
   - The last line splits after "Let yourself be a beginner." and holds briefly before the crown card.
+
+- **Score version (client, 7 Dec 2026):** `tools/soundtrack_bad_score.py` adds the house score (template `soundtrack_first1k.py`: felt piano, supersaw pad, sub bass, soft tick pulse, one steady section, crown bell). Voice at −16 LUFS, score 8 dB under, master −14 LUFS / −1.2 dBTP. Same voice and length as the voice-only cut.
