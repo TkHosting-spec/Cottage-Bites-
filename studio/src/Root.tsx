@@ -51,6 +51,7 @@ import {Morning, MORNING_SECONDS} from './mornhrs/Morning';
 import {Perm, PERM_SECONDS} from './perm/Perm';
 import {Broke, BROKE_SECONDS} from './broke/Broke';
 import {Tryzon1, TRYZON1_SECONDS} from './tryzon1/Tryzon1';
+import {Tryzon2, TRYZON2_SECONDS} from './tryzon2/Tryzon2';
 import {IncomeLie, INCOMELIE_SECONDS} from './incomelie/IncomeLie';
 import {JustStart, JUSTSTART_SECONDS} from './juststart/JustStart';
 import {ComfortCost, COMFORTCOST_SECONDS} from './comfortcost/ComfortCost';
@@ -185,6 +186,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Perm" component={Perm} durationInFrames={Math.round(PERM_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Broke" component={Broke} durationInFrames={Math.round(BROKE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Tryzon1" component={Tryzon1} durationInFrames={Math.round(TRYZON1_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Tryzon2" component={Tryzon2} durationInFrames={Math.round(TRYZON2_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="IncomeLie" component={IncomeLie} durationInFrames={Math.round(INCOMELIE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="JustStart" component={JustStart} durationInFrames={Math.round(JUSTSTART_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="ComfortCost" component={ComfortCost} durationInFrames={Math.round(COMFORTCOST_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />

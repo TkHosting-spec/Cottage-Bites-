@@ -1,0 +1,210 @@
+{
+"duration": 61.947,
+"brand": 58.847,
+"lines": [
+{
+"s": 0,
+"e": 5.809,
+"head": "PAID ONCE PER HOUR",
+"pill": "SOLD 0 \u00b7 ASLEEP 0",
+"demos": [
+"punch",
+"stop"
+]
+},
+{
+"s": 5.809,
+"e": 10.006,
+"head": "SAME JOB, SAME FRIDAY",
+"pill": "SOLD 40 \u00b7 ASLEEP 0",
+"demos": [
+"twins"
+]
+},
+{
+"s": 10.006,
+"e": 15.01,
+"head": "ONE HOUR, ONE COIN",
+"pill": "SOLD 80 \u00b7 ASLEEP 0",
+"demos": [
+"trade",
+"missday"
+]
+},
+{
+"s": 15.01,
+"e": 18.948,
+"head": "A WEEK HAS A CEILING",
+"pill": "SOLD 120 \u00b7 ASLEEP 0",
+"demos": [
+"ceiling"
+]
+},
+{
+"s": 18.948,
+"e": 24.484,
+"head": "ONE HOUR EVERY EVENING",
+"pill": "SOLD 120 \u00b7 ASLEEP 0",
+"demos": [
+"evening"
+]
+},
+{
+"s": 24.484,
+"e": 30.091,
+"head": "SKILL \u00b7 SHOP \u00b7 VIDEO",
+"pill": "SOLD 120 \u00b7 ASLEEP 0",
+"demos": [
+"skill",
+"shop",
+"video"
+]
+},
+{
+"s": 30.091,
+"e": 34.033,
+"head": "FOR MONTHS, NOTHING",
+"pill": "SOLD 120 \u00b7 ASLEEP 0",
+"demos": [
+"waiting"
+]
+},
+{
+"s": 34.033,
+"e": 38.743,
+"head": "WHILE THEY SLEEP",
+"pill": "SOLD 120 \u00b7 ASLEEP 2",
+"demos": [
+"sleepcoin"
+]
+},
+{
+"s": 38.743,
+"e": 44.793,
+"head": "PAID ONCE vs AGAIN AND AGAIN",
+"pill": "SOLD 160 \u00b7 ASLEEP 9",
+"demos": [
+"split"
+]
+},
+{
+"s": 44.793,
+"e": 50.479,
+"head": "JOB PAYS BILLS \u00b7 BUILDING BUYS FREEDOM",
+"pill": "SOLD 160 \u00b7 ASLEEP 16",
+"demos": [
+"bills",
+"freedom"
+]
+},
+{
+"s": 50.479,
+"e": 58.847,
+"head": "KEEP THE JOB",
+"pill": "SOLD 160 \u00b7 ASLEEP 24",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 2.905,
+"id": "punch",
+"fx": "pop"
+},
+{
+"s": 2.905,
+"d": 2.905,
+"id": "stop",
+"fx": "glitch"
+},
+{
+"s": 5.809,
+"d": 4.197,
+"id": "twins",
+"fx": "pop"
+},
+{
+"s": 10.006,
+"d": 2.502,
+"id": "trade",
+"fx": "wipe"
+},
+{
+"s": 12.508,
+"d": 2.502,
+"id": "missday",
+"fx": "pop"
+},
+{
+"s": 15.01,
+"d": 3.938,
+"id": "ceiling",
+"fx": "flip"
+},
+{
+"s": 18.948,
+"d": 5.536,
+"id": "evening",
+"fx": "pop"
+},
+{
+"s": 24.484,
+"d": 1.869,
+"id": "skill",
+"fx": "blur"
+},
+{
+"s": 26.353,
+"d": 1.869,
+"id": "shop",
+"fx": "pop"
+},
+{
+"s": 28.222,
+"d": 1.869,
+"id": "video",
+"fx": "glitch"
+},
+{
+"s": 30.091,
+"d": 3.942,
+"id": "waiting",
+"fx": "pop"
+},
+{
+"s": 34.033,
+"d": 4.71,
+"id": "sleepcoin",
+"fx": "wipe"
+},
+{
+"s": 38.743,
+"d": 6.05,
+"id": "split",
+"fx": "pop"
+},
+{
+"s": 44.793,
+"d": 2.843,
+"id": "bills",
+"fx": "flip"
+},
+{
+"s": 47.636,
+"d": 2.843,
+"id": "freedom",
+"fx": "pop"
+},
+{
+"s": 50.479,
+"d": 8.368,
+"id": "final",
+"fx": "blur"
+}
+],
+"intr": [],
+"split": 52.642
+}

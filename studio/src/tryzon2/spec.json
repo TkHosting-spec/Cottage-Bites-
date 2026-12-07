@@ -1,0 +1,84 @@
+[
+ [
+  "PAID ONCE PER HOUR",
+  "SOLD 0 \u00b7 ASLEEP 0",
+  [
+   "punch",
+   "stop"
+  ]
+ ],
+ [
+  "SAME JOB, SAME FRIDAY",
+  "SOLD 40 \u00b7 ASLEEP 0",
+  [
+   "twins"
+  ]
+ ],
+ [
+  "ONE HOUR, ONE COIN",
+  "SOLD 80 \u00b7 ASLEEP 0",
+  [
+   "trade",
+   "missday"
+  ]
+ ],
+ [
+  "A WEEK HAS A CEILING",
+  "SOLD 120 \u00b7 ASLEEP 0",
+  [
+   "ceiling"
+  ]
+ ],
+ [
+  "ONE HOUR EVERY EVENING",
+  "SOLD 120 \u00b7 ASLEEP 0",
+  [
+   "evening"
+  ]
+ ],
+ [
+  "SKILL \u00b7 SHOP \u00b7 VIDEO",
+  "SOLD 120 \u00b7 ASLEEP 0",
+  [
+   "skill",
+   "shop",
+   "video"
+  ]
+ ],
+ [
+  "FOR MONTHS, NOTHING",
+  "SOLD 120 \u00b7 ASLEEP 0",
+  [
+   "waiting"
+  ]
+ ],
+ [
+  "WHILE THEY SLEEP",
+  "SOLD 120 \u00b7 ASLEEP 2",
+  [
+   "sleepcoin"
+  ]
+ ],
+ [
+  "PAID ONCE vs AGAIN AND AGAIN",
+  "SOLD 160 \u00b7 ASLEEP 9",
+  [
+   "split"
+  ]
+ ],
+ [
+  "JOB PAYS BILLS \u00b7 BUILDING BUYS FREEDOM",
+  "SOLD 160 \u00b7 ASLEEP 16",
+  [
+   "bills",
+   "freedom"
+  ]
+ ],
+ [
+  "KEEP THE JOB",
+  "SOLD 160 \u00b7 ASLEEP 24",
+  [
+   "final"
+  ]
+ ]
+]
