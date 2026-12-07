@@ -1,0 +1,78 @@
+[
+ [
+  "NOTHING TO|FIGURE OUT.",
+  "DECISIONS 0 \u00b7 ENERGY 100",
+  [
+   "clutter",
+   "clear"
+  ]
+ ],
+ [
+  "20 MINUTES IN BED.|NOTHING DECIDED.",
+  "DECISIONS 8 \u00b7 ENERGY 85",
+  [
+   "bedq",
+   "timer20"
+  ]
+ ],
+ [
+  "GYM OR STUDY?|WORK OR SCROLL?",
+  "DECISIONS 16 \u00b7 ENERGY 70",
+  [
+   "fork4",
+   "debate"
+  ]
+ ],
+ [
+  "LUNCH. TAKEAWAY.|A QUICK PURCHASE.",
+  "DECISIONS 27 \u00b7 ENERGY 50",
+  [
+   "choices"
+  ]
+ ],
+ [
+  "SMALL CHOICES.|THEY DRAIN YOU.",
+  "DECISIONS 35 \u00b7 ENERGY 25",
+  [
+   "drain"
+  ]
+ ],
+ [
+  "THE BIG STUFF,|ALREADY DECIDED.",
+  "DECISIONS 35 \u00b7 ENERGY 25",
+  [
+   "settle"
+  ]
+ ],
+ [
+  "A TIME SLOT. THREE RULES.|A ROUTINE.",
+  "DECISIONS 6 \u00b7 ENERGY 60",
+  [
+   "slot",
+   "rules",
+   "routine"
+  ]
+ ],
+ [
+  "A GOOD SYSTEM|GIVES YOU ROOM.",
+  "DECISIONS 6 \u00b7 ENERGY 70",
+  [
+   "flex"
+  ]
+ ],
+ [
+  "A SKILL. A BUSINESS.|SAVINGS THAT GROW.",
+  "DECISIONS 6 \u00b7 ENERGY 85",
+  [
+   "energy",
+   "grow3"
+  ]
+ ],
+ [
+  "LESS ON THE ORDINARY.|MORE FOR THE EXTRAORDINARY.",
+  "DECISIONS 6 \u00b7 ENERGY 90",
+  [
+   "final"
+  ]
+ ]
+]

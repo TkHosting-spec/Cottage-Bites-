@@ -1,0 +1,176 @@
+/* ===================================================================== stop-asking-for-permission helpers */
+/* one metaphor per shot: the central orb held in place by tethers to approval signals (stars, ticks, hearts, chat bubbles);
+   an inbox that never fills, an idea bulb and a clock that never reaches the perfect moment, finished work locked in a drawer,
+   an ASK button that never gets pressed; then the other path: practise, offer, a no that bounces, adjust, again;
+   advice absorbed while the tethers snap; and the chain idea → solution → offer → income. No people. */
+const BASE = SY + 200;
+const SIG = 6;
+const Sig: React.FC<{i: number; x: number; y: number; s?: number; o?: number}> = ({i, x, y, s = 1, o = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <circle r={44} fill={C.deep} stroke={C.line} strokeWidth={3} />
+    {i % 4 === 0 && <path d="M0,-24 l7,15 l17,2 l-12,12 l3,17 l-15,-8 l-15,8 l3,-17 l-12,-12 l17,-2 Z" fill={C.line} />}
+    {i % 4 === 1 && <path d="M-18,0 l12,13 l24,-28" fill="none" stroke={C.line} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />}
+    {i % 4 === 2 && <path d="M0,20 C-30,0 -24,-24 -10,-24 C-4,-24 0,-18 0,-14 C0,-18 4,-24 10,-24 C24,-24 30,0 0,20 Z" fill={C.line} />}
+    {i % 4 === 3 && <g><path d="M-24,-18 h48 a8,8 0 0 1 8,8 v20 a8,8 0 0 1 -8,8 h-30 l-12,12 v-12 h-6 a8,8 0 0 1 -8,-8 v-20 a8,8 0 0 1 8,-8 Z" fill="none" stroke={C.line} strokeWidth={4} /><text x={0} y={8} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.line} textAnchor="middle">?</text></g>}
+  </g>
+);
+const sigPos = (i: number, r = 280, k = 0) => { const a = -Math.PI / 2 + (i / SIG) * Math.PI * 2 + k; return [CX + Math.cos(a) * r, SY + Math.sin(a) * r * 0.85]; };
+const Tethered: React.FC<{k: number; snap?: number; strain?: number}> = ({k, snap = 0, strain = 0}) => {
+  const jx = Math.sin(k * 9) * 8 * strain, jy = Math.cos(k * 7) * 6 * strain;
+  return (
+    <g>
+      {range(SIG).map((i) => { const [x, y] = sigPos(i, 280 + snap * 140, k * 0.05); const cut = clamp(snap * 3 - i * 0.3); return (
+        <g key={i}>
+          <line x1={CX + jx} y1={SY + jy} x2={lerp(x, CX + (x - CX) * 0.55, cut)} y2={lerp(y, SY + (y - SY) * 0.55, cut)} stroke={C.line} strokeWidth={3} strokeDasharray={cut > 0 ? '4 10' : undefined} opacity={1 - cut} />
+          <Sig i={i} x={x} y={y} o={1 - snap * 0.85} />
+        </g>); })}
+      <Orb x={CX + jx} y={SY + jy} r={56} />
+    </g>);
+};
+const Bulb: React.FC<{x: number; y: number; s?: number; lit?: number}> = ({x, y, s = 1, lit = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <circle r={120} fill="url(#eiHalo)" opacity={lit} />
+    <path d="M-36,22 a52,52 0 1 1 72,0 v22 h-72 Z" fill={lit > 0.5 ? C.b3 : C.navy} stroke="#fff" strokeWidth={4} strokeLinejoin="round" />
+    <path d="M-26,56 h52 M-20,70 h40" stroke="#fff" strokeWidth={6} strokeLinecap="round" />
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* waiting to be told: the orb in the middle, tied to every approval signal around it, straining but held */
+  tethers: ({k, d}) => { const e = p(k, 0.05, d * 0.5, back); return (
+    <g transform={`translate(${CX} ${SY}) scale(${0.6 + 0.4 * e}) translate(${-CX} ${-SY})`} opacity={clamp(e * 2)}><Tethered k={k} strain={p(k, d * 0.4, d * 0.9)} /></g>); },
+  /* a loading ring circles the orb; nothing arrives */
+  await: ({k}) => (
+    <g>
+      <Tethered k={k} strain={0.3} />
+      <circle cx={CX} cy={SY} r={100} fill="none" stroke={C.dim} strokeWidth={10} />
+      <circle cx={CX} cy={SY} r={100} fill="none" stroke={C.glow} strokeWidth={10} strokeDasharray="120 508" strokeLinecap="round" transform={`rotate(${k * 260} ${CX} ${SY})`} />
+    </g>),
+  /* waiting to be noticed: a searchlight sweeps the dark and keeps passing just over the orb */
+  eye: ({k}) => { const a = Math.sin(k * 1.4) * 0.9; return (
+    <g>
+      <path d={`M${CX},${SY - 420} L${CX + Math.sin(a) * 600 - 90},${SY + 300} L${CX + Math.sin(a) * 600 + 90},${SY + 300} Z`} fill={C.glow} opacity={0.12} />
+      <circle cx={CX} cy={SY - 420} r={26} fill={C.line} />
+      <Orb x={CX - 40} y={SY + 220} r={40} dim={0.8} />
+      <Orb x={CX + 200} y={SY + 220} r={30} o={0.6} dim={0.8} />
+      <Orb x={CX - 240} y={SY + 220} r={30} o={0.6} dim={0.8} />
+    </g>); },
+  /* waiting to be told you're ready: a READY stamp hovers over the card, lifts, hovers, never lands */
+  stamp: ({k}) => { const h = 60 + 40 * Math.sin(k * 3); return (
+    <g>
+      <rect x={CX - 220} y={SY - 60} width={440} height={280} rx={20} fill={C.card} />
+      {range(4).map((i) => <rect key={i} x={CX - 180} y={SY - 20 + i * 50} width={[300, 240, 320, 200][i]} height={14} rx={7} fill={C.line} />)}
+      <g transform={`translate(${CX + 40} ${SY - 60 - h})`}>
+        <rect x={-110} y={-60} width={220} height={70} rx={10} fill="none" stroke={C.b3} strokeWidth={6} />
+        <text x={0} y={-12} fontFamily={SANS} fontSize={40} fontWeight={800} fill={C.b3} textAnchor="middle" letterSpacing={8}>READY</text>
+        <rect x={-30} y={-150} width={60} height={90} rx={10} fill={C.grey} />
+      </g>
+      <ellipse cx={CX + 40} cy={SY - 50} rx={110 - h * 0.6} ry={10} fill="#000" opacity={0.4} />
+    </g>); },
+  /* nobody sends it: an inbox; refresh spins; still 0 */
+  inbox: ({k, d}) => { const r = (k * 1.3) % 1; return (
+    <g>
+      <rect x={CX - 250} y={SY - 230} width={500} height={460} rx={34} fill={C.deep} stroke={C.line} strokeWidth={3} />
+      <g transform={`translate(${CX} ${SY - 40}) scale(2.2)`}><path d="M-40,-26 h80 v52 h-80 Z M-40,-26 l40,30 l40,-30" fill="none" stroke="#fff" strokeWidth={3} strokeLinejoin="round" /></g>
+      <text x={CX} y={SY + 140} fontFamily={SANS} fontSize={30} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={6}>NEW MESSAGES: 0</text>
+      <g transform={`translate(${CX + 190} ${SY - 180}) rotate(${r * 360})`}><path d="M-18,0 a18,18 0 1 1 6,13" fill="none" stroke={C.glow} strokeWidth={5} strokeLinecap="round" /></g>
+    </g>); },
+  /* the idea for two years: the bulb glows while month pages flip behind it, 1 → 24 */
+  bulb: ({k, d}) => { const m = 1 + Math.floor(p(k, 0.05, d * 0.95, lin) * 23); return (
+    <g>
+      <g transform={`translate(${CX + 120} ${SY + 60}) rotate(6)`}><rect x={-110} y={-130} width={220} height={260} rx={16} fill={C.card} /><rect x={-110} y={-130} width={220} height={60} rx={16} fill={C.grey} /><text x={0} y={60} fontFamily={SANS} fontSize={110} fontWeight={800} fill={C.navy} textAnchor="middle">{m}</text><text x={0} y={-88} fontFamily={SANS} fontSize={24} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={4}>MONTHS</text></g>
+      <Bulb x={CX - 140} y={SY - 40} s={1.6} lit={0.6 + 0.3 * Math.sin(k * 4)} />
+    </g>); },
+  /* the perfect moment: a marked spot on the clock face; the hand creeps toward it and the mark slides away */
+  moment: ({k}) => { const h = k * 50; const mk = h + 24 + 6 * Math.sin(k * 2); const pt = (a: number, r: number) => [CX + Math.sin(a * Math.PI / 180) * r, SY - Math.cos(a * Math.PI / 180) * r]; const [mx, my] = pt(mk, 230); const [hx, hy] = pt(h, 190); return (
+    <g>
+      <circle cx={CX} cy={SY} r={260} fill={C.navy} stroke="#fff" strokeWidth={6} />
+      {range(12).map((i) => { const [x1, y1] = pt(i * 30, 230), [x2, y2] = pt(i * 30, 250); return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={C.line} strokeWidth={5} />; })}
+      <circle cx={mx} cy={my} r={22} fill={C.b3} stroke="#fff" strokeWidth={3} /><circle cx={mx} cy={my} r={60} fill="url(#eiHalo)" />
+      <line x1={CX} y1={SY} x2={hx} y2={hy} stroke="#fff" strokeWidth={10} strokeLinecap="round" /><circle cx={CX} cy={SY} r={16} fill="#fff" />
+    </g>); },
+  /* good work, never shown: a glowing piece of work slides into a drawer, and the drawer shuts */
+  drawer: ({k, d}) => { const sh = p(k, d * 0.2, d * 0.7, inOut); return (
+    <g>
+      <rect x={CX - 260} y={SY - 60} width={520} height={300} rx={16} fill={C.deep} stroke="#fff" strokeWidth={4} />
+      <g transform={`translate(0 ${-60 * (1 - sh)})`}>
+        <rect x={CX - 200} y={SY - 40 - 120 * (1 - sh)} width={400} height={240} rx={14} fill={C.card} opacity={1} />
+        <circle cx={CX} cy={SY + 80 - 120 * (1 - sh)} r={180} fill="url(#eiHalo)" opacity={1 - sh} />
+        <path d={`M${CX - 80},${SY + 40 - 120 * (1 - sh)} l50,50 l110,-110`} fill="none" stroke={C.b3} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+      <rect x={CX - 280} y={SY - 80 + 0} width={560} height={110} rx={14} fill={C.navy} stroke="#fff" strokeWidth={4} transform={`translate(0 ${-100 * (1 - sh)})`} opacity={sh} />
+      <rect x={CX - 50} y={SY - 34} width={100} height={18} rx={9} fill={C.line} opacity={sh} />
+    </g>); },
+  /* not asking: an ASK button; the cursor drifts toward it, hesitates, pulls back */
+  ask: ({k}) => { const c = (k * 0.6) % 1; const app = Math.sin(c * Math.PI); return (
+    <g>
+      <rect x={CX - 190} y={SY - 70} width={380} height={140} rx={70} fill={C.b3} stroke="#fff" strokeWidth={4} />
+      <text x={CX} y={SY + 18} fontFamily={SANS} fontSize={56} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={10}>ASK</text>
+      <g transform={`translate(${CX + 300 - 220 * app} ${SY + 260 - 200 * app})`}><path d="M0,0 l0,64 l16,-14 l12,26 l12,-6 l-12,-26 l22,-2 Z" fill="#fff" stroke={C.navy} strokeWidth={3} strokeLinejoin="round" /></g>
+      <text x={CX} y={SY + 300} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.grey} textAnchor="middle" letterSpacing={6}>NOT TODAY</text>
+    </g>); },
+  /* they practise: a skill bar fills in steps, each step lights */
+  practice: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.9, lin) * 8.99); return (
+    <g>{range(8).map((i) => <rect key={i} x={CX - 300 + i * 76} y={SY + 80 - i * 40} width={64} height={60 + i * 40} rx={10} fill={i < n ? C.b3 : C.navy} stroke="#fff" strokeWidth={3} opacity={i < n ? 1 : 0.4} />)}</g>); },
+  /* they make an offer; the reply is no: the envelope flies out, a no bounces back */
+  offer: ({k, d}) => { const go = p(k, 0.05, d * 0.45, inOut); const bk = p(k, d * 0.5, d * 0.9, inOut); return (
+    <g>
+      <Orb x={CX - 220} y={SY + 60} r={46} />
+      <rect x={CX + 150} y={SY - 80} width={140} height={260} rx={12} fill={C.deep} stroke={C.line} strokeWidth={3} />
+      <g transform={`translate(${lerp(CX - 120, CX + 140, go)} ${SY + 40 - Math.sin(go * Math.PI) * 140}) scale(1.4)`} opacity={1 - bk}><path d="M-40,-26 h80 v52 h-80 Z M-40,-26 l40,30 l40,-30" fill={C.card} stroke="#fff" strokeWidth={3} strokeLinejoin="round" /></g>
+      <g transform={`translate(${lerp(CX + 140, CX - 100, bk)} ${SY - 20 - Math.sin(bk * Math.PI) * 100})`} opacity={bk > 0 ? 1 : 0}><circle r={46} fill={C.grey} stroke="#fff" strokeWidth={3} /><text y={14} fontFamily={SANS} fontSize={36} fontWeight={800} fill="#fff" textAnchor="middle">NO</text></g>
+    </g>); },
+  /* they adjust and try again: the offer shape is refined (rough → clean), sent again, and a tick returns */
+  retry: ({k, d}) => { const adj = p(k, 0.05, d * 0.4, inOut); const go = p(k, d * 0.4, d * 0.7, inOut); const ok = p(k, d * 0.7, d * 0.95, back); const jag = (1 - adj) * 22; return (
+    <g>
+      <g transform={`translate(${lerp(CX - 120, CX + 160, go)} ${SY + 20})`}>
+        <path d={`M-90,${-60 + jag} L0,${-80 - jag} L90,${-60 + jag} L${80 + jag},70 L${-80 - jag},70 Z`} fill={C.navy} stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
+        <rect x={-50} y={-20} width={100} height={14} rx={7} fill={C.b3} opacity={adj} /><rect x={-50} y={10} width={70} height={14} rx={7} fill={C.line} opacity={adj} />
+      </g>
+      <g transform={`translate(${CX + 160} ${SY - 200}) scale(${ok})`}><circle r={52} fill={C.b3} stroke="#fff" strokeWidth={4} /><path d="M-20,0 l14,15 l28,-32" fill="none" stroke="#fff" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" /></g>
+    </g>); },
+  /* they still take advice: speech bubbles drift in and are absorbed by the orb, which grows a little */
+  advice2: ({k, d}) => { const g = p(k, 0.05, d * 0.95, lin); return (
+    <g>
+      {range(5).map((i) => { const q = clamp(g * 1.6 - i * 0.15); const [x, y] = sigPos(i * 1.2, 300); return <g key={i} opacity={1 - q}><Sig i={3} x={lerp(x, CX, q)} y={lerp(y, SY, q)} s={1 - q * 0.6} /></g>; })}
+      <Orb x={CX} y={SY} r={50 + 12 * g} />
+    </g>); },
+  /* they just don't wait for permission: the tethers snap and the signals fall away */
+  cut: ({k, d}) => (<Tethered k={k} snap={p(k, 0.1, d * 0.8, inOut)} />),
+  /* no guarantee, but every path starts with a step: a fan of paths; some stop, one lights all the way */
+  paths: ({k, d}) => { const u = p(k, 0.05, d * 0.9, inOut); const ends = [0.45, 0.7, 1, 0.55, 0.8]; return (
+    <g>
+      {range(5).map((i) => { const a = -0.9 + i * 0.45; const L = 520 * Math.min(u, ends[i]); const x2 = CX + Math.sin(a) * L, y2 = BASE - Math.cos(a) * L; return (
+        <g key={i}><line x1={CX} y1={BASE} x2={x2} y2={y2} stroke={i === 2 ? C.b3 : C.line} strokeWidth={i === 2 ? 8 : 4} strokeLinecap="round" />
+          {u >= ends[i] && ends[i] < 1 && <path d={`M${x2 - 14},${y2 - 14} l28,28 M${x2 + 14},${y2 - 14} l-28,28`} stroke={C.grey} strokeWidth={5} strokeLinecap="round" />}
+          {i === 2 && u > 0.97 && <circle cx={x2} cy={y2} r={26} fill={C.b3} stroke="#fff" strokeWidth={4} />}</g>); })}
+      <Orb x={CX} y={BASE} r={36} />
+    </g>); },
+  /* idea → solution → offer → income: four nodes light in turn, a pulse travels the chain */
+  chain: ({k, d}) => { const u = p(k, 0.05, d * 0.9, lin) * 4; const ys = [SY - 300, SY - 100, SY + 100, SY + 300]; const lb = ['IDEA', 'SOLUTION', 'OFFER', 'INCOME']; return (
+    <g>
+      <line x1={CX - 120} y1={ys[0]} x2={CX - 120} y2={ys[3]} stroke={C.dim} strokeWidth={6} />
+      <line x1={CX - 120} y1={ys[0]} x2={CX - 120} y2={lerp(ys[0], ys[3], clamp(u / 3))} stroke={C.b3} strokeWidth={6} />
+      {range(4).map((i) => { const on = u > i; const e = p(u, i, i + 0.4, back); return (
+        <g key={i}>
+          <circle cx={CX - 120} cy={ys[i]} r={56 * (0.7 + 0.3 * e)} fill={on ? C.b3 : C.navy} stroke="#fff" strokeWidth={4} />
+          {i === 0 && <path d={`M${CX - 132},${ys[0] + 14} a22,22 0 1 1 24,0 v10 h-24 Z`} fill="#fff" />}
+          {i === 1 && <circle cx={CX - 120} cy={ys[1]} r={18} fill="none" stroke="#fff" strokeWidth={8} strokeDasharray="8 6" />}
+          {i === 2 && <path d={`M${CX - 140},${ys[2] - 14} h30 l14,14 l-14,14 h-30 Z`} fill="#fff" />}
+          {i === 3 && <text x={CX - 120} y={ys[3] + 14} fontFamily={SANS} fontSize={40} fontWeight={800} fill="#fff" textAnchor="middle">£</text>}
+          <text x={CX - 30} y={ys[i] + 12} fontFamily={SANS} fontSize={34} fontWeight={800} fill={on ? '#fff' : C.grey} letterSpacing={6}>{lb[i]}</text>
+        </g>); })}
+    </g>); },
+  /* the payoff: back to the opening ring; the orb breaks free and draws its own line upward to a lit point */
+  final: ({k}) => { const sn = p(k, 0.2, 1.4, inOut); const mv = p(k, 1.0, 4.2, inOut); const N = 30; const path = range(N + 1).filter((i) => i / N <= mv).map((i) => { const q = i / N; return `${CX + Math.sin(q * 3) * 60},${SY + 120 - q * 520}`; }).join(' '); const hx = CX + Math.sin(mv * 3) * 60, hy = SY + 120 - mv * 520; return (
+    <g>
+      {range(SIG).map((i) => { const [x, y] = sigPos(i, 280 + sn * 200); return <Sig key={i} i={i} x={x} y={y} o={0.9 - sn * 0.75} s={1 - sn * 0.3} />; })}
+      <polyline points={path} fill="none" stroke={C.b3} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={CX + Math.sin(3) * 60} cy={SY - 400} r={30} fill="none" stroke={C.glow} strokeWidth={4} opacity={0.4 + 0.6 * mv} />
+      <Orb x={hx} y={hy} r={50} />
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};

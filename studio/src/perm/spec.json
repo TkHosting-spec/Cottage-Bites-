@@ -1,0 +1,85 @@
+[
+ [
+  "WAITING FOR SOMEONE|TO SAY YOU'RE CAPABLE.",
+  "WAIT 6 \u00b7 MADE 0",
+  [
+   "tethers",
+   "await"
+  ]
+ ],
+ [
+  "NOTICED. PICKED.|TOLD YOU'RE READY.",
+  "WAIT 6 \u00b7 MADE 0",
+  [
+   "eye",
+   "stamp"
+  ]
+ ],
+ [
+  "NOBODY|SENDS IT.",
+  "WAIT 6 \u00b7 MADE 0",
+  [
+   "inbox"
+  ]
+ ],
+ [
+  "TWO YEARS.|THE PERFECT MOMENT.",
+  "WAIT 6 \u00b7 MADE 0",
+  [
+   "bulb",
+   "moment"
+  ]
+ ],
+ [
+  "GOOD WORK.|SHOWN TO NO ONE.",
+  "WAIT 6 \u00b7 MADE 0",
+  [
+   "drawer"
+  ]
+ ],
+ [
+  "YOU DON'T ASK.|NO FEELS UNCOMFORTABLE.",
+  "WAIT 6 \u00b7 MADE 0",
+  [
+   "ask"
+  ]
+ ],
+ [
+  "PRACTISE. OFFER.|NO. ADJUST. AGAIN.",
+  "WAIT 5 \u00b7 MADE 3",
+  [
+   "practice",
+   "offer",
+   "retry"
+  ]
+ ],
+ [
+  "THEY TAKE ADVICE.|NOT PERMISSION.",
+  "WAIT 2 \u00b7 MADE 4",
+  [
+   "advice2",
+   "cut"
+  ]
+ ],
+ [
+  "NO GUARANTEES.|IT STARTS WITH TRYING.",
+  "WAIT 1 \u00b7 MADE 6",
+  [
+   "paths"
+  ]
+ ],
+ [
+  "IDEA. SOLUTION.|OFFER. INCOME.",
+  "WAIT 0 \u00b7 MADE 9",
+  [
+   "chain"
+  ]
+ ],
+ [
+  "STOP WAITING|TO BE CHOSEN.",
+  "WAIT 0 \u00b7 MADE 12",
+  [
+   "final"
+  ]
+ ]
+]

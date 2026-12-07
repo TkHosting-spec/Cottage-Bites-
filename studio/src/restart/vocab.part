@@ -1,0 +1,127 @@
+/* ===================================================================== cost-of-starting-over helpers */
+/* one metaphor per shot: a field of half-built towers (scaffold tops, missing blocks); a path that keeps turning off at
+   a new signpost; a fresh start as a bright spark and a clean notebook; the wall where it gets hard and the shiny new
+   thing beside it; other towers rising while yours keep resetting to one block; a folder bursting with half-pages;
+   exploring as short test paths, then one chosen; the slow part shown as roots growing under a still surface;
+   and the closing tower that was given a full year. No people. */
+const BASE = SY + 200;
+const Tower: React.FC<{x: number; n: number; w?: number; lit?: boolean; scaf?: boolean; o?: number; base?: number}> = ({x, n, w = 90, lit, scaf, o = 1, base = BASE}) => (
+  <g opacity={o}>
+    {range(Math.max(0, Math.floor(n))).map((i) => <rect key={i} x={x - w / 2} y={base - (i + 1) * 46} width={w} height={42} rx={6} fill={lit && i === Math.floor(n) - 1 ? C.b3 : C.deep} stroke="#fff" strokeWidth={3} />)}
+    {scaf && <g stroke={C.grey} strokeWidth={3} fill="none"><rect x={x - w / 2} y={base - (Math.floor(n) + 2) * 46} width={w} height={92} strokeDasharray="8 8" /><path d={`M${x - w / 2},${base - (Math.floor(n) + 2) * 46} l${w},92 M${x + w / 2},${base - (Math.floor(n) + 2) * 46} l${-w},92`} /></g>}
+  </g>
+);
+const Sign: React.FC<{x: number; y: number; t: string; s?: number; o?: number; dir?: number; hi?: boolean}> = ({x, y, t, s = 1, o = 1, dir = 1, hi}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <rect x={-5} y={-10} width={10} height={130} fill={C.line} />
+    <path d={dir > 0 ? 'M-90,-60 h150 l30,30 l-30,30 h-150 Z' : 'M90,-60 h-150 l-30,30 l30,30 h150 Z'} fill={hi ? C.b3 : C.deep} stroke="#fff" strokeWidth={4} strokeLinejoin="round" />
+    <text x={dir > 0 ? -12 : 12} y={-20} fontFamily={SANS} fontSize={26} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={3}>{t}</text>
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* the years that disappeared: half-built towers rise out of the dark, every one stops short under scaffolding */
+  ruins: ({k, d}) => { const hs = [4, 7, 3, 6, 4]; return (
+    <g>{hs.map((h, i) => { const e = p(k, 0.05 + i * 0.25, d * 0.7 + i * 0.2, inOut); return <Tower key={i} x={CX - 260 + i * 130} n={h * e} w={96} scaf={e > 0.95} />; })}
+      <line x1={CX - 330} y1={BASE} x2={CX + 330} y2={BASE} stroke={C.line} strokeWidth={3} /></g>); },
+  /* jumping from one thing to another: a glowing dot runs a path that snaps to a new direction every second */
+  switch: ({k}) => { const seg = Math.floor(k * 1.1); const fr = (k * 1.1) % 1; const pts: [number, number][] = [[CX, BASE]]; for (let i = 0; i <= seg; i++) { const [x, y] = pts[pts.length - 1]; const a = (hash(i) - 0.5) * 2.4; pts.push([x + Math.sin(a) * 170, y - Math.cos(a) * 120]); } const last = pts[pts.length - 2], cur = pts[pts.length - 1]; const hx = lerp(last[0], cur[0], fr), hy = lerp(last[1], cur[1], fr); return (
+    <g>
+      <polyline points={pts.slice(0, -1).map((q) => q.join(',')).join(' ') + ` ${hx},${hy}`} fill="none" stroke={C.grey} strokeWidth={5} strokeLinejoin="round" strokeDasharray="12 8" />
+      {pts.slice(1, -1).map((q, i) => <circle key={i} cx={q[0]} cy={q[1]} r={10} fill={C.navy} stroke={C.line} strokeWidth={3} />)}
+      <circle cx={hx} cy={hy} r={20} fill={C.glow} stroke="#fff" strokeWidth={3} />
+    </g>); },
+  /* January a shop, March coding, by summer crypto: signposts flip one after another, the path turns at each */
+  months: ({k, d}) => { const T = [['JAN', 'SHOP'], ['MAR', 'CODING'], ['JUN', 'CRYPTO']]; return (
+    <g>{T.map(([m, t], i) => { const e = p(k, 0.05 + i * d * 0.28, 0.4 + i * d * 0.28, back); const old = i < 2 ? p(k, (i + 1) * d * 0.28 + 0.1, (i + 1) * d * 0.28 + 0.6) : 0; return (
+      <g key={i} opacity={1 - old * 0.65}>
+        <Sign x={CX - 200 + i * 200} y={SY - 40 + (i % 2) * 80} t={t} s={e} dir={i % 2 ? -1 : 1} hi={old === 0} />
+        <text x={CX - 200 + i * 200} y={SY + 140 + (i % 2) * 80} fontFamily={SANS} fontSize={28} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={5} opacity={e}>{m}</text>
+      </g>); })}</g>); },
+  /* every start feels amazing: a clean notebook opens and a spark of energy bursts over it */
+  spark: ({k, d}) => { const op = p(k, 0.05, d * 0.4, back); const b = p(k, d * 0.3, d * 0.9); return (
+    <g>
+      <circle cx={CX} cy={SY - 120} r={220} fill="url(#eiHalo)" opacity={0.4 + 0.6 * b} />
+      <g transform={`translate(${CX} ${SY + 60}) scale(${1.5 * op})`}>
+        <path d="M0,-70 C-40,-84 -90,-84 -130,-70 V80 C-90,66 -40,66 0,80 Z" fill={C.card} /><path d="M0,-70 C40,-84 90,-84 130,-70 V80 C90,66 40,66 0,80 Z" fill={C.card} />
+        <text x={-65} y={-20} fontFamily={SANS} fontSize={20} fontWeight={800} fill={C.b3} textAnchor="middle" letterSpacing={3}>NEW PLAN</text>
+      </g>
+      {range(12).map((i) => { const a = (i / 12) * Math.PI * 2; const r = 40 + 220 * b; return <line key={i} x1={CX + Math.cos(a) * r * 0.6} y1={SY - 200 + Math.sin(a) * r * 0.6} x2={CX + Math.cos(a) * r} y2={SY - 200 + Math.sin(a) * r} stroke={i % 2 ? C.glow : '#fff'} strokeWidth={5} strokeLinecap="round" opacity={1 - b * 0.7} />; })}
+    </g>); },
+  /* then it gets hard: the bright dot meets a wall and slows to a crawl */
+  wall: ({k, d}) => { const u = p(k, 0.05, d * 0.9, ease); const x = lerp(CX - 300, CX + 40, u); return (
+    <g>
+      <line x1={CX - 320} y1={SY + 60} x2={CX + 320} y2={SY + 60} stroke={C.dim} strokeWidth={6} />
+      {range(6).map((i) => <rect key={i} x={CX + 90 + (i % 2) * 20} y={SY - 180 + i * 46} width={90} height={42} rx={4} fill={C.deep} stroke={C.line} strokeWidth={3} />)}
+      <circle cx={x} cy={SY + 20} r={30} fill={C.glow} stroke="#fff" strokeWidth={4} />
+      {range(4).map((i) => <line key={i} x1={x - 50 - i * 30} y1={SY + 20 + (i - 1.5) * 12} x2={x - 70 - i * 30 - 60 * (1 - u)} y2={SY + 20 + (i - 1.5) * 12} stroke={C.glow} strokeWidth={4} opacity={(1 - u) * 0.8} strokeLinecap="round" />)}
+    </g>); },
+  /* something shinier shows up: a glittering new sign appears off to the side; the dot turns away and resets to the start */
+  shiny: ({k, d}) => { const sh = p(k, 0.05, d * 0.35, back); const tr = p(k, d * 0.4, d * 0.9, inOut); return (
+    <g>
+      {range(6).map((i) => <rect key={i} x={CX + 90 + (i % 2) * 20} y={SY - 180 + i * 46} width={90} height={42} rx={4} fill={C.deep} stroke={C.line} strokeWidth={3} opacity={0.6} />)}
+      <g transform={`translate(${CX - 180} ${SY - 200}) scale(${sh})`}><circle r={120} fill="url(#eiHalo)" opacity={0.6 + 0.3 * Math.sin(k * 8)} /><path d="M0,-70 l18,52 l52,18 l-52,18 l-18,52 l-18,-52 l-52,-18 l52,-18 Z" fill="#fff" /><text y={110} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.glow} textAnchor="middle" letterSpacing={5}>NEW IDEA</text></g>
+      <circle cx={lerp(CX + 40, CX - 180, tr)} cy={lerp(SY + 20, SY - 60, tr)} r={30} fill={C.glow} stroke="#fff" strokeWidth={4} />
+    </g>); },
+  /* they get good at one thing: neighbouring towers climb steadily; yours keeps resetting to one block */
+  climbers: ({k, d}) => { const u = p(k, 0.05, d * 0.95, lin); const mine = 1 + Math.floor((k * 1.6) % 3); return (
+    <g>
+      <Tower x={CX - 220} n={1 + u * 7} lit /><Tower x={CX + 220} n={1 + u * 6.5} lit />
+      <Tower x={CX} n={mine} w={100} />
+      <text x={CX} y={BASE + 50} fontFamily={SANS} fontSize={24} fontWeight={800} fill={C.glow} textAnchor="middle" letterSpacing={5}>YOU</text>
+      <line x1={CX - 320} y1={BASE} x2={CX + 320} y2={BASE} stroke={C.line} strokeWidth={3} />
+    </g>); },
+  /* very good at beginnings: a row of first blocks, each one shiny and new, none with a second */
+  starts: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.9, lin) * 12.99); return (
+    <g>{range(n).map((i) => { const x = CX - 275 + (i % 6) * 110, y = SY - 40 + Math.floor(i / 6) * 160; return (
+      <g key={i}><rect x={x - 44} y={y - 40} width={88} height={40} rx={6} fill={i === n - 1 ? C.b3 : C.deep} stroke="#fff" strokeWidth={3} /><rect x={x - 44} y={y - 86} width={88} height={40} rx={6} fill="none" stroke={C.dim} strokeWidth={2} strokeDasharray="6 6" /><line x1={x - 50} y1={y} x2={x + 50} y2={y} stroke={C.line} strokeWidth={3} /></g>); })}</g>); },
+  /* a folder of half-built ideas: the folder bulges and half-pages spill out */
+  folder: ({k, d}) => { const sp = p(k, d * 0.2, d * 0.9, inOut); return (
+    <g>
+      {range(7).map((i) => { const a = -1 + (i / 6) * 2; return <g key={i} transform={`translate(${CX + Math.sin(a) * 240 * sp} ${SY - 40 - Math.cos(a) * 200 * sp}) rotate(${a * 30 * sp})`} opacity={clamp(sp * 3 - i * 0.2)}><rect x={-70} y={-90} width={140} height={180} rx={8} fill={C.card} /><rect x={-70} y={0} width={140} height={90} rx={8} fill={C.bg} opacity={0.75} /><rect x={-50} y={-66} width={90} height={10} rx={5} fill={C.grey} /><rect x={-50} y={-44} width={70} height={10} rx={5} fill={C.grey} /></g>; })}
+      <g transform={`translate(${CX} ${SY + 140}) scale(1.5)`}><path d="M-120,-60 h80 l20,-22 h140 v160 h-240 Z" fill={C.navy} stroke="#fff" strokeWidth={3} strokeLinejoin="round" /><path d="M-130,-30 h260 l-14,110 h-232 Z" fill={C.deep} stroke="#fff" strokeWidth={3} strokeLinejoin="round" /></g>
+    </g>); },
+  /* exploring is smart: short test paths go out and come back; one keeps going */
+  explore: ({k, d}) => { const u = p(k, 0.05, d * 0.9, inOut); return (
+    <g>
+      {range(5).map((i) => { const a = -1.1 + i * 0.55; const L = i === 3 ? 480 * u : 160 * Math.sin(Math.min(1, u * 1.4) * Math.PI); return <g key={i}><line x1={CX} y1={BASE} x2={CX + Math.sin(a) * L} y2={BASE - Math.cos(a) * L} stroke={i === 3 ? C.b3 : C.line} strokeWidth={i === 3 ? 8 : 4} strokeLinecap="round" strokeDasharray={i === 3 ? undefined : '10 8'} />{i === 3 && <circle cx={CX + Math.sin(a) * L} cy={BASE - Math.cos(a) * L} r={18} fill={C.glow} />}</g>; })}
+      <circle cx={CX} cy={BASE} r={26} fill={C.b3} stroke="#fff" strokeWidth={4} />
+    </g>); },
+  /* quitting when it feels slow: a progress line climbs, flattens into a long plateau, and is cut off right at the plateau */
+  dip: ({k, d}) => { const u = p(k, 0.05, d * 0.9, inOut); const N = 40; const f = (x: number) => x < 0.3 ? x * 1.4 : x < 0.75 ? 0.42 + (x - 0.3) * 0.08 : 0.456 + (x - 0.75) * 2; const pts = range(N + 1).filter((i) => i / N <= u).map((i) => `${CX - 300 + (i / N) * 600},${BASE - 40 - f(i / N) * 560}`).join(' '); return (
+    <g>
+      <rect x={CX - 300 + 0.3 * 600} y={BASE - 360} width={0.45 * 600} height={340} fill={C.deep} opacity={0.6} />
+      <text x={CX - 300 + 0.525 * 600} y={BASE - 10} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={5}>THE SLOW PART</text>
+      <polyline points={pts} fill="none" stroke="#fff" strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
+      {u > 0.5 && u < 0.75 && <path d={`M${CX - 300 + u * 600 - 20},${BASE - 300} l40,40 M${CX - 300 + u * 600 + 20},${BASE - 300} l-40,40`} stroke={C.grey} strokeWidth={6} strokeLinecap="round" opacity={0.7} />}
+    </g>); },
+  /* slow is where the skill gets built: the surface barely moves; below it, the roots spread wide */
+  roots: ({k, d}) => { const u = p(k, 0.05, d * 0.95, inOut); const gy = SY - 60; return (
+    <g>
+      <line x1={CX - 320} y1={gy} x2={CX + 320} y2={gy} stroke={C.line} strokeWidth={4} />
+      <path d={`M${CX},${gy} v${-40 - 20 * u}`} stroke={C.glow} strokeWidth={8} strokeLinecap="round" /><circle cx={CX} cy={gy - 60 - 20 * u} r={14} fill={C.glow} />
+      {range(9).map((i) => { const a = -1.2 + (i / 8) * 2.4; const L = 340 * u * (0.6 + hash(i) * 0.4); return <path key={i} d={`M${CX},${gy} q${Math.sin(a) * L * 0.4},${L * 0.5} ${Math.sin(a) * L},${Math.cos(a) * L * 0.8}`} fill="none" stroke={C.b3} strokeWidth={6 - Math.abs(a) * 2} strokeLinecap="round" />; })}
+    </g>); },
+  /* pick one worthwhile thing: five glowing options; four fade back, one comes forward and locks in */
+  pick: ({k, d}) => { const e = p(k, d * 0.2, d * 0.8, inOut); return (
+    <g>{range(5).map((i) => { const sel = i === 2; const a = -Math.PI / 2 + (i / 5) * Math.PI * 2; const x = CX + Math.cos(a) * 230 * (sel ? 1 - e : 1 + e * 0.3), y = SY + Math.sin(a) * 200 * (sel ? 1 - e : 1 + e * 0.3); return <g key={i} opacity={sel ? 1 : 1 - e * 0.8}><circle cx={x} cy={y} r={sel ? 50 + 40 * e : 50} fill={sel ? C.b3 : C.deep} stroke="#fff" strokeWidth={4} />{sel && <circle cx={x} cy={y} r={160 * e} fill="url(#eiHalo)" />}</g>; })}</g>); },
+  /* give it a year, not a month: twelve month segments fill around a ring; a month-sized arc beside it looks tiny */
+  year: ({k, d}) => { const u = p(k, 0.05, d * 0.95, inOut); return (
+    <g>
+      {range(12).map((i) => { const a0 = (i / 12) * Math.PI * 2 - Math.PI / 2 + 0.04, a1 = ((i + 1) / 12) * Math.PI * 2 - Math.PI / 2 - 0.04; const on = u * 12 > i; const r = 230; return <path key={i} d={`M${CX + Math.cos(a0) * r},${SY + Math.sin(a0) * r} A${r},${r} 0 0 1 ${CX + Math.cos(a1) * r},${SY + Math.sin(a1) * r}`} fill="none" stroke={on ? C.b3 : C.dim} strokeWidth={34} />; })}
+      <text x={CX} y={SY + 20} fontFamily={SANS} fontSize={110} fontWeight={800} fill="#fff" textAnchor="middle">{Math.max(1, Math.ceil(u * 12))}</text>
+      <text x={CX} y={SY + 80} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={6}>MONTHS</text>
+    </g>); },
+  /* the payoff: back to the field of half-built towers; they fade, and the one in the middle keeps rising, block after block */
+  final: ({k}) => { const e = p(k, 0.3, 5, inOut); const hs = [3, 5, 0, 4, 3]; return (
+    <g>
+      {hs.map((h, i) => i === 2 ? null : <Tower key={i} x={CX - 260 + i * 130} n={h} w={96} scaf o={1 - e * 0.7} />)}
+      <circle cx={CX} cy={BASE - 260} r={260} fill="url(#eiHalo)" opacity={0.2 + 0.6 * e} />
+      <Tower x={CX} n={1 + e * 11} w={110} lit />
+      <line x1={CX - 330} y1={BASE} x2={CX + 330} y2={BASE} stroke={C.line} strokeWidth={3} />
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};

@@ -1,0 +1,139 @@
+/* ===================================================================== rich-people-buy-back-time helpers */
+/* one metaphor per shot: an hourglass whose sand leaks away; the first hour as a ring that a phone eats; notifications
+   stacking and fragmenting; a day bar running from sun to moon while a battery drains; the same hour given to a skill,
+   a project and finished work; a 5:00 alarm crossed out; the best slot of the day claimed first; 365 hour-squares filling
+   into a skill, a product and a business; and the closing hourglass whose sand now builds something. No people. */
+const BASE = SY + 200;
+const Glass: React.FC<{x: number; y: number; top: number; s?: number; leak?: number; k?: number; build?: number}> = ({x, y, top, s = 1, leak = 0, k = 0, build = 0}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-130} y={-230} width={260} height={22} rx={8} fill={C.line} /><rect x={-130} y={208} width={260} height={22} rx={8} fill={C.line} />
+    <path d="M-110,-208 C-110,-60 -20,-30 -20,0 C-20,30 -110,60 -110,208 H110 C110,60 20,30 20,0 C20,-30 110,-60 110,-208 Z" fill={C.navy} stroke="#fff" strokeWidth={5} />
+    <path d={`M${-100 * Math.sqrt(top)},${-20 - 170 * top} Q0,${-40 - 150 * top} ${100 * Math.sqrt(top)},${-20 - 170 * top} L18,-8 L-18,-8 Z`} fill={C.b3} opacity={top > 0.02 ? 0.9 : 0} />
+    {top > 0.02 && <line x1={0} y1={0} x2={0} y2={190} stroke={C.glow} strokeWidth={4} strokeDasharray="6 8" strokeDashoffset={-k * 60} />}
+    {leak > 0 && range(8).map((i) => { const q = (k * 0.9 + i / 8) % 1; return <circle key={i} cx={30 + q * 120} cy={200 + q * q * 300} r={6} fill={C.glow} opacity={leak * (1 - q)} />; })}
+    {build > 0 && range(Math.floor(build * 6.99)).map((i) => <rect key={i} x={-90 + (i % 3) * 62} y={196 - (Math.floor(i / 3) + 1) * 40} width={56} height={36} rx={6} fill={i === Math.floor(build * 6.99) - 1 ? C.b3 : C.deep} stroke="#fff" strokeWidth={3} />)}
+  </g>
+);
+const Ring: React.FC<{x: number; y: number; r: number; v: number; c?: string; w?: number; o?: number}> = ({x, y, r, v, c = C.b3, w = 22, o = 1}) => (
+  <g opacity={o}>
+    <circle cx={x} cy={y} r={r} fill="none" stroke={C.dim} strokeWidth={w} />
+    <circle cx={x} cy={y} r={r} fill="none" stroke={c} strokeWidth={w} strokeDasharray={`${2 * Math.PI * r * clamp(v)} ${2 * Math.PI * r}`} transform={`rotate(-90 ${x} ${y})`} strokeLinecap="round" />
+  </g>
+);
+const Card: React.FC<{x: number; y: number; t: string; o?: number; rot?: number; hi?: boolean}> = ({x, y, t, o = 1, rot = 0, hi}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`} opacity={o}>
+    <rect x={-200} y={-46} width={400} height={92} rx={22} fill={hi ? C.b3 : C.deep} stroke={C.line} strokeWidth={3} />
+    <circle cx={-150} cy={0} r={22} fill={hi ? '#fff' : C.grey} />
+    <text x={-110} y={10} fontFamily={SANS} fontSize={28} fontWeight={800} fill="#fff" letterSpacing={3}>{t}</text>
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* time disappearing: the hourglass turns upright, sand starts to run and leaks out through a crack */
+  hourglass: ({k, d}) => { const f = p(k, 0.05, d * 0.5, back); const top = 1 - p(k, d * 0.2, d * 3, lin); return (
+    <g transform={`translate(${CX} ${SY}) rotate(${180 * (1 - f)}) translate(${-CX} ${-SY})`}><Glass x={CX} y={SY} top={top} s={1.2} leak={p(k, d * 0.4, d * 0.7)} k={k} /></g>); },
+  /* the one thing money can't replace: banknotes stack up beside the glass and can't push the sand back */
+  melt: ({k, d}) => { const top = clamp(0.8 - k * 0.12); const n = Math.floor(p(k, 0.05, d * 0.8, lin) * 6.99); return (
+    <g>
+      <Glass x={CX - 110} y={SY} top={top} s={1.05} leak={1} k={k} />
+      {range(n).map((i) => <g key={i}><rect x={CX + 120} y={SY + 190 - i * 34} width={180} height={30} rx={6} fill={C.card} stroke={C.line} strokeWidth={2} /><circle cx={CX + 210} cy={SY + 205 - i * 34} r={9} fill="none" stroke={C.grey} strokeWidth={3} /></g>)}
+    </g>); },
+  /* grab your phone: it lights up face first, the feed starts rolling */
+  phonewake: ({k, d}) => { const lit = p(k, 0.1, d * 0.3); return (
+    <g transform={`translate(${CX} ${SY}) scale(1.9) translate(${-CX} ${-SY})`}><Phone x={CX} y={SY} s={1} lit={lit} feed={k * 0.6} /></g>); },
+  /* the first hour is gone: a 60-minute ring empties while the minutes tick */
+  hourgone: ({k, d}) => { const u = p(k, 0.05, d * 0.9, inOut); return (
+    <g>
+      <Ring x={CX} y={SY} r={230} v={1 - u} c={C.b3} w={30} />
+      <text x={CX} y={SY + 30} fontFamily={SANS} fontSize={120} fontWeight={800} fill="#fff" textAnchor="middle">{Math.round(60 * (1 - u))}</text>
+      <text x={CX} y={SY + 90} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={6}>MINUTES LEFT</text>
+      <g transform={`translate(${CX + 230 * Math.sin(u * Math.PI * 2 * -1 + Math.PI)} ${SY + 230 * Math.cos(u * Math.PI * 2 + Math.PI)})`}><rect x={-26} y={-44} width={52} height={88} rx={12} fill={C.navy} stroke="#fff" strokeWidth={3} /><rect x={-18} y={-34} width={36} height={52} rx={4} fill={C.b3} opacity={0.7} /></g>
+    </g>); },
+  /* messages, notifications, someone else's urgent task: cards pile in, each one knocking the last askew */
+  pings: ({k, d}) => { const T = ['NEW MESSAGE', '12 NOTIFICATIONS', 'QUICK QUESTION?', 'URGENT: CAN YOU…', 'REPLY NEEDED', 'MEETING MOVED']; const n = Math.floor(p(k, 0.05, d * 0.9, lin) * 6.99); return (
+    <g>{range(n).map((i) => { const e = p(k, 0.05 + (i / 7) * d * 0.85, 0.3 + (i / 7) * d * 0.85, back); const depth = n - 1 - i; return <Card key={i} x={CX + (hash(i) - 0.5) * 120} y={SY - 220 + i * 80} t={T[i]} rot={(hash(i + 3) - 0.5) * 14 * (depth > 0 ? 1 : 0.3)} o={clamp(e) * (1 - depth * 0.08)} hi={i === n - 1} />; })}</g>); },
+  /* running on fumes: the day bar runs from sun to moon, the battery drains, your goal card waits at the end, dim */
+  battery: ({k, d}) => { const u = p(k, 0.05, d * 0.85, inOut); return (
+    <g>
+      <line x1={CX - 280} y1={SY - 150} x2={CX + 280} y2={SY - 150} stroke={C.dim} strokeWidth={8} strokeLinecap="round" />
+      <line x1={CX - 280} y1={SY - 150} x2={CX - 280 + 560 * u} y2={SY - 150} stroke={C.line} strokeWidth={8} strokeLinecap="round" />
+      <circle cx={CX - 280} cy={SY - 210} r={22} fill="none" stroke="#fff" strokeWidth={4} />
+      <path d={`M${CX + 270},${SY - 232} a24,24 0 1 0 22,30 a18,18 0 1 1 -22,-30 Z`} fill={C.line} />
+      <rect x={CX - 140} y={SY - 60} width={280} height={140} rx={20} fill="none" stroke="#fff" strokeWidth={5} /><rect x={CX + 140} y={SY - 20} width={20} height={60} rx={6} fill="#fff" />
+      <rect x={CX - 128} y={SY - 48} width={256 * (1 - u * 0.92)} height={116} rx={12} fill={u > 0.75 ? C.grey : C.b3} />
+      <g opacity={0.3 + 0.4 * u}><rect x={CX - 150} y={SY + 140} width={300} height={90} rx={18} fill={C.deep} stroke={C.grey} strokeWidth={3} /><text x={CX} y={SY + 196} fontFamily={SANS} fontSize={28} fontWeight={800} fill={C.grey} textAnchor="middle" letterSpacing={5}>YOUR GOALS</text></g>
+    </g>); },
+  /* same hour, no phone: two identical hour rings; on the right the phone slides away face down */
+  twin_hour: ({k, d}) => { const aw = p(k, d * 0.3, d * 0.8, inOut); return (
+    <g>
+      <Ring x={CX - 160} y={SY} r={120} v={1} c={C.grey} /><Ring x={CX + 160} y={SY} r={120} v={1} />
+      <text x={CX - 160} y={SY + 14} fontFamily={SANS} fontSize={40} fontWeight={800} fill="#fff" textAnchor="middle">1H</text>
+      <text x={CX + 160} y={SY + 14} fontFamily={SANS} fontSize={40} fontWeight={800} fill="#fff" textAnchor="middle">1H</text>
+      <g transform={`translate(${CX + 160 + 120 * aw} ${SY + 230 + 40 * aw}) rotate(${90 * aw})`} opacity={1 - aw * 0.6}><rect x={-30} y={-52} width={60} height={104} rx={12} fill={aw > 0.5 ? C.dim : C.navy} stroke="#fff" strokeWidth={3} /></g>
+      <g transform={`translate(${CX - 160} ${SY + 230})`}><rect x={-30} y={-52} width={60} height={104} rx={12} fill={C.navy} stroke="#fff" strokeWidth={3} /><rect x={-22} y={-42} width={44} height={70} rx={4} fill={C.b3} opacity={0.7} /></g>
+    </g>); },
+  /* they practise a skill: the hour ring fills as a book's pages turn */
+  skillh: ({k, d}) => { const u = p(k, 0.05, d * 0.9, inOut); return (
+    <g>
+      <Ring x={CX} y={SY} r={250} v={u} />
+      <g transform={`translate(${CX} ${SY + 20}) scale(1.6)`}>
+        <path d="M0,-50 C-30,-64 -70,-64 -100,-50 V60 C-70,46 -30,46 0,60 Z" fill={C.card} /><path d="M0,-50 C30,-64 70,-64 100,-50 V60 C70,46 30,46 0,60 Z" fill={C.card} />
+        <path d={`M0,-50 C${30 * Math.cos(k * 4)},-64 ${70 * Math.cos(k * 4)},-64 ${100 * Math.cos(k * 4)},-50 V60 C${70 * Math.cos(k * 4)},46 ${30 * Math.cos(k * 4)},46 0,60 Z`} fill={C.line} stroke={C.grey} strokeWidth={2} />
+      </g>
+    </g>); },
+  /* or they build the project: blocks stack inside the hour */
+  buildh: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.9, lin) * 9.99); return (
+    <g>
+      <Ring x={CX} y={SY} r={250} v={0.3 + 0.7 * p(k, 0, d)} />
+      {range(n).map((i) => { const r = i < 4 ? 0 : i < 7 ? 1 : i < 9 ? 2 : 3; const c = i < 4 ? i : i < 7 ? i - 4 : i < 9 ? i - 7 : 0; const cnt = 4 - r; return <rect key={i} x={CX - cnt * 45 + c * 90} y={SY + 100 - r * 60} width={84} height={54} rx={8} fill={i === n - 1 ? C.b3 : C.deep} stroke="#fff" strokeWidth={3} />; })}
+    </g>); },
+  /* or they finish the work that matters: a checklist where the one big item gets the tick */
+  finishh: ({k, d}) => { const e = p(k, d * 0.3, d * 0.6, back); return (
+    <g>
+      <rect x={CX - 240} y={SY - 220} width={480} height={440} rx={26} fill={C.deep} stroke={C.line} strokeWidth={3} />
+      <rect x={CX - 200} y={SY - 170} width={400} height={120} rx={18} fill={C.b3} opacity={0.25 + 0.75 * e} stroke="#fff" strokeWidth={3} />
+      <text x={CX - 160} y={SY - 98} fontFamily={SANS} fontSize={34} fontWeight={800} fill="#fff" letterSpacing={4}>THE BIG ONE</text>
+      <g transform={`translate(${CX + 150} ${SY - 110}) scale(${e})`}><circle r={36} fill="#fff" /><path d="M-15,0 l10,11 l20,-23" fill="none" stroke={C.b3} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /></g>
+      {range(3).map((i) => <rect key={i} x={CX - 200} y={SY + 10 + i * 60} width={[260, 200, 300][i]} height={24} rx={12} fill={C.dim} />)}
+    </g>); },
+  /* not about waking at five: a 5:00 alarm gets crossed out, and the battery is still half */
+  five: ({k, d}) => { const x = p(k, d * 0.35, d * 0.6, inOut); return (
+    <g>
+      <rect x={CX - 230} y={SY - 130} width={460} height={240} rx={40} fill={C.navy} stroke="#fff" strokeWidth={5} />
+      <text x={CX} y={SY + 40} fontFamily={SANS} fontSize={150} fontWeight={800} fill="#fff" textAnchor="middle">5:00</text>
+      <line x1={CX - 250} y1={SY + 130} x2={CX - 250 + 500 * x} y2={SY + 130 - 280 * x} stroke={C.b3} strokeWidth={14} strokeLinecap="round" opacity={x > 0 ? 1 : 0} />
+      <path d={`M${CX - 140},${SY + 200} q20,-30 40,0 t40,0`} fill="none" stroke={C.line} strokeWidth={5} opacity={p(k, d * 0.6, d * 0.9)} />
+      <text x={CX + 60} y={SY + 212} fontFamily={SANS} fontSize={34} fontWeight={800} fill={C.line} opacity={p(k, d * 0.6, d * 0.9)}>z z z</text>
+    </g>); },
+  /* deciding what gets your best hours: the day's slots; the glowing best slot is claimed by BUILD before the pings arrive and get pushed later */
+  allocate: ({k, d}) => { const cl = p(k, 0.1, d * 0.45, back); const pg = p(k, d * 0.45, d * 0.9, inOut); return (
+    <g>
+      {range(6).map((i) => <g key={i}><rect x={CX - 260} y={SY - 270 + i * 90} width={520} height={76} rx={16} fill={i === 0 ? C.deep : C.navy} stroke={i === 0 ? C.glow : C.dim} strokeWidth={3} /><text x={CX - 236} y={SY - 222 + i * 90} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.grey} letterSpacing={3}>{['8AM', '9AM', '10AM', '11AM', '12PM', '1PM'][i]}</text></g>)}
+      <g transform={`translate(${CX + 40} ${SY - 232}) scale(${cl})`}><rect x={-160} y={-30} width={320} height={60} rx={14} fill={C.b3} stroke="#fff" strokeWidth={3} /><text x={0} y={10} fontFamily={SANS} fontSize={28} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={6}>BUILD</text></g>
+      {range(3).map((i) => <g key={i} transform={`translate(${CX + 40} ${lerp(SY - 232, SY - 52 + i * 90, pg)})`} opacity={pg}><rect x={-160} y={-28} width={320} height={56} rx={14} fill={C.dim} stroke={C.line} strokeWidth={2} /><text x={0} y={9} fontFamily={SANS} fontSize={24} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={4}>{['MESSAGES', 'EMAILS', 'ERRANDS'][i]}</text></g>)}
+    </g>); },
+  /* one hour a day: 365 squares fill, a day at a time */
+  grid365: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.9, inOut) * 365); return (
+    <g>
+      {range(365).map((i) => { const c = i % 19, r = Math.floor(i / 19); return <rect key={i} x={CX - 294 + c * 31} y={SY - 300 + r * 31} width={26} height={26} rx={5} fill={i < n ? C.b3 : C.navy} stroke={i < n ? 'none' : C.dim} strokeWidth={1.5} />; })}
+      <text x={CX} y={SY + 360} fontFamily={SANS} fontSize={64} fontWeight={800} fill="#fff" textAnchor="middle">{`${n} HOURS`}</text>
+    </g>); },
+  /* a skill learned, a product made, a business started: the squares gather into three shapes */
+  stack3: ({k, d}) => { const e = (i: number) => p(k, 0.1 + i * d * 0.25, 0.4 + i * d * 0.25, back); return (
+    <g>
+      <g transform={`translate(${CX - 200} ${SY}) scale(${e(0)})`}><circle r={90} fill={C.deep} stroke="#fff" strokeWidth={4} /><path d="M-40,-10 l40,-22 l40,22 l-40,22 Z M-24,4 v24 q24,14 48,0 v-24" fill="none" stroke={C.glow} strokeWidth={5} strokeLinejoin="round" /><Lbl x={0} y={140} t="SKILL" /></g>
+      <g transform={`translate(${CX} ${SY - 40}) scale(${e(1)})`}><circle r={90} fill={C.deep} stroke="#fff" strokeWidth={4} /><path d="M-36,-30 h72 v60 h-72 Z M-36,-30 l36,-20 l36,20" fill="none" stroke={C.glow} strokeWidth={5} strokeLinejoin="round" /><Lbl x={0} y={140} t="PRODUCT" /></g>
+      <g transform={`translate(${CX + 200} ${SY}) scale(${e(2)})`}><circle r={90} fill={C.b3} stroke="#fff" strokeWidth={4} /><path d="M-40,30 v-30 h20 v30 M-10,30 v-50 h20 v50 M20,30 v-70 h20 v70" fill="#fff" /><Lbl x={0} y={140} t="BUSINESS" /></g>
+    </g>); },
+  /* the payoff: two hourglasses; on the left the sand leaks into nothing, on the right it falls into blocks that build */
+  final: ({k}) => { const e = p(k, 0.2, 5, inOut); const top = clamp(0.95 - k * 0.12); return (
+    <g>
+      <Glass x={CX - 170} y={SY} top={top} s={0.8} leak={1} k={k} />
+      <Glass x={CX + 170} y={SY} top={top} s={0.8} k={k} build={e} />
+      <circle cx={CX + 170} cy={SY + 120} r={170} fill="url(#eiHalo)" opacity={0.3 + 0.5 * e} />
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};

@@ -1,0 +1,195 @@
+{
+"duration": 61.413,
+"brand": 58.313,
+"lines": [
+{
+"s": 0,
+"e": 6.056,
+"head": "YOUR MORNINGS MIGHT|BE COSTING YOU TIME.",
+"pill": "LOST 0 \u00b7 INVESTED 0",
+"demos": [
+"hourglass",
+"melt"
+]
+},
+{
+"s": 6.056,
+"e": 10.888,
+"head": "THE FIRST HOUR,|GONE.",
+"pill": "LOST 1 \u00b7 INVESTED 0",
+"demos": [
+"phonewake",
+"hourgone"
+]
+},
+{
+"s": 10.888,
+"e": 15.347,
+"head": "MESSAGES. NOTIFICATIONS.|SOMEONE ELSE'S TASK.",
+"pill": "LOST 2 \u00b7 INVESTED 0",
+"demos": [
+"pings"
+]
+},
+{
+"s": 15.347,
+"e": 20.146,
+"head": "YOUR GOALS GET|WHAT'S LEFT.",
+"pill": "LOST 3 \u00b7 INVESTED 0",
+"demos": [
+"battery"
+]
+},
+{
+"s": 20.146,
+"e": 23.961,
+"head": "SAME HOUR.|NO PHONE.",
+"pill": "LOST 3 \u00b7 INVESTED 0",
+"demos": [
+"twin_hour"
+]
+},
+{
+"s": 23.961,
+"e": 31.486,
+"head": "A SKILL. A PROJECT.|THE WORK THAT MATTERS.",
+"pill": "LOST 3 \u00b7 INVESTED 60",
+"demos": [
+"skillh",
+"buildh",
+"finishh"
+]
+},
+{
+"s": 31.486,
+"e": 35.836,
+"head": "NOT ABOUT|WAKING AT FIVE.",
+"pill": "LOST 3 \u00b7 INVESTED 120",
+"demos": [
+"five"
+]
+},
+{
+"s": 35.836,
+"e": 40.808,
+"head": "DECIDE WHAT GETS|YOUR BEST HOURS.",
+"pill": "LOST 3 \u00b7 INVESTED 200",
+"demos": [
+"allocate"
+]
+},
+{
+"s": 40.808,
+"e": 49.873,
+"head": "1 HOUR A DAY =|365 HOURS A YEAR.",
+"pill": "LOST 3 \u00b7 INVESTED 365",
+"demos": [
+"grid365",
+"stack3"
+]
+},
+{
+"s": 49.873,
+"e": 58.313,
+"head": "YOU CAN'T CREATE|MORE HOURS.",
+"pill": "LOST 3 \u00b7 INVESTED 365",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 3.028,
+"id": "hourglass",
+"fx": "pop"
+},
+{
+"s": 3.028,
+"d": 3.028,
+"id": "melt",
+"fx": "glitch"
+},
+{
+"s": 6.056,
+"d": 2.416,
+"id": "phonewake",
+"fx": "pop"
+},
+{
+"s": 8.472,
+"d": 2.416,
+"id": "hourgone",
+"fx": "wipe"
+},
+{
+"s": 10.888,
+"d": 4.459,
+"id": "pings",
+"fx": "pop"
+},
+{
+"s": 15.347,
+"d": 4.799,
+"id": "battery",
+"fx": "flip"
+},
+{
+"s": 20.146,
+"d": 3.815,
+"id": "twin_hour",
+"fx": "pop"
+},
+{
+"s": 23.961,
+"d": 2.508,
+"id": "skillh",
+"fx": "blur"
+},
+{
+"s": 26.469,
+"d": 2.508,
+"id": "buildh",
+"fx": "pop"
+},
+{
+"s": 28.978,
+"d": 2.508,
+"id": "finishh",
+"fx": "glitch"
+},
+{
+"s": 31.486,
+"d": 4.35,
+"id": "five",
+"fx": "pop"
+},
+{
+"s": 35.836,
+"d": 4.972,
+"id": "allocate",
+"fx": "wipe"
+},
+{
+"s": 40.808,
+"d": 4.533,
+"id": "grid365",
+"fx": "pop"
+},
+{
+"s": 45.341,
+"d": 4.533,
+"id": "stack3",
+"fx": "flip"
+},
+{
+"s": 49.873,
+"d": 8.44,
+"id": "final",
+"fx": "pop"
+}
+],
+"intr": [],
+"split": 52.567
+}

@@ -1,0 +1,261 @@
+{
+"duration": 65.539,
+"brand": 62.439,
+"lines": [
+{
+"s": 0,
+"e": 5.794,
+"head": "YOU WANT TO GET RICH.|YOUR HABITS REHEARSE BROKE.",
+"pill": "DRIFT 2 \u00b7 BUILD 0",
+"demos": [
+"summit",
+"away"
+]
+},
+{
+"s": 5.794,
+"e": 10.543,
+"head": "EVERY DAY|IS A REHEARSAL.",
+"pill": "DRIFT 4 \u00b7 BUILD 0",
+"demos": [
+"calendar",
+"loop"
+]
+},
+{
+"s": 10.543,
+"e": 14.495,
+"head": "AN HOUR OF MONEY ADVICE.|NEVER USED.",
+"pill": "DRIFT 7 \u00b7 BUILD 0",
+"demos": [
+"advice",
+"shelf"
+]
+},
+{
+"s": 14.495,
+"e": 18.516,
+"head": "A NEW PROJECT EVERY MONTH.|NONE FINISHED.",
+"pill": "DRIFT 10 \u00b7 BUILD 0",
+"demos": [
+"bars",
+"folders"
+]
+},
+{
+"s": 18.516,
+"e": 22.804,
+"head": "BUY TO FEEL BETTER.|CHECK THE BALANCE.",
+"pill": "DRIFT 12 \u00b7 BUILD 0",
+"demos": [
+"bag",
+"balance"
+]
+},
+{
+"s": 22.804,
+"e": 27.163,
+"head": "SKIP THE HARD TASK.|CALL IT BUSY.",
+"pill": "DRIFT 15 \u00b7 BUILD 0",
+"demos": [
+"skip",
+"busy"
+]
+},
+{
+"s": 27.163,
+"e": 29.408,
+"head": "I'VE DONE|ALL OF IT.",
+"pill": "DRIFT 15 \u00b7 BUILD 0",
+"demos": [
+"same"
+]
+},
+{
+"s": 29.408,
+"e": 35.158,
+"head": "NOT EVERYONE|STARTS EQUAL.",
+"pill": "DRIFT 15 \u00b7 BUILD 0",
+"demos": [
+"starts"
+]
+},
+{
+"s": 35.158,
+"e": 38.876,
+"head": "20 MINUTES A DAY|ON A REAL SKILL.",
+"pill": "DRIFT 13 \u00b7 BUILD 2",
+"demos": [
+"skill",
+"stairs"
+]
+},
+{
+"s": 38.876,
+"e": 42.783,
+"head": "FINISHED WORK|GETS PAID.",
+"pill": "DRIFT 11 \u00b7 BUILD 4",
+"demos": [
+"ship"
+]
+},
+{
+"s": 42.783,
+"e": 47.214,
+"head": "MANAGED MONEY|GETS KEPT.",
+"pill": "DRIFT 9 \u00b7 BUILD 6",
+"demos": [
+"jars"
+]
+},
+{
+"s": 47.214,
+"e": 53.07,
+"head": "GOALS: WHAT YOU WANT.|HABITS: WHAT YOU GET.",
+"pill": "DRIFT 7 \u00b7 BUILD 8",
+"demos": [
+"diverge",
+"align"
+]
+},
+{
+"s": 53.07,
+"e": 62.439,
+"head": "NOT JUST|A FEW HOURS.",
+"pill": "DRIFT 5 \u00b7 BUILD 10",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 2.897,
+"id": "summit",
+"fx": "pop"
+},
+{
+"s": 2.897,
+"d": 2.897,
+"id": "away",
+"fx": "glitch"
+},
+{
+"s": 5.794,
+"d": 2.375,
+"id": "calendar",
+"fx": "pop"
+},
+{
+"s": 8.168,
+"d": 2.375,
+"id": "loop",
+"fx": "wipe"
+},
+{
+"s": 10.543,
+"d": 1.976,
+"id": "advice",
+"fx": "pop"
+},
+{
+"s": 12.519,
+"d": 1.976,
+"id": "shelf",
+"fx": "flip"
+},
+{
+"s": 14.495,
+"d": 2.01,
+"id": "bars",
+"fx": "pop"
+},
+{
+"s": 16.505,
+"d": 2.01,
+"id": "folders",
+"fx": "blur"
+},
+{
+"s": 18.516,
+"d": 2.144,
+"id": "bag",
+"fx": "pop"
+},
+{
+"s": 20.66,
+"d": 2.144,
+"id": "balance",
+"fx": "glitch"
+},
+{
+"s": 22.804,
+"d": 2.18,
+"id": "skip",
+"fx": "pop"
+},
+{
+"s": 24.983,
+"d": 2.18,
+"id": "busy",
+"fx": "wipe"
+},
+{
+"s": 27.163,
+"d": 2.245,
+"id": "same",
+"fx": "pop"
+},
+{
+"s": 29.408,
+"d": 5.75,
+"id": "starts",
+"fx": "flip"
+},
+{
+"s": 35.158,
+"d": 1.859,
+"id": "skill",
+"fx": "pop"
+},
+{
+"s": 37.017,
+"d": 1.859,
+"id": "stairs",
+"fx": "blur"
+},
+{
+"s": 38.876,
+"d": 3.907,
+"id": "ship",
+"fx": "pop"
+},
+{
+"s": 42.783,
+"d": 4.431,
+"id": "jars",
+"fx": "glitch"
+},
+{
+"s": 47.214,
+"d": 2.928,
+"id": "diverge",
+"fx": "pop"
+},
+{
+"s": 50.142,
+"d": 2.928,
+"id": "align",
+"fx": "wipe"
+},
+{
+"s": 53.07,
+"d": 9.369,
+"id": "final",
+"fx": "pop"
+}
+],
+"intr": [],
+"split": 55.908
+}

@@ -1,0 +1,202 @@
+{
+"duration": 63.72,
+"brand": 60.62,
+"lines": [
+{
+"s": 0,
+"e": 4.037,
+"head": "NOTHING TO|FIGURE OUT.",
+"pill": "DECISIONS 0 \u00b7 ENERGY 100",
+"demos": [
+"clutter",
+"clear"
+]
+},
+{
+"s": 4.037,
+"e": 10.601,
+"head": "20 MINUTES IN BED.|NOTHING DECIDED.",
+"pill": "DECISIONS 8 \u00b7 ENERGY 85",
+"demos": [
+"bedq",
+"timer20"
+]
+},
+{
+"s": 10.601,
+"e": 15.789,
+"head": "GYM OR STUDY?|WORK OR SCROLL?",
+"pill": "DECISIONS 16 \u00b7 ENERGY 70",
+"demos": [
+"fork4",
+"debate"
+]
+},
+{
+"s": 15.789,
+"e": 21.806,
+"head": "LUNCH. TAKEAWAY.|A QUICK PURCHASE.",
+"pill": "DECISIONS 27 \u00b7 ENERGY 50",
+"demos": [
+"choices"
+]
+},
+{
+"s": 21.806,
+"e": 25.666,
+"head": "SMALL CHOICES.|THEY DRAIN YOU.",
+"pill": "DECISIONS 35 \u00b7 ENERGY 25",
+"demos": [
+"drain"
+]
+},
+{
+"s": 25.666,
+"e": 28.649,
+"head": "THE BIG STUFF,|ALREADY DECIDED.",
+"pill": "DECISIONS 35 \u00b7 ENERGY 25",
+"demos": [
+"settle"
+]
+},
+{
+"s": 28.649,
+"e": 36.267,
+"head": "A TIME SLOT. THREE RULES.|A ROUTINE.",
+"pill": "DECISIONS 6 \u00b7 ENERGY 60",
+"demos": [
+"slot",
+"rules",
+"routine"
+]
+},
+{
+"s": 36.267,
+"e": 43.388,
+"head": "A GOOD SYSTEM|GIVES YOU ROOM.",
+"pill": "DECISIONS 6 \u00b7 ENERGY 70",
+"demos": [
+"flex"
+]
+},
+{
+"s": 43.388,
+"e": 51.343,
+"head": "A SKILL. A BUSINESS.|SAVINGS THAT GROW.",
+"pill": "DECISIONS 6 \u00b7 ENERGY 85",
+"demos": [
+"energy",
+"grow3"
+]
+},
+{
+"s": 51.343,
+"e": 60.62,
+"head": "LESS ON THE ORDINARY.|MORE FOR THE EXTRAORDINARY.",
+"pill": "DECISIONS 6 \u00b7 ENERGY 90",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 2.018,
+"id": "clutter",
+"fx": "pop"
+},
+{
+"s": 2.018,
+"d": 2.018,
+"id": "clear",
+"fx": "glitch"
+},
+{
+"s": 4.037,
+"d": 3.282,
+"id": "bedq",
+"fx": "pop"
+},
+{
+"s": 7.319,
+"d": 3.282,
+"id": "timer20",
+"fx": "wipe"
+},
+{
+"s": 10.601,
+"d": 2.594,
+"id": "fork4",
+"fx": "pop"
+},
+{
+"s": 13.195,
+"d": 2.594,
+"id": "debate",
+"fx": "flip"
+},
+{
+"s": 15.789,
+"d": 6.017,
+"id": "choices",
+"fx": "pop"
+},
+{
+"s": 21.806,
+"d": 3.86,
+"id": "drain",
+"fx": "blur"
+},
+{
+"s": 25.666,
+"d": 2.983,
+"id": "settle",
+"fx": "pop"
+},
+{
+"s": 28.649,
+"d": 2.539,
+"id": "slot",
+"fx": "glitch"
+},
+{
+"s": 31.188,
+"d": 2.539,
+"id": "rules",
+"fx": "pop"
+},
+{
+"s": 33.728,
+"d": 2.539,
+"id": "routine",
+"fx": "wipe"
+},
+{
+"s": 36.267,
+"d": 7.121,
+"id": "flex",
+"fx": "pop"
+},
+{
+"s": 43.388,
+"d": 3.977,
+"id": "energy",
+"fx": "flip"
+},
+{
+"s": 47.366,
+"d": 3.977,
+"id": "grow3",
+"fx": "pop"
+},
+{
+"s": 51.343,
+"d": 9.277,
+"id": "final",
+"fx": "blur"
+}
+],
+"intr": [],
+"split": 55.039
+}

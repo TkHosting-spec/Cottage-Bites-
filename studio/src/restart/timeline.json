@@ -1,0 +1,195 @@
+{
+"duration": 61.922,
+"brand": 58.822,
+"lines": [
+{
+"s": 0,
+"e": 6.876,
+"head": "STOP JUMPING FROM|ONE THING TO ANOTHER.",
+"pill": "STARTED 0 \u00b7 FINISHED 0",
+"demos": [
+"ruins",
+"switch"
+]
+},
+{
+"s": 6.876,
+"e": 12.128,
+"head": "A SHOP. CODING.|CRYPTO.",
+"pill": "STARTED 3 \u00b7 FINISHED 0",
+"demos": [
+"months"
+]
+},
+{
+"s": 12.128,
+"e": 17.393,
+"head": "EVERY START|FEELS AMAZING.",
+"pill": "STARTED 4 \u00b7 FINISHED 0",
+"demos": [
+"spark"
+]
+},
+{
+"s": 17.393,
+"e": 21.959,
+"head": "IT GETS HARD.|YOU START AGAIN.",
+"pill": "STARTED 6 \u00b7 FINISHED 0",
+"demos": [
+"wall",
+"shiny"
+]
+},
+{
+"s": 21.959,
+"e": 28.879,
+"head": "THEY GET GOOD.|YOU GET GOOD AT STARTING.",
+"pill": "STARTED 9 \u00b7 FINISHED 0",
+"demos": [
+"climbers",
+"starts"
+]
+},
+{
+"s": 28.879,
+"e": 31.621,
+"head": "A FOLDER OF|HALF-BUILT IDEAS.",
+"pill": "STARTED 12 \u00b7 FINISHED 0",
+"demos": [
+"folder"
+]
+},
+{
+"s": 31.621,
+"e": 34.471,
+"head": "EXPLORING|IS SMART.",
+"pill": "STARTED 12 \u00b7 FINISHED 0",
+"demos": [
+"explore"
+]
+},
+{
+"s": 34.471,
+"e": 39.888,
+"head": "SLOW IS WHERE|THE SKILL GETS BUILT.",
+"pill": "STARTED 12 \u00b7 FINISHED 0",
+"demos": [
+"dip",
+"roots"
+]
+},
+{
+"s": 39.888,
+"e": 49.12,
+"head": "PICK ONE.|GIVE IT A YEAR.",
+"pill": "STARTED 1 \u00b7 FINISHED 0",
+"demos": [
+"pick",
+"year"
+]
+},
+{
+"s": 49.12,
+"e": 58.822,
+"head": "GIVE ONE THING|TIME TO GROW.",
+"pill": "STARTED 1 \u00b7 FINISHED 1",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 3.438,
+"id": "ruins",
+"fx": "pop"
+},
+{
+"s": 3.438,
+"d": 3.438,
+"id": "switch",
+"fx": "glitch"
+},
+{
+"s": 6.876,
+"d": 5.252,
+"id": "months",
+"fx": "pop"
+},
+{
+"s": 12.128,
+"d": 5.265,
+"id": "spark",
+"fx": "wipe"
+},
+{
+"s": 17.393,
+"d": 2.283,
+"id": "wall",
+"fx": "pop"
+},
+{
+"s": 19.676,
+"d": 2.283,
+"id": "shiny",
+"fx": "flip"
+},
+{
+"s": 21.959,
+"d": 3.46,
+"id": "climbers",
+"fx": "pop"
+},
+{
+"s": 25.419,
+"d": 3.46,
+"id": "starts",
+"fx": "blur"
+},
+{
+"s": 28.879,
+"d": 2.742,
+"id": "folder",
+"fx": "pop"
+},
+{
+"s": 31.621,
+"d": 2.85,
+"id": "explore",
+"fx": "glitch"
+},
+{
+"s": 34.471,
+"d": 2.709,
+"id": "dip",
+"fx": "pop"
+},
+{
+"s": 37.18,
+"d": 2.709,
+"id": "roots",
+"fx": "wipe"
+},
+{
+"s": 39.888,
+"d": 4.616,
+"id": "pick",
+"fx": "pop"
+},
+{
+"s": 44.504,
+"d": 4.616,
+"id": "year",
+"fx": "flip"
+},
+{
+"s": 49.12,
+"d": 9.702,
+"id": "final",
+"fx": "pop"
+}
+],
+"intr": [],
+"split": 52.772
+}

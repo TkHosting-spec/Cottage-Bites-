@@ -1,0 +1,217 @@
+{
+"duration": 64.73,
+"brand": 61.63,
+"lines": [
+{
+"s": 0,
+"e": 5.726,
+"head": "WAITING FOR SOMEONE|TO SAY YOU'RE CAPABLE.",
+"pill": "WAIT 6 \u00b7 MADE 0",
+"demos": [
+"tethers",
+"await"
+]
+},
+{
+"s": 5.726,
+"e": 11.247,
+"head": "NOTICED. PICKED.|TOLD YOU'RE READY.",
+"pill": "WAIT 6 \u00b7 MADE 0",
+"demos": [
+"eye",
+"stamp"
+]
+},
+{
+"s": 11.247,
+"e": 14.447,
+"head": "NOBODY|SENDS IT.",
+"pill": "WAIT 6 \u00b7 MADE 0",
+"demos": [
+"inbox"
+]
+},
+{
+"s": 14.447,
+"e": 18.82,
+"head": "TWO YEARS.|THE PERFECT MOMENT.",
+"pill": "WAIT 6 \u00b7 MADE 0",
+"demos": [
+"bulb",
+"moment"
+]
+},
+{
+"s": 18.82,
+"e": 21.793,
+"head": "GOOD WORK.|SHOWN TO NO ONE.",
+"pill": "WAIT 6 \u00b7 MADE 0",
+"demos": [
+"drawer"
+]
+},
+{
+"s": 21.793,
+"e": 26.742,
+"head": "YOU DON'T ASK.|NO FEELS UNCOMFORTABLE.",
+"pill": "WAIT 6 \u00b7 MADE 0",
+"demos": [
+"ask"
+]
+},
+{
+"s": 26.742,
+"e": 34.131,
+"head": "PRACTISE. OFFER.|NO. ADJUST. AGAIN.",
+"pill": "WAIT 5 \u00b7 MADE 3",
+"demos": [
+"practice",
+"offer",
+"retry"
+]
+},
+{
+"s": 34.131,
+"e": 39.585,
+"head": "THEY TAKE ADVICE.|NOT PERMISSION.",
+"pill": "WAIT 2 \u00b7 MADE 4",
+"demos": [
+"advice2",
+"cut"
+]
+},
+{
+"s": 39.585,
+"e": 46.684,
+"head": "NO GUARANTEES.|IT STARTS WITH TRYING.",
+"pill": "WAIT 1 \u00b7 MADE 6",
+"demos": [
+"paths"
+]
+},
+{
+"s": 46.684,
+"e": 53.816,
+"head": "IDEA. SOLUTION.|OFFER. INCOME.",
+"pill": "WAIT 0 \u00b7 MADE 9",
+"demos": [
+"chain"
+]
+},
+{
+"s": 53.816,
+"e": 61.63,
+"head": "STOP WAITING|TO BE CHOSEN.",
+"pill": "WAIT 0 \u00b7 MADE 12",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 2.863,
+"id": "tethers",
+"fx": "pop"
+},
+{
+"s": 2.863,
+"d": 2.863,
+"id": "await",
+"fx": "glitch"
+},
+{
+"s": 5.726,
+"d": 2.761,
+"id": "eye",
+"fx": "pop"
+},
+{
+"s": 8.487,
+"d": 2.761,
+"id": "stamp",
+"fx": "wipe"
+},
+{
+"s": 11.247,
+"d": 3.2,
+"id": "inbox",
+"fx": "pop"
+},
+{
+"s": 14.447,
+"d": 2.186,
+"id": "bulb",
+"fx": "flip"
+},
+{
+"s": 16.634,
+"d": 2.186,
+"id": "moment",
+"fx": "pop"
+},
+{
+"s": 18.82,
+"d": 2.973,
+"id": "drawer",
+"fx": "blur"
+},
+{
+"s": 21.793,
+"d": 4.949,
+"id": "ask",
+"fx": "pop"
+},
+{
+"s": 26.742,
+"d": 2.463,
+"id": "practice",
+"fx": "glitch"
+},
+{
+"s": 29.205,
+"d": 2.463,
+"id": "offer",
+"fx": "pop"
+},
+{
+"s": 31.668,
+"d": 2.463,
+"id": "retry",
+"fx": "wipe"
+},
+{
+"s": 34.131,
+"d": 2.727,
+"id": "advice2",
+"fx": "pop"
+},
+{
+"s": 36.858,
+"d": 2.727,
+"id": "cut",
+"fx": "flip"
+},
+{
+"s": 39.585,
+"d": 7.099,
+"id": "paths",
+"fx": "pop"
+},
+{
+"s": 46.684,
+"d": 7.132,
+"id": "chain",
+"fx": "blur"
+},
+{
+"s": 53.816,
+"d": 7.814,
+"id": "final",
+"fx": "pop"
+}
+],
+"intr": [],
+"split": 56.732
+}

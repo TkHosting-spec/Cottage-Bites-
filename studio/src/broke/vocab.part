@@ -1,0 +1,214 @@
+/* ===================================================================== practising-broke helpers */
+/* one metaphor per shot: the summit you say you want vs the loop you actually run; a phone that plays money advice nobody uses,
+   progress bars that all stall at 20%, a bag that drops and a balance that falls, the heavy task that slides to tomorrow;
+   then the alternative as practical actions: a skill bar that fills 20 minutes at a time into steps, a box that gets finished and
+   shipped, coins sorted into jars, and the day-dots that finally climb toward the summit. All numbers illustrative. No people. */
+const BASE = SY + 200;
+const Bar: React.FC<{x: number; y: number; w?: number; v: number; o?: number; lit?: boolean; stall?: boolean}> = ({x, y, w = 420, v, o = 1, lit, stall}) => (
+  <g opacity={o}>
+    <rect x={x - w / 2} y={y - 18} width={w} height={36} rx={18} fill={C.navy} stroke={C.line} strokeWidth={3} />
+    <rect x={x - w / 2 + 5} y={y - 13} width={Math.max(0, (w - 10) * v)} height={26} rx={13} fill={lit ? C.b3 : C.grey} />
+    {stall && <text x={x + w / 2 + 22} y={y + 10} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.grey}>{Math.round(v * 100)}%</text>}
+  </g>
+);
+const Jar: React.FC<{x: number; y: number; v: number; s?: number; lbl?: string; o?: number}> = ({x, y, v, s = 1, lbl, o = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+    <rect x={-56} y={-150} width={112} height={18} rx={6} fill={C.line} />
+    <path d="M-50,-130 v110 a20,20 0 0 0 20,20 h60 a20,20 0 0 0 20,-20 v-110" fill={C.navy} stroke="#fff" strokeWidth={4} />
+    <rect x={-44} y={-6 - 118 * v} width={88} height={118 * v} rx={10} fill={C.b3} opacity={0.9} />
+    {lbl && <text x={0} y={50} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={4}>{lbl}</text>}
+  </g>
+);
+const Box: React.FC<{x: number; y: number; lid: number; s?: number}> = ({x, y, lid, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-110} y={-90} width={220} height={150} rx={10} fill={C.navy} stroke="#fff" strokeWidth={5} />
+    <path d="M-30,-90 v150 M30,-90 v150" stroke={C.dim} strokeWidth={4} />
+    <g transform={`translate(-110 -90) rotate(${-110 * (1 - lid)})`}><rect x={0} y={-12} width={110} height={14} rx={5} fill={C.line} /></g>
+    <g transform={`translate(110 -90) rotate(${110 * (1 - lid)})`}><rect x={-110} y={-12} width={110} height={14} rx={5} fill={C.line} /></g>
+  </g>
+);
+const Peak: React.FC<{o?: number; glow?: number}> = ({o = 1, glow = 1}) => (
+  <g opacity={o}>
+    <circle cx={CX} cy={SY - 260} r={220} fill="url(#eiHalo)" opacity={glow} />
+    <path d={`M${CX - 300},${BASE} L${CX - 40},${SY - 230} L${CX},${SY - 270} L${CX + 50},${SY - 220} L${CX + 300},${BASE} Z`} fill={C.deep} stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
+    <path d={`M${CX},${SY - 270} v-90`} stroke="#fff" strokeWidth={5} strokeLinecap="round" />
+    <path d={`M${CX},${SY - 360} l70,22 l-70,22 Z`} fill={C.b3} stroke="#fff" strokeWidth={3} strokeLinejoin="round" />
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* the ambition: a glowing summit with a flag rises into view */
+  summit: ({k, d}) => { const e = p(k, 0.05, d * 0.7, inOut); return (
+    <g transform={`translate(0 ${120 * (1 - e)})`}><Peak o={e} glow={0.5 + 0.4 * Math.sin(k * 3)} />
+    </g>); },
+  /* the habits rehearse the opposite: day-dots set off, then curl back into a loop at the bottom, away from the peak */
+  away: ({k, d}) => { const u = p(k, 0.05, d * 0.95, lin); return (
+    <g>
+      <Peak o={0.35} glow={0.2} />
+      <ellipse cx={CX} cy={BASE - 40} rx={230} ry={60} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="8 12" />
+      {range(9).map((i) => { const a = u * Math.PI * 4 - i * 0.35; return <circle key={i} cx={CX + Math.cos(a) * 230} cy={BASE - 40 + Math.sin(a) * 60} r={16 - i} fill={i === 0 ? C.glow : C.grey} opacity={clamp(u * 10 - i * 0.4)} />; })}
+    </g>); },
+  /* every day is a rehearsal: calendar pages flip, the same mark each day */
+  calendar: ({k, d}) => { const n = Math.floor(p(k, 0.1, d * 0.95, lin) * 6.99); return (
+    <g transform={`translate(${CX} ${SY}) scale(1.3) translate(${-CX} ${-SY})`}>{range(n + 1).map((i) => { const r = i === n ? p(k, 0.1 + (i / 7) * d * 0.85, 0.1 + ((i + 0.6) / 7) * d * 0.85, back) : 1; return (
+      <g key={i} transform={`translate(${CX - 270 + (i % 4) * 180} ${SY - 200 + Math.floor(i / 4) * 230}) scale(${r})`}>
+        <rect x={-75} y={-90} width={150} height={180} rx={14} fill={C.card} />
+        <rect x={-75} y={-90} width={150} height={44} rx={14} fill={C.grey} />
+        <text x={0} y={-58} fontFamily={SANS} fontSize={22} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={3}>{DAYS[i % 7]}</text>
+        <path d="M-30,10 l60,40 M30,10 l-60,40" stroke={C.grey} strokeWidth={10} strokeLinecap="round" />
+      </g>); })}</g>); },
+  /* practising very consistently: one dot runs laps of a track; the lap counter keeps ticking */
+  loop: ({k}) => { const a = k * 2.6; const laps = Math.floor(k * 2.6 / (Math.PI * 2)) + 247; return (
+    <g>
+      <ellipse cx={CX} cy={SY} rx={260} ry={170} fill="none" stroke={C.dim} strokeWidth={22} />
+      <ellipse cx={CX} cy={SY} rx={260} ry={170} fill="none" stroke={C.grey} strokeWidth={3} strokeDasharray="10 14" />
+      {range(6).map((i) => <circle key={i} cx={CX + Math.cos(a - i * 0.12) * 260} cy={SY + Math.sin(a - i * 0.12) * 170} r={22 - i * 3} fill={C.glow} opacity={1 - i * 0.15} />)}
+      <text x={CX} y={SY + 20} fontFamily={SANS} fontSize={84} fontWeight={800} fill="#fff" textAnchor="middle">{laps}</text>
+      <text x={CX} y={SY + 64} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={5}>LAPS</text>
+    </g>); },
+  /* an hour of money advice: a phone, videos scroll past, the watch-time bar fills to 60:00 */
+  advice: ({k, d}) => { const u = p(k, 0.05, d * 0.95, lin); const m = Math.floor(u * 60); return (
+    <g>
+      <rect x={CX - 170} y={SY - 330} width={340} height={600} rx={44} fill={C.navy} stroke="#fff" strokeWidth={5} />
+      <defs><clipPath id="brClip"><rect x={CX - 150} y={SY - 300} width={300} height={580} rx={24} /></clipPath></defs>
+      <g clipPath="url(#brClip)">{range(6).map((i) => { const y = SY - 300 + i * 200 - ((k * 260) % 200); return (
+        <g key={i}><rect x={CX - 140} y={y} width={280} height={160} rx={16} fill={C.deep} /><path d={`M${CX - 16},${y + 56} l40,24 l-40,24 Z`} fill={C.glow} /><text x={CX - 120} y={y + 40} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.line}>£</text></g>); })}</g>
+      <rect x={CX - 140} y={SY + 300} width={280} height={14} rx={7} fill={C.dim} />
+      <rect x={CX - 140} y={SY + 300} width={280 * u} height={14} rx={7} fill={C.b3} />
+      <text x={CX} y={SY + 360} fontFamily={SANS} fontSize={30} fontWeight={800} fill="#fff" textAnchor="middle">{`${m}:00`}</text>
+    </g>); },
+  /* never used: notes stack up on a shelf, untouched, a layer of dust settles */
+  shelf: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.6, lin) * 7.99); const dust = p(k, d * 0.55, d * 0.95, inOut); return (
+    <g>
+      <rect x={CX - 280} y={SY + 160} width={560} height={16} rx={6} fill={C.line} />
+      {range(n).map((i) => <g key={i}><rect x={CX - 200} y={SY + 160 - (i + 1) * 46} width={400 - (i % 3) * 30} height={40} rx={6} fill={i % 2 ? C.deep : C.navy} stroke={C.line} strokeWidth={3} /><rect x={CX - 170} y={SY + 160 - (i + 1) * 46 + 16} width={120} height={8} rx={4} fill={C.grey} /></g>)}
+      <rect x={CX - 210} y={SY + 160 - n * 46 - 14} width={420} height={14} rx={7} fill={C.grey} opacity={dust * 0.8} />
+      {range(14).map((i) => { const q = (k * 0.3 + hash(i)) % 1; return <circle key={i} cx={CX - 250 + hash(i + 9) * 500} cy={SY - 300 + q * 420} r={3} fill={C.line} opacity={dust * Math.sin(q * Math.PI) * 0.7} />; })}
+    </g>); },
+  /* a new project every month: progress bars start one after another, each stalls around 20% */
+  bars: ({k, d}) => (
+    <g>{range(6).map((i) => { const s = 0.05 + i * d * 0.14; const v = p(k, s, s + 0.6, inOut) * (0.14 + hash(i) * 0.12); return (
+      <g key={i} opacity={clamp((k - s) * 5)}>
+        <text x={CX - 290} y={SY - 250 + i * 90 + 9} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.line} letterSpacing={3}>{MON[i]}</text>
+        <Bar x={CX + 40} y={SY - 250 + i * 90} w={420} v={v} stall />
+      </g>); })}</g>),
+  /* finished: none. a row of folders, each opened, none closed; a counter reads 0 */
+  folders: ({k, d}) => { const e = p(k, 0.1, d * 0.5, back); return (
+    <g transform={`translate(${CX} ${SY}) scale(1.2) translate(${-CX} ${-SY})`}>
+      {range(6).map((i) => { const x = CX - 250 + (i % 3) * 250, y = SY - 120 + Math.floor(i / 3) * 200; return (
+        <g key={i} transform={`translate(${x} ${y}) rotate(${(hash(i) - 0.5) * 10})`} opacity={clamp(e * 2 - i * 0.15)}>
+          <path d="M-80,-50 h60 l14,-16 h86 v126 h-160 Z" fill={C.navy} stroke={C.line} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M-90,-20 h180 l-14,90 h-152 Z" fill={C.deep} stroke="#fff" strokeWidth={3} strokeLinejoin="round" transform={`rotate(${-12} -90 -20)`} />
+        </g>); })}
+      <text x={CX} y={SY + 300} fontFamily={SANS} fontSize={34} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={6}>FINISHED: 0</text>
+    </g>); },
+  /* buy something to feel better: a bag drops in with a little burst of sparkle */
+  bag: ({k, d}) => { const e = p(k, 0.05, d * 0.5, back); const sp = p(k, d * 0.35, d * 0.9, ease); return (
+    <g>
+      <g transform={`translate(${CX} ${lerp(SY - 500, SY + 40, e)}) scale(2.6)`}><path d="M-34,-20 h68 l8,62 h-84 Z" fill={C.navy} stroke="#fff" strokeWidth={2.5} strokeLinejoin="round" /><path d="M-16,-20 v-10 a16,16 0 0 1 32,0 v10" fill="none" stroke="#fff" strokeWidth={2.5} /></g>
+      {range(10).map((i) => { const a = (i / 10) * Math.PI * 2; return <circle key={i} cx={CX + Math.cos(a) * (60 + 200 * sp)} cy={SY + 40 + Math.sin(a) * (60 + 160 * sp)} r={8} fill={C.glow} opacity={sp > 0 ? 1 - sp : 0} />; })}
+    </g>); },
+  /* then check your balance and feel worse: a balance card ticks down */
+  balance: ({k, d}) => { const u = p(k, 0.1, d * 0.8, inOut); const v = Math.round(lerp(412, 87, u)); return (
+    <g>
+      <rect x={CX - 260} y={SY - 170} width={520} height={300} rx={30} fill={C.deep} stroke={C.line} strokeWidth={3} />
+      <text x={CX - 210} y={SY - 100} fontFamily={SANS} fontSize={24} fontWeight={800} fill={C.line} letterSpacing={5}>BALANCE</text>
+      <text x={CX - 210} y={SY + 10} fontFamily={SANS} fontSize={96} fontWeight={800} fill="#fff">{`£${v}`}</text>
+      <path d={`M${CX + 160},${SY - 60} v${60 + 40 * u} m-26,-26 l26,26 l26,-26`} fill="none" stroke={C.grey} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" opacity={u} />
+      <rect x={CX - 210} y={SY + 60} width={420} height={10} rx={5} fill={C.dim} /><rect x={CX - 210} y={SY + 60} width={420 * (1 - u * 0.8)} height={10} rx={5} fill={C.grey} />
+    </g>); },
+  /* skip the hard task: a heavy block on today's list slides off to tomorrow, again and again */
+  skip: ({k}) => { const c = (k * 0.7) % 1; const sl = p(c, 0.35, 0.85, inOut); return (
+    <g>
+      {[0, 1].map((j) => <g key={j}><rect x={CX - 300 + j * 330} y={SY - 230} width={270} height={420} rx={20} fill={j ? C.navy : C.deep} stroke={C.line} strokeWidth={3} /><text x={CX - 165 + j * 330} y={SY - 180} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={4}>{j ? 'TOMORROW' : 'TODAY'}</text></g>)}
+      <g transform={`translate(${lerp(CX - 165, CX + 165, sl)} ${SY - 40 - Math.sin(sl * Math.PI) * 60})`}>
+        <path d="M-60,40 l14,-80 h92 l14,80 Z" fill={C.grey} stroke="#fff" strokeWidth={4} strokeLinejoin="round" /><circle cx={0} cy={-52} r={14} fill="none" stroke="#fff" strokeWidth={4} />
+        <text x={0} y={22} fontFamily={SANS} fontSize={22} fontWeight={800} fill="#fff" textAnchor="middle">HARD</text>
+      </g>
+    </g>); },
+  /* and call it a busy week: dozens of tiny ticks fill the list; the heavy one is still waiting */
+  busy: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.9, lin) * 24); return (
+    <g>
+      {range(24).map((i) => { const x = CX - 250 + (i % 6) * 100, y = SY - 230 + Math.floor(i / 6) * 90; return (
+        <g key={i}><rect x={x - 28} y={y - 28} width={56} height={56} rx={12} fill={C.navy} stroke={C.dim} strokeWidth={3} />{i < n && <path d={`M${x - 14},${y} l10,12 l20,-24`} fill="none" stroke={C.glow} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />}</g>); })}
+      <g transform={`translate(${CX} ${SY + 240})`}><path d="M-60,40 l14,-80 h92 l14,80 Z" fill={C.grey} stroke="#fff" strokeWidth={4} strokeLinejoin="round" /><circle cx={0} cy={-52} r={14} fill="none" stroke="#fff" strokeWidth={4} /><text x={0} y={22} fontFamily={SANS} fontSize={22} fontWeight={800} fill="#fff" textAnchor="middle">HARD</text></g>
+    </g>); },
+  /* I've done all of it: the phone, the bag, the stalled bar and the heavy block drift into one gentle orbit */
+  same: ({k, d}) => { const e = p(k, 0.05, d * 0.6, inOut); return (
+    <g>
+      <circle cx={CX} cy={SY} r={250} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="6 12" />
+      {range(4).map((i) => { const a = k * 0.6 + (i / 4) * Math.PI * 2; const x = CX + Math.cos(a) * 250 * e, y = SY + Math.sin(a) * 250 * e; return (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          {i === 0 && <g><rect x={-34} y={-58} width={68} height={116} rx={14} fill={C.navy} stroke="#fff" strokeWidth={4} /><rect x={-24} y={-44} width={48} height={70} rx={6} fill={C.b3} opacity={0.6} /></g>}
+          {i === 1 && <g transform="scale(1.4)"><path d="M-34,-20 h68 l8,62 h-84 Z" fill={C.navy} stroke="#fff" strokeWidth={3} /><path d="M-16,-20 v-10 a16,16 0 0 1 32,0 v10" fill="none" stroke="#fff" strokeWidth={3} /></g>}
+          {i === 2 && <g><rect x={-80} y={-16} width={160} height={32} rx={16} fill={C.navy} stroke={C.line} strokeWidth={3} /><rect x={-75} y={-11} width={30} height={22} rx={11} fill={C.grey} /></g>}
+          {i === 3 && <path d="M-50,34 l12,-68 h76 l12,68 Z" fill={C.grey} stroke="#fff" strokeWidth={4} strokeLinejoin="round" />}
+        </g>); })}
+      <Orb x={CX} y={SY} r={40} />
+    </g>); },
+  /* not everyone starts equal: three tracks with staggered start lines; each dot still moves forward */
+  starts: ({k, d}) => { const u = p(k, d * 0.3, d * 0.95, inOut); return (
+    <g>{range(3).map((i) => { const y = SY - 180 + i * 180, s0 = CX - 280 + i * 120; return (
+      <g key={i}>
+        <line x1={CX - 300} y1={y} x2={CX + 300} y2={y} stroke={C.dim} strokeWidth={4} />
+        <line x1={s0} y1={y - 40} x2={s0} y2={y + 40} stroke={C.line} strokeWidth={5} />
+        <circle cx={s0 + (CX + 260 - s0) * u * (0.5 + i * 0.1)} cy={y} r={20} fill={i === 1 ? C.b3 : C.glow} stroke="#fff" strokeWidth={3} />
+      </g>); })}</g>); },
+  /* twenty minutes a day on a real skill: a timer ring fills, and each full ring lands as a bright block */
+  skill: ({k, d}) => { const c = (k / (d * 0.3)); const fr = c % 1; const n = Math.min(4, Math.floor(c)); return (
+    <g>
+      <circle cx={CX} cy={SY - 120} r={110} fill="none" stroke={C.dim} strokeWidth={18} />
+      <circle cx={CX} cy={SY - 120} r={110} fill="none" stroke={C.b3} strokeWidth={18} strokeDasharray={`${691 * fr} 691`} transform={`rotate(-90 ${CX} ${SY - 120})`} strokeLinecap="round" />
+      <text x={CX} y={SY - 105} fontFamily={SANS} fontSize={54} fontWeight={800} fill="#fff" textAnchor="middle">{`${Math.floor(fr * 20)}:00`}</text>
+      {range(n).map((i) => <rect key={i} x={CX - 230 + i * 120} y={SY + 120} width={100} height={60} rx={10} fill={C.b3} stroke="#fff" strokeWidth={3} />)}
+    </g>); },
+  /* can raise what you earn: the blocks become steps; a coin climbs them */
+  stairs: ({k, d}) => { const u = p(k, 0.05, d * 0.9, inOut); const n = 5; const st = Math.min(n - 1, Math.floor(u * n)); return (
+    <g>
+      {range(n).map((i) => <rect key={i} x={CX - 280 + i * 112} y={BASE - (i + 1) * 70} width={108} height={(i + 1) * 70} rx={8} fill={i === st ? C.b3 : C.navy} stroke="#fff" strokeWidth={3} />)}
+      <circle cx={CX - 226 + st * 112} cy={BASE - (st + 1) * 70 - 34} r={30} fill={C.glow} stroke="#fff" strokeWidth={4} />
+      <text x={CX - 226 + st * 112} y={BASE - (st + 1) * 70 - 24} fontFamily={SANS} fontSize={30} fontWeight={800} fill={C.navy} textAnchor="middle">£</text>
+    </g>); },
+  /* work you finish is work someone can pay for: the box closes, a tick stamps, and a coin comes back */
+  ship: ({k, d}) => { const lid = p(k, 0.1, d * 0.35, inOut); const st = p(k, d * 0.35, d * 0.5, back); const cn = p(k, d * 0.55, d * 0.9, inOut); return (
+    <g>
+      <g transform={`translate(${lerp(0, -140, cn)} 0)`}><Box x={CX} y={SY + 40} lid={lid} s={1.6} />
+        <g transform={`translate(${CX} ${SY + 40}) scale(${st})`}><circle r={46} fill={C.b3} stroke="#fff" strokeWidth={4} /><path d="M-18,0 l12,13 l24,-28" fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /></g></g>
+      <g opacity={cn}><path d={`M${CX + 60},${SY - 120} q90,-80 180,0`} fill="none" stroke={C.glow} strokeWidth={4} strokeDasharray="8 10" />
+        <circle cx={CX + 240} cy={SY + 20} r={44} fill={C.glow} stroke="#fff" strokeWidth={4} /><text x={CX + 240} y={SY + 34} fontFamily={SANS} fontSize={40} fontWeight={800} fill={C.navy} textAnchor="middle">£</text></g>
+    </g>); },
+  /* money you manage on purpose: coins drop and sort themselves into three labelled jars */
+  jars: ({k, d}) => { const u = p(k, 0.05, d * 0.95, lin); const lb = ['BILLS', 'SAVE', 'BUILD']; return (
+    <g>
+      {range(3).map((i) => <Jar key={i} s={1.3} x={CX - 220 + i * 220} y={SY + 140} v={clamp(u * 1.2 - i * 0.1) * [0.5, 0.7, 0.85][i]} lbl={lb[i]} />)}
+      {range(9).map((i) => { const q = (k * 1.1 + i / 9) % 1; const j = i % 3; return <circle key={i} cx={lerp(CX, CX - 220 + j * 220, Math.min(1, q * 1.6))} cy={SY - 330 + q * 300} r={14} fill={C.glow} opacity={Math.sin(q * Math.PI)} />; })}
+    </g>); },
+  /* goals describe the future you want, habits build the one you get: a dotted goal arrow up, the real trail drifting flat */
+  diverge: ({k, d}) => { const u = p(k, 0.05, d * 0.9, inOut); const N = 30; const pts = range(N + 1).filter((i) => i / N <= u).map((i) => `${CX - 280 + (i / N) * 560},${BASE - 40 - (i / N) * 70 + Math.sin(i * 0.9) * 10}`).join(' '); return (
+    <g>
+      <path d={`M${CX - 280},${BASE - 40} L${CX + 260},${SY - 300}`} stroke={C.glow} strokeWidth={4} strokeDasharray="12 12" opacity={0.8} />
+      <circle cx={CX + 260} cy={SY - 300} r={22} fill="none" stroke={C.glow} strokeWidth={4} />
+      <text x={CX + 260} y={SY - 345} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.glow} textAnchor="middle" letterSpacing={4}>WANT</text>
+      <polyline points={pts} fill="none" stroke="#fff" strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
+      <text x={CX + 260} y={BASE - 70} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={4} opacity={u}>GET</text>
+    </g>); },
+  /* change the habit, the trail bends: the white line turns and follows the goal line up */
+  align: ({k, d}) => { const u = p(k, 0.05, d * 0.9, inOut); const N = 30; const y = (x: number) => BASE - 40 - x * (BASE - 40 - (SY - 300)) * Math.pow(x, 0.6); const pts = range(N + 1).filter((i) => i / N <= u).map((i) => `${CX - 280 + (i / N) * 540},${y(i / N)}`).join(' '); return (
+    <g>
+      <path d={`M${CX - 280},${BASE - 40} L${CX + 260},${SY - 300}`} stroke={C.glow} strokeWidth={4} strokeDasharray="12 12" opacity={0.5} />
+      <circle cx={CX + 260} cy={SY - 300} r={22} fill={u > 0.97 ? C.b3 : 'none'} stroke={C.glow} strokeWidth={4} />
+      <polyline points={pts} fill="none" stroke="#fff" strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={CX - 280 + u * 540} cy={y(u)} r={16} fill={C.glow} />
+    </g>); },
+  /* the payoff: back at the summit, the day-dots leave the loop and climb, one step per day, to the flag */
+  final: ({k}) => { const e = p(k, 0.3, 4.5, inOut); const lp = 1 - p(k, 0.1, 1.2, inOut); return (
+    <g>
+      <Peak o={1} glow={0.3 + 0.6 * e} />
+      <ellipse cx={CX} cy={BASE - 40} rx={230} ry={60} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="8 12" opacity={lp} />
+      {range(12).map((i) => { const q = clamp(e * 1.3 - i * 0.03); const x0 = CX + Math.cos(k * 2 - i * 0.5) * 230, y0 = BASE - 40 + Math.sin(k * 2 - i * 0.5) * 60; const tx = CX - 260 + (i / 11) * 250, ty = BASE - 20 - (i / 11) * (BASE - SY + 250); return <circle key={i} cx={lerp(x0, tx, q)} cy={lerp(y0, ty, q)} r={13} fill={i === 11 ? C.b3 : C.glow} stroke="#fff" strokeWidth={2} />; })}
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};

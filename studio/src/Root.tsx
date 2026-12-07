@@ -45,6 +45,11 @@ import {LockIn, LOCKIN_SECONDS} from './lockin/LockIn';
 import {Damn, DAMN_SECONDS} from './damn/Damn';
 import {Nobody, NOBODY_SECONDS} from './nobody/Nobody';
 import {First1k, FIRST1K_SECONDS} from './first1k/First1k';
+import {ZeroDec, ZERODEC_SECONDS} from './zerodec/ZeroDec';
+import {Restart, RESTART_SECONDS} from './restart/Restart';
+import {Morning, MORNING_SECONDS} from './mornhrs/Morning';
+import {Perm, PERM_SECONDS} from './perm/Perm';
+import {Broke, BROKE_SECONDS} from './broke/Broke';
 import {Tryzon1, TRYZON1_SECONDS} from './tryzon1/Tryzon1';
 import {IncomeLie, INCOMELIE_SECONDS} from './incomelie/IncomeLie';
 import {JustStart, JUSTSTART_SECONDS} from './juststart/JustStart';
@@ -174,6 +179,11 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Damn" component={Damn} durationInFrames={Math.round(DAMN_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Nobody" component={Nobody} durationInFrames={Math.round(NOBODY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="First1k" component={First1k} durationInFrames={Math.round(FIRST1K_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="ZeroDec" component={ZeroDec} durationInFrames={Math.round(ZERODEC_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Restart" component={Restart} durationInFrames={Math.round(RESTART_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Morning" component={Morning} durationInFrames={Math.round(MORNING_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Perm" component={Perm} durationInFrames={Math.round(PERM_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Broke" component={Broke} durationInFrames={Math.round(BROKE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Tryzon1" component={Tryzon1} durationInFrames={Math.round(TRYZON1_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="IncomeLie" component={IncomeLie} durationInFrames={Math.round(INCOMELIE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="JustStart" component={JustStart} durationInFrames={Math.round(JUSTSTART_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />

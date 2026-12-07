@@ -1,0 +1,77 @@
+[
+ [
+  "YOUR MORNINGS MIGHT|BE COSTING YOU TIME.",
+  "LOST 0 \u00b7 INVESTED 0",
+  [
+   "hourglass",
+   "melt"
+  ]
+ ],
+ [
+  "THE FIRST HOUR,|GONE.",
+  "LOST 1 \u00b7 INVESTED 0",
+  [
+   "phonewake",
+   "hourgone"
+  ]
+ ],
+ [
+  "MESSAGES. NOTIFICATIONS.|SOMEONE ELSE'S TASK.",
+  "LOST 2 \u00b7 INVESTED 0",
+  [
+   "pings"
+  ]
+ ],
+ [
+  "YOUR GOALS GET|WHAT'S LEFT.",
+  "LOST 3 \u00b7 INVESTED 0",
+  [
+   "battery"
+  ]
+ ],
+ [
+  "SAME HOUR.|NO PHONE.",
+  "LOST 3 \u00b7 INVESTED 0",
+  [
+   "twin_hour"
+  ]
+ ],
+ [
+  "A SKILL. A PROJECT.|THE WORK THAT MATTERS.",
+  "LOST 3 \u00b7 INVESTED 60",
+  [
+   "skillh",
+   "buildh",
+   "finishh"
+  ]
+ ],
+ [
+  "NOT ABOUT|WAKING AT FIVE.",
+  "LOST 3 \u00b7 INVESTED 120",
+  [
+   "five"
+  ]
+ ],
+ [
+  "DECIDE WHAT GETS|YOUR BEST HOURS.",
+  "LOST 3 \u00b7 INVESTED 200",
+  [
+   "allocate"
+  ]
+ ],
+ [
+  "1 HOUR A DAY =|365 HOURS A YEAR.",
+  "LOST 3 \u00b7 INVESTED 365",
+  [
+   "grid365",
+   "stack3"
+  ]
+ ],
+ [
+  "YOU CAN'T CREATE|MORE HOURS.",
+  "LOST 3 \u00b7 INVESTED 365",
+  [
+   "final"
+  ]
+ ]
+]

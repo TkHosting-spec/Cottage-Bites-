@@ -1,0 +1,136 @@
+/* ===================================================================== freedom-of-nothing-to-figure-out helpers */
+/* one metaphor per shot: mental clutter as question cards swarming; a bed under a cloud of question marks and a 20-minute
+   timer; four signposts spinning; small choice cards draining an energy bar a sliver at a time; then the clutter settling
+   into neat locked stacks, a time slot, three money rules, a routine track; a block that slides freely inside the grid;
+   saved energy flowing into a skill, a business and savings; and the closing tangle that straightens into one clean line.
+   No people. */
+const BASE = SY + 200;
+const QCard: React.FC<{x: number; y: number; t: string; rot?: number; o?: number; s?: number; hi?: boolean}> = ({x, y, t, rot = 0, o = 1, s = 1, hi}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    <rect x={-150} y={-40} width={300} height={80} rx={18} fill={hi ? C.b3 : C.deep} stroke={C.line} strokeWidth={3} />
+    <text x={0} y={10} fontFamily={SANS} fontSize={26} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={3}>{t}</text>
+  </g>
+);
+const QS = ['GYM?', 'STUDY?', 'SCROLL?', 'LUNCH?', 'BUY IT?', 'EMAIL?', 'WHICH FIRST?', 'TODAY?', 'WORK?', 'RESCHEDULE?'];
+const Energy: React.FC<{x: number; y: number; v: number; w?: number}> = ({x, y, v, w = 460}) => (
+  <g>
+    <rect x={x - w / 2} y={y - 36} width={w} height={72} rx={18} fill="none" stroke="#fff" strokeWidth={4} />
+    <rect x={x + w / 2} y={y - 16} width={16} height={32} rx={5} fill="#fff" />
+    <rect x={x - w / 2 + 8} y={y - 28} width={(w - 16) * clamp(v)} height={56} rx={12} fill={v < 0.3 ? C.grey : C.b3} />
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* the mental clutter: question cards pour in and swarm, overlapping, jittering */
+  clutter: ({k, d}) => { const n = Math.floor(p(k, 0.05, d * 0.8, lin) * 10.99); return (
+    <g>{range(n).map((i) => { const a = hash(i) * Math.PI * 2 + k * 0.4 * (i % 2 ? 1 : -1); const r = 70 + hash(i + 5) * 170; return <QCard key={i} x={CX + Math.cos(a) * r} y={SY + Math.sin(a) * r * 0.9} t={QS[i % QS.length]} rot={(hash(i + 2) - 0.5) * 30 + Math.sin(k * 6 + i) * 3} s={0.8 + hash(i + 7) * 0.3} o={0.9} />; })}</g>); },
+  /* imagine not having to figure it out: the swarm sweeps aside and one calm, glowing day card remains */
+  clear: ({k, d}) => { const e = p(k, 0.05, d * 0.6, inOut); return (
+    <g>
+      {range(10).map((i) => { const a = hash(i) * Math.PI * 2; const r = (80 + hash(i + 5) * 220) * (1 + e * 2.5); return <QCard key={i} x={CX + Math.cos(a) * r} y={SY + Math.sin(a) * r * 0.9} t={QS[i]} rot={(hash(i + 2) - 0.5) * 30} o={0.9 * (1 - e)} />; })}
+      <g opacity={e} transform={`translate(${CX} ${SY}) scale(${0.8 + 0.2 * e})`}>
+        <circle r={260} fill="url(#eiHalo)" />
+        <rect x={-200} y={-150} width={400} height={300} rx={28} fill={C.card} />
+        <rect x={-200} y={-150} width={400} height={70} rx={28} fill={C.b3} /><text x={0} y={-102} fontFamily={SANS} fontSize={28} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={6}>TODAY</text>
+        {range(3).map((i) => <g key={i}><circle cx={-150} cy={-30 + i * 60} r={12} fill={C.b3} /><rect x={-120} y={-38 + i * 60} width={[230, 180, 260][i]} height={16} rx={8} fill={C.line} /></g>)}
+      </g>
+    </g>); },
+  /* twenty minutes in bed deciding: a bed, a cloud of question marks above it */
+  bedq: ({k}) => (
+    <g>
+      <g transform={`translate(${CX} ${SY + 120}) scale(1.5)`}><rect x={-180} y={-40} width={360} height={80} rx={14} fill={C.deep} stroke="#fff" strokeWidth={3} /><rect x={-170} y={-80} width={110} height={44} rx={18} fill={C.card} /><rect x={-60} y={-60} width={230} height={24} rx={10} fill={C.b3} opacity={0.7} /><path d="M-180,40 v30 M180,40 v30" stroke="#fff" strokeWidth={6} strokeLinecap="round" /></g>
+      {range(7).map((i) => { const q = (k * 0.35 + i / 7) % 1; return <text key={i} x={CX - 180 + hash(i) * 360} y={SY - 20 - q * 300} fontFamily={SANS} fontSize={50 + hash(i + 1) * 40} fontWeight={800} fill={i % 3 ? C.line : C.glow} textAnchor="middle" opacity={Math.sin(q * Math.PI)}>?</text>; })}
+    </g>),
+  /* nothing gets decided: a 20-minute ring runs out; the decision box stays empty */
+  timer20: ({k, d}) => { const u = p(k, 0.05, d * 0.9, inOut); return (
+    <g>
+      <circle cx={CX} cy={SY - 60} r={200} fill="none" stroke={C.dim} strokeWidth={26} />
+      <circle cx={CX} cy={SY - 60} r={200} fill="none" stroke={C.grey} strokeWidth={26} strokeDasharray={`${1257 * u} 1257`} transform={`rotate(-90 ${CX} ${SY - 60})`} strokeLinecap="round" />
+      <text x={CX} y={SY - 30} fontFamily={SANS} fontSize={110} fontWeight={800} fill="#fff" textAnchor="middle">{`${Math.round(20 * u)}:00`}</text>
+      <rect x={CX - 200} y={SY + 200} width={400} height={90} rx={18} fill="none" stroke={C.line} strokeWidth={3} strokeDasharray="12 10" />
+      <text x={CX} y={SY + 256} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.grey} textAnchor="middle" letterSpacing={6}>DECIDED: —</text>
+    </g>); },
+  /* gym or study, work or scroll: four signposts on one pole, the arrow keeps spinning between them */
+  fork4: ({k}) => { const T = ['GYM', 'STUDY', 'WORK', 'SCROLL']; const a = k * 220 + Math.sin(k * 3) * 40; return (
+    <g>
+      <rect x={CX - 8} y={SY - 260} width={16} height={480} rx={6} fill={C.line} />
+      {T.map((t, i) => { const dir = i % 2 ? -1 : 1; return <g key={i} transform={`translate(${CX} ${SY - 220 + i * 100})`}><path d={dir > 0 ? 'M10,-36 h190 l34,36 l-34,36 h-190 Z' : 'M-10,-36 h-190 l-34,36 l34,36 h190 Z'} fill={C.deep} stroke="#fff" strokeWidth={3} strokeLinejoin="round" /><text x={dir * 110} y={10} fontFamily={SANS} fontSize={28} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={4}>{t}</text></g>; })}
+      <g transform={`translate(${CX} ${SY + 300}) rotate(${a})`}><circle r={50} fill={C.navy} stroke="#fff" strokeWidth={4} /><path d="M0,-38 l14,30 h-28 Z" fill={C.glow} /></g>
+    </g>); },
+  /* the debate wins: two speech bubbles bat a question back and forth; the clock behind them keeps going */
+  debate: ({k}) => { const s = Math.sin(k * 3.2); return (
+    <g>
+      <Clock x={CX} y={SY - 40} r={240} m={k * 4} h={k * 0.5} c={C.dim} />
+      <g transform={`translate(${CX - 170} ${SY + 40}) scale(${1 + 0.15 * Math.max(0, s)})`}><path d="M-110,-70 h220 a20,20 0 0 1 20,20 v90 a20,20 0 0 1 -20,20 h-150 l-40,36 v-36 h-30 a20,20 0 0 1 -20,-20 v-90 a20,20 0 0 1 20,-20 Z" fill={C.deep} stroke="#fff" strokeWidth={4} /><text y={18} fontFamily={SANS} fontSize={44} fontWeight={800} fill="#fff" textAnchor="middle">YES?</text></g>
+      <g transform={`translate(${CX + 170} ${SY + 40}) scale(${1 + 0.15 * Math.max(0, -s)})`}><path d="M-110,-70 h220 a20,20 0 0 1 20,20 v90 a20,20 0 0 1 -20,20 h-30 v36 l-40,-36 h-150 a20,20 0 0 1 -20,-20 v-90 a20,20 0 0 1 20,-20 Z" fill={C.deep} stroke={C.grey} strokeWidth={4} /><text y={18} fontFamily={SANS} fontSize={44} fontWeight={800} fill={C.line} textAnchor="middle">NO?</text></g>
+    </g>); },
+  /* lunch, a takeaway, a quick purchase: small choice cards pop one after another, each nicks a coin */
+  choices: ({k, d}) => { const T = ['LUNCH?', 'TAKEAWAY?', 'ADD TO BASKET?', 'UPGRADE?', 'ONE MORE?']; return (
+    <g>{T.map((t, i) => { const e = p(k, 0.05 + i * d * 0.17, 0.35 + i * d * 0.17, back); const c = p(k, 0.3 + i * d * 0.17, 0.9 + i * d * 0.17, inOut); return (
+      <g key={i}><QCard x={CX - 60 + (i % 2) * 120} y={SY - 260 + i * 110} t={t} s={e} hi={i === 4} />
+        <circle cx={CX + 230} cy={lerp(SY - 260 + i * 110, SY + 300, c)} r={16} fill={C.glow} opacity={c > 0 && c < 1 ? 1 : 0} /></g>); })}</g>); },
+  /* none matter much, together they drain you: dozens of tiny ticks, each shaves a sliver off the energy bar */
+  drain: ({k, d}) => { const u = p(k, 0.05, d * 0.9, lin); const n = Math.floor(u * 30); return (
+    <g>
+      {range(n).map((i) => <circle key={i} cx={CX - 270 + (i % 10) * 60} cy={SY - 220 + Math.floor(i / 10) * 60} r={14} fill={C.line} opacity={0.4 + 0.6 * (i === n - 1 ? 1 : 0)} />)}
+      <Energy x={CX} y={SY + 150} v={1 - u * 0.85} />
+      <text x={CX} y={SY + 250} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={6}>{`ENERGY ${Math.round(100 - u * 85)}%`}</text>
+    </g>); },
+  /* the big stuff already decided: the cards fly in and settle into three neat stacks that lock */
+  settle: ({k, d}) => { const e = p(k, 0.05, d * 0.7, inOut); const lk = p(k, d * 0.6, d * 0.9, back); return (
+    <g>{range(9).map((i) => { const st = i % 3; const tx = CX - 220 + st * 220, ty = SY + 120 - Math.floor(i / 3) * 70; const a = hash(i) * Math.PI * 2, r = 280; return <g key={i}><rect x={lerp(CX + Math.cos(a) * r, tx, e) - 90} y={lerp(SY + Math.sin(a) * r, ty, e) - 30} width={180} height={60} rx={14} fill={i < 3 ? C.b3 : C.deep} stroke="#fff" strokeWidth={3} transform={`rotate(${(1 - e) * (hash(i + 3) - 0.5) * 60} ${lerp(CX + Math.cos(a) * r, tx, e)} ${lerp(SY + Math.sin(a) * r, ty, e)})`} /></g>; })}
+      {range(3).map((i) => <g key={i} transform={`translate(${CX - 220 + i * 220} ${SY - 110}) scale(${lk})`}><rect x={-22} y={-8} width={44} height={36} rx={6} fill="#fff" /><path d="M-13,-8 v-10 a13,13 0 0 1 26,0 v10" fill="none" stroke="#fff" strokeWidth={6} /></g>)}
+    </g>); },
+  /* your best work has a time slot: the calendar day, one glowing block snaps into the morning */
+  slot: ({k, d}) => { const e = p(k, 0.1, d * 0.6, back); return (
+    <g>
+      {range(5).map((i) => <g key={i}><rect x={CX - 260} y={SY - 250 + i * 100} width={520} height={84} rx={16} fill={C.navy} stroke={C.dim} strokeWidth={3} /><text x={CX - 236} y={SY - 200 + i * 100} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.grey} letterSpacing={3}>{['8AM', '9AM', '10AM', '11AM', '12PM'][i]}</text></g>)}
+      <g transform={`translate(${CX + 40} ${lerp(SY - 500, SY - 158, e)})`}><rect x={-170} y={-84} width={340} height={176} rx={18} fill={C.b3} stroke="#fff" strokeWidth={4} /><text x={0} y={16} fontFamily={SANS} fontSize={36} fontWeight={800} fill="#fff" textAnchor="middle" letterSpacing={6}>BEST WORK</text></g>
+    </g>); },
+  /* money follows three simple rules: coins land and route themselves through three labelled lanes */
+  rules: ({k, d}) => { const L = ['BILLS', 'SAVE', 'INVEST']; return (
+    <g>
+      {L.map((t, i) => { const e = p(k, 0.05 + i * 0.25, 0.4 + i * 0.25, back); return <g key={i} transform={`translate(${CX - 220 + i * 220} ${SY + 40}) scale(${e})`}><rect x={-90} y={-160} width={180} height={320} rx={22} fill={C.deep} stroke="#fff" strokeWidth={4} /><text x={0} y={-110} fontFamily={SANS} fontSize={24} fontWeight={800} fill={i === 2 ? C.glow : '#fff'} textAnchor="middle" letterSpacing={4}>{`${i + 1}. ${t}`}</text></g>; })}
+      {range(9).map((i) => { const q = (k * 1.2 + i / 9) % 1; const j = i % 3; return <circle key={i} cx={CX - 220 + j * 220} cy={SY - 120 + q * 300} r={16} fill={C.glow} opacity={Math.sin(q * Math.PI)} />; })}
+    </g>); },
+  /* mornings run on a routine: a looping track with four stations; a light glides round, no stops to think */
+  routine: ({k}) => { const a = k * 1.4; const st = ['WAKE', 'MOVE', 'FOCUS', 'GO']; return (
+    <g>
+      <ellipse cx={CX} cy={SY} rx={260} ry={200} fill="none" stroke={C.dim} strokeWidth={14} />
+      {st.map((t, i) => { const b = (i / 4) * Math.PI * 2 - Math.PI / 2; const x = CX + Math.cos(b) * 260, y = SY + Math.sin(b) * 200; return <g key={i}><circle cx={x} cy={y} r={30} fill={C.navy} stroke="#fff" strokeWidth={4} /><text x={x + (Math.cos(b) > 0.5 ? 50 : Math.cos(b) < -0.5 ? -50 : 0)} y={y + (Math.sin(b) > 0.5 ? 70 : Math.sin(b) < -0.5 ? -50 : 8)} fontFamily={SANS} fontSize={24} fontWeight={800} fill={C.line} textAnchor={Math.cos(b) > 0.5 ? 'start' : Math.cos(b) < -0.5 ? 'end' : 'middle'} letterSpacing={4}>{t}</text></g>; })}
+      {range(5).map((i) => <circle key={i} cx={CX + Math.cos(a - i * 0.12 - Math.PI / 2) * 260} cy={SY + Math.sin(a - i * 0.12 - Math.PI / 2) * 200} r={20 - i * 3} fill={C.glow} opacity={1 - i * 0.18} />)}
+    </g>); },
+  /* not a robot life, room to move: a week grid; one block slides freely to another day and the grid adjusts */
+  flex: ({k, d}) => { const m = p(k, d * 0.25, d * 0.6, inOut); return (
+    <g>
+      {range(5).map((c) => <g key={c}><text x={CX - 240 + c * 120} y={SY - 230} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={3}>{DAYS[c]}</text>{range(4).map((r) => <rect key={r} x={CX - 290 + c * 120} y={SY - 200 + r * 100} width={100} height={84} rx={12} fill={C.navy} stroke={C.dim} strokeWidth={2} />)}</g>)}
+      {[[0, 0], [1, 1], [3, 0], [4, 2]].map(([c, r], i) => <rect key={i} x={CX - 290 + c * 120} y={SY - 200 + r * 100} width={100} height={84} rx={12} fill={C.deep} stroke={C.line} strokeWidth={3} />)}
+      <rect x={lerp(CX - 290 + 2 * 120, CX - 290 + 3 * 120, m)} y={lerp(SY - 200 + 1 * 100, SY - 200 + 2 * 100, m)} width={100} height={84} rx={12} fill={C.b3} stroke="#fff" strokeWidth={4} />
+    </g>); },
+  /* the energy you stop spending on deciding: the bar refills and its glow flows out as a stream */
+  energy: ({k, d}) => { const u = p(k, 0.05, d * 0.6, inOut); return (
+    <g>
+      <Energy x={CX} y={SY - 160} v={0.15 + 0.8 * u} />
+      {range(10).map((i) => { const q = (k * 0.9 + i / 10) % 1; return <circle key={i} cx={CX + Math.sin(q * 6 + i) * 30} cy={SY - 100 + q * 360} r={12} fill={C.glow} opacity={u * Math.sin(q * Math.PI)} />; })}
+      <rect x={CX - 160} y={SY + 260} width={320} height={20} rx={10} fill={C.b3} opacity={u} />
+    </g>); },
+  /* a skill, a business, savings that grow: three things rise from the stream */
+  grow3: ({k, d}) => { const e = (i: number) => p(k, 0.05 + i * d * 0.22, d * 0.6 + i * d * 0.12, inOut); return (
+    <g>
+      {[0, 1, 2].map((i) => { const x = CX - 220 + i * 220; const h = 80 + 260 * e(i); return <g key={i}>
+        <rect x={x - 70} y={BASE - h} width={140} height={h} rx={14} fill={i === 1 ? C.b3 : C.deep} stroke="#fff" strokeWidth={4} />
+        <text x={x} y={BASE + 50} fontFamily={SANS} fontSize={24} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={4}>{['SKILL', 'BUSINESS', 'SAVINGS'][i]}</text>
+        <circle cx={x} cy={BASE - h - 50} r={30} fill={C.glow} opacity={e(i)} /></g>; })}
+    </g>); },
+  /* the payoff: a tangled scribble on the left straightens into one clean glowing line that climbs to a built structure */
+  final: ({k}) => { const e = p(k, 0.3, 4.5, inOut); const N = 80; const pts = range(N + 1).map((i) => { const q = i / N; const tx = CX - 300 + q * 520, ty = BASE - 60 - q * 520; const wx = CX - 160 + Math.sin(q * 41) * 120 + Math.cos(q * 17) * 60, wy = SY + Math.cos(q * 33) * 140 + Math.sin(q * 13) * 60; return `${lerp(wx, tx, e)},${lerp(wy, ty, e)}`; }).join(' '); const nb = Math.floor(p(k, 2.5, 6, inOut) * 6.99); return (
+    <g>
+      <polyline points={pts} fill="none" stroke={e > 0.95 ? C.b3 : C.line} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round" />
+      {range(nb).map((i) => <rect key={'b' + i} x={CX + 180 - (i % 2) * 0} y={BASE - 60 - (i + 1) * 70} width={120} height={64} rx={10} fill={i === nb - 1 ? C.b3 : C.deep} stroke="#fff" strokeWidth={3} />)}
+      <circle cx={CX + 240} cy={BASE - 300} r={240} fill="url(#eiHalo)" opacity={0.2 + 0.5 * e} />
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};
