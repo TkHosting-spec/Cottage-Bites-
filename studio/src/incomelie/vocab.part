@@ -1,0 +1,155 @@
+/* ===================================================================== income-is-lying helpers */
+/* one metaphor per shot: an income column that climbs while a spending column climbs right behind it, a jar that fills
+   and drains, a costs line chasing the income line, two identical orbs whose paths split (spend vs keep / clear / invest),
+   an iceberg (visible spending above, quiet assets below), and the closing earned / kept / built columns.
+   All numbers are illustrative (the HUD says so). No people. Safe stage: CX±300. */
+const BASE = SY + 200;
+const Col: React.FC<{x: number; h: number; w?: number; c?: string; o?: number; lbl?: string; stroke?: boolean}> = ({x, h, w = 120, c = C.b3, o = 1, lbl, stroke}) => (
+  <g opacity={o}>
+    <rect x={x - w / 2} y={BASE - h} width={w} height={Math.max(0, h)} rx={12} fill={stroke ? 'none' : c} stroke={stroke ? c : 'none'} strokeWidth={4} strokeDasharray={stroke ? '10 10' : undefined} />
+    {lbl && <text x={x} y={BASE + 50} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={4}>{lbl}</text>}
+  </g>
+);
+const Bag: React.FC<{x: number; y: number; s?: number; o?: number; c?: string}> = ({x, y, s = 1, o = 1, c = '#fff'}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o} fill="none" stroke={c} strokeWidth={4} strokeLinejoin="round">
+    <path d="M-34,-20 h68 l8,62 h-84 Z" fill={C.navy} /><path d="M-16,-20 v-10 a16,16 0 0 1 32,0 v10" />
+  </g>
+);
+const Block: React.FC<{x: number; y: number; w?: number; o?: number; lit?: boolean}> = ({x, y, w = 70, o = 1, lit}) => (
+  <rect x={x - w / 2} y={y - 34} width={w} height={34} rx={6} fill={lit ? C.b3 : C.navy} stroke="#fff" strokeWidth={3} opacity={o} />
+);
+const Tile: React.FC<{x: number; y: number; o?: number}> = ({x, y, o = 1}) => (
+  <g opacity={o}><rect x={x - 32} y={y - 32} width={64} height={64} rx={14} fill={C.navy} stroke={C.line} strokeWidth={3} /><path d={`M${x - 10},${y - 12} L${x + 12},${y} L${x - 10},${y + 12} Z`} fill={C.line} /></g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* income climbs: one column rises, a coin stack grows beside it, an arrow surges up */
+  rise: ({k, d}) => { const u = p(k, 0.1, d * 0.85, inOut); return (
+    <g>
+      <Col x={CX - 60} h={80 + 340 * u} w={150} lbl="INCOME" />
+      {range(Math.floor(u * 7)).map((i) => <ellipse key={i} cx={CX + 150} cy={BASE - 16 - i * 22} rx={46} ry={14} fill={C.navy} stroke="#fff" strokeWidth={3} />)}
+      <path d={`M${CX - 60},${BASE - 120 - 340 * u} v-70 M${CX - 90},${BASE - 160 - 340 * u} l30,-30 l30,30`} fill="none" stroke={C.glow} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" opacity={u} />
+    </g>); },
+  /* the contradiction: spending rises right behind income; the kept sliver barely changes */
+  twin: ({k, d}) => { const u = p(k, 0.05, d * 0.85, inOut); const hi = 120 + 300 * u, he = hi - 26; return (
+    <g>
+      <Col x={CX - 100} h={hi} w={140} lbl="INCOME" />
+      <Col x={CX + 100} h={he} w={140} c={C.grey} lbl="SPENT" />
+      <path d={`M${CX + 190},${BASE - hi} h30 v26 h-30`} fill="none" stroke={C.glow} strokeWidth={3} />
+      <text x={CX + 232} y={BASE - hi + 20} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.glow} letterSpacing={3}>KEPT</text>
+    </g>); },
+  /* the pay rise: a payslip, the number line jumps, a plus badge pops */
+  payslip: ({k, d}) => { const e = p(k, d * 0.25, d * 0.55, back); return (
+    <g>
+      <rect x={CX - 170} y={SY - 230} width={340} height={430} rx={18} fill={C.card} />
+      <rect x={CX - 170} y={SY - 230} width={340} height={70} rx={18} fill={C.b3} />
+      {range(5).map((i) => <rect key={i} x={CX - 130} y={SY - 120 + i * 50} width={[200, 160, 220, 120, 180][i]} height={12} rx={6} fill={C.grey} />)}
+      <rect x={CX - 130} y={SY + 140} width={140 + 120 * e} height={22} rx={8} fill={C.bg} />
+      <g transform={`translate(${CX + 150} ${SY - 210}) scale(${e})`}><circle r={46} fill={C.b3} stroke="#fff" strokeWidth={4} /><path d="M-18,0 h36 M0,-18 v36" stroke="#fff" strokeWidth={7} strokeLinecap="round" /></g>
+    </g>); },
+  /* the bigger life: the home outline widens, subscription tiles keep multiplying */
+  upgrades: ({k, d}) => { const u = p(k, 0.05, d * 0.6, inOut); const n = Math.floor(p(k, d * 0.3, d * 0.95, lin) * 9); const w = 160 + 200 * u; return (
+    <g>
+      <path d={`M${CX - w / 2},${SY + 30} v-150 l${w / 2},-110 l${w / 2},110 v150 Z`} fill={C.navy} stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
+      <rect x={CX - 30} y={SY - 50} width={60} height={80} rx={6} fill={C.b3} />
+      {range(n).map((i) => <Tile key={i} x={CX - 240 + (i % 7) * 80} y={SY + 120 + Math.floor(i / 7) * 80} o={clamp((p(k, d * 0.3, d * 0.95, lin) * 9 - i) * 2)} />)}
+    </g>); },
+  /* six months later: the jar fills, then drains through the bottom, empty again */
+  drain: ({k, d}) => { const up = p(k, 0.05, d * 0.4, inOut), dn = p(k, d * 0.45, d * 0.9, inOut); const lv = up * (1 - dn); return (
+    <g>
+      <path d={`M${CX - 150},${SY - 200} v320 a30,30 0 0 0 30,30 h240 a30,30 0 0 0 30,-30 v-320`} fill={C.navy} stroke="#fff" strokeWidth={5} />
+      <rect x={CX - 140} y={SY + 140 - 310 * lv} width={280} height={310 * lv} rx={16} fill={C.b3} opacity={0.85} />
+      {dn > 0 && dn < 1 && range(5).map((i) => { const q = (k * 2 + i / 5) % 1; return <circle key={i} cx={CX + Math.sin(i * 2) * 20} cy={SY + 160 + q * 140} r={14} fill={C.glow} opacity={1 - q} />; })}
+    </g>); },
+  /* not stolen, just spent: the coins hop out into bags, one by one */
+  spent: ({k, d}) => (
+    <g>{range(4).map((i) => { const e = p(k, 0.1 + i * d * 0.2, 0.5 + i * d * 0.2, back); const x = CX - 210 + i * 140; return (
+      <g key={i}>
+        <Bag x={x} y={SY + 80} s={1.4} />
+        <circle cx={x} cy={lerp(SY - 260, SY + 60, e)} r={22} fill={C.glow} opacity={1 - clamp((e - 0.9) * 10)} />
+      </g>); })}</g>),
+  /* income up, costs right behind: two lines climbing together, the gap never opens */
+  chase: ({k, d}) => { const u = p(k, 0.05, d * 0.95, lin); const N = 40; const yI = (x: number) => SY + 160 - x * 330; const yC = (x: number) => SY + 186 - x * 320; const pts = (f: (x: number) => number) => range(N + 1).filter((i) => i / N <= u).map((i) => `${CX - 300 + (i / N) * 600},${f(i / N)}`).join(' '); return (
+    <g>
+      <polyline points={pts(yI)} fill="none" stroke="#fff" strokeWidth={6} strokeLinejoin="round" />
+      <polyline points={pts(yC)} fill="none" stroke={C.b3} strokeWidth={6} strokeLinejoin="round" />
+      <circle cx={CX - 300 + u * 600} cy={yI(u)} r={14} fill="#fff" /><circle cx={CX - 300 + u * 600} cy={yC(u)} r={14} fill={C.b3} />
+    </g>); },
+  /* two people, same pay rise: two identical orbs, one coin drops on each at the same moment */
+  twins: ({k, d}) => { const e = p(k, d * 0.3, d * 0.7, back); return (
+    <g>
+      <line x1={CX - 280} y1={SY + 150} x2={CX + 280} y2={SY + 150} stroke={C.line} strokeWidth={3} />
+      {[-1, 1].map((s) => <g key={s}><Orb x={CX + s * 150} y={SY + 100} r={42} /><circle cx={CX + s * 150} cy={lerp(SY - 260, SY + 30, e)} r={22} fill={C.glow} opacity={1 - clamp((e - 0.95) * 20)} /></g>)}
+    </g>); },
+  /* the split: left coin → a bag; right coin → three parts: a jar, a debt bar shrinking, a small block stack */
+  split: ({k, d}) => { const e = p(k, 0.1, d * 0.5, inOut), g = p(k, d * 0.4, d * 0.95, inOut); return (
+    <g>
+      <line x1={CX} y1={SY - 280} x2={CX} y2={SY + 200} stroke={C.dim} strokeWidth={2} strokeDasharray="6 10" />
+      <Orb x={CX - 160} y={SY - 160} r={30} /><Orb x={CX + 160} y={SY - 160} r={30} />
+      <Bag x={CX - 160} y={SY + 60} s={1.6 + g * 0.4} c={C.line} />
+      <circle cx={CX - 160} cy={lerp(SY - 110, SY + 40, e)} r={18} fill={C.glow} opacity={1 - e} />
+      {[0, 1, 2].map((i) => <circle key={i} cx={lerp(CX + 160, CX + 80 + i * 80, e)} cy={lerp(SY - 110, SY - 30, e)} r={12} fill={C.glow} opacity={1 - g} />)}
+      <g transform={`translate(${CX + 160} ${SY + 60}) scale(1.5) translate(${-CX - 160} ${-SY - 60})`}>
+      <path d={`M${CX + 55},${SY + 20} v80 a12,12 0 0 0 12,12 h26 a12,12 0 0 0 12,-12 v-80`} fill={C.navy} stroke="#fff" strokeWidth={3} />
+      <rect x={CX + 59} y={SY + 108 - 70 * g} width={42} height={70 * g} rx={4} fill={C.b3} />
+      <rect x={CX + 130} y={SY + 20} width={60 * (1 - g * 0.8)} height={20} rx={6} fill={C.grey} />
+      <rect x={CX + 130} y={SY + 20} width={60} height={20} rx={6} fill="none" stroke={C.line} strokeWidth={2} />
+      {range(Math.floor(g * 3.99)).map((i) => <Block key={i} x={CX + 225} y={SY + 112 - i * 36} w={56} lit={i === 0} />)}
+      </g>
+    </g>); },
+  /* for years the first one looks richer: a glittering ring of bags around the left orb; the right one plain */
+  lookrich: ({k}) => (
+    <g>
+      {range(6).map((i) => { const a = k * 0.8 + (i / 6) * Math.PI * 2; return <Bag key={i} x={CX - 150 + Math.cos(a) * 130} y={SY - 20 + Math.sin(a) * 110} s={0.75} c={i % 2 ? '#fff' : C.glow} />; })}
+      <Orb x={CX - 150} y={SY - 20} r={44} />
+      <circle cx={CX - 150} cy={SY - 20} r={190} fill="url(#eiHalo)" opacity={0.6 + 0.2 * Math.sin(k * 5)} />
+      <Orb x={CX + 190} y={SY + 40} r={30} dim={0.5} />
+      <Block x={CX + 190} y={SY + 140} w={80} />
+    </g>),
+  /* one starts from zero, the other owns something: left orb on the zero line, right orb lifted by a tower of blocks */
+  zero: ({k, d}) => { const n = Math.floor(p(k, 0.1, d * 0.85, lin) * 7.99); return (
+    <g>
+      <line x1={CX - 280} y1={BASE} x2={CX + 280} y2={BASE} stroke={C.line} strokeWidth={3} />
+      <text x={CX - 160} y={BASE + 50} fontFamily={SANS} fontSize={34} fontWeight={800} fill={C.grey} textAnchor="middle">0</text>
+      <Orb x={CX - 160} y={BASE - 34} r={30} dim={0.6} />
+      {range(n).map((i) => <Block key={i} x={CX + 160} y={BASE - i * 38} w={120 - i * 6} lit={i === n - 1} />)}
+      <Orb x={CX + 160} y={BASE - n * 38 - 34} r={30} />
+    </g>); },
+  /* easy to see vs mostly hidden: an iceberg; bags glitter above the waterline, a big block mass below */
+  iceberg: ({k, d}) => { const u = p(k, 0.2, d * 0.8, inOut); const wy = SY - 40; return (
+    <g>
+      {range(3).map((i) => <Bag key={i} x={CX - 80 + i * 80} y={wy - 50} s={0.9} c={C.glow} />)}
+      <line x1={CX - 300} y1={wy} x2={CX + 300} y2={wy} stroke={C.glow} strokeWidth={3} strokeDasharray="14 10" strokeDashoffset={-k * 30} />
+      <g opacity={0.25 + 0.75 * u}>{range(12).map((i) => { const r = Math.floor(i / 4), c = i % 4; return <Block key={i} x={CX - 150 + c * 100 + (r % 2) * 20} y={wy + 70 + r * 50} w={88} lit={i === 5} o={clamp(u * 12 - i)} />; })}</g>
+    </g>); },
+  /* costs, debt, circumstances: a receipt, a chain, a die; then a door swings open */
+  factors: ({k, d}) => { const e = (i: number) => p(k, 0.1 + i * 0.35, 0.5 + i * 0.35, back); const dr = p(k, d * 0.55, d * 0.95, inOut); return (
+    <g>
+      <g transform={`translate(${CX - 220} ${SY - 150}) scale(${e(0)})`}><path d="M-40,-60 h80 v120 l-13,-10 l-13,10 l-14,-10 l-13,10 l-14,-10 l-13,10 Z" fill={C.card} /><path d="M-24,-30 h48 M-24,-6 h40 M-24,18 h30" stroke={C.grey} strokeWidth={6} strokeLinecap="round" /></g>
+      <g transform={`translate(${CX} ${SY - 150}) scale(${e(1)})`} fill="none" stroke="#fff" strokeWidth={8}><rect x={-62} y={-22} width={70} height={44} rx={22} /><rect x={-8} y={-22} width={70} height={44} rx={22} /></g>
+      <g transform={`translate(${CX + 220} ${SY - 150}) scale(${e(2)}) rotate(${12 * Math.sin(k * 3)})`}><rect x={-46} y={-46} width={92} height={92} rx={16} fill={C.navy} stroke="#fff" strokeWidth={4} />{[[-20, -20], [20, 20], [0, 0]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={8} fill="#fff" />)}</g>
+      <rect x={CX - 90} y={SY - 30} width={180} height={260} rx={8} fill={C.b3} opacity={0.2 + 0.6 * dr} />
+      <rect x={CX - 90} y={SY - 30} width={180} height={260} rx={8} fill="url(#eiHalo)" opacity={dr} />
+      <path d={`M${CX - 90},${SY - 30} L${CX - 90 + 180 * (1 - dr * 0.75)},${SY - 30 + 20 * dr} L${CX - 90 + 180 * (1 - dr * 0.75)},${SY + 210 + 20 * dr} L${CX - 90},${SY + 230} Z`} fill={C.navy} stroke="#fff" strokeWidth={4} strokeLinejoin="round" />
+    </g>); },
+  /* what are you building with it: coins pour down a funnel and land as blocks that assemble */
+  build: ({k, d}) => { const n = Math.floor(p(k, 0.3, d * 0.95, lin) * 9.99); return (
+    <g>
+      <path d={`M${CX - 150},${SY - 230} h300 l-110,140 v60 h-80 v-60 Z`} fill={C.navy} stroke="#fff" strokeWidth={4} strokeLinejoin="round" />
+      {range(6).map((i) => { const q = (k * 1.2 + i / 6) % 1; return <circle key={i} cx={CX + Math.sin(i * 1.7) * 100 * (1 - q)} cy={SY - 300 + q * 270} r={14} fill={C.glow} opacity={Math.sin(q * Math.PI)} />; })}
+      {range(n).map((i) => { const r = i < 4 ? 0 : i < 7 ? 1 : i < 9 ? 2 : 3; const c = i < 4 ? i : i < 7 ? i - 4 : i < 9 ? i - 7 : 0; const cnt = 4 - r; return <Block key={i} x={CX - (cnt - 1) * 45 + c * 90} y={BASE - r * 38} w={84} lit={i === n - 1} />; })}
+    </g>); },
+  /* the full picture: earned / kept / built, a stream of coins passes through and only some stay */
+  final: ({k}) => { const e = p(k, 0.2, 3.5, inOut); return (
+    <g>
+      <Col x={CX - 200} h={380} w={130} c={C.line} lbl="EARNED" stroke />
+      <Col x={CX} h={60 + 90 * e} w={130} lbl="KEPT" />
+      <g>{range(Math.floor(e * 6.99)).map((i) => <Block key={i} x={CX + 200} y={BASE - i * 40} w={130 - i * 8} lit={i === Math.floor(e * 6.99) - 1} />)}</g>
+      <text x={CX + 200} y={BASE + 50} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={4}>BUILT</text>
+      {range(7).map((i) => { const q = (k * 0.9 + i / 7) % 1; return <circle key={i} cx={CX - 300 + q * 600} cy={SY - 250 + Math.sin(q * 6 + i) * 14} r={12} fill={C.glow} opacity={Math.sin(q * Math.PI) * 0.8} />; })}
+    </g>); },
+};
+
+/* where each demo's base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {};

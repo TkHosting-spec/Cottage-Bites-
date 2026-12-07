@@ -1,0 +1,211 @@
+{
+"duration": 69.518,
+"brand": 66.418,
+"lines": [
+{
+"s": 0,
+"e": 8.081,
+"head": "MORE MONEY ISN'T|ALWAYS RICHER.",
+"pill": "EARNED 6000 \u00b7 KEPT 200",
+"demos": [
+"rise",
+"twin"
+]
+},
+{
+"s": 8.081,
+"e": 14.613,
+"head": "A PAY RISE.|A BIGGER LIFE.",
+"pill": "EARNED 6000 \u00b7 KEPT 150",
+"demos": [
+"payslip",
+"upgrades"
+]
+},
+{
+"s": 14.613,
+"e": 20.017,
+"head": "NOT STOLEN.|JUST SPENT.",
+"pill": "EARNED 6000 \u00b7 KEPT 0",
+"demos": [
+"drain",
+"spent"
+]
+},
+{
+"s": 20.017,
+"e": 23.522,
+"head": "INCOME UP.|COSTS RIGHT BEHIND.",
+"pill": "EARNED 6000 \u00b7 KEPT 0",
+"demos": [
+"chase"
+]
+},
+{
+"s": 23.522,
+"e": 26.559,
+"head": "TWO PEOPLE.|THE SAME PAY RISE.",
+"pill": "EARNED 6000 \u00b7 KEPT 0",
+"demos": [
+"twins"
+]
+},
+{
+"s": 26.559,
+"e": 32.562,
+"head": "ONE SPENDS IT.|ONE KEEPS, CLEARS, INVESTS.",
+"pill": "EARNED 6000 \u00b7 KEPT 900",
+"demos": [
+"split"
+]
+},
+{
+"s": 32.562,
+"e": 35.316,
+"head": "FOR YEARS, ONE|LOOKS RICHER.",
+"pill": "EARNED 6000 \u00b7 KEPT 900",
+"demos": [
+"lookrich"
+]
+},
+{
+"s": 35.316,
+"e": 39.643,
+"head": "ONE STARTS FROM ZERO.|ONE OWNS SOMETHING.",
+"pill": "EARNED 6000 \u00b7 KEPT 900",
+"demos": [
+"zero"
+]
+},
+{
+"s": 39.643,
+"e": 44.018,
+"head": "SPENDING IS EASY TO SEE.|WEALTH MOSTLY ISN'T.",
+"pill": "EARNED 6000 \u00b7 KEPT 900",
+"demos": [
+"iceberg"
+]
+},
+{
+"s": 44.018,
+"e": 49.499,
+"head": "CIRCUMSTANCES MATTER.|A PAY RISE IS A CHANCE.",
+"pill": "EARNED 6000 \u00b7 KEPT 900",
+"demos": [
+"factors"
+]
+},
+{
+"s": 49.499,
+"e": 54.861,
+"head": "WHAT ARE YOU|BUILDING WITH IT?",
+"pill": "EARNED 6000 \u00b7 KEPT 900",
+"demos": [
+"build"
+]
+},
+{
+"s": 54.861,
+"e": 66.418,
+"head": "NOT WHAT PASSES|THROUGH YOUR HANDS.",
+"pill": "EARNED 6000 \u00b7 KEPT 900",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 4.041,
+"id": "rise",
+"fx": "pop"
+},
+{
+"s": 4.041,
+"d": 4.041,
+"id": "twin",
+"fx": "glitch"
+},
+{
+"s": 8.081,
+"d": 3.266,
+"id": "payslip",
+"fx": "pop"
+},
+{
+"s": 11.347,
+"d": 3.266,
+"id": "upgrades",
+"fx": "wipe"
+},
+{
+"s": 14.613,
+"d": 2.702,
+"id": "drain",
+"fx": "pop"
+},
+{
+"s": 17.315,
+"d": 2.702,
+"id": "spent",
+"fx": "flip"
+},
+{
+"s": 20.017,
+"d": 3.505,
+"id": "chase",
+"fx": "pop"
+},
+{
+"s": 23.522,
+"d": 3.037,
+"id": "twins",
+"fx": "blur"
+},
+{
+"s": 26.559,
+"d": 6.003,
+"id": "split",
+"fx": "pop"
+},
+{
+"s": 32.562,
+"d": 2.754,
+"id": "lookrich",
+"fx": "glitch"
+},
+{
+"s": 35.316,
+"d": 4.327,
+"id": "zero",
+"fx": "pop"
+},
+{
+"s": 39.643,
+"d": 4.375,
+"id": "iceberg",
+"fx": "wipe"
+},
+{
+"s": 44.018,
+"d": 5.481,
+"id": "factors",
+"fx": "pop"
+},
+{
+"s": 49.499,
+"d": 5.362,
+"id": "build",
+"fx": "flip"
+},
+{
+"s": 54.861,
+"d": 11.557,
+"id": "final",
+"fx": "pop"
+}
+],
+"intr": [],
+"split": 60.003
+}
