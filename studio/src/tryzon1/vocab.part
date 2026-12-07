@@ -1,0 +1,2 @@
+const D: Record<string, React.FC<DP>> = {};
+const FLOOR: Record<string, number> = {};

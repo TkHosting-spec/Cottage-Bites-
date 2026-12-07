@@ -1,0 +1,225 @@
+{
+"duration": 69.195,
+"brand": 66.095,
+"lines": [
+{
+"s": 0,
+"e": 10.012,
+"head": "SAME SALARY",
+"pill": "OWED 0 \u00b7 FREE 0",
+"demos": [
+"twin",
+"fork"
+]
+},
+{
+"s": 10.012,
+"e": 15.884,
+"head": "THE UPGRADES",
+"pill": "OWED 10 \u00b7 FREE 0",
+"demos": [
+"carflat",
+"phone"
+]
+},
+{
+"s": 15.884,
+"e": 21.147,
+"head": "EVERY THING HAS A BILL",
+"pill": "OWED 20 \u00b7 FREE 0",
+"demos": [
+"bills"
+]
+},
+{
+"s": 21.147,
+"e": 24.295,
+"head": "MORE INCOME, MORE HOURS OWED",
+"pill": "OWED 34 \u00b7 FREE 0",
+"demos": [
+"wheel"
+]
+},
+{
+"s": 24.295,
+"e": 28.063,
+"head": "BUYING BACK TIME",
+"pill": "OWED 34 \u00b7 FREE 2",
+"demos": [
+"hourglass"
+]
+},
+{
+"s": 28.063,
+"e": 35.05,
+"head": "HELP \u00b7 AUTOMATE \u00b7 BUILD",
+"pill": "OWED 34 \u00b7 FREE 9",
+"demos": [
+"helper",
+"gears",
+"machine"
+]
+},
+{
+"s": 35.05,
+"e": 37.625,
+"head": "LOOKS LIKE LESS",
+"pill": "OWED 34 \u00b7 FREE 9",
+"demos": [
+"compare"
+]
+},
+{
+"s": 37.625,
+"e": 43.312,
+"head": "SKILLS \u00b7 IDEAS \u00b7 DECISIONS",
+"pill": "OWED 34 \u00b7 FREE 14",
+"demos": [
+"tree"
+]
+},
+{
+"s": 43.312,
+"e": 47.857,
+"head": "SLOWLY, THEN ALL AT ONCE",
+"pill": "OWED 34 \u00b7 FREE 22",
+"demos": [
+"curve"
+]
+},
+{
+"s": 47.857,
+"e": 53.579,
+"head": "MONEY IS STORED TIME",
+"pill": "OWED 34 \u00b7 FREE 22",
+"demos": [
+"coinclock",
+"vanish"
+]
+},
+{
+"s": 53.579,
+"e": 57.057,
+"head": "IT COMES BACK BIGGER",
+"pill": "OWED 34 \u00b7 FREE 30",
+"demos": [
+"grow"
+]
+},
+{
+"s": 57.057,
+"e": 66.095,
+"head": "WHAT CAN YOU BUY?",
+"pill": "OWED 34 \u00b7 FREE 30",
+"demos": [
+"final"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 5.006,
+"id": "twin",
+"fx": "pop"
+},
+{
+"s": 5.006,
+"d": 5.006,
+"id": "fork",
+"fx": "glitch"
+},
+{
+"s": 10.012,
+"d": 2.936,
+"id": "carflat",
+"fx": "pop"
+},
+{
+"s": 12.948,
+"d": 2.936,
+"id": "phone",
+"fx": "wipe"
+},
+{
+"s": 15.884,
+"d": 5.263,
+"id": "bills",
+"fx": "pop"
+},
+{
+"s": 21.147,
+"d": 3.148,
+"id": "wheel",
+"fx": "flip"
+},
+{
+"s": 24.295,
+"d": 3.768,
+"id": "hourglass",
+"fx": "pop"
+},
+{
+"s": 28.063,
+"d": 2.329,
+"id": "helper",
+"fx": "blur"
+},
+{
+"s": 30.392,
+"d": 2.329,
+"id": "gears",
+"fx": "pop"
+},
+{
+"s": 32.721,
+"d": 2.329,
+"id": "machine",
+"fx": "glitch"
+},
+{
+"s": 35.05,
+"d": 2.575,
+"id": "compare",
+"fx": "pop"
+},
+{
+"s": 37.625,
+"d": 5.687,
+"id": "tree",
+"fx": "wipe"
+},
+{
+"s": 43.312,
+"d": 4.545,
+"id": "curve",
+"fx": "pop"
+},
+{
+"s": 47.857,
+"d": 2.861,
+"id": "coinclock",
+"fx": "flip"
+},
+{
+"s": 50.718,
+"d": 2.861,
+"id": "vanish",
+"fx": "pop"
+},
+{
+"s": 53.579,
+"d": 3.478,
+"id": "grow",
+"fx": "blur"
+},
+{
+"s": 57.057,
+"d": 9.038,
+"id": "final",
+"fx": "pop"
+}
+],
+"intr": [],
+"split": 61.127
+}
