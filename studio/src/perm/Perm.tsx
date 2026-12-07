@@ -424,11 +424,11 @@ const D: Record<string, React.FC<DP>> = {
         </g>); })}
     </g>); },
   /* the payoff: back to the opening ring; the orb breaks free and draws its own line upward to a lit point */
-  final: ({k}) => { const sn = p(k, 0.2, 1.4, inOut); const mv = p(k, 1.0, 4.2, inOut); const N = 30; const path = range(N + 1).filter((i) => i / N <= mv).map((i) => { const q = i / N; return `${CX + Math.sin(q * 3) * 60},${SY + 120 - q * 520}`; }).join(' '); const hx = CX + Math.sin(mv * 3) * 60, hy = SY + 120 - mv * 520; return (
+  final: ({k}) => { const sn = p(k, 0.2, 1.4, inOut); const mv = p(k, 1.0, 4.2, inOut); const N = 30; const path = range(N + 1).filter((i) => i / N <= mv).map((i) => { const q = i / N; return `${CX + Math.sin(q * 3) * 60},${SY + 160 - q * 360}`; }).join(' '); const hx = CX + Math.sin(mv * 3) * 60, hy = SY + 160 - mv * 360; return (
     <g>
       {range(SIG).map((i) => { const [x, y] = sigPos(i, 280 + sn * 200); return <Sig key={i} i={i} x={x} y={y} o={0.9 - sn * 0.75} s={1 - sn * 0.3} />; })}
       <polyline points={path} fill="none" stroke={C.b3} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx={CX + Math.sin(3) * 60} cy={SY - 400} r={30} fill="none" stroke={C.glow} strokeWidth={4} opacity={0.4 + 0.6 * mv} />
+      <circle cx={CX + Math.sin(3) * 60} cy={SY - 200} r={30} fill="none" stroke={C.glow} strokeWidth={4} opacity={0.4 + 0.6 * mv} />
       <Orb x={hx} y={hy} r={50} />
     </g>); },
 };
