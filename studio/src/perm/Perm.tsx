@@ -4,7 +4,7 @@ import TL from './timeline.json';
 
 /**
  * STOP ASKING FOR PERMISSION (Confidence Accelerator). Client: house score, inspirational but natural read, about 70 s,
- * ONE METAPHOR PER SHOT, Wealth Is Quieter counter HUD, house palette (overrides the guide's colours). Numbers illustrative.
+ * ONE METAPHOR PER SHOT, no counter HUD (client 8 Dec: don't repeat the same element on every video), house palette (overrides the guide's colours). Numbers illustrative.
  * Visual thread: the orb tethered to approval signals; the tethers snap and it draws its own line upward.
  */
 const TLD = TL as any;
@@ -480,7 +480,7 @@ export const Perm: React.FC<{audio?: string}> = ({audio}) => {
   const headline = (fill2: string | null, dx: number, op: number) => (
     <g opacity={op * (1 - hout)} transform={`translate(${dx} 0)`}>
       {parts.map((ln, j) => (
-        <text key={j} x={CX} y={520 + j * fs * 1.12} fontFamily={SANS} fontSize={fs} fontWeight={800} fill={fill2 ?? (j >= 1 ? C.glow : C.white)} textAnchor="middle" letterSpacing={1} filter={fill2 ? undefined : 'url(#g2S)'}>
+        <text key={j} x={CX} y={430 + j * fs * 1.12} fontFamily={SANS} fontSize={fs} fontWeight={800} fill={fill2 ?? (j >= 1 ? C.glow : C.white)} textAnchor="middle" letterSpacing={1} filter={fill2 ? undefined : 'url(#g2S)'}>
           {(() => { let prev = 0; return ln.split(' ').map((w, q) => { const a = antic(t, L.s - 0.08 + (wi++) * 0.05, 0.36, 0.06); const off = (1 - clamp(a)) * 36; const dy = off - prev; prev = off; return <tspan key={q} dy={dy} opacity={clamp(a * 2.2)}>{w + (q < ln.split(' ').length - 1 ? ' ' : '')}</tspan>; }); })()}
         </text>
       ))}
@@ -557,8 +557,6 @@ export const Perm: React.FC<{audio?: string}> = ({audio}) => {
         {focusOn > 0 && <g opacity={0.1 * focusOn}>{range(14 * 24).map((i) => { const x = 40 + (i % 14) * 77, y = 60 + Math.floor(i / 14) * 80; return <circle key={i} cx={x} cy={y} r={1.6} fill={C.glow} />; })}</g>}
         {/* chaos act: drifting fragments multiply as focus drains */}
         {ai < 2 && range(Math.round(22 * chaos)).map((i) => { const x = ((hash(i * 3.1) * W + t * (20 + hash(i) * 60) * (i % 2 ? 1 : -1)) % W + W) % W, y = ((hash(i * 5.7) * H + t * 30 * hash(i * 2)) % H); const sz = 3 + hash(i * 9) * 9; return <rect key={`fr${i}`} x={x} y={y} width={sz} height={sz * (0.3 + hash(i * 4))} fill={i % 4 ? '#D9E3F2' : C.b3} opacity={0.12 + 0.18 * hash(i * 6)} transform={`rotate(${hash(i) * 90 + t * 40} ${x} ${y})`} />; })}
-        {/* edge field: approvals waited on the left (grey), offers made on the right (blue) */}
-        {<g opacity={0.34 * (1 - brand)}>{[0, 1].map((j) => <g key={j}>{range(9).map((i) => { const y = H - 300 - i * 70; const x0 = j ? W - 46 : 46; const on = i < Math.min(9, j ? doneN : prepN); return <circle key={i} cx={x0} cy={y} r={on ? 10 : 7} fill={on ? (j ? C.b3 : C.grey) : 'none'} stroke={on ? (j ? C.glow : C.line) : C.dim} strokeWidth={1.6} />; })}</g>)}</g>}
         {/* the floor line: dashed in the chaos, a precision ruler in focus */}
         <line x1={-50} y1={FY} x2={W + 50} y2={FY} stroke="#fff" strokeOpacity={0.45} strokeWidth={2.5} strokeDasharray="12 12" strokeDashoffset={camX * Z} opacity={1 - focusOn} />
         {focusOn > 0 && <line x1={60} y1={FY} x2={60 + (W - 120) * focusOn} y2={FY} stroke="#fff" strokeOpacity={0.5} strokeWidth={2.5} opacity={focusOn} />}
@@ -569,15 +567,6 @@ export const Perm: React.FC<{audio?: string}> = ({audio}) => {
         {frag > 0.05 && headline(C.b3, -frag * 16, 0.7)}
         {frag > 0.05 && headline(C.cyan, frag * 16, 0.55)}
         <g transform={`translate(${frag > 0.05 ? Math.sin(seed * 7.3) * frag * 10 : 0} 0)`}>{headline(null, 0, 1)}</g>
-        {/* Wealth Is Quieter HUD: two live counters (left grey, right blue); illustrative numbers */}
-        <g opacity={1 - brand}>
-          <text x={300} y={250} fontFamily={SANS} fontSize={22} fontWeight={700} fill={C.line} textAnchor="middle" letterSpacing={6}>APPROVALS NEEDED</text>
-          <text x={300} y={335} fontFamily={SANS} fontSize={76} fontWeight={800} fill={C.white} textAnchor="middle" filter="url(#g2S)">{prepN}</text>
-          <text x={780} y={250} fontFamily={SANS} fontSize={22} fontWeight={700} fill={C.glow} textAnchor="middle" letterSpacing={6}>OFFERS MADE</text>
-          <text x={780} y={335} fontFamily={SANS} fontSize={76} fontWeight={800} fill={pillHi ? C.glow : C.white} textAnchor="middle" filter="url(#g2S)">{doneN}</text>
-          <line x1={540} y1={215} x2={540} y2={345} stroke={C.dim} strokeWidth={2} />
-          <text x={540} y={385} fontFamily={SANS} fontSize={17} fontWeight={700} fill={C.grey} textAnchor="middle" letterSpacing={5}>ILLUSTRATIVE EXAMPLE</text>
-        </g>
 
         {/* stage: displaced + sliced into offset strips while an interruption hits */}
         <g filter={pull > 0.01 ? 'url(#eiPull)' : undefined}>
