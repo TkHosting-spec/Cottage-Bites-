@@ -82,6 +82,7 @@ import {Quiet, QW_DURATION} from './quiet/Quiet';
 import {Quiet2, Q2_DURATION} from './quiet2/Quiet2';
 import {Doc, DOC_SECONDS} from './richer/Doc';
 import {HabitsDoc, HB_SECONDS} from './repeat/Doc';
+import {AmbitionDoc, AMB_SECONDS} from './ambition/Doc';
 import {HabitsThumb} from './repeat/Thumb';
 import {HabitsThumb2} from './repeat/Thumb2';
 import {RicherThumb} from './richer/Thumb';
@@ -205,6 +206,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="HabitsDoc" component={HabitsDoc} durationInFrames={Math.round(HB_SECONDS * 60)} fps={60} width={3840} height={2160} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="HabitsDocRender" component={HabitsDoc} durationInFrames={Math.round(HB_SECONDS * 60)} fps={60} width={3840} height={2160} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="HabitsDocReview" component={HabitsDoc} durationInFrames={Math.round(HB_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="AmbitionDocRender" component={AmbitionDoc} durationInFrames={Math.round(AMB_SECONDS * 60)} fps={60} width={3840} height={2160} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="AmbitionDocReview" component={AmbitionDoc} durationInFrames={Math.round(AMB_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="HabitsThumb" component={HabitsThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="HabitsThumb2" component={HabitsThumb2} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RicherThumb" component={RicherThumb} durationInFrames={1} fps={30} width={1280} height={720} />
