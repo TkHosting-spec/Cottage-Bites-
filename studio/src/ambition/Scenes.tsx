@@ -281,7 +281,7 @@ export const SmallSelf: React.FC<SP> = ({u, d}) => {
         <Pill x={lerp(CX, 420, b)} y={F - 420} text="THE DREAM" o={f(0.08, 0.2, snap)} blue />
       </g>
       {gates.map((g, i) => {
-        const x = 900 + i * 300, k = f(0.5 + i * 0.1, 0.62 + i * 0.1, out);
+        const x = 820 + i * 270, k = f(0.5 + i * 0.1, 0.62 + i * 0.1, out);
         return (
           <g key={g} opacity={k}>
             <rect x={x - 90} y={F - 330} width={180} height={330} rx={12} fill={INK} stroke="#fff" strokeWidth={3} />
@@ -324,10 +324,11 @@ export const Fit: React.FC<SP> = ({u, d}) => {
     <g>
       <Floor />
       <Orb x={420} u={u} />
-      <Star x={1260} y={420} k={f(0, 0.15)} u={u} s={2.1} label="AMBITION: PRESENT" />
+      <Star x={1260} y={420} k={f(0, 0.15)} u={u} s={2.1} />
+      <T x={1260} y={190} s={18} w={800} c={C.blue2} ls={6} o={f(0.05, 0.2)}>THE AMBITION</T>
       <g transform={`translate(${lerp(780, 1260, a)} ${lerp(F - 170, 420, a)})`}>
         <rect x={-80} y={-100} width={160} height={200} rx={14} fill="none" stroke="#fff" strokeWidth={4} />
-        <T x={0} y={140} s={16} w={800} c="#9AA6BC" ls={5}>SELF-IMAGE</T>
+        <T x={0} y={140} s={16} w={800} c="#9AA6BC" ls={5} o={1 - a}>SELF-IMAGE</T>
       </g>
       {range(10).map((i) => { const q = (u * 0.5 + i / 10) % 1, ang = (i / 10) * Math.PI * 2; return a > 0.9 ? <circle key={i} cx={1260 + Math.cos(ang) * (110 + q * 160)} cy={420 + Math.sin(ang) * (130 + q * 160)} r={4} fill={C.blue2} opacity={1 - q} /> : null; })}
       <Pill x={CX} y={130} text="A PICTURE THAT DOESN’T FIT" o={f(0.75, 0.86, snap)} />
@@ -1065,8 +1066,8 @@ export const SimResult: React.FC<SP> = ({u, d}) => {
       <polyline points={ln(b)} fill="none" stroke={C.blue2} strokeWidth={6} />
       <circle cx={X(k)} cy={b(k)} r={12} fill="#fff" /><Glow x={X(k)} y={b(k)} rx={90} o={0.6} />
       <circle cx={X(k)} cy={a(k)} r={10} fill="#9AA6BC" />
-      <T x={X(k) + 24} y={b(k) + 6} s={16} w={800} c={C.blue2} ls={4} a="start" o={f(0.3, 0.4)}>SKILL: CONFIDENCE HELD, KEPT IMPROVING</T>
-      <T x={X(k) + 24} y={a(k) + 6} s={16} w={800} c="#9AA6BC" ls={4} a="start" o={f(0.3, 0.4)}>FIXED: LOST FAITH, PERFORMANCE FELL</T>
+      <T x={X(k) - 10} y={b(k) - 34} s={16} w={800} c={C.blue2} ls={4} a="end" o={f(0.3, 0.4)}>SKILL: CONFIDENCE HELD, KEPT IMPROVING</T>
+      <T x={X(k) - 10} y={a(k) + 44} s={16} w={800} c="#9AA6BC" ls={4} a="end" o={f(0.3, 0.4)}>FIXED: LOST FAITH, PERFORMANCE FELL</T>
       <Cite text="WOOD & BANDURA · 1989" o={f(0.1, 0.25)} />
     </g>
   );
@@ -1084,12 +1085,12 @@ export const Mindset: React.FC<SP> = ({u, d}) => {
         <T x={-260} y={620} s={16} w={800} c="#9AA6BC" ls={4} a="start">AVERAGE EFFECT IN LARGE TRIALS</T>
         <T x={0} y={760} s={30} w={800} c="#fff" o={f(0.3, 0.4)}>SMALL</T>
       </g>
-      <g transform="translate(1340 470)" opacity={f(0.45, 0.6)}>
+      <g transform="translate(1240 420)" opacity={f(0.45, 0.6)}>
         <Box x={-200} y={-90} w={400} h={180} r={20} blue />
         <T x={0} y={-20} s={18} w={800} c={C.blue2} ls={5}>THE STORY YOU TELL</T>
         <T x={0} y={30} s={18} w={800} c="#fff" ls={5}>ABOUT YOUR ABILITY</T>
-        <Draw d="M0,90 C0,190 120,200 160,260" k={f(0.55, 0.8)} w={4} c={C.blue2} />
-        <T x={170} y={300} s={16} w={800} c="#fff" ls={4} o={f(0.75, 0.85)}>HOW YOU RESPOND WHEN IT’S HARD</T>
+        <Draw d="M0,90 C0,170 40,200 60,250" k={f(0.55, 0.8)} w={4} c={C.blue2} />
+        <T x={60} y={300} s={16} w={800} c="#fff" ls={4} o={f(0.75, 0.85)}>HOW YOU RESPOND WHEN IT’S HARD</T>
       </g>
       <Cite text="SISK ET AL. · 2018 · META-ANALYSES · YEAGER ET AL. · 2019 · NATURE" o={f(0.1, 0.25)} />
     </g>
