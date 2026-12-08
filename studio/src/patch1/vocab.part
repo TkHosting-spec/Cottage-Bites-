@@ -1,0 +1,234 @@
+/* ===================================================================== patch-notes bug-001 helpers */
+/* PATCH NOTES · BUG #001 "I'll start Monday". Paper-and-ink objects: a wall calendar whose Mondays glow, a Sunday-night
+   plan, an ink blot, a pen that won't touch a marked page, smudged pages, and the hero metaphor: a progress bar that RESETS
+   to zero after one miss (broken) vs the same bar that RESUMES (patched, the only Electric Blue flood). No people. */
+const BASE = SY + 250;
+/** month grid, Mondays in column 0; mon = how strongly Mondays glow (1 = only Mondays lit, 0 = every day equal) */
+const Cal: React.FC<{k: number; mon?: number; ring?: number; even?: number; o?: number}> = ({k, mon = 1, ring = 0, even = 0, o = 1}) => {
+  const cw = 86, ch = 66, x0 = CX - cw * 3.5, y0 = SY - 190;
+  return (
+    <g opacity={o}>
+      <rect x={x0 - 24} y={y0 - 100} width={cw * 7 + 48} height={ch * 5 + 130} rx={22} fill={C.deep} stroke={C.line} strokeWidth={3} />
+      {[x0 + 60, x0 + cw * 7 - 60].map((x, i) => <g key={i}><rect x={x - 8} y={y0 - 122} width={16} height={46} rx={8} fill={C.line} /></g>)}
+      {DAYS.map((dn, i) => <text key={dn} x={x0 + cw * (i + 0.5)} y={y0 - 34} fontFamily={SANS} fontSize={20} fontWeight={800} fill={i === 0 ? lerp(0, 1, mon) > 0.5 ? C.glow : C.line : C.grey} textAnchor="middle" letterSpacing={2}>{dn}</text>)}
+      {range(35).map((q) => {
+        const c = q % 7, r = Math.floor(q / 7), isMon = c === 0;
+        const lit = isMon ? mon * (0.75 + 0.25 * Math.sin(k * 3 + r)) : even;
+        const x = x0 + c * cw + 5, y = y0 + r * ch;
+        return (
+          <g key={q}>
+            <rect x={x} y={y} width={cw - 10} height={ch - 10} rx={10} fill={lit > 0.05 ? C.b2 : C.navy} fillOpacity={lit > 0.05 ? 0.25 + 0.5 * lit : 1} stroke={lit > 0.05 ? C.glow : C.dim} strokeWidth={lit > 0.05 ? 2.5 : 2} />
+            <text x={x + 12} y={y + 26} fontFamily={SANS} fontSize={18} fontWeight={700} fill={lit > 0.3 ? '#fff' : C.grey}>{q + 1}</text>
+          </g>);
+      })}
+      {ring > 0 && <circle cx={x0 + cw * 0.5} cy={y0 + ch * 2 + (ch - 10) / 2} r={52} fill="none" stroke="#fff" strokeWidth={5} strokeDasharray={`${ring * 330} 400`} strokeLinecap="round" transform={`rotate(-90 ${x0 + cw * 0.5} ${y0 + ch * 2 + (ch - 10) / 2})`} />}
+    </g>);
+};
+/** a notebook page: ruled lines, a margin, up to five written plan rows */
+const PLAN = ['6:00  RUN', '7:00  READ', '8:00  DEEP WORK', 'NO SUGAR', 'BED BY 10'];
+const Sheet: React.FC<{x?: number; y?: number; rot?: number; s?: number; rows?: number; ticks?: number; blot?: number; smudge?: number; o?: number; glow?: number}> = ({x = CX, y = SY, rot = 0, s = 1, rows = 0, ticks = 0, blot = 0, smudge = -1, o = 1, glow = 0}) => (
+  <g opacity={o} transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    {glow > 0 && <circle r={380} fill="url(#eiHalo)" opacity={glow} />}
+    <rect x={-210} y={-270} width={420} height={540} rx={14} fill={C.card} />
+    <line x1={-150} y1={-270} x2={-150} y2={270} stroke={C.glow} strokeWidth={2.5} opacity={0.7} />
+    {range(9).map((i) => <line key={i} x1={-210} y1={-190 + i * 54} x2={210} y2={-190 + i * 54} stroke={C.line} strokeWidth={2} />)}
+    {PLAN.map((t0, i) => { const w = clamp(rows - i); if (w <= 0) return null; return (
+      <g key={i}>
+        <clipPath id={`pl${i}`}><rect x={-140} y={-250 + i * 80} width={340 * w} height={70} /></clipPath>
+        <text x={-130} y={-200 + i * 80} fontFamily={SANS} fontSize={34} fontWeight={800} fill={C.bg} clipPath={`url(#pl${i})`} letterSpacing={1}>{t0}</text>
+        {ticks > i && <path d={`M146,${-214 + i * 80} l14,14 l26,-30`} fill="none" stroke={C.b3} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />}
+      </g>); })}
+    {blot > 0 && <g transform={`translate(-20 -212) scale(${blot})`}>
+      <path d="M0,-58 C34,-60 62,-30 58,4 C70,30 40,62 6,56 C-30,70 -66,40 -58,6 C-72,-24 -40,-58 0,-58 Z" fill={C.bg} />
+      {range(7).map((q) => <circle key={q} cx={Math.cos(q * 0.9) * (80 + hash(q) * 30)} cy={Math.sin(q * 0.9) * (70 + hash(q * 2) * 30)} r={5 + hash(q * 3) * 9} fill={C.bg} />)}
+    </g>}
+    {smudge >= 0 && <g transform={`translate(${(hash(smudge) - 0.5) * 240} ${(hash(smudge * 3.3) - 0.5) * 360}) rotate(${hash(smudge * 7) * 90})`}>
+      <ellipse rx={42} ry={22} fill={C.grey} opacity={0.75} /><ellipse cx={30} cy={14} rx={14} ry={9} fill={C.grey} opacity={0.5} />
+    </g>}
+  </g>
+);
+/** a capped pen, nib down, pointing at (x, y) */
+const Pen: React.FC<{x: number; y: number; rot?: number; s?: number}> = ({x, y, rot = 20, s = 1}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <path d="M0,0 L-12,-40 L12,-40 Z" fill={C.line} />
+    <rect x={-16} y={-300} width={32} height={262} rx={10} fill={C.deep} stroke="#fff" strokeWidth={3} />
+    <rect x={-16} y={-300} width={32} height={70} rx={10} fill={C.grey} />
+    <rect x={14} y={-290} width={8} height={90} rx={4} fill={C.line} />
+  </g>
+);
+/** the day-progress bar: n pips; v = filled pips (fractional), miss = index of the missed pip (-1 none), blue = patched glow */
+const Bar: React.FC<{y?: number; v: number; miss?: number; blue?: number; n?: number; w?: number; o?: number; sweep?: number}> = ({y = SY, v, miss = -1, blue = 0, n = 10, w = 640, o = 1, sweep = -1}) => {
+  const x0 = CX - w / 2, pw = w / n;
+  return (
+    <g opacity={o}>
+      <rect x={x0 - 18} y={y - 52} width={w + 36} height={104} rx={52} fill={C.navy} stroke={blue > 0.5 ? C.glow : C.line} strokeWidth={3} />
+      {range(n).map((i) => { const f = clamp(v - i); const isMiss = i === miss; return (
+        <g key={i}>
+          <rect x={x0 + i * pw + 6} y={y - 32} width={pw - 12} height={64} rx={14} fill={C.dim} opacity={0.5} />
+          {f > 0 && !isMiss && <rect x={x0 + i * pw + 6} y={y - 32} width={(pw - 12) * f} height={64} rx={14} fill={blue > 0 && i > miss && miss >= 0 ? C.b3 : blue > 0.5 ? C.b3 : C.line} />}
+          {isMiss && v > i && <g><rect x={x0 + i * pw + 6} y={y - 32} width={pw - 12} height={64} rx={14} fill="none" stroke={C.grey} strokeWidth={3} strokeDasharray="6 6" /><path d={`M${x0 + i * pw + pw / 2 - 14},${y - 14} l28,28 M${x0 + i * pw + pw / 2 + 14},${y - 14} l-28,28`} stroke={C.grey} strokeWidth={5} strokeLinecap="round" /></g>}
+        </g>); })}
+      {blue > 0 && <rect x={x0 - 18} y={y - 52} width={w + 36} height={104} rx={52} fill="none" stroke={C.b3} strokeWidth={8} opacity={blue * 0.8} filter="url(#g2S)" />}
+      {sweep >= 0 && sweep <= 1 && <rect x={x0 - 18 + (w + 36) * sweep - 60} y={y - 60} width={120} height={120} fill="url(#eiScan)" opacity={Math.sin(sweep * Math.PI)} />}
+    </g>);
+};
+const DayNum: React.FC<{y: number; n: number; c?: string}> = ({y, n, c = '#fff'}) => (
+  <g><text x={CX} y={y} fontFamily={SANS} fontSize={30} fontWeight={800} fill={C.grey} textAnchor="middle" letterSpacing={8}>DAY</text>
+    <text x={CX} y={y + 110} fontFamily={SANS} fontSize={120} fontWeight={800} fill={c} textAnchor="middle" style={{fontVariantNumeric: 'tabular-nums'}}>{n}</text></g>
+);
+/** a row of day tiles (week strip) */
+const Week: React.FC<{y?: number; lit?: (i: number) => number; x?: (i: number) => number; n?: number; o?: number; labels?: string[]}> = ({y = SY, lit = () => 0, x = (i) => CX + (i - 3) * 92, n = 7, o = 1, labels}) => (
+  <g opacity={o}>{range(n).map((i) => { const l = lit(i); const lab = (labels ?? DAYS)[i % 7]; return (
+    <g key={i} transform={`translate(${x(i)} ${y})`}>
+      <rect x={-40} y={-56} width={80} height={112} rx={14} fill={l > 0 ? C.b2 : C.navy} fillOpacity={l > 0 ? 0.3 + 0.6 * l : 1} stroke={l > 0 ? C.glow : C.dim} strokeWidth={l > 0 ? 3 : 2} />
+      <text x={0} y={-22} fontFamily={SANS} fontSize={18} fontWeight={800} fill={l > 0.3 ? '#fff' : C.grey} textAnchor="middle" letterSpacing={2}>{lab}</text>
+    </g>); })}</g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* the wall calendar: only the Mondays glow, and a marker circles the next one */
+  calendar: ({k}) => { const e = p(k, 0, 0.6, back); return (
+    <g transform={`translate(${CX} ${SY}) scale(${0.85 + 0.15 * e}) translate(${-CX} ${-SY})`} opacity={clamp(e * 2)}><Cal k={k} ring={p(k, 0.5, 1.6, inOut)} /></g>); },
+  /* tear-off pages: every page underneath says MON again */
+  mondays: ({k, d}) => { const cyc = d / 3; const q = Math.floor(k / cyc), u = (k % cyc) / cyc; const lift = p(u, 0.45, 1, inOut); return (
+    <g>
+      {[2, 1].map((z) => <Page key={z} x={CX + z * 14} y={SY - 40 + z * 14} w={380} h={460} top="NEXT WEEK" big="MON" o={1 - z * 0.3} />)}
+      <Page x={CX + lift * 120} y={SY - 40 - lift * 380} w={380} h={460} top="NEXT WEEK" big="MON" rot={lift * 28} o={1 - lift} glow={q % 2 === 0} />
+    </g>); },
+  /* Sunday night: the plan writes itself, neatly, line by line, under a crescent moon */
+  plan: ({k, d}) => (
+    <g>
+      <g transform={`translate(${CX + 230} ${SY - 330})`}><circle r={70} fill="url(#eiHalo)" /><path d="M10,-40 A42,42 0 1 0 30,30 A34,34 0 1 1 10,-40 Z" fill={C.line} /></g>
+      <text x={CX - 210} y={SY - 300} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.glow} letterSpacing={6}>SUNDAY · 21:00</text>
+      <Sheet y={SY + 10} rows={p(k, 0.1, d * 0.85, lin) * 5} ticks={0} />
+    </g>),
+  /* Monday: one drop of ink lands on 6:00 RUN, spreads, and the whole page is torn off */
+  blot: ({k, d}) => { const fall = p(k, 0.05, 0.55, Easing.in(Easing.quad)); const spread = p(k, 0.55, 1.0, back); const off = p(k, d * 0.62, d, inOut); return (
+    <g>
+      <Sheet y={SY + 10} rows={0} o={off} />
+      <Sheet x={CX + off * 520} y={SY + 10 - off * 120} rot={off * 24} rows={5} blot={spread} o={1 - off * 0.8} />
+      {fall < 1 && <ellipse cx={CX - 20} cy={lerp(SY - 600, SY - 202, fall)} rx={14} ry={22} fill={C.bg} stroke={C.line} strokeWidth={2} />}
+    </g>); },
+  /* by Wednesday the week slides past and the next Monday lights up */
+  slide: ({k, d}) => { const u = p(k, 0.1, d * 0.9, inOut); const cur = u * 7; return (
+    <g>
+      <Week n={9} x={(i) => CX + (i - 1) * 104 - u * 520} labels={[...DAYS, 'MON', 'TUE']} lit={(i) => (i === 7 ? 0.5 + 0.5 * Math.sin(k * 4) : 0)} />
+      {range(9).map((i) => (i < cur && i !== 7 ? <path key={i} d={`M${CX + (i - 1) * 104 - u * 520 - 18},${SY + 2} l36,36 M${CX + (i - 1) * 104 - u * 520 + 18},${SY + 2} l-36,36`} stroke={C.grey} strokeWidth={5} strokeLinecap="round" /> : null))}
+      <circle cx={CX + (cur - 1) * 104 - u * 520} cy={SY - 110} r={12} fill="#fff" />
+    </g>); },
+  /* the pen hovers over a page with one mark on it, dips, and pulls back every time */
+  pen: ({k}) => { const dip = 0.5 + 0.5 * Math.sin(k * 3.2 - 1.5); return (
+    <g>
+      <Sheet y={SY + 40} rows={0} smudge={3} s={0.9} />
+      <Pen x={CX + 40} y={SY - 40 - 160 * (1 - dip) - 10} rot={22} />
+    </g>); },
+  /* the clean page: perfect, glowing, and drifting further out of reach */
+  clean: ({k, d}) => { const up = p(k, 0, d, lin); return (
+    <g>
+      <polygon points={`${CX - 40},${SY - 700} ${CX + 40},${SY - 700} ${CX + 260},${SY + 250} ${CX - 260},${SY + 250}`} fill="url(#eiSpot)" />
+      <Sheet y={SY - 120 - up * 160} s={0.62 - up * 0.12} rows={0} glow={0.8} />
+      <Pen x={CX + 10} y={SY + 220} rot={0} s={0.8} />
+    </g>); },
+  /* life's pages: each one lands on the pile with a smudge already on it */
+  smudged: ({k}) => (
+    <g>{range(5).map((i) => { const a = p(k, 0.05 + i * 0.36, 0.45 + i * 0.36, Easing.out(Easing.quad)); if (a <= 0) return null; return (
+      <Sheet key={i} x={CX + (hash(i * 5) - 0.5) * 60} y={lerp(SY - 900, SY - i * 10, a)} rot={(hash(i * 2) - 0.5) * 18 * a + (1 - a) * 30} s={0.78} smudge={i + 1} />); })}</g>),
+  /* BROKEN: the bar fills four days, one miss, and it snaps back to zero; then again */
+  reset: ({k, d}) => { const cyc = d / 2; const u = k % cyc; const fill = p(u, 0.05, cyc * 0.5, lin) * 4; const snap = p(u, cyc * 0.68, cyc * 0.82, inOut); const v = (fill + (fill >= 4 && u > cyc * 0.55 ? 1 : 0)) * (1 - snap); const n = Math.round(Math.min(4, fill) * (1 - snap)); return (
+    <g>
+      <DayNum y={SY - 260} n={n} />
+      <Bar y={SY + 80} v={v} miss={u > cyc * 0.55 && snap < 0.99 ? 4 : -1} />
+    </g>); },
+  /* one missed Tuesday, and the rest of the week goes dark with it */
+  week: ({k, d}) => { const miss = p(k, 0.1, 0.4); const dark = p(k, 0.5, d * 0.9, lin) * 6; return (
+    <g>
+      <Week lit={(i) => (i === 0 ? 1 : i === 1 ? 0 : i - 1 < dark ? 0 : 0.35)} />
+      <path d={`M${CX - 3 * 92 + 92 - 18},${SY - 4} l36,36 M${CX - 3 * 92 + 92 + 18},${SY - 4} l-36,36`} stroke={C.grey} strokeWidth={6} strokeLinecap="round" opacity={miss} />
+      {range(5).map((i) => (i < dark - 0.5 ? <rect key={i} x={CX + (i - 1) * 92 - 40} y={SY - 56} width={80} height={112} rx={14} fill={C.bg} opacity={0.6} /> : null))}
+    </g>); },
+  /* PATCH: a start pin drops straight into the middle of the week */
+  middle: ({k}) => { const dr = p(k, 0.05, 0.5, back); return (
+    <g>
+      <Week lit={(i) => (i === 3 ? dr : 0)} />
+      <g transform={`translate(${CX} ${lerp(SY - 600, SY - 110, dr)})`}><circle r={26} fill={C.b3} stroke="#fff" strokeWidth={4} /><line x1={0} y1={26} x2={0} y2={56} stroke="#fff" strokeWidth={5} /></g>
+      {dr > 0.98 && <circle cx={CX} cy={SY} r={60 + (k - 0.5) * 300} fill="none" stroke={C.glow} strokeWidth={3} opacity={clamp(1 - (k - 0.5) * 1.5)} />}
+    </g>); },
+  /* Tuesday at four counts: the clock lands on 4:00 and a tick stamps it */
+  clock4: ({k}) => { const m = lerp(0.25, 1, p(k, 0, 0.7, inOut)); return (
+    <g>
+      <Clock x={CX} y={SY - 60} r={230} m={m} h={lerp(3.25, 4, p(k, 0, 0.7, inOut)) / 12} trail={1 - p(k, 0.5, 0.9)} />
+      <text x={CX} y={SY + 260} fontFamily={SANS} fontSize={44} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={10}>TUE</text>
+      {k > 0.75 && <Tick x={CX + 200} y={SY - 260} s={1.6} k={p(k, 0.75, 1.05)} c={C.glow} />}
+    </g>); },
+  /* half a workout counts: a dumbbell, a ring that fills to half, and it lights anyway */
+  half: ({k}) => { const r = 230, f = p(k, 0.05, 0.75, inOut) * 0.5; const c = 2 * Math.PI * r; return (
+    <g>
+      <circle cx={CX} cy={SY - 40} r={r} fill="none" stroke={C.dim} strokeWidth={22} />
+      <circle cx={CX} cy={SY - 40} r={r} fill="none" stroke={f >= 0.49 ? C.glow : C.line} strokeWidth={22} strokeLinecap="round" strokeDasharray={`${c * f} ${c}`} transform={`rotate(-90 ${CX} ${SY - 40})`} />
+      <g transform={`translate(${CX} ${SY - 40}) rotate(-20)`}>
+        <rect x={-120} y={-12} width={240} height={24} rx={12} fill={C.line} />
+        {[-1, 1].map((sd) => <g key={sd}><rect x={sd * 100 - 22} y={-64} width={44} height={128} rx={12} fill={C.deep} stroke="#fff" strokeWidth={4} /><rect x={sd * 140 - 14} y={-44} width={28} height={88} rx={10} fill={C.deep} stroke="#fff" strokeWidth={4} /></g>)}
+      </g>
+    </g>); },
+  /* one page counts: a book, a single page turns over and settles */
+  onepage: ({k}) => { const tu = p(k, 0.1, 0.8, inOut); const sx = Math.cos(tu * Math.PI); return (
+    <g>
+      <path d={`M${CX},${SY - 160} L${CX - 320},${SY - 200} L${CX - 320},${SY + 140} L${CX},${SY + 180} Z`} fill={C.card} />
+      <path d={`M${CX},${SY - 160} L${CX + 320},${SY - 200} L${CX + 320},${SY + 140} L${CX},${SY + 180} Z`} fill={C.card} />
+      {range(6).map((i) => <g key={i}><line x1={CX - 280} y1={SY - 130 + i * 48} x2={CX - 40} y2={SY - 110 + i * 48} stroke={C.line} strokeWidth={6} /><line x1={CX + 40} y1={SY - 110 + i * 48} x2={CX + 280} y2={SY - 130 + i * 48} stroke={C.line} strokeWidth={6} /></g>)}
+      <path d={`M${CX},${SY - 160} L${CX + 320 * sx},${SY - 200 - Math.sin(tu * Math.PI) * 60} L${CX + 320 * sx},${SY + 140 - Math.sin(tu * Math.PI) * 60} L${CX},${SY + 180} Z`} fill={sx > 0 ? '#fff' : C.card} stroke={C.line} strokeWidth={2} />
+      <line x1={CX} y1={SY - 160} x2={CX} y2={SY + 180} stroke={C.grey} strokeWidth={4} />
+      {k > 0.85 && <Tick x={CX} y={SY - 300} s={1.6} k={p(k, 0.85, 1.15)} c={C.glow} />}
+    </g>); },
+  /* PATCHED: same bar, same miss; it pauses, then a blue sweep and it carries on from where it was */
+  resume: ({k, d}) => { const fill = p(k, 0.02, d * 0.3, lin) * 4; const go = p(k, d * 0.55, d * 0.95, lin); const v = k < d * 0.36 ? fill : 5 + go * 3; const blue = p(k, d * 0.5, d * 0.62); const n = k < d * 0.36 ? Math.round(fill) : 4 + Math.round(go * 3); return (
+    <g>
+      <circle cx={CX} cy={SY + 80} r={460} fill="url(#eiHalo)" opacity={blue * 0.7} />
+      <DayNum y={SY - 260} n={n} c={blue > 0.5 ? C.glow : '#fff'} />
+      <Bar y={SY + 80} v={v} miss={k > d * 0.36 ? 4 : -1} blue={blue} sweep={(k - d * 0.5) / (d * 0.3)} />
+    </g>); },
+  /* a year: RESTART keeps falling back to the start line; RESUME walks all 52 weeks */
+  race: ({k, d}) => { const u = p(k, 0.1, d * 0.92, lin); const W0 = 640, x0 = CX - W0 / 2; const rs = (u * 3.2) % 1 * 0.28; return (
+    <g>
+      {range(53).map((i) => <line key={i} x1={x0 + (W0 * i) / 52} y1={SY - 230} x2={x0 + (W0 * i) / 52} y2={SY - (i % 13 ? 216 : 200)} stroke={i % 13 ? C.dim : C.line} strokeWidth={3} />)}
+      <text x={x0} y={SY - 250} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.grey} letterSpacing={4}>WEEK 1</text>
+      <text x={x0 + W0} y={SY - 250} fontFamily={SANS} fontSize={22} fontWeight={800} fill={C.grey} textAnchor="end" letterSpacing={4}>WEEK 52</text>
+      {[0, 1].map((j) => { const y = SY - 110 + j * 200; const v = j ? u : rs; return (
+        <g key={j}>
+          <text x={x0} y={y - 46} fontFamily={SANS} fontSize={26} fontWeight={800} fill={j ? C.glow : C.grey} letterSpacing={6}>{j ? 'RESUME' : 'RESTART'}</text>
+          <rect x={x0} y={y - 26} width={W0} height={52} rx={26} fill={C.navy} stroke={C.dim} strokeWidth={2} />
+          <rect x={x0} y={y - 26} width={Math.max(52, W0 * v)} height={52} rx={26} fill={j ? C.b3 : C.grey} />
+          {j === 1 && <circle cx={x0 + Math.max(26, W0 * v - 26)} cy={y} r={60} fill="url(#eiHalo)" />}
+        </g>); })}
+    </g>); },
+  /* Monday's START button: lovely, glowing, and then it just becomes a day */
+  button: ({k, d}) => { const off = p(k, d * 0.35, d * 0.9, inOut); return (
+    <g>
+      <circle cx={CX} cy={SY - 40} r={330} fill="url(#eiHalo)" opacity={1 - off} />
+      <circle cx={CX} cy={SY - 40} r={220} fill={C.navy} stroke={C.dim} strokeWidth={6} />
+      <circle cx={CX} cy={SY - 50} r={180} fill={off < 0.5 ? C.b3 : C.deep} fillOpacity={1 - off * 0.7} stroke="#fff" strokeOpacity={1 - off * 0.7} strokeWidth={5} />
+      <text x={CX} y={SY - 70} fontFamily={SANS} fontSize={50} fontWeight={800} fill="#fff" fillOpacity={1 - off * 0.6} textAnchor="middle" letterSpacing={10}>START</text>
+      <text x={CX} y={SY - 10} fontFamily={SANS} fontSize={34} fontWeight={800} fill={C.card} fillOpacity={1 - off * 0.6} textAnchor="middle" letterSpacing={8}>MON</text>
+    </g>); },
+  /* the calendar again: the Mondays dim to match the rest, and every day carries the same soft light */
+  calm: ({k, d}) => { const u = p(k, 0.1, d * 0.8, inOut); return <Cal k={k} mon={1 - u * 0.65} even={u * 0.35} />; },
+  /* Patch installed: the install bar completes, the tick lands; then the comment box opens for the next bug */
+  installed: ({k}) => { const f = p(k, 0.05, 1.0, inOut); const ok = p(k, 1.0, 1.35, back); const box = p(k, 1.9, 2.4); const typed = 'MY BUG IS…'.slice(0, Math.floor(clamp((k - 2.4) / 1.2) * 10)); return (
+    <g>
+      <g opacity={1 - box * 0.85} transform={`translate(0 ${-box * 140})`}>
+        <text x={CX - 300} y={SY - 160} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.glow} letterSpacing={6} style={{fontVariantNumeric: 'tabular-nums'}}>PATCH #001</text>
+        <text x={CX + 300} y={SY - 160} fontFamily={SANS} fontSize={26} fontWeight={800} fill="#fff" textAnchor="end" style={{fontVariantNumeric: 'tabular-nums'}}>{`${Math.round(f * 100)}%`}</text>
+        <rect x={CX - 300} y={SY - 130} width={600} height={40} rx={20} fill={C.navy} stroke={C.dim} strokeWidth={2} />
+        <rect x={CX - 300} y={SY - 130} width={Math.max(40, 600 * f)} height={40} rx={20} fill={C.b3} />
+        {ok > 0 && <g transform={`translate(${CX} ${SY + 40}) scale(${ok})`}><circle r={90} fill={C.b3} /><circle r={150} fill="url(#eiHalo)" /><path d="M-40,0 l28,28 l54,-58" fill="none" stroke="#fff" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" /></g>}
+      </g>
+      {box > 0 && <g opacity={box} transform={`translate(0 ${(1 - box) * 60})`}>
+        <path d={`M${CX - 300},${SY - 20} h600 a24,24 0 0 1 24,24 v130 a24,24 0 0 1 -24,24 h-460 l-50,46 v-46 h-90 a24,24 0 0 1 -24,-24 v-130 a24,24 0 0 1 24,-24 Z`} fill={C.deep} stroke={C.line} strokeWidth={3} />
+        <text x={CX - 260} y={SY + 90} fontFamily={SANS} fontSize={48} fontWeight={800} fill="#fff" letterSpacing={2}>{typed}<tspan fill={C.glow} opacity={Math.floor(k * 2.5) % 2 ? 1 : 0}>|</tspan></text>
+      </g>}
+    </g>); },
+};
+
+/* where each demo base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {plan: 290, blot: 290, pen: 300, smudged: 280, onepage: 190};

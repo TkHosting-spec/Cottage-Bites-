@@ -1,0 +1,231 @@
+{
+"duration": 60.422,
+"brand": 57.322,
+"lines": [
+{
+"s": 0,
+"e": 5.125,
+"head": "\"I'LL START MONDAY.\"|THAT'S BUG NUMBER ONE.",
+"pill": "0 \u00b7 0",
+"demos": [
+"calendar",
+"mondays"
+]
+},
+{
+"s": 5.125,
+"e": 9.567,
+"head": "SUNDAY NIGHT.|THE PLAN IS PERFECT.",
+"pill": "0 \u00b7 0",
+"demos": [
+"plan"
+]
+},
+{
+"s": 9.567,
+"e": 14.724,
+"head": "MONDAY, ONE THING GOES WRONG.|WAITING FOR NEXT MONDAY.",
+"pill": "0 \u00b7 0",
+"demos": [
+"blot",
+"slide"
+]
+},
+{
+"s": 14.724,
+"e": 21.111,
+"head": "IT ISN'T LAZINESS.|YOU WAIT FOR A CLEAN PAGE.",
+"pill": "0 \u00b7 0",
+"demos": [
+"pen",
+"clean"
+]
+},
+{
+"s": 21.111,
+"e": 24.155,
+"head": "LIFE NEVER HANDS YOU|A CLEAN PAGE.",
+"pill": "0 \u00b7 0",
+"demos": [
+"smudged"
+]
+},
+{
+"s": 24.155,
+"e": 29.502,
+"head": "ONE MISSED DAY|COSTS YOU A WEEK.",
+"pill": "0 \u00b7 0",
+"demos": [
+"reset",
+"week"
+]
+},
+{
+"s": 29.502,
+"e": 36.334,
+"head": "START IN THE MIDDLE.|IT ALL COUNTS.",
+"pill": "0 \u00b7 0",
+"demos": [
+"middle",
+"clock4",
+"half",
+"onepage"
+]
+},
+{
+"s": 36.334,
+"e": 39.911,
+"head": "MISS A DAY?|DON'T RESTART. RESUME.",
+"pill": "0 \u00b7 0",
+"demos": [
+"resume"
+]
+},
+{
+"s": 39.911,
+"e": 45.624,
+"head": "WEEKS SPENT WAITING|BECOME WEEKS YOU DID IT.",
+"pill": "0 \u00b7 0",
+"demos": [
+"race"
+]
+},
+{
+"s": 45.624,
+"e": 49.868,
+"head": "MONDAY'S LOVELY.|IT'S NOT YOUR START BUTTON.",
+"pill": "0 \u00b7 0",
+"demos": [
+"button",
+"calm"
+]
+},
+{
+"s": 49.868,
+"e": 57.322,
+"head": "PATCH|INSTALLED.",
+"pill": "0 \u00b7 0",
+"demos": [
+"installed"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 2.562,
+"id": "calendar",
+"fx": "pop"
+},
+{
+"s": 2.562,
+"d": 2.562,
+"id": "mondays",
+"fx": "glitch"
+},
+{
+"s": 5.125,
+"d": 4.442,
+"id": "plan",
+"fx": "pop"
+},
+{
+"s": 9.567,
+"d": 2.579,
+"id": "blot",
+"fx": "wipe"
+},
+{
+"s": 12.146,
+"d": 2.579,
+"id": "slide",
+"fx": "pop"
+},
+{
+"s": 14.724,
+"d": 3.194,
+"id": "pen",
+"fx": "flip"
+},
+{
+"s": 17.918,
+"d": 3.194,
+"id": "clean",
+"fx": "pop"
+},
+{
+"s": 21.111,
+"d": 3.044,
+"id": "smudged",
+"fx": "blur"
+},
+{
+"s": 24.155,
+"d": 2.674,
+"id": "reset",
+"fx": "pop"
+},
+{
+"s": 26.828,
+"d": 2.674,
+"id": "week",
+"fx": "glitch"
+},
+{
+"s": 29.502,
+"d": 1.708,
+"id": "middle",
+"fx": "pop"
+},
+{
+"s": 31.21,
+"d": 1.708,
+"id": "clock4",
+"fx": "wipe"
+},
+{
+"s": 32.918,
+"d": 1.708,
+"id": "half",
+"fx": "pop"
+},
+{
+"s": 34.626,
+"d": 1.708,
+"id": "onepage",
+"fx": "flip"
+},
+{
+"s": 36.334,
+"d": 3.577,
+"id": "resume",
+"fx": "pop"
+},
+{
+"s": 39.911,
+"d": 5.713,
+"id": "race",
+"fx": "blur"
+},
+{
+"s": 45.624,
+"d": 2.122,
+"id": "button",
+"fx": "pop"
+},
+{
+"s": 47.746,
+"d": 2.122,
+"id": "calm",
+"fx": "glitch"
+},
+{
+"s": 49.868,
+"d": 7.454,
+"id": "installed",
+"fx": "pop"
+}
+],
+"intr": [],
+"split": 52.052
+}
