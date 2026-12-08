@@ -88,6 +88,9 @@ export const LuxFilm1: React.FC<{audio?: string}> = ({audio}) => {
         );
       })}
 
+      {/* a soft dark scrim at the top so the words sit on shadow, never on metal */}
+      <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(5,6,9,.78) 0px, rgba(5,6,9,.45) 420px, rgba(5,6,9,0) 760px)'}} />
+
       {/* ---------------- the end card ground: black with a thin horizon of light */}
       {endOn > 0.001 && (
         <AbsoluteFill style={{opacity: endOn}}>
@@ -107,11 +110,11 @@ export const LuxFilm1: React.FC<{audio?: string}> = ({audio}) => {
       )}
 
       {/* ---------------- words (each line says one plain thing) */}
-      <Line t={t} at={0.45} out={4.55} text="WEALTH IS BUILT" size={60} top={300} />
-      <Line t={t} at={2.75} out={4.55} text="where no one is watching." italic size={70} top={392} />
-      <Line t={t} at={5.55} out={8.05} text="ONE SMALL ACT." size={60} top={300} />
-      <Line t={t} at={8.95} out={11.45} text="REPEATED" size={60} top={300} />
-      <Line t={t} at={9.75} out={11.45} text="for years." italic size={70} top={392} />
+      <Line t={t} at={0.45} out={4.55} text="WEALTH IS BUILT" size={66} top={250} />
+      <Line t={t} at={2.75} out={4.55} text="where no one is watching." italic size={76} top={348} />
+      <Line t={t} at={5.55} out={8.05} text="ONE SMALL ACT." size={66} top={250} />
+      <Line t={t} at={8.95} out={11.45} text="REPEATED" size={66} top={250} />
+      <Line t={t} at={9.75} out={11.45} text="for years." italic size={76} top={348} />
       <div style={{position: 'absolute', inset: 0, transform: `translateY(${-drift * 0.6}px)`}}>
         <Line t={t} at={WORDS} out={CROWN - 0.25} text="DISCIPLINE" size={92} top={760} track={0.26} />
         <Line t={t} at={WORDS + 0.85} out={CROWN - 0.25} text="is the rarest luxury." italic size={78} top={890} />
