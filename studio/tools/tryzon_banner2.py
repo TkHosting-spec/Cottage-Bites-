@@ -1,7 +1,7 @@
 """tryzon profile banner v2, "zoomed out": the channel's white line-art world seen from far away.
-A long horizon of small glowing objects (money tree, coin stack, hourglass, coin-clock, laptop chart, house, rising
-arrow) under a quiet night sky, with the wordmark small in the middle and lots of black space. Same look as the
-videos and profile photos: black, faint dot grid, soft spotlight, glowing white line art. No figures.
+A long horizon of small glowing objects (money tree, coin stack, hourglass, the profile-photo figure under a coin, laptop chart,
+house, rising arrow) under a quiet night sky, with the wordmark small in the middle and lots of black space. Same look as the
+videos and profile photos: black, faint dot grid, soft spotlight, glowing white line art.
 usage: python3 tools/tryzon_banner2.py <outdir>
 Writes tryzon-banner-zoomed-2560x1440.png (YouTube: wordmark + horizon inside the 1546x423 centre safe area; the
 world keeps going across the full TV width) and tryzon-banner-zoomed-1500x500.png (X / generic header)."""
@@ -100,6 +100,22 @@ def coinclock(p, x, b, s):
     p.circle(x, cy, 3.5 * s, solid=True)
 
 
+def figure(p, x, b, s):
+    # the profile photo (A): a solid figure, arms raised, under a glowing coin
+    p.d.rounded_rectangle([p.P(x - 26 * s, b - 58 * s), p.P(x + 26 * s, b)], radius=26 * s * p.k, fill=255)
+    p.d.rectangle([p.P(x - 26 * s, b - 20 * s), p.P(x + 26 * s, b)], fill=255)
+    p.circle(x, b - 82 * s, 16 * s, solid=True)
+    p.line([(x - 18 * s, b - 52 * s), (x - 34 * s, b - 92 * s), (x - 38 * s, b - 112 * s)], w=p.w * 2.4)
+    p.line([(x + 18 * s, b - 52 * s), (x + 34 * s, b - 92 * s), (x + 38 * s, b - 112 * s)], w=p.w * 2.4)
+    cy = b - 158 * s
+    p.circle(x, cy, 22 * s)
+    p.circle(x, cy, 16 * s, w=p.w * 0.6)
+    p.text(x, cy + 2 * s, '$', 22 * s)
+    for k in range(8):
+        a = k * math.pi / 4 + math.pi / 8
+        p.line([(x + math.cos(a) * 32 * s, cy + math.sin(a) * 32 * s), (x + math.cos(a) * 42 * s, cy + math.sin(a) * 42 * s)], w=p.w * 0.8)
+
+
 def laptop(p, x, b, s):
     p.rect(x - 52 * s, b - 82 * s, x + 52 * s, b - 14 * s, rad=5 * s)
     p.line([(x - 66 * s, b - 6 * s), (x + 66 * s, b - 6 * s)])
@@ -163,9 +179,9 @@ def banner(W, H, name, horizon, title_y, s, xs, safe_note):
     fade = Image.eval(fade, lambda v: int(255 * math.sin(math.pi * v / 255) ** 0.8))
     lay.paste(Image.composite(hl, lay, Image.eval(fade, lambda v: v)), (0, 0))
     p = Pen(ImageDraw.Draw(lay), k, 3.0 * s)
-    objs = [tree, coins, hourglass, coinclock, laptop, house, bars]
+    objs = [tree, coins, hourglass, figure, laptop, house, bars]
     for f, x in zip(objs, xs):
-        f(p, x, horizon, s * (1.25 if f is coinclock else 1.0))
+        f(p, x, horizon, s * (1.15 if f is figure else 1.0))
     # a dotted path running along the ground between the objects
     pd = ImageDraw.Draw(lay)
     for x in range(int(xs[0]), int(xs[-1]), 14):
@@ -200,8 +216,8 @@ def banner(W, H, name, horizon, title_y, s, xs, safe_note):
 
 
 # YouTube 2560x1440: safe area x 507..2053, y 508..931. Wordmark ~ y 560..690, horizon at 880 -> objects 760..880.
-banner(2560, 1440, 'tryzon-banner-zoomed-2560x1440.png', horizon=884, title_y=608, s=0.9,
+banner(2560, 1440, 'tryzon-banner-zoomed-2560x1440.png', horizon=884, title_y=560, s=0.9,
        xs=[330, 640, 900, 1280, 1660, 1920, 2230], safe_note='(centre objects inside the safe area; outer ones show on TV/desktop)')
 # 1500x500 header (X crops the lower-left for the avatar, so keep the left-bottom quiet-ish)
-banner(1500, 500, 'tryzon-banner-zoomed-1500x500.png', horizon=430, title_y=190, s=0.62,
+banner(1500, 500, 'tryzon-banner-zoomed-1500x500.png', horizon=430, title_y=150, s=0.62,
        xs=[150, 330, 500, 750, 1000, 1170, 1360], safe_note='')
