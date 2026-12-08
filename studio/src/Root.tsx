@@ -86,6 +86,7 @@ import {AmbitionDoc, AMB_SECONDS} from './ambition/Doc';
 import {HabitsThumb} from './repeat/Thumb';
 import {HabitsThumb2} from './repeat/Thumb2';
 import {RicherThumb} from './richer/Thumb';
+import {AmbitionThumb} from './ambition/Thumb';
 import {Short} from './shorts/Short';
 import Q3TL from './shorts/quiet3.json';
 import AP3TL from './shorts/autopilot3.json';
@@ -211,6 +212,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="HabitsThumb" component={HabitsThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="HabitsThumb2" component={HabitsThumb2} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RicherThumb" component={RicherThumb} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="AmbitionThumb" component={AmbitionThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RicherDocPreview" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 30)} fps={30} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Quiet2" component={Quiet2} durationInFrames={Q2_DURATION * 60} fps={60} width={1080} height={1920} />
     <Composition id="Quiet2Preview" component={Quiet2} durationInFrames={Q2_DURATION * 30} fps={30} width={1080} height={1920} defaultProps={{withAudio: false}} />
