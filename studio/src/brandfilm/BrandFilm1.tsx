@@ -2,7 +2,7 @@
  * BRAND FILM 01 · "Wealth was never a search result." (client, 8 Dec 2026: new long-run house style from 4 references:
  * premium product-film language: one glowing light on near-black, a horizon of light, elegant serif words that blur in one
  * at a time, clean glass UI pieces (search bar, habit card) with depth of field, slow continuous camera push, music and sound
- * design only (no narrator), logo resolve at the end). House palette only; Electric Blue replaces the references' orange.
+ * design only (no narrator), logo resolve at the end with the current video crown public/quiet2/crown.png). House palette only; Electric Blue replaces the references' orange.
  * Type: Bodoni Moda / Cormorant Garamond (brand serif pair) + Outfit for UI. No people.
  */
 import React, {useEffect, useState} from 'react';
@@ -59,7 +59,7 @@ export const BrandFilm1: React.FC<{audio?: string}> = ({audio}) => {
   /* the light: one orb that travels through every scene (the film's thread) */
   const orbPath: [number, number, number][] = [ // [time, x, y]
     [0, 760, 640], [3.6, 330, 820], [4.6, 540, 1260], [9.6, 540, 1280], [10.4, 540, 1180], [13.8, 540, 1120], [14.4, 540, 960], [16.6, 540, 960],
-    [17.2, 540, 1500], [23.0, 540, 1500], [23.8, 160, 1460], [28.2, 920, 520], [29.0, 540, 1250], [31.0, 540, 1250], [31.8, 540, 748], [35, 540, 748]];
+    [17.2, 540, 1500], [23.0, 540, 1500], [23.8, 160, 1460], [28.2, 920, 520], [29.0, 540, 1250], [31.0, 540, 1250], [31.8, 540, 595], [35, 540, 595]];
   let oi = 0; while (oi < orbPath.length - 2 && orbPath[oi + 1][0] <= t) oi++;
   const [t0, x0, y0] = orbPath[oi], [t1, x1, y1] = orbPath[oi + 1];
   const ou = inOut(clamp((t - t0) / (t1 - t0)));
@@ -198,14 +198,14 @@ export const BrandFilm1: React.FC<{audio?: string}> = ({audio}) => {
 
         {/* ---------------- H · logo resolve */}
         <Layer o={p(t, T.h + 0.3, T.h + 1.4)} blur={(1 - p(t, T.h + 0.3, T.h + 1.5)) * 20}>
-          <Img src={staticFile('brandfilm/crown.svg')} style={{position: 'absolute', top: 640, width: 260, filter: 'drop-shadow(0 0 36px rgba(57,125,255,.55))'}} />
-          <div style={{position: 'absolute', top: 1010, width: 1080, textAlign: 'center', fontFamily: SERIF, fontSize: 52, letterSpacing: 7, color: C.star, opacity: p(t, T.h + 0.9, T.h + 1.9)}}>MILLIONAIRE HABITS OS</div>
-          <div style={{position: 'absolute', top: 1110, width: 1080, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24, opacity: p(t, T.h + 1.5, T.h + 2.5)}}>
+          <Img src={staticFile('quiet2/crown.png')} style={{position: 'absolute', top: 560, width: 340, height: 340, objectFit: 'contain', filter: 'drop-shadow(0 0 40px rgba(57,125,255,.55))'}} />
+          <div style={{position: 'absolute', top: 960, width: 1080, textAlign: 'center', fontFamily: SERIF, fontSize: 52, letterSpacing: 7, color: C.star, opacity: p(t, T.h + 0.9, T.h + 1.9)}}>MILLIONAIRE HABITS OS</div>
+          <div style={{position: 'absolute', top: 1060, width: 1080, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24, opacity: p(t, T.h + 1.5, T.h + 2.5)}}>
             <div style={{width: 60, height: 2, background: C.b3}} />
             <div style={{fontFamily: GARA, fontStyle: 'italic', fontSize: 46, color: C.line}}>Engineer your own greatness.</div>
             <div style={{width: 60, height: 2, background: C.b3}} />
           </div>
-          <div style={{position: 'absolute', top: 1260, display: 'flex', alignItems: 'center', gap: 8, fontFamily: SANS, fontWeight: 700, fontSize: 40, color: C.star, opacity: 0.8 * p(t, T.h + 2.0, T.h + 3.0)}}>Tk<Img src={staticFile('brandfilm/crown.svg')} style={{width: 40}} /></div>
+          <div style={{position: 'absolute', top: 1200, fontFamily: SANS, fontWeight: 700, fontSize: 44, color: C.star, opacity: 0.8 * p(t, T.h + 2.0, T.h + 3.0)}}>Tk♛</div>
         </Layer>
 
         {/* film grain + vignette */}
