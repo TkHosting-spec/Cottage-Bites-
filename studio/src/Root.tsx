@@ -45,6 +45,7 @@ import {LockIn, LOCKIN_SECONDS} from './lockin/LockIn';
 import {Damn, DAMN_SECONDS} from './damn/Damn';
 import {Nobody, NOBODY_SECONDS} from './nobody/Nobody';
 import {First1k, FIRST1K_SECONDS} from './first1k/First1k';
+import {Patch002, PATCH002_SECONDS} from './patch2/Patch002';
 import {Patch001, PATCH001_SECONDS} from './patch1/Patch001';
 import {ZeroDec, ZERODEC_SECONDS} from './zerodec/ZeroDec';
 import {ZeroDecV2, ZERODEC2_SECONDS} from './zerodec/ZeroDecV2';
@@ -185,6 +186,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Damn" component={Damn} durationInFrames={Math.round(DAMN_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Nobody" component={Nobody} durationInFrames={Math.round(NOBODY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="First1k" component={First1k} durationInFrames={Math.round(FIRST1K_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Patch002" component={Patch002} durationInFrames={Math.round(PATCH002_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Patch001" component={Patch001} durationInFrames={Math.round(PATCH001_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="ZeroDec" component={ZeroDec} durationInFrames={Math.round(ZERODEC_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="ZeroDecV2" component={ZeroDecV2} durationInFrames={Math.round(ZERODEC2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />

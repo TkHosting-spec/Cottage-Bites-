@@ -1,0 +1,244 @@
+/* ===================================================================== patch-notes bug-002 helpers */
+/* PATCH NOTES · BUG #002 "Just checking my phone". Glass-and-water objects: a phone glowing on a pillow, a glass jar of
+   liquid minutes that a charging cable siphons into the phone one drop at a time (broken), and the same jar with the cable
+   pulled out, filling up and flooding Electric Blue (patched). Kitchen, toaster, alarm clock. No people. */
+const BASE = SY + 250;
+/** bedroom scenes are drawn 20 % smaller around the floor point so the bed never crops at the frame edge */
+const BEDT = `translate(${CX} ${SY + 250}) scale(0.78) translate(${-CX} ${-SY - 250})`;
+/** a big phone with a custom screen */
+const Ph: React.FC<{x?: number; y?: number; s?: number; rot?: number; lit?: number; o?: number; children?: React.ReactNode; down?: boolean}> = ({x = CX, y = SY, s = 1, rot = 0, lit = 1, o = 1, children, down}) => (
+  <g opacity={o} transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    {lit > 0 && !down && <circle r={260} fill="url(#eiHalo)" opacity={lit * 0.9} />}
+    <rect x={-95} y={-180} width={190} height={360} rx={30} fill={C.navy} stroke="#fff" strokeWidth={5} />
+    {down ? <g><rect x={-60} y={-150} width={50} height={60} rx={14} fill={C.deep} stroke={C.line} strokeWidth={3} /><circle cx={-35} cy={-120} r={12} fill={C.bg} stroke={C.grey} strokeWidth={3} /></g> : (
+      <g>
+        <rect x={-82} y={-164} width={164} height={328} rx={20} fill={lit > 0.5 ? C.deep : C.bg} />
+        <clipPath id="phS2"><rect x={-82} y={-164} width={164} height={328} rx={20} /></clipPath>
+        <g clipPath="url(#phS2)" opacity={lit}>{children}</g>
+        <rect x={-26} y={-174} width={52} height={10} rx={5} fill={C.bg} />
+      </g>)}
+  </g>
+);
+const Feed: React.FC<{k: number; sp?: number}> = ({k, sp = 1}) => (
+  <g>{range(10).map((i) => { const y = -164 + ((i * 58 - k * 160 * sp) % 580 + 580) % 580 - 60; return (
+    <g key={i}><rect x={-70} y={y} width={140} height={48} rx={10} fill={i % 3 ? C.dim : C.b2} /><rect x={-60} y={y + 12} width={70 - (i % 3) * 14} height={7} rx={3.5} fill={C.line} /><rect x={-60} y={y + 27} width={46} height={6} rx={3} fill={C.grey} /></g>); })}</g>
+);
+const ScrTime: React.FC<{t: string; y?: number; s?: number}> = ({t, y = -100, s = 44}) => <text x={0} y={y} fontFamily={SANS} fontSize={s} fontWeight={800} fill="#fff" textAnchor="middle" style={{fontVariantNumeric: 'tabular-nums'}}>{t}</text>;
+/** the bed, side view: headboard, mattress, pillow, duvet */
+const Bed: React.FC<{o?: number}> = ({o = 1}) => (
+  <g opacity={o}>
+    <rect x={CX - 380} y={SY - 140} width={40} height={390} rx={14} fill={C.deep} stroke={C.line} strokeWidth={3} />
+    <rect x={CX - 340} y={SY + 60} width={720} height={110} rx={22} fill={C.navy} stroke={C.line} strokeWidth={3} />
+    <rect x={CX - 330} y={SY + 170} width={24} height={80} rx={6} fill={C.deep} /><rect x={CX + 330} y={SY + 170} width={24} height={80} rx={6} fill={C.deep} />
+    <path d={`M${CX - 330},${SY + 10} q30,-60 110,-50 q80,6 90,40 q4,20 -20,24 h-170 Z`} fill={C.card} />
+    <path d={`M${CX - 120},${SY + 60} q60,-90 200,-60 q120,26 260,-10 q30,0 40,70 Z`} fill={C.deep} stroke={C.line} strokeWidth={3} />
+  </g>
+);
+/** the glass jar of liquid minutes; lvl 0..1, blue = patched flood */
+const JX = CX - 150, JY = SY - 20;
+const Jar: React.FC<{lvl: number; k: number; blue?: number; x?: number; y?: number; s?: number}> = ({lvl, k, blue = 0, x = JX, y = JY, s = 1}) => {
+  const h = 420, w = 300, top = -h / 2 + 40, lv = top + (h - 60) * (1 - lvl);
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {blue > 0 && <circle r={380} fill="url(#eiHalo)" opacity={blue} />}
+      <clipPath id="jarIn"><rect x={-w / 2 + 10} y={-h / 2 + 30} width={w - 20} height={h - 40} rx={40} /></clipPath>
+      <g clipPath="url(#jarIn)">
+        <path d={`M${-w},${lv + Math.sin(k * 3) * 6} Q${-w / 4},${lv - 14 + Math.sin(k * 3 + 1) * 8} 0,${lv} T${w},${lv + Math.sin(k * 3 + 2) * 6} V${h} H${-w} Z`} fill={blue > 0.5 ? C.b3 : C.glow} opacity={0.55 + 0.35 * blue} />
+        {range(9).map((i) => { const by = lv + 20 + ((i * 47 + k * 60) % Math.max(40, h / 2 - lv)); return by < h / 2 ? <circle key={i} cx={-100 + hash(i) * 200} cy={by} r={4 + hash(i * 3) * 6} fill="#fff" opacity={0.35} /> : null; })}
+      </g>
+      <rect x={-w / 2} y={-h / 2 + 20} width={w} height={h - 20} rx={46} fill="none" stroke="#fff" strokeWidth={5} />
+      <rect x={-w / 2 + 30} y={-h / 2} width={w - 60} height={34} rx={10} fill={C.deep} stroke={C.line} strokeWidth={3} />
+      <path d={`M${-w / 2 + 26},${-h / 2 + 80} v${h - 160}`} stroke="#fff" strokeWidth={8} strokeLinecap="round" opacity={0.25} />
+    </g>);
+};
+/** the charging cable from the jar's tap to the phone, drops riding along it */
+const Siphon: React.FC<{k: number; on?: number; px?: number; py?: number}> = ({k, on = 1, px = CX + 250, py = SY + 120}) => {
+  const x0 = JX + 150, y0 = JY + 150, path = `M${x0},${y0} C${x0 + 60},${y0 + 140} ${px - 80},${py + 140} ${px},${py}`;
+  const pts = range(5).map((i) => { const u = ((k * 0.9 + i / 5) % 1); const b = (q: number, a0: number, a1: number, a2: number, a3: number) => (1 - q) ** 3 * a0 + 3 * (1 - q) ** 2 * q * a1 + 3 * (1 - q) * q * q * a2 + q ** 3 * a3; return [b(u, x0, x0 + 60, px - 80, px), b(u, y0, y0 + 140, py + 140, py)]; });
+  return (
+    <g opacity={on}>
+      <path d={path} fill="none" stroke={C.line} strokeWidth={8} strokeLinecap="round" />
+      {pts.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r={16} fill="url(#eiHalo)" /><path d={`M${x},${y - 14} q10,14 0,20 q-10,-6 0,-20 Z`} fill={C.glow} /></g>)}
+    </g>);
+};
+/** a drop shape */
+const Drop: React.FC<{x: number; y: number; s?: number; c?: string; o?: number}> = ({x, y, s = 1, c = C.glow, o = 1}) => (
+  <path transform={`translate(${x} ${y}) scale(${s})`} d="M0,-26 C10,-10 18,2 18,10 A18,18 0 0 1 -18,10 C-18,2 -10,-10 0,-26 Z" fill={c} opacity={o} />
+);
+/** kitchen counter with a toaster and kettle */
+const Counter: React.FC<{k: number; pop?: number}> = ({k, pop = 0}) => (
+  <g>
+    <rect x={CX - 400} y={SY + 120} width={800} height={34} rx={8} fill={C.deep} stroke={C.line} strokeWidth={3} />
+    <rect x={CX - 380} y={SY + 154} width={760} height={96} fill={C.navy} stroke={C.dim} strokeWidth={2} />
+    {[0, 1, 2, 3].map((i) => <rect key={i} x={CX - 370 + i * 190} y={SY + 170} width={170} height={70} rx={8} fill="none" stroke={C.dim} strokeWidth={2} />)}
+    <g transform={`translate(${CX - 230} ${SY + 120})`}>
+      {[-34, 34].map((dx, i) => <rect key={i} x={dx - 22} y={-170 - pop * 70 * (1 - Math.abs(Math.sin(i + 1))) - pop * 50} width={44} height={70} rx={12} fill={C.card} />)}
+      <rect x={-110} y={-150} width={220} height={150} rx={40} fill={C.navy} stroke="#fff" strokeWidth={5} />
+      {[-34, 34].map((dx, i) => <rect key={i} x={dx - 26} y={-156} width={52} height={14} rx={7} fill={C.bg} />)}
+      <rect x={96} y={-90} width={26} height={12} rx={6} fill={C.line} />
+    </g>
+    <g transform={`translate(${CX + 260} ${SY + 120})`}>
+      <path d="M-80,0 L-66,-150 h132 L80,0 Z" fill={C.navy} stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
+      <path d="M66,-120 q60,10 40,90" fill="none" stroke="#fff" strokeWidth={8} />
+      <path d="M-66,-110 l-50,-30" stroke="#fff" strokeWidth={8} strokeLinecap="round" />
+      {range(3).map((i) => <path key={i} d={`M${-20 + i * 20},${-170 - ((k * 40 + i * 25) % 70)} q10,-12 0,-24`} fill="none" stroke={C.line} strokeWidth={3} opacity={0.5 * (1 - ((k * 40 + i * 25) % 70) / 70)} />)}
+    </g>
+  </g>
+);
+
+/* ===================================================================== demos (stage centred at CX, SY) */
+const D: Record<string, React.FC<DP>> = {
+  /* right now, in bed: the room is dark, the phone on the pillow lights the ceiling */
+  bed: ({k}) => { const e = p(k, 0, 0.6); return (
+    <g transform={`translate(${CX} ${SY}) scale(${1 + k * 0.03}) translate(${-CX} ${-SY}) ${BEDT}`}>
+      <polygon points={`${CX - 190},${SY - 40} ${CX - 150},${SY - 40} ${CX + 120},${SY - 700} ${CX - 460},${SY - 700}`} fill={C.glow} opacity={0.08 * e} />
+      <Bed />
+      <Ph x={CX - 170} y={SY - 30} s={0.32} rot={-78} lit={e}><Feed k={k} /></Ph>
+      <text x={CX + 200} y={SY - 300} fontFamily={SANS} fontSize={64} fontWeight={800} fill="#fff" opacity={e} textAnchor="middle" style={{fontVariantNumeric: 'tabular-nums'}}>23:47</text>
+      {range(3).map((i) => <text key={i} x={CX + 200 + i * 46} y={SY - 380 - i * 40 - (k * 20 % 40)} fontFamily={SANS} fontSize={34 - i * 6} fontWeight={800} fill={C.grey} opacity={0.6 - i * 0.15}>z</text>)}
+    </g>); },
+  /* "just checking it": the feed scrolls and scrolls */
+  glow: ({k}) => <Ph s={1.45 + k * 0.03} y={SY - 30}><Feed k={k} sp={1.4} /><rect x={-82} y={-164} width={164} height={40} fill={C.navy} /><ScrTime t="23:52" y={-136} s={22} /></Ph>,
+  /* one message: a single notification drops in */
+  message: ({k}) => { const dn = p(k, 0.05, 0.4, back); return (
+    <Ph s={1.5} y={SY - 30}><ScrTime t="23:58" y={-60} s={52} />
+      <g transform={`translate(0 ${lerp(-240, -10, dn)})`}><rect x={-74} y={-30} width={148} height={64} rx={14} fill={C.card} /><circle cx={-48} cy={2} r={14} fill={C.b3} /><rect x={-26} y={-10} width={80} height={8} rx={4} fill={C.bg} /><rect x={-26} y={6} width={56} height={7} rx={3.5} fill={C.grey} /></g>
+    </Ph>); },
+  /* then one video: it plays, and the next one is already queued */
+  video: ({k}) => (
+    <Ph s={1.5} y={SY - 30}>
+      <rect x={-82} y={-110} width={164} height={150} fill={C.dim} />
+      <path d="M-20,-60 L28,-35 L-20,-10 Z" fill="#fff" />
+      <rect x={-70} y={52} width={140} height={6} rx={3} fill={C.grey} /><rect x={-70} y={52} width={140 * ((k * 0.9) % 1)} height={6} rx={3} fill={C.b3} />
+      <text x={0} y={110} fontFamily={SANS} fontSize={17} fontWeight={800} fill={C.line} textAnchor="middle" letterSpacing={2}>{`NEXT IN ${3 - Math.floor((k * 2.5) % 3)}…`}</text>
+    </Ph>),
+  /* then it's forty minutes later: the clock hand sweeps a long trail */
+  clock40: ({k, d}) => { const u = p(k, 0, d * 0.85, inOut); return (
+    <g>
+      <Clock x={CX} y={SY - 40} r={270} m={u * (40 / 60)} h={(11 + 52 / 60 + u * 40 / 60) / 12} trail={1} />
+      <text x={CX} y={SY + 330} fontFamily={SANS} fontSize={58} fontWeight={800} fill={C.glow} textAnchor="middle" style={{fontVariantNumeric: 'tabular-nums'}}>{`+${Math.round(u * 40)} MIN`}</text>
+    </g>); },
+  /* the morning: the 07:00 alarm rings on the phone, and the feed is the first thing it shows */
+  alarm: ({k, d}) => { const sw = p(k, d * 0.5, d * 0.65); return (
+    <g>
+      {range(3).map((i) => { const r = 200 + ((k * 160 + i * 90) % 270); return <circle key={i} cx={CX} cy={SY - 30} r={r} fill="none" stroke={C.glow} strokeWidth={3} opacity={(1 - sw) * 0.5 * (1 - (r - 200) / 270)} />; })}
+      <Ph s={1.4} y={SY - 30} rot={(1 - sw) * Math.sin(k * 40) * 2}>
+        <g opacity={1 - sw}><ScrTime t="07:00" y={-30} s={60} /><rect x={-60} y={40} width={120} height={44} rx={22} fill={C.b3} /></g>
+        <g opacity={sw}><Feed k={k} sp={1.3} /></g>
+      </Ph>
+    </g>); },
+  /* before your feet touch the floor: the slippers wait on the floor, untouched, while the screen glows above */
+  floor: ({k}) => (
+    <g transform={BEDT}>
+      <Bed o={0.9} />
+      <Ph x={CX - 120} y={SY - 70} s={0.34} rot={-8} lit={1}><Feed k={k} /></Ph>
+      {[-1, 1].map((sd) => <g key={sd} transform={`translate(${CX + 130 + sd * 70} ${SY + 232})`}><ellipse rx={58} ry={20} fill={C.deep} stroke={C.line} strokeWidth={3} /><path d="M-40,-4 q40,-34 80,0" fill="none" stroke={C.line} strokeWidth={4} /></g>)}
+    </g>),
+  /* built to be picked up: the phone dangles like a lure, its badge pulsing */
+  hook: ({k}) => { const sw = Math.sin(k * 2.2) * 8; return (
+    <g transform={`rotate(${sw} ${CX} ${SY - 520})`}>
+      <line x1={CX} y1={SY - 520} x2={CX} y2={SY - 260} stroke={C.line} strokeWidth={3} />
+      <path d={`M${CX},${SY - 262} q-24,0 -24,24 q0,18 18,18`} fill="none" stroke={C.line} strokeWidth={6} strokeLinecap="round" />
+      <Ph s={1.1} y={SY - 40}><ScrTime t="12" y={-50} s={30} /><Feed k={k * 0.3} /></Ph>
+      <circle cx={CX + 100} cy={SY - 230} r={34 + 6 * Math.sin(k * 6)} fill={C.b3} stroke="#fff" strokeWidth={4} />
+      <text x={CX + 100} y={SY - 219} fontFamily={SANS} fontSize={30} fontWeight={800} fill="#fff" textAnchor="middle">9</text>
+    </g>); },
+  /* and it sleeps next to your head: charging on the pillow, inches away */
+  pillow: ({k}) => (
+    <g transform={BEDT}>
+      <Bed />
+      <path d={`M${CX - 160},${SY - 26} q-80,80 -160,150`} fill="none" stroke={C.line} strokeWidth={5} />
+      <Ph x={CX - 170} y={SY - 34} s={0.3} rot={-82} lit={0.6 + 0.4 * Math.sin(k * 2.5)}><Feed k={k * 0.2} /></Ph>
+      <path d={`M${CX - 250},${SY - 120} h170`} stroke={C.glow} strokeWidth={3} strokeDasharray="8 8" />
+      <path d={`M${CX - 250},${SY - 132} v24 M${CX - 80},${SY - 132} v24`} stroke={C.glow} strokeWidth={3} />
+    </g>),
+  /* BROKEN: the cable siphons the jar's minutes into the phone, one drop at a time */
+  drip: ({k, d}) => (
+    <g>
+      <Jar lvl={0.9 - p(k, 0, d, lin) * 0.35} k={k} />
+      <Siphon k={k} />
+      <Ph x={CX + 250} y={SY - 40} s={0.75} lit={0.7 + 0.3 * Math.sin(k * 8)}><Feed k={k} sp={1.5} /></Ph>
+    </g>),
+  /* close up: each check is one drop leaving the jar */
+  leak: ({k}) => (
+    <g>
+      <Jar x={CX} y={SY - 160} s={0.9} lvl={0.55 - k * 0.03} k={k} />
+      {range(4).map((i) => { const u = ((k * 0.8 + i / 4) % 1); return <Drop key={i} x={CX} y={SY + 40 + u * 200} s={1.3} o={1 - u} />; })}
+      {range(2).map((i) => { const u = ((k * 0.8 + i / 2) % 1); return <ellipse key={i} cx={CX} cy={SY + 250} rx={20 + u * 160} ry={4 + u * 14} fill="none" stroke={C.glow} strokeWidth={3} opacity={1 - u} />; })}
+    </g>),
+  /* by lunch: noon, and the jar is nearly dry */
+  lunch: ({k, d}) => (
+    <g>
+      <Clock x={CX + 210} y={SY - 230} r={150} m={0} h={0} />
+      <Jar x={CX - 150} y={SY + 20} lvl={0.2 - p(k, 0, d, lin) * 0.12} k={k} />
+      {range(5).map((i) => <Notif key={i} w={300} title={['Can you just…', 'Quick favour', 'Urgent?!', 'Did you see…', 'Reply all'][i]} ic={i} />).map((n, i) => <g key={i} transform={`translate(${CX + 210} ${SY - 20 + i * 80 - p(k, i * 0.25, i * 0.25 + 0.4) * 30}) scale(0.8)`} opacity={p(k, i * 0.25, i * 0.25 + 0.4)}>{n}</g>)}
+    </g>),
+  /* PATCH: tonight the phone sleeps in the kitchen, charging on the counter */
+  kitchen: ({k}) => (
+    <g>
+      <rect x={CX - 120} y={SY - 420} width={240} height={200} rx={12} fill={C.navy} stroke={C.line} strokeWidth={3} />
+      <path d={`M${CX},${SY - 420} v200 M${CX - 120},${SY - 320} h240`} stroke={C.line} strokeWidth={3} />
+      <circle cx={CX + 50} cy={SY - 370} r={26} fill={C.line} /><circle cx={CX + 62} cy={SY - 380} r={26} fill={C.navy} />
+      <Counter k={k} />
+      <Ph x={CX + 20} y={SY + 50} s={0.36} rot={90} lit={0} down />
+      <path d={`M${CX + 80},${SY + 54} q60,0 70,66`} fill="none" stroke={C.line} strokeWidth={5} />
+    </g>),
+  /* buy a cheap alarm clock: twin bells ringing */
+  alarmclock: ({k}) => { const r = Math.sin(k * 38) * 5 * (Math.floor(k * 1.5) % 2 ? 1 : 0.2); return (
+    <g transform={`rotate(${r} ${CX} ${SY + 200})`}>
+      {[-1, 1].map((sd) => <path key={sd} d={`M${CX + sd * 140},${SY - 300} a80,80 0 0 ${sd > 0 ? 1 : 0} ${sd * 110},90 Z`} fill={C.line} />)}
+      <line x1={CX - 30} y1={SY - 330} x2={CX + 30} y2={SY - 330} stroke="#fff" strokeWidth={8} strokeLinecap="round" />
+      <Clock x={CX} y={SY - 40} r={250} m={0} h={7 / 12} />
+      {[-1, 1].map((sd) => <line key={sd} x1={CX + sd * 150} y1={SY + 160} x2={CX + sd * 200} y2={SY + 240} stroke="#fff" strokeWidth={12} strokeLinecap="round" />)}
+    </g>); },
+  /* first thirty minutes: the phone is across the room, out of reach */
+  reach: ({k, d}) => { const u = p(k, 0.1, d * 0.6, inOut); return (
+    <g>
+      <g transform={`translate(${-200 * u} 0) ${BEDT}`}><Bed o={0.8} /></g>
+      <rect x={CX + 230} y={SY - 360} width={160} height={600} rx={8} fill="none" stroke={C.line} strokeWidth={4} />
+      <Ph x={CX + 310 + 60 * u} y={SY + 40} s={0.4} down rot={90} lit={0} />
+      <line x1={CX - 40} y1={SY - 160} x2={CX - 40 + 300 * u} y2={SY - 160} stroke={C.glow} strokeWidth={4} strokeDasharray="10 10" />
+      <text x={CX + 110 * u} y={SY - 190} fontFamily={SANS} fontSize={34} fontWeight={800} fill={C.glow} textAnchor="middle" opacity={u} letterSpacing={4} style={{fontVariantNumeric: 'tabular-nums'}}>30 MIN</text>
+    </g>); },
+  /* PATCHED: same jar, the cable is pulled out, the drops stop, it fills and floods blue */
+  jar: ({k, d}) => { const pull = p(k, 0.1, d * 0.35, inOut); const fill = p(k, d * 0.35, d * 0.95, inOut); const blue = p(k, d * 0.42, d * 0.6); return (
+    <g>
+      <Jar lvl={0.55 + fill * 0.38} k={k} blue={blue} />
+      <g transform={`translate(${pull * 140} ${pull * 260})`} opacity={1 - pull}><Siphon k={k * (1 - pull)} /></g>
+      <Ph x={CX + 250 + pull * 120} y={SY - 40} s={0.75} lit={1 - pull} down={pull > 0.6} />
+      {blue > 0 && blue < 1 && <rect x={JX - 160} y={JY + 220 - blue * 460} width={320} height={60} fill="url(#sbScanV)" opacity={Math.sin(blue * Math.PI)} />}
+    </g>); },
+  /* thirty days: thirty mornings each keep their drop */
+  thirty: ({k, d}) => { const n = p(k, 0.05, d * 0.9, lin) * 30; return (
+    <g>{range(30).map((i) => { const c = i % 6, r = Math.floor(i / 6); const x = CX - 300 + c * 120, y = SY - 300 + r * 120; const on = clamp(n - i); return (
+      <g key={i}><rect x={x - 48} y={y - 48} width={96} height={96} rx={16} fill={on > 0 ? C.b2 : C.navy} fillOpacity={on > 0 ? 0.35 + 0.4 * on : 1} stroke={on > 0 ? C.glow : C.dim} strokeWidth={2.5} />
+        {on > 0 && <Drop x={x} y={y + 6} s={0.9 * on} c={C.b3} />}
+        <text x={x - 36} y={y - 26} fontFamily={SANS} fontSize={16} fontWeight={800} fill={on > 0 ? '#fff' : C.grey}>{i + 1}</text></g>); })}</g>); },
+  /* fifteen hours a month: the jars line up and fill */
+  hours: ({k, d}) => { const n = p(k, 0.05, d * 0.85, inOut) * 15; return (
+    <g>
+      <text x={CX} y={SY - 230} fontFamily={SANS} fontSize={150} fontWeight={800} fill="#fff" textAnchor="middle" style={{fontVariantNumeric: 'tabular-nums'}}>{Math.round(n)}</text>
+      <text x={CX} y={SY - 170} fontFamily={SANS} fontSize={34} fontWeight={800} fill={C.glow} textAnchor="middle" letterSpacing={10}>HOURS A MONTH</text>
+      {range(15).map((i) => { const c = i % 5, r = Math.floor(i / 5); const f = clamp(n - i); return <Jar key={i} x={CX - 280 + c * 140} y={SY - 30 + r * 130} s={0.26} lvl={f * 0.9} k={k + i} blue={f > 0.99 ? 0.4 : 0} />; })}
+    </g>); },
+  /* it has the toaster for company: face down on the counter, the toast pops */
+  toaster: ({k, d}) => <g><Counter k={k} pop={p(k, d * 0.45, d * 0.55, back) * (1 - p(k, d * 0.8, d, inOut) * 0.3)} /><Ph x={CX + 20} y={SY + 50} s={0.36} rot={90} lit={0} down /></g>,
+  /* Patch installed: the install bar completes, the tick lands; then the comment box opens for the next bug */
+  installed: ({k}) => { const f = p(k, 0.05, 1.0, inOut); const ok = p(k, 1.0, 1.35, back); const box = p(k, 1.9, 2.4); const typed = 'MY BUG IS…'.slice(0, Math.floor(clamp((k - 2.4) / 1.2) * 10)); return (
+    <g>
+      <g opacity={1 - box * 0.85} transform={`translate(0 ${-box * 140})`}>
+        <text x={CX - 300} y={SY - 160} fontFamily={SANS} fontSize={26} fontWeight={800} fill={C.glow} letterSpacing={6} style={{fontVariantNumeric: 'tabular-nums'}}>PATCH #002</text>
+        <text x={CX + 300} y={SY - 160} fontFamily={SANS} fontSize={26} fontWeight={800} fill="#fff" textAnchor="end" style={{fontVariantNumeric: 'tabular-nums'}}>{`${Math.round(f * 100)}%`}</text>
+        <rect x={CX - 300} y={SY - 130} width={600} height={40} rx={20} fill={C.navy} stroke={C.dim} strokeWidth={2} />
+        <rect x={CX - 300} y={SY - 130} width={Math.max(40, 600 * f)} height={40} rx={20} fill={C.b3} />
+        {ok > 0 && <g transform={`translate(${CX} ${SY + 40}) scale(${ok})`}><circle r={90} fill={C.b3} /><circle r={150} fill="url(#eiHalo)" /><path d="M-40,0 l28,28 l54,-58" fill="none" stroke="#fff" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" /></g>}
+      </g>
+      {box > 0 && <g opacity={box} transform={`translate(0 ${(1 - box) * 60})`}>
+        <path d={`M${CX - 300},${SY - 20} h600 a24,24 0 0 1 24,24 v130 a24,24 0 0 1 -24,24 h-460 l-50,46 v-46 h-90 a24,24 0 0 1 -24,-24 v-130 a24,24 0 0 1 24,-24 Z`} fill={C.deep} stroke={C.line} strokeWidth={3} />
+        <text x={CX - 260} y={SY + 90} fontFamily={SANS} fontSize={48} fontWeight={800} fill="#fff" letterSpacing={2}>{typed}<tspan fill={C.glow} opacity={Math.floor(k * 2.5) % 2 ? 1 : 0}>|</tspan></text>
+      </g>}
+    </g>); },
+};
+
+/* where each demo base sits below its centre (rests on the floor line) */
+const FLOOR: Record<string, number> = {bed: 250, floor: 252, pillow: 250, kitchen: 250, toaster: 250, reach: 250};

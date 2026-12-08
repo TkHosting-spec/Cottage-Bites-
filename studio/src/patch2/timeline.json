@@ -1,0 +1,238 @@
+{
+"duration": 68.269,
+"brand": 65.169,
+"lines": [
+{
+"s": 0,
+"e": 8.01,
+"head": "RIGHT NOW, YOU'RE ON YOUR PHONE.|\"JUST CHECKING IT.\"",
+"pill": "0 \u00b7 0",
+"demos": [
+"bed",
+"glow"
+]
+},
+{
+"s": 8.01,
+"e": 13.746,
+"head": "ONE MESSAGE. ONE VIDEO.|FORTY MINUTES LATER.",
+"pill": "0 \u00b7 0",
+"demos": [
+"message",
+"video",
+"clock40"
+]
+},
+{
+"s": 13.746,
+"e": 17.368,
+"head": "YOU CHECK IT BEFORE|YOUR FEET TOUCH THE FLOOR.",
+"pill": "0 \u00b7 0",
+"demos": [
+"alarm",
+"floor"
+]
+},
+{
+"s": 17.368,
+"e": 26.119,
+"head": "IT ISN'T WEAK WILLPOWER.|IT SLEEPS NEXT TO YOUR HEAD.",
+"pill": "0 \u00b7 0",
+"demos": [
+"hook",
+"pillow"
+]
+},
+{
+"s": 26.119,
+"e": 32.014,
+"head": "IT LEAKS YOUR BEST MINUTES,|ONE DROP AT A TIME.",
+"pill": "0 \u00b7 0",
+"demos": [
+"drip",
+"leak"
+]
+},
+{
+"s": 32.014,
+"e": 36.224,
+"head": "BY LUNCH, YOUR FOCUS|IS SPENT ON OTHER PEOPLE.",
+"pill": "0 \u00b7 0",
+"demos": [
+"lunch"
+]
+},
+{
+"s": 36.224,
+"e": 41.322,
+"head": "TONIGHT, YOUR PHONE|SLEEPS IN THE KITCHEN.",
+"pill": "0 \u00b7 0",
+"demos": [
+"kitchen",
+"alarmclock"
+]
+},
+{
+"s": 41.322,
+"e": 46.381,
+"head": "OUT OF REACH.|NOT OUT OF WILLPOWER.",
+"pill": "0 \u00b7 0",
+"demos": [
+"reach",
+"jar"
+]
+},
+{
+"s": 46.381,
+"e": 51.814,
+"head": "30 DAYS.|15 HOURS A MONTH BACK.",
+"pill": "0 \u00b7 0",
+"demos": [
+"thirty",
+"hours"
+]
+},
+{
+"s": 51.814,
+"e": 57.131,
+"head": "IT HAS THE TOASTER|FOR COMPANY.",
+"pill": "0 \u00b7 0",
+"demos": [
+"toaster"
+]
+},
+{
+"s": 57.131,
+"e": 65.169,
+"head": "PATCH|INSTALLED.",
+"pill": "0 \u00b7 0",
+"demos": [
+"installed"
+]
+}
+],
+"demos": [
+{
+"s": 0.0,
+"d": 4.005,
+"id": "bed",
+"fx": "pop"
+},
+{
+"s": 4.005,
+"d": 4.005,
+"id": "glow",
+"fx": "glitch"
+},
+{
+"s": 8.01,
+"d": 1.912,
+"id": "message",
+"fx": "pop"
+},
+{
+"s": 9.922,
+"d": 1.912,
+"id": "video",
+"fx": "wipe"
+},
+{
+"s": 11.834,
+"d": 1.912,
+"id": "clock40",
+"fx": "pop"
+},
+{
+"s": 13.746,
+"d": 1.811,
+"id": "alarm",
+"fx": "flip"
+},
+{
+"s": 15.557,
+"d": 1.811,
+"id": "floor",
+"fx": "pop"
+},
+{
+"s": 17.368,
+"d": 4.376,
+"id": "hook",
+"fx": "blur"
+},
+{
+"s": 21.743,
+"d": 4.376,
+"id": "pillow",
+"fx": "pop"
+},
+{
+"s": 26.119,
+"d": 2.948,
+"id": "drip",
+"fx": "glitch"
+},
+{
+"s": 29.067,
+"d": 2.948,
+"id": "leak",
+"fx": "pop"
+},
+{
+"s": 32.014,
+"d": 4.21,
+"id": "lunch",
+"fx": "wipe"
+},
+{
+"s": 36.224,
+"d": 2.549,
+"id": "kitchen",
+"fx": "pop"
+},
+{
+"s": 38.773,
+"d": 2.549,
+"id": "alarmclock",
+"fx": "flip"
+},
+{
+"s": 41.322,
+"d": 2.529,
+"id": "reach",
+"fx": "pop"
+},
+{
+"s": 43.852,
+"d": 2.529,
+"id": "jar",
+"fx": "blur"
+},
+{
+"s": 46.381,
+"d": 2.716,
+"id": "thirty",
+"fx": "pop"
+},
+{
+"s": 49.097,
+"d": 2.716,
+"id": "hours",
+"fx": "glitch"
+},
+{
+"s": 51.814,
+"d": 5.317,
+"id": "toaster",
+"fx": "pop"
+},
+{
+"s": 57.131,
+"d": 8.038,
+"id": "installed",
+"fx": "wipe"
+}
+],
+"intr": [],
+"split": 58.328
+}
