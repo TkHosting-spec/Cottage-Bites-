@@ -9,7 +9,7 @@ import {AbsoluteFill, staticFile} from 'remotion';
  *  self-image), hard floor shadow, bouncy fattened lettering, thick arrow, a few sparkle stars at the edges. No figures.
  *  Render with --scale=2 and downsample for a supersampled 1280×720. */
 const MARKER = '"PermanentMarker", sans-serif';
-const cx = 600, cy = 500, R = 138, B = 112; // orb centre/radius, half-size of the frame (smaller than the orb)
+const cx = 600, cy = 500, R = 138, B = 124; // orb centre/radius, half-size of the frame (smaller than the orb)
 
 const spark = (x: number, y: number, s: number) =>
   `M${x},${y - s} C${x + s * 0.12},${y - s * 0.12} ${x + s * 0.12},${y - s * 0.12} ${x + s},${y} C${x + s * 0.12},${y + s * 0.12} ${x + s * 0.12},${y + s * 0.12} ${x},${y + s} C${x - s * 0.12},${y + s * 0.12} ${x - s * 0.12},${y + s * 0.12} ${x - s},${y} C${x - s * 0.12},${y - s * 0.12} ${x - s * 0.12},${y - s * 0.12} ${x},${y - s}Z`;
@@ -90,7 +90,7 @@ export const AmbitionThumb: React.FC = () => (
 
       {/* the self-image frame on the floor: its shadow, then the frame */}
       <rect x={cx - B + 14} y={cy - B + 18} width={B * 2} height={B * 2} rx={16} fill="none" stroke="#050A1A" strokeWidth={12} opacity={0.35} filter="url(#blur6)" />
-      <rect x={cx - B} y={cy - B} width={B * 2} height={B * 2} rx={16} fill="#0B0E14" fillOpacity={0.35} stroke="#FFFFFF" strokeWidth={9} />
+      <rect x={cx - B} y={cy - B} width={B * 2} height={B * 2} rx={16} fill="#0B0E14" fillOpacity={0.35} stroke="#FFFFFF" strokeWidth={13} />
 
       {/* the orb, too big for its frame, hard floor shadow down-right */}
       <ellipse cx={cx + 34} cy={cy + 40} rx={R * 1.02} ry={R * 0.98} fill="#050A1A" opacity={0.5} filter="url(#blur18)" />
