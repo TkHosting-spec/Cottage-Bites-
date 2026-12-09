@@ -201,10 +201,21 @@ export const BannerSky = LiveSky;
 /* ---------------------------------------------------------------- smooth-motion tools (the reference reel's feel) */
 /** Real motion blur: the scene is rendered at several instants inside one frame's shutter and averaged, so anything that
  *  moves fast smears along its own path (like the client's reference), and anything still stays sharp. */
-export const MotionBlur: React.FC<{t: number; samples?: number; shutter?: number; children: (t: number) => React.ReactNode}> = ({t, samples = 8, shutter = 1 / 60, children}) => {
+/** sub-frame motion blur. `samples` renders of the scene inside the shutter, averaged with plus-lighter.
+ *  `dir` = extra gaussian along the motion axis [sx, sy] px (SVG filter, sRGB): it fills the gaps between samples on
+ *  very fast moves, so sample counts stay low (many 1/N layers drift the hue of dark colours through 8-bit rounding). */
+export const MotionBlur: React.FC<{t: number; samples?: number; shutter?: number; dir?: [number, number]; children: (t: number) => React.ReactNode}> = ({t, samples = 8, shutter = 1 / 60, dir, children}) => {
   if (samples <= 1) return <AbsoluteFill>{children(t)}</AbsoluteFill>;
+  const useDir = !!dir && Math.max(dir[0], dir[1]) > 0.3;
   return (
-    <AbsoluteFill style={{isolation: 'isolate'}}>
+    <AbsoluteFill style={{isolation: 'isolate', filter: useDir ? 'url(#mbdir)' : undefined}}>
+      {useDir && (
+        <svg width={0} height={0} style={{position: 'absolute'}}>
+          <filter id="mbdir" x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
+            <feGaussianBlur stdDeviation={`${dir![0].toFixed(2)} ${dir![1].toFixed(2)}`} />
+          </filter>
+        </svg>
+      )}
       {range(samples).map((i) => (
         <AbsoluteFill key={i} style={{mixBlendMode: 'plus-lighter', opacity: 1 / samples}}>{children(t - shutter * (i / (samples - 1) - 0.5))}</AbsoluteFill>
       ))}

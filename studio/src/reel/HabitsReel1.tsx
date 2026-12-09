@@ -442,12 +442,20 @@ export const HabitsReel1: React.FC<{audio?: string}> = ({audio}) => {
     });
     return Math.max(...pts);
   })();
-  const samples = sp < 1.5 ? 1 : Math.min(12, 2 + Math.ceil(sp / 6));
+  const samples = sp < 1.5 ? 1 : Math.min(10, 2 + Math.ceil(sp / 6));
+  // on very fast moves the gap between sub-frames is filled with a blur along the motion, so cards smear instead of stacking
+  const dir = ((): [number, number] => {
+    if (samples < 2) return [0, 0];
+    const a = m.cam(t), b = m.cam(t - 1 / fps);
+    const vx = Math.abs(a.x - b.x) * a.z, vy = Math.abs(a.y - b.y) * a.z, v = Math.hypot(vx, vy) || 1;
+    const gap = Math.max(0, sp / (samples - 1) - 2) * 0.55;
+    return [(gap * vx) / v, (gap * vy) / v];
+  })();
 
   return (
     <AbsoluteFill style={{background: C.bg, overflow: 'hidden'}}>
       <LiveSky t={t} cam={m.skyCam} glow={{x: 540, y: 870, r: 560, a: 0.75 * p(t, S.end, S.end + 1)}} />
-      <MotionBlur t={t} samples={samples}>{(tt) => <Scene t={tt} m={m} />}</MotionBlur>
+      <MotionBlur t={t} samples={samples} dir={dir}>{(tt) => <Scene t={tt} m={m} />}</MotionBlur>
       <LightLayer t={t} m={m} />
       <CrownOutro t={t} at={S.end} />
       {audio && <Audio src={staticFile(audio)} />}
