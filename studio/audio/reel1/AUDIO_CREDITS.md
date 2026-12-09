@@ -11,6 +11,6 @@
   - a pop per tag card, and fast ticks while numbers roll;
   - swipes on the strike-through and highlighters, plus card clicks and check blips;
   - a low hit on the 1 % panel, and a whoosh as the dots converge;
-  - loader ticks, then a bell and shimmer on the crown.
+  - a bell and shimmer on the crown (old posts' end card, 9 Dec 2026 revision).
 - **Voice:** none. Music and sound design only, like the reference.
 - **Master:** −14 LUFS integrated, −1.2 dBTP.

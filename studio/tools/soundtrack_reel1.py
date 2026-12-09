@@ -2,7 +2,7 @@
 one steady, upbeat 110 BPM groove in B minor (soft four-on-the-floor kick, snaps on 2 and 4, airy hats, sub bass, plucked
 chords, a felt-piano hook) with every animation scored: a pop as the dot bounces, a burst, typing ticks, a pop per tag card,
 fast ticks while numbers roll, a swipe on the strike and highlighter, card thuds, check blips, a low hit on the 1 % panel,
-a whoosh as the dots converge, loader ticks and a chime on the crown. 100 % original, generated in code (tools/audiolib.py).
+a whoosh as the dots converge, and a chime on the crown. 100 % original, generated in code (tools/audiolib.py).
 Master -14 LUFS.
 usage: python3 tools/soundtrack_reel1.py <out.wav>
 """
@@ -103,9 +103,9 @@ while t0 < END - 1.0:
     t0 += 8 * BEAT
 # the end card: the groove stops, a resolved pad + chime
 MUS.add(A.supersaw_pad(['D3', 'A3', 'D4', 'F#4', 'A4'], DUR - END + 0.3, 0.4, 2.0, (800, 2600), 99), END, 0.05, send=0.6)
-MUS.add(A.bass_note('D2', 2.6, 160, 0.8), END + 1.0, 0.12)
+MUS.add(A.bass_note('D2', 2.6, 160, 0.8), END + 0.3, 0.12)
 for i, nm in enumerate(['A4', 'D5', 'F#5', 'A5']):
-    MUS.add(A.felt_piano(nm, 0.5, 3.5), END + 1.0 + i * 0.12, 0.09, pan=-0.3 + 0.2 * i, send=0.7)
+    MUS.add(A.felt_piano(nm, 0.5, 3.5), END + 0.3 + i * 0.12, 0.09, pan=-0.3 + 0.2 * i, send=0.7)
 
 # ---------------------------------------------------------------- UI sound design
 SFX.add(pop(700), 0.55, 0.1)                                   # the dot lands
@@ -152,11 +152,8 @@ SFX.add(A.whoosh(0.5, 300, 2600, 0, 0) * 0.3, S['mot'] - 0.15, 0.05)
 SFX.add(A.air(0.9, 0.4, 0.4) * 0.4, S['mot'] + 0.7, 0.04)                   # motivation fades
 SFX.add(A.whoosh(0.6, 2000, 400, 0, 0) * 0.3, S['mot'] + 0.9, 0.05)          # the dots converge
 SFX.add(A.whoosh(0.35, 700, 4500, -0.3, 0.3) * 0.28, S['mot'] + 1.15, 0.045)
-for i in range(8):                                                          # loader
-    SFX.add(A.tick(1.7, 0.03, 0.3), END + 0.1 + i * 0.11, 0.025)
-SFX.add(A.bell('D6', 3.0, 1.2), END + 1.05, 0.06, send=0.6)                 # the crown
-SFX.add(A.shimmer(['A6', 'D7', 'F#7'], 2.4, 0.05, 1.8), END + 1.05, 0.025, send=0.6)
-SFX.add(pop(760), END + 2.05, 0.06)                                          # CTA pill
+SFX.add(A.bell('D6', 3.0, 1.2), END + 0.35, 0.06, send=0.6)                 # the crown (old posts' end card)
+SFX.add(A.shimmer(['A6', 'D7', 'F#7'], 2.4, 0.05, 1.8), END + 0.35, 0.025, send=0.6)
 
 room = A.make_ir(1.6, 0.6, 0.3, 0.012, 21).astype(np.float32)
 GD, GM, GS = 0.6, 1.6, 2.2  # bus balance: groove, music, UI sound design

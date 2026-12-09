@@ -1,32 +1,17 @@
 /**
- * HABITS REEL 01 · "You don't need Monday. You need a system." (client, 9 Dec 2026: the photoreal luxury film was "too much";
- * "I want it kinda like this style" + a reference motion reel).
- * The reference's language, rebuilt vertical in the house palette (dark ground instead of its paper white, Electric Blue
- * instead of its lime): a camera-viewfinder HUD (corner brackets, mono labels, running timecode, chapter + progress ruler),
- * heavy grotesk (Inter Tight) set against an italic serif (Instrument Serif), a highlighter swipe, small UI tag cards that
- * fly in and float, formula cards with rolling, motion-blurred numbers, a tilted card grid, a colour-block stat panel, dots
- * that burst and orbit, and a crown end card with a CTA pill. Music + UI sound design only (tools/soundtrack_reel1.py).
- * Crown: the current video crown public/quiet2/crown.png. No people.
+ * HABITS REEL 01 · "You don't need Monday. You need a system." The client's reference motion-reel style, vertical, in the house
+ * palette: heavy grotesk (Inter Tight) against an italic serif (Instrument Serif), a highlighter swipe, UI tag cards, formula
+ * cards with rolling numbers, a tilted card grid, a colour-block stat panel. Client corrections (9 Dec 2026): nothing at the
+ * edges (no HUD, labels, timecode, brackets, timeline or intro text), the profile banner's sky as the background, and the
+ * old posts' crown end card. Music + UI sound design only (tools/soundtrack_reel1.py). No people.
  */
-import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, Audio, Easing, Img, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import React from 'react';
+import {AbsoluteFill, Audio, Easing, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {BannerSky, BlurDefs, C, CrownOutro, MONO, Mark, Rise, Roll, SANS, SERIF, back, clamp, inOut, lerp, p, range, useReelFonts, win} from './kit';
 
 const BEAT = 60 / 110;
 export const S = {spark: 0, someday: 3 * BEAT, head: 9 * BEAT, f1: 13 * BEAT, f2: 18 * BEAT, sys: 22 * BEAT, pct: 28 * BEAT, mot: 31 * BEAT, end: 35 * BEAT, total: 43 * BEAT + 0.4};
 export const REEL1_SECONDS = S.total;
-const C = {bg: '#090B10', navy: '#0B0E14', deep: '#171D29', b3: '#397DFF', glow: '#8DB5FF', card: '#E9EEF6', line: '#C9D1DE', grey: '#4A5670', dim: '#2A3448', star: '#D9E3F2'};
-const SANS = '"InterTightR", "Inter", Helvetica, Arial, sans-serif';
-const SERIF = '"InstrumentR", Georgia, serif';
-const MONO = '"JetMonoR", ui-monospace, monospace';
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const expo = Easing.bezier(0.16, 1, 0.3, 1);
-const inOut = Easing.bezier(0.65, 0, 0.35, 1);
-const back = Easing.bezier(0.34, 1.45, 0.64, 1);
-const p = (t: number, a: number, b: number, e: (x: number) => number = expo) => e(clamp((t - a) / (b - a)));
-const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-const range = (n: number) => Array.from({length: n}, (_, i) => i);
-/** in/out window: snappy in, blurred out */
-const win = (t: number, s: number, e: number, fin = 0.45, fout = 0.3) => Math.min(p(t, s, s + fin), 1 - p(t, e - fout, e, inOut));
 
 /* ---------------------------------------------------------------- small pieces */
 const Pill: React.FC<{children: React.ReactNode; top: number; o: number}> = ({children, top, o}) => (
@@ -36,27 +21,6 @@ const Pill: React.FC<{children: React.ReactNode; top: number; o: number}> = ({ch
     </div>
   </div>
 );
-/** a word or line that rises out of a blur */
-const Rise: React.FC<{t: number; at: number; children: React.ReactNode; style?: React.CSSProperties}> = ({t, at, children, style}) => {
-  const k = p(t, at, at + 0.5);
-  return <span style={{display: 'inline-block', opacity: k, filter: k < 1 ? `blur(${(1 - k) * 14}px)` : undefined, transform: `translateY(${(1 - k) * 40}px)`, ...style}}>{children}</span>;
-};
-/** a highlighter swipe behind a phrase */
-const Mark: React.FC<{t: number; at: number; children: React.ReactNode}> = ({t, at, children}) => {
-  const k = p(t, at, at + 0.4, inOut);
-  return (
-    <span style={{position: 'relative', display: 'inline-block'}}>
-      <span style={{position: 'absolute', left: -10, right: -10, top: '18%', bottom: '6%', background: C.b3, borderRadius: 6, transformOrigin: 'left', transform: `scaleX(${k}) skewX(-8deg)`, boxShadow: `0 0 30px rgba(57,125,255,${0.35 * k})`}} />
-      <span style={{position: 'relative', color: k > 0.6 ? '#fff' : undefined}}>{children}</span>
-    </span>
-  );
-};
-/** a number that rolls with vertical motion blur while it changes */
-const Roll: React.FC<{v: number; dv: number; dec?: number; suffix?: string; style?: React.CSSProperties}> = ({v, dv, dec = 0, suffix = '', style}) => {
-  const b = Math.min(3, Math.round(Math.abs(dv) * 3));
-  const txt = v.toLocaleString('en-GB', {minimumFractionDigits: dec, maximumFractionDigits: dec});
-  return <span style={{display: 'inline-block', fontVariantNumeric: 'tabular-nums', filter: b ? `url(#vb${b})` : undefined, ...style}}>{txt}{suffix}</span>;
-};
 const Icon: React.FC<{k: string; size?: number; fg?: string; bg?: string}> = ({k, size = 52, fg = C.glow, bg = C.bg}) => (
   <div style={{width: size, height: size, borderRadius: size * 0.26, background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none'}}>
     <svg width={size * 0.56} height={size * 0.56} viewBox="0 0 24 24" fill="none" stroke={fg} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
@@ -96,28 +60,13 @@ export const HabitsReel1: React.FC<{audio?: string}> = ({audio}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
-  const [handle] = useState(() => delayRender('fonts'));
-  useEffect(() => {
-    const F: [string, string, FontFaceDescriptors][] = [
-      ['InterTightR', 'inter-tight-latin-600-normal.woff2', {weight: '600'}], ['InterTightR', 'inter-tight-latin-700-normal.woff2', {weight: '700'}], ['InterTightR', 'inter-tight-latin-800-normal.woff2', {weight: '800'}],
-      ['InstrumentR', 'instrument-serif-latin-400-italic.woff2', {style: 'italic'}], ['InstrumentR', 'instrument-serif-latin-400-normal.woff2', {style: 'normal'}],
-      ['JetMonoR', 'jetbrains-mono-latin-500-normal.woff2', {weight: '500'}], ['JetMonoR', 'jetbrains-mono-latin-700-normal.woff2', {weight: '700'}]];
-    Promise.all(F.map(([n, file, d]) => new FontFace(n, `url(${staticFile('fonts-reel/' + file)})`, d).load().then((ff) => (document as any).fonts.add(ff)))).then(() => continueRender(handle)).catch(() => continueRender(handle));
-  }, [handle]);
+  useReelFonts();
 
   /* the content layer never sits still: a slow push that restarts gently per chapter */
   const chapters = [S.spark, S.someday, S.head, S.f1, S.sys, S.pct, S.mot, S.end];
   let ci = 0; while (ci < chapters.length - 1 && chapters[ci + 1] <= t) ci++;
   const push = 1 + 0.035 * clamp((t - chapters[ci]) / 4);
   const drift = Math.sin(t * 0.7) * 6;
-
-  /* ---------- HUD */
-  const tc = (() => { const ff = Math.floor((t % 1) * 30), s = Math.floor(t); return `00:00:${String(s).padStart(2, '0')}:${String(ff).padStart(2, '0')}`; })();
-  const CH: [number, string][] = [[S.spark, '01 — SPARK'], [S.someday, '02 — SOMEDAY'], [S.f1, '03 — THE MATHS'], [S.sys, '04 — THE SYSTEM'], [S.pct, '05 — PROOF'], [S.mot, '06 — DISCIPLINE'], [S.end, '07 — THE OS']];
-  let chi = 0; while (chi < CH.length - 1 && CH[chi + 1][0] <= t) chi++;
-  const chK = p(t, CH[chi][0], CH[chi][0] + 0.35);
-  const prog = clamp(t / (S.total - 0.4));
-  const hudIn = p(t, 0.05, 0.6);
 
   /* ---------- 01 SPARK: a blue dot drops, bounces and bursts into a star of dots */
   const sp = win(t, 0, S.someday + 0.15, 0.01, 0.3);
@@ -127,7 +76,6 @@ export const HabitsReel1: React.FC<{audio?: string}> = ({audio}) => {
   const squash = t > 0.5 && t < 0.62 ? 1 - 0.3 * Math.sin(clamp((t - 0.5) / 0.12) * Math.PI) : 1;
   const burst = p(t, 0.85, 1.35);
   const flyOut = p(t, S.someday - 0.15, S.someday + 0.2, Easing.bezier(0.5, 0, 0.9, 0.5));
-  const typed = '> millionaire habits os — initializing'.slice(0, Math.floor(clamp((t - 0.9) / 0.6) * 39));
 
   /* ---------- 02 SOMEDAY */
   const sd = win(t, S.someday, S.head + 0.05, 0.4, 0.3);
@@ -169,33 +117,15 @@ export const HabitsReel1: React.FC<{audio?: string}> = ({audio}) => {
   const mo = win(t, S.mot, S.end + 0.1, 0.3, 0.35);
   const fade = p(t, S.mot + 0.75, S.mot + 1.35, inOut);
 
-  /* ---------- 09 END */
-  const en = p(t, S.end, S.end + 0.3);
-  const loader = 1 - p(t, S.end + 0.9, S.end + 1.25, inOut);
-  const crown = p(t, S.end + 1.0, S.end + 1.6, back);
-
-  const STARS = [[70, 230, 1.6], [1010, 300, 1.2], [60, 1650, 1.3], [1020, 1580, 1.7], [985, 980, 1.0], [95, 1010, 1.1]];
+  /* ---------- 09 END: the old posts' crown card */
+  const en = 1 - p(t, S.end - 0.3, S.end + 0.3, inOut);
 
   return (
     <AbsoluteFill style={{background: C.bg, overflow: 'hidden'}}>
-      <svg width={0} height={0} style={{position: 'absolute'}}>
-        <defs>
-          <filter id="vb1"><feGaussianBlur stdDeviation="0 3" /></filter>
-          <filter id="vb2"><feGaussianBlur stdDeviation="0 7" /></filter>
-          <filter id="vb3"><feGaussianBlur stdDeviation="0 12" /></filter>
-        </defs>
-      </svg>
-      {/* the ground: a faint grid, like the reference's paper, in navy */}
-      <svg viewBox="0 0 1080 1920" width="100%" height="100%" style={{position: 'absolute'}}>
-        <defs>
-          <pattern id="rg" width={54} height={54} patternUnits="userSpaceOnUse"><path d="M54 0H0V54" fill="none" stroke={C.deep} strokeWidth={1} /></pattern>
-          <radialGradient id="rv" cx="50%" cy="48%" r="70%"><stop offset={0.55} stopColor="#000" stopOpacity={0} /><stop offset={1} stopColor="#000" stopOpacity={0.55} /></radialGradient>
-        </defs>
-        <rect width={1080} height={1920} fill="url(#rg)" opacity={0.55} transform={`translate(0 ${-(t * 9) % 54})`} />
-        <rect width={1080} height={1920} fill="url(#rv)" />
-      </svg>
+      <BlurDefs />
+      <BannerSky t={t} cam={{x: 0, y: drift * 3}} glow={{x: 540, y: 870, r: 560, a: 0.75 * p(t, S.end, S.end + 1)}} />
 
-      <AbsoluteFill style={{transform: `translateY(${drift}px) scale(${push})`}}>
+      <AbsoluteFill style={{transform: `translateY(${drift}px) scale(${push})`, opacity: en}}>
         {/* ================= 01 SPARK */}
         {sp > 0.001 && (
           <AbsoluteFill style={{opacity: sp}}>
@@ -212,7 +142,6 @@ export const HabitsReel1: React.FC<{audio?: string}> = ({audio}) => {
               <ellipse cx={540} cy={dotY} rx={26 / squash} ry={26 * squash} fill={C.b3} style={{filter: 'drop-shadow(0 0 22px rgba(57,125,255,.8))'}} opacity={1 - flyOut} />
               <ellipse cx={540} cy={998} rx={30 * (0.4 + drop * 0.6)} ry={6} fill="#000" opacity={0.6 * (1 - burst)} />
             </svg>
-            <div style={{position: 'absolute', top: 1250, width: 1080, textAlign: 'center', fontFamily: MONO, fontWeight: 500, fontSize: 28, color: C.line, letterSpacing: '0.04em', opacity: 1 - flyOut}}>{typed}<span style={{color: C.b3, opacity: Math.floor(t * 4) % 2 ? 1 : 0}}>▌</span></div>
           </AbsoluteFill>
         )}
 
@@ -346,8 +275,6 @@ export const HabitsReel1: React.FC<{audio?: string}> = ({audio}) => {
           <AbsoluteFill style={{opacity: pc}}>
             <div style={{position: 'absolute', left: 60, right: 60, top: 470, height: 980, borderRadius: 44, background: C.b3, transform: `scale(${0.6 + 0.4 * panel})`, opacity: clamp(panel * 2), boxShadow: '0 0 120px rgba(57,125,255,.35)', overflow: 'hidden'}}>
               <svg viewBox="0 0 960 980" width="100%" height="100%" style={{position: 'absolute'}}>{range(5).map((j) => <circle key={j} cx={480} cy={470} r={140 + j * 120 + (t * 40) % 120} fill="none" stroke="#fff" strokeOpacity={0.09} strokeWidth={2} />)}</svg>
-              <div style={{position: 'absolute', top: 44, left: 48, fontFamily: MONO, fontWeight: 500, fontSize: 22, letterSpacing: '0.16em', color: C.card}}>05 / 07</div>
-              <div style={{position: 'absolute', top: 44, right: 48, fontFamily: MONO, fontWeight: 500, fontSize: 22, letterSpacing: '0.16em', color: C.card}}>EVERY DAY</div>
               <div style={{position: 'absolute', top: 250, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 380, letterSpacing: '-0.06em', color: '#fff', lineHeight: 1}}>
                 <Rise t={t} at={S.pct + 0.15}>1%</Rise>
               </div>
@@ -374,46 +301,9 @@ export const HabitsReel1: React.FC<{audio?: string}> = ({audio}) => {
           </AbsoluteFill>
         )}
 
-        {/* ================= 09 END: the loader resolves into the crown */}
-        {en > 0.001 && (
-          <AbsoluteFill style={{opacity: en}}>
-            <svg viewBox="0 0 1080 1920" width="100%" height="100%" style={{position: 'absolute'}}>
-              {range(8).map((i) => { const a = i * Math.PI / 4 + t * 3.2; const r = 120 * loader; const lit = (Math.floor(t * 8) % 8) === i; return <circle key={i} cx={540 + Math.cos(a) * r} cy={820 + Math.sin(a) * r} r={14 * loader} fill={lit ? C.b3 : C.card} opacity={loader} />; })}
-            </svg>
-            <div style={{position: 'absolute', left: 540 - 175, top: 620, width: 350, height: 350, opacity: clamp(crown * 1.5), transform: `scale(${0.5 + 0.5 * crown})`, filter: crown < 0.9 ? `blur(${(1 - crown) * 10}px)` : undefined}}>
-              <Img src={staticFile('quiet2/crown.png')} style={{width: 350, height: 350, filter: 'drop-shadow(0 0 40px rgba(57,125,255,.45))'}} />
-            </div>
-            <div style={{position: 'absolute', top: 1010, width: 1080, textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 86, letterSpacing: '-0.04em', color: '#fff', lineHeight: 1}}><Rise t={t} at={S.end + 1.45}>Millionaire Habits OS</Rise></div>
-            <div style={{position: 'absolute', top: 1110, width: 1080, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 70, color: C.glow}}><Rise t={t} at={S.end + 1.7}>Engineer your own greatness.</Rise></div>
-            <div style={{position: 'absolute', top: 1260, width: 1080, display: 'flex', justifyContent: 'center', opacity: p(t, S.end + 2.0, S.end + 2.3), transform: `translateY(${(1 - p(t, S.end + 2.0, S.end + 2.4, back)) * 30}px)`}}>
-              <div style={{display: 'flex', alignItems: 'center', gap: 16, padding: '20px 40px', borderRadius: 999, background: C.card, boxShadow: '0 20px 50px rgba(0,0,0,.55)'}}>
-                <div style={{width: 12, height: 12, borderRadius: 6, background: C.b3}} />
-                <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 38, color: C.bg, letterSpacing: '-0.02em'}}>Follow @themhos</div>
-                <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 38, color: C.b3}}>→</div>
-              </div>
-            </div>
-            <div style={{position: 'absolute', top: 1400, width: 1080, textAlign: 'center', fontFamily: MONO, fontWeight: 500, fontSize: 24, letterSpacing: '0.2em', color: C.grey, opacity: p(t, S.end + 2.4, S.end + 2.8)}}>BY Tk♛</div>
-          </AbsoluteFill>
-        )}
       </AbsoluteFill>
 
-      {/* ================= HUD: the viewfinder frame */}
-      <AbsoluteFill style={{opacity: hudIn, pointerEvents: 'none'}}>
-        <svg viewBox="0 0 1080 1920" width="100%" height="100%" style={{position: 'absolute'}}>
-          {[[44, 44, 1, 1], [1036, 44, -1, 1], [44, 1876, 1, -1], [1036, 1876, -1, -1]].map(([x, y, sx, sy], i) => <path key={i} d={`M${x},${y + sy * 46} V${y} H${x + sx * 46}`} fill="none" stroke={C.grey} strokeWidth={2.5} />)}
-          <line x1={78} y1={1804} x2={1002} y2={1804} stroke={C.dim} strokeWidth={2} />
-          {range(23).map((i) => <line key={i} x1={78 + i * 42} y1={1798} x2={78 + i * 42} y2={1810} stroke={C.dim} strokeWidth={2} />)}
-          <line x1={78} y1={1804} x2={78 + 924 * prog} y2={1804} stroke={C.line} strokeWidth={2.5} />
-          {STARS.map(([x, y, r], i) => { const tw = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * (1 + i * 0.3) + i)); return <path key={i} d={`M${x},${y - r * 8} L${x + r * 1.5},${y} L${x},${y + r * 8} L${x - r * 1.5},${y} Z M${x - r * 8},${y} L${x},${y + r * 1.5} L${x + r * 8},${y} L${x},${y - r * 1.5} Z`} fill={C.star} opacity={tw * 0.7} />; })}
-        </svg>
-        <div style={{position: 'absolute', top: 76, left: 78, fontFamily: MONO, fontSize: 21, letterSpacing: '0.14em', color: C.grey}}><span style={{color: C.line, fontWeight: 700}}>MILLIONAIRE HABITS OS</span>&nbsp;&nbsp;/&nbsp;&nbsp;TK♛ '26</div>
-        <div style={{position: 'absolute', top: 76, right: 78, display: 'flex', alignItems: 'center', gap: 10, fontFamily: MONO, fontSize: 21, letterSpacing: '0.14em', color: C.grey}}>
-          <div style={{width: 10, height: 10, borderRadius: 5, background: C.b3, opacity: Math.floor(t * 2) % 2 ? 1 : 0.35}} />TC {tc}
-        </div>
-        <div style={{position: 'absolute', top: 1828, left: 78, fontFamily: MONO, fontSize: 21, letterSpacing: '0.14em', color: C.line, opacity: chK, transform: `translateY(${(1 - chK) * 10}px)`}}>{CH[chi][1].split(' — ')[0]}<span style={{color: C.grey}}> — {CH[chi][1].split(' — ')[1]}</span></div>
-        <div style={{position: 'absolute', top: 1828, right: 78, fontFamily: MONO, fontSize: 21, letterSpacing: '0.14em', color: C.grey}}>1080 × 1920 · 60 FPS</div>
-      </AbsoluteFill>
-      <AbsoluteFill style={{background: '#000', opacity: p(t, S.total - 0.5, S.total, inOut)}} />
+      <CrownOutro t={t} at={S.end} />
       {audio && <Audio src={staticFile(audio)} />}
     </AbsoluteFill>
   );
