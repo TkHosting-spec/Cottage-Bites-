@@ -98,6 +98,7 @@ import {Looking, LOOKING_SECONDS} from './looking/Looking';
 import {Looking2, LOOKING2_SECONDS} from './looking2/Looking2';
 import {Routine, ROUTINE_SECONDS} from './routine/Routine';
 import {Deserve, DESERVE_SECONDS} from './deserve/Deserve';
+import {Monday, MONDAY_SECONDS} from './monday/Monday';
 import {Diary, DIARY_SECONDS} from './diary/Diary';
 import {Short} from './shorts/Short';
 import Q3TL from './shorts/quiet3.json';
@@ -235,6 +236,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PriceOfLookingV2" component={Looking2} durationInFrames={Math.round(LOOKING2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="RoutineExposing" component={Routine} durationInFrames={Math.round(ROUTINE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
       <Composition id="SuccessUncomfortable" component={Deserve} durationInFrames={Math.round(DESERVE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+      <Composition id="MondayMomentum" component={Monday} durationInFrames={Math.round(MONDAY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="LuxFilm1" component={LuxFilm1} durationInFrames={Math.round(LUX1_SECONDS * LUX1_FPS)} fps={LUX1_FPS} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="AmbitionThumb" component={AmbitionThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RicherDocPreview" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 30)} fps={30} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
