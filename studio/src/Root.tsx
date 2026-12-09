@@ -94,6 +94,7 @@ import {AmbitionThumb} from './ambition/Thumb';
 import {BrandFilm1, BF1_SECONDS} from './brandfilm/BrandFilm1';
 import {LuxFilm1, LUX1_FPS, LUX1_SECONDS} from './luxury/LuxFilm1';
 import {HabitsReel1, REEL1_SECONDS} from './reel/HabitsReel1';
+import {Looking, LOOKING_SECONDS} from './looking/Looking';
 import {Diary, DIARY_SECONDS} from './diary/Diary';
 import {Short} from './shorts/Short';
 import Q3TL from './shorts/quiet3.json';
@@ -227,6 +228,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BrandFilm1" component={BrandFilm1} durationInFrames={Math.round(BF1_SECONDS * 60)} fps={60} width={1080} height={1920} />
     <Composition id="BankDiary" component={Diary} durationInFrames={Math.round(DIARY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="HabitsReel1" component={HabitsReel1} durationInFrames={Math.round(REEL1_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="PriceOfLooking" component={Looking} durationInFrames={Math.round(LOOKING_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="LuxFilm1" component={LuxFilm1} durationInFrames={Math.round(LUX1_SECONDS * LUX1_FPS)} fps={LUX1_FPS} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="AmbitionThumb" component={AmbitionThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RicherDocPreview" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 30)} fps={30} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />

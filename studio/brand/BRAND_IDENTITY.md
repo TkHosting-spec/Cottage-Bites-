@@ -35,6 +35,8 @@ Each product keeps its own theme palette (for example, the Focus OS violet) for 
 
 A single geometric sans system: **Outfit** (SIL Open Font License 1.1, free for commercial use).
 
+> **Video text (client, 9 Dec 2026):** all on-screen text in videos is **Inter Tight** upright (SIL OFL 1.1, `public/fonts-reel/`): headlines 600, numbers 300, labels 500, accent words in Electric Blue. No italic serif. The crown end card keeps its own lettering.
+
 | Level | Weight | Tracking | Case |
 |---|---|---|---|
 | Wordmark "Tk" | Bold 700 | −3.5 % | As set |
