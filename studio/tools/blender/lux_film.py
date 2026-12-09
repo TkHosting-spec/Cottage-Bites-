@@ -3,8 +3,9 @@ like a world-class luxury brand"). House palette only: obsidian black, platinum/
 blued steel and rim light. No people.
 
 usage: /opt/bpyenv/bin/python tools/blender/lux_film.py <shot> <outdir> <W> <H> <spp> [f0 f1] [--still]
-shots: movement · coin · stacks · card · hourglass · plinth
-Frames are written as <outdir>/<shot>/#####.jpg (30 fps). Remotion composites type, light sweeps, flares and grain on top.
+shots: movement · coin · stacks · card
+Frames are written as <outdir>/<shot>/#####.jpg (24 fps). Remotion (src/luxury/LuxFilm1.tsx) composites the type,
+dissolves, grain and the crown end card on top. Delivery render: 864x1536, 16 spp + denoise, upscaled by tools/lux_prep.sh.
 """
 import math
 import os
@@ -124,9 +125,7 @@ BRUSH = add_bump(principled('brushed steel', (0.42, 0.44, 0.48), 1.0, 0.22, **{'
 PERLAGE = add_bump(principled('perlage plate', (0.045, 0.05, 0.06), 1.0, 0.36), 'voronoi', 9.0, 0.12)
 BLUED = principled('blued steel', (0.05, 0.2, 0.95), 1.0, 0.12)
 SAPPHIRE = principled('sapphire', (0.12, 0.35, 1.0), 0.0, 0.0, **{'Transmission Weight': 1.0, 'IOR': 1.77})
-GLASS = principled('glass', (1, 1, 1), 0.0, 0.0, **{'Transmission Weight': 1.0, 'IOR': 1.5})
 CARD = add_bump(principled('black brushed metal', (0.085, 0.088, 0.1), 1.0, 0.22), 'noise', 2.0, 0.25, 0.004, stretch=(1, 260, 1))
-SAND = add_bump(principled('silver sand', (0.8, 0.82, 0.88), 0.7, 0.35), 'noise', 300.0, 0.4, 0.003)
 
 
 def marble(name='black marble'):
@@ -651,130 +650,7 @@ def shot_card():
     return N
 
 
-def shot_hourglass():
-    """a glass-and-platinum hourglass; silver sand runs; the light catches the glass from behind"""
-    N = 120
-    fl = cyl('marble', 30, 0.2, MARBLE, loc=(0, 0, -0.1), verts=64)
-    # glass: a lathe profile
-    prof = [(0.03, 0.0), (0.55, 0.05), (0.78, 0.35), (0.8, 0.7), (0.62, 1.1), (0.22, 1.42), (0.07, 1.55), (0.07, 1.65), (0.22, 1.78), (0.62, 2.1), (0.8, 2.5), (0.78, 2.85), (0.55, 3.15), (0.03, 3.2)]
-    bm = bmesh.new()
-    seg = 96
-    rings = []
-    for (rr, z) in prof:
-        rings.append([bm.verts.new((rr * math.cos(2 * math.pi * k / seg), rr * math.sin(2 * math.pi * k / seg), z + 0.25)) for k in range(seg)])
-    for a, b in zip(rings[:-1], rings[1:]):
-        for k in range(seg):
-            bm.faces.new((a[k], a[(k + 1) % seg], b[(k + 1) % seg], b[k]))
-    me = bpy.data.meshes.new('glass')
-    bm.to_mesh(me)
-    bm.free()
-    gl = link(bpy.data.objects.new('glass', me), GLASS)
-    sol = gl.modifiers.new('sol', 'SOLIDIFY')
-    sol.thickness = 0.025
-    sub = gl.modifiers.new('sub', 'SUBSURF')
-    sub.levels = sub.render_levels = 2
-    for z in (0.12, 3.53):
-        d = cyl(f'cap{z}', 1.0, 0.24, PLAT, loc=(0, 0, z), verts=128, bevel=0.03)
-    for i in range(3):
-        a = i * 2 * math.pi / 3 + 0.5
-        cyl(f'pillar{i}', 0.05, 3.2, PLAT, loc=(math.cos(a) * 0.9, math.sin(a) * 0.9, 1.83), verts=32, bevel=0.01)
-    # sand: lower cone grows, upper cone shrinks, a thin stream between
-    lo = bpy.data.objects.new('lo', bpy.data.meshes.new('lo'))
-    up = bpy.data.objects.new('up', bpy.data.meshes.new('up'))
-    for o in (lo, up):
-        sc.collection.objects.link(o)
-        o.data.materials.append(SAND)
-    stream = cyl('stream', 0.018, 1.0, SAND, loc=(0, 0, 1.2), verts=16)
-
-    def cone_mesh(me, r0, z0, hgt, apex_up):
-        bm2 = bmesh.new()
-        k = 64
-        base = [bm2.verts.new((r0 * math.cos(2 * math.pi * i / k), r0 * math.sin(2 * math.pi * i / k), z0)) for i in range(k)]
-        ap = bm2.verts.new((0, 0, z0 + (hgt if apex_up else -hgt)))
-        for i in range(k):
-            bm2.faces.new((base[i], base[(i + 1) % k], ap))
-        bm2.faces.new(base[::-1])
-        bmesh.ops.recalc_face_normals(bm2, faces=list(bm2.faces))
-        bm2.to_mesh(me)
-        bm2.free()
-        for p in me.polygons:
-            p.use_smooth = True
-    # sand is animated with shape keys: basis small, key full
-    cone_mesh(lo.data, 0.7, 0.33, 0.55, True)
-    cone_mesh(up.data, 0.7, 2.95, 0.6, False)
-    lo.scale = (0.4, 0.4, 0.35)
-    for f in range(1, N + 1):
-        u = f / N
-        g = 0.55 + 0.35 * u
-        lo.scale = (g, g, g * 0.95)
-        lo.keyframe_insert('scale', frame=f)
-        ug = 0.95 - 0.3 * u
-        up.scale = (ug, ug, ug)
-        up.location = (0, 0, 2.95 * (1 - ug) + 0.0)
-        up.keyframe_insert('scale', frame=f)
-        up.keyframe_insert('location', frame=f)
-    stream.scale = (1, 1, 1.25)
-    stream.location = (0, 0, 1.55)
-    area('back_blue', 2200, 1.4, 6.0, (0, 3.0, 2.0), (math.radians(-90), 0, 0), BLUE)
-    area('strip_l', 700, 0.3, 6.0, (-2.8, -1.0, 2.2), (math.radians(90), math.radians(-70), 0), (0.95, 0.97, 1.0))
-    area('strip_r', 500, 0.3, 6.0, (2.8, -1.0, 2.2), (math.radians(90), math.radians(70), 0), (0.9, 0.94, 1.0))
-    area('top', 300, 2, 2, (0, 0, 6), (0, 0, 0))
-    c = camera(lens=80, fstop=2.4)
-    path_cam(c, 1, N, (-0.9, -9.0, 1.2), (0.9, -8.4, 2.2), (0, 0, 1.6), (0, 0, 1.9), 9.0, 8.5)
-    return N
-
-
-def shot_plinth():
-    """THE RESOLVE: a polished black-marble floor gliding toward a thin horizon of blue light (the crown is set in Remotion)"""
-    N = 168
-    cyl('marble_floor', 80, 0.2, MARBLE, loc=(0, 0, -0.1), verts=96)
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 40, 0.0), rotation=(math.radians(90), 0, 0))
-    wall = bpy.context.object
-    wall.scale = (160, 26, 1)
-    wm = bpy.data.materials.new('horizon')
-    wm.use_nodes = True
-    nt = wm.node_tree
-    nt.nodes.clear()
-    tc = nt.nodes.new('ShaderNodeTexCoord')
-    sp = nt.nodes.new('ShaderNodeSeparateXYZ')
-    nt.links.new(tc.outputs['Generated'], sp.inputs[0])
-    # a thin band just above the floor line that fades upward, brightest in the middle
-    fy = nt.nodes.new('ShaderNodeFloatCurve')
-    cm = fy.mapping
-    cm.curves[0].points[0].location = (0.0, 0.0)
-    cm.curves[0].points[1].location = (1.0, 0.0)
-    cm.curves[0].points.new(0.5, 1.0)
-    cm.curves[0].points.new(0.53, 0.22)
-    cm.curves[0].points.new(0.62, 0.02)
-    cm.update()
-    nt.links.new(sp.outputs[1], fy.inputs['Value'])
-    fx = nt.nodes.new('ShaderNodeFloatCurve')
-    cx = fx.mapping
-    cx.curves[0].points[0].location = (0.0, 0.0)
-    cx.curves[0].points[1].location = (1.0, 0.0)
-    cx.curves[0].points.new(0.5, 1.0)
-    cx.curves[0].points.new(0.38, 0.25)
-    cx.curves[0].points.new(0.62, 0.25)
-    cx.update()
-    nt.links.new(sp.outputs[0], fx.inputs['Value'])
-    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
-    nt.links.new(fy.outputs[0], mul.inputs[0]); nt.links.new(fx.outputs[0], mul.inputs[1])
-    st = nt.nodes.new('ShaderNodeMath'); st.operation = 'MULTIPLY'; st.inputs[1].default_value = 6.0
-    nt.links.new(mul.outputs[0], st.inputs[0])
-    em = nt.nodes.new('ShaderNodeEmission')
-    em.inputs['Color'].default_value = (0.12, 0.32, 1.0, 1)
-    nt.links.new(st.outputs[0], em.inputs['Strength'])
-    out = nt.nodes.new('ShaderNodeOutputMaterial')
-    nt.links.new(em.outputs[0], out.inputs['Surface'])
-    wall.data.materials.append(wm)
-    wall.location = (0, 40, 0)  # its middle (the bright band) sits on the floor line
-    reflector('floor_ref', 0.6, 30.0, 4.0, (0, 18, 4.0), (0, 0, 0), color=(0.75, 0.82, 1.0))
-    c = camera(lens=40, fstop=4.0)
-    path_cam(c, 1, N, (0, -6.0, 0.55), (0, 0.5, 0.9), (0, 30, 2.6), (0, 30, 3.2), 14.0, 14.0, ease=lambda u: 1 - (1 - u) ** 2)
-    return N
-
-
-N0 = {'movement': shot_movement, 'coin': shot_coin, 'stacks': shot_stacks, 'card': shot_card, 'hourglass': shot_hourglass, 'plinth': shot_plinth}[SHOT]
+N0 = {'movement': shot_movement, 'coin': shot_coin, 'stacks': shot_stacks, 'card': shot_card}[SHOT]
 N = N0()
 bake()
 sc.frame_start = F0 or 1
