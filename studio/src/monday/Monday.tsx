@@ -12,6 +12,7 @@ import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from '
 import {C, LightSprite, LiveSky, SHUT, ShutdownOutro, back, inOut, measure, p, shutOff, shutWarp, useReelFonts} from '../reel/kit';
 import * as D from '../looking2/draw';
 import * as E from './draw4';
+import * as K3 from '../depth/kit';
 import TL from './timeline_lines.json';
 import WD from './words.json';
 
@@ -50,7 +51,7 @@ type Cam = {x: number; y: number; z: number; r: number};
 const F = 1000;
 const KEYS: [number, number, number, number, number][] = [
   [0, 0, -665, -620, 0], [1.5, 0, -655, -680, 0], [3.0, -40, -470, -960, 0], [4.6, 30, -440, -1030, 0], [6.0, 0, -430, -1080, 0],
-  [7.0, 0, -440, -1040, 0], [9.5, 20, -440, -1000, 0], [10.7, -60, -400, -950, 0], [12.5, -80, -390, -920, 0],
+  [7.0, 0, -440, -1040, 0], [9.5, 20, -440, -1000, 0], [10.7, -95, -400, -1000, 0], [12.5, -100, -390, -990, 0],
   [13.5, -30, -420, -960, 0], [16.0, 20, -450, -1060, 0], [17.6, 40, -430, -990, 0], [19.4, 0, -440, -1060, 0],
   [21.0, 0, -460, -1100, 0], [22.55, 0, -450, -1080, 0],
   [23.7, 1120, -560, -1180, 0], [26.1, 1150, -700, -1300, 0],
@@ -77,7 +78,7 @@ const monotone = (xs: number[], ys: number[]) => {
 };
 const KT = KEYS.map((k) => k[0]);
 const CX = monotone(KT, KEYS.map((k) => k[1])), CY = monotone(KT, KEYS.map((k) => k[2])), CZ = monotone(KT, KEYS.map((k) => k[3])), CR = monotone(KT, KEYS.map((k) => k[4]));
-const cam = (t: number): Cam => ({x: CX(t) + Math.sin(t * 0.37) * 7 + Math.sin(t * 0.83) * 3, y: CY(t) + Math.cos(t * 0.29) * 6, z: CZ(t) + Math.sin(t * 0.23) * 10, r: CR(t) + Math.sin(t * 0.21) * 0.004});
+const cam = (t: number): Cam => ({x: CX(t) + Math.sin(t * 0.37) * 13 + Math.sin(t * 0.83) * 4, y: CY(t) + Math.cos(t * 0.29) * 9, z: CZ(t) + Math.sin(t * 0.23) * 14, r: CR(t) + Math.sin(t * 0.21) * 0.004});
 const proj = (c: Cam, X: number, Y: number, Z: number) => {
   const S = F / (Z - c.z), x = (X - c.x) * S, y = (Y - c.y) * S, cr = Math.cos(c.r), sr = Math.sin(c.r);
   return {x: 540 + x * cr - y * sr, y: 960 + x * sr + y * cr, S};
@@ -91,11 +92,15 @@ const pl = (g: G, c: Cam, Z: number, R = false) => {
   return true;
 };
 const scr = (g: G) => g.setTransform(1, 0, 0, 1, 0, 0);
-const spotW = (g: G, c: Cam, t: number, sx: number, sy: number, sz: number, px: number, py: number, pz: number, pw: number, a: number, seed: number) => {
-  if (a <= 0.003 || pz - c.z < 40) return;
-  const s = proj(c, sx, sy, sz), q = proj(c, px, py, pz);
-  scr(g); D.spot(g, s.x, s.y, q.x, q.y, pw * q.S, a, t, seed, 30 * s.S);
-};
+/* ---------------------------------------------------------------- depth: three passes per instant. R = reflections on the
+ * glossy stage, B = the back layer (spotlights, cast shadows, objects far behind the floor line; slightly out of focus),
+ * F = the front layer (the floor line, everything near, sharp). Objects stand at staggered depths. */
+type Pass = 'R' | 'B' | 'F';
+const ZB = 200;
+const on = (P: Pass, z: number) => P === 'R' || (P === 'B') === (z >= ZB);
+const at = (g: G, c: Cam, z: number, P: Pass) => pl(g, c, z, P === 'R');
+const hz = K3.haze;
+const spot = (g: G, c: Cam, t: number, x: number, z: number, pw: number, a: number, seed: number, h = -1600) => K3.spotP(g, c, t, x, h, z, x, z, pw, a, seed);
 const alpha = (g: G, a: number, fn: () => void) => { if (a <= 0.003) return; const o = g.globalAlpha; g.globalAlpha = o * clamp(a); fn(); g.globalAlpha = o; };
 const flick = (t: number, on: number) => (t < on ? 0 : t < on + 0.05 ? 1 : t < on + 0.1 ? 0.3 : sm(t, on + 0.1, on + 0.25));
 /** something rising out of the floor: clip to above y = 0 and draw it lowered by (1 - k) * h */
@@ -105,8 +110,9 @@ const rise = (g: G, k: number, h: number, fn: () => void) => {
 };
 
 /* ---------------------------------------------------------------- the week (x = 0) */
-const CAL = {x: 0, y: -700, w: 330, h: 300};
-const XA = -300, XK = 0, XP = 300;
+// the calendar floats behind and above; the alarm stands in front (left), the phone further back (right)
+const CAL = {x: 0, y: -720, z: 150, w: 380, h: 345};
+const XA = -255, XK = 0, XP = 290, AZ = -110, PZ = 120;
 type Ev = {t: number; label: string; blue?: number; moon?: number; d?: number};
 const PAGES: Ev[] = [
   {t: -1, label: 'SUN', moon: 1},
@@ -141,89 +147,123 @@ const kLift = (t: number) => {
 const pTurn = (t: number) => Math.PI * (sm(t, T.bed - 0.02, T.bed + 0.34) - sm(t, T.exactly - 0.05, T.exactly + 0.3) + sm(t, T.you4 + 0.12, T.you4 + 0.47) - sm(t, T.habits, T.habits + 0.35));
 /** the mood: dim on Friday and after the snap back */
 const moodS1 = (t: number) => 1 - 0.3 * sm(t, T.friday - 0.2, T.friday + 0.4) * (1 - sm(t, T.you4 - 0.1, T.again)) - 0.3 * sm(t, T.habits, T.habits + 0.4);
-const sceneWeek = (g: G, c: Cam, t: number, R: boolean) => {
+const sceneWeek = (g: G, c: Cam, t: number, P: Pass) => {
   if (t > 33.2) return;
   const mood = moodS1(t), kz = kZ(t);
   const aK = p(t, T.up - 0.15, T.up + 0.35, back), pK = p(t, T.no - 0.12, T.no + 0.38, back), kIn = t > T.gym - 0.22 && t < T.habits + 0.75, kA = sm(t, T.gym - 0.22, T.gym - 0.1) * (1 - sm(t, T.habits + 0.25, T.habits + 0.7));
-  if (!R) {
-    spotW(g, c, t, XA, -1500, 0, XA, 0, 0, 150, flick(t, T.up - 0.05) * mood, 1);
-    spotW(g, c, t, XK, -1500, kz, XK, 0, kz, 140, flick(t, T.gym - 0.05) * mood * (1 - 0.45 * clamp(kz / 1150)), 2);
-    spotW(g, c, t, XP, -1500, 0, XP, 0, 0, 140, flick(t, T.no - 0.05) * mood, 3);
-  }
-  // a lit track on the floor from the front edge out to the dumbbell, so the distance reads as distance
-  if (!R && kIn && kz > 20) {
-    const ta = kA * mood * clamp(kz / 260), hw = 130;
-    const q = [proj(c, XK - hw, 0, 0), proj(c, XK + hw, 0, 0), proj(c, XK + hw, 0, kz), proj(c, XK - hw, 0, kz)];
-    scr(g); g.save(); g.globalAlpha = ta;
-    const tg = g.createLinearGradient(0, q[0].y, 0, q[3].y);
-    tg.addColorStop(0, 'rgba(57,125,255,0.16)'); tg.addColorStop(1, 'rgba(57,125,255,0.03)');
-    g.beginPath(); g.moveTo(q[0].x, q[0].y); for (const v of q.slice(1)) g.lineTo(v.x, v.y); g.closePath(); g.fillStyle = tg; g.fill();
-    g.strokeStyle = 'rgba(201,209,222,0.4)'; g.lineWidth = 1.5;
-    g.beginPath(); g.moveTo(q[0].x, q[0].y); g.lineTo(q[3].x, q[3].y); g.moveTo(q[1].x, q[1].y); g.lineTo(q[2].x, q[2].y); g.stroke();
-    g.fillStyle = 'rgba(141,181,255,0.55)';
-    for (let z = 40; z < kz - 60; z += 150) {
-      const m0 = proj(c, XK, 0, z), m1 = proj(c, XK, 0, z + 70);
-      g.beginPath(); g.moveTo(m0.x - 4 * m0.S, m0.y); g.lineTo(m0.x + 4 * m0.S, m0.y); g.lineTo(m1.x + 4 * m1.S, m1.y); g.lineTo(m1.x - 4 * m1.S, m1.y); g.closePath(); g.fill();
+  const lift = kLift(t);
+  if (P === 'B') {
+    spot(g, c, t, XA, AZ, 150, flick(t, T.up - 0.05) * mood, 1);
+    spot(g, c, t, XK, kz, 140, flick(t, T.gym - 0.05) * mood * (1 - 0.45 * clamp(kz / 1150)), 2);
+    spot(g, c, t, XP, PZ, 140, flick(t, T.no - 0.05) * mood, 3);
+    K3.cast(g, c, XA, AZ, 230, 136 * aK, 0.75 * clamp(aK));
+    K3.cast(g, c, XP, PZ, 150, 300 * pK, 0.75 * clamp(pK));
+    if (kIn) K3.cast(g, c, XK, kz, 300, Math.max(0, 150 + lift * 0.5), 0.7 * kA * (1 - 0.5 * clamp(kz / 1150)));
+    K3.floatShadow(g, c, CAL.x, CAL.y, CAL.z, CAL.w, 0.8 * sm(t, 0, 0.6));
+    if (at(g, c, AZ, P)) D.floorShadow(g, XA, 0, 130, 0.7 * clamp(aK));
+    if (at(g, c, PZ, P)) D.floorShadow(g, XP, 0, 95, 0.7 * clamp(pK));
+    if (kIn && at(g, c, kz, P) && lift > -60) D.floorShadow(g, XK, 0, 110 * (1 + lift / 700), 0.8 * kA);
+    // a lit track on the floor from the front edge out to the dumbbell, so the distance reads as distance
+    if (kIn && kz > 20) {
+      const ta = kA * mood * clamp(kz / 260), hw = 130;
+      const q = [proj(c, XK - hw, 0, 0), proj(c, XK + hw, 0, 0), proj(c, XK + hw, 0, kz), proj(c, XK - hw, 0, kz)];
+      scr(g); g.save(); g.globalAlpha = ta;
+      const tg = g.createLinearGradient(0, q[0].y, 0, q[3].y);
+      tg.addColorStop(0, 'rgba(57,125,255,0.16)'); tg.addColorStop(1, 'rgba(57,125,255,0.03)');
+      g.beginPath(); g.moveTo(q[0].x, q[0].y); for (const v of q.slice(1)) g.lineTo(v.x, v.y); g.closePath(); g.fillStyle = tg; g.fill();
+      g.strokeStyle = 'rgba(201,209,222,0.4)'; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(q[0].x, q[0].y); g.lineTo(q[3].x, q[3].y); g.moveTo(q[1].x, q[1].y); g.lineTo(q[2].x, q[2].y); g.stroke();
+      g.fillStyle = 'rgba(141,181,255,0.55)';
+      for (let z = 40; z < kz - 60; z += 150) {
+        const m0 = proj(c, XK, 0, z), m1 = proj(c, XK, 0, z + 70);
+        g.beginPath(); g.moveTo(m0.x - 4 * m0.S, m0.y); g.lineTo(m0.x + 4 * m0.S, m0.y); g.lineTo(m1.x + 4 * m1.S, m1.y); g.lineTo(m1.x - 4 * m1.S, m1.y); g.closePath(); g.fill();
+      }
+      g.restore();
     }
-    g.restore();
+    return;
   }
-  const drawK = () => {
-    if (!kIn || !pl(g, c, kz, R)) return;
-    const lift = kLift(t);
-    if (!R || lift > -60) D.floorShadow(g, XK, 0, 110 * (1 + lift / 700), R ? 0 : 0.8);
-    alpha(g, kA, () => E.dumbbell(g, XK, lift, 0.8, mood * (1 - 0.25 * clamp(kz / 1150)), 0.9 * pulse(t, T.unstoppable + 0.25, 0.18)));
-  };
-  if (kz > 30) drawK();
-  // the calendar floats above
-  if (!R) {
-    if (!pl(g, c, 0)) return;
+  // the calendar floats above and behind the three objects
+  if (P === 'F' && at(g, c, CAL.z, P)) {
     const cy = CAL.y + Math.sin(t * 0.9) * 6, a = sm(t, 0, 0.6);
     const {cur, next, flip} = pageAt(t);
     const glow = 0.6 * env(t, T.this1 - 0.1, T.week + 0.7, 0.2) + pulse(t, T.lastFri + 0.02, 0.16) + 0.9 * pulse(t, T.resets + 0.12, 0.3);
     alpha(g, a, () => {
-      D.glowDot(g, CAL.x, cy, 360, 0.1 + 0.08 * glow);
+      D.glowDot(g, CAL.x, cy, 410, 0.1 + 0.08 * glow);
       E.tearCal(g, CAL.x, cy, CAL.w, CAL.h, cur, 0.95 * Math.max(0.8, mood), flip, next, clamp(glow));
       const ga = sm(t, T.lastFri - 0.95, T.lastFri - 0.65) * (1 - sm(t, T.lastFri + 0.35, T.lastFri + 0.9));
-      E.ghostPage(g, mix(CAL.x - 340, CAL.x, inOut(lin(t, T.lastFri - 0.95, T.lastFri))), cy, CAL.w, CAL.h, 'FRI', ga * 0.8);
+      E.ghostPage(g, mix(CAL.x - 390, CAL.x, inOut(lin(t, T.lastFri - 0.95, T.lastFri))), cy, CAL.w, CAL.h, 'FRI', ga * 0.8);
     });
   }
-  if (!pl(g, c, 0, R)) return;
-  const ad = alarmDigits(t);
-  rise(g, aK, 200, () => E.alarm(g, XA, 0, 1, ad.d, mood, R ? 0 : ringA(t), shakeA(t), t, ad.roll, ad.n));
-  rise(g, pK, 320, () => E.phoneStand(g, XP, 0, 0.95, pTurn(t), mood, 1, t));
-  if (kz <= 30) drawK();
-};
-
-/* ---------------------------------------------------------------- the pile of torn-off Mondays (x = 1150) */
-const XPILE = 1150, NPAGES = 24, PW = 210, P0 = T.ive - 0.15, P1 = T.admit + 0.25, AIR = 1.0;
-const landT = (i: number) => P0 + (P1 - P0) * (i / NPAGES) ** 0.8;
-const scenePile = (g: G, c: Cam, t: number, R: boolean) => {
-  if (t < P0 - 1.9 || t > 33) return;
-  if (!R) spotW(g, c, t, XPILE, -1600, 0, XPILE, 0, 0, 190, flick(t, P0 - 0.5), 9);
-  if (!pl(g, c, 0, R)) return;
-  let n = 0; while (n < NPAGES && landT(n + 1) <= t) n++;
-  const top = E.pagePile(g, XPILE, 0, n, PW, 0.95);
-  if (R) return;
-  // pages in the air, fluttering down onto the pile
-  for (let i = n + 1; i <= NPAGES; i++) {
-    const air = AIR + 0.75 * hsh(i * 2.7), lt = landT(i), u = lin(t, lt - air, lt); if (u <= 0) continue;
-    const y0 = -1250 - 520 * hsh(i * 4.1), ty = top - 11 - PW * 0.36, y = mix(y0, ty, u ** 1.35);
-    const x0 = (hsh(i * 7.3) - 0.5) * 640, sw = 70 + 60 * hsh(i * 1.9), lock = sm(u, 0.55, 1);
-    const x = XPILE + mix(x0 + Math.sin(u * 6.5 + i * 2.3) * sw, (hsh(i * 3.1) - 0.5) * 24, lock);
-    E.tornPage(g, x, y, PW, 'MON', 0.95, (1 - lock) * Math.sin(u * 7 + i * 1.7) * 0.75 + (hsh(i * 5.3) - 0.5) * 0.07 * lock, sm(u, 0, 0.12));
+  // the dumbbell: sharp at the front, softening into the distance as the gym gets "very far away"
+  const drawK = () => {
+    if (!kIn || !at(g, c, kz, P)) return;
+    const bl = P === 'F' ? 2.6 * clamp((kz - 120) / 900) : 0;
+    if (bl > 0.05) g.filter = `blur(${bl.toFixed(2)}px)`;
+    alpha(g, kA, () => E.dumbbell(g, XK, lift, 0.8, mood * (1 - 0.25 * clamp(kz / 1150)) * hz(kz), 0.9 * pulse(t, T.unstoppable + 0.25, 0.18)));
+    g.filter = 'none';
+  };
+  const drawP = () => { if (at(g, c, PZ, P)) rise(g, pK, 320, () => E.phoneStand(g, XP, 0, 0.95, pTurn(t), mood * hz(PZ), 1, t)); };
+  if (kz > PZ) { drawK(); drawP(); } else { drawP(); drawK(); }
+  if (at(g, c, AZ, P)) {
+    const ad = alarmDigits(t);
+    rise(g, aK, 200, () => E.alarm(g, XA, 0, 1, ad.d, mood, P === 'R' ? 0 : ringA(t), shakeA(t), t, ad.roll, ad.n));
   }
 };
 
-/* ---------------------------------------------------------------- the balloon (x = -1150) */
+/* ---------------------------------------------------------------- the pile of torn-off Mondays (x = 1150): pages fall from every depth */
+const XPILE = 1150, NPAGES = 24, PW = 210, P0 = T.ive - 0.15, P1 = T.admit + 0.25, AIR = 1.0;
+const landT = (i: number) => P0 + (P1 - P0) * (i / NPAGES) ** 0.8;
+const sceneP = (t: number) => {
+  let n = 0; while (n < NPAGES && landT(n + 1) <= t) n++;
+  return n;
+};
+const scenePile = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < P0 - 1.9 || t > 33) return;
+  const n = sceneP(t), hgt = PW * 0.72 + Math.max(0, n - 1) * 11;
+  if (P === 'B') {
+    spot(g, c, t, XPILE, 0, 190, flick(t, P0 - 0.5), 9);
+    K3.cast(g, c, XPILE, 0, PW * 1.05, n > 0 ? hgt : 0, 0.7 * clamp(n));
+    if (at(g, c, 0, P)) D.floorShadow(g, XPILE, 0, 150, 0.6 * clamp(n));
+    return;
+  }
+  if (!at(g, c, 0, P)) return;
+  const top = E.pagePile(g, XPILE, 0, n, PW, 0.95);
+  if (P === 'R') return;
+  // pages in the air, fluttering down onto the pile from in front of it and from behind it
+  const fl: {i: number; z: number; u: number}[] = [];
+  for (let i = n + 1; i <= NPAGES; i++) {
+    const air = AIR + 0.75 * hsh(i * 2.7), lt = landT(i), u = lin(t, lt - air, lt); if (u <= 0) continue;
+    fl.push({i, u, z: (hsh(i * 8.3) - 0.5) * 760 * (1 - sm(u, 0.5, 1))});
+  }
+  fl.sort((a, b) => b.z - a.z).forEach(({i, u, z}) => {
+    if (!at(g, c, z, P)) return;
+    const y0 = -1250 - 520 * hsh(i * 4.1), ty = top - 11 - PW * 0.36, y = mix(y0, ty, u ** 1.35);
+    const x0 = (hsh(i * 7.3) - 0.5) * 540, sw = 70 + 60 * hsh(i * 1.9), lock = sm(u, 0.55, 1);
+    const x = XPILE + mix(x0 + Math.sin(u * 6.5 + i * 2.3) * sw, (hsh(i * 3.1) - 0.5) * 24, lock);
+    E.tornPage(g, x, y, PW, 'MON', 0.95 * hz(z), (1 - lock) * Math.sin(u * 7 + i * 1.7) * 0.75 + (hsh(i * 5.3) - 0.5) * 0.07 * lock, sm(u, 0, 0.12));
+  });
+};
+
+/* ---------------------------------------------------------------- the balloon (x = -1150), with last weeks' balloons sagging further back */
 const XB = -1150;
+const OLD = [{x: XB - 330, z: 330, k: 0.12, s: 0.3}, {x: XB + 320, z: 450, k: 0.16, s: 1.7}];
 const balloonK = (t: number) => 0.06 + 0.94 * sm(t, T.monday7 - 0.35, T.new7 + 0.05) - 0.84 * sm(t, T.runs - 0.05, T.wednesday7 + 0.45);
-const sceneBalloon = (g: G, c: Cam, t: number, R: boolean) => {
+const sceneBalloon = (g: G, c: Cam, t: number, P: Pass) => {
   if (t < 30.6 || t > 37) return;
-  const a = sm(t, 30.7, 31.2), k = balloonK(t);
-  if (!R) spotW(g, c, t, XB, -1600, 0, XB, 0, 0, 170, flick(t, T.monday7 - 0.45) * (0.65 + 0.35 * k), 11);
-  if (!pl(g, c, 0, R)) return;
+  const a = sm(t, 30.7, 31.2), k = balloonK(t), oa = sm(t, 31.0, 31.8);
+  if (P === 'B') {
+    spot(g, c, t, XB, 0, 170, flick(t, T.monday7 - 0.45) * (0.65 + 0.35 * k), 11);
+    K3.cast(g, c, XB, 0, 60, 60 + 380 * clamp((k - 0.18) / 0.82), 0.5 * a);
+    K3.floatShadow(g, c, XB, -540 * clamp((k - 0.18) / 0.82), 0, 150 * k + 40, 0.7 * a);
+    OLD.forEach((o) => K3.cast(g, c, o.x, o.z, 70, 90, 0.5 * oa));
+  }
+  OLD.forEach((o) => {
+    if (!on(P, o.z) || !at(g, c, o.z, P)) return;
+    alpha(g, oa * 0.85, () => E.balloon(g, o.x, 0, o.k, 0.75 * hz(o.z), t + o.s, 'MON', P === 'R' ? 0 : 0.8, 0));
+  });
+  if (!on(P, 0) || !at(g, c, 0, P)) return;
   const tag = t < T.and7 + 0.3 ? 'MON' : t < T.wednesday7 - 0.05 ? 'TUE' : 'WED';
-  alpha(g, a, () => E.balloon(g, XB, 0, k, 1, t, tag, R ? 0 : 1, R ? 0 : pulse(t, T.new7 + 0.12, 0.16)));
+  alpha(g, a, () => E.balloon(g, XB, 0, k, 1, t, tag, P === 'R' ? 0 : 1, P === 'R' ? 0 : pulse(t, T.new7 + 0.12, 0.16)));
 };
 
 /* ---------------------------------------------------------------- the week wheel (x = -2500) */
@@ -255,53 +295,61 @@ const segLit = (t: number) => {
   L[6] = sm(t, KB_HIT, KB_HIT + 0.15);
   return L;
 };
+const blockU = (b: Blk, t: number) => lin(t, b.hit - b.dur, b.hit);
 const blockX = (b: Blk, t: number) => {
-  const xc = XW - contact(110 * b.s) - 55 * b.s, u = lin(t, b.hit - b.dur, b.hit);
+  const xc = XW - contact(110 * b.s) - 55 * b.s, u = blockU(b, t);
   return t < b.hit ? mix(xc - 760, xc, u ** 1.7) : xc + spring(t, b.hit, -16, 18, 7);
 };
+/** the day blocks come in out of the depth (back left) and only straighten into the wheel's lane at the end */
+const blockZ = (b: Blk, t: number) => (t < b.hit ? 560 * (1 - inOut(clamp(blockU(b, t) / 0.85))) : 0);
 const kbX = (t: number) => {
   const x0 = XW - 330, xc = XW - contact(88);
   return t < KB_HIT ? mix(x0, xc, lin(t, T.and10, KB_HIT) ** 1.6) : xc + spring(t, KB_HIT, -12, 18, 7) - 14 * sm(t, KB_HIT, KB_HIT + 0.4);
 };
-const sceneWheel = (g: G, c: Cam, t: number, R: boolean) => {
+const sceneWheel = (g: G, c: Cam, t: number, P: Pass) => {
   if (t < 34.6) return;
   const fin = sm(t, T.monday11 - 0.2, T.momentum + 0.3);
-  if (!R) {
-    spotW(g, c, t, XW, -1700, 0, XW, 0, 0, 300, flick(t, 35.4) * (0.8 + 0.2 * fin), 21);
-    // the next fresh start: a Monday page waiting up there, then let go
-    const pa = sm(t, T.so - 0.25, T.so + 0.15) * (1 - sm(t, T.start10 + 0.3, T.start10 + 1.0));
-    if (pa > 0.003 && pl(g, c, -60)) {
-      const fall = sm(t, T.start10 - 0.05, T.start10 + 1.0), gl = 1 - sm(t, T.stop - 0.05, T.stop + 0.5);
-      const px = XW - 330 - 160 * fall, py = -1000 + Math.sin(t * 1.4) * 10 + 520 * fall * fall;
-      D.glowDot(g, px, py, 260, 0.35 * gl * pa);
-      E.tornPage(g, px, py, 220, 'MON', 0.85 + 0.3 * gl, -0.05 + Math.sin(t * 1.1) * 0.03 - 1.1 * fall, pa);
-    }
+  const vis = BLOCKS.map((b) => { const out = b.out ?? b.hit + 0.55; return t < b.hit - b.dur - 0.05 ? 0 : 1 - sm(t, out, out + 0.6); });
+  const kbY = t < KB_DROP ? -620 * (1 - lin(t, KB_DROP - 0.35, KB_DROP) ** 2) : spring(t, KB_DROP, -18, 16, 7), kbIn = t > KB_DROP - 0.35;
+  if (P === 'B') {
+    spot(g, c, t, XW, 0, 300, flick(t, 35.4) * (0.8 + 0.2 * fin), 21, -1700);
+    K3.cast(g, c, XW, 0, RW * 1.6, RW * 2 - AY * 0.2, 0.75);
+    if (at(g, c, 0, P)) D.floorShadow(g, XW, 0, RW, 0.7);
+    BLOCKS.forEach((b, i) => { if (vis[i] > 0.003) K3.cast(g, c, blockX(b, t), blockZ(b, t), 110 * b.s, 110 * b.s * vis[i], 0.7 * vis[i]); });
+    if (kbIn) K3.floatShadow(g, c, kbX(t), kbY, 0, 90, 0.8);
+    return;
   }
-  if (!pl(g, c, 0, R)) return;
-  const ang = -theta(t), w = omega(t), lit = segLit(t);
-  const glow = clamp(0.2 * sm(t, 46, 51) + 0.8 * fin + 0.45 * Math.max(...HITS.map((h) => pulse(t, h + 0.05, 0.12))));
-  E.wheelStand(g, XW, AY, RW, 0.95);
-  E.wheel(g, XW, AY, RW, ang, 0.95, lit, -w, R ? 0 : glow);
-  // the blocks that push it
-  for (const b of BLOCKS) {
-    if (t < b.hit - b.dur - 0.05) continue;
-    const out = b.out ?? b.hit + 0.55, k = 1 - sm(t, out, out + 0.6);
-    if (k <= 0.003) continue;
+  if (at(g, c, 0, P)) {
+    const ang = -theta(t), w = omega(t), lit = segLit(t);
+    const glow = clamp(0.2 * sm(t, 46, 51) + 0.8 * fin + 0.45 * Math.max(...HITS.map((h) => pulse(t, h + 0.05, 0.12))));
+    E.wheelStand(g, XW, AY, RW, 0.95);
+    E.wheel(g, XW, AY, RW, ang, 0.95, lit, -w, P === 'R' ? 0 : glow);
+  }
+  // the blocks that push it (back to front)
+  BLOCKS.map((b, i) => ({b, i, z: blockZ(b, t)})).sort((a, b2) => b2.z - a.z).forEach(({b, i, z}) => {
+    const k = vis[i]; if (k <= 0.003 || !at(g, c, z, P)) return;
     const x = blockX(b, t), wet = b.wet ? env(t, b.wet[0], b.wet[1], 0.3) : 0;
-    rise(g, k, 160 * b.s, () => E.dayBlock(g, x, 0, b.s, b.label, b.lum, sm(t, b.hit, b.hit + 0.15), R ? 0 : wet, t));
-    if (!R) E.sparks(g, XW - contact(110 * b.s), -110 * b.s, lin(t, b.hit, b.hit + 0.6), b.seg * 3.7, b.s);
-  }
+    rise(g, k, 160 * b.s, () => E.dayBlock(g, x, 0, b.s, b.label, b.lum * hz(z), sm(t, b.hit, b.hit + 0.15), P === 'R' ? 0 : wet, t));
+    if (P === 'F' && at(g, c, 0, P)) E.sparks(g, XW - contact(110 * b.s), -110 * b.s, lin(t, b.hit, b.hit + 0.6), b.seg * 3.7, b.s);
+  });
   // the tiny dumbbell: small enough for the worst day
-  if (t > KB_DROP - 0.35) {
-    const y = t < KB_DROP ? -620 * (1 - lin(t, KB_DROP - 0.35, KB_DROP) ** 2) : spring(t, KB_DROP, -18, 16, 7);
+  if (kbIn && at(g, c, 0, P)) {
     const x = kbX(t);
-    if (!R) E.rain(g, x, -560, -96, 170, env(t, T.worst - 0.15, KB_HIT + 0.5, 0.3), t);
-    E.dumbbell(g, x, y, 0.42, 0.95, 0);
-    if (!R) E.sparks(g, XW - contact(88), -88, lin(t, KB_HIT, KB_HIT + 0.6), 31, 0.8);
+    if (P === 'F') E.rain(g, x, -560, -96, 170, env(t, T.worst - 0.15, KB_HIT + 0.5, 0.3), t);
+    E.dumbbell(g, x, kbY, 0.42, 0.95, 0);
+    if (P === 'F') E.sparks(g, XW - contact(88), -88, lin(t, KB_HIT, KB_HIT + 0.6), 31, 0.8);
+  }
+  // the next fresh start: a Monday page hanging in front, then let go
+  const pa = sm(t, T.so - 0.25, T.so + 0.15) * (1 - sm(t, T.start10 + 0.3, T.start10 + 1.0));
+  if (P === 'F' && pa > 0.003 && at(g, c, -60, P)) {
+    const fall = sm(t, T.start10 - 0.05, T.start10 + 1.0), gl = 1 - sm(t, T.stop - 0.05, T.stop + 0.5);
+    const px = XW - 330 - 160 * fall, py = -1000 + Math.sin(t * 1.4) * 10 + 520 * fall * fall;
+    D.glowDot(g, px, py, 260, 0.35 * gl * pa);
+    E.tornPage(g, px, py, 220, 'MON', 0.85 + 0.3 * gl, -0.05 + Math.sin(t * 1.1) * 0.03 - 1.1 * fall, pa);
   }
 };
 
-/* ---------------------------------------------------------------- the floor */
+/* ---------------------------------------------------------------- the floor line (the stage lip) */
 const floor = (g: G, c: Cam, t: number) => {
   const fa = 1 - sm(t, AT - 0.3, AT + 0.9); if (fa <= 0.003) return;
   if (!pl(g, c, 0)) return;
@@ -309,24 +357,50 @@ const floor = (g: G, c: Cam, t: number) => {
   const lg = g.createLinearGradient(-3500, 0, 1800, 0);
   lg.addColorStop(0, 'rgba(201,209,222,0)'); lg.addColorStop(0.05, 'rgba(201,209,222,0.5)'); lg.addColorStop(0.95, 'rgba(201,209,222,0.5)'); lg.addColorStop(1, 'rgba(201,209,222,0)');
   g.fillStyle = lg; g.fillRect(-3500, -1.2, 5300, 2.4);
-  const hz = g.createLinearGradient(0, 0, 0, 220); hz.addColorStop(0, 'rgba(141,181,255,0.05)'); hz.addColorStop(1, 'rgba(141,181,255,0)');
-  g.fillStyle = hz; g.fillRect(-3500, 0, 5300, 220); g.globalAlpha = 1;
+  g.globalAlpha = 1;
+};
+
+/* ---------------------------------------------------------------- the far layer: out-of-focus day tiles deep behind the stage
+ * (parallax ~0.3x); a few carry a blue Monday band */
+const FAR = Array.from({length: 22}, (_, i) => {
+  const h = (k: number) => hsh(i * 5.17 + k * 2.31 + 0.7);
+  const s = 150 + 110 * h(4);
+  return {x: -4200 + (6800 * (i + 0.15 + 0.7 * h(1))) / 22, y: -330 - 1150 * h(2), z: 1900 + 1300 * h(3), w: s, h: s * (0.85 + 0.2 * h(5)), band: h(6) > 0.55, ph: h(7)};
+});
+const farLayer = (g: G, c: Cam, t: number) => {
+  scr(g); g.clearRect(0, 0, 1080, 1920);
+  const fa = 1 - sm(t, AT - 0.3, AT + 0.9); if (fa <= 0.003) return;
+  const lit = sm(t, T.monday11 - 0.2, T.momentum + 0.3);
+  FAR.forEach((f, i) => {
+    const q = proj(c, f.x, f.y, f.z); if (q.x < -260 || q.x > 1340) return;
+    if (!pl(g, c, f.z)) return;
+    const y = f.y + Math.sin(t * 0.27 + f.ph * 6) * 20, lum = fa * hz(f.z);
+    K3.glassPanel(g, f.x, y, f.w, f.h, 0.9 * lum, 0.6 * lit * hsh(i * 3.3));
+    if (f.band) { g.fillStyle = `rgba(57,125,255,${0.45 * lum})`; D.rrect(g, f.x - f.w / 2 + 10, y + 10, f.w - 20, f.h * 0.2, 10); g.fill(); }
+  });
+  scr(g);
 };
 
 /* ---------------------------------------------------------------- render one instant of the world */
-const drawWorld = (g: G, t: number, c: Cam) => {
+const drawPass = (g: G, t: number, c: Cam, P: 'B' | 'F') => {
   scr(g); g.clearRect(0, 0, 1080, 1920);
-  floor(g, c, t);
-  sceneWeek(g, c, t, false); scenePile(g, c, t, false); sceneBalloon(g, c, t, false); sceneWheel(g, c, t, false);
+  const fa = 1 - sm(t, AT - 0.3, AT + 0.9);
+  if (P === 'B') K3.motes(g, c, t, -4000, 2400, 0.8 * fa, 3);
+  else floor(g, c, t);
+  sceneWeek(g, c, t, P); scenePile(g, c, t, P); sceneBalloon(g, c, t, P); sceneWheel(g, c, t, P);
   scr(g);
+  if (P === 'F') K3.bokeh(g, c, t, -4100, 2500, 0.9 * fa, 7);
 };
 const drawRefl = (g: G, t: number, c: Cam) => {
   scr(g); g.clearRect(0, 0, 1080, 1920);
-  sceneWeek(g, c, t, true); scenePile(g, c, t, true); sceneBalloon(g, c, t, true); sceneWheel(g, c, t, true);
+  sceneWeek(g, c, t, 'R'); scenePile(g, c, t, 'R'); sceneBalloon(g, c, t, 'R'); sceneWheel(g, c, t, 'R');
   scr(g);
   const fy = proj(c, c.x, 0, 0).y;
-  const m = g.createLinearGradient(0, fy, 0, fy + 340); m.addColorStop(0, 'rgba(0,0,0,0.26)'); m.addColorStop(1, 'rgba(0,0,0,0)');
-  g.globalCompositeOperation = 'destination-in'; g.fillStyle = m; g.fillRect(0, 0, 1080, 1920); g.globalCompositeOperation = 'source-over';
+  const m = g.createLinearGradient(0, fy - 200, 0, fy + 340); m.addColorStop(0, 'rgba(0,0,0,0.26)'); m.addColorStop(0.37, 'rgba(0,0,0,0.26)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalCompositeOperation = 'destination-in'; g.fillStyle = m; g.fillRect(0, 0, 1080, 1920);
+  // the glossy stage under the reflections
+  g.globalCompositeOperation = 'destination-over'; K3.stage(g, c, -3500, 1800, 1 - sm(t, AT - 0.3, AT + 0.9));
+  g.globalCompositeOperation = 'source-over';
 };
 const camSpeed = (t: number) => {
   const a = cam(t), b = cam(t - 1 / 60), Sa = F / -a.z, Sb = F / -b.z;
@@ -338,28 +412,39 @@ const World: React.FC<{t: number; ready: boolean}> = ({t, ready}) => {
   const bufs = useMemo(() => {
     if (typeof document === 'undefined') return null;
     const mk = (w: number, h: number) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; return cv; };
-    return {acc: mk(1080, 1920), smp: mk(1080, 1920), refl: mk(1080, 1920), b1: mk(270, 480), b2: mk(135, 240)};
+    return {acc: mk(1080, 1920), accB: mk(1080, 1920), accF: mk(1080, 1920), smpB: mk(1080, 1920), smpF: mk(1080, 1920), refl: mk(1080, 1920), half: mk(540, 960),
+      far: mk(1080, 1920), farS: mk(270, 480), b1: mk(270, 480), b2: mk(135, 240)};
   }, []);
   useLayoutEffect(() => {
     const out = ref.current; if (!out || !bufs) return;
     const tw = Math.min(t, shutWarp(t, AT));
     const n = clamp(Math.round(camSpeed(t) / 5), 1, 7);
-    const acc = bufs.acc.getContext('2d')!, smp = bufs.smp.getContext('2d')!, rf = bufs.refl.getContext('2d')!;
-    acc.setTransform(1, 0, 0, 1, 0, 0); acc.globalCompositeOperation = 'source-over'; acc.globalAlpha = 1; acc.clearRect(0, 0, 1080, 1920);
+    const cx = (cv: HTMLCanvasElement) => { const g = cv.getContext('2d')!; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none'; return g; };
+    const aB = cx(bufs.accB), aF = cx(bufs.accF), sB = cx(bufs.smpB), sF = cx(bufs.smpF), rf = cx(bufs.refl);
+    aB.clearRect(0, 0, 1080, 1920); aF.clearRect(0, 0, 1080, 1920);
     for (let i = 0; i < n; i++) {
       const ti = n === 1 ? tw : tw - (1 / 60) * (i / (n - 1) - 0.5), c = cam(n === 1 ? t : t - (1 / 60) * (i / (n - 1) - 0.5));
-      drawRefl(rf, ti, c);
-      drawWorld(smp, ti, c);
-      if (n === 1) { acc.drawImage(bufs.refl, 0, 0); acc.drawImage(bufs.smp, 0, 0); break; }
-      smp.globalCompositeOperation = 'destination-over'; smp.drawImage(bufs.refl, 0, 0); smp.globalCompositeOperation = 'source-over';
-      acc.globalCompositeOperation = 'lighter'; acc.globalAlpha = 1 / n; acc.drawImage(bufs.smp, 0, 0); acc.globalAlpha = 1; acc.globalCompositeOperation = 'source-over';
+      drawRefl(rf, ti, c); drawPass(sB, ti, c, 'B'); drawPass(sF, ti, c, 'F');
+      if (n === 1) { aB.drawImage(bufs.refl, 0, 0); aB.drawImage(bufs.smpB, 0, 0); aF.drawImage(bufs.smpF, 0, 0); break; }
+      sB.globalCompositeOperation = 'destination-over'; sB.drawImage(bufs.refl, 0, 0); sB.globalCompositeOperation = 'source-over';
+      for (const [a, s2] of [[aB, bufs.smpB], [aF, bufs.smpF]] as const) { a.globalCompositeOperation = 'lighter'; a.globalAlpha = 1 / n; a.drawImage(s2, 0, 0); a.globalAlpha = 1; a.globalCompositeOperation = 'source-over'; }
     }
-    const b1 = bufs.b1.getContext('2d')!, b2 = bufs.b2.getContext('2d')!;
+    // depth of field: the back layer through a soft half-res pass, the front layer sharp on top
+    const hf = cx(bufs.half), acc = cx(bufs.acc), k = 1;
+    hf.clearRect(0, 0, 540, 960); hf.filter = 'blur(0.9px)'; hf.drawImage(bufs.accB, 0, 0, 540, 960); hf.filter = 'none';
+    acc.clearRect(0, 0, 1080, 1920); acc.imageSmoothingQuality = 'high';
+    acc.globalAlpha = k; acc.drawImage(bufs.half, 0, 0, 1080, 1920);
+    acc.globalAlpha = 1 - k; acc.drawImage(bufs.accB, 0, 0); acc.globalAlpha = 1;
+    acc.drawImage(bufs.accF, 0, 0);
+    // the far layer, deep and out of focus
+    farLayer(cx(bufs.far), cam(t), tw);
+    const b1 = cx(bufs.b1), b2 = cx(bufs.b2);
     b1.clearRect(0, 0, 270, 480); b1.filter = 'blur(3px)'; b1.drawImage(bufs.acc, 0, 0, 270, 480); b1.filter = 'none';
     b2.clearRect(0, 0, 135, 240); b2.filter = 'blur(5px)'; b2.drawImage(bufs.b1, 0, 0, 135, 240); b2.filter = 'none';
-    const o = out.getContext('2d')!;
+    const o = cx(out);
     const endFade = 1 - sm(t, AT - 0.55, AT + 0.45);
-    o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; o.clearRect(0, 0, 1080, 1920);
+    o.clearRect(0, 0, 1080, 1920);
+    K3.blurInto(o, bufs.far, bufs.farS, 1.6, endFade);
     o.globalAlpha = endFade; o.drawImage(bufs.acc, 0, 0);
     o.globalCompositeOperation = 'lighter'; o.imageSmoothingQuality = 'high';
     o.globalAlpha = 0.34 * endFade; o.drawImage(bufs.b1, 0, 0, 1080, 1920);

@@ -100,7 +100,7 @@ export const alarm = (g: G, x: number, y: number, s: number, digits: string, lum
   if (ring > 0.003) {
     lighter(g, () => {
       for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) {
-        const ph = ((t * 2.6 + k / 3) % 1), r = (60 + ph * 110 * (0.7 + 0.5 * ring)) * s;
+        const ph = ((t * 2.6 + k / 3) % 1), r = (60 + ph * 85 * (0.7 + 0.5 * ring)) * s;
         g.strokeStyle = `rgba(141,181,255,${ring * (1 - ph) * 0.85})`; g.lineWidth = 4 * s * (0.6 + 0.6 * ring);
         g.beginPath(); g.arc(x + sd * 118 * s, y - 72 * s, r, sd > 0 ? -0.6 : Math.PI - 0.6, sd > 0 ? 0.6 : Math.PI + 0.6); g.stroke();
       }
