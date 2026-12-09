@@ -300,7 +300,7 @@ export const Diary: React.FC<{audio?: string}> = ({audio}) => {
   /* ---- C: excuses vs the receipt (21.1 → 26.4) */
   const cOn = win(t, T.howISee - 0.1, T.judging + 0.15, 0.4, 0.35);
   const pop = (i: number) => p(t, T.bank - 0.25 + i * 0.08, T.bank + 0.1 + i * 0.08);
-  const rec = p(t, T.bank + 0.05, T.bank + 1.6, Easing.bezier(0.3, 0, 0.3, 1));
+  const rec = p(t, T.bank + 0.05, T.bank + 1.4, Easing.bezier(0.3, 0, 0.3, 1));
 
   /* ---- D: one cup, then two, then the price tag (26.2 → 31.2) */
   const dOn = win(t, T.judging - 0.1, T.four - 0.05, 0.45, 0.35);
@@ -318,9 +318,9 @@ export const Diary: React.FC<{audio?: string}> = ({audio}) => {
   /* ---- F: not coffee money → a holiday → a safety net (35.1 → 40.8) */
   const fOn = win(t, T.notCoffee - 0.1, T.dontDelete + 0.05, 0.4, 0.35);
   const strike = p(t, T.notCoffee + 0.55, T.notCoffee + 0.9, inOut);
-  const pass = p(t, T.holiday - 0.15, T.holiday + 0.4, Easing.bezier(0.34, 1.2, 0.64, 1)) * (1 - p(t, T.net - 0.2, T.net + 0.15, inOut));
+  const pass = p(t, T.holiday - 0.15, T.holiday + 0.4, Easing.bezier(0.34, 1.2, 0.64, 1)) * (1 - p(t, T.net - 0.45, T.net - 0.1, inOut));
   const plane = p(t, T.holiday + 0.3, T.holiday + 1.5, inOut);
-  const netO = p(t, T.net - 0.05, T.net + 0.35);
+  const netO = p(t, T.net - 0.02, T.net + 0.38);
   const drops = [T.net + 0.45, T.net + 0.75, T.net + 1.05];
   const sag = drops.reduce((s, d, i) => { const u = t - d - 0.35; return s + (u > 0 ? 28 + 26 * Math.exp(-u * 3.2) * Math.cos(u * 13) : 0) * (i === 0 ? 1 : 0.8); }, 0);
 
@@ -478,9 +478,9 @@ export const Diary: React.FC<{audio?: string}> = ({audio}) => {
             {range(3).map((i) => { const pp = pop(i); return pp > 0 && pp < 1 ? <div key={'r' + i} style={{position: 'absolute', left: [380, 680, 420][i] - 160 * pp, top: [800, 1040, 1280][i] - 160 * pp, width: 320 * pp, height: 320 * pp, borderRadius: '50%', border: `3px solid rgba(141,181,255,${1 - pp})`}} /> : null; })}
             {rec > 0.001 && (
               <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, opacity: p(t, T.bank - 0.1, T.bank + 0.25)}}>
-                <div style={{position: 'absolute', left: 300, top: 690 + 1040 * rec, width: 480, height: 40, borderRadius: '50%', background: 'rgba(0,0,0,.45)', filter: 'blur(14px)'}} />
-                <div style={{position: 'absolute', left: 330, top: 700, width: 420, height: 1000 * rec, overflow: 'hidden'}}>
-                  <div style={{position: 'absolute', left: 0, bottom: 0, width: 420, height: 1000, background: '#F4F7FB', clipPath: 'polygon(0 0, 100% 0, 100% 98%, 95% 100%, 90% 98%, 85% 100%, 80% 98%, 75% 100%, 70% 98%, 65% 100%, 60% 98%, 55% 100%, 50% 98%, 45% 100%, 40% 98%, 35% 100%, 30% 98%, 25% 100%, 20% 98%, 15% 100%, 10% 98%, 5% 100%, 0 98%)', padding: '50px 34px', boxSizing: 'border-box', fontFamily: MONO, fontWeight: 500, fontSize: 25, color: INK, lineHeight: 2.0}}>
+                <div style={{position: 'absolute', left: 300, top: 690 + 670 * rec, width: 480, height: 40, borderRadius: '50%', background: 'rgba(0,0,0,.45)', filter: 'blur(14px)'}} />
+                <div style={{position: 'absolute', left: 330, top: 700, width: 420, height: 640 * rec, overflow: 'hidden'}}>
+                  <div style={{position: 'absolute', left: 0, bottom: 0, width: 420, height: 640, background: '#F4F7FB', clipPath: 'polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%)', padding: '46px 34px', boxSizing: 'border-box', fontFamily: MONO, fontWeight: 500, fontSize: 25, color: INK, lineHeight: 2.0}}>
                     <div style={{textAlign: 'center', fontWeight: 700, letterSpacing: '0.2em', fontSize: 24, marginBottom: 18}}>NOVEMBER</div>
                     {[['TUE', 'TAKEAWAY', '18.40'], ['THU', 'APP', '11.99'], ['SAT', 'COFFEE', '4.10'], ['SAT', 'COFFEE', '4.10'], ['SAT', 'COFFEE', '4.10'], ['SAT', 'TAXI', '12.60'], ['SUN', 'TAKEAWAY', '16.90']].map(([d, n, a], i) => (
                       <div key={i} style={{display: 'flex'}}><span style={{width: 76, color: C.grey}}>{d}</span><span style={{flex: 1}}>{n}</span><span>{a}</span></div>
@@ -538,7 +538,7 @@ export const Diary: React.FC<{audio?: string}> = ({audio}) => {
           <AbsoluteFill style={{opacity: fOn, filter: fOn < 1 ? `blur(${(1 - fOn) * 12}px)` : undefined}}>
             {/* the number and the coffee it isn't */}
             {(() => {
-              const up = p(t, T.holiday - 0.2, T.holiday + 0.3, inOut), gone = p(t, T.net - 0.25, T.net + 0.1, inOut);
+              const up = p(t, T.holiday - 0.2, T.holiday + 0.3, inOut), gone = p(t, T.net - 0.45, T.net - 0.1, inOut);
               return (
                 <div style={{position: 'absolute', top: lerp(760, 600, up), width: 1080, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 40, opacity: 1 - gone}}>
                   <div style={{position: 'relative', opacity: 1 - up, width: 1 + 150 * (1 - up), overflow: 'visible'}}>
