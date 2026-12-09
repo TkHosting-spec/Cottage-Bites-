@@ -2,7 +2,7 @@
 Keeps the breaths and the shape of every pause (no hard tightening): pauses inside a line are softly compressed
 (above 0.42 s only a third of the extra length is kept), lines join with gaps chosen per moment (longer where the
 story breathes), then ONE uniform pitch-preserving atempo (house rule: never above 1.15).
-usage: python3 tools/looking2_pace.py <raw.mp3> <raw_lines.json> <atempo> <out.wav> <out_lines.json>"""
+usage: python3 tools/looking2_pace.py <raw.mp3> <raw_lines.json> <atempo> <out.wav> <out_lines.json> [gaps.json]"""
 import json
 import subprocess
 import sys
@@ -18,6 +18,8 @@ x = np.frombuffer(x, np.float32).copy()
 L = json.load(open(LINES))
 # gap AFTER each line (s, before atempo): longer where the story breathes
 GAP = {1: 0.42, 2: 0.36, 3: 0.5, 4: 0.36, 5: 0.4, 6: 0.42, 7: 1.75, 8: 0.42, 9: 1.15, 10: 0.6, 11: 0.95}
+if len(sys.argv) > 6:  # optional per-video gaps: a JSON list, gap after line 1, 2, ...
+    GAP = {i + 1: v for i, v in enumerate(json.load(open(sys.argv[6])))}
 win = int(0.01 * SR)
 env = np.sqrt(np.convolve(x * x, np.ones(win) / win, 'same'))
 db = 20 * np.log10(env + 1e-9)
