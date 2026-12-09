@@ -1,233 +1,484 @@
-/* THE PRICE OF LOOKING SUCCESSFUL, v2 (client standard, 9 Dec 2026): visual storytelling first, motion second to none,
- * text only when necessary. One continuous camera through a dark world of light-thread sculptures that pour, flow,
- * collapse and grow into each other: coins and a grand house front that turns out to be a flat board; the pay rise
- * that drains straight into a bigger flat, a newer car and a nicer watch on a stage; the empty seats; everyone's
- * own car; the flat line that doesn't move; the line that starts to compound; the house front pressing down on real
- * wealth and blowing away; the crown; the system powering down. Four short lines of text, written by the light. */
-import React, {useMemo} from 'react';
+/* THE PRICE OF LOOKING SUCCESSFUL, v2 (client, 9 Dec 2026: "like Cryothum but unique with my designs", objects only,
+ * no figures, the banner stars behind everything). One continuous camera glides through a dark world of solid, lit
+ * objects standing on one floor line: a quiet coin stack vs a spotlit grand house front; the pay rise that drains into
+ * a bigger flat, a newer car and a nicer watch on a stage; the empty seats; everyone's own car; the numbers that don't
+ * move; the person who doesn't upgrade, whose money turns into coins; the house front pressing down on real wealth,
+ * turning out to be a bare board, toppling when the spotlight goes off; the crown; the system powering down.
+ * Five short lines of text, written by the light. Canvas renderer: floor reflections, bloom, real motion blur. */
+import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, Audio, Easing, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {C, LightSprite, LiveSky, SHUT, ShutdownOutro, inOut, kv, measure, p, shutOff, shutWarp, useReelFonts} from '../reel/kit';
-import {Cam, CamKey, Part, Poly, Proj, State, V3, build, clamp, circleXZ, hsh, makeCam, mix, project, silk} from './engine';
-import * as F from './forms';
-import {Draw, Threads} from './Threads';
+import {C, LightSprite, LiveSky, SHUT, ShutdownOutro, back, expo, inOut, measure, p, shutOff, shutWarp, useReelFonts} from '../reel/kit';
+import * as D from './draw';
 import TL from './timeline_lines.json';
 import WD from './words.json';
+
+const {clamp, mix, hsh, K} = D;
+type G = D.G;
 
 /* ---------------------------------------------------------------- timing (all from the voice) */
 const VO = 0.35;
 const W = WD as unknown as [string, number, number][][];
 const ws = (l: number, w: number) => W[l][w][1] + VO;
-const ls = (l: number) => (TL as number[][])[l][0] + VO, le = (l: number) => (TL as number[][])[l][1] + VO;
+const le = (l: number) => (TL as number[][])[l][1] + VO;
 const AT = le(11) + 0.95; // the crown is whole: the shutdown begins its count
 export const LK2 = {at: AT, total: AT + SHUT.end};
 export const LOOKING2_SECONDS = LK2.total;
-
-/* ---------------------------------------------------------------- world */
-const X2 = 1500, XS = 3300, XT = XS - 700, XW = XS + 690, XG = 5850, LY = -560;
-const T = {
-  pay: ws(1, 3) - 0.1, gone: ws(1, 8) - 0.15, car: ws(2, 2) - 0.55, watch: ws(2, 4) - 0.5, look: ws(3, 0) - 0.15,
-  neigh: ws(4, 1) - 0.6, photo: ws(4, 6) - 0.55, meet: ws(4, 11) - 0.5, nobody: ws(5, 3), park: ws(5, 5) - 0.3,
-  flat: ws(6, 0) - 0.3, curve: ws(7, 0) + 0.1, upg: ws(7, 10) - 0.7, grow: ws(7, 12) - 0.45, claps: ws(8, 0) - 0.6, works: ws(8, 6),
-  press0: ws(9, 0) - 0.35, pressure: ws(9, 11), release: ws(10, 0) - 0.2, crown: le(11) - 0.75,
-};
 const sm = (t: number, a: number, b: number) => p(t, a, b, inOut);
-/* shared transforms (one function per object, so an object that persists never moves between formations) */
-const xfCoins = (t: number) => ({x: 0, ry: t * 0.16});
-const xfFacade = (t: number) => ({x: X2, b: 1 - 0.75 * sm(t, T.pay - 0.2, T.pay + 0.6)});
-const xfBar = (t: number) => ({x: X2, b: 1 - 0.6 * sm(t, T.gone, T.gone + 0.8)});
-const stageDim = (t: number) => 1 - 0.55 * sm(t, T.park - 0.4, T.park + 0.6);
-const xfTower = (t: number) => ({x: XT, b: stageDim(t)});
-const xfCar = (t: number) => ({x: XS, ry: 0.1 * Math.sin(t * 0.3), b: stageDim(t)});
-const watchY = (t: number) => -370 * sm(t, T.meet + 0.1, T.meet + 1.0);
-const xfWatch = (t: number) => ({x: XW, y: watchY(t) + Math.sin(t * 1.1) * 6, ry: 0.42 * Math.sin(t * 0.55), b: stageDim(t)});
-const xfSeats = (t: number) => ({x: XS, b: (1 - 0.62 * sm(t, T.nobody - 0.1, T.nobody + 0.9))});
-const xfHouses = (t: number) => ({x: XS, z: 1000});
-const xfCase = (t: number) => ({x: XW, z: -40, b: stageDim(t)});
-const towerSy = (t: number) => 1 - 0.42 * sm(t, T.pressure + 0.55, T.pressure + 2.1) + 0.42 * p(t, T.release + 0.35, T.release + 1.4, Easing.bezier(0.3, 1.25, 0.5, 1));
-const xfGrow = (t: number) => ({x: XG, sy: towerSy(t), b: 1 + 0.45 * sm(t, T.works - 0.1, T.works + 0.9)});
-const facadeY = (t: number) => { const top = -20 * 28; if (t < T.pressure - 0.1) return -1550; if (t < T.pressure + 0.55) return mix(-1550, top - 4, silk(clamp((t - T.pressure + 0.1) / 0.65))); return top * towerSy(t) - 4; };
-const xfBig = (t: number) => ({x: XG, y: facadeY(t), s: 1.3});
-const xfMini = (t: number) => ({x: XG - 820, z: 260});
-const xfEmpty = (t: number) => ({x: XG - 120, z: -1150});
-const CROWN_S = 1.15, CROWN_TOP = -1420;
-const xfCrown = (t: number) => ({x: XG, b: 1 - sm(t, AT - 0.35, AT + 0.55)});
+const lin = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
+const easeIn3 = (x: number) => x * x * x;
+const drainE = Easing.bezier(0.5, 0, 0.8, 0.6);
+export const T = {
+  rich: ws(0, 4), others: ws(0, 5), looking: ws(0, 10),
+  pay: ws(1, 3), month: ws(1, 6), gone: ws(1, 9),
+  flat: ws(2, 0), car: ws(2, 2), watch: ws(2, 4),
+  look: ws(3, 0), who: ws(3, 5),
+  neigh: ws(4, 1), photo: ws(4, 6), meet: ws(4, 10), meeting: ws(4, 15),
+  funny: ws(5, 0), nobody: ws(5, 3), busy: ws(5, 5), paying: ws(5, 8),
+  mean: ws(6, 0), numbers: ws(6, 2), matter: ws(6, 5), dont: ws(6, 6),
+  now: ws(7, 0), earns: ws(7, 4), earn: ws(7, 7), and: ws(7, 8), upgrade: ws(7, 11), money: ws(7, 12), year: ws(7, 15),
+  claps: ws(8, 0), works: ws(8, 9),
+  some: ws(9, 0), pressure: ws(9, 11), prove: ws(9, 13), made: ws(9, 16),
+  stop: ws(10, 1), applause: ws(10, 4),
+  build: ws(11, 0), seen: ws(11, 7),
+};
 
-/* ---------------------------------------------------------------- formations */
-const seed: Poly[] = Array.from({length: 6}, (_, i) => circleXZ(0, -i * 7, 0, 4 + i * 3, {b: 1.3, c: i % 2}, 12));
-const SEEDY = (t: number) => -1150 - 900 * (1 - p(t, 0, 0.42, Easing.bezier(0.3, 0, 0.6, 1)));
-const fSeed = build({center: [0, -900, 0], slots: [{polys: seed, xf: (t) => ({y: SEEDY(t)})}], dust: 0.6});
-const coins: Part = {polys: F.coinStack(7, 190, 34, {ticks: 12}), xf: xfCoins};
-const facadeP: Part = {polys: F.facade(ws(0, 10) - 0.1), xf: xfFacade};
-const fCoins = build({center: [0, -700, 0], slots: [coins], dust: 0.8});
-const fHook = build({center: [700, -650, 0], slots: [coins, facadeP]});
-const barP: Part = {polys: F.payBar(T.pay), xf: xfBar};
-const fBar = build({center: [X2, -650, 0], slots: [{polys: F.payFill(T.pay), xf: (t) => ({x: X2})}, barP]});
-const towerP: Part = {polys: F.tower(), xf: xfTower};
-const fTower = build({center: [XT + 300, -650, 0], slots: [towerP, barP], spacing: 7});
-const carP: Part = {polys: F.car(), xf: xfCar};
-const watchP: Part = {polys: F.watch(), xf: xfWatch};
-const fCar = build({center: [XS, -600, 0], slots: [towerP, carP], spacing: 7});
-const fWatch = build({center: [XS + 300, -600, 0], slots: [towerP, carP, watchP], spacing: 7});
-const seatsP: Part = {polys: [...F.seatRows(2, 6, -1150, 360, 280, {b: 0.62}), {...circleXZ(0, 0, 0, 1150, {b: 0.22}, 80), dens: 0.5}], xf: xfSeats};
-const fStage = build({center: [XS, -600, -400], slots: [towerP, carP, watchP, seatsP], spacing: 7});
-const housesP: Part = {polys: F.houses((i) => T.neigh + 0.85 + i * 0.13), xf: xfHouses};
-const fNeigh = build({center: [XS, -600, 300], slots: [towerP, carP, watchP, seatsP, housesP], spacing: 7});
-const phoneP: Part = {polys: F.phone(ws(4, 9) - 0.05), xf: xfTower};
-const fPhoto = build({center: [XT, -600, 0], slots: [phoneP, carP, watchP, seatsP, null], spacing: 7});
-const caseP: Part = {polys: F.briefcase(), xf: xfCase};
-const fMeet = build({center: [XW, -600, 0], slots: [phoneP, carP, watchP, seatsP, caseP], spacing: 7});
-const parkP: Part = {polys: F.parking(3, 5, -1050, 330, 340), xf: (t) => ({x: XS})};
-const fPark = build({center: [XS, -400, -1300], slots: [phoneP, carP, watchP, parkP, caseP], spacing: 7});
-/* the flat line, in pieces so its parts can become what comes next */
-const lineA: Part = {polys: [F.flatLine(1200, 3000, LY)[0]], xf: () => ({})};
-const lineB: Part = {polys: [F.flatLine(3000, 4300, LY)[0]], xf: () => ({})};
-const gridP: Part = {polys: F.flatLine(1200, 5600, LY).slice(1, 4), xf: () => ({})}; // the two receding lines + guide
-const lineD: Part = {polys: [F.flatLine(4300, 5600, LY)[0]], xf: () => ({})};
-const ticksP: Part = {polys: F.flatLine(1200, 5600, LY).slice(4), xf: () => ({})};
-const fFlat = build({center: [3600, -600, 0], slots: [lineA, lineB, gridP, lineD, ticksP]});
-const curveP: Part = {polys: [F.curve(4300, 4300, 5520, LY, 1000)[1]], xf: () => ({})};
-const fCurve = build({center: [4600, -800, 0], slots: [lineA, lineB, gridP, curveP, ticksP]});
-const miniP: Part = {polys: F.car(0.55, true, {b: 0.9}), xf: xfMini};
-const fUpg = build({center: [5000, -700, 0], slots: [lineA, lineB, gridP, curveP, miniP]});
-const growP: Part = {polys: F.coinStack(20, 135, 28, {on: (j) => T.grow + 0.25 + j * 0.135, src: () => [5520 - XG, LY - 1000, 0], b: 0.95, sil: true}), xf: xfGrow};
-const fGrow = build({center: [5400, -700, 0], slots: [growP, lineB, gridP, curveP, miniP]});
-const emptyP: Part = {polys: F.seatRows(2, 4, 0, 330, 300, {b: 0.45}), xf: xfEmpty};
-const fClaps = build({center: [XG, -600, -500], slots: [growP, emptyP, gridP, curveP, miniP]});
-const bigP: Part = {polys: F.facade(), xf: xfBig};
-const fPress = build({center: [XG, -900, 0], slots: [growP, emptyP, bigP, curveP, miniP]});
-const ejectP: Part = {polys: Array.from({length: 12}, (_, i) => { const sgn = i % 2 ? 1 : -1, d = 330 + hsh(i * 3.1) * 520, z = (hsh(i * 5.3) - 0.5) * 500; return circleXZ(sgn * d, -6, z, 70 + hsh(i) * 40, {b: 0.85, on: T.pressure + 0.75 + i * 0.1, dOn: 0.75, b0: 0, src: [0, -260, 0]}, 22); }), xf: (t) => ({x: XG})};
-const fSqueeze = build({center: [XG, -700, 0], slots: [growP, ejectP, bigP, curveP, miniP]});
-const fRelease = build({center: [XG + 1400, -1200, 0], slots: [growP, null, null, curveP, miniP]});
-const [cOuter, cBand, cHalo, cJewel] = F.crown(CROWN_S, CROWN_TOP);
-const fCrown = build({center: [XG, -900, 0], slots: [{polys: cOuter, xf: xfCrown}, {polys: cBand, xf: xfCrown}, {polys: cHalo, xf: xfCrown}, {polys: cJewel, xf: xfCrown}, null], dust: 0.7});
-
-const STATES: State[] = [
-  {t: -1, f: fSeed},
-  {t: 0.42, f: fCoins, dur: 1.45, style: 'pour', sweep: 'y', spread: 0.55, amp: 420},
-  {t: ws(0, 5) - 0.45, f: fHook, dur: 1.5, style: 'gather', sweep: '-y', spread: 0.5, amp: 300},
-  {t: T.pay - 0.55, f: fBar, dur: 1.35, style: 'pour', sweep: 'y', spread: 0.45, amp: 520},
-  {t: T.gone, f: fTower, dur: 1.42, style: 'pour', sweep: 'y', spread: 0.5, amp: 620},
-  {t: T.car, f: fCar, dur: 1.25, style: 'flow', sweep: 'x', spread: 0.4, amp: 340},
-  {t: T.watch, f: fWatch, dur: 1.2, style: 'gather', sweep: 'radial', spread: 0.45, amp: 300},
-  {t: T.look, f: fStage, dur: 1.6, style: 'gather', sweep: '-y', spread: 0.5, amp: 260},
-  {t: T.neigh, f: fNeigh, dur: 1.15, style: 'gather', sweep: 'y', spread: 0.45, amp: 240},
-  {t: T.photo, f: fPhoto, dur: 1.15, style: 'unravel', sweep: 'index', spread: 0.6, amp: 200},
-  {t: T.meet, f: fMeet, dur: 1.1, style: 'gather', sweep: 'y', spread: 0.45, amp: 220},
-  {t: T.park, f: fPark, dur: 1.3, style: 'flow', sweep: 'x', spread: 0.45, amp: 300},
-  {t: T.flat, f: fFlat, dur: 1.9, style: 'collapse', sweep: 'x', spread: 0.5, amp: 200},
-  {t: T.curve, f: fCurve, dur: 1.7, style: 'unravel', sweep: 'x', spread: 0.6, amp: 120},
-  {t: T.upg, f: fUpg, dur: 1.2, style: 'gather', sweep: 'y', spread: 0.45, amp: 260},
-  {t: T.grow, f: fGrow, dur: 1.0, style: 'flow', sweep: 'x', spread: 0.3, amp: 300},
-  {t: T.claps, f: fClaps, dur: 1.2, style: 'gather', sweep: 'y', spread: 0.45, amp: 240},
-  {t: T.press0, f: fPress, dur: 1.6, style: 'lift', sweep: '-y', spread: 0.45, amp: 420},
-  {t: T.pressure + 0.2, f: fSqueeze, dur: 0.9, style: 'flow', sweep: 'random', spread: 0.3, amp: 120},
-  {t: T.release, f: fRelease, dur: 1.7, style: 'wind', sweep: '-x', spread: 0.5, amp: 900},
-  {t: T.crown, f: fCrown, dur: 1.6, style: 'lift', sweep: 'y', spread: 0.45, amp: 380},
+/* ---------------------------------------------------------------- camera: one continuous glide (monotone cubic per axis) */
+type Cam = {x: number; y: number; z: number; r: number};
+const F = 1000;
+const KEYS: [number, number, number, number, number][] = [
+  [0, 0, -262, -700, 0], [2.3, 30, -272, -760, 0], [3.05, 820, -300, -820, 0.004], [4.75, 845, -300, -880, 0],
+  [5.55, 1700, -300, -860, -0.004], [7.75, 1740, -290, -800, 0],
+  [8.6, 2680, -285, -820, 0.003], [9.8, 3080, -360, -820, 0], [11.05, 3480, -440, -840, -0.003], [12.1, 3430, -445, -900, 0],
+  [13.55, 3100, -620, -1800, 0.006], [14.95, 3110, -640, -1900, 0.004],
+  [15.65, 3080, -335, -760, 0], [17.1, 2700, -385, -760, 0.004], [18.0, 2725, -392, -772, 0.003], [18.85, 3540, -470, -780, -0.004], [20.15, 3500, -462, -860, 0],
+  [21.35, 3150, -560, -1700, 0.004], [22.85, 3290, -565, -1650, 0.002], [23.95, 4760, -300, -1100, -0.004], [24.65, 4960, -302, -1150, 0],
+  [25.7, 5800, -1360, -900, 0], [28.4, 5810, -1362, -860, 0], [29.85, 5820, -1364, -845, 0],
+  [31.05, 7225, -300, -900, 0], [33.0, 7230, -302, -880, 0], [34.6, 7250, -330, -880, 0], [37.25, 7350, -520, -960, 0],
+  [38.45, 7350, -485, -1350, 0], [40.4, 7352, -472, -1250, 0], [41.9, 7354, -480, -1150, 0],
+  [43.4, 7350, -720, -1380, 0], [45.0, 7350, -570, -1200, 0], [47.4, 7350, -525, -1080, 0], [48.35, 7352, -522, -1062, 0],
+  [49.7, 7510, -520, -1150, -0.02], [50.6, 7495, -512, -1150, -0.012],
+  [51.5, 7400, -492, -1120, 0], [53.1, 7370, -470, -1200, 0],
+  [54.2, 7350, -560, -1150, 0], [56.6, 7350, -625, -1050, 0], [57.6, 7350, -690, -1100, 0], [AT + 6.5, 7350, -740, -1190, 0],
 ];
-
-/* ---------------------------------------------------------------- camera: one continuous move */
-const R = 0; // the line and everything after it read left to right: yaw stays near 0
-const KEYS: CamKey[] = [
-  [0, {x: 0, y: -980, z: 0, yaw: -0.4, pitch: 0.02, dist: 1750, ap: 26}],
-  [1.75, {x: 0, y: -380, yaw: 0.06, pitch: 0.3, dist: 1500}],
-  [ws(0, 5) - 0.2, {x: 260, y: -430, yaw: 0.12, pitch: 0.22, dist: 1620}],
-  [ws(0, 5) + 1.0, {x: X2, y: -470, yaw: -0.02, pitch: 0.07, dist: 2000}],
-  [ws(0, 10) - 0.1, {x: X2, y: -470, yaw: 0.06, pitch: 0.07, dist: 2000}],
-  [ls(1) + 0.05, {x: X2, y: -450, yaw: 1.22, pitch: 0.12, dist: 2050}],
-  [T.pay + 0.7, {x: X2, y: -540, yaw: 0.22, pitch: 0.06, dist: 2050}],
-  [T.gone + 0.2, {x: X2 + 60, y: -570, yaw: 0.0, pitch: 0.04, dist: 2080}],
-  [ws(2, 1), {x: XT, y: -570, yaw: -0.16, pitch: 0.06, dist: 2180}],
-  [ws(2, 3) + 0.1, {x: XS, y: -250, yaw: 0.22, pitch: 0.1, dist: 1560}],
-  [ws(2, 5) + 0.15, {x: XW, y: -540, yaw: -0.12, pitch: 0.05, dist: 1560}],
-  [ws(3, 3), {x: XS, y: -600, z: -320, yaw: 0, pitch: 0.14, dist: 3300, ap: 34}],
-  [ls(4) - 0.3, {x: XS, y: -560, z: -200, yaw: 0.05, pitch: 0.11, dist: 3000}],
-  [ws(4, 4), {x: XS, y: -360, z: 320, yaw: 0.3, pitch: 0.08, dist: 2150}],
-  [ws(4, 9), {x: XT, y: -570, z: 0, yaw: -0.18, pitch: 0.04, dist: 1760}],
-  [ws(4, 15), {x: XW, y: -420, yaw: 0.16, pitch: 0.06, dist: 1850}],
-  [ls(5) + 0.25, {x: XS + 300, y: -400, z: -700, yaw: 0.36, pitch: 0.06, dist: 2300}],
-  [ws(5, 4) + 0.2, {x: XS, y: -380, z: -1000, yaw: -0.24, pitch: 0.05, dist: 1500, ap: 46}],
-  [le(5), {x: XS, y: -200, z: -1380, yaw: 0.14, pitch: 0.85, dist: 2600, ap: 34}],
-  [ws(6, 2), {x: 3500, y: LY, z: 300, yaw: R - 0.12, pitch: 0.24, dist: 2300, ap: 30}],
-  [ls(7) - 0.1, {x: 4300, y: LY, z: 300, yaw: R + 0.1, pitch: 0.2, dist: 2100}],
-  [ws(7, 9), {x: 4950, y: -920, z: 100, yaw: R + 0.1, pitch: 0.1, dist: 2550}],
-  [ws(7, 14), {x: 5420, y: -760, z: 0, yaw: R - 0.1, pitch: 0.16, dist: 2750}],
-  [ls(8), {x: 5800, y: -460, yaw: R - 0.05, pitch: 0.2, dist: 2250}],
-  [ws(8, 3), {x: 5760, y: -420, z: -520, yaw: R + 0.16, pitch: 0.06, dist: 2250, ap: 58}],
-  [le(8), {x: XG, y: -380, z: -200, yaw: R + 0.05, pitch: 0.07, dist: 1850}],
-  [ws(9, 4), {x: XG, y: -1250, z: 0, yaw: R, pitch: 0.1, dist: 3550, ap: 34}],
-  [T.pressure, {x: XG, y: -1050, yaw: R - 0.08, pitch: 0.12, dist: 3200}],
-  [le(9), {x: XG, y: -500, yaw: R + 0.06, pitch: 0.18, dist: 2500}],
-  [le(10), {x: XG, y: -480, yaw: R, pitch: 0.2, dist: 2250}],
-  [ws(11, 3), {x: XG, y: -600, yaw: R - 0.03, pitch: 0.14, dist: 2350}],
-  [AT, {x: XG, y: -1043, yaw: R, pitch: 0, dist: 2100, ap: 26}],
-  [AT + 8, {x: XG, y: -1043, yaw: R, pitch: 0, dist: 2050}],
-];
-const camRaw = makeCam(KEYS);
-/** the scene clock slows to a standstill in the shutdown */
-const clock = (t: number) => shutWarp(t, AT);
-const cam = (t: number): Cam => camRaw(clock(t));
-const skyCam = (t: number) => { const c = camRaw(t); return {x: c.x * 0.16 + (c.yaw % R) * 650, y: c.y * 0.2 + c.pitch * 1100, z: (2100 - c.dist) / 2600}; };
-
-/* ---------------------------------------------------------------- overlays drawn in the same projection */
-const spot = (t: number) => 0.85 * sm(t, ws(3, 2), ws(3, 2) + 0.7) * (1 - sm(t, ws(4, 0), ws(4, 3))) + 0.6 * sm(t, ls(5) + 0.2, ls(5) + 0.9) * (1 - sm(t, T.park, T.park + 0.8));
-const under: Draw = (g, c, t) => {
-  const pr: Proj = {sx: 0, sy: 0, depth: 1, ok: true};
-  /* the floor line through the subject, fading at both ends */
-  const tz = c.z, a: Proj = {...pr}, b: Proj = {...pr};
-  project(c, c.x - 3600, 0, tz, a); project(c, c.x + 3600, 0, tz, b);
-  if (a.ok && b.ok) {
-    const lg = g.createLinearGradient(a.sx, a.sy, b.sx, b.sy);
-    lg.addColorStop(0, 'rgba(141,181,255,0)'); lg.addColorStop(0.5, `rgba(141,181,255,${0.2 * (1 - shutOff(t, AT))})`); lg.addColorStop(1, 'rgba(141,181,255,0)');
-    g.strokeStyle = lg; g.lineWidth = 1.4; g.beginPath(); g.moveTo(a.sx, a.sy); g.lineTo(b.sx, b.sy); g.stroke();
+const monotone = (xs: number[], ys: number[]) => {
+  const n = xs.length, d: number[] = [], h: number[] = [], m: number[] = new Array(n).fill(0);
+  for (let i = 0; i < n - 1; i++) { h.push(xs[i + 1] - xs[i]); d.push((ys[i + 1] - ys[i]) / h[i]); }
+  for (let i = 1; i < n - 1; i++) {
+    if (d[i - 1] * d[i] <= 0) continue;
+    const w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1];
+    m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
   }
-  /* the spotlight on the stage: a soft cone and its pool */
-  const I = spot(t);
-  if (I > 0.01) {
-    const apex: Proj = {...pr}; project(c, XS, -2500, -250, apex);
-    const ring: [number, number][] = [];
-    for (let i = 0; i < 48; i++) { const an = (i / 48) * Math.PI * 2; const q: Proj = {...pr}; project(c, XS + Math.cos(an) * 1000, 0, Math.sin(an) * 430, q); if (q.ok) ring.push([q.sx, q.sy]); }
-    if (apex.ok && ring.length > 10) {
-      let li = 0, ri = 0; ring.forEach(([x], i) => { if (x < ring[li][0]) li = i; if (x > ring[ri][0]) ri = i; });
-      const cy = ring.reduce((s, r) => s + r[1], 0) / ring.length;
-      const lg = g.createLinearGradient(apex.sx, apex.sy, apex.sx, cy);
-      lg.addColorStop(0, `rgba(141,181,255,${0.0})`); lg.addColorStop(0.25, `rgba(141,181,255,${0.07 * I})`); lg.addColorStop(1, `rgba(141,181,255,${0.13 * I})`);
-      g.fillStyle = lg; g.beginPath(); g.moveTo(apex.sx, apex.sy); g.lineTo(ring[li][0], ring[li][1]);
-      const lower = ring.filter((r) => r[1] >= cy - 2).sort((m, n) => m[0] - n[0]); lower.forEach(([x, y]) => g.lineTo(x, y));
-      g.lineTo(ring[ri][0], ring[ri][1]); g.closePath(); g.fill();
-      const cx = ring.reduce((s, r) => s + r[0], 0) / ring.length, rx = (ring[ri][0] - ring[li][0]) / 2;
-      const ry = Math.max(8, (Math.max(...ring.map((r) => r[1])) - Math.min(...ring.map((r) => r[1]))) / 2);
-      g.save(); g.translate(cx, cy); g.scale(1, ry / rx);
-      const rg = g.createRadialGradient(0, 0, 0, 0, 0, rx); rg.addColorStop(0, `rgba(141,181,255,${0.2 * I})`); rg.addColorStop(1, 'rgba(141,181,255,0)');
-      g.fillStyle = rg; g.beginPath(); g.arc(0, 0, rx, 0, Math.PI * 2); g.fill(); g.restore();
+  return (t: number) => {
+    if (t <= xs[0]) return ys[0];
+    if (t >= xs[n - 1]) return ys[n - 1];
+    let i = 0; while (t > xs[i + 1]) i++;
+    const s = (t - xs[i]) / h[i], s2 = s * s, s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * ys[i] + (s3 - 2 * s2 + s) * h[i] * m[i] + (-2 * s3 + 3 * s2) * ys[i + 1] + (s3 - s2) * h[i] * m[i + 1];
+  };
+};
+const KT = KEYS.map((k) => k[0]);
+const CX = monotone(KT, KEYS.map((k) => k[1])), CY = monotone(KT, KEYS.map((k) => k[2])), CZ = monotone(KT, KEYS.map((k) => k[3])), CR = monotone(KT, KEYS.map((k) => k[4]));
+/** the camera: the glide plus a slow organic float, so no shot is ever static */
+const cam = (t: number): Cam => ({x: CX(t) + Math.sin(t * 0.37) * 7 + Math.sin(t * 0.83) * 3, y: CY(t) + Math.cos(t * 0.29) * 6, z: CZ(t) + Math.sin(t * 0.23) * 10, r: CR(t) + Math.sin(t * 0.21) * 0.004});
+const proj = (c: Cam, X: number, Y: number, Z: number) => {
+  const S = F / (Z - c.z), x = (X - c.x) * S, y = (Y - c.y) * S, cr = Math.cos(c.r), sr = Math.sin(c.r);
+  return {x: 540 + x * cr - y * sr, y: 960 + x * sr + y * cr, S};
+};
+/** world plane at depth Z (local units = world units); R mirrors it about the floor (reflections) */
+const plane = (g: G, c: Cam, Z: number, R = false) => {
+  const S = F / (Z - c.z), cr = Math.cos(c.r), sr = Math.sin(c.r), f = R ? -1 : 1;
+  const ox = -c.x * S, oy = -c.y * S;
+  g.setTransform(S * cr, S * sr, -S * sr * f, S * cr * f, 540 + ox * cr - oy * sr, 960 + ox * sr + oy * cr);
+};
+/** a spotlight from a world source to a world pool (drawn in screen space) */
+const spotW = (g: G, c: Cam, t: number, sx: number, sy: number, sz: number, px: number, py: number, pz: number, pw: number, a: number, seed: number) => {
+  if (a <= 0.003) return;
+  const s = proj(c, sx, sy, sz), q = proj(c, px, py, pz);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  D.spot(g, s.x, s.y, q.x, q.y, pw * q.S, a, t, seed, 30 * s.S);
+};
+const add = (g: G, fn: () => void) => { const o = g.globalCompositeOperation; g.globalCompositeOperation = 'lighter'; fn(); g.globalCompositeOperation = o; };
+const alpha = (g: G, a: number, fn: () => void) => { if (a <= 0.003) return; const o = g.globalAlpha; g.globalAlpha = o * clamp(a); fn(); g.globalAlpha = o; };
+
+/* ---------------------------------------------------------------- world layout */
+const XA = 0, XF = 820, XB = 1700, XCAL = 1960;
+const STEP = [{x0: 2500, x1: 2860, top: -20}, {x0: 2900, x1: 3260, top: -110}, {x0: 3300, x1: 3660, top: -220}];
+const XFLAT = 2680, XCAR = 3080, XWATCH = 3480;
+const HOUSES = [2840, 3080, 3320];
+const STREET = [0, 1, 2, 3, 4, 5].map((i) => 4050 + i * 300);
+const CH = {x: 5460, y: -1080, w: 680, h: 380};
+const XU = 7100, XS = 7350; // "you", and "someone who doesn't upgrade" (whose bar becomes the stack)
+const XCU = 6890, XCS = 7565; // their cars
+const COIN_R = 95, COIN_TH = 22;
+const FW = 520, FH = 560;
+
+/* ---------------------------------------------------------------- object states over time */
+const FLASHES = [0, 0.19, 0.36, 0.55, 0.77, 1.0, 1.24].map((d, i) => ({at: T.looking + d, x: XF + (hsh(i * 2.3) - 0.5) * 700, y: -110 - hsh(i * 5.7) * 520}));
+const flick = (t: number, on: number) => (t < on ? 0 : t < on + 0.05 ? 1 : t < on + 0.1 ? 0.3 : sm(t, on + 0.1, on + 0.25));
+const spotA = (t: number) => flick(t, T.others - 0.06);
+const coinsA = (t: number) => 4 + [0.3, 0.75, 1.15, T.rich, 2.0, 2.4, 2.9, 3.4, 4.0, 4.6, 5.2].reduce((s, a) => s + lin(t, a, a + 0.32), 0);
+const levelB = (t: number) => (0.32 + 0.5 * p(t, T.pay + 0.08, T.pay + 0.7)) * (1 - 0.95 * p(t, T.gone - 0.12, T.gone + 0.5, drainE));
+const stepUp = (t: number, i: number) => p(t, 8.05 + 0.16 * i, 8.6 + 0.16 * i);
+const powerDown = (t: number) => sm(t, T.nobody + 0.05, T.nobody + 0.75);
+const spotItem = (t: number, i: number) => flick(t, [T.flat + 0.02, T.car + 0.05, T.watch + 0.02][i]) * (1 - 0.62 * powerDown(t)) * (1 - sm(t, 24.6, 25.3));
+const seatsA = (t: number) => sm(t, 12.3, 13.15) * (1 - sm(t, 15.0, 15.4)) + sm(t, 20.45, 21.25) * (1 - sm(t, 22.9, 23.5));
+/** the car's spotlight swings out over the empty seats on "who's it really for?" */
+const sweep = (t: number) => {
+  const a = sm(t, T.who - 0.1, T.who + 0.45), b = sm(t, T.who + 0.45, 14.85), bk = sm(t, 15.0, 15.45);
+  let X = mix(XCAR, 2700, a), Y = mix(-110, 0, a), Z = mix(0, -560, a);
+  X = mix(X, 3520, b);
+  X = mix(X, XCAR, bk); Y = mix(Y, -110, bk); Z = mix(Z, 0, bk);
+  return {X, Y, Z, on: a * (1 - bk)};
+};
+const winI = (t: number, i: number) => p(t, T.neigh + 0.25 + 0.2 * i, T.neigh + 0.45 + 0.2 * i) * (1 - p(t, T.nobody + 0.1 + 0.15 * i, T.nobody + 0.25 + 0.15 * i));
+/* L8+: the two bars, the stack, the house front */
+const barsIn = (t: number) => p(t, 30.35, 30.95);
+const CYCLES = [35.0, 36.0, 37.0];
+const levelU = (t: number) => {
+  let v = 0.12 + 0.6 * p(t, T.earns - 0.05, T.earns + 0.55);
+  v -= 0.57 * p(t, T.upgrade - 0.35, T.upgrade + 0.15, drainE);
+  for (const c0 of CYCLES) v += 0.55 * p(t, c0, c0 + 0.5) - 0.55 * p(t, c0 + 0.62, c0 + 0.88, drainE);
+  return clamp(v);
+};
+const levelS = (t: number) => 0.12 + 0.6 * p(t, T.earns - 0.05, T.earns + 0.55);
+const stackN = (t: number) => 15.6 * p(t, T.money + 0.05, T.money + 0.75, Easing.bezier(0.3, 0, 0.6, 1)) + 15 * lin(t, T.money + 0.8, 37.2) + 3.4 * lin(t, T.build + 0.05, T.seen);
+const uIn = (t: number) => barsIn(t) * (1 - sm(t, 37.6, 38.5));
+const spring = (t: number, at: number, amp: number, f = 9, d = 5) => (t < at ? 0 : amp * Math.exp(-(t - at) * d) * Math.sin((t - at) * f));
+const LAND = 44.92;
+const squash = (t: number) => {
+  let s = 1 - 0.2 * p(t, LAND, LAND + 0.18) + spring(t, LAND, 0.05, 22, 7);
+  s -= 0.18 * p(t, T.pressure - 0.02, T.pressure + 0.5, inOut);
+  s += 0.38 * p(t, T.applause + 0.02, T.applause + 0.4, back) - spring(t, T.applause + 0.4, 0.04, 16, 5);
+  return clamp(s, 0.5, 1.1);
+};
+const stackTop = (t: number) => -Math.floor(stackN(t)) * COIN_TH * squash(t);
+const glowS = (t: number) => {
+  const up = sm(t, T.works - 1.2, T.works + 0.3);
+  return up * (1 - 0.72 * p(t, LAND, LAND + 0.45)) + 0.72 * up * p(t, T.applause + 0.05, T.applause + 0.7);
+};
+const facadeY = (t: number) => {
+  if (t < 43.0) return -2400;
+  const top = stackTop(t);
+  if (t < LAND) return mix(-2400, top, easeIn3(lin(t, 43.0, LAND)));
+  return top + spring(t, LAND, -10, 26, 9);
+};
+const facadeRy = (t: number) => 2.6 * sm(t, T.prove + 0.05, T.prove + 1.3);
+const TOP0 = T.stop + 0.45, TOP1 = T.applause + 0.25;
+const toppleA = (t: number) => (Math.PI / 2) * easeIn3(lin(t, TOP0, TOP1)) * 1;
+const spotFac = (t: number) => {
+  let a = p(t, 43.0, 43.25);
+  if (t > T.prove && t < T.prove + 1.3) a *= 0.75 + 0.25 * Math.sin((t - T.prove) * 31) * Math.sin((t - T.prove) * 7);
+  if (t >= T.stop) a *= t < T.stop + 0.05 ? 0.3 : t < T.stop + 0.1 ? 0.8 : 0;
+  return a;
+};
+
+/* ---------------------------------------------------------------- scenes (R = drawing the floor reflection) */
+const floor = (g: G, c: Cam, t: number) => {
+  const fa = 1 - sm(t, AT - 0.3, AT + 0.9); if (fa <= 0.003) return;
+  plane(g, c, 0); g.globalAlpha = fa;
+  const lg = g.createLinearGradient(-900, 0, 8600, 0);
+  lg.addColorStop(0, 'rgba(201,209,222,0)'); lg.addColorStop(0.06, 'rgba(201,209,222,0.5)'); lg.addColorStop(0.94, 'rgba(201,209,222,0.5)'); lg.addColorStop(1, 'rgba(201,209,222,0)');
+  g.fillStyle = lg; g.fillRect(-900, -1.2, 9500, 2.4);
+  const hz = g.createLinearGradient(0, 0, 0, 220); hz.addColorStop(0, 'rgba(141,181,255,0.05)'); hz.addColorStop(1, 'rgba(141,181,255,0)');
+  g.fillStyle = hz; g.fillRect(-900, 0, 9500, 220); g.globalAlpha = 1;
+};
+
+const sceneA = (g: G, c: Cam, t: number, R: boolean) => {
+  if (t > 6.4) return;
+  const sa = spotA(t);
+  if (!R) spotW(g, c, t, XF, -1600, 0, XF, 0, 0, 330, sa, 1);
+  plane(g, c, 0, R);
+  if (!R) { D.floorShadow(g, XA, 0, 150, 0.8); D.floorShadow(g, XF, 0, 300, 0.9); add(g, () => D.glowDot(g, XA, -140, 330, 0.12)); }
+  D.stack(g, XA, 0, coinsA(t), 105, 22, 0.8, 0.2, 1, 1);
+  const fl = FLASHES.reduce((s, f) => s + Math.max(0, 1 - Math.abs(t - f.at) / 0.12) * (t > f.at - 0.02 ? 1 : 0), 0);
+  D.facade(g, XF, 0, 460, 520, 0.12 + 0.72 * sa, 0, clamp(fl));
+  if (!R) for (const f of FLASHES) { const k = (t - f.at) / 0.3; if (k > 0 && k < 1) D.glint(g, f.x, f.y, 55 * (1 - k * 0.4), Math.sin(Math.PI * Math.min(1, k * 2.5)) * (1 - k)); }
+};
+
+const STREAM = [[XB + 70, -14], [2540, -14], [2540, -34], [XFLAT - 30, -34]];
+const STREAM_L = STREAM.slice(1).map((q, i) => Math.hypot(q[0] - STREAM[i][0], q[1] - STREAM[i][1]));
+const STREAM_T = STREAM_L.reduce((s, x) => s + x, 0);
+const along = (d: number) => { let r = d; for (let i = 0; i < STREAM_L.length; i++) { if (r <= STREAM_L[i]) { const k = r / STREAM_L[i]; return [mix(STREAM[i][0], STREAM[i + 1][0], k), mix(STREAM[i][1], STREAM[i + 1][1], k)]; } r -= STREAM_L[i]; } return STREAM[STREAM.length - 1]; };
+const sceneB = (g: G, c: Cam, t: number, R: boolean) => {
+  if (t < 4.6 || t > 9.4) return;
+  plane(g, c, 0, R);
+  const a = p(t, 4.85, 5.45);
+  if (!R) D.floorShadow(g, XB, 0, 130, a);
+  D.bar(g, XB, -12 + (1 - a) * 60, 150, 560, levelB(t), 1, t, a);
+  if (R) return;
+  // the pay rise drops in
+  if (t > T.pay - 0.25 && t < T.pay + 0.3) {
+    const k = lin(t, T.pay - 0.25, T.pay + 0.1);
+    alpha(g, 1 - lin(t, T.pay + 0.1, T.pay + 0.3), () => D.coin(g, XB, mix(-1050, -560, k * k), 52, 11, 1.1, 0.5));
+  }
+  if (t > T.pay + 0.08 && t < T.pay + 0.7) for (let i = 0; i < 5; i++) { const k = lin(t, T.pay + 0.08, T.pay + 0.6); D.glint(g, XB + (i - 2) * 26 * (0.5 + k), -560 - Math.sin(Math.PI * k) * (40 + 30 * hsh(i)), 14, (1 - k)); }
+  const ps = p(t, T.pay + 0.12, T.pay + 0.5, back);
+  D.pill(g, XB, -660, '+£400', ps * (1 - p(t, T.gone - 0.15, T.gone + 0.25)), ps * (1 - 0.3 * p(t, T.gone - 0.15, T.gone + 0.25)), 34, true);
+  // a month goes by
+  const ca = p(t, T.month - 0.4, T.month - 0.1) * (1 - p(t, 8.0, 8.35));
+  if (ca > 0) { const u = lin(t, T.month - 0.05, T.gone - 0.15) * 29; alpha(g, ca, () => D.calendar(g, XCAL, -560 + (1 - ca) * 30, 150, 170, 1 + Math.floor(u), 1, u >= 29 ? 0 : u % 1)); }
+  // ...and it's gone: drained into the lifestyle
+  const head = sm(t, T.gone - 0.05, T.gone + 0.7) * STREAM_T, tail = sm(t, T.gone + 0.25, T.gone + 0.95) * STREAM_T;
+  if (head > tail + 1) {
+    const pts: number[][] = []; for (let d = tail; d <= head; d += 12) pts.push(along(d)); pts.push(along(head));
+    add(g, () => {
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      for (const [w, col] of [[16, 'rgba(57,125,255,0.35)'], [7, 'rgba(141,181,255,0.9)'], [2.5, 'rgba(240,246,255,0.95)']] as [number, string][]) {
+        g.strokeStyle = col; g.lineWidth = w; g.beginPath(); pts.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.stroke();
+      }
+      const h = along(head); D.glowDot(g, h[0], h[1], 60, 0.7);
+    });
+  }
+};
+
+const sceneStage = (g: G, c: Cam, t: number) => {
+  if (t < 7.9 || t > 25.6) return;
+  const pd = powerDown(t);
+  // the neighbours' houses, behind
+  const hA = p(t, 15.3, 15.75) * (1 - sm(t, 23.0, 23.6));
+  if (hA > 0.003) {
+    plane(g, c, 600);
+    alpha(g, hA, () => {
+      g.fillStyle = 'rgba(201,209,222,0.3)'; g.fillRect(2600, -161, 960, 2);
+      HOUSES.forEach((x, i) => D.house(g, x, -160, 220, 0.8, winI(t, i)));
+    });
+  }
+  // spotlights on the three things
+  const sw = sweep(t);
+  [XFLAT, XCAR, XWATCH].forEach((x, i) => {
+    const top = STEP[i].top;
+    if (i === 1 && sw.on > 0) spotW(g, c, t, x, -1750, 0, sw.X, sw.Y, sw.Z, 230, spotItem(t, i) * (1 + 0.3 * sw.on), 5);
+    else spotW(g, c, t, x, -1750, 0, x, top, 0, 215, spotItem(t, i), 3 + i);
+  });
+  plane(g, c, 0);
+  STEP.forEach((s, i) => { const u = stepUp(t, i); if (u > 0.002) D.block(g, s.x0, s.x1, mix(0, s.top, u) - (i === 0 ? 0 : 0), 0, 0.9); });
+  const lumI = (i: number) => (0.42 + 0.62 * spotItem(t, i)) * (1 - 0.3 * pd);
+  // bigger flat
+  const fg = p(t, T.flat - 0.08, T.flat + 0.5, back);
+  alpha(g, stepUp(t, 0), () => D.flat(g, XFLAT, STEP[0].top, mix(150, 230, fg), mix(210, 360, fg), lumI(0), lin(t, T.flat + 0.05, T.flat + 0.85) * (1 - 0.85 * pd)));
+  // newer car (the old one slides away)
+  if (t < T.car + 0.45) alpha(g, stepUp(t, 1) * (1 - lin(t, T.car - 0.02, T.car + 0.42)), () => D.car(g, XCAR + 240 * p(t, T.car - 0.05, T.car + 0.45, Easing.bezier(0.5, 0, 0.9, 0.6)), STEP[1].top, 1.2, 0.42));
+  if (t > T.car - 0.1) alpha(g, lin(t, T.car - 0.1, T.car + 0.12), () => D.car(g, mix(XCAR - 280, XCAR, p(t, T.car - 0.05, T.car + 0.62)), STEP[1].top, 1.25, lumI(1), 1 - 0.75 * pd));
+  // nicer watch (drops in, catches the light)
+  if (t > T.watch - 0.2) {
+    const hrs = mix(10.12 + (t - T.watch) * 0.01, 10.0, sm(t, T.meet + 0.1, T.meet + 0.85)) + (t > T.meet + 0.1 && t < T.meet + 0.85 ? Math.sin(Math.PI * lin(t, T.meet + 0.1, T.meet + 0.85)) * 8 : 0);
+    const shine = Math.max(lin(t, T.watch + 0.35, T.watch + 1.0) * (t < T.watch + 1.0 ? 1 : 0), lin(t, T.meeting - 0.1, T.meeting + 0.55) * (t < T.meeting + 0.55 ? 1 : 0));
+    alpha(g, lin(t, T.watch - 0.15, T.watch), () => D.watch(g, XWATCH, mix(-800, STEP[2].top, p(t, T.watch - 0.15, T.watch + 0.32, back)), 85, lumI(2), hrs, shine));
+  }
+  // price tags
+  const tag = (x: number, y: number, txt: string, at: number) => { const s = p(t, at, at + 0.36, back); D.pill(g, x, y, txt, s * (1 - sm(t, 15.0, 15.4)), s, 30); };
+  tag(XFLAT, STEP[0].top - 360 - 64, '£1,450 /mo', T.flat + 0.5);
+  tag(XCAR, STEP[1].top - 175, '£389 /mo', T.car + 0.55);
+  tag(XWATCH, STEP[2].top - 290, '£4,200', T.watch + 0.45);
+  // the holiday photo
+  const ph = p(t, T.photo - 0.25, T.photo + 0.25) * (1 - sm(t, 23.2, 23.7));
+  if (ph > 0.003) alpha(g, ph, () => D.phone(g, XFLAT - 6, -40 + (1 - p(t, T.photo - 0.25, T.photo + 0.35)) * 180, 210, 410, 1 - 0.35 * pd, (sg, w, h) => {
+    const sky = sg.createLinearGradient(0, 0, 0, h * 0.62); sky.addColorStop(0, '#0E1730'); sky.addColorStop(1, '#2B5FCC');
+    sg.fillStyle = sky; sg.fillRect(0, 0, w, h * 0.62);
+    D.glowDot(sg, w * 0.56, h * 0.4, w * 0.5, 0.6, '200,220,255'); sg.fillStyle = '#EAF1FF'; sg.beginPath(); sg.arc(w * 0.56, h * 0.42, w * 0.13, 0, D.TAU); sg.fill();
+    sg.fillStyle = '#0B1B3D'; sg.fillRect(0, h * 0.5, w, h * 0.12);
+    for (let i = 0; i < 6; i++) { sg.fillStyle = `rgba(200,220,255,${0.35 - i * 0.04})`; sg.fillRect(w * (0.32 + 0.04 * i - Math.sin(t * 2 + i) * 0.02), h * (0.52 + i * 0.018), w * (0.48 - 0.07 * i), 2); }
+    sg.fillStyle = '#070B14'; sg.beginPath(); sg.moveTo(w * 0.12, h * 0.62); sg.quadraticCurveTo(w * 0.2, h * 0.4, w * 0.15, h * 0.24); sg.lineTo(w * 0.18, h * 0.24); sg.quadraticCurveTo(w * 0.24, h * 0.42, w * 0.17, h * 0.62); sg.fill();
+    for (let k = 0; k < 5; k++) { const a = -2.6 + k * 0.55; sg.beginPath(); sg.moveTo(w * 0.165, h * 0.24); sg.quadraticCurveTo(w * 0.165 + Math.cos(a) * w * 0.2, h * 0.24 + Math.sin(a) * w * 0.12 - 8, w * 0.165 + Math.cos(a) * w * 0.3, h * 0.24 + Math.sin(a) * w * 0.05 + 14); sg.lineWidth = 6; sg.strokeStyle = '#070B14'; sg.stroke(); }
+    sg.fillStyle = '#0B0E14'; sg.fillRect(0, h * 0.62, w, h * 0.38);
+    const likes = Math.round(2431 * p(t, T.photo + 0.35, T.photo + 1.3, expo));
+    D.heart(sg, w * 0.2, h * 0.76, 15 * (1 + 0.25 * Math.max(0, 1 - Math.abs(t - T.photo - 0.4) / 0.2)), K.glow);
+    sg.fillStyle = K.card; sg.font = '600 34px InterTightR'; sg.textAlign = 'left'; sg.textBaseline = 'middle'; sg.fillText(likes.toLocaleString('en-GB'), w * 0.34, h * 0.765);
+    sg.fillStyle = 'rgba(201,209,222,0.3)'; sg.fillRect(w * 0.12, h * 0.86, w * 0.76, 8); sg.fillRect(w * 0.12, h * 0.9, w * 0.5, 8);
+    const fl = Math.max(0, 1 - Math.abs(t - T.photo - 0.18) / 0.12); if (fl > 0) { sg.fillStyle = `rgba(255,255,255,${0.85 * fl})`; sg.fillRect(0, 0, w, h); }
+    const sl = sm(t, T.nobody + 0.45, T.nobody + 0.8); if (sl > 0) { sg.fillStyle = `rgba(5,7,11,${sl})`; sg.fillRect(0, 0, w, h); }
+  }));
+  // the meeting
+  const mc = p(t, T.meet + 0.05, T.meet + 0.5) * (1 - sm(t, T.nobody + 0.1, T.nobody + 0.5));
+  if (mc > 0.003) alpha(g, mc, () => {
+    const x = XWATCH + 300 + (1 - mc) * 120, y = -610;
+    D.rrect(g, x - 125, y - 55, 250, 110, 22); g.fillStyle = 'rgba(23,29,41,0.95)'; g.fill(); g.strokeStyle = 'rgba(201,209,222,0.75)'; g.lineWidth = 2; g.stroke();
+    D.briefcase(g, x - 70, y + 2, 1.15, K.glow);
+    g.fillStyle = K.card; g.font = '600 46px InterTightR'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('10:00', x - 30, y + 3);
+  });
+  // the seats nobody is in
+  const sa = seatsA(t);
+  if (sa > 0.003) {
+    [-300, -480, -660, -840].forEach((Z, r) => {
+      plane(g, c, Z);
+      alpha(g, sa, () => {
+        for (let X = 2540 + (r % 2) * 60; X <= 3680; X += 120) {
+          const d = Math.hypot((X - sw.X) / 170, (Z - sw.Z) / 210), rim = sw.on * Math.exp(-d * d);
+          D.seat(g, X, (1 - sa) * 140, 1.05, 0.6 * (1 - 0.45 * pd), rim);
+        }
+      });
+    });
+  }
+};
+
+const sceneStreet = (g: G, c: Cam, t: number) => {
+  if (t < 22.3 || t > 26.4) return;
+  plane(g, c, 180);
+  STREET.forEach((x, i) => alpha(g, p(t, 22.5 + 0.07 * i, 23.0 + 0.07 * i), () => D.house(g, x, 0, 200, 0.72, 0.12)));
+  plane(g, c, 0);
+  STREET.forEach((x, i) => {
+    alpha(g, p(t, 22.6 + 0.07 * i, 23.1 + 0.07 * i), () => { D.floorShadow(g, x + 20, 0, 110, 0.7); D.car(g, x + 20, 0, 0.72, 0.68); });
+    const s = p(t, T.paying - 0.15 + 0.12 * i, T.paying + 0.2 + 0.12 * i, back);
+    D.pill(g, x + 20, -150, '−£389', s, s, 28);
+  });
+};
+
+const sceneChart = (g: G, c: Cam, t: number) => {
+  if (t < 24.8 || t > 31.6) return;
+  plane(g, c, 0);
+  const out = sm(t, 29.8, 30.3), ax = sm(t, 25.3, 25.95) * (1 - out);
+  if (ax > 0.003) {
+    g.strokeStyle = `rgba(201,209,222,${0.65 * ax})`; g.lineWidth = 2.5; g.beginPath();
+    g.moveTo(CH.x, CH.y - CH.h * ax); g.lineTo(CH.x, CH.y); g.lineTo(CH.x + CH.w * ax, CH.y); g.stroke();
+    g.fillStyle = `rgba(201,209,222,${0.09 * ax})`; for (let i = 1; i <= 3; i++) g.fillRect(CH.x, CH.y - (CH.h * i) / 3.3, CH.w * ax, 1.5);
+    g.fillStyle = `rgba(201,209,222,${0.5 * ax})`; for (let i = 1; i <= 7; i++) g.fillRect(CH.x + i * (CH.w / 8) - 1, CH.y, 2, 10 * ax);
+  }
+  const jit = t > T.dont && t < T.dont + 1.4 ? Math.sin((t - T.dont) * 40) * 16 * Math.exp(-(t - T.dont) * 3.5) : 0;
+  [['SAVINGS', CH.x + 170, T.numbers], ['INVESTED', CH.x + 510, T.numbers + 0.3]].forEach(([lab, x, at], i) => {
+    const a = p(t, (at as number) - 0.1, (at as number) + 0.35) * (1 - out); if (a <= 0.003) return;
+    alpha(g, a, () => {
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      g.fillStyle = K.mid; g.font = '500 24px InterTightR'; (g as any).letterSpacing = '6px'; g.fillText(lab as string, (x as number) + 3, CH.y - CH.h - 150); (g as any).letterSpacing = '0px';
+      g.fillStyle = K.card; g.font = '300 120px InterTightR'; g.fillText('£0', x as number, CH.y - CH.h - 20 + jit * (i ? -1 : 1) + (1 - a) * 20);
+    });
+  });
+  // the line that matters, flat; then it falls to become the floor of the next idea
+  const head = sm(t, 26.85, 28.25), k = sm(t, 29.85, 30.95), la = 1 - lin(t, 30.75, 31.1);
+  if (head > 0.002 && la > 0.003) {
+    const y = mix(CH.y - 24, 0, k), x0 = mix(CH.x, XU - 520, k), x1 = mix(CH.x + CH.w * head, XS + 520, k);
+    add(g, () => {
+      g.lineCap = 'round';
+      for (const [w, cc] of [[14, `rgba(57,125,255,${0.3 * la})`], [5, `rgba(141,181,255,${0.95 * la})`], [2, `rgba(240,246,255,${la})`]] as [number, string][]) { g.strokeStyle = cc; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); }
+      if (k < 0.5) D.glowDot(g, x1, y, 70 + 14 * Math.sin(t * 3), 0.85 * la * (1 - 2 * k));
+    });
+  }
+};
+
+const sceneEnd = (g: G, c: Cam, t: number, R: boolean) => {
+  if (t < 29.9) return;
+  const fade = 1 - sm(t, AT - 0.5, AT + 0.5);
+  if (fade <= 0.003) return;
+  const ry = facadeRy(t), fy = facadeY(t), sf = spotFac(t);
+  if (!R) spotW(g, c, t, XS, -2900, 0, XS, 0, 0, 360, sf * fade, 9);
+  plane(g, c, 0, R);
+  alpha(g, fade, () => {
+    const ui = uIn(t), bi = barsIn(t);
+    // "you": earn it, upgrade, earn it, upgrade...
+    if (ui > 0.003) alpha(g, ui, () => {
+      if (!R) D.floorShadow(g, XU, 0, 120, 1);
+      D.bar(g, XU, -12 + (1 - bi) * 60, 140, 480, levelU(t), 1, t, 1);
+      const sh = [T.upgrade + 0.12, ...CYCLES.map((x) => x + 0.88)].reduce((s, a) => s + Math.max(0, 1 - Math.abs(t - a - 0.25) / 0.35) * (t > a ? 1 : 0), 0);
+      if (!R) D.floorShadow(g, XCU, 0, 100, 1);
+      D.car(g, XCU, -(sh > 0 ? Math.sin(Math.PI * clamp(sh)) * 10 : 0), 0.56, 0.6 + 0.4 * clamp(sh), clamp(sh));
+      if (!R && sh > 0.05) D.glint(g, XCU + 55, -64, 40, clamp(sh));
+      if (!R) D.floorShadow(g, XCS, 0, 100, 1);
+      D.car(g, XCS, 0, 0.56, 0.45);
+      const eq = p(t, T.earn - 0.05, T.earn + 0.3) * (1 - sm(t, T.money - 0.1, T.money + 0.3));
+      if (!R && eq > 0.003) add(g, () => { g.fillStyle = `rgba(141,181,255,${eq})`; g.fillRect((XU + XS) / 2 - 34, -300, 68, 10); g.fillRect((XU + XS) / 2 - 34, -276, 68, 10); });
+    });
+    // "someone who doesn't upgrade": the same pay, kept, turns into coins
+    const ba = bi * (1 - lin(t, T.money + 0.05, T.money + 0.9));
+    if (ba > 0.003) D.bar(g, XS, -12 + (1 - bi) * 60, 140, 480, levelS(t) * (1 - lin(t, T.money + 0.05, T.money + 0.75)), 1, t, ba);
+    const n = stackN(t), gl = glowS(t);
+    if (n > 0.01) {
+      const shadow = sm(t, 44.2, LAND) * (1 - sm(t, T.applause, T.applause + 0.4));
+      if (!R) { D.floorShadow(g, XS, 0, 150, 1); if (gl > 0.003) add(g, () => { D.glowDot(g, XS, stackTop(t) * 0.5, 460, 0.26 * gl); D.glowDot(g, XS, 0, 300, 0.25 * gl); }); }
+      D.stack(g, XS, 0, n, COIN_R, COIN_TH, (0.6 + 0.08 * gl) * (1 - 0.4 * shadow), 0.15 + 0.85 * gl, squash(t), 7, gl > 0.003 ? clamp(sm(t, T.works - 1.2, T.works + 0.3) * 1.2) : -1);
+      const ya = p(t, T.money + 0.3, T.money + 0.6) * (1 - sm(t, 37.9, 38.4));
+      if (!R && ya > 0.003) D.pill(g, XS, stackTop(t) - 80, String(2026 + Math.floor(10 * lin(t, T.money + 0.4, 37.1))), ya, ya, 32, true);
     }
-  }
-};
-const flare = (g: CanvasRenderingContext2D, x: number, y: number, s: number, a: number) => {
-  if (a < 0.01) return;
-  const rg = g.createRadialGradient(x, y, 0, x, y, 70 * s); rg.addColorStop(0, `rgba(235,242,255,${0.9 * a})`); rg.addColorStop(0.2, `rgba(141,181,255,${0.35 * a})`); rg.addColorStop(1, 'rgba(57,125,255,0)');
-  g.fillStyle = rg; g.beginPath(); g.arc(x, y, 70 * s, 0, Math.PI * 2); g.fill();
-  g.fillStyle = `rgba(238,244,255,${a})`;
-  for (const [dx, dy] of [[1, 0], [0, 1]]) { g.beginPath(); g.moveTo(x - dx * 90 * s, y - dy * 90 * s); g.lineTo(x + dy * 2.4 * s, y + dx * 2.4 * s); g.lineTo(x + dx * 90 * s, y + dy * 90 * s); g.lineTo(x - dy * 2.4 * s, y - dx * 2.4 * s); g.closePath(); g.fill(); }
-};
-const over: Draw = (g, c, t) => {
-  const pr: Proj = {sx: 0, sy: 0, depth: 1, ok: true};
-  /* the watch catches the light on "meeting" */
-  const gl = Math.sin(Math.PI * clamp((t - ws(4, 15) - 0.05) / 0.7));
-  if (gl > 0) { project(c, XW + 118, -560 + watchY(t) - 118, -30, pr); if (pr.ok) flare(g, pr.sx, pr.sy, 0.7 + 0.5 * gl, gl * 0.9); }
-  /* a pulse of light travels along the flat line, and nothing rises */
-  const u = (t - ws(6, 7) + 0.2) / 2.6;
-  if (u > 0 && u < 1) { project(c, mix(3000, 5200, silk(u)), LY, 0, pr); if (pr.ok) flare(g, pr.sx, pr.sy, 0.32, Math.sin(Math.PI * u) * 0.8); }
+    // coins squeezed out by the pressure
+    for (const k of [-1, 1]) {
+      const t0 = T.pressure + 0.1 + (k > 0 ? 0.12 : 0), u = lin(t, t0, t0 + 0.55);
+      if (u <= 0 || t > 54.5) continue;
+      const y0 = stackTop(t0) * 0.45;
+      D.coin(g, XS + k * (COIN_R * 1.15 + 170 * u), mix(y0, 0, u * u), COIN_R * 0.95, COIN_TH * 0.9, 0.5 * (1 - lin(t, 53.8, 54.5)), 0.1);
+    }
+    // the house front: pressing down, a bare board, toppling when the light goes off
+    if (t > 43.0 && t < 54.6) {
+      const ang = toppleA(t), lum = (0.14 + 0.74 * sf) * (1 - 0.6 * lin(t, TOP1, TOP1 + 0.5)), fa = 1 - lin(t, 53.7, 54.5);
+      const halfW = (FW / 2) * Math.abs(Math.cos(ry));
+      alpha(g, fa, () => {
+        if (ang <= 0) D.facade(g, XS, fy, FW, FH, lum, ry);
+        else {
+          const px = XS + halfW + 40 * lin(t, TOP0, TOP1), py = mix(fy, 0, easeIn3(lin(t, TOP0 + 0.35, TOP1)));
+          g.save(); g.translate(px, py); g.rotate(ang); D.facade(g, -halfW, 0, FW, FH, lum, ry); g.restore();
+        }
+      });
+      if (!R && t > TOP1 && t < TOP1 + 0.9) for (let i = 0; i < 26; i++) { // dust where it lands
+        const u = lin(t, TOP1, TOP1 + 0.9), x = XS + halfW + 40 + hsh(i) * FH, y = -u * (20 + 70 * hsh(i * 3)) * (1 - u * 0.5);
+        g.fillStyle = `rgba(201,209,222,${0.45 * (1 - u)})`; g.beginPath(); g.arc(x + (hsh(i * 7) - 0.5) * 60 * u, y, 2 + hsh(i * 5) * 3, 0, D.TAU); g.fill();
+      }
+    }
+  });
 };
 
-/* ---------------------------------------------------------------- the four lines of text, written by the light */
+/* ---------------------------------------------------------------- render one instant of the world */
+const drawWorld = (g: G, t: number, c: Cam) => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
+  floor(g, c, t);
+  sceneA(g, c, t, false); sceneB(g, c, t, false); sceneStage(g, c, t); sceneStreet(g, c, t); sceneChart(g, c, t); sceneEnd(g, c, t, false);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+};
+const drawRefl = (g: G, t: number, c: Cam) => {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920);
+  sceneA(g, c, t, true); sceneB(g, c, t, true); sceneEnd(g, c, t, true);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const fy = proj(c, c.x, 0, 0).y;
+  const m = g.createLinearGradient(0, fy, 0, fy + 340); m.addColorStop(0, 'rgba(0,0,0,0.26)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalCompositeOperation = 'destination-in'; g.fillStyle = m; g.fillRect(0, 0, 1080, 1920); g.globalCompositeOperation = 'source-over';
+};
+/** camera speed in screen px per frame (decides the motion-blur samples) */
+const camSpeed = (t: number) => {
+  const a = cam(t), b = cam(t - 1 / 60), Sa = F / -a.z, Sb = F / -b.z;
+  return Math.hypot((a.x - b.x) * Sa, (a.y - b.y) * Sa) + Math.abs(Sa - Sb) / Sa * 900 + Math.abs(a.r - b.r) * 900;
+};
+
+const World: React.FC<{t: number; ready: boolean}> = ({t, ready}) => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const bufs = useMemo(() => {
+    if (typeof document === 'undefined') return null;
+    const mk = (w: number, h: number) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; return cv; };
+    return {acc: mk(1080, 1920), smp: mk(1080, 1920), refl: mk(1080, 1920), b1: mk(270, 480), b2: mk(135, 240)};
+  }, []);
+  useLayoutEffect(() => {
+    const out = ref.current; if (!out || !bufs) return;
+    const tw = Math.min(t, shutWarp(t, AT));
+    const n = clamp(Math.round(camSpeed(t) / 5), 1, 7);
+    const acc = bufs.acc.getContext('2d')!, smp = bufs.smp.getContext('2d')!, rf = bufs.refl.getContext('2d')!;
+    acc.setTransform(1, 0, 0, 1, 0, 0); acc.globalCompositeOperation = 'source-over'; acc.globalAlpha = 1; acc.clearRect(0, 0, 1080, 1920);
+    for (let i = 0; i < n; i++) {
+      const ti = n === 1 ? tw : tw - (1 / 60) * (i / (n - 1) - 0.5), c = cam(n === 1 ? t : t - (1 / 60) * (i / (n - 1) - 0.5));
+      drawRefl(rf, ti, c);
+      drawWorld(smp, ti, c);
+      const tgt = n === 1 ? acc : smp;
+      if (n === 1) { acc.drawImage(bufs.refl, 0, 0); acc.drawImage(bufs.smp, 0, 0); break; }
+      smp.globalCompositeOperation = 'destination-over'; smp.drawImage(bufs.refl, 0, 0); smp.globalCompositeOperation = 'source-over';
+      acc.globalCompositeOperation = 'lighter'; acc.globalAlpha = 1 / n; acc.drawImage(tgt.canvas, 0, 0); acc.globalAlpha = 1; acc.globalCompositeOperation = 'source-over';
+    }
+    // bloom
+    const b1 = bufs.b1.getContext('2d')!, b2 = bufs.b2.getContext('2d')!;
+    b1.clearRect(0, 0, 270, 480); b1.filter = 'blur(3px)'; b1.drawImage(bufs.acc, 0, 0, 270, 480); b1.filter = 'none';
+    b2.clearRect(0, 0, 135, 240); b2.filter = 'blur(5px)'; b2.drawImage(bufs.b1, 0, 0, 135, 240); b2.filter = 'none';
+    const o = out.getContext('2d')!;
+    o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; o.clearRect(0, 0, 1080, 1920);
+    o.drawImage(bufs.acc, 0, 0);
+    o.globalCompositeOperation = 'lighter'; o.imageSmoothingQuality = 'high';
+    o.globalAlpha = 0.34; o.drawImage(bufs.b1, 0, 0, 1080, 1920);
+    o.globalAlpha = 0.42; o.drawImage(bufs.b2, 0, 0, 1080, 1920);
+    o.globalAlpha = 1; o.globalCompositeOperation = 'source-over';
+  }, [t, bufs, ready]);
+  return <canvas ref={ref} width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920}} />;
+};
+
+/* ---------------------------------------------------------------- the five lines of text, written by the light */
 type Cap = {lines: {w: string[]; at: number[]}[]; accent: string[]; out: number; y: number; Z: number};
-const wsx = (l: number, i: number) => ws(l, i);
 const CAPS: Cap[] = [
-  {lines: [{w: ['Getting', 'richer.'], at: [wsx(0, 3), wsx(0, 4)]}], accent: ['richer.'], out: wsx(0, 5) - 0.15, y: 300, Z: 84},
-  {lines: [{w: ['Looking', 'like', 'it.'], at: [wsx(0, 10), wsx(0, 11), wsx(0, 12)]}], accent: ['Looking'], out: ls(1) + 0.25, y: 300, Z: 84},
-  {lines: [{w: ["Who's", 'it', 'really', 'for?'], at: [wsx(3, 6), wsx(3, 7), wsx(3, 8), wsx(3, 9)]}], accent: ['for?'], out: ls(4) + 0.35, y: 300, Z: 80},
-  {lines: [{w: ['Nobody', 'claps.'], at: [wsx(8, 0), wsx(8, 1)]}], accent: ['claps.'], out: ws(8, 2) + 0.3, y: 300, Z: 84},
-  {lines: [{w: ['Build', 'wealth', 'that'], at: [wsx(11, 0), wsx(11, 1), wsx(11, 2)]}, {w: ["doesn't", 'need', 'to', 'be', 'seen.'], at: [wsx(11, 3), wsx(11, 4), wsx(11, 5), wsx(11, 6), wsx(11, 7)]}], accent: ['seen.'], out: AT - 0.2, y: 270, Z: 80},
+  {lines: [{w: ['Getting', 'richer.'], at: [ws(0, 3), ws(0, 4)]}], accent: ['richer.'], out: ws(0, 5) - 0.15, y: 330, Z: 92},
+  {lines: [{w: ['Looking', 'like', 'it.'], at: [ws(0, 10), ws(0, 11), ws(0, 12)]}], accent: ['Looking'], out: ws(1, 0) + 0.2, y: 330, Z: 92},
+  {lines: [{w: ["Who's", 'it', 'really', 'for?'], at: [ws(3, 6), ws(3, 7), ws(3, 8), ws(3, 9)]}], accent: ['for?'], out: ws(4, 0) + 0.3, y: 300, Z: 86},
+  {lines: [{w: ['Nobody', 'claps.'], at: [ws(8, 0), ws(8, 1)]}], accent: ['claps.'], out: ws(8, 4) - 0.1, y: 330, Z: 92},
+  {lines: [{w: ['Build', 'wealth', 'that'], at: [ws(11, 0), ws(11, 1), ws(11, 2)]}, {w: ["doesn't", 'need', 'to', 'be', 'seen.'], at: [ws(11, 3), ws(11, 4), ws(11, 5), ws(11, 6), ws(11, 7)]}], accent: ['seen.'], out: AT - 0.35, y: 290, Z: 84},
 ];
 const FONT = (Z: number) => `600 ${Z}px InterTightR`;
 type Laid = {cap: Cap; words: {w: string; x: number; y: number; at: number; acc: boolean}[]};
@@ -261,26 +512,26 @@ const Captions: React.FC<{t: number; laid: Laid[]}> = ({t, laid}) => (
     })}
   </svg>
 );
-/** the light: falls in as the seed, writes each line word by word, and at the end flies into the crown's star */
-const lightAt = (t: number, laid: Laid[], c: Cam): {x: number; y: number; a: number} | null => {
-  const pr: Proj = {sx: 0, sy: 0, depth: 1, ok: true};
-  if (t < 0.62) { project(c, 0, SEEDY(t), 0, pr); return {x: pr.sx, y: pr.sy, a: 1 - p(t, 0.42, 0.62)}; }
+/** the light: writes each line word by word; at the end it rises out of the coins and flies into the crown's star */
+const STAR = {x: 540 + (1023.5 / 2048 - 0.5) * 340, y: 880 + (204.6 / 2048 - 0.5) * 340};
+const FLY0 = AT - 0.95, FLY1 = AT - 0.12;
+const lightAt = (t: number, laid: Laid[]): {x: number; y: number; a: number} | null => {
+  if (t > FLY0 - 0.35) {
+    if (t > FLY1 + 0.25) return null;
+    const c0 = cam(FLY0), s = proj(c0, XS, stackTop(FLY0) - 40, 0);
+    const u = p(t, FLY0, FLY1, inOut), cx = (s.x + STAR.x) / 2 + 220, cy = Math.min(s.y, STAR.y) - 260;
+    const x = (1 - u) * (1 - u) * s.x + 2 * (1 - u) * u * cx + u * u * STAR.x, y = (1 - u) * (1 - u) * s.y + 2 * (1 - u) * u * cy + u * u * STAR.y;
+    return {x, y, a: p(t, FLY0 - 0.35, FLY0) * (1 - p(t, FLY1, FLY1 + 0.25))};
+  }
   for (const L of laid) {
-    const ws2 = L.words; const t0 = ws2[0].at - 0.3, t1 = ws2[ws2.length - 1].at + 0.55;
+    const w2 = L.words; const t0 = w2[0].at - 0.3, t1 = w2[w2.length - 1].at + 0.55;
     if (t < t0 || t > t1) continue;
     const a = p(t, t0, t0 + 0.25) * (1 - p(t, t1 - 0.3, t1));
-    if (t <= ws2[0].at) return {x: ws2[0].x - 60, y: ws2[0].y - L.cap.Z * 0.32, a};
-    for (let i = 0; i < ws2.length - 1; i++) if (t <= ws2[i + 1].at) { const k = inOut(clamp((t - ws2[i].at) / (ws2[i + 1].at - ws2[i].at))); return {x: mix(ws2[i].x, ws2[i + 1].x, k), y: mix(ws2[i].y, ws2[i + 1].y, k) - L.cap.Z * 0.32, a}; }
-    const lw = ws2[ws2.length - 1]; return {x: lw.x + 60 * p(t, lw.at, t1), y: lw.y - L.cap.Z * 0.32, a};
+    if (t <= w2[0].at) return {x: w2[0].x - 60, y: w2[0].y - L.cap.Z * 0.32, a};
+    for (let i = 0; i < w2.length - 1; i++) if (t <= w2[i + 1].at) { const k = inOut(clamp((t - w2[i].at) / (w2[i + 1].at - w2[i].at))); return {x: mix(w2[i].x, w2[i + 1].x, k), y: mix(w2[i].y, w2[i + 1].y, k) - L.cap.Z * 0.32, a}; }
+    const lw = w2[w2.length - 1]; return {x: lw.x + 60 * p(t, lw.at, t1), y: lw.y - L.cap.Z * 0.32, a};
   }
   return null;
-};
-
-/* ---------------------------------------------------------------- the crown's screen box at the end (image = threads) */
-const crownBox = () => {
-  const c = cam(AT + 0.01), size = F.CROWN.size * CROWN_S;
-  const a: Proj = {sx: 0, sy: 0, depth: 1, ok: true}; project(c, XG, CROWN_TOP + size / 2, 0, a);
-  return {cx: a.sx, cy: a.sy, size: (size * c.F) / a.depth};
 };
 
 export const Looking2: React.FC<{audio?: string}> = ({audio}) => {
@@ -289,19 +540,18 @@ export const Looking2: React.FC<{audio?: string}> = ({audio}) => {
   const t = frame / fps;
   const ready = useReelFonts();
   const laid = useMemo(() => (ready ? CAPS.map(layout) : []), [ready]);
-  const box = useMemo(crownBox, []);
-  const tc = clock(t);
+  const tc = shutWarp(t, AT);
   const off = shutOff(t, AT);
-  const c = cam(t);
-  const lt = laid.length ? lightAt(t, laid, c) : null;
-  const trail = lt ? Array.from({length: 7}, (_, i) => lightAt(t - i * 0.022, laid, cam(t - i * 0.022))).filter((q): q is {x: number; y: number; a: number} => !!q).map((q) => ({x: q.x, y: q.y})) : [];
+  const lt = laid.length ? lightAt(t, laid) : null;
+  const trail = lt ? Array.from({length: 7}, (_, i) => lightAt(t - i * 0.022, laid)).filter((q): q is {x: number; y: number; a: number} => !!q).map((q) => ({x: q.x, y: q.y})) : [];
+  const skyCam = (tt: number) => { const c = cam(Math.min(tt, AT + 2)); return {x: c.x * 0.16, y: c.y * 0.16, z: (c.z + 1000) * -0.00045}; };
   return (
     <AbsoluteFill style={{background: C.bg}}>
-      <LiveSky t={tc} cam={(tt) => skyCam(tt)} off={off} />
-      <Threads t={tc} tPrev={clock(t - 1 / 120)} states={STATES} cam={camRaw} power={1 - 0.85 * off} refl={0.2} under={under} over={over} />
+      <LiveSky t={tc} cam={skyCam} off={off} />
+      <World t={t} ready={ready} />
       {laid.length > 0 && <Captions t={t} laid={laid} />}
       {lt && <LightSprite x={lt.x} y={lt.y} a={lt.a} s={0.62} trail={trail} id="l2" />}
-      <ShutdownOutro t={t} at={AT} cx={box.cx} cy={box.cy} size={box.size} fadeIn={0.7} />
+      <ShutdownOutro t={t} at={AT} fadeIn={0.85} />
       {audio && <Audio src={staticFile(audio)} />}
     </AbsoluteFill>
   );
