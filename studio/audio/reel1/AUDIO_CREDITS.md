@@ -6,11 +6,12 @@
   - sub bass, plucked chord stabs, a warm pad;
   - a felt-piano hook every two bars.
   - At the end card the groove resolves to D major with a pad, a piano arpeggio and a chime on the crown.
-- **UI sound design** is synced to the animation cues in `src/reel/HabitsReel1.tsx`:
-  - a pop as the dot lands and a burst, then typing ticks;
-  - a pop per tag card, and fast ticks while numbers roll;
-  - swipes on the strike-through and highlighters, plus card clicks and check blips;
-  - a low hit on the 1 % panel, and a whoosh as the dots converge;
-  - a bell and shimmer on the crown (old posts' end card, 9 Dec 2026 revision).
+- **Sound design** is synced to the cinematic cut in `src/reel/HabitsReel1.tsx` (9 Dec 2026):
+  - a whoosh as the light streaks in, then a soft shimmer and glassy ticks as it writes each line;
+  - underline swipes, three reminder blooms and the strike-through;
+  - a reverse swell through the push-in, whooshes on the whip pan, tilt and glide;
+  - typing clicks and rolling ticks on the maths, a bloom hit as the card becomes the habit panel, check blips and streak ticks;
+  - a low hit on 1 %, rising blips as the light copies itself, a whoosh into the crown's star;
+  - a bell and shimmer on the crown (old posts' end card).
 - **Voice:** none. Music and sound design only, like the reference.
 - **Master:** −14 LUFS integrated, −1.2 dBTP.

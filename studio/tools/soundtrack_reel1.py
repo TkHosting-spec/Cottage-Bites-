@@ -1,8 +1,8 @@
 """HABITS REEL 01 score: music + UI sound design only (no narrator), like the client's reference motion reel (9 Dec 2026):
 one steady, upbeat 110 BPM groove in B minor (soft four-on-the-floor kick, snaps on 2 and 4, airy hats, sub bass, plucked
-chords, a felt-piano hook) with every animation scored: a pop as the dot bounces, a burst, typing ticks, a pop per tag card,
-fast ticks while numbers roll, a swipe on the strike and highlighter, card thuds, check blips, a low hit on the 1 % panel,
-a whoosh as the dots converge, and a chime on the crown. 100 % original, generated in code (tools/audiolib.py).
+chords, a felt-piano hook) with the cinematic cut scored: the light streaking in, a shimmer and glassy ticks as it writes,
+underline swipes, reminder blooms, the strike, a swell through the push-in, whip and glide whooshes, typing clicks and rolling
+ticks on the maths, a bloom hit, check blips, the 1 % hit, the light copying itself, and a chime on the crown. 100 % original, generated in code (tools/audiolib.py).
 Master -14 LUFS.
 usage: python3 tools/soundtrack_reel1.py <out.wav>
 """
@@ -107,19 +107,8 @@ MUS.add(A.bass_note('D2', 2.6, 160, 0.8), END + 0.3, 0.12)
 for i, nm in enumerate(['A4', 'D5', 'F#5', 'A5']):
     MUS.add(A.felt_piano(nm, 0.5, 3.5), END + 0.3 + i * 0.12, 0.09, pan=-0.3 + 0.2 * i, send=0.7)
 
-# ---------------------------------------------------------------- UI sound design
-SFX.add(pop(700), 0.55, 0.1)                                   # the dot lands
-SFX.add(A.whoosh(0.5, 400, 4000, -0.3, 0.3) * 0.3, 0.8, 0.06)  # it bursts
-SFX.add(A.shimmer(['B6', 'F#7'], 0.9, 0.01, 0.7), 0.85, 0.02, send=0.5)
-for i in range(14):                                            # typing
-    SFX.add(A.tick(2.0 + (i % 3) * 0.12, 0.03, 0.4), 0.9 + i * 0.043, 0.03, pan=0.1)
-SFX.add(A.whoosh(0.45, 300, 3000, 0, 0) * 0.3, S['someday'] - 0.2, 0.06)
-for i in range(6):                                             # a pop per tag card
-    ti = S['someday'] + 0.15 + i * BEAT * 0.5 + 0.22
-    SFX.add(pop(820 + 60 * (i % 3)), ti, 0.07, pan=-0.4 if i % 2 == 0 else 0.4)
-    SFX.add(A.whoosh(0.25, 500, 2500, 0, 0) * 0.2, ti - 0.2, 0.03, pan=-0.4 if i % 2 == 0 else 0.4)
-
-
+# ---------------------------------------------------------------- sound design for the cinematic cut (the light writes,
+# the camera pushes, whips and glides; times follow src/reel/HabitsReel1.tsx)
 def rolling(t0, t1, rate0=26, rate1=6, g=0.022):
     """fast ticks while a number rolls, slowing as it settles"""
     t = t0
@@ -129,30 +118,53 @@ def rolling(t0, t1, rate0=26, rate1=6, g=0.022):
         t += 1 / (rate0 + (rate1 - rate0) * u)
 
 
-rolling(S['someday'] + 0.6, S['someday'] + 2.4)
-SFX.add(A.whoosh(0.35, 800, 5000, -0.4, 0.4) * 0.3, S['head'] - 0.75, 0.05)  # the strike
-SFX.add(A.whoosh(0.5, 300, 2600, 0, 0) * 0.3, S['head'] - 0.15, 0.05)
-SFX.add(A.whoosh(0.35, 700, 4500, -0.3, 0.3) * 0.28, S['head'] + 1.15, 0.045)  # highlighter
-SFX.add(A.whoosh(0.5, 300, 2600, 0, 0) * 0.3, S['f1'] - 0.15, 0.05)
-for tc in (S['f1'] + 0.5, S['f1'] + 0.75, S['f2'] + 0.1, S['f2'] + 0.3):   # formula cards
-    SFX.add(A.wood_click(1.3), tc + 0.12, 0.05)
-    SFX.add(pop(600), tc + 0.12, 0.04)
-rolling(S['f1'] + 1.2, S['f2'] - 0.1)
-rolling(S['f2'] + 0.75, S['sys'] - 0.5, g=0.016)
-SFX.add(A.blip(1480, 0.5), S['f2'] - 0.1, 0.05, send=0.4)
-SFX.add(A.whoosh(0.6, 250, 2200, 0, 0) * 0.35, S['sys'] - 0.3, 0.06)       # the cards slide in
-for i in range(5):
-    SFX.add(A.wood_click(1.0 + 0.08 * i), S['sys'] + 0.25 + i * 0.14, 0.035, pan=-0.3 + 0.15 * i)
-for i in range(4):                                                          # checks
-    SFX.add(A.blip(1320 * (1 + 0.12 * i), 0.35), S['sys'] + 1.12 + i * 0.35, 0.04, pan=0.2, send=0.4)
-SFX.add(A.boom(0.35, 1.6, 70, 40), S['pct'], 0.07)                          # the 1 % panel
-SFX.add(snap(), S['pct'], 0.12, send=0.4)
-SFX.add(A.whoosh(0.4, 400, 3600, 0, 0) * 0.3, S['pct'] - 0.25, 0.05)
-SFX.add(A.whoosh(0.5, 300, 2600, 0, 0) * 0.3, S['mot'] - 0.15, 0.05)
-SFX.add(A.air(0.9, 0.4, 0.4) * 0.4, S['mot'] + 0.7, 0.04)                   # motivation fades
-SFX.add(A.whoosh(0.6, 2000, 400, 0, 0) * 0.3, S['mot'] + 0.9, 0.05)          # the dots converge
-SFX.add(A.whoosh(0.35, 700, 4500, -0.3, 0.3) * 0.28, S['mot'] + 1.15, 0.045)
-SFX.add(A.bell('D6', 3.0, 1.2), END + 0.35, 0.06, send=0.6)                 # the crown (old posts' end card)
+def writing(t0, t1, words):
+    """the light writing a line: a soft shimmer under it and a glassy tick as each word lights up"""
+    SFX.add(A.shimmer(['B6', 'F#7'], t1 - t0 + 0.4, 0.08, 0.3), t0, 0.012, send=0.6)
+    for i, tw in enumerate(words):
+        SFX.add(A.blip(1760 * (1 + 0.06 * (i % 3)), 0.25), tw, 0.022, pan=-0.3 + 0.2 * i, send=0.5)
+
+
+SFX.add(A.whoosh(0.8, 300, 3200, -0.6, 0.0) * 0.3, 0.0, 0.06)                 # the light streaks in
+writing(0.72, 1.32, [0.78, 1.08])                                              # I'll start
+writing(1.56, 2.34, [1.62, 1.9])                                               # on Monday.
+for tu in (2.4, 6.54, 18.1):                                                   # underlines
+    SFX.add(A.whoosh(0.35, 700, 4500, 0.3, -0.3) * 0.28, tu, 0.04)
+for i, tl in enumerate((3.02, 3.30, 3.58)):                                    # three reminders bloom
+    SFX.add(A.whoosh(0.22, 600, 2600, 0, 0) * 0.2, tl - 0.2, 0.025)
+    SFX.add(pop(820 + 70 * i), tl, 0.05, pan=-0.2 + 0.2 * i)
+    SFX.add(A.blip(1320 * (1 + 0.1 * i), 0.4), tl + 0.01, 0.025, send=0.5)
+SFX.add(A.whoosh(0.3, 800, 5000, -0.4, 0.4) * 0.3, 3.96, 0.05)                 # the strike
+SFX.add(A.reverse_swell(0.75, 300, 6000) * 0.5, 4.22, 0.05)                    # push in through "Monday"
+SFX.add(A.boom(0.25, 1.4, 66, 38), 4.95, 0.045)
+SFX.add(A.whoosh(0.5, 300, 2600, -0.5, 0) * 0.25, 5.3, 0.04)                   # the light returns
+writing(5.72, 6.5, [5.78, 5.98, 6.18, 6.26])                                   # You need a system.
+SFX.add(A.whoosh(0.7, 250, 2600, -0.6, 0.6) * 0.35, 6.8, 0.06)                 # whip pan
+for tc in (7.62, 7.86, 8.04, 9.98, 10.2, 10.38):                               # the light types the maths
+    SFX.add(A.wood_click(1.3), tc, 0.04)
+rolling(8.3, 9.6)
+SFX.add(A.blip(1480, 0.5), 9.6, 0.05, send=0.4)
+SFX.add(A.whoosh(0.35, 400, 2000, 0.3, -0.3) * 0.2, 9.65, 0.03)
+rolling(10.6, 11.45, g=0.016)
+SFX.add(A.riser(0.45, 220, 1200) * 0.4, 11.55, 0.04)                           # the card blooms into the panel
+SFX.add(A.boom(0.3, 1.5, 70, 40), 12.0, 0.06)
+SFX.add(A.shimmer(['B6', 'D7', 'F#7'], 1.3, 0.01, 1.0), 12.0, 0.025, send=0.6)
+for i in range(4):                                                             # checks
+    SFX.add(A.blip(1320 * (1 + 0.12 * i), 0.35), 12.66 + i * 0.42, 0.04, pan=0.2, send=0.4)
+for j in range(7):                                                             # the streak lights up
+    SFX.add(A.tick(2.4, 0.03, 0.3), 14.25 + j * 0.108, 0.025, pan=-0.3 + 0.1 * j)
+rolling(14.15, 14.9, g=0.012)
+SFX.add(A.whoosh(0.6, 300, 3000, 0, 0) * 0.3, 15.0, 0.06)                      # tilt up
+SFX.add(A.boom(0.35, 1.6, 70, 40), 15.3, 0.07)                                 # 1 %
+SFX.add(snap(), 15.3, 0.1, send=0.4)
+SFX.add(A.shimmer(['F#6', 'B6', 'D7'], 1.1, 0.05, 0.6), 15.45, 0.02, send=0.6)  # the ring
+SFX.add(A.whoosh(0.6, 300, 2600, 0.5, -0.5) * 0.3, 16.62, 0.05)                # glide left
+SFX.add(A.air(0.9, 0.4, 0.4) * 0.4, 17.5, 0.04)                                # motivation fades
+writing(17.42, 18.08, [17.48, 17.82])                                          # Discipline compounds.
+for g in range(4):                                                             # one light copies itself
+    SFX.add(A.blip(1100 * (1.19 ** g), 0.3), 18.5 + g * 0.13, 0.035, pan=-0.3 + 0.2 * g, send=0.5)
+SFX.add(A.whoosh(0.6, 2000, 400, 0, 0) * 0.3, 19.05, 0.05)                     # the lights fly into the crown's star
+SFX.add(A.bell('D6', 3.0, 1.2), END + 0.35, 0.06, send=0.6)                    # the crown (old posts' end card)
 SFX.add(A.shimmer(['A6', 'D7', 'F#7'], 2.4, 0.05, 1.8), END + 0.35, 0.025, send=0.6)
 
 room = A.make_ir(1.6, 0.6, 0.3, 0.012, 21).astype(np.float32)
