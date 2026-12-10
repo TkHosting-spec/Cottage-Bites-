@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout · Millionaire Habits OS</title>
+<meta name="description" content="Get the Millionaire Habits OS guides. Instant PDF download, secure checkout by Payhip.">
+<meta name="theme-color" content="#090B10">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/crown.png">
+<meta property="og:title" content="Millionaire Habits OS · Guides">
+<meta property="og:description" content="Nine short guides on mindset, daily systems and income. Instant PDF download.">
+<meta property="og:image" content="https://mhos.mhos.workers.dev/assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&display=swap">
+<style>
+:root {
+  --obsidian: #090B10; --graphite: #171D29; --silver: #D9E3F2; --mute: #8A96AD; --line: rgba(217,227,242,.14);
+  --glass: rgba(14,18,27,.62); --blue: #397DFF; --glow: #8DB5FF; --blue-soft: rgba(57,125,255,.32);
+  --font: "Outfit", "Helvetica Neue", Arial, sans-serif; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--obsidian); scroll-behavior: smooth; }
+body { margin: 0; background: var(--obsidian); color: var(--silver); font-family: var(--font); font-weight: 300; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.025em; line-height: 1.06; text-wrap: balance; }
+em { font-style: normal; color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left)); }
+.label { font-size: .7rem; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--mute); }
+.label b { color: var(--blue); font-weight: 600; }
+
+/* the same night sky as the site: stars, a soft blue glow, dark corners */
+.sky { position: fixed; inset: 0; z-index: -1; background:
+  radial-gradient(ellipse 60% 45% at 50% 0%, rgba(57,125,255,.16), transparent 70%),
+  radial-gradient(ellipse 90% 70% at 50% 40%, transparent 55%, rgba(0,0,0,.55) 100%), var(--obsidian); }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+header.top { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(9,11,16,.7); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 500; letter-spacing: .22em; font-size: .78rem; text-transform: uppercase; }
+.brand img { width: 34px; height: 34px; object-fit: contain; }
+.back { font-size: .85rem; color: var(--mute); text-decoration: none; }
+.back:hover { color: var(--silver); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--silver); font: 500 .95rem var(--font); text-decoration: none; cursor: pointer; transition: transform .25s, box-shadow .25s, background .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 8px 30px var(--blue-soft); }
+.btn-primary:hover { box-shadow: 0 12px 40px rgba(57,125,255,.5); }
+.btn[aria-disabled="true"] { opacity: .5; pointer-events: none; box-shadow: none; }
+.btn .arrow { transition: transform .25s; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.hero { padding: clamp(48px, 9vw, 104px) 0 clamp(28px, 5vw, 56px); text-align: center; }
+.hero h1 { font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.4rem); margin: 18px auto 20px; max-width: 16ch; }
+.hero p.lead { color: var(--mute); max-width: 52ch; margin-inline: auto; font-size: 1.08rem; }
+.trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin-top: 30px; font-size: .86rem; color: var(--mute); }
+.trust span { display: inline-flex; align-items: center; gap: 8px; }
+.trust svg { width: 16px; height: 16px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.founding { display: inline-block; margin-top: 26px; padding: 9px 18px; border: 1px solid var(--blue-soft); border-radius: 999px; background: rgba(57,125,255,.08); font-size: .85rem; }
+.founding b { color: var(--glow); font-weight: 500; }
+
+/* bundle */
+.bundle { position: relative; margin: 8px 0 clamp(36px, 6vw, 64px); padding: clamp(24px, 4vw, 44px); border-radius: 28px; border: 1px solid var(--blue-soft); background: linear-gradient(135deg, rgba(57,125,255,.14), rgba(14,18,27,.7) 55%); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; overflow: hidden; }
+.bundle::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--a, 0deg), transparent 0 70%, var(--glow) 85%, transparent 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 7s linear infinite; pointer-events: none; }
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spin { to { --a: 360deg; } }
+.bundle h2 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.7rem); margin: 12px 0 14px; }
+.bundle p { color: var(--mute); max-width: 46ch; }
+.bundle ul { list-style: none; margin: 18px 0 24px; padding: 0; display: grid; gap: 8px; font-size: .95rem; }
+.bundle li::before { content: "✓"; color: var(--blue); margin-right: 10px; font-weight: 600; }
+.fan { position: relative; height: clamp(260px, 32vw, 360px); }
+.fan img { position: absolute; left: 50%; top: 50%; width: clamp(220px, 28vw, 330px); aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 50px rgba(0,0,0,.55); transform: translate(-50%, -50%) translate(calc(var(--i) * 22px), calc(var(--i) * 38px)) rotate(calc(var(--i) * 3deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.bundle:hover .fan img { transform: translate(-50%, -50%) translate(calc(var(--i) * 30px), calc(var(--i) * 48px)) rotate(calc(var(--i) * 4deg)); }
+.price-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.price { font-size: 2.2rem; font-weight: 600; letter-spacing: -.02em; }
+.price small { font-size: .9rem; font-weight: 300; color: var(--mute); margin-left: 6px; }
+.was { color: var(--mute); text-decoration: line-through; }
+.save { font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--obsidian); background: var(--glow); padding: 4px 10px; border-radius: 999px; }
+
+/* products */
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+.sec-head h2 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.7rem); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mute); font: 400 .82rem var(--font); cursor: pointer; transition: .2s; }
+.chip:hover { color: var(--silver); border-color: var(--blue-soft); }
+.chip[aria-pressed="true"] { background: rgba(57,125,255,.16); border-color: var(--blue); color: var(--silver); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 22px; }
+.card { display: flex; flex-direction: column; border-radius: 24px; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s; }
+.card:hover { transform: translateY(-6px); border-color: var(--blue-soft); box-shadow: 0 26px 60px rgba(0,0,0,.45), 0 0 0 1px var(--blue-soft); }
+.card .media { position: relative; aspect-ratio: 16 / 9; background: var(--graphite); overflow: hidden; }
+.card .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.card:hover .media img { transform: scale(1.05); }
+.card .media::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgba(14,18,27,.85)); pointer-events: none; }
+.card .tag { position: absolute; left: 14px; top: 14px; font-size: .66rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--silver); background: rgba(9,11,16,.7); border: 1px solid var(--line); padding: 5px 11px; border-radius: 999px; }
+.card .body { display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 24px; flex: 1; }
+.card h3 { font-size: 1.35rem; }
+.card .sub { color: var(--glow); font-size: .9rem; font-weight: 400; }
+.card .blurb { color: var(--mute); font-size: .95rem; }
+.card ul { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 6px; font-size: .9rem; }
+.card li::before { content: "✓"; color: var(--blue); margin-right: 10px; font-weight: 600; }
+.card .meta { font-size: .78rem; color: var(--mute); letter-spacing: .04em; }
+.card .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.card .price { font-size: 1.5rem; }
+.preview-link { background: none; border: 0; color: var(--mute); font: 400 .82rem var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 0; text-align: left; }
+.preview-link:hover { color: var(--silver); }
+
+/* trust + faq */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: clamp(48px, 8vw, 96px) 0; }
+.step { padding: 24px; border-radius: 20px; border: 1px solid var(--line); background: var(--glass); }
+.step .n { font-size: .72rem; letter-spacing: .3em; color: var(--blue); font-weight: 600; }
+.step h3 { font-size: 1.1rem; margin: 10px 0 8px; }
+.step p { color: var(--mute); font-size: .92rem; }
+.faq { max-width: 760px; margin: 0 auto clamp(56px, 9vw, 110px); }
+.faq h2 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.7rem); text-align: center; margin-bottom: 28px; }
+details { border-bottom: 1px solid var(--line); padding: 18px 4px; }
+summary { cursor: pointer; font-weight: 500; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--blue); font-size: 1.4rem; line-height: 1; transition: transform .3s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--mute); margin-top: 12px; }
+footer { border-top: 1px solid var(--line); padding: 34px 0 calc(34px + env(safe-area-inset-bottom)); text-align: center; color: var(--mute); font-size: .85rem; }
+footer img { width: 40px; margin: 0 auto 12px; }
+
+/* sample pages dialog */
+dialog { border: 1px solid var(--line); border-radius: 24px; background: rgba(14,18,27,.96); color: var(--silver); padding: 0; width: min(94vw, 860px); max-height: 90vh; overflow: auto; }
+dialog::backdrop { background: rgba(5,7,11,.78); backdrop-filter: blur(6px); }
+.dlg { padding: clamp(20px, 3vw, 34px); }
+.dlg .x { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--silver); font-size: 1.2rem; cursor: pointer; }
+.dlg .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+.dlg .pages img { border-radius: 10px; border: 1px solid var(--line); width: 100%; }
+
+/* mobile bar */
+.mbar { display: none; }
+@media (max-width: 760px) {
+  .bundle { grid-template-columns: 1fr; }
+  .fan { order: -1; height: 240px; }
+  .card .foot { flex-wrap: wrap; }
+  .mbar { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; }
+  .mbar .btn { width: 100%; }
+  body { padding-bottom: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><canvas id="stars"></canvas></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Millionaire Habits OS home"><img src="assets/crown.png" alt="" width="34" height="34"><span>Millionaire Habits OS</span></a>
+    <a class="back" href="index.html">← Back to the site</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="label">The <b>guides</b></div>
+    <h1>Build the habits. <em>Become the person.</em></h1>
+    <p class="lead">Short, practical guides on mindset, your daily system and income. Pay once, download the PDF instantly, keep it forever.</p>
+    <div class="trust" role="list">
+      <span role="listitem"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Instant PDF download</span>
+      <span role="listitem"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Secure checkout by Payhip</span>
+      <span role="listitem"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Card, Apple Pay, Google Pay &amp; PayPal</span>
+      <span role="listitem"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Yours to keep, no subscription</span>
+    </div>
+    <div class="founding" id="founding" hidden>Founding list: use code <b id="foundingCode"></b> at checkout for <b>20% off</b></div>
+  </section>
+
+  <section class="wrap" aria-labelledby="bundleTitle">
+    <div class="bundle" id="bundle">
+      <div>
+        <div class="label"><b>Best value</b> · the full system</div>
+        <h2 id="bundleTitle">The complete Millionaire Habits OS</h2>
+        <p>All nine guides in one download, from how you think, to what you do every day, to what you build.</p>
+        <ul>
+          <li>All nine guides, three layers: Mindset, Daily system, Income</li>
+          <li>Every future update to these guides</li>
+          <li>One payment, one link, one download</li>
+        </ul>
+        <div class="price-row"><span class="price" id="bundlePrice"></span><span class="was" id="bundleWas" hidden></span><span class="save" id="bundleSave" hidden></span></div>
+        <a class="btn btn-primary" id="bundleBuy" target="_blank" rel="noopener">Get the complete system <span class="arrow">→</span></a>
+      </div>
+      <div class="fan" id="fan" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="guides" aria-labelledby="guidesTitle">
+    <div class="sec-head">
+      <h2 id="guidesTitle">Or pick one guide</h2>
+      <div class="chips" id="chips" role="group" aria-label="Filter guides"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap steps" aria-label="How it works">
+    <div class="step"><div class="n">01</div><h3>Choose</h3><p>Pick one guide or the full system. Click Buy to open the secure Payhip checkout.</p></div>
+    <div class="step"><div class="n">02</div><h3>Pay securely</h3><p>Payhip handles the payment and your card details. We never see or store them.</p></div>
+    <div class="step"><div class="n">03</div><h3>Download instantly</h3><p>Your PDF is available the moment you pay, and a copy is sent to your email.</p></div>
+  </section>
+
+  <section class="wrap faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Before you buy</h2>
+    <details><summary>What do I get?</summary><p>A PDF guide you can read on your phone, tablet or computer. Each single guide is a short, practical read of about ten pages: the idea, the framework, and what to do with it.</p></details>
+    <details><summary>How do I receive it?</summary><p>Straight after payment you get a download link on the confirmation page, and the same link by email. If it doesn't arrive, check your spam folder or contact us and we'll resend it.</p></details>
+    <details><summary>Which payment methods work?</summary><p>Major debit and credit cards, Apple Pay, Google Pay and PayPal, depending on your country. Checkout is run by Payhip, so payment details never touch this website.</p></details>
+    <details><summary>Can I get a refund?</summary><p>These are instant digital downloads, so we can't take them back once delivered. If something is wrong with your file, or you were charged by mistake, message us and we'll make it right.</p></details>
+    <details><summary>What is the founding-list discount?</summary><p>Everyone who joined the founding list gets 20% off at launch. Use the code you were sent at checkout. If you haven't joined yet, you can still do it on the main site.</p></details>
+    <details><summary>I can't see the Buy button working</summary><p>Some browser extensions block checkout pop-ups. Open the link in a new tab, or turn the blocker off for this page, then try again.</p></details>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/crown.png" alt="">
+  <div>© <span id="yr"></span> Millionaire Habits OS · by Tk♛</div>
+  <div style="margin-top:6px"><a href="https://x.com/_themhos" target="_blank" rel="noopener">@_themhos</a></div>
+</footer>
+
+<div class="mbar"><a class="btn btn-primary" href="#bundle">See the complete system <span class="arrow">↑</span></a></div>
+
+<dialog id="peek"><div class="dlg">
+  <button class="x" type="button" aria-label="Close" data-close>×</button>
+  <div class="label" id="peekCat"></div><h3 id="peekTitle" style="font-size:1.6rem;margin-top:8px"></h3>
+  <div class="pages"><img id="peekA" alt=""><img id="peekB" alt=""></div>
+</div></dialog>
+
+<script>
+/* ============================== EDIT HERE ==============================
+   For each guide set `price` (e.g. '£9') and `link` (its Payhip product link, e.g. 'https://payhip.com/b/AbC12').
+   Bundle: set BUNDLE.price / BUNDLE.link (and `was` if you want a "was £X" and the saving shown).
+   Until a link is set the Buy button stays disabled and says "Coming soon", so nothing broken can go live.
+   FOUNDING_CODE: the Payhip coupon for the 20% founding discount (leave '' to hide the notice).
+   ======================================================================= */
+const FOUNDING_CODE = '';
+const STORE = 'https://payhip.com/mhos';
+const BUNDLE = {price: '', was: '', link: ''};
+const GUIDES = [
+  {slug: 'millionaire-mindset', title: 'Millionaire Mindset', sub: 'The Foundation of Your Success', cat: 'Mindset', blurb: 'Your first step in the system: think long-term, learn from failure, and see opportunity where others see obstacles.', inside: ['Think in years, not days', 'Turn failure into feedback', 'Spot opportunity where others see obstacles'], price: '', link: ''},
+  {slug: 'confidence-accelerator', title: 'Confidence Accelerator', sub: 'Build Unshakeable Self-Belief', cat: 'Mindset', blurb: 'Mindset shifts, daily confidence habits and a plan for facing fear, so you act before you feel ready.', inside: ['Mindset shifts that change how you see yourself', 'Daily confidence habits', 'A plan for facing fear'], price: '', link: ''},
+  {slug: 'self-sabotage', title: 'Why You Keep Self-Sabotaging Yourself', sub: 'Break the Loop', cat: 'Mindset', blurb: 'Find the hidden saboteur, see the loop that keeps you stuck, and swap it for one that moves you forward.', inside: ['Find your hidden saboteur', 'See the loop that keeps you stuck', 'Swap it for one that moves you forward'], price: '', link: ''},
+  {slug: 'daily-habits', title: 'Daily Habits & Routines', sub: 'Small Actions, Big Results', cat: 'Daily system', blurb: 'Morning, focus and evening routines built from tiny changes that compound into a different life.', inside: ['A morning routine you can keep', 'A focus routine for real work', 'An evening routine that sets up tomorrow'], price: '', link: ''},
+  {slug: 'morning-mastery', title: 'Morning Mastery', sub: "How the World's Most Successful People Start Their Day", cat: 'Daily system', blurb: 'Wake-up, movement, planning and protecting your first hour, so the rest of the day follows.', inside: ['Wake up without the fight', 'Movement and planning', 'How to protect your first hour'], price: '', link: ''},
+  {slug: 'focus-os', title: 'The Focus OS', sub: 'Eliminate Distractions and Execute Daily', cat: 'Daily system', blurb: 'The 1–3 priority rule, deep focus blocks and a digital noise detox for getting real work done.', inside: ['The 1–3 priority rule', 'Deep focus blocks', 'A digital noise detox'], price: '', link: ''},
+  {slug: 'zero-decision', title: 'Zero-Decision Living', sub: 'Master Progress Without Overthinking', cat: 'Daily system', blurb: 'Fixed time blocks, default modes and decision rules that remove the daily debate with yourself.', inside: ['Fixed time blocks', 'Default modes for ordinary days', 'Decision rules that end the daily debate'], price: '', link: ''},
+  {slug: 'invisible-skill', title: "The Invisible Skill You're Missing", sub: 'The One Skill That Makes Everything Else Work', cat: 'Daily system', blurb: 'Consistent execution: a four-step framework and a seven-day test to finally follow through.', inside: ['A four-step execution framework', 'A seven-day follow-through test', 'Why consistency beats talent'], price: '', link: ''},
+  {slug: 'first-online-dollar', title: 'Make Your First Online Dollar', sub: 'Effortlessly in 24 Hours Using AI', cat: 'Income', blurb: 'Choose a niche, create a digital product with AI, set up a store and market it to make your first sale.', inside: ['Choose a niche', 'Create a digital product with AI', 'Set up a store and make your first sale'], price: '', link: ''},
+];
+/* ======================================================================= */
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+$('#yr').textContent = new Date().getFullYear();
+
+/* Buy button: live only when a Payhip link is set (opens the secure checkout in a new tab) */
+function buy(link, label) {
+  return link
+    ? `<a class="btn btn-primary" href="${esc(link)}" target="_blank" rel="noopener">${label} <span class="arrow">→</span></a>`
+    : `<a class="btn" aria-disabled="true" role="link" tabindex="-1">Coming soon</a>`;
+}
+
+/* founding discount note */
+if (FOUNDING_CODE) { $('#foundingCode').textContent = FOUNDING_CODE; $('#founding').hidden = false; }
+
+/* bundle */
+$('#bundlePrice').innerHTML = BUNDLE.price ? esc(BUNDLE.price) + '<small>one-time</small>' : '<small>Price set at launch</small>';
+if (BUNDLE.was) { $('#bundleWas').textContent = BUNDLE.was; $('#bundleWas').hidden = false; }
+if (BUNDLE.was && BUNDLE.price) {
+  const n = (v) => parseFloat(String(v).replace(/[^0-9.]/g, ''));
+  const save = Math.round((1 - n(BUNDLE.price) / n(BUNDLE.was)) * 100);
+  if (save > 0) { $('#bundleSave').textContent = `Save ${save}%`; $('#bundleSave').hidden = false; }
+}
+const bb = $('#bundleBuy');
+if (BUNDLE.link) { bb.href = BUNDLE.link; } else { bb.removeAttribute('href'); bb.setAttribute('aria-disabled', 'true'); bb.textContent = 'Coming soon'; }
+const fanGuides = [GUIDES[0], GUIDES[1], GUIDES[5], GUIDES[4], GUIDES[8]];
+$('#fan').innerHTML = fanGuides.map((g, i) => `<img src="assets/covers/${g.slug}.webp" alt="" style="--i:${i - 2}" loading="lazy">`).join('');
+
+/* guide cards */
+const cats = ['All', ...new Set(GUIDES.map((g) => g.cat))];
+let cat = 'All';
+function render() {
+  $('#chips').innerHTML = cats.map((c) => `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join('');
+  $('#grid').innerHTML = GUIDES.map((g, i) => ({g, i})).filter(({g}) => cat === 'All' || g.cat === cat).map(({g, i}) => `
+    <article class="card">
+      <div class="media"><span class="tag">${esc(g.cat)}</span><img src="assets/covers/${g.slug}.webp" alt="Cover of ${esc(g.title)}" loading="lazy"></div>
+      <div class="body">
+        <h3>${esc(g.title)}</h3>
+        <p class="sub">${esc(g.sub)}</p>
+        <p class="blurb">${esc(g.blurb)}</p>
+        <ul>${g.inside.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <p class="meta">PDF · about 10 pages · instant download</p>
+        <button class="preview-link" type="button" data-peek="${i}">Look inside: two sample pages</button>
+        <div class="foot"><span class="price">${g.price ? esc(g.price) : '<small>Price at launch</small>'}</span>${buy(g.link, 'Buy now')}</div>
+      </div>
+    </article>`).join('');
+}
+render();
+$('#chips').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; render(); } });
+
+/* sample pages */
+const peek = $('#peek');
+$('#grid').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-peek]'); if (!b) return;
+  const g = GUIDES[+b.dataset.peek];
+  $('#peekCat').textContent = g.cat; $('#peekTitle').textContent = g.title;
+  $('#peekA').src = `assets/pages/${g.slug}-2.webp`; $('#peekA').alt = `A page from ${g.title}`;
+  $('#peekB').src = `assets/pages/${g.slug}-5.webp`; $('#peekB').alt = `Another page from ${g.title}`;
+  peek.showModal();
+});
+peek.addEventListener('click', (e) => { if (e.target === peek || e.target.closest('[data-close]')) peek.close(); });
+
+/* the banner stars: a quiet, slowly drifting field behind everything */
+(() => {
+  const c = $('#stars'), x = c.getContext('2d'); let w, h, S = [];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); w = c.width = innerWidth * d; h = c.height = innerHeight * d; S = Array.from({length: Math.round(innerWidth * innerHeight / 5200)}, () => ({x: Math.random() * w, y: Math.random() * h, r: (.4 + Math.random() * 1.3) * d, p: Math.random() * 6, s: .02 + Math.random() * .08})); };
+  const draw = (t) => { x.clearRect(0, 0, w, h); for (const s of S) { const a = .25 + .55 * (.5 + .5 * Math.sin(t / 1400 + s.p)); x.fillStyle = `rgba(217,227,242,${a})`; x.beginPath(); x.arc(s.x, (s.y + t * s.s * .02) % h, s.r, 0, 6.283); x.fill(); } if (!reduce) requestAnimationFrame(draw); };
+  fit(); addEventListener('resize', fit); requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

@@ -18,3 +18,9 @@ In `page.html`, in the `EDIT HERE` block: set `LAUNCHED = true`, and give each g
 Buttons switch to "Buy now". Then run `python3 build.py` and redeploy.
 
 `page.html` is the source used for the claude.ai preview; `index.html` is the same page wrapped for normal hosting. The 3D world uses three.js (r128) and Lenis from public CDNs, with an automatic fallback if WebGL is unavailable.
+
+## Store / checkout page (`checkout.html`)
+Standalone store page: complete-system bundle, nine guide cards with descriptions and sample pages, trust strip, how it works, FAQ.
+Payments run on Payhip (card, Apple Pay, Google Pay, PayPal); each Buy button opens that product's Payhip checkout in a new tab.
+Fill the `EDIT HERE` block in `checkout.html`: `price` and `link` for each guide, `BUNDLE.price/was/link`, and `FOUNDING_CODE` (the Payhip coupon for the 20% founding discount).
+Buttons stay "Coming soon" (disabled) until a link is set. Add `checkout.html` to the upload zip next to `index.html`.
