@@ -69,6 +69,17 @@ export const pool = (g: G, c: Cam, x: number, z: number, r: number, a: number, r
   });
 };
 
+/** a thin ring of light lying flat on the floor (a soft ripple), radius r in world units */
+export const ring = (g: G, c: Cam, x: number, z: number, r: number, a: number, w = 5) => {
+  if (a <= 0.003 || r <= 1) return;
+  onFloor(g, c, x, z, r, (rx) => {
+    const prev = g.globalCompositeOperation; g.globalCompositeOperation = 'lighter';
+    g.strokeStyle = `rgba(141,181,255,${0.5 * a})`; g.lineWidth = w * 3; g.beginPath(); g.arc(0, 0, rx, 0, TAU); g.stroke();
+    g.strokeStyle = `rgba(220,232,255,${0.8 * a})`; g.lineWidth = w; g.beginPath(); g.arc(0, 0, rx, 0, TAU); g.stroke();
+    g.globalCompositeOperation = prev;
+  });
+};
+
 /** the stage spotlight: a soft cone from (sx, sy, sz) down to a pool lying flat on the floor at (px, pz) */
 export const spotP = (g: G, c: Cam, t: number, sx: number, sy: number, sz: number, px: number, pz: number, pw: number, a: number, seed = 0) => {
   if (a <= 0.003 || pz - c.z < 90) return;
