@@ -309,7 +309,7 @@ const D: Record<string, React.FC<DP>> = {
   /* it's the order, then everyone else first, you last: the five line up and get their numbers (savings is number five);
      then the pay comes in coin by coin, each takes its share in turn, and nothing reaches the jar */
   order: ({k, d, ev}) => {
-    const a = E(ev, 0, 0.2), c0 = E(ev, 1, 1.0), a2 = E(ev, 2, c0 + 1.0), b = E(ev, 3, d * 0.85); const src = {x: CX - 700, y: GY - 560};
+    const a = E(ev, 0, 0.2), c0 = E(ev, 1, 1.0), a2 = E(ev, 2, c0 + 1.0), b = E(ev, 3, d * 0.85); const src = {x: CX - 450, y: GY - 560};
     const per = [6, 3, 3, 3]; const tot = 15; const dt = Math.min(0.17, (b - c0 - 0.6) / tot);
     const coins = range(tot).map((i) => { let n = i, tgt = 0; while (n >= per[tgt]) { n -= per[tgt]; tgt++; } return {t0: c0 + 0.1 + i * dt, tgt}; });
     const pipeIn = p(k, c0 - 0.4, c0);
