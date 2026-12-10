@@ -101,6 +101,7 @@ import {Deserve, DESERVE_SECONDS} from './deserve/Deserve';
 import {Monday, MONDAY_SECONDS} from './monday/Monday';
 import {Multitask, MULTITASK_SECONDS} from './multitask/Multitask';
 import {Ordinary, ORDINARY_SECONDS} from './ordinary/Ordinary';
+import {FirstVersion, FIRSTVER_SECONDS} from './firstver/FirstVersion';
 import {Diary, DIARY_SECONDS} from './diary/Diary';
 import {Short} from './shorts/Short';
 import Q3TL from './shorts/quiet3.json';
@@ -241,6 +242,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="MondayMomentum" component={Monday} durationInFrames={Math.round(MONDAY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
       <Composition id="MultitaskFlex" component={Multitask} durationInFrames={Math.round(MULTITASK_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
       <Composition id="AutomateOrdinary" component={Ordinary} durationInFrames={Math.round(ORDINARY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+      <Composition id="FirstVersion" component={FirstVersion} durationInFrames={Math.round(FIRSTVER_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="LuxFilm1" component={LuxFilm1} durationInFrames={Math.round(LUX1_SECONDS * LUX1_FPS)} fps={LUX1_FPS} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="AmbitionThumb" component={AmbitionThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RicherDocPreview" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 30)} fps={30} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />

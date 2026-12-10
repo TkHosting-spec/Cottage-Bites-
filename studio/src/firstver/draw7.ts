@@ -200,7 +200,7 @@ export const easel = (g: G, x: number, y: number, s: number, lum: number, draw: 
   // the canvas
   const cx0 = -160, cy0 = -580, cw = 320, ch = 330;
   g.fillStyle = col(K.dim, lum); g.fillRect(cx0 + 6, cy0 + 6, cw, ch);
-  const cg = g.createLinearGradient(cx0, cy0, cx0 + cw, cy0 + ch); cg.addColorStop(0, col(K.line, lum * 0.82)); cg.addColorStop(1, col(K.mid, lum * 0.78));
+  const cg = g.createLinearGradient(cx0, cy0, cx0 + cw, cy0 + ch); cg.addColorStop(0, col(K.line, lum * 0.6)); cg.addColorStop(1, col(K.mid, lum * 0.55));
   g.fillStyle = cg; g.fillRect(cx0, cy0, cw, ch);
   g.fillStyle = col(K.dim, lum * 1.3); rrect(g, -30, cy0 - 22, 60, 30, 5); g.fill();
   // the star, drawn as a line (dash trick), wiped from the left
