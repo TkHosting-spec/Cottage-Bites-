@@ -352,7 +352,7 @@ const sceneF = (g: G, c: Cam, t: number, P: Pass) => {
 };
 
 /* ---------------------------------------------------------------- G: the blueprint unrolls; progress that's only drawn (x = 9300) */
-const BP = {x0: XG - 400, x1: XG + 400, z0: -120, z1: 1050};
+const BP = {x0: XG - 330, x1: XG + 330, z0: -20, z1: 1050};
 const bpEdge = (t: number) => mix(BP.z0, BP.z1, sm(t, T.planning - 0.05, T.progress - 0.1));
 const ARROW: number[][] = [[XG - 260, 0, 30], [XG - 160, 0, 200], [XG - 40, -70, 380], [XG + 70, -200, 560], [XG + 170, -380, 730], [XG + 250, -560, 880]];
 const CMP = {x: XG + 170, z: 120, r: 150};
@@ -372,16 +372,22 @@ const sceneG = (g: G, c: Cam, t: number, P: Pass) => {
     if (zb > BP.z0 + 2) {
       scr(g);
       const q = [[BP.x0, BP.z0], [BP.x1, BP.z0], [BP.x1, zb], [BP.x0, zb]].map(([x, z]) => proj(c, x, 0, z));
-      const g0 = proj(c, XG, 0, BP.z0), g1 = proj(c, XG, 0, zb);
-      const lg = g.createLinearGradient(0, g0.y, 0, g1.y); lg.addColorStop(0, D.col(D.K.b3, 0.26 * lt, 1, 0.4)); lg.addColorStop(1, D.col(D.K.deep, 1.0 * lt, 1, 0.5));
+      const g0 = proj(c, XG, 0, BP.z0), g1 = proj(c, XG, 0, zb), gm = proj(c, XG, 0, Math.min(zb, BP.z0 + 240));
+      // a dark navy sheet that fades in from the near edge (nothing bright reaches the bottom of the frame)
+      const fm = clamp((gm.y - g0.y) / Math.min(-1, g1.y - g0.y), 0, 0.98);
+      const lg = g.createLinearGradient(0, g0.y, 0, g1.y);
+      lg.addColorStop(0, D.col(D.K.deep, lt, 0, 0.25)); lg.addColorStop(fm, D.col(D.K.deep, lt, 0.9, 0.25)); lg.addColorStop(1, D.col(D.K.deep, 0.85 * lt, 0.9, 0.2));
       g.fillStyle = lg; g.beginPath(); q.forEach((s, i) => (i ? g.lineTo(s.x, s.y) : g.moveTo(s.x, s.y))); g.closePath(); g.fill();
-      g.strokeStyle = `rgba(141,181,255,${0.15 * lt})`; g.lineWidth = 1.4;
+      g.save(); g.clip(); const gr = g.createLinearGradient(0, g0.y, 0, g1.y); gr.addColorStop(0, 'rgba(141,181,255,0)'); gr.addColorStop(fm, `rgba(141,181,255,${0.11 * lt})`); gr.addColorStop(1, `rgba(141,181,255,${0.09 * lt})`); g.strokeStyle = gr; g.lineWidth = 1.4;
       for (let x = BP.x0 + 80; x < BP.x1; x += 80) { const a = proj(c, x, 0, BP.z0), b = proj(c, x, 0, zb); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); }
       for (let z = BP.z0 + 90; z < zb; z += 90) { const a = proj(c, BP.x0, 0, z), b = proj(c, BP.x1, 0, z); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); }
-      g.strokeStyle = `rgba(217,227,242,${0.4 * lt})`; g.lineWidth = 2.2; g.beginPath(); q.forEach((s, i) => (i ? g.lineTo(s.x, s.y) : g.moveTo(s.x, s.y))); g.closePath(); g.stroke();
+      g.restore();
+      // only the far edge and the sides get a fine rim, fading out towards the camera
+      const rim = g.createLinearGradient(0, g0.y, 0, g1.y); rim.addColorStop(0, 'rgba(217,227,242,0)'); rim.addColorStop(fm, `rgba(217,227,242,${0.22 * lt})`); rim.addColorStop(1, `rgba(217,227,242,${0.26 * lt})`);
+      g.strokeStyle = rim; g.lineWidth = 2; g.beginPath(); g.moveTo(q[1].x, q[1].y); g.lineTo(q[2].x, q[2].y); g.lineTo(q[3].x, q[3].y); g.lineTo(q[0].x, q[0].y); g.stroke();
     }
     // the roll: drops, then rolls away as it unrolls
-    if (t > T.planning - 0.45 && at(g, c, zb, P)) V.roll(g, XG, mix(-760, 0, fall), 820, 40, 0.95 * lt);
+    if (t > T.planning - 0.45 && at(g, c, zb, P)) V.roll(g, XG, mix(-760, 0, fall), 680, 40, 0.75 * lt);
   }
   // the arrow of progress rises off the paper, then falls flat: it was only ever drawn
   if (P === 'F' && grow0 > 0.003) {
@@ -400,7 +406,7 @@ const sceneG = (g: G, c: Cam, t: number, P: Pass) => {
     // milestone dots along it
     cut.forEach((q, i) => { if (i === 0 || i === cut.length - 1) return; const s = proj(c, q[0], q[1], q[2]); V.lighter(g, () => D.glowDot(g, s.x, s.y, 30 * s.S, 0.8 * a, '214,228,255')); });
   }
-  if (on(P, CMP.z) && at(g, c, CMP.z, P)) rise(g, sm(t, T.plan7 - 0.4, T.plan7 - 0.05), 200, () => V.compass(g, CMP.x, 0, CMP.r, 0.8 * lt, -1.2 + spin));
+  if (on(P, CMP.z) && at(g, c, CMP.z, P)) rise(g, sm(t, T.plan7 - 0.4, T.plan7 - 0.05), 200, () => V.compass(g, CMP.x, 0, CMP.r, 0.62 * lt, -1.2 + spin));
 };
 
 /* ---------------------------------------------------------------- H: out of the drawer, into the light; a week of people (x = 10800) */
