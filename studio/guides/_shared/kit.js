@@ -5,15 +5,15 @@ var ICONS = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', star: '<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>'
 };
 function icon(n) { return '<div class="ic"><svg viewBox="0 0 24 24">' + ICONS[n] + '</svg></div>'; }
-function sky(seed) {
+function sky(seed, gpos) {
   var s = seed * 9301 + 49297, r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; }, out = '';
   for (var i = 0; i < 150; i++) out += '<circle cx="' + (r() * 1280).toFixed(1) + '" cy="' + (r() * 720).toFixed(1) + '" r="' + (0.4 + Math.pow(r(), 3) * 1.7).toFixed(2) + '" fill="#D9E3F2" opacity="' + (0.2 + r() * 0.7).toFixed(2) + '"/>';
-  var gx = 1190, gy = 70;
+  var gx = gpos ? gpos[0] : 1190, gy = gpos ? gpos[1] : 70;
   out += '<circle cx="' + gx + '" cy="' + gy + '" r="46" fill="#397DFF" opacity=".16"/><polygon points="' + gx + ',' + (gy - 22) + ' ' + (gx + 3) + ',' + (gy - 3) + ' ' + (gx + 22) + ',' + gy + ' ' + (gx + 3) + ',' + (gy + 3) + ' ' + gx + ',' + (gy + 22) + ' ' + (gx - 3) + ',' + (gy + 3) + ' ' + (gx - 22) + ',' + gy + ' ' + (gx - 3) + ',' + (gy - 3) + '" fill="#397DFF"/><circle cx="' + gx + '" cy="' + gy + '" r="3" fill="#fff"/>';
   return '<svg class="sky" viewBox="0 0 1280 720">' + out + '</svg>';
 }
 function slide(n, inner, cls) {
-  return '<section class="s ' + (cls || '') + '">' + sky(n) + inner + '<div class="ft"><span><b>Millionaire Habits OS</b> &nbsp;·&nbsp; ' + GUIDE.name + '</span><span>' + (n < 10 ? '0' + n : n) + '</span></div></section>';
+  return '<section class="s ' + (cls || '') + '">' + sky(n, n === 1 ? GUIDE.glint : null) + inner + '<div class="ft"><span><b>Millionaire Habits OS</b> &nbsp;·&nbsp; ' + GUIDE.name + '</span><span>' + (n < 10 ? '0' + n : n) + '</span></div></section>';
 }
 function hd(kick, title) { return '<div class="kick">' + kick + '</div><h1>' + title + '</h1>'; }
 function ex(txt) { return '<div class="ex">' + icon('pen') + '<p>' + txt + '</p></div>'; }
@@ -45,4 +45,12 @@ function cover(opts) {
   if (v === 'left') return slide(1, art + '<div class="l">' + t + '</div>', 'cover coverL');
   if (v === 'full') return slide(1, '<div class="fullart">' + (opts.svg || img(opts.art)) + '</div><div class="l fl">' + t + '</div>', 'cover coverF');
   return slide(1, '<div class="l">' + t + '</div>' + art, 'cover');
+}
+
+/* original-layout cover: art panel (37.5%) on one side, title block centred on the other, as in the original guides */
+function cover2(o) {
+  var t = '<div class="cvt"><h1>' + o.title + '</h1>' + (o.sub ? '<div class="cvs">' + o.sub + '</div>' : '') + (o.para ? '<p class="cvp">' + o.para + '</p>' : '') + '<div class="cvm">' + o.part + '</div></div>';
+  var art = '<div class="cva"><img src="../_shared/covers/' + o.art + '"></div>';
+  GUIDE.glint = o.side === 'R' ? [70, 70] : null;
+  return slide(1, o.side === 'R' ? t + art : art + t, 'cv ' + (o.side === 'R' ? 'cvR' : 'cvL'));
 }

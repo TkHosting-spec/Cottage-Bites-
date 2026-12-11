@@ -61,6 +61,21 @@ li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 8px; h
 .cover h1 { font-size: 80px; line-height: 1; letter-spacing: -.04em; margin-bottom: 18px; }
 .cover .art { border-radius: 0; border: 0; height: 100%; }
 .cover .sub { font-size: 25px; max-width: 520px; }
+.s.cv { display: grid; padding: 0; }
+.s.cvL { grid-template-columns: 480px 1fr; }
+.s.cvR { grid-template-columns: 1fr 480px; }
+.s.cv > .cva { position: relative; height: 100%; z-index: 1; }
+.s.cv > .cva img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.s.cvL > .cva::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 90px; background: linear-gradient(90deg, transparent, rgba(9,11,16,.55)); }
+.s.cvR > .cva::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 90px; background: linear-gradient(270deg, transparent, rgba(9,11,16,.55)); }
+.cvt { align-self: center; padding: 0 70px 0 80px; z-index: 2; }
+.s.cvR .cvt { padding: 0 60px 0 90px; }
+.cvt h1 { font-size: 54px; line-height: 1.06; letter-spacing: -.035em; font-weight: 600; margin: 0 0 16px; max-width: 640px; }
+.cvs { font-size: 21px; font-weight: 500; color: #E9EEF6; max-width: 600px; line-height: 1.35; margin-bottom: 22px; }
+.cvp { font-size: 14.5px; line-height: 1.6; max-width: 560px; color: #9FB0CB; margin-bottom: 18px; }
+.cvm { font-size: 13.5px; font-weight: 400; color: #8DB5FF; letter-spacing: .02em; max-width: 560px; line-height: 1.5; }
+.s.cv .ft { display: none; }
+
 </style></head>
 <body>
 <script>
@@ -86,7 +101,7 @@ function hd(kick, title) { return '<div class="kick">' + kick + '</div><h1>' + t
 function ex(txt) { return '<div class="ex">' + icon('pen') + '<p>' + txt + '</p></div>'; }
 var S = [];
 /* 1 cover */
-S.push(slide(1, '<div class="l"><div class="kick">Guide 01 of 09 &nbsp;·&nbsp; Mindset</div><h1>Millionaire <em>Mindset</em></h1><div class="sub">The Foundation of Your Success</div><p style="font-size:15px">Your first step in the Millionaire Habits OS: six decisions, six exercises, one week to install them.</p></div><div class="art"><img src="art/mountain.jpg"></div>', 'cover'));
+S.push(slide(1, '<div class="cvt"><h1>Millionaire Mindset: The Foundation of Your Success</h1><div class="cvs">Your first step in the Millionaire Habits OS</div></div><div class="cva"><img src="../_shared/covers/millionaire-mindset.jpg"></div>', 'cv cvR'));
 /* 2 intro */
 S.push(slide(2, hd('Start here', 'Success starts in your <em>mind</em>') +
   '<div class="row" style="margin-top:14px"><div class="col" style="flex:1.2"><p class="sub" style="font-size:19px">A mindset is not a mood. It is the set of default answers you give, without noticing, to a few questions.</p>' +
