@@ -1,246 +1,157 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Millionaire Mindset: The Foundation of Your Success</title>
 <style>
-/* MILLIONAIRE MINDSET: a blueprint. Six levels built on one foundation. Ink-blue drawing paper, blueprint blue lines, mono labels. */
+/* MILLIONAIRE MINDSET: landscape slide guide in the original Millionaire Habits OS design (step cards, icon circles, exercise callouts), recoloured to the house palette with the star sky behind every slide. */
 @font-face { font-family: "IT"; font-weight: 300; src: url("../../public/fonts-reel/inter-tight-latin-300-normal.woff2") format("woff2"); }
 @font-face { font-family: "IT"; font-weight: 400; src: url("../../public/fonts-reel/inter-tight-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IT"; font-weight: 500; src: url("../../public/fonts-reel/inter-tight-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "IT"; font-weight: 600; src: url("../../public/fonts-reel/inter-tight-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "IT"; font-weight: 700; src: url("../../public/fonts-reel/inter-tight-latin-700-normal.woff2") format("woff2"); }
-@font-face { font-family: "MN"; font-weight: 400; src: url("../../public/fonts-reel/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "MN"; font-weight: 700; src: url("../../public/fonts-reel/jetbrains-mono-latin-700-normal.woff2") format("woff2"); }
-@page { size: A4; margin: 20mm 18mm 22mm 22mm; background: #071225; }
-@page :first { margin: 0; }
-:root { --paper: #071225; --ink: #DCE7FA; --line: #397DFF; --soft: #8DB5FF; --dim: #5C7299; --grid: rgba(57,125,255,.09); }
+@page { size: 1280px 720px; margin: 0; }
+:root { --bg: #090B10; --navy: #0B0E14; --deep: #171D29; --blue: #397DFF; --glow: #8DB5FF; --card: #E9EEF6; --line: #C9D1DE; --grey: #4A5670; --dim: #2A3448; --mute: #8A96AD; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: "IT", Arial, sans-serif; font-size: 10pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 6mm 6mm; }
-p { margin: 0 0 .85em; orphans: 3; widows: 3; }
-strong { color: #fff; font-weight: 600; }
-.mono { font-family: "MN", monospace; }
-.cover { position: relative; width: 210mm; height: 297mm; overflow: hidden; page-break-after: always; background: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 6mm 6mm; }
-.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cover .t { position: absolute; left: 20mm; top: 20mm; font-family: "MN"; font-size: 7.6pt; letter-spacing: .22em; color: var(--soft); text-transform: uppercase; line-height: 1.7; }
-.cover h1 { position: absolute; left: 20mm; bottom: 36mm; margin: 0; font-size: 46pt; line-height: .96; letter-spacing: -.04em; font-weight: 700; color: #fff; }
-.cover h1 span { display: block; color: var(--soft); font-weight: 300; font-size: 22pt; letter-spacing: -.01em; margin-top: 8pt; line-height: 1.15; }
-.cover .b { position: absolute; left: 20mm; right: 20mm; bottom: 18mm; display: flex; justify-content: space-between; font-family: "MN"; font-size: 7pt; letter-spacing: .2em; color: var(--dim); text-transform: uppercase; }
-.lvl { page-break-before: always; position: relative; }
-.opener { display: grid; grid-template-columns: 1fr 34mm; gap: 8mm; align-items: end; border-bottom: 1.5px solid var(--line); padding-bottom: 6mm; margin-bottom: 7mm; }
-.opener .n { font-family: "MN"; font-size: 8pt; letter-spacing: .26em; color: var(--soft); text-transform: uppercase; margin-bottom: 6pt; }
-.opener h1 { margin: 0; font-size: 27pt; line-height: 1.04; letter-spacing: -.035em; font-weight: 700; color: #fff; }
-.elev { width: 34mm; height: 30mm; }
-.lead { font-size: 12pt; line-height: 1.45; font-weight: 300; color: #EAF1FF; margin: 0 0 1.1em; }
-h2 { margin: 1.35em 0 .45em; font-size: 12.6pt; font-weight: 600; letter-spacing: -.02em; color: #fff; break-after: avoid; }
-.lab { font-family: "MN"; font-size: 7.6pt; letter-spacing: .24em; text-transform: uppercase; color: var(--line); margin: 1.4em 0 .5em; display: block; break-after: avoid; }
-ul, ol { margin: 0 0 1em; padding: 0; list-style: none; }
-li { position: relative; padding-left: 1.6em; margin-bottom: .45em; }
-ul li::before { content: "+"; position: absolute; left: .1em; top: 0; font-family: "MN"; font-weight: 700; color: var(--line); }
-ol { counter-reset: n; } ol li { counter-increment: n; }
-ol li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: .12em; font-family: "MN"; font-size: 8pt; color: var(--line); }
-ol li { padding-left: 2.3em; }
-.box { position: relative; margin: .9em 0 1em; padding: 10pt 13pt 8pt; border: 1px solid var(--line); background: rgba(7,18,37,.88); break-inside: avoid; }
-.box::before, .box::after { content: ""; position: absolute; width: 7px; height: 7px; background: var(--paper); border: 1px solid var(--line); }
-.box::before { left: -4px; top: -4px; } .box::after { right: -4px; bottom: -4px; }
-.box .h { display: block; font-family: "MN"; font-size: 7.4pt; letter-spacing: .26em; text-transform: uppercase; color: var(--soft); margin-bottom: 6pt; }
-.box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
-.box.spec { background: rgba(57,125,255,.11); }
-.box.rule { text-align: center; border-style: dashed; }
-.box.rule p { font-size: 12.4pt; font-weight: 600; color: #fff; line-height: 1.35; letter-spacing: -.015em; }
-table { width: 100%; border-collapse: collapse; margin: .6em 0 1.1em; font-size: 9.4pt; break-inside: avoid; }
-th { text-align: left; padding: 5pt 7pt; font-family: "MN"; font-size: 7.2pt; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); border-bottom: 1.5px solid var(--line); font-weight: 400; }
-td { padding: 6.5pt 7pt; border-bottom: 1px solid rgba(57,125,255,.28); vertical-align: top; }
-td.r { text-align: right; font-family: "MN"; color: #fff; white-space: nowrap; }
-.sheet { margin: .8em 0 1.2em; padding: 11pt 14pt; border: 1px solid rgba(141,181,255,.4); break-inside: avoid; }
-.sheet .q { display: block; font-size: 9.2pt; font-weight: 600; color: #fff; margin: 9pt 0 1pt; }
-.sheet .q:first-child { margin-top: 0; }
-.sheet .ln { height: 15.5pt; border-bottom: 1px solid rgba(141,181,255,.35); }
-.sched td:first-child { font-family: "MN"; font-size: 8.4pt; color: var(--line); width: 22mm; white-space: nowrap; }
-.small { font-size: 8.4pt; color: var(--dim); line-height: 1.5; }
-.sq { display: inline-block; width: 9pt; height: 9pt; border: 1.3px solid var(--line); margin-right: 7pt; vertical-align: -1pt; }
+html, body { margin: 0; background: var(--bg); color: #D9E3F2; font-family: "IT", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.s { position: relative; width: 1280px; height: 720px; overflow: hidden; page-break-after: always; padding: 70px 80px 70px; background: radial-gradient(ellipse 60% 50% at 88% 8%, rgba(31,79,184,.4), transparent 70%), radial-gradient(ellipse 70% 45% at 8% 105%, rgba(31,79,184,.22), transparent 70%), var(--bg); }
+.s > svg.sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.s { display: flex; flex-direction: column; justify-content: center; padding-top: 54px; padding-bottom: 80px; }
+.s > *:not(svg.sky) { position: relative; z-index: 1; flex: none; }
+.ft { position: absolute !important; left: 80px; right: 80px; bottom: 26px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.ft b { color: var(--glow); font-weight: 500; }
+h1 { margin: 0 0 8px; font-size: 48px; line-height: 1.05; font-weight: 700; letter-spacing: -.03em; color: #fff; }
+h1 em { font-style: normal; color: var(--glow); }
+.kick { font-size: 12px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+p { margin: 0 0 14px; font-size: 18.5px; line-height: 1.55; color: #C9D1DE; font-weight: 300; }
+p b, li b { color: #fff; font-weight: 600; }
+.sub { font-size: 23px; font-weight: 300; line-height: 1.4; color: #E9EEF6; margin: 4px 0 18px; max-width: 760px; }
+.row { display: flex; gap: 22px; }
+.col { flex: 1; min-width: 0; }
+.card { padding: 18px 20px; border-radius: 14px; background: linear-gradient(180deg, rgba(23,29,41,.9), rgba(14,18,27,.85)); border: 1px solid rgba(201,209,222,.14); }
+.card h3 { margin: 12px 0 8px; font-size: 21px; font-weight: 600; letter-spacing: -.01em; color: #fff; }
+.card p { font-size: 16.5px; margin: 0; color: #B6C0D3; line-height: 1.5; }
+.card .lab { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--glow); font-weight: 600; }
+.ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, #6aa0ff, #1F4FB8 72%); box-shadow: 0 0 18px rgba(57,125,255,.45); }
+.ic svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.steps { display: grid; gap: 16px; }
+.step { position: relative; padding: 24px 20px 16px; border-radius: 12px; background: rgba(14,18,27,.85); border: 1px solid rgba(201,209,222,.14); }
+.step::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 12px 12px 0 0; background: linear-gradient(90deg, var(--blue), var(--glow)); }
+.step .n { position: absolute; left: 50%; top: -15px; transform: translateX(-50%); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, #8DB5FF, #1F4FB8 75%); color: #fff; font-weight: 600; font-size: 14px; box-shadow: 0 0 16px rgba(57,125,255,.6); }
+.step h3 { margin: 0 0 5px; font-size: 19.5px; font-weight: 600; color: #fff; }
+.step p { font-size: 16px; margin: 0; color: #B6C0D3; line-height: 1.45; }
+.ex { display: flex; gap: 14px; align-items: flex-start; margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: linear-gradient(90deg, rgba(57,125,255,.22), rgba(57,125,255,.07)); border: 1px solid rgba(57,125,255,.45); }
+.ex .ic { flex: none; width: 30px; height: 30px; }
+.ex p { margin: 0; font-size: 17px; color: #DCE7FA; line-height: 1.5; }
+.ex b { color: #fff; }
+table { width: 100%; border-collapse: collapse; font-size: 17px; }
+th { text-align: left; padding: 9px 10px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--glow); border-bottom: 1.5px solid var(--grey); font-weight: 600; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--dim); color: #C9D1DE; font-weight: 300; }
+td.r { text-align: right; color: #fff; font-weight: 600; white-space: nowrap; }
+.big { font-size: 88px; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: #fff; }
+.big em { font-style: normal; color: var(--glow); }
+.art { border-radius: 14px; overflow: hidden; border: 1px solid rgba(201,209,222,.14); }
+.art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+ul { margin: 0; padding: 0; list-style: none; }
+li { position: relative; padding-left: 22px; margin-bottom: 9px; font-size: 17.5px; line-height: 1.5; color: #C9D1DE; font-weight: 300; }
+li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle, #8DB5FF 0 30%, rgba(57,125,255,.35) 32%); }
+.sq { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--blue); border-radius: 3px; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--glow); border: 1px solid rgba(57,125,255,.5); }
+.cover { display: grid; grid-template-columns: 1fr 410px; gap: 0; padding: 0; }
+.cover .l { padding: 96px 70px 80px 90px; display: flex; flex-direction: column; justify-content: center; }
+.cover h1 { font-size: 80px; line-height: 1; letter-spacing: -.04em; margin-bottom: 18px; }
+.cover .art { border-radius: 0; border: 0; height: 100%; }
+.cover .sub { font-size: 25px; max-width: 520px; }
 </style></head>
 <body>
-<!--COVER-->
-
-<section class="lvl" style="page-break-before: auto;">
-  <div class="opener"><div><div class="n">Site plan</div><h1>How to build with this guide</h1></div><svg class="elev" data-level="0"></svg></div>
-  <p class="lead">Most advice about money and success tells you to think positively. This guide does something more useful: it gives you six decisions to make, one per level, and the exact exercise that makes each one real.</p>
-  <p>A mindset is not a mood. It is the set of default answers you give, without noticing, to a few questions: <strong>How long am I playing for? Who owns the outcome? What does a setback mean? Where do I look for opportunity? What do I do with money the day it arrives? What do I do when I stop feeling motivated?</strong> Change the default answer and the behaviour follows. That is the whole method.</p>
-  <span class="lab">The plan</span>
-  <table>
-    <tr><th>Level</th><th>The decision</th><th>The exercise</th></tr>
-    <tr><td class="r">L1</td><td>Play for years, not days</td><td>The 1-3-10 page</td></tr>
-    <tr><td class="r">L2</td><td>Own the outcome</td><td>The control split</td></tr>
-    <tr><td class="r">L3</td><td>Treat setbacks as data</td><td>The post-mortem</td></tr>
-    <tr><td class="r">L4</td><td>Look for problems with a buyer</td><td>The friction log</td></tr>
-    <tr><td class="r">L5</td><td>Run money as a system</td><td>The payday rule</td></tr>
-    <tr><td class="r">L6</td><td>Decide once, then automate</td><td>Three if-then plans</td></tr>
-  </table>
-  <div class="box rule"><p>Read the whole guide in one sitting. Then do one exercise a day for seven days. Reading changes nothing. Doing the exercises does.</p></div>
-  <span class="lab">A note before you start</span>
-  <p class="small">The examples use US dollars and simple round numbers so you can follow the arithmetic. Investment returns vary and are never guaranteed; the figures show how compounding behaves, not what you will earn. This guide is education, not personal financial advice.</p>
-</section>
-
-<section class="lvl">
-  <div class="opener"><div><div class="n">Level 1 of 6 &nbsp;·&nbsp; The foundation</div><h1>Play for years, not days</h1></div><svg class="elev" data-level="1"></svg></div>
-  <p class="lead">Almost every expensive money mistake is a time-horizon mistake. You pay extra for convenience because the cost is next month's problem. You quit at the dip because the payoff is too far away to feel real.</p>
-  <h2>The cost of waiting, in numbers</h2>
-  <p>Put $100 a month into something that grows an average of 7% a year (an illustrative figure, not a promise). Here is what the same monthly habit becomes at different lengths of time:</p>
-  <table>
-    <tr><th>Years</th><th>You paid in</th><th>It is worth</th><th>Growth did</th></tr>
-    <tr><td>10</td><td class="r">$12,000</td><td class="r">$17,308</td><td class="r">$5,308</td></tr>
-    <tr><td>15</td><td class="r">$18,000</td><td class="r">$31,696</td><td class="r">$13,696</td></tr>
-    <tr><td>20</td><td class="r">$24,000</td><td class="r">$52,093</td><td class="r">$28,093</td></tr>
-    <tr><td>25</td><td class="r">$30,000</td><td class="r">$81,007</td><td class="r">$51,007</td></tr>
-  </table>
-  <p>Look at the gap between years 15 and 20. You pay in $6,000 more, and the pot grows by $20,396. <strong>Waiting five years to start costs about $20,400</strong> on a $100 monthly habit. The money you add matters less than the time you give it.</p>
-  <div class="box rule"><p>The early years look like nothing is happening. The late years do most of the work. Most people stop in the middle.</p></div>
-  <span class="lab">The 10-10-10 check</span>
-  <p>Before any decision that costs real money or real time, ask three questions: how will I feel about this in <strong>10 minutes</strong>, in <strong>10 months</strong>, in <strong>10 years</strong>? (The format was popularised by Suzy Welch.) A new phone upgrade feels great at 10 minutes, neutral at 10 months and irrelevant at 10 years. Six months of learning a skill feels slow at 10 minutes and worth a career at 10 years. The check does not tell you what to do. It makes the long horizon visible at the moment the short one is shouting.</p>
-  <div class="box spec"><span class="h">Exercise 1 · The 1-3-10 page</span>
-    <p>For each horizon, write one <strong>asset</strong> you want (a skill, savings, an audience, a product), the <strong>monthly input</strong> it needs, and a <strong>first action within 7 days</strong>.</p>
-    <div class="sheet" style="border:0;padding:0;margin:6pt 0 0">
-      <span class="q">In 1 year: asset, monthly input, first action</span><div class="ln"></div><div class="ln"></div>
-      <span class="q">In 3 years: asset, monthly input, first action</span><div class="ln"></div><div class="ln"></div>
-      <span class="q">In 10 years: asset, monthly input, first action</span><div class="ln"></div><div class="ln"></div>
-    </div></div>
-</section>
-
-<section class="lvl">
-  <div class="opener"><div><div class="n">Level 2 of 6</div><h1>Own the outcome</h1></div><svg class="elev" data-level="2"></svg></div>
-  <p class="lead">You cannot control the economy, your boss's mood or whether a post goes viral. You can control a short list of things, and the people who build wealth spend nearly all their effort on that list.</p>
-  <h2>The control split</h2>
-  <p>Take any problem and split it into two columns. Column A is what you directly control: your effort, your skills, your spending, who you ask, what you publish, how often you try. Column B is everything else. The rule is blunt: <strong>write the next action only from Column A</strong>. Column B is information, not a to-do list.</p>
-  <div class="box eg"><span class="h">Case · picture someone who&rsquo;s been rejected</span>
-    <p>Picture someone who applied for 12 jobs and heard back from 1. Column B: the market, the competition, the recruiters' speed. Column A: the CV, the 12 applications chosen at random, no follow-up, no one in their network asked. The honest read is that most of the problem sits in Column A. The next actions: rewrite the CV around the 3 roles they want, apply to 5 (not 12), message 2 people inside each company. Same market, different result.</p></div>
-  <span class="lab">The owner&rsquo;s question</span>
-  <p>When you feel stuck, ask: <strong>&ldquo;If nobody was coming to help, what would I do next?&rdquo;</strong> It sounds harsh and it works, because it deletes waiting as an option. Waiting for the right moment, a permission, a perfect plan or a rescue is the quietest way to lose years.</p>
-  <div class="box spec"><span class="h">Exercise 2 · The control split</span>
-    <p>Pick the one problem costing you the most right now (money, work, a project). Fill the sheet, then circle the first action in Column A and put a date next to it.</p>
-    <table><tr><th>Column A: I control</th><th>Column B: I don&rsquo;t</th></tr>
-      <tr><td>&nbsp;<br>&nbsp;<br>&nbsp;</td><td>&nbsp;<br>&nbsp;<br>&nbsp;</td></tr></table>
-    <div class="sheet" style="margin:0"><span class="q">First action from Column A, and the date I will do it</span><div class="ln"></div></div></div>
-</section>
-
-<section class="lvl">
-  <div class="opener"><div><div class="n">Level 3 of 6</div><h1>Treat setbacks as data</h1></div><svg class="elev" data-level="3"></svg></div>
-  <p class="lead">Every attempt gives you two things: a result and information. Most people only look at the result. The people who compound faster keep the information.</p>
-  <h2>Rule one: only make bets you can afford to lose</h2>
-  <p>Before you try anything new, decide the <strong>affordable loss</strong>: the most time and money you can lose without changing your life. For a side project that might be $50 and 5 hours a week for 6 weeks. This does two things. It makes starting easy, because the downside is small and known. And it makes quitting honest, because you set the finish line before emotion shows up.</p>
-  <h2>Rule two: run a post-mortem within 48 hours</h2>
-  <p>Fill in the same four lines every time something goes wrong, while the facts are fresh.</p>
-  <ol>
-    <li><strong>What did I expect?</strong> Write the number or outcome you had in mind.</li>
-    <li><strong>What actually happened?</strong> Facts only, no adjectives.</li>
-    <li><strong>What did I control?</strong> Use the Level 2 split.</li>
-    <li><strong>What is the smallest change I will test next, and by when?</strong></li>
-  </ol>
-  <div class="box eg"><span class="h">Case · picture someone who launches a $15 template</span>
-    <p>Picture someone who lists a $15 budgeting template and sells 0 in two weeks. Expected: 10 sales. Happened: 214 views, 0 sales. Controlled: the title, the price, the first image, where they posted. A 0-sale result from 214 views points at the listing, not at the idea. Smallest test: new cover image and a title that names the buyer ("Budget template for freelancers with irregular income"). Date: Friday. They ran that, not a new product, and the answer arrived in a week instead of a month.</p></div>
-  <div class="box rule"><p>A setback you analyse is a cheap lesson. A setback you avoid thinking about is an expensive one that repeats.</p></div>
-  <div class="box spec"><span class="h">Exercise 3 · One post-mortem</span>
-    <div class="sheet" style="border:0;padding:0;margin:0"><span class="q">Take your most recent setback. What did I expect?</span><div class="ln"></div>
-      <span class="q">What actually happened?</span><div class="ln"></div>
-      <span class="q">What did I control?</span><div class="ln"></div>
-      <span class="q">The smallest change I will test, and the date</span><div class="ln"></div></div></div>
-</section>
-
-<section class="lvl">
-  <div class="opener"><div><div class="n">Level 4 of 6</div><h1>Look for problems with a buyer</h1></div><svg class="elev" data-level="4"></svg></div>
-  <p class="lead">Opportunity is rarely a brilliant idea. It is a repeated annoyance that someone already pays, or would pay, to avoid. Training yourself to notice annoyances is the most undervalued skill in this guide.</p>
-  <h2>The friction log</h2>
-  <p>For two weeks, write down <strong>three frictions a day</strong>: things that were slow, confusing, costly or annoying, whether they happened to you or to someone near you. Do not solve them yet. At the end of the second week, count the repeats. The friction that keeps showing up is where to look first.</p>
-  <h2>Then ask five people, not the internet</h2>
-  <p>Before you build anything, have five short conversations with people who have the problem. Three questions are enough, and none of them is &ldquo;would you buy my idea?&rdquo;</p>
-  <ol>
-    <li>&ldquo;When did you last run into this problem? What happened?&rdquo;</li>
-    <li>&ldquo;What do you do about it today, and what does that cost you (time, money, nerves)?&rdquo;</li>
-    <li>&ldquo;If it were fixed, what would that be worth to you?&rdquo;</li>
-  </ol>
-  <p>Past behaviour is evidence. Polite enthusiasm is not. If three of five describe a workaround they already pay for, you have found something real.</p>
-  <h2>Stack two skills</h2>
-  <p>You do not need to be the best in the world at one thing. Being very good at <strong>two ordinary skills together</strong> makes you rare: bookkeeping and short-form video, nursing and writing, spreadsheets and event planning. Rare is how pricing power starts. (The idea is often called a &ldquo;talent stack&rdquo;.)</p>
-  <div class="box spec"><span class="h">Exercise 4 · Start the log</span>
-    <div class="sheet" style="border:0;padding:0;margin:0"><span class="q">Today&rsquo;s three frictions</span><div class="ln"></div><div class="ln"></div><div class="ln"></div>
-      <span class="q">My two skills that could stack</span><div class="ln"></div></div></div>
-</section>
-
-<section class="lvl">
-  <div class="opener"><div><div class="n">Level 5 of 6</div><h1>Run money as a system</h1></div><svg class="elev" data-level="5"></svg></div>
-  <p class="lead">Willpower is a bad money plan. A good one is a few automatic rules that run on payday, before the spending part of your brain gets a vote.</p>
-  <h2>Rule 1: pay yourself first, automatically</h2>
-  <p>On the day your income lands, a fixed amount moves to savings or investing <strong>before</strong> you spend. Not what is left over: what comes off the top. If you save what is left, there is usually nothing left.</p>
-  <h2>The 1% ladder</h2>
-  <p>If 10% feels impossible, start where it is easy and climb. On an $800 monthly income:</p>
-  <table><tr><th>Month</th><th>Share saved</th><th>Amount moved</th></tr>
-    <tr><td>1</td><td>5%</td><td class="r">$40</td></tr><tr><td>2</td><td>6%</td><td class="r">$48</td></tr><tr><td>3</td><td>7%</td><td class="r">$56</td></tr>
-    <tr><td>4</td><td>8%</td><td class="r">$64</td></tr><tr><td>5</td><td>9%</td><td class="r">$72</td></tr><tr><td>6</td><td>10%</td><td class="r">$80</td></tr></table>
-  <p>You hardly feel a 1% step, and by month 6 you are saving twice what you started with.</p>
-  <h2>Rule 2: build a buffer, then protect it</h2>
-  <p>First target: one month of essentials (rent, food, transport, bills). If your essentials are $450, that is $450. Then three months: $1,350. At $90 a month that takes 15 months, which is exactly why you start now. The buffer is what stops one bad month from turning into debt, and debt is what forces short-horizon decisions.</p>
-  <h2>Rule 3: when income rises, half the raise goes to the future</h2>
-  <p>Lifestyle creep is spending that grows quietly with every raise. The counter is a standing rule: <strong>at least half of any increase is saved or invested before you adjust your lifestyle</strong>. Earn $200 more a month and $100 of it goes to the system. You still upgrade your life; you just never again upgrade everything.</p>
-  <h2>Rule 4: pay off expensive debt in order</h2>
-  <p>List every debt with its interest rate. After the minimums, send every spare dollar to the <strong>highest rate first</strong>. Paying off a 30% debt is a guaranteed 30% return, which beats almost anything else you can do with the same dollar.</p>
-  <div class="box spec"><span class="h">Exercise 5 · The payday rule</span>
-    <div class="sheet" style="border:0;padding:0;margin:0"><span class="q">My monthly income</span><div class="ln"></div>
-      <span class="q">The amount that moves automatically on payday (start small)</span><div class="ln"></div>
-      <span class="q">My one-month buffer target, and the date I will reach it</span><div class="ln"></div>
-      <span class="q">Highest-interest debt I will attack first (or &ldquo;none&rdquo;)</span><div class="ln"></div></div></div>
-</section>
-
-<section class="lvl">
-  <div class="opener"><div><div class="n">Level 6 of 6 &nbsp;·&nbsp; The roof</div><h1>Decide once, then automate</h1></div><svg class="elev" data-level="6"></svg></div>
-  <p class="lead">Everything above fails on the days you are tired, busy or not in the mood. The final level is about making the right action the default, so progress does not depend on how you feel.</p>
-  <h2>If-then plans</h2>
-  <p>Psychologist Peter Gollwitzer's research on <strong>implementation intentions</strong> found that plans written as &ldquo;if X happens, then I will do Y&rdquo; help people follow through far more reliably than good intentions do. The reason is simple: you decide in advance, so in the moment there is nothing to decide.</p>
-  <table><tr><th>Vague intention</th><th>If-then plan</th></tr>
-    <tr><td>&ldquo;I&rsquo;ll save more.&rdquo;</td><td>If it is payday, then the transfer runs before I open any shopping app.</td></tr>
-    <tr><td>&ldquo;I&rsquo;ll work on my project.&rdquo;</td><td>If I finish dinner, then I work for 25 minutes at the desk, phone in another room.</td></tr>
-    <tr><td>&ldquo;I&rsquo;ll stop wasting money.&rdquo;</td><td>If I want a non-essential purchase over $30, then I wait 48 hours and write it down.</td></tr></table>
-  <h2>Shrink it, then guard it</h2>
-  <p>Make the default version of the habit tiny: 2 minutes, one page, one transfer. Tiny habits survive bad days; big ones do not. Then change the environment so the right action is the easy one: automatic transfers, the project open on the desk, the shopping app logged out.</p>
-  <h2>A pattern is not a personality</h2>
-  <p>Saying &ldquo;I&rsquo;m just bad with money&rdquo; turns something you do into something you are. Your past explains your habits; it does not decide your future. Treat every old habit as a pattern you can interrupt with a better default, not as a personality trait you are stuck with.</p>
-  <div class="box spec"><span class="h">Exercise 6 · Three if-then plans</span>
-    <div class="sheet" style="border:0;padding:0;margin:0"><span class="q">If ______, then I will ______ (money)</span><div class="ln"></div>
-      <span class="q">If ______, then I will ______ (skills or project)</span><div class="ln"></div>
-      <span class="q">If ______, then I will ______ (a habit you keep breaking)</span><div class="ln"></div></div></div>
-</section>
-
-<section class="lvl">
-  <div class="opener"><div><div class="n">Handover</div><h1>The seven-day install</h1></div><svg class="elev" data-level="7"></svg></div>
-  <p class="lead">Fifteen to twenty minutes a day for a week. By Sunday every level is built, and you have three habits already running.</p>
-  <table class="sched">
-    <tr><td>Day 1</td><td><strong>Level 1.</strong> Write your 1-3-10 page. Run the 10-10-10 check on one thing you are about to buy or decide.</td></tr>
-    <tr><td>Day 2</td><td><strong>Level 2.</strong> Fill the control split for your biggest problem. Do the first Column A action today.</td></tr>
-    <tr><td>Day 3</td><td><strong>Level 3.</strong> Write one post-mortem on your last setback. Set an affordable loss for something you want to try.</td></tr>
-    <tr><td>Day 4</td><td><strong>Level 4.</strong> Start the friction log (three a day). Book two of your five conversations.</td></tr>
-    <tr><td>Day 5</td><td><strong>Level 5.</strong> Set up the payday transfer, even if it is $10. List your debts with rates.</td></tr>
-    <tr><td>Day 6</td><td><strong>Level 6.</strong> Write three if-then plans. Move one app or object so the right action is easier.</td></tr>
-    <tr><td>Day 7</td><td><strong>Review.</strong> Score yourself below. Choose the one level that was weakest and repeat its exercise.</td></tr>
-  </table>
-  <span class="lab">The weekly scorecard · repeat every Sunday</span>
-  <table><tr><th>Check</th><th>Wk 1</th><th>Wk 2</th><th>Wk 3</th><th>Wk 4</th></tr>
-    <tr><td>The payday transfer ran</td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td></tr>
-    <tr><td>I did one Column A action on my biggest problem</td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td></tr>
-    <tr><td>I wrote a post-mortem when something went wrong</td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td></tr>
-    <tr><td>I logged frictions on 5 of 7 days</td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td></tr>
-    <tr><td>I kept at least one if-then plan</td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td></tr></table>
-  <div class="box rule"><p>The foundation is not a feeling. It is six decisions, made once, and a system that keeps them.</p></div>
-  <span class="lab">Next in the system</span>
-  <p>When the foundation is in, the next question is what you do every day. <strong>Daily Habits &amp; Routines</strong> and <strong>Morning Mastery</strong> turn these decisions into a daily structure, and <strong>The Focus OS</strong> protects the time you need for it.</p>
-</section>
-
 <script>
-/* the elevation: a small side view of the building with the current level lit, drawn per chapter opener */
-document.querySelectorAll('svg.elev').forEach(function (s) {
-  var lvl = +s.getAttribute('data-level'), h = 30, w = 34; s.setAttribute('viewBox', '0 0 34 30');
-  var out = '<line x1="0" y1="29" x2="34" y2="29" stroke="#397DFF" stroke-width=".5"/>';
-  for (var i = 1; i <= 6; i++) {
-    var y = 29 - i * 4.4, on = (lvl === i), done = (lvl > i) || lvl === 7;
-    out += '<rect x="' + (4 + (i % 2) * 1.2) + '" y="' + y + '" width="' + (26 - (i % 2) * 2.4) + '" height="3.6" fill="' + (on ? '#397DFF' : done ? 'rgba(57,125,255,.28)' : 'none') + '" stroke="#397DFF" stroke-width=".35"/>';
-  }
-  if (lvl === 7 || lvl === 6) out += '<path d="M17 1.2 L17.7 2.6 L19.2 3.2 L17.7 3.8 L17 5.2 L16.3 3.8 L14.8 3.2 L16.3 2.6Z" fill="#8DB5FF"/>';
-  s.innerHTML = out;
-});
+/* the star sky behind every slide + the footer, built once so every slide carries the brand */
+var ICONS = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', coin: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>', loop: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/>',
+  pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>', check: '<path d="M5 12l5 5L20 7"/>', book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', star: '<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>'
+};
+function icon(n) { return '<div class="ic"><svg viewBox="0 0 24 24">' + ICONS[n] + '</svg></div>'; }
+function sky(seed) {
+  var s = seed * 9301 + 49297, r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; }, out = '';
+  for (var i = 0; i < 150; i++) out += '<circle cx="' + (r() * 1280).toFixed(1) + '" cy="' + (r() * 720).toFixed(1) + '" r="' + (0.4 + Math.pow(r(), 3) * 1.7).toFixed(2) + '" fill="#D9E3F2" opacity="' + (0.2 + r() * 0.7).toFixed(2) + '"/>';
+  var gx = 1190, gy = 70;
+  out += '<circle cx="' + gx + '" cy="' + gy + '" r="46" fill="#397DFF" opacity=".16"/><polygon points="' + gx + ',' + (gy - 22) + ' ' + (gx + 3) + ',' + (gy - 3) + ' ' + (gx + 22) + ',' + gy + ' ' + (gx + 3) + ',' + (gy + 3) + ' ' + gx + ',' + (gy + 22) + ' ' + (gx - 3) + ',' + (gy + 3) + ' ' + (gx - 22) + ',' + gy + ' ' + (gx - 3) + ',' + (gy - 3) + '" fill="#397DFF"/><circle cx="' + gx + '" cy="' + gy + '" r="3" fill="#fff"/>';
+  return '<svg class="sky" viewBox="0 0 1280 720">' + out + '</svg>';
+}
+function slide(n, inner, cls) {
+  return '<section class="s ' + (cls || '') + '">' + sky(n) + inner + '<div class="ft"><span><b>Millionaire Habits OS</b> &nbsp;·&nbsp; Millionaire Mindset</span><span>' + (n < 10 ? '0' + n : n) + '</span></div></section>';
+}
+function hd(kick, title) { return '<div class="kick">' + kick + '</div><h1>' + title + '</h1>'; }
+function ex(txt) { return '<div class="ex">' + icon('pen') + '<p>' + txt + '</p></div>'; }
+var S = [];
+/* 1 cover */
+S.push(slide(1, '<div class="l"><div class="kick">Guide 01 of 09 &nbsp;·&nbsp; Mindset</div><h1>Millionaire <em>Mindset</em></h1><div class="sub">The Foundation of Your Success</div><p style="font-size:15px">Your first step in the Millionaire Habits OS: six decisions, six exercises, one week to install them.</p></div><div class="art"><img src="art/mountain.jpg"></div>', 'cover'));
+/* 2 intro */
+S.push(slide(2, hd('Start here', 'Success starts in your <em>mind</em>') +
+  '<div class="row" style="margin-top:14px"><div class="col" style="flex:1.2"><p class="sub" style="font-size:19px">A mindset is not a mood. It is the set of default answers you give, without noticing, to a few questions.</p>' +
+  '<ul><li><b>How long am I playing for?</b></li><li><b>Who owns the outcome?</b></li><li><b>What does a setback mean?</b></li><li><b>Where do I look for opportunity?</b></li><li><b>What do I do with money the day it arrives?</b></li><li><b>What do I do when motivation is gone?</b></li></ul>' +
+  '<p style="margin-top:8px">Change the default answer and the behaviour follows. That is the whole method.</p></div><div class="col art" style="flex:.8;height:410px"><img src="art/brain.jpg"></div></div>'));
+/* 3 plan */
+var lv = [['clock', 'Level 1', 'Play for years, not days', 'The 1-3-10 page'], ['shield', 'Level 2', 'Own the outcome', 'The control split'], ['flask', 'Level 3', 'Treat setbacks as data', 'The post-mortem'], ['search', 'Level 4', 'Look for problems with a buyer', 'The friction log'], ['coin', 'Level 5', 'Run money as a system', 'The payday rule'], ['loop', 'Level 6', 'Decide once, then automate', 'Three if-then plans']];
+S.push(slide(3, hd('The plan', 'Six decisions, one <em>foundation</em>') + '<div class="grid3" style="margin-top:22px">' + lv.map(function (l) { return '<div class="card">' + icon(l[0]) + '<h3>' + l[2] + '</h3><p>' + l[3] + '</p><div class="lab" style="margin-top:10px">' + l[1] + '</div></div>'; }).join('') + '</div>' + ex('<b>How to use it:</b> read the whole guide once, then do one exercise a day for seven days. Reading changes nothing. Doing the exercises does.')));
+/* 4 L1 */
+S.push(slide(4, hd('Level 1 · The foundation', 'Play for years, <em>not days</em>') + '<div class="row" style="margin-top:12px"><div class="col" style="flex:1.15"><p>Almost every expensive money mistake is a time-horizon mistake. You pay extra for convenience because the cost is next month\'s problem. You quit at the dip because the payoff is too far away to feel real.</p>' +
+  '<table><tr><th>Years</th><th>You paid in</th><th>It is worth</th><th>Growth did</th></tr><tr><td>10</td><td class="r">$12,000</td><td class="r">$17,308</td><td class="r">$5,308</td></tr><tr><td>15</td><td class="r">$18,000</td><td class="r">$31,696</td><td class="r">$13,696</td></tr><tr><td>20</td><td class="r">$24,000</td><td class="r">$52,093</td><td class="r">$28,093</td></tr><tr><td>25</td><td class="r">$30,000</td><td class="r">$81,007</td><td class="r">$51,007</td></tr></table>' +
+  '<p style="font-size:12.5px;margin-top:10px;color:#8A96AD">$100 a month at an illustrative 7% a year. Returns vary and are never guaranteed; this shows how compounding behaves, not what you will earn.</p></div>' +
+  '<div class="col"><div class="card" style="padding:26px"><div class="lab">The cost of waiting</div><div class="big" style="margin:12px 0 8px"><em>$20,400</em></div><p style="font-size:15.5px">is what waiting five years to start costs on a $100 monthly habit (20 years versus 15). You pay in $6,000 more and the pot grows by $20,396. <b>The money you add matters less than the time you give it.</b></p></div></div></div>'));
+/* 5 L1 cont */
+S.push(slide(5, hd('Level 1 · The foundation', 'The <em>10-10-10</em> check') + '<p class="sub">Before any decision that costs real money or real time, ask how you will feel about it in 10 minutes, 10 months and 10 years. (The format was popularised by Suzy Welch.)</p><div class="grid3">' +
+  '<div class="card">' + icon('clock') + '<h3>10 minutes</h3><p>The new phone feels great. The long, slow skill feels like a drag.</p></div><div class="card">' + icon('cal') + '<h3>10 months</h3><p>The phone is just a phone. The skill has started to pay you back.</p></div><div class="card">' + icon('star') + '<h3>10 years</h3><p>The phone is gone. The skill is a career. The check makes the long horizon visible while the short one is shouting.</p></div></div>' +
+  ex('<b>Exercise 1 · The 1-3-10 page.</b> For each horizon (1 year, 3 years, 10 years) write one asset you want (a skill, savings, an audience, a product), the monthly input it needs, and a first action within 7 days.')));
+/* 6 L2 */
+S.push(slide(6, hd('Level 2 · Ownership', 'Own the <em>outcome</em>') + '<p class="sub">You cannot control the economy, your boss\'s mood or whether a post goes viral. You can control a short list of things, and people who build wealth spend nearly all their effort on that list.</p><div class="row">' +
+  '<div class="col card"><span class="tag">Column A</span><h3>What I control</h3><p>My effort, my skills, my spending, who I ask, what I publish, how often I try. <b>Every next action comes from this column.</b></p></div>' +
+  '<div class="col card"><span class="tag" style="color:#8A96AD;border-color:#4A5670">Column B</span><h3>What I don\'t</h3><p>The market, other people\'s decisions, luck, timing. <b>This column is information, not a to-do list.</b></p></div>' +
+  '<div class="col card" style="flex:1.1"><div class="lab">The owner\'s question</div><h3 style="font-size:20px">"If nobody was coming to help, what would I do next?"</h3><p>It deletes waiting as an option. Waiting for permission, the right moment or a rescue is the quietest way to lose years.</p></div></div>'));
+/* 7 L2 case */
+S.push(slide(7, hd('Level 2 · Ownership', 'The control split <em>in action</em>') + '<div class="row" style="margin-top:6px"><div class="col"><div class="card" style="border-color:rgba(57,125,255,.5)"><div class="lab">Picture someone who is rejected</div><p style="margin-top:10px;font-size:15.5px">Picture someone who applied for 12 jobs and heard back from 1. Column B: the market, the competition, the recruiters\' speed. Column A: the CV, 12 applications chosen at random, no follow-up, nobody in their network asked.</p><p style="margin-top:10px;font-size:15.5px">Most of the problem sits in Column A. The next actions: rewrite the CV around the 3 roles they actually want, apply to 5 (not 12), and message 2 people inside each company. <b>Same market, different result.</b></p></div></div>' +
+  '<div class="col steps"><div class="step"><div class="n">1</div><h3>Pick the problem</h3><p>The one costing you the most right now (money, work, a project).</p></div><div class="step"><div class="n">2</div><h3>Split it</h3><p>Two columns. Be honest about which things you really control.</p></div><div class="step"><div class="n">3</div><h3>Act on column A</h3><p>Circle one action and write a date next to it.</p></div></div></div>' + ex('<b>Exercise 2 · The control split.</b> Do all three steps on one real problem today, and put the date of your first Column A action in your calendar.')));
+/* 8 L3 */
+S.push(slide(8, hd('Level 3 · Setbacks', 'Treat setbacks as <em>data</em>') + '<p class="sub">Every attempt gives you a result and information. Most people only look at the result. The people who compound faster keep the information.</p><div class="row">' +
+  '<div class="col card"><div class="lab">Rule one</div><h3>Only bet what you can afford to lose</h3><p>Decide the affordable loss before you start: the most time and money you can lose without changing your life. For a side project: $50 and 5 hours a week for 6 weeks. Starting gets easy and quitting becomes honest.</p></div>' +
+  '<div class="col card"><div class="lab">Rule two</div><h3>Run a post-mortem within 48 hours</h3><p>Four lines, every time something goes wrong, while the facts are fresh. No adjectives, no excuses, one small next test with a date on it.</p></div></div>' +
+  '<div class="grid4" style="margin-top:22px">' + ['What did I expect?', 'What actually happened?', 'What did I control?', 'What is the smallest change I will test, and by when?'].map(function (t, i) { return '<div class="step"><div class="n">' + (i + 1) + '</div><h3 style="font-size:15px;margin-top:4px">' + t + '</h3></div>'; }).join('') + '</div>'));
+/* 9 L3 case */
+S.push(slide(9, hd('Level 3 · Setbacks', 'A post-mortem <em>in action</em>') + '<div class="card" style="border-color:rgba(57,125,255,.5);margin-top:8px"><div class="lab">Picture someone who launches a $15 template</div><div class="row" style="margin-top:12px"><div class="col"><p style="font-size:15.5px"><b>Expected:</b> 10 sales.<br><b>Happened:</b> 214 views, 0 sales.<br><b>Controlled:</b> the title, the price, the first image, where they posted.</p></div><div class="col"><p style="font-size:15.5px">0 sales from 214 views points at the <b>listing</b>, not the idea. Smallest test: a new cover image and a title that names the buyer ("Budget template for freelancers with irregular income"). Date: Friday.</p></div></div></div>' +
+  '<p class="sub" style="margin-top:20px">They tested that, not a new product, and the answer arrived in a week instead of a month. <b style="color:#fff">A setback you analyse is a cheap lesson. A setback you avoid thinking about is an expensive one that repeats.</b></p>' + ex('<b>Exercise 3 · One post-mortem.</b> Take your most recent setback and fill in the four lines. Write the date of the next test.')));
+/* 10 L4 */
+S.push(slide(10, '<div class="row" style="height:100%;gap:36px"><div class="art" style="width:300px;flex:none;margin:-64px 0 -70px -80px;border-radius:0;border:0;height:720px"><img src="art/chess.jpg"></div><div class="col">' + hd('Level 4 · Opportunity', 'Look for problems <em>with a buyer</em>') +
+  '<p style="margin-top:10px">Opportunity is rarely a brilliant idea. It is a repeated annoyance that someone already pays, or would pay, to avoid.</p><div class="steps" style="margin-top:22px"><div class="step"><div class="n">1</div><h3>Keep a friction log</h3><p>For two weeks write three frictions a day: things that were slow, confusing, costly or annoying. The one that keeps repeating is where to look.</p></div>' +
+  '<div class="step"><div class="n">2</div><h3>Ask five people, not the internet</h3><p>"When did you last hit this problem?" "What do you do about it today, and what does it cost you?" "What would it be worth fixed?"</p></div><div class="step"><div class="n">3</div><h3>Look for a workaround people pay for</h3><p>Past behaviour is evidence. Polite enthusiasm is not. Three of five paying for a workaround means you found something real.</p></div></div></div></div>'));
+/* 11 L4 cont */
+S.push(slide(11, hd('Level 4 · Opportunity', 'Stack <em>two skills</em>') + '<p class="sub">You do not need to be the best in the world at one thing. Being very good at two ordinary skills together makes you rare, and rare is how pricing power starts. (The idea is often called a talent stack.)</p><div class="grid3">' +
+  '<div class="card">' + icon('book') + '<h3>Bookkeeping + short video</h3><p>Explain money to small shops in 60 seconds.</p></div><div class="card">' + icon('pen') + '<h3>Nursing + writing</h3><p>Turn daily practice into clear guides people trust.</p></div><div class="card">' + icon('cal') + '<h3>Spreadsheets + event planning</h3><p>Run events that finish on budget and on time.</p></div></div>' +
+  ex('<b>Exercise 4 · Start the log.</b> Write today\'s three frictions, then name two skills of yours that could stack. Book two of your five conversations this week.')));
+/* 12 L5 */
+S.push(slide(12, hd('Level 5 · Money', 'Run money as a <em>system</em>') + '<p class="sub">Willpower is a bad money plan. A good one is a few automatic rules that run on payday, before the spending part of your brain gets a vote.</p><div class="grid4">' +
+  '<div class="card">' + icon('coin') + '<h3>Pay yourself first</h3><p>A fixed amount moves to savings or investing the day income lands, before you spend. Not what is left over: what comes off the top.</p></div>' +
+  '<div class="card">' + icon('shield') + '<h3>Build a buffer</h3><p>One month of essentials first. If essentials are $450, that is $450; three months is $1,350. At $90 a month, 15 months, so start now.</p></div>' +
+  '<div class="card">' + icon('star') + '<h3>Half the raise</h3><p>At least half of any income increase is saved or invested before you adjust your lifestyle. Earn $200 more, $100 goes to the system.</p></div>' +
+  '<div class="card">' + icon('flask') + '<h3>Attack expensive debt</h3><p>After the minimums, every spare dollar goes to the highest interest rate first. Paying off a 30% debt is a guaranteed 30% return.</p></div></div>'));
+/* 13 L5 ladder */
+S.push(slide(13, hd('Level 5 · Money', 'The <em>1% ladder</em>') + '<div class="row" style="margin-top:10px"><div class="col"><p>If 10% feels impossible, start where it is easy and climb. On an $800 monthly income:</p><table><tr><th>Month</th><th>Share saved</th><th>Amount moved</th></tr><tr><td>1</td><td>5%</td><td class="r">$40</td></tr><tr><td>2</td><td>6%</td><td class="r">$48</td></tr><tr><td>3</td><td>7%</td><td class="r">$56</td></tr><tr><td>4</td><td>8%</td><td class="r">$64</td></tr><tr><td>5</td><td>9%</td><td class="r">$72</td></tr><tr><td>6</td><td>10%</td><td class="r">$80</td></tr></table></div>' +
+  '<div class="col card" style="align-self:flex-start"><div class="lab">Why it works</div><p style="margin-top:10px;font-size:16px">You hardly feel a 1% step, and by month 6 you are saving twice what you started with. <b>Tiny increases survive bad months. Big jumps do not.</b></p><p style="font-size:12.5px;color:#8A96AD;margin-top:12px">This guide is education, not personal financial advice.</p></div></div>' + ex('<b>Exercise 5 · The payday rule.</b> Set up one automatic transfer for your next payday, even $10. Write your one-month buffer target and the date you will reach it. List your debts with their interest rates.')));
+/* 14 L6 */
+S.push(slide(14, hd('Level 6 · The roof', 'Decide once, then <em>automate</em>') + '<p class="sub" style="font-size:17px">Psychologist Peter Gollwitzer\'s research on implementation intentions found that "if X happens, then I will do Y" plans help people follow through far more reliably than good intentions. You decide in advance, so in the moment there is nothing to decide.</p>' +
+  '<table><tr><th>Vague intention</th><th>If-then plan</th></tr><tr><td>"I\'ll save more."</td><td>If it is payday, then the transfer runs before I open any shopping app.</td></tr><tr><td>"I\'ll work on my project."</td><td>If I finish dinner, then I work 25 minutes at the desk, phone in another room.</td></tr><tr><td>"I\'ll stop wasting money."</td><td>If I want a non-essential purchase over $30, then I wait 48 hours and write it down.</td></tr></table>'));
+/* 15 L6 cont */
+S.push(slide(15, hd('Level 6 · The roof', 'Shrink it, guard it, <em>drop the label</em>') + '<div class="grid3" style="margin-top:14px">' +
+  '<div class="card">' + icon('check') + '<h3>Shrink it</h3><p>Make the default version tiny: 2 minutes, one page, one transfer. Tiny habits survive bad days. Big ones do not.</p></div>' +
+  '<div class="card">' + icon('shield') + '<h3>Guard it</h3><p>Change the environment so the right action is the easy one: automatic transfers, the project open on the desk, the shopping app logged out.</p></div>' +
+  '<div class="card">' + icon('user') + '<h3>A pattern is not a personality</h3><p>"I\'m just bad with money" turns something you do into something you are. Your past explains your habits. It does not decide your future.</p></div></div>' + ex('<b>Exercise 6 · Three if-then plans.</b> Write one for money, one for your skills or project, and one for a habit you keep breaking. Format: if ____, then I will ____.')));
+/* 16 install */
+var days = [['Day 1', 'Level 1', 'Write your 1-3-10 page. Run the 10-10-10 check on one thing you are about to buy or decide.'], ['Day 2', 'Level 2', 'Fill the control split for your biggest problem. Do the first Column A action today.'], ['Day 3', 'Level 3', 'Write one post-mortem. Set an affordable loss for something you want to try.'], ['Day 4', 'Level 4', 'Start the friction log. Book two of your five conversations.'], ['Day 5', 'Level 5', 'Set up the payday transfer, even $10. List your debts with their rates.'], ['Day 6', 'Level 6', 'Write three if-then plans. Move one app or object so the right action is easier.'], ['Day 7', 'Review', 'Score yourself on the next slide. Repeat the exercise for your weakest level.']];
+S.push(slide(16, hd('Handover', 'The seven-day <em>install</em>') + '<div class="grid4" style="margin-top:14px;grid-template-columns:repeat(4,1fr)">' + days.map(function (d) { return '<div class="card" style="padding:14px 16px"><div class="lab">' + d[0] + ' · ' + d[1] + '</div><p style="margin-top:8px;font-size:14px">' + d[2] + '</p></div>'; }).join('') + '<div class="card" style="display:grid;place-items:center;text-align:center;border-color:rgba(57,125,255,.5)">' + icon('star') + '<p style="margin-top:8px;font-size:14px;color:#fff;font-weight:600">15 to 20 minutes a day</p></div></div>'));
+/* 17 scorecard */
+S.push(slide(17, hd('Keep it running', 'The weekly <em>scorecard</em>') + '<table style="margin-top:6px"><tr><th>Every Sunday</th><th>Wk 1</th><th>Wk 2</th><th>Wk 3</th><th>Wk 4</th></tr>' +
+  ['The payday transfer ran', 'I did one Column A action on my biggest problem', 'I wrote a post-mortem when something went wrong', 'I logged frictions on 5 of 7 days', 'I kept at least one if-then plan'].map(function (t) { return '<tr><td>' + t + '</td>' + '<td><span class="sq"></span></td>'.repeat(4) + '</tr>'; }).join('') + '</table>' +
+  '<div class="row" style="margin-top:22px"><div class="col card" style="border-color:rgba(57,125,255,.5)"><div class="lab">The rule</div><h3>The foundation is not a feeling.</h3><p>It is six decisions, made once, and a system that keeps them.</p></div><div class="col card"><div class="lab">Next in the system</div><h3>Daily Habits &amp; Routines</h3><p>Then Morning Mastery and The Focus OS: the daily structure that carries these decisions.</p></div></div>'));
+document.body.innerHTML = S.join('');
 </script>
 </body></html>
