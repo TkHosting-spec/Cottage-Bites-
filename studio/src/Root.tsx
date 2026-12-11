@@ -57,6 +57,7 @@ import {Broke, BROKE_SECONDS} from './broke/Broke';
 import {Tryzon1, TRYZON1_SECONDS} from './tryzon1/Tryzon1';
 import {Tryzon2, TRYZON2_SECONDS} from './tryzon2/Tryzon2';
 import {Tryzon3, TRYZON3_SECONDS} from './tryzon3/Tryzon3';
+import {Tryzon4, TRYZON4_SECONDS} from './tryzon4/Tryzon4';
 import {SelfPattern, SELFPATTERN_SECONDS} from './selfpattern/SelfPattern';
 import {IncomeLie, INCOMELIE_SECONDS} from './incomelie/IncomeLie';
 import {JustStart, JUSTSTART_SECONDS} from './juststart/JustStart';
@@ -212,6 +213,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Tryzon1" component={Tryzon1} durationInFrames={Math.round(TRYZON1_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Tryzon2" component={Tryzon2} durationInFrames={Math.round(TRYZON2_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Tryzon3" component={Tryzon3} durationInFrames={Math.round(TRYZON3_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Tryzon4" component={Tryzon4} durationInFrames={Math.round(TRYZON4_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="IncomeLie" component={IncomeLie} durationInFrames={Math.round(INCOMELIE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="JustStart" component={JustStart} durationInFrames={Math.round(JUSTSTART_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="ComfortCost" component={ComfortCost} durationInFrames={Math.round(COMFORTCOST_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
