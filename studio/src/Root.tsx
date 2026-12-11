@@ -57,6 +57,7 @@ import {Broke, BROKE_SECONDS} from './broke/Broke';
 import {Tryzon1, TRYZON1_SECONDS} from './tryzon1/Tryzon1';
 import {Tryzon2, TRYZON2_SECONDS} from './tryzon2/Tryzon2';
 import {Tryzon3, TRYZON3_SECONDS} from './tryzon3/Tryzon3';
+import {SelfPattern, SELFPATTERN_SECONDS} from './selfpattern/SelfPattern';
 import {IncomeLie, INCOMELIE_SECONDS} from './incomelie/IncomeLie';
 import {JustStart, JUSTSTART_SECONDS} from './juststart/JustStart';
 import {ComfortCost, COMFORTCOST_SECONDS} from './comfortcost/ComfortCost';
@@ -245,6 +246,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="MultitaskFlex" component={Multitask} durationInFrames={Math.round(MULTITASK_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
       <Composition id="AutomateOrdinary" component={Ordinary} durationInFrames={Math.round(ORDINARY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
       <Composition id="FirstVersion" component={FirstVersion} durationInFrames={Math.round(FIRSTVER_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+      <Composition id="SelfPattern" component={SelfPattern} durationInFrames={Math.round(SELFPATTERN_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="LuxFilm1" component={LuxFilm1} durationInFrames={Math.round(LUX1_SECONDS * LUX1_FPS)} fps={LUX1_FPS} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="AmbitionThumb" component={AmbitionThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="RicherDocPreview" component={Doc} durationInFrames={Math.round(DOC_SECONDS * 30)} fps={30} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
