@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Millionaire Mindset: The Foundation of Your Success</title>
+<style>
+/* MILLIONAIRE MINDSET: a blueprint. Six levels built on one foundation. Ink-blue drawing paper, blueprint blue lines, mono labels. */
+@font-face { font-family: "IT"; font-weight: 300; src: url("../../public/fonts-reel/inter-tight-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "IT"; font-weight: 400; src: url("../../public/fonts-reel/inter-tight-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IT"; font-weight: 600; src: url("../../public/fonts-reel/inter-tight-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IT"; font-weight: 700; src: url("../../public/fonts-reel/inter-tight-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "MN"; font-weight: 400; src: url("../../public/fonts-reel/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "MN"; font-weight: 700; src: url("../../public/fonts-reel/jetbrains-mono-latin-700-normal.woff2") format("woff2"); }
+@page { size: A4; margin: 20mm 18mm 22mm 22mm; background: #071225; }
+@page :first { margin: 0; }
+:root { --paper: #071225; --ink: #DCE7FA; --line: #397DFF; --soft: #8DB5FF; --dim: #5C7299; --grid: rgba(57,125,255,.09); }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: "IT", Arial, sans-serif; font-size: 10pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 6mm 6mm; }
+p { margin: 0 0 .85em; orphans: 3; widows: 3; }
+strong { color: #fff; font-weight: 600; }
+.mono { font-family: "MN", monospace; }
+.cover { position: relative; width: 210mm; height: 297mm; overflow: hidden; page-break-after: always; background: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 6mm 6mm; }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover .t { position: absolute; left: 20mm; top: 20mm; font-family: "MN"; font-size: 7.6pt; letter-spacing: .22em; color: var(--soft); text-transform: uppercase; line-height: 1.7; }
+.cover h1 { position: absolute; left: 20mm; bottom: 36mm; margin: 0; font-size: 46pt; line-height: .96; letter-spacing: -.04em; font-weight: 700; color: #fff; }
+.cover h1 span { display: block; color: var(--soft); font-weight: 300; font-size: 22pt; letter-spacing: -.01em; margin-top: 8pt; line-height: 1.15; }
+.cover .b { position: absolute; left: 20mm; right: 20mm; bottom: 18mm; display: flex; justify-content: space-between; font-family: "MN"; font-size: 7pt; letter-spacing: .2em; color: var(--dim); text-transform: uppercase; }
+.lvl { page-break-before: always; position: relative; }
+.opener { display: grid; grid-template-columns: 1fr 34mm; gap: 8mm; align-items: end; border-bottom: 1.5px solid var(--line); padding-bottom: 6mm; margin-bottom: 7mm; }
+.opener .n { font-family: "MN"; font-size: 8pt; letter-spacing: .26em; color: var(--soft); text-transform: uppercase; margin-bottom: 6pt; }
+.opener h1 { margin: 0; font-size: 27pt; line-height: 1.04; letter-spacing: -.035em; font-weight: 700; color: #fff; }
+.elev { width: 34mm; height: 30mm; }
+.lead { font-size: 12pt; line-height: 1.45; font-weight: 300; color: #EAF1FF; margin: 0 0 1.1em; }
+h2 { margin: 1.35em 0 .45em; font-size: 12.6pt; font-weight: 600; letter-spacing: -.02em; color: #fff; break-after: avoid; }
+.lab { font-family: "MN"; font-size: 7.6pt; letter-spacing: .24em; text-transform: uppercase; color: var(--line); margin: 1.4em 0 .5em; display: block; break-after: avoid; }
+ul, ol { margin: 0 0 1em; padding: 0; list-style: none; }
+li { position: relative; padding-left: 1.6em; margin-bottom: .45em; }
+ul li::before { content: "+"; position: absolute; left: .1em; top: 0; font-family: "MN"; font-weight: 700; color: var(--line); }
+ol { counter-reset: n; } ol li { counter-increment: n; }
+ol li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: .12em; font-family: "MN"; font-size: 8pt; color: var(--line); }
+ol li { padding-left: 2.3em; }
+.box { position: relative; margin: .9em 0 1em; padding: 10pt 13pt 8pt; border: 1px solid var(--line); background: rgba(7,18,37,.88); break-inside: avoid; }
+.box::before, .box::after { content: ""; position: absolute; width: 7px; height: 7px; background: var(--paper); border: 1px solid var(--line); }
+.box::before { left: -4px; top: -4px; } .box::after { right: -4px; bottom: -4px; }
+.box .h { display: block; font-family: "MN"; font-size: 7.4pt; letter-spacing: .26em; text-transform: uppercase; color: var(--soft); margin-bottom: 6pt; }
+.box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
+.box.spec { background: rgba(57,125,255,.11); }
+.box.rule { text-align: center; border-style: dashed; }
+.box.rule p { font-size: 12.4pt; font-weight: 600; color: #fff; line-height: 1.35; letter-spacing: -.015em; }
+table { width: 100%; border-collapse: collapse; margin: .6em 0 1.1em; font-size: 9.4pt; break-inside: avoid; }
+th { text-align: left; padding: 5pt 7pt; font-family: "MN"; font-size: 7.2pt; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); border-bottom: 1.5px solid var(--line); font-weight: 400; }
+td { padding: 6.5pt 7pt; border-bottom: 1px solid rgba(57,125,255,.28); vertical-align: top; }
+td.r { text-align: right; font-family: "MN"; color: #fff; white-space: nowrap; }
+.sheet { margin: .8em 0 1.2em; padding: 11pt 14pt; border: 1px solid rgba(141,181,255,.4); break-inside: avoid; }
+.sheet .q { display: block; font-size: 9.2pt; font-weight: 600; color: #fff; margin: 9pt 0 1pt; }
+.sheet .q:first-child { margin-top: 0; }
+.sheet .ln { height: 15.5pt; border-bottom: 1px solid rgba(141,181,255,.35); }
+.sched td:first-child { font-family: "MN"; font-size: 8.4pt; color: var(--line); width: 22mm; white-space: nowrap; }
+.small { font-size: 8.4pt; color: var(--dim); line-height: 1.5; }
+.sq { display: inline-block; width: 9pt; height: 9pt; border: 1.3px solid var(--line); margin-right: 7pt; vertical-align: -1pt; }
+</style></head>
+<body>
+<!--COVER-->
+
+<section class="lvl" style="page-break-before: auto;">
+  <div class="opener"><div><div class="n">Site plan</div><h1>How to build with this guide</h1></div><svg class="elev" data-level="0"></svg></div>
+  <p class="lead">Most advice about money and success tells you to think positively. This guide does something more useful: it gives you six decisions to make, one per level, and the exact exercise that makes each one real.</p>
+  <p>A mindset is not a mood. It is the set of default answers you give, without noticing, to a few questions: <strong>How long am I playing for? Who owns the outcome? What does a setback mean? Where do I look for opportunity? What do I do with money the day it arrives? What do I do when I stop feeling motivated?</strong> Change the default answer and the behaviour follows. That is the whole method.</p>
+  <span class="lab">The plan</span>
+  <table>
+    <tr><th>Level</th><th>The decision</th><th>The exercise</th></tr>
+    <tr><td class="r">L1</td><td>Play for years, not days</td><td>The 1-3-10 page</td></tr>
+    <tr><td class="r">L2</td><td>Own the outcome</td><td>The control split</td></tr>
+    <tr><td class="r">L3</td><td>Treat setbacks as data</td><td>The post-mortem</td></tr>
+    <tr><td class="r">L4</td><td>Look for problems with a buyer</td><td>The friction log</td></tr>
+    <tr><td class="r">L5</td><td>Run money as a system</td><td>The payday rule</td></tr>
+    <tr><td class="r">L6</td><td>Decide once, then automate</td><td>Three if-then plans</td></tr>
+  </table>
+  <div class="box rule"><p>Read the whole guide in one sitting. Then do one exercise a day for seven days. Reading changes nothing. Doing the exercises does.</p></div>
+  <span class="lab">A note before you start</span>
+  <p class="small">The examples use US dollars and simple round numbers so you can follow the arithmetic. Investment returns vary and are never guaranteed; the figures show how compounding behaves, not what you will earn. This guide is education, not personal financial advice.</p>
+</section>
+
+<section class="lvl">
+  <div class="opener"><div><div class="n">Level 1 of 6 &nbsp;·&nbsp; The foundation</div><h1>Play for years, not days</h1></div><svg class="elev" data-level="1"></svg></div>
+  <p class="lead">Almost every expensive money mistake is a time-horizon mistake. You pay extra for convenience because the cost is next month's problem. You quit at the dip because the payoff is too far away to feel real.</p>
+  <h2>The cost of waiting, in numbers</h2>
+  <p>Put $100 a month into something that grows an average of 7% a year (an illustrative figure, not a promise). Here is what the same monthly habit becomes at different lengths of time:</p>
+  <table>
+    <tr><th>Years</th><th>You paid in</th><th>It is worth</th><th>Growth did</th></tr>
+    <tr><td>10</td><td class="r">$12,000</td><td class="r">$17,308</td><td class="r">$5,308</td></tr>
+    <tr><td>15</td><td class="r">$18,000</td><td class="r">$31,696</td><td class="r">$13,696</td></tr>
+    <tr><td>20</td><td class="r">$24,000</td><td class="r">$52,093</td><td class="r">$28,093</td></tr>
+    <tr><td>25</td><td class="r">$30,000</td><td class="r">$81,007</td><td class="r">$51,007</td></tr>
+  </table>
+  <p>Look at the gap between years 15 and 20. You pay in $6,000 more, and the pot grows by $20,396. <strong>Waiting five years to start costs about $20,400</strong> on a $100 monthly habit. The money you add matters less than the time you give it.</p>
+  <div class="box rule"><p>The early years look like nothing is happening. The late years do most of the work. Most people stop in the middle.</p></div>
+  <span class="lab">The 10-10-10 check</span>
+  <p>Before any decision that costs real money or real time, ask three questions: how will I feel about this in <strong>10 minutes</strong>, in <strong>10 months</strong>, in <strong>10 years</strong>? (The format was popularised by Suzy Welch.) A new phone upgrade feels great at 10 minutes, neutral at 10 months and irrelevant at 10 years. Six months of learning a skill feels slow at 10 minutes and worth a career at 10 years. The check does not tell you what to do. It makes the long horizon visible at the moment the short one is shouting.</p>
+  <div class="box spec"><span class="h">Exercise 1 · The 1-3-10 page</span>
+    <p>For each horizon, write one <strong>asset</strong> you want (a skill, savings, an audience, a product), the <strong>monthly input</strong> it needs, and a <strong>first action within 7 days</strong>.</p>
+    <div class="sheet" style="border:0;padding:0;margin:6pt 0 0">
+      <span class="q">In 1 year: asset, monthly input, first action</span><div class="ln"></div><div class="ln"></div>
+      <span class="q">In 3 years: asset, monthly input, first action</span><div class="ln"></div><div class="ln"></div>
+      <span class="q">In 10 years: asset, monthly input, first action</span><div class="ln"></div><div class="ln"></div>
+    </div></div>
+</section>
+
+<section class="lvl">
+  <div class="opener"><div><div class="n">Level 2 of 6</div><h1>Own the outcome</h1></div><svg class="elev" data-level="2"></svg></div>
+  <p class="lead">You cannot control the economy, your boss's mood or whether a post goes viral. You can control a short list of things, and the people who build wealth spend nearly all their effort on that list.</p>
+  <h2>The control split</h2>
+  <p>Take any problem and split it into two columns. Column A is what you directly control: your effort, your skills, your spending, who you ask, what you publish, how often you try. Column B is everything else. The rule is blunt: <strong>write the next action only from Column A</strong>. Column B is information, not a to-do list.</p>
+  <div class="box eg"><span class="h">Case · picture someone who&rsquo;s been rejected</span>
+    <p>Picture someone who applied for 12 jobs and heard back from 1. Column B: the market, the competition, the recruiters' speed. Column A: the CV, the 12 applications chosen at random, no follow-up, no one in their network asked. The honest read is that most of the problem sits in Column A. The next actions: rewrite the CV around the 3 roles they want, apply to 5 (not 12), message 2 people inside each company. Same market, different result.</p></div>
+  <span class="lab">The owner&rsquo;s question</span>
+  <p>When you feel stuck, ask: <strong>&ldquo;If nobody was coming to help, what would I do next?&rdquo;</strong> It sounds harsh and it works, because it deletes waiting as an option. Waiting for the right moment, a permission, a perfect plan or a rescue is the quietest way to lose years.</p>
+  <div class="box spec"><span class="h">Exercise 2 · The control split</span>
+    <p>Pick the one problem costing you the most right now (money, work, a project). Fill the sheet, then circle the first action in Column A and put a date next to it.</p>
+    <table><tr><th>Column A: I control</th><th>Column B: I don&rsquo;t</th></tr>
+      <tr><td>&nbsp;<br>&nbsp;<br>&nbsp;</td><td>&nbsp;<br>&nbsp;<br>&nbsp;</td></tr></table>
+    <div class="sheet" style="margin:0"><span class="q">First action from Column A, and the date I will do it</span><div class="ln"></div></div></div>
+</section>
+
+<section class="lvl">
+  <div class="opener"><div><div class="n">Level 3 of 6</div><h1>Treat setbacks as data</h1></div><svg class="elev" data-level="3"></svg></div>
+  <p class="lead">Every attempt gives you two things: a result and information. Most people only look at the result. The people who compound faster keep the information.</p>
+  <h2>Rule one: only make bets you can afford to lose</h2>
+  <p>Before you try anything new, decide the <strong>affordable loss</strong>: the most time and money you can lose without changing your life. For a side project that might be $50 and 5 hours a week for 6 weeks. This does two things. It makes starting easy, because the downside is small and known. And it makes quitting honest, because you set the finish line before emotion shows up.</p>
+  <h2>Rule two: run a post-mortem within 48 hours</h2>
+  <p>Fill in the same four lines every time something goes wrong, while the facts are fresh.</p>
+  <ol>
+    <li><strong>What did I expect?</strong> Write the number or outcome you had in mind.</li>
+    <li><strong>What actually happened?</strong> Facts only, no adjectives.</li>
+    <li><strong>What did I control?</strong> Use the Level 2 split.</li>
+    <li><strong>What is the smallest change I will test next, and by when?</strong></li>
+  </ol>
+  <div class="box eg"><span class="h">Case · picture someone who launches a $15 template</span>
+    <p>Picture someone who lists a $15 budgeting template and sells 0 in two weeks. Expected: 10 sales. Happened: 214 views, 0 sales. Controlled: the title, the price, the first image, where they posted. A 0-sale result from 214 views points at the listing, not at the idea. Smallest test: new cover image and a title that names the buyer ("Budget template for freelancers with irregular income"). Date: Friday. They ran that, not a new product, and the answer arrived in a week instead of a month.</p></div>
+  <div class="box rule"><p>A setback you analyse is a cheap lesson. A setback you avoid thinking about is an expensive one that repeats.</p></div>
+  <div class="box spec"><span class="h">Exercise 3 · One post-mortem</span>
+    <div class="sheet" style="border:0;padding:0;margin:0"><span class="q">Take your most recent setback. What did I expect?</span><div class="ln"></div>
+      <span class="q">What actually happened?</span><div class="ln"></div>
+      <span class="q">What did I control?</span><div class="ln"></div>
+      <span class="q">The smallest change I will test, and the date</span><div class="ln"></div></div></div>
+</section>
+
+<section class="lvl">
+  <div class="opener"><div><div class="n">Level 4 of 6</div><h1>Look for problems with a buyer</h1></div><svg class="elev" data-level="4"></svg></div>
+  <p class="lead">Opportunity is rarely a brilliant idea. It is a repeated annoyance that someone already pays, or would pay, to avoid. Training yourself to notice annoyances is the most undervalued skill in this guide.</p>
+  <h2>The friction log</h2>
+  <p>For two weeks, write down <strong>three frictions a day</strong>: things that were slow, confusing, costly or annoying, whether they happened to you or to someone near you. Do not solve them yet. At the end of the second week, count the repeats. The friction that keeps showing up is where to look first.</p>
+  <h2>Then ask five people, not the internet</h2>
+  <p>Before you build anything, have five short conversations with people who have the problem. Three questions are enough, and none of them is &ldquo;would you buy my idea?&rdquo;</p>
+  <ol>
+    <li>&ldquo;When did you last run into this problem? What happened?&rdquo;</li>
+    <li>&ldquo;What do you do about it today, and what does that cost you (time, money, nerves)?&rdquo;</li>
+    <li>&ldquo;If it were fixed, what would that be worth to you?&rdquo;</li>
+  </ol>
+  <p>Past behaviour is evidence. Polite enthusiasm is not. If three of five describe a workaround they already pay for, you have found something real.</p>
+  <h2>Stack two skills</h2>
+  <p>You do not need to be the best in the world at one thing. Being very good at <strong>two ordinary skills together</strong> makes you rare: bookkeeping and short-form video, nursing and writing, spreadsheets and event planning. Rare is how pricing power starts. (The idea is often called a &ldquo;talent stack&rdquo;.)</p>
+  <div class="box spec"><span class="h">Exercise 4 · Start the log</span>
+    <div class="sheet" style="border:0;padding:0;margin:0"><span class="q">Today&rsquo;s three frictions</span><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+      <span class="q">My two skills that could stack</span><div class="ln"></div></div></div>
+</section>
+
+<section class="lvl">
+  <div class="opener"><div><div class="n">Level 5 of 6</div><h1>Run money as a system</h1></div><svg class="elev" data-level="5"></svg></div>
+  <p class="lead">Willpower is a bad money plan. A good one is a few automatic rules that run on payday, before the spending part of your brain gets a vote.</p>
+  <h2>Rule 1: pay yourself first, automatically</h2>
+  <p>On the day your income lands, a fixed amount moves to savings or investing <strong>before</strong> you spend. Not what is left over: what comes off the top. If you save what is left, there is usually nothing left.</p>
+  <h2>The 1% ladder</h2>
+  <p>If 10% feels impossible, start where it is easy and climb. On an $800 monthly income:</p>
+  <table><tr><th>Month</th><th>Share saved</th><th>Amount moved</th></tr>
+    <tr><td>1</td><td>5%</td><td class="r">$40</td></tr><tr><td>2</td><td>6%</td><td class="r">$48</td></tr><tr><td>3</td><td>7%</td><td class="r">$56</td></tr>
+    <tr><td>4</td><td>8%</td><td class="r">$64</td></tr><tr><td>5</td><td>9%</td><td class="r">$72</td></tr><tr><td>6</td><td>10%</td><td class="r">$80</td></tr></table>
+  <p>You hardly feel a 1% step, and by month 6 you are saving twice what you started with.</p>
+  <h2>Rule 2: build a buffer, then protect it</h2>
+  <p>First target: one month of essentials (rent, food, transport, bills). If your essentials are $450, that is $450. Then three months: $1,350. At $90 a month that takes 15 months, which is exactly why you start now. The buffer is what stops one bad month from turning into debt, and debt is what forces short-horizon decisions.</p>
+  <h2>Rule 3: when income rises, half the raise goes to the future</h2>
+  <p>Lifestyle creep is spending that grows quietly with every raise. The counter is a standing rule: <strong>at least half of any increase is saved or invested before you adjust your lifestyle</strong>. Earn $200 more a month and $100 of it goes to the system. You still upgrade your life; you just never again upgrade everything.</p>
+  <h2>Rule 4: pay off expensive debt in order</h2>
+  <p>List every debt with its interest rate. After the minimums, send every spare dollar to the <strong>highest rate first</strong>. Paying off a 30% debt is a guaranteed 30% return, which beats almost anything else you can do with the same dollar.</p>
+  <div class="box spec"><span class="h">Exercise 5 · The payday rule</span>
+    <div class="sheet" style="border:0;padding:0;margin:0"><span class="q">My monthly income</span><div class="ln"></div>
+      <span class="q">The amount that moves automatically on payday (start small)</span><div class="ln"></div>
+      <span class="q">My one-month buffer target, and the date I will reach it</span><div class="ln"></div>
+      <span class="q">Highest-interest debt I will attack first (or &ldquo;none&rdquo;)</span><div class="ln"></div></div></div>
+</section>
+
+<section class="lvl">
+  <div class="opener"><div><div class="n">Level 6 of 6 &nbsp;·&nbsp; The roof</div><h1>Decide once, then automate</h1></div><svg class="elev" data-level="6"></svg></div>
+  <p class="lead">Everything above fails on the days you are tired, busy or not in the mood. The final level is about making the right action the default, so progress does not depend on how you feel.</p>
+  <h2>If-then plans</h2>
+  <p>Psychologist Peter Gollwitzer's research on <strong>implementation intentions</strong> found that plans written as &ldquo;if X happens, then I will do Y&rdquo; help people follow through far more reliably than good intentions do. The reason is simple: you decide in advance, so in the moment there is nothing to decide.</p>
+  <table><tr><th>Vague intention</th><th>If-then plan</th></tr>
+    <tr><td>&ldquo;I&rsquo;ll save more.&rdquo;</td><td>If it is payday, then the transfer runs before I open any shopping app.</td></tr>
+    <tr><td>&ldquo;I&rsquo;ll work on my project.&rdquo;</td><td>If I finish dinner, then I work for 25 minutes at the desk, phone in another room.</td></tr>
+    <tr><td>&ldquo;I&rsquo;ll stop wasting money.&rdquo;</td><td>If I want a non-essential purchase over $30, then I wait 48 hours and write it down.</td></tr></table>
+  <h2>Shrink it, then guard it</h2>
+  <p>Make the default version of the habit tiny: 2 minutes, one page, one transfer. Tiny habits survive bad days; big ones do not. Then change the environment so the right action is the easy one: automatic transfers, the project open on the desk, the shopping app logged out.</p>
+  <h2>A pattern is not a personality</h2>
+  <p>Saying &ldquo;I&rsquo;m just bad with money&rdquo; turns something you do into something you are. Your past explains your habits; it does not decide your future. Treat every old habit as a pattern you can interrupt with a better default, not as a personality trait you are stuck with.</p>
+  <div class="box spec"><span class="h">Exercise 6 · Three if-then plans</span>
+    <div class="sheet" style="border:0;padding:0;margin:0"><span class="q">If ______, then I will ______ (money)</span><div class="ln"></div>
+      <span class="q">If ______, then I will ______ (skills or project)</span><div class="ln"></div>
+      <span class="q">If ______, then I will ______ (a habit you keep breaking)</span><div class="ln"></div></div></div>
+</section>
+
+<section class="lvl">
+  <div class="opener"><div><div class="n">Handover</div><h1>The seven-day install</h1></div><svg class="elev" data-level="7"></svg></div>
+  <p class="lead">Fifteen to twenty minutes a day for a week. By Sunday every level is built, and you have three habits already running.</p>
+  <table class="sched">
+    <tr><td>Day 1</td><td><strong>Level 1.</strong> Write your 1-3-10 page. Run the 10-10-10 check on one thing you are about to buy or decide.</td></tr>
+    <tr><td>Day 2</td><td><strong>Level 2.</strong> Fill the control split for your biggest problem. Do the first Column A action today.</td></tr>
+    <tr><td>Day 3</td><td><strong>Level 3.</strong> Write one post-mortem on your last setback. Set an affordable loss for something you want to try.</td></tr>
+    <tr><td>Day 4</td><td><strong>Level 4.</strong> Start the friction log (three a day). Book two of your five conversations.</td></tr>
+    <tr><td>Day 5</td><td><strong>Level 5.</strong> Set up the payday transfer, even if it is $10. List your debts with rates.</td></tr>
+    <tr><td>Day 6</td><td><strong>Level 6.</strong> Write three if-then plans. Move one app or object so the right action is easier.</td></tr>
+    <tr><td>Day 7</td><td><strong>Review.</strong> Score yourself below. Choose the one level that was weakest and repeat its exercise.</td></tr>
+  </table>
+  <span class="lab">The weekly scorecard · repeat every Sunday</span>
+  <table><tr><th>Check</th><th>Wk 1</th><th>Wk 2</th><th>Wk 3</th><th>Wk 4</th></tr>
+    <tr><td>The payday transfer ran</td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td></tr>
+    <tr><td>I did one Column A action on my biggest problem</td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td></tr>
+    <tr><td>I wrote a post-mortem when something went wrong</td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td></tr>
+    <tr><td>I logged frictions on 5 of 7 days</td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td></tr>
+    <tr><td>I kept at least one if-then plan</td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td><td><span class="sq"></span></td></tr></table>
+  <div class="box rule"><p>The foundation is not a feeling. It is six decisions, made once, and a system that keeps them.</p></div>
+  <span class="lab">Next in the system</span>
+  <p>When the foundation is in, the next question is what you do every day. <strong>Daily Habits &amp; Routines</strong> and <strong>Morning Mastery</strong> turn these decisions into a daily structure, and <strong>The Focus OS</strong> protects the time you need for it.</p>
+</section>
+
+<script>
+/* the elevation: a small side view of the building with the current level lit, drawn per chapter opener */
+document.querySelectorAll('svg.elev').forEach(function (s) {
+  var lvl = +s.getAttribute('data-level'), h = 30, w = 34; s.setAttribute('viewBox', '0 0 34 30');
+  var out = '<line x1="0" y1="29" x2="34" y2="29" stroke="#397DFF" stroke-width=".5"/>';
+  for (var i = 1; i <= 6; i++) {
+    var y = 29 - i * 4.4, on = (lvl === i), done = (lvl > i) || lvl === 7;
+    out += '<rect x="' + (4 + (i % 2) * 1.2) + '" y="' + y + '" width="' + (26 - (i % 2) * 2.4) + '" height="3.6" fill="' + (on ? '#397DFF' : done ? 'rgba(57,125,255,.28)' : 'none') + '" stroke="#397DFF" stroke-width=".35"/>';
+  }
+  if (lvl === 7 || lvl === 6) out += '<path d="M17 1.2 L17.7 2.6 L19.2 3.2 L17.7 3.8 L17 5.2 L16.3 3.8 L14.8 3.2 L16.3 2.6Z" fill="#8DB5FF"/>';
+  s.innerHTML = out;
+});
+</script>
+</body></html>
