@@ -145,6 +145,7 @@ const useImgs = () => {
 const FEED = Array.from({length: 26}, (_, i) => ({t0: i * 0.11, x: (hsh(i * 1.7 + 0.3) - 0.5) * 520, z: -60 + 260 * hsh(i * 2.9 + 0.7), r: (hsh(i * 4.1) - 0.5) * 0.3, kind: Math.floor(hsh(i * 5.3) * 3), sp: 0.85 + 0.4 * hsh(i * 6.1)}));
 const feedCard = (g: G, x: number, y: number, r: number, L: number, kind: number) => {
   g.save(); g.translate(x, y); g.rotate(r);
+  for (let d = 1; d <= 2; d++) { D.rrect(g, -120 + 4 * d, -78 + 5 * d, 240, 156, 18); g.fillStyle = D.col(D.K.navy, 1); g.fill(); }
   D.rrect(g, -120, -78, 240, 156, 18); g.fillStyle = D.col(D.K.deep, L); g.fill(); g.strokeStyle = D.col(D.K.line, L, 0.7); g.lineWidth = 3; g.stroke();
   if (kind === 0) { D.rrect(g, -100, -60, 200, 78, 10); g.fillStyle = D.col(D.K.dim, L); g.fill(); V.lighter(g, () => D.glowDot(g, 30, -24, 60, 0.18 * L, '141,181,255')); }
   if (kind === 1) { g.fillStyle = D.col(D.K.glow, L, 0.85); g.beginPath(); g.arc(-80, -38, 18, 0, D.TAU); g.fill(); g.fillStyle = D.col(D.K.line, L, 0.6); D.rrect(g, -50, -48, 140, 12, 6); g.fill(); D.rrect(g, -50, -26, 96, 10, 5); g.fill(); }
@@ -335,38 +336,61 @@ const sc3 = (g: G, c: Cam, t: number, P: Pass) => {
   if (on(P, sz) && at(g, c, sz, P)) rise(g, k, 300, () => stone(g, sx, sy, 0.9, 0.95 * lt * hz(sz), lit, (1 - land) * 0.2 + 0.12 * land));
 };
 
-/* ---------------------------------------------------------------- 4: I got tired of that, so I wrote down the system I use (a notebook, written by the light) */
-const WR = [[[-40, -330], [200, -330]], [[-40, -270], [180, -270]], [[-40, -210], [210, -210]], [[-40, -150], [140, -150]]];
+/* ---------------------------------------------------------------- 4: I got tired of that, so I wrote down the system I use
+ * a thick dark-glass slate leaning back on the stage, in true perspective (turned slightly so its edge shows); the light writes on it */
+const SL = {u: 560, v: 470, tilt: 0.58, yaw: 0.3, th: 34, cz: 140};
+const slate = (c: Cam, u: number, v: number, back = 0) => {
+  // u: 0..1 across, v: 0..1 up the face; back pushes the point through the slab's thickness
+  const lx = (u - 0.5) * SL.u, ly = -v * SL.v * Math.cos(SL.tilt * 0.9), lz = -20 + v * SL.v * Math.sin(SL.tilt);
+  const nx = 0, ny = Math.sin(SL.tilt) * 0.6, nz = Math.cos(SL.tilt);
+  const X = lx + nx * back, Y = ly + ny * back, Z = lz + nz * back - SL.cz;
+  const cy = Math.cos(SL.yaw), sy = Math.sin(SL.yaw);
+  return proj(c, X4 + X * cy - Z * sy, Y, SL.cz + X * sy + Z * cy);
+};
+const poly = (g: G, pts: {x: number; y: number}[]) => { g.beginPath(); pts.forEach((q, i) => (i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y))); g.closePath(); };
+const WR = [0.74, 0.6, 0.46, 0.32];
 const sc4 = (g: G, c: Cam, t: number, P: Pass) => {
   if (t < LE(4) - 0.5 || t > LE(5) + 1.8) return;
-  const lt = flick(t, LS(5) - 0.25), k = sm(t, LE(4) - 0.05, LE(4) + 0.5), open = sm(t, T.tired - 0.2, T.tired + 0.5);
+  const lt = flick(t, LS(5) - 0.25), k = sm(t, LE(4) - 0.05, LE(4) + 0.5), wake = sm(t, T.tired - 0.2, T.tired + 0.5);
   const w0 = T.wrote - 0.1, w1 = T.use + 0.45;
-  if (P === 'B') { spot(g, c, t, X4, 20, 360, lt, 66, -1650); K3.pool(g, c, X4, 10, 380, 0.55 * lt, '170,200,255'); K3.cast(g, c, X4, 0, 520, 200, 0.6 * lt); }
-  if (on(P, 0) && at(g, c, 0, P)) {
-    rise(g, k, 480, () => {
-      const L = 0.95 * lt * hz(0);
-      const page = (sgn: number) => {
-        g.save(); g.translate(X4, 0); g.transform(1, 0, sgn * -0.06 * open, 1, 0, 0); g.scale(sgn * mix(0.15, 1, open), 1);
-        D.rrect(g, 0, -420, 270, 410, 10); const gr = g.createLinearGradient(0, 0, 270, 0); gr.addColorStop(0, D.col(D.K.grey, L * 0.9)); gr.addColorStop(0.15, D.col(D.K.line, L * 0.62)); gr.addColorStop(1, D.col(D.K.grey, L)); g.fillStyle = gr; g.fill();
-        g.strokeStyle = D.col(D.K.grey, L, 0.6); g.lineWidth = 2; g.stroke();
-        for (let i = 0; i < 7; i++) { g.fillStyle = `rgba(74,86,112,${0.18 * L})`; g.fillRect(24, -360 + i * 50, 222, 2); }
-        g.restore();
-      };
-      D.rrect(g, X4 - 290, -404, 580, 410, 14); g.fillStyle = D.col(D.K.navy, L); g.fill(); g.strokeStyle = D.col(D.K.dim, L, 1); g.lineWidth = 3; g.stroke();
-      page(-1); page(1);
-      if (open > 0.5) { g.fillStyle = `rgba(57,125,255,${0.85 * L})`; V.star4(g, X4 - 135, -300, 30); g.fill(); }
-      // the writing
-      const tot = WR.length, u = clamp((t - w0) / (w1 - w0)) * tot;
-      WR.forEach((seg, i) => {
-        const v = clamp(u - i); if (v <= 0) return;
-        g.strokeStyle = `rgba(42,52,72,${0.9 * L})`; g.lineWidth = 6; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
-        const N = 24; for (let j = 0; j <= N * v; j++) { const q = j / N; const x = X4 + mix(seg[0][0], seg[1][0], q), y = seg[0][1] + 7 * Math.sin(q * 28 + i) * (0.6 + 0.4 * Math.sin(q * 9)); if (j) g.lineTo(x, y); else g.moveTo(x, y); }
-        g.stroke(); g.lineCap = 'butt';
-        if (v < 1 && P === 'F') { const q = v, x = X4 + mix(seg[0][0], seg[1][0], q), y = seg[0][1] + 7 * Math.sin(q * 28 + i); V.lighter(g, () => D.glowDot(g, x, y, 70, 0.9 * L, '141,181,255')); }
-      });
-      
-    });
-  }
+  if (P === 'B') { spot(g, c, t, X4, 60, 380, lt, 66, -1650); K3.pool(g, c, X4, 40, 420, 0.55 * lt, '170,200,255'); K3.cast(g, c, X4 + 60, 160, 560, 260, 0.6 * lt * k); }
+  if (P !== 'F' || k <= 0.003) return;
+  const L = 0.95 * lt * k;
+  scr(g); g.save();
+  g.translate(0, (1 - k) * 260); g.globalAlpha = clamp(k * 1.4);
+  const F0 = [slate(c, 0, 0), slate(c, 1, 0), slate(c, 1, 1), slate(c, 0, 1)];
+  const B0 = [slate(c, 0, 0, SL.th), slate(c, 1, 0, SL.th), slate(c, 1, 1, SL.th), slate(c, 0, 1, SL.th)];
+  // back and sides first (painter's order), then the face
+  poly(g, B0); g.fillStyle = D.col(D.K.navy, 1); g.fill();
+  for (let e = 0; e < 4; e++) { const a = e, b = (e + 1) % 4; poly(g, [F0[a], F0[b], B0[b], B0[a]]); g.fillStyle = e === 1 ? D.col(D.K.dim, L) : D.col(D.K.deep, L * 0.9); g.fill(); g.strokeStyle = D.col(D.K.line, L, 0.25); g.lineWidth = 1.5; g.stroke(); }
+  poly(g, F0);
+  const gr = g.createLinearGradient(F0[3].x, F0[3].y, F0[1].x, F0[1].y); gr.addColorStop(0, D.col(D.K.dim, L)); gr.addColorStop(0.55, D.col(D.K.deep, L)); gr.addColorStop(1, D.col(D.K.navy, 1));
+  g.fillStyle = gr; g.fill(); g.strokeStyle = D.col(D.K.line, L, 0.8); g.lineWidth = 2.5; g.stroke();
+  // a soft specular sheen sliding across the glass
+  g.save(); poly(g, F0); g.clip();
+  const sh = (t * 0.12) % 1.6 - 0.3, s0 = slate(c, sh, 1), s1 = slate(c, sh + 0.25, 0);
+  const sg = g.createLinearGradient(s0.x, s0.y, s1.x, s1.y); sg.addColorStop(0, 'rgba(233,238,246,0)'); sg.addColorStop(0.5, `rgba(233,238,246,${0.08 * L})`); sg.addColorStop(1, 'rgba(233,238,246,0)');
+  g.fillStyle = sg; g.fillRect(0, 0, 1080, 1920);
+  g.restore();
+  // the brand star etched top-left, waking up
+  const st = slate(c, 0.13, 0.86);
+  g.fillStyle = `rgba(57,125,255,${(0.35 + 0.65 * wake) * L})`; V.star4(g, st.x, st.y, 22 * st.S); g.fill();
+  if (wake > 0.01) V.lighter(g, () => D.glowDot(g, st.x, st.y, 90 * st.S, 0.5 * wake * L, '141,181,255'));
+  // the writing: light, in perspective on the face
+  const tot = WR.length, u = clamp((t - w0) / (w1 - w0)) * tot;
+  V.lighter(g, () => WR.forEach((vv, i) => {
+    const q = clamp(u - i); if (q <= 0) return;
+    const len = [0.62, 0.52, 0.66, 0.4][i], N = 40;
+    const pts: {x: number; y: number; S: number}[] = [];
+    for (let j = 0; j <= N * q; j++) { const a = j / N; pts.push(slate(c, 0.13 + a * len, vv + 0.018 * Math.sin(a * 34 + i) * (0.6 + 0.4 * Math.sin(a * 9)))); }
+    if (pts.length < 2) return;
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); pts.forEach((q2, j) => (j ? g.lineTo(q2.x, q2.y) : g.moveTo(q2.x, q2.y)));
+    g.strokeStyle = `rgba(57,125,255,${0.3 * L})`; g.lineWidth = 12 * pts[0].S; g.stroke();
+    g.strokeStyle = `rgba(214,228,255,${0.85 * L})`; g.lineWidth = 3.2 * pts[0].S; g.stroke();
+    if (q < 1) { const tip = pts[pts.length - 1]; D.glowDot(g, tip.x, tip.y, 80 * tip.S, 0.95 * L, '141,181,255'); }
+  }));
+  g.restore();
 };
 
 /* ---------------------------------------------------------------- 5: choose one thing, block the time, shield it (the jar done right) */
@@ -434,17 +458,22 @@ const sc6 = (g: G, c: Cam, t: number, P: Pass) => {
     if (front) { x = mix(x, X6, fwd); y = mix(y, -470, fwd); z = mix(z, -40, fwd); r = mix(r, 0, fwd); s = mix(1, 1.18, fwd); }
     x = mix(x, tx, gather); y = mix(y, ty, gather); z = mix(z, tz, gather); r = mix(r, front ? 0 : 0.02 * (i - 3), gather); if (front) s = mix(s, 1.18, gather);
     const dim = front ? 1 : mix(1, 0.4, fwd);
-    return {i, x, y, z, r, s, dim, k: sm(t, T.called - 0.25 + 0.08 * i, T.called + 0.3 + 0.08 * i)};
+    const yaw0 = (X6 - f.x) / 340 * 0.42 + 0.05 * Math.sin(t * 0.7 + i), yaw = mix(front ? mix(yaw0, 0.1 + 0.04 * Math.sin(t * 0.8), fwd) : yaw0, front ? 0.1 : 0.25, gather);
+    return {i, x, y, z, r, s, dim, yaw, k: sm(t, T.called - 0.25 + 0.08 * i, T.called + 0.3 + 0.08 * i)};
   }).sort((a, b) => b.z - a.z);
   items.forEach((q) => {
     if (!on(P, q.z) || q.k <= 0.003 || !at(g, c, q.z, P)) return;
     const im = IM[PAGES[q.i]]; const L = 0.97 * lt * hz(q.z) * q.dim * out;
     rise(g, q.k, 900, () => {
       g.save(); g.translate(q.x, q.y); g.rotate(q.r); g.scale(q.s, q.s);
-      const w = PANE.w, h = PANE.h;
+      const yaw = q.yaw, cyw = Math.cos(yaw);
+      g.transform(cyw, Math.sin(yaw) * 0.22, 0, 1, 0, 0);
+      const w = PANE.w, h = PANE.h, th = 16 * Math.sign(yaw || 1);
+      for (let d = 1; d <= 3; d++) { D.rrect(g, -w / 2 - th * d / 3, -h / 2 + 4 * d, w, h, 12); g.fillStyle = D.col(D.K.navy, 1); g.fill(); g.strokeStyle = D.col(D.K.dim, L, 0.9); g.lineWidth = 2; g.stroke(); }
       D.rrect(g, -w / 2, -h / 2, w, h, 12); g.save(); g.clip();
       if (im) g.drawImage(im, -w / 2, -h / 2, w, h); else { g.fillStyle = D.col(D.K.deep, 1); g.fill(); }
       g.fillStyle = `rgba(9,11,16,${1 - L})`; g.fillRect(-w / 2, -h / 2, w, h);
+      const gl = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); gl.addColorStop(0, `rgba(233,238,246,${0.1 * L})`); gl.addColorStop(0.35, 'rgba(233,238,246,0)'); g.fillStyle = gl; g.fillRect(-w / 2, -h / 2, w, h);
       g.restore();
       g.strokeStyle = `rgba(141,181,255,${0.55 * L})`; g.lineWidth = 2.5; D.rrect(g, -w / 2, -h / 2, w, h, 12); g.stroke();
       g.restore();
@@ -471,6 +500,8 @@ const sc7 = (g: G, c: Cam, t: number, P: Pass) => {
   if (on(P, 0) && at(g, c, 0, P)) {
     const L = 0.95 * lt * hz(0) * fa, y = BX.y + 8 * Math.sin(t * 1.3) - 30 * lift;
     g.save(); g.translate(BX.x, y); g.scale(k, k); g.globalAlpha = clamp(k);
+    const yw = -0.16 + 0.05 * Math.sin(t * 0.6); g.transform(Math.cos(yw), Math.sin(yw) * 0.2, 0, 1, 0, 0);
+    for (let d = 1; d <= 4; d++) { D.rrect(g, -BX.w / 2 + 5 * d, -BX.h / 2 + 5 * d, BX.w, BX.h, 40); g.fillStyle = D.col(D.K.navy, 1); g.fill(); g.strokeStyle = D.col(D.K.dim, L, 0.9); g.lineWidth = 2; g.stroke(); }
     D.rrect(g, -BX.w / 2, -BX.h / 2, BX.w, BX.h, 40); g.fillStyle = D.col(D.K.deep, L); g.fill(); g.strokeStyle = `rgba(141,181,255,${(0.45 + 0.5 * sent) * L})`; g.lineWidth = 3.5; g.stroke();
     g.beginPath(); g.moveTo(-BX.w / 2 + 70, BX.h / 2 - 2); g.lineTo(-BX.w / 2 + 50, BX.h / 2 + 40); g.lineTo(-BX.w / 2 + 110, BX.h / 2 - 2); g.fillStyle = D.col(D.K.deep, L); g.fill();
     g.fillStyle = `rgba(57,125,255,${0.9 * L})`; g.beginPath(); g.arc(-BX.w / 2 + 80, 0, 42, 0, D.TAU); g.fill(); g.fillStyle = `rgba(233,238,246,${L})`; V.star4(g, -BX.w / 2 + 80, 0, 24); g.fill();
