@@ -21,7 +21,7 @@ const W = WD as unknown as [string, number, number][][];
 const LS = (l: number) => (TL as number[][])[l][0] + VO;
 const LE = (l: number) => (TL as number[][])[l][1] + VO;
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, '');
-const wd = (l: number, s: string, frac = 0.5) => { const i = W[l].findIndex((w) => norm(w[0]) === s); return i >= 0 ? Math.max(W[l][i][1] + VO, LS(l)) : LS(l) + (LE(l) - LS(l)) * frac; };
+const wd = (l: number, s0: string, frac = 0.5) => { const [s, nth] = s0.split('#'); let n = Number(nth || 1); const i = W[l].findIndex((w) => norm(w[0]) === s && --n === 0); return i >= 0 ? Math.max(W[l][i][1] + VO, LS(l)) : LS(l) + (LE(l) - LS(l)) * frac; };
 const AT = LE(8) + 0.95;
 export const AD3_SECONDS = AT + SHUT.end;
 export const T = {
@@ -32,7 +32,7 @@ export const T = {
   tired: wd(5, 'tired'), wrote: wd(5, 'wrote'), use: wd(5, 'use', 0.95),
   choose: wd(6, 'choose'), block: wd(6, 'block'), time2: wd(6, 'time'), shield: wd(6, 'shield'), else: wd(6, 'else', 0.95),
   called: wd(7, 'called'), focus: wd(7, 'focus'), os: wd(7, 'os'), fourteen: wd(7, 'fourteen'), five: wd(7, 'five'), loop: wd(7, 'loop'), hacks: wd(7, 'hacks'), hype: wd(7, 'hype', 0.95),
-  ready: wd(8, 'ready'), comment: wd(8, 'comment'), focus2: wd(8, 'focus'), send: wd(8, 'send'), myself: wd(8, 'myself', 0.95),
+  ready: wd(8, 'ready'), comment: wd(8, 'comment'), focus2: wd(8, 'focus#2'), send: wd(8, 'send'), myself: wd(8, 'myself', 0.95),
 };
 const sm = (t: number, a: number, b: number) => p(t, a, b, inOut);
 const env = (t: number, a: number, b: number, e = 0.12) => sm(t, a, a + e) * (1 - sm(t, b - e, b));
@@ -47,7 +47,7 @@ const drop = (t: number, at0: number, d = 0.34) => { const u = clamp((t - at0) /
 type Cam = {x: number; y: number; z: number; r: number};
 const F = 1000;
 const X0 = 0, X1 = 1700, X2 = 3400, X3 = 5100, X4 = 6800, X5 = 8500, X6 = 10300, X7 = 12100, XEND = 13600;
-const A = [LE(1) - 0.4, LE(2) - 0.4, LE(3) - 0.4, LE(4) - 0.4, LE(5) - 0.4, LE(6) - 0.4, LE(7) - 0.4];
+const A = [LE(1) - 0.2, LE(2) - 0.15, LE(3) - 0.15, LE(4) + 0.05, LE(5) - 0.15, LE(6) - 0.1, LE(7) - 0.15];
 const KEYS: [number, number, number, number, number][] = [
   [0, X0 + 10, -450, -960, 0], [LE(0), X0 + 20, -470, -860, 0], [LS(1) + 1.2, X0 + 10, -560, -930, 0], [A[0], X0, -560, -950, 0],
   [A[0] + 1.0, X1 - 20, -400, -1010, 0], [A[1], X1 - 10, -400, -980, 0],
@@ -55,7 +55,7 @@ const KEYS: [number, number, number, number, number][] = [
   [A[2] + 1.0, X3 - 30, -380, -960, 0], [A[3], X3 - 20, -385, -930, 0],
   [A[3] + 1.0, X4, -330, -860, 0], [A[4], X4 + 10, -335, -830, 0],
   [A[4] + 1.0, X5, -390, -1020, 0], [A[5], X5 + 10, -395, -1000, 0],
-  [A[5] + 1.1, X6, -440, -1150, 0], [A[6], X6 + 10, -450, -1110, 0],
+  [A[5] + 1.1, X6, -450, -1010, 0], [A[6], X6 + 10, -455, -980, 0],
   [A[6] + 1.0, X7, -450, -960, 0], [AT - 0.6, X7, -460, -1000, 0],
   [AT + 6.5, X7, -820, -1600, 0],
 ];
@@ -166,7 +166,7 @@ const sc0 = (g: G, c: Cam, t: number, P: Pass) => {
     const life = 1.5, base = T.forty - 0.2;
     const tt = ((t - base - f.t0) % (26 * 0.11)) / life; if (t < base + f.t0 || tt < 0 || tt > 1) return;
     if (!at(g, c, f.z, P)) return;
-    const y = -560 - tt * 760 * f.sp, a = stream * sm(tt, 0, 0.12) * (1 - sm(tt, 0.55, 1));
+    const y = -720 - tt * 560 * f.sp, a = stream * sm(tt, 0, 0.12) * (1 - sm(tt, 0.4, 0.85));
     alpha(g, a, () => feedCard(g, P0.x + f.x * (0.4 + 0.6 * tt), y, f.r * tt, 0.9 * hz(f.z) * lt, f.kind));
   });
   if (on(P, 0) && at(g, c, 0, P)) {
@@ -347,7 +347,7 @@ const sc4 = (g: G, c: Cam, t: number, P: Pass) => {
       const L = 0.95 * lt * hz(0);
       const page = (sgn: number) => {
         g.save(); g.translate(X4, 0); g.transform(1, 0, sgn * -0.06 * open, 1, 0, 0); g.scale(sgn * mix(0.15, 1, open), 1);
-        D.rrect(g, 0, -420, 270, 410, 10); const gr = g.createLinearGradient(0, 0, 270, 0); gr.addColorStop(0, D.col(D.K.line, L * 0.55)); gr.addColorStop(0.15, D.col(D.K.card, L * 0.78)); gr.addColorStop(1, D.col(D.K.line, L * 0.7)); g.fillStyle = gr; g.fill();
+        D.rrect(g, 0, -420, 270, 410, 10); const gr = g.createLinearGradient(0, 0, 270, 0); gr.addColorStop(0, D.col(D.K.grey, L * 0.9)); gr.addColorStop(0.15, D.col(D.K.line, L * 0.62)); gr.addColorStop(1, D.col(D.K.grey, L)); g.fillStyle = gr; g.fill();
         g.strokeStyle = D.col(D.K.grey, L, 0.6); g.lineWidth = 2; g.stroke();
         for (let i = 0; i < 7; i++) { g.fillStyle = `rgba(74,86,112,${0.18 * L})`; g.fillRect(24, -360 + i * 50, 222, 2); }
         g.restore();
@@ -364,7 +364,7 @@ const sc4 = (g: G, c: Cam, t: number, P: Pass) => {
         g.stroke(); g.lineCap = 'butt';
         if (v < 1 && P === 'F') { const q = v, x = X4 + mix(seg[0][0], seg[1][0], q), y = seg[0][1] + 7 * Math.sin(q * 28 + i); V.lighter(g, () => D.glowDot(g, x, y, 70, 0.9 * L, '141,181,255')); }
       });
-      if (P === 'F') V.lighter(g, () => D.glowDot(g, X4, -230, 520, 0.08 * L * open, '141,181,255'));
+      
     });
   }
 };
@@ -417,10 +417,10 @@ const sc5 = (g: G, c: Cam, t: number, P: Pass) => {
 };
 
 /* ---------------------------------------------------------------- 6: The Focus OS: the real pages, fanned in depth */
-const PANE = {w: 430, h: 242};
+const PANE = {w: 540, h: 304};
 const FAN = [
-  {x: X6 - 300, y: -690, z: 330, r: -0.05}, {x: X6 + 30, y: -730, z: 420, r: 0.03}, {x: X6 + 320, y: -680, z: 330, r: 0.06},
-  {x: X6 - 280, y: -350, z: 170, r: 0.04}, {x: X6 + 20, y: -380, z: 250, r: -0.03}, {x: X6 + 300, y: -340, z: 170, r: -0.05},
+  {x: X6 - 340, y: -720, z: 330, r: -0.05}, {x: X6 + 30, y: -770, z: 420, r: 0.03}, {x: X6 + 360, y: -710, z: 330, r: 0.06},
+  {x: X6 - 320, y: -330, z: 170, r: 0.04}, {x: X6 + 20, y: -370, z: 250, r: -0.03}, {x: X6 + 340, y: -320, z: 170, r: -0.05},
 ];
 const sc6 = (g: G, c: Cam, t: number, P: Pass) => {
   if (t < LE(6) - 0.4 || t > LE(7) + 1.8) return;
@@ -431,8 +431,8 @@ const sc6 = (g: G, c: Cam, t: number, P: Pass) => {
     const front = i === 0;
     const tx = front ? X6 : X6 + (i - 3) * 22, ty = front ? -470 : -480 - (6 - i) * 10, tz = front ? -40 : 30 + i * 26;
     let x = f.x, y = f.y + 22 * Math.sin(t * 0.9 + i) - 40 * riffle * (i % 2 ? 1 : -1), z = f.z, r = f.r + 0.04 * Math.sin(t * 0.6 + i * 1.7), s = 1;
-    if (front) { x = mix(x, X6, fwd); y = mix(y, -470, fwd); z = mix(z, -40, fwd); r = mix(r, 0, fwd); s = mix(1, 1.28, fwd); }
-    x = mix(x, tx, gather); y = mix(y, ty, gather); z = mix(z, tz, gather); r = mix(r, front ? 0 : 0.02 * (i - 3), gather); if (front) s = mix(s, 1.28, gather);
+    if (front) { x = mix(x, X6, fwd); y = mix(y, -470, fwd); z = mix(z, -40, fwd); r = mix(r, 0, fwd); s = mix(1, 1.18, fwd); }
+    x = mix(x, tx, gather); y = mix(y, ty, gather); z = mix(z, tz, gather); r = mix(r, front ? 0 : 0.02 * (i - 3), gather); if (front) s = mix(s, 1.18, gather);
     const dim = front ? 1 : mix(1, 0.4, fwd);
     return {i, x, y, z, r, s, dim, k: sm(t, T.called - 0.25 + 0.08 * i, T.called + 0.3 + 0.08 * i)};
   }).sort((a, b) => b.z - a.z);
@@ -603,7 +603,7 @@ const CAPS: Cap[] = [
   {lines: [line(4, [["Whatever's", "whatever's"]]), line(4, [['left.', 'left']])], accent: ['left.'], out: LE(4) + 0.2, y: 260, Z: 104},
   {lines: [line(6, [['Choose.', 'choose']]), line(6, [['Block.', 'block']]), line(6, [['Shield.', 'shield']])], accent: ['Shield.'], out: LE(6) + 0.25, y: 220, Z: 100},
   {lines: [line(7, [['The', 'the']]), line(7, [['Focus', 'focus'], ['OS.', 'os']])], accent: ['OS.'], out: LE(7) + 0.1, y: 230, Z: 100},
-  {lines: [line(8, [['Comment', 'comment']]), line(8, [['FOCUS.', 'focus']])], accent: ['FOCUS.'], out: AT - 0.35, y: 260, Z: 104},
+  {lines: [line(8, [['Comment', 'comment']]), line(8, [['FOCUS.', 'focus#2']])], accent: ['FOCUS.'], out: AT - 0.35, y: 260, Z: 104},
 ];
 const FONT = (Z: number) => `600 ${Z}px InterTightR`;
 type Laid = {cap: Cap; words: {w: string; x: number; y: number; at: number; acc: boolean}[]};
