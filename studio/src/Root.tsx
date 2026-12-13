@@ -61,6 +61,7 @@ import {Tryzon4, TRYZON4_SECONDS} from './tryzon4/Tryzon4';
 import {Ad1, AD1_SECONDS} from './ad1/Ad1';
 import {Ad2, AD2_SECONDS} from './ad2/Ad2';
 import {Ad3, AD3_SECONDS} from './ad3/Ad3';
+import {Easier, EASIER_SECONDS} from './easier/Easier';
 import {SelfPattern, SELFPATTERN_SECONDS} from './selfpattern/SelfPattern';
 import {IncomeLie, INCOMELIE_SECONDS} from './incomelie/IncomeLie';
 import {JustStart, JUSTSTART_SECONDS} from './juststart/JustStart';
@@ -220,6 +221,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ad1" component={Ad1} durationInFrames={Math.round(AD1_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad2" component={Ad2} durationInFrames={Math.round(AD2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad3" component={Ad3} durationInFrames={Math.round(AD3_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Easier" component={Easier} durationInFrames={Math.round(EASIER_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="IncomeLie" component={IncomeLie} durationInFrames={Math.round(INCOMELIE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="JustStart" component={JustStart} durationInFrames={Math.round(JUSTSTART_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="ComfortCost" component={ComfortCost} durationInFrames={Math.round(COMFORTCOST_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
