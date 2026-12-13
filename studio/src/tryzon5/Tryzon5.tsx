@@ -151,7 +151,7 @@ const Gate: React.FC<{x: number; shut: number}> = ({x, shut}) => (
   <g>
     <rect x={x - 26} y={GY - 300} width={52} height={300} rx={10} fill={BG} stroke={WH} strokeWidth={5} />
     <circle cx={x} cy={GY - 250} r={14} fill={WH} />
-    <g transform={`rotate(${-80 * (1 - shut)} ${x} ${GY - 250})`}>
+    <g transform={`rotate(${-32 * (1 - shut)} ${x} ${GY - 250})`}>
       <rect x={x} y={GY - 266} width={560} height={32} rx={16} fill={BG} stroke={WH} strokeWidth={5} />
       {range(5).map((i) => <path key={i} d={`M${x + 70 + i * 100},${GY - 266} l30,32`} stroke={WH} strokeWidth={10} />)}
     </g>
