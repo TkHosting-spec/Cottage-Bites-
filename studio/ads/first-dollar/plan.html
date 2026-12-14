@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IT;font-weight:300;src:url(../../public/fonts-reel/inter-tight-latin-300-normal.woff2)}
+@font-face{font-family:IT;font-weight:400;src:url(../../public/fonts-reel/inter-tight-latin-400-normal.woff2)}
+@font-face{font-family:IT;font-weight:500;src:url(../../public/fonts-reel/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:IT;font-weight:600;src:url(../../public/fonts-reel/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:IT;font-weight:700;src:url(../../public/fonts-reel/inter-tight-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;background:#090B10;overflow:hidden}
+body{font-family:IT,sans-serif;color:#E9EEF6;position:relative}
+#sky{position:absolute;inset:0}
+.beam{position:absolute;inset:0;background:radial-gradient(ellipse 62% 30% at 56% 46%,rgba(57,125,255,.30),rgba(31,79,184,.08) 55%,transparent 76%)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 92% 82% at 50% 50%,transparent 55%,rgba(5,6,9,.85) 100%)}
+.brand{position:absolute;top:64px;left:84px;display:flex;align-items:center;gap:14px;font-weight:500;font-size:17px;letter-spacing:.4em;color:#C9D1DE}
+.brand img{width:46px;filter:drop-shadow(0 0 12px rgba(141,181,255,.45))}
+h1{position:absolute;top:150px;left:84px;right:84px;font-weight:600;font-size:96px;line-height:.98;letter-spacing:-.045em;color:#fff}
+h1 em{font-style:normal;color:#8DB5FF;text-shadow:0 0 34px rgba(57,125,255,.55)}
+.sub{position:absolute;top:366px;left:84px;right:150px;font-weight:400;font-size:29px;line-height:1.38;color:#9AA6BC}
+.sub b{font-weight:500;color:#E9EEF6}
+.stage{position:absolute;left:0;right:0;top:470px;height:380px;perspective:1800px}
+.pg{position:absolute;width:560px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.72),0 0 0 1px rgba(201,209,222,.16)}
+.pg img{width:100%;height:100%;display:block;object-fit:cover}
+.p1{left:96px;top:26px;transform:rotateY(14deg) rotateZ(-4deg) scale(.86);filter:brightness(.55) blur(1.2px)}
+.p2{right:84px;top:18px;transform:rotateY(-14deg) rotateZ(4deg) scale(.86);filter:brightness(.55) blur(1.2px)}
+.p3{left:260px;top:52px;transform:rotateX(6deg);box-shadow:0 50px 100px rgba(0,0,0,.8),0 0 0 1px rgba(141,181,255,.35),0 0 90px rgba(57,125,255,.28)}
+.inside{position:absolute;top:868px;left:84px;right:84px}
+.inside h2{font-weight:500;font-size:16px;letter-spacing:.3em;color:#4A5670;margin-bottom:16px}
+.inside li{list-style:none;display:flex;align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid rgba(201,209,222,.09);font-size:25px;color:#9AA6BC}
+.inside li i{font-style:normal;font-weight:300;font-size:21px;color:#397DFF;width:30px;flex:none}
+.inside li b{font-weight:600;color:#fff;white-space:nowrap}
+.foot{position:absolute;left:84px;right:84px;bottom:64px;display:flex;align-items:center;gap:22px}
+.price{display:flex;flex-direction:column;flex:none}
+.price b{font-weight:300;font-size:64px;line-height:.9;letter-spacing:-.03em;color:#fff}
+.price span{margin-top:8px;font-weight:500;font-size:15px;letter-spacing:.06em;color:#9AA6BC}
+.cta{flex:1;display:flex;align-items:center;gap:16px;padding:18px 20px 18px 26px;border-radius:22px;background:rgba(23,29,41,.92);border:1px solid rgba(201,209,222,.16)}
+.cta .ic{width:30px;height:30px;flex:none}
+.cta .kw{font-weight:700;font-size:32px;letter-spacing:.06em;color:#fff}
+.cta .cur{width:3px;height:34px;background:#397DFF;box-shadow:0 0 10px #397DFF;margin-left:-10px}
+.cta .send{margin-left:auto;padding:15px 22px;border-radius:999px;background:#397DFF;box-shadow:0 0 30px rgba(57,125,255,.55);font-weight:600;font-size:18px;letter-spacing:.1em;color:#fff;white-space:nowrap}
+/* square */
+body.sq,html.sq{height:1080px}
+.sq h1{top:146px;font-size:70px;right:60px}
+.sq h1 br{display:none}
+.sq .sub{top:240px;font-size:25px;right:120px}
+.sq .stage{top:380px;height:380px}
+.sq .pg{width:480px}
+.sq .p1{left:520px;top:-10px}
+.sq .p2{display:none}
+.sq .p3{left:540px;top:90px}
+.sq .inside{top:350px;left:84px;right:580px}
+.sq .inside h2{margin-bottom:10px}
+.sq .inside li{font-size:20px;padding:12px 0;flex-direction:column;gap:3px}
+.sq .inside li i{display:none}
+.sq .inside li b{font-size:23px}
+.sq .beam{background:radial-gradient(ellipse 45% 34% at 74% 52%,rgba(57,125,255,.30),rgba(31,79,184,.08) 55%,transparent 76%)}
+.sq .foot{bottom:60px}
+.sq .price b{font-size:56px}
+</style></head><body>
+<canvas id="sky" width="1080" height="1350"></canvas>
+<div class="beam"></div><div class="vig"></div>
+<div class="brand"><img src="crown.png" alt="">MILLIONAIRE HABITS OS</div>
+<h1>What would you<br> even <em>sell?</em></h1>
+<p class="sub">The exact plan for building, listing and selling <b>your first digital product with AI</b>, step by step.</p>
+<div class="stage">
+  <div class="pg p1"><img src="page6.jpg"></div>
+  <div class="pg p2"><img src="page11.jpg"></div>
+  <div class="pg p3"><img src="page3.jpg"></div>
+</div>
+<div class="inside"><h2>WHAT YOU GET</h2><ul>
+  <li><i>01</i><b>An 8-step build plan</b><span>hour by hour, in order</span></li>
+  <li><i>02</i><b>3 copy-paste AI prompts</b><span>outline, draft, buyer critique</span></li>
+  <li><i>03</i><b>Listing + checkout setup</b><span>title, first line, test purchase</span></li>
+  <li><i>04</i><b>Promo-video prompt</b><span>a 20-second video with Claude Code</span></li>
+  <li><i>05</i><b>Your first 20 messages</b><span>plus what to fix if nothing sells</span></li>
+</ul></div>
+<div class="foot">
+  <div class="price"><b>$44</b><span>17-PAGE PDF · DOWNLOAD AFTER CHECKOUT</span></div>
+  <div class="cta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#8DB5FF" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span class="kw">PLAN</span><span class="cur"></span><span class="send">GET THE LINK</span></div>
+</div>
+<script>
+if(location.hash==='#sq'){document.documentElement.classList.add('sq');document.body.classList.add('sq');}
+const c=document.getElementById('sky'),x=c.getContext('2d'),W=c.width,H=location.hash==='#sq'?1080:1350;c.height=H;let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<560;i++){const px=r()*W,py=r()*H,dx=Math.abs(px-W/2)/(W/2),dy=Math.abs(py-H/2)/(H/2),edge=Math.max(dx,dy);
+ if(edge<.6&&r()<.88)continue;const a=(.25+r()*.6)*Math.min(1,edge*1.3),rad=.5+r()*r()*1.8;
+ x.fillStyle=`rgba(217,227,242,${a})`;x.beginPath();x.arc(px,py,rad,0,7);x.fill();}
+function star(px,py,R,a){x.save();x.translate(px,py);const g=x.createRadialGradient(0,0,0,0,0,R*2.6);g.addColorStop(0,`rgba(141,181,255,${a*.6})`);g.addColorStop(1,'rgba(57,125,255,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,R*2.6,0,7);x.fill();
+ x.fillStyle=`rgba(141,181,255,${a})`;x.beginPath();x.moveTo(0,-R);x.quadraticCurveTo(R*.1,-R*.1,R,0);x.quadraticCurveTo(R*.1,R*.1,0,R);x.quadraticCurveTo(-R*.1,R*.1,-R,0);x.quadraticCurveTo(-R*.1,-R*.1,0,-R);x.fill();x.restore();}
+star(1012,110,16,.7);star(36,560,11,.5);star(1030,H-260,18,.7);star(52,H-110,9,.45);
+</script>
+</body></html>
