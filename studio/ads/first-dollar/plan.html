@@ -58,6 +58,25 @@ body.sq,html.sq{height:1080px}
 .sq .foot{bottom:52px}
 .sq .st{padding:14px 16px}.sq .st b{font-size:21px}.sq .st.one b{font-size:23px}.sq .st span{font-size:15px}
 .sq .inside li{padding:9px 0}
+/* wide 1.91:1 */
+html.wd,body.wd{width:1200px;height:628px}
+.wd .brand{top:40px;left:56px;font-size:13px;gap:10px}.wd .brand img{width:34px}
+.wd h1{top:92px;left:56px;right:auto;width:560px;font-size:58px}
+.wd .sub{top:226px;left:56px;right:auto;width:540px;font-size:19px}
+.wd .inside{top:318px;left:56px;right:auto;width:560px}
+.wd .inside h2{font-size:12px;margin-bottom:6px}
+.wd .inside li{font-size:15px;padding:5px 0;gap:10px}
+.wd .inside li i{font-size:14px;width:22px}.wd .inside li b{font-size:17px}
+.wd .stage{left:640px;right:0;top:34px;height:300px}
+.wd .pg{width:470px}
+.wd .p1{left:-30px;top:10px}.wd .p2{display:none}.wd .p3{left:40px;top:30px}
+.wd .foot{left:650px;right:44px;bottom:40px}
+.wd .foot h3{font-size:12px;margin-bottom:10px}
+.wd .steps{grid-template-columns:1fr;gap:8px}
+.wd .st{padding:10px 14px;display:grid;grid-template-columns:70px 1fr;align-items:baseline;column-gap:8px}
+.wd .st i{font-size:11px;margin:0;grid-row:span 2}
+.wd .st b,.wd .st.one b{font-size:18px}.wd .st span{font-size:13px;margin-top:2px}
+.wd .beam{background:radial-gradient(ellipse 40% 50% at 76% 34%,rgba(57,125,255,.30),rgba(31,79,184,.08) 55%,transparent 76%)}
 </style></head><body>
 <canvas id="sky" width="1080" height="1350"></canvas>
 <div class="beam"></div><div class="vig"></div>
@@ -83,12 +102,13 @@ body.sq,html.sq{height:1080px}
 </div></div>
 <script>
 if(location.hash==='#sq'){document.documentElement.classList.add('sq');document.body.classList.add('sq');}
-const c=document.getElementById('sky'),x=c.getContext('2d'),W=c.width,H=location.hash==='#sq'?1080:1350;c.height=H;let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+if(location.hash==='#wd'){document.documentElement.classList.add('wd');document.body.classList.add('wd');var c0=document.getElementById('sky');c0.width=1200;}
+const c=document.getElementById('sky'),x=c.getContext('2d'),W=c.width,H=location.hash==='#sq'?1080:location.hash==='#wd'?628:1350;c.height=H;let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
 for(let i=0;i<560;i++){const px=r()*W,py=r()*H,dx=Math.abs(px-W/2)/(W/2),dy=Math.abs(py-H/2)/(H/2),edge=Math.max(dx,dy);
  if(edge<.6&&r()<.88)continue;const a=(.25+r()*.6)*Math.min(1,edge*1.3),rad=.5+r()*r()*1.8;
  x.fillStyle=`rgba(217,227,242,${a})`;x.beginPath();x.arc(px,py,rad,0,7);x.fill();}
 function star(px,py,R,a){x.save();x.translate(px,py);const g=x.createRadialGradient(0,0,0,0,0,R*2.6);g.addColorStop(0,`rgba(141,181,255,${a*.6})`);g.addColorStop(1,'rgba(57,125,255,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,R*2.6,0,7);x.fill();
  x.fillStyle=`rgba(141,181,255,${a})`;x.beginPath();x.moveTo(0,-R);x.quadraticCurveTo(R*.1,-R*.1,R,0);x.quadraticCurveTo(R*.1,R*.1,0,R);x.quadraticCurveTo(-R*.1,R*.1,-R,0);x.quadraticCurveTo(-R*.1,-R*.1,0,-R);x.fill();x.restore();}
-star(1012,110,16,.7);star(36,560,11,.5);star(1030,H-260,18,.7);star(52,H-110,9,.45);
+if(location.hash==='#wd'){star(1160,40,12,.6);star(620,600,9,.45);star(24,300,9,.45);}else{star(1012,110,16,.7);star(36,560,11,.5);star(1030,H-260,18,.7);star(52,H-110,9,.45);}
 </script>
 </body></html>
