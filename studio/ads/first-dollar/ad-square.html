@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IT;font-weight:400;src:url(../../public/fonts-reel/inter-tight-latin-400-normal.woff2)}
+@font-face{font-family:IT;font-weight:500;src:url(../../public/fonts-reel/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:IT;font-weight:600;src:url(../../public/fonts-reel/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:IT;font-weight:700;src:url(../../public/fonts-reel/inter-tight-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1080px;background:#090B10;overflow:hidden}
+body{font-family:IT,sans-serif;color:#E9EEF6;position:relative}
+#sky{position:absolute;inset:0}
+.glow{position:absolute;left:50%;top:640px;width:1200px;height:760px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(57,125,255,.34),rgba(31,79,184,.1) 42%,transparent 70%)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 48%,transparent 55%,rgba(5,6,9,.85) 100%)}
+.brand{position:absolute;top:40px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:16px;font-weight:500;font-size:18px;letter-spacing:.4em;color:#C9D1DE}
+.brand img{width:44px;filter:drop-shadow(0 0 14px rgba(141,181,255,.45))}
+.hook{position:absolute;top:104px;left:0;right:0;text-align:center;font-weight:600;font-size:32px;letter-spacing:-.01em;color:#8DB5FF;text-shadow:0 0 30px rgba(57,125,255,.5)}
+h1{position:absolute;top:150px;left:0;right:0;text-align:center;font-weight:600;font-size:82px;line-height:.98;letter-spacing:-.035em;color:#fff}
+.sub{position:absolute;top:330px;left:120px;right:120px;text-align:center;font-weight:400;font-size:26px;line-height:1.4;color:#C9D1DE}
+.sub b{font-weight:600;color:#fff}
+.stage{position:absolute;left:50%;top:418px;width:900px;height:400px;transform:translateX(-50%);perspective:1800px}
+.pg{position:absolute;width:540px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.7),0 0 0 1px rgba(201,209,222,.16)}
+.pg img{width:100%;height:100%;display:block;object-fit:cover}
+.p1{left:0;top:30px;transform:rotateY(18deg) rotateZ(-3deg) scale(.82);filter:brightness(.62) blur(.8px)}
+.p2{right:0;top:30px;transform:rotateY(-18deg) rotateZ(3deg) scale(.82);filter:brightness(.62) blur(.8px)}
+.p3{left:50%;top:40px;margin-left:-270px;transform:rotateX(6deg) scale(1.18);box-shadow:0 50px 100px rgba(0,0,0,.75),0 0 0 1px rgba(141,181,255,.35),0 0 80px rgba(57,125,255,.35)}
+.list{position:absolute;top:826px;left:0;right:0;display:flex;justify-content:center;gap:14px}
+.chip{display:flex;align-items:center;gap:9px;padding:11px 17px;border-radius:999px;background:rgba(23,29,41,.85);border:1px solid rgba(141,181,255,.25);font-weight:500;font-size:20px;color:#E9EEF6;white-space:nowrap}
+.chip i{width:26px;height:26px;border-radius:50%;background:#397DFF;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:700;color:#fff;box-shadow:0 0 14px rgba(57,125,255,.6)}
+.foot{position:absolute;bottom:60px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:34px}
+.price{display:flex;flex-direction:column;align-items:flex-end}
+.price b{font-weight:600;font-size:44px;letter-spacing:-.02em;color:#fff;line-height:1}
+.price span{font-weight:400;font-size:19px;color:#9AA6BC;margin-top:6px}
+.cta{font-weight:600;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#397DFF;padding:20px 48px;border-radius:999px;box-shadow:0 0 44px rgba(57,125,255,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+</style></head><body>
+<canvas id="sky" width="1080" height="1080"></canvas>
+<div class="glow"></div><div class="vig"></div>
+<div class="brand"><img src="crown.png" alt="">MILLIONAIRE HABITS OS</div>
+<p class="hook">Never sold anything online?</p>
+<h1>Make Your First<br>Online Dollar</h1>
+<p class="sub">A <b>24-hour, step-by-step plan</b> to build, list and sell one small digital product <b>with free AI tools</b>.</p>
+<div class="stage">
+  <div class="pg p1"><img src="page6.jpg"></div>
+  <div class="pg p2"><img src="page11.jpg"></div>
+  <div class="pg p3"><img src="page3.jpg"></div>
+</div>
+<div class="list">
+  <div class="chip"><i>✓</i>3 copy-paste AI prompts</div>
+  <div class="chip"><i>✓</i>Checkout setup</div>
+  <div class="chip"><i>✓</i>Promo video with Claude</div>
+</div>
+<div class="foot"><div class="price"><b>$44</b><span>17-page PDF · instant download</span></div><div class="cta">Learn more</div></div>
+<script>
+const c=document.getElementById('sky'),x=c.getContext('2d');let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<520;i++){const px=r()*1080,py=r()*1350,dx=Math.abs(px-540)/540,dy=Math.abs(py-540)/540,edge=Math.max(dx,dy);
+ if((edge<.55&&r()<.85)||(Math.abs(px-540)<400&&py>30&&py<1050&&r()<.92))continue;const a=(.25+r()*.65)*Math.min(1,edge*1.3),rad=.5+r()*r()*1.9;
+ x.fillStyle=`rgba(217,227,242,${a})`;x.beginPath();x.arc(px,py,rad,0,7);x.fill();}
+function star(px,py,R,a){x.save();x.translate(px,py);const g=x.createRadialGradient(0,0,0,0,0,R*2.6);g.addColorStop(0,`rgba(141,181,255,${a*.6})`);g.addColorStop(1,'rgba(57,125,255,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,R*2.6,0,7);x.fill();
+ x.fillStyle=`rgba(141,181,255,${a})`;x.beginPath();x.moveTo(0,-R);x.quadraticCurveTo(R*.1,-R*.1,R,0);x.quadraticCurveTo(R*.1,R*.1,0,R);x.quadraticCurveTo(-R*.1,R*.1,-R,0);x.quadraticCurveTo(-R*.1,-R*.1,0,-R);x.fill();x.restore();}
+star(90,190,20,.85);star(1004,440,13,.6);star(64,900,15,.6);star(1010,960,20,.8);star(960,70,9,.55);
+</script>
+</body></html>
