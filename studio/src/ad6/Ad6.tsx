@@ -587,7 +587,7 @@ const CAPS: Cap[] = [
   {lines: [line(2, [['One', 'one'], ['problem.', 'problem']]), line(2, [['Five', 'five'], ['people.', 'people']])], accent: ['people.'], out: LE(2) + 0.15, y: 230, Z: 104},
   {lines: [line(3, [['Three', 'three'], ['prompts.', 'prompts']])], accent: ['prompts.'], out: LE(3) + 0.15, y: 260, Z: 104},
   {lines: [line(6, [['17', 'seventeenpage'], ['pages.', 'pdf']]), line(6, [['$44.', 'fortyfour']])], accent: ['$44.'], out: LE(6) + 0.15, y: 230, Z: 104},
-  {lines: [line(7, [['Comment', 'comment']]), line(7, [['PLAN.', 'plan']])], accent: ['PLAN.'], out: AT - 0.75, y: 250, Z: 112},
+  {lines: [line(7, [['Comment', 'comment'], ['or', 'or']]), line(7, [['message', 'message'], ['PLAN.', 'plan#2']])], accent: ['PLAN.'], out: AT - 0.75, y: 250, Z: 112},
 ];
 const FONT = (Z: number) => `600 ${Z}px InterTightR`;
 type Laid = {cap: Cap; words: {w: string; x: number; y: number; at: number; acc: boolean}[]};
