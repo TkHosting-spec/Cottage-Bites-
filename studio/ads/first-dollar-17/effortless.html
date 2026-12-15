@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IT;font-weight:300;src:url(../../public/fonts-reel/inter-tight-latin-300-normal.woff2)}
+@font-face{font-family:IT;font-weight:400;src:url(../../public/fonts-reel/inter-tight-latin-400-normal.woff2)}
+@font-face{font-family:IT;font-weight:500;src:url(../../public/fonts-reel/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:IT;font-weight:600;src:url(../../public/fonts-reel/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:IT;font-weight:700;src:url(../../public/fonts-reel/inter-tight-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;background:#090B10;overflow:hidden}
+body{font-family:IT,sans-serif;color:#E9EEF6;position:relative}
+#sky{position:absolute;inset:0}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 92% 82% at 50% 50%,transparent 55%,rgba(5,6,9,.85) 100%)}
+.brand{position:absolute;top:64px;left:84px;display:flex;align-items:center;gap:14px;font-weight:500;font-size:17px;letter-spacing:.4em;color:#C9D1DE}
+.brand img{width:46px;filter:drop-shadow(0 0 12px rgba(141,181,255,.45))}
+h1{position:absolute;top:136px;left:84px;right:84px;font-weight:600;font-size:88px;line-height:.99;letter-spacing:-.045em;color:#fff}
+h1 em{font-style:normal;color:#8DB5FF;text-shadow:0 0 34px rgba(57,125,255,.55)}
+.sub{position:absolute;top:372px;left:84px;right:84px;font-size:28px;line-height:1.38;color:#9AA6BC}
+.sub b{font-weight:500;color:#E9EEF6}
+.stage{position:absolute;left:0;right:0;top:440px;height:430px}
+.stage svg{width:100%;height:100%;overflow:visible}
+.why{position:absolute;left:84px;right:84px;top:965px;padding:22px 26px;border-radius:18px;background:rgba(23,29,41,.85);border:1px solid rgba(141,181,255,.35);box-shadow:0 0 40px rgba(57,125,255,.2);font-size:25px;line-height:1.3;color:#C9D1DE}
+.why b{font-weight:600;color:#fff}
+.btn{position:absolute;left:84px;right:84px;bottom:96px;display:flex;align-items:center;justify-content:space-between;padding:24px 36px;border-radius:20px;background:linear-gradient(160deg,#397DFF,#2A5FD0);box-shadow:0 0 60px rgba(57,125,255,.4);font-weight:600;font-size:32px;color:#fff}
+.btn span{font-weight:500;font-size:22px;color:#DCE8FF}
+.fine{position:absolute;left:84px;right:84px;bottom:46px;font-size:16px;color:#6B7893;letter-spacing:.02em}
+html.sq,body.sq{height:1080px}
+.sq h1{top:112px;font-size:60px;left:60px;right:60px}
+.sq .brand,.sq .fine{left:60px}
+.sq .sub{top:262px;left:60px;right:60px;font-size:21px}
+.sq .stage{top:340px;height:390px}
+.sq .why{left:60px;right:60px;top:742px;padding:13px 20px;font-size:19px}
+.sq .btn{left:60px;right:60px;bottom:80px;padding:17px 28px;font-size:26px}.sq .btn span{font-size:18px}
+.sq .fine{right:60px;bottom:36px;font-size:13px}
+</style></head><body>
+<canvas id="sky" width="1080" height="1350"></canvas><div class="vig"></div>
+<div class="brand"><img src="crown.png" alt="">MILLIONAIRE HABITS OS</div>
+<h1>Make Your First <em>Online Dollar</em> Effortlessly.</h1>
+<p class="sub">A step-by-step guide to making and selling one digital product with free AI tools. <b>No experience needed. No stock to buy.</b></p>
+<div class="stage"><svg viewBox="0 0 1080 430">
+<defs>
+<linearGradient id="trail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#397DFF" stop-opacity=".1"/><stop offset=".5" stop-color="#8DB5FF" stop-opacity=".9"/><stop offset="1" stop-color="#F4F8FF"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2740"/><stop offset="1" stop-color="#0d1428"/></linearGradient>
+<radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#397DFF" stop-opacity=".6"/><stop offset="1" stop-color="#397DFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset="1" stop-color="#397DFF"/></linearGradient>
+<filter id="bl"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<!-- floor reflection glow -->
+<ellipse cx="540" cy="400" rx="520" ry="46" fill="url(#g)" opacity=".7"/>
+<!-- trail -->
+<path d="M 100 372 C 260 372, 300 330, 430 312 S 640 270, 760 232 S 920 190, 980 150" fill="none" stroke="#397DFF" stroke-width="16" opacity=".35" filter="url(#bl)"/>
+<path d="M 100 372 C 260 372, 300 330, 430 312 S 640 270, 760 232 S 920 190, 980 150" fill="none" stroke="url(#trail)" stroke-width="4" stroke-linecap="round"/>
+<!-- 1 idea -->
+<g transform="translate(100 372)"><ellipse rx="52" ry="12" fill="#0d1428" stroke="#8DB5FF" stroke-opacity=".6"/>
+ <circle cy="-58" r="46" fill="url(#g)"/><circle cy="-58" r="26" fill="url(#lt)"/><rect x="-11" y="-34" width="22" height="16" rx="4" fill="#C9D1DE"/><rect x="-8" y="-20" width="16" height="6" rx="3" fill="#4A5670"/></g>
+<text x="100" y="418" text-anchor="middle" font-family="IT" font-weight="600" font-size="19" fill="#C9D1DE" letter-spacing="1">IDEA</text>
+<!-- 2 product -->
+<g transform="translate(330 346)"><ellipse rx="56" ry="12" fill="#0d1428" stroke="#8DB5FF" stroke-opacity=".6"/>
+ <circle cy="-52" r="58" fill="url(#g)" opacity=".8"/><rect x="-36" y="-98" width="72" height="92" rx="10" fill="url(#face)" stroke="#8DB5FF" stroke-width="2.5"/>
+ <rect x="-22" y="-82" width="44" height="7" rx="3" fill="#8DB5FF"/><rect x="-22" y="-66" width="34" height="6" rx="3" fill="#4A5670"/><rect x="-22" y="-52" width="40" height="6" rx="3" fill="#4A5670"/><rect x="-22" y="-38" width="28" height="6" rx="3" fill="#4A5670"/>
+ <circle cx="26" cy="-14" r="13" fill="url(#lt)"/><path d="M19 -14 l5 5 l9 -10" stroke="#0B0E14" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="330" y="418" text-anchor="middle" font-family="IT" font-weight="600" font-size="19" fill="#C9D1DE" letter-spacing="1">PRODUCT</text>
+<!-- 3 first sale -->
+<g transform="translate(550 318)"><ellipse rx="64" ry="13" fill="#0d1428" stroke="#8DB5FF" stroke-opacity=".6"/>
+ <circle cy="-48" r="70" fill="url(#g)" opacity=".8"/><rect x="-58" y="-90" width="116" height="78" rx="14" fill="url(#face)" stroke="#8DB5FF" stroke-width="2.5"/>
+ <circle cx="-26" cy="-51" r="17" fill="url(#lt)"/><path d="M-34 -51 l6 6 l11 -12" stroke="#0B0E14" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="-2" y="-62" width="46" height="8" rx="4" fill="#8DB5FF"/><rect x="-2" y="-46" width="32" height="7" rx="3.5" fill="#4A5670"/></g>
+<text x="550" y="418" text-anchor="middle" font-family="IT" font-weight="600" font-size="19" fill="#C9D1DE" letter-spacing="1">FIRST SALE</text>
+<!-- 4 income stream -->
+<g transform="translate(770 284)"><ellipse rx="70" ry="14" fill="#0d1428" stroke="#8DB5FF" stroke-opacity=".6"/>
+ <circle cy="-50" r="80" fill="url(#g)" opacity=".9"/>
+ <g fill="url(#lt)" stroke="#0B0E14" stroke-width="1.5"><rect x="-44" y="-18" width="88" height="14" rx="7"/><rect x="-44" y="-36" width="88" height="14" rx="7"/><rect x="-44" y="-54" width="88" height="14" rx="7"/><rect x="-44" y="-72" width="88" height="14" rx="7"/><rect x="-44" y="-90" width="88" height="14" rx="7"/></g>
+ <circle cx="64" cy="-24" r="14" fill="url(#lt)"/><circle cx="76" cy="-8" r="10" fill="url(#lt)"/></g>
+<text x="770" y="418" text-anchor="middle" font-family="IT" font-weight="600" font-size="19" fill="#C9D1DE" letter-spacing="1">KEEP SELLING</text>
+<!-- 5 option -->
+<g transform="translate(980 236)"><ellipse rx="58" ry="12" fill="#0d1428" stroke="#8DB5FF" stroke-opacity=".6"/>
+ <circle cy="-70" r="96" fill="url(#g)"/><rect x="-38" y="-132" width="76" height="130" rx="7" fill="#0d1428" stroke="#C9D1DE" stroke-opacity=".6" stroke-width="2"/>
+ <rect x="-32" y="-126" width="64" height="118" rx="3" fill="url(#lt)"/><polygon points="-32,-126 -6,-120 -6,-8 -32,-8" fill="#10192e" stroke="#C9D1DE" stroke-opacity=".5"/></g>
+<text x="980" y="418" text-anchor="middle" font-family="IT" font-weight="600" font-size="19" fill="#C9D1DE" letter-spacing="1">YOUR BUSINESS</text>
+</svg></div>
+<div class="why"><b>How it works:</b> 1. Pick an idea. 2. Build it with free AI. 3. Put it online and sell it.</div>
+<div class="btn">Learn more<span>$17 total, pay once</span></div>
+<div class="fine">No income is guaranteed. Results depend on your effort. Not a loan or investment.</div>
+<script>
+if(location.hash==='#sq'){document.documentElement.classList.add('sq');document.body.classList.add('sq');}
+const c=document.getElementById('sky'),x=c.getContext('2d'),W=c.width,H=location.hash==='#sq'?1080:1350;c.height=H;let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<560;i++){const px=r()*W,py=r()*H,dx=Math.abs(px-W/2)/(W/2),dy=Math.abs(py-H/2)/(H/2),edge=Math.max(dx,dy);
+ if(edge<.6&&r()<.88)continue;const a=(.25+r()*.6)*Math.min(1,edge*1.3),rad=.5+r()*r()*1.8;
+ x.fillStyle=`rgba(217,227,242,${a})`;x.beginPath();x.arc(px,py,rad,0,7);x.fill();}
+function star(px,py,R,a){x.save();x.translate(px,py);const g=x.createRadialGradient(0,0,0,0,0,R*2.6);g.addColorStop(0,`rgba(141,181,255,${a*.6})`);g.addColorStop(1,'rgba(57,125,255,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,R*2.6,0,7);x.fill();
+ x.fillStyle=`rgba(141,181,255,${a})`;x.beginPath();x.moveTo(0,-R);x.quadraticCurveTo(R*.1,-R*.1,R,0);x.quadraticCurveTo(R*.1,R*.1,0,R);x.quadraticCurveTo(-R*.1,R*.1,-R,0);x.quadraticCurveTo(-R*.1,-R*.1,0,-R);x.fill();x.restore();}
+{star(1012,110,16,.7);star(36,560,11,.5);star(1030,H-300,18,.7);star(52,H-120,9,.45);}
+</script></body></html>
