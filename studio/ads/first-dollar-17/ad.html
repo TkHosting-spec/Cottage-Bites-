@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IT;font-weight:300;src:url(../../public/fonts-reel/inter-tight-latin-300-normal.woff2)}
+@font-face{font-family:IT;font-weight:400;src:url(../../public/fonts-reel/inter-tight-latin-400-normal.woff2)}
+@font-face{font-family:IT;font-weight:500;src:url(../../public/fonts-reel/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:IT;font-weight:600;src:url(../../public/fonts-reel/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:IT;font-weight:700;src:url(../../public/fonts-reel/inter-tight-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;background:#090B10;overflow:hidden}
+body{font-family:IT,sans-serif;color:#E9EEF6;position:relative}
+#sky{position:absolute;inset:0}
+.beam{position:absolute;inset:0;background:radial-gradient(ellipse 60% 34% at 50% 62%,rgba(57,125,255,.34),rgba(31,79,184,.08) 58%,transparent 78%)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 92% 82% at 50% 50%,transparent 55%,rgba(5,6,9,.85) 100%)}
+.brand{position:absolute;top:64px;left:84px;display:flex;align-items:center;gap:14px;font-weight:500;font-size:17px;letter-spacing:.4em;color:#C9D1DE}
+.brand img{width:46px;filter:drop-shadow(0 0 12px rgba(141,181,255,.45))}
+h1{position:absolute;top:150px;left:84px;right:84px;font-weight:600;font-size:78px;line-height:.99;letter-spacing:-.045em;color:#fff}
+h1 em{font-style:normal;color:#8DB5FF;text-shadow:0 0 34px rgba(57,125,255,.55)}
+.sub{position:absolute;top:322px;left:84px;right:130px;font-size:30px;line-height:1.36;color:#9AA6BC}
+.sub b{font-weight:500;color:#E9EEF6}
+.stage{position:absolute;left:0;right:0;top:420px;height:600px;perspective:1600px}
+.floor{position:absolute;left:50%;bottom:28px;width:760px;height:160px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(57,125,255,.5),rgba(57,125,255,0) 68%);filter:blur(6px)}
+.phone{position:absolute;left:50%;top:10px;width:330px;height:560px;margin-left:-165px;border-radius:46px;background:linear-gradient(160deg,#1c2433,#0B0E14);border:2px solid rgba(201,209,222,.28);box-shadow:0 50px 100px rgba(0,0,0,.75),0 0 110px rgba(57,125,255,.35);transform:rotateY(-16deg) rotateX(5deg) rotateZ(2deg)}
+.scr{position:absolute;inset:12px;border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#0f1a33,#0B0E14);padding:28px 22px}
+.scr .bar{width:90px;height:8px;border-radius:5px;background:#2A3448;margin:0 auto 26px}
+.tile{height:150px;border-radius:20px;background:radial-gradient(circle at 30% 30%,rgba(141,181,255,.55),rgba(57,125,255,.15) 60%,#131b2d);border:1px solid rgba(141,181,255,.4);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:56px;color:#fff;text-shadow:0 0 26px rgba(141,181,255,.8)}
+.l1{height:16px;width:70%;border-radius:8px;background:#2A3448;margin:22px 0 12px}
+.l2{height:12px;width:45%;border-radius:8px;background:#1d2638}
+.pay{margin-top:34px;height:62px;border-radius:18px;background:linear-gradient(160deg,#397DFF,#2A5FD0);box-shadow:0 0 40px rgba(57,125,255,.5);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:22px;color:#fff}
+.coin{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F4F8FF,#8DB5FF 55%,#397DFF);box-shadow:0 0 40px rgba(141,181,255,.7);display:flex;align-items:center;justify-content:center;font-weight:700;color:#0B0E14}
+.c1{width:110px;height:110px;left:130px;top:150px;font-size:44px;transform:rotate(-10deg)}
+.c2{width:72px;height:72px;right:140px;top:90px;font-size:30px}
+.c3{width:54px;height:54px;right:210px;top:360px;font-size:22px;opacity:.85}
+.price{position:absolute;left:84px;right:84px;top:1030px;display:flex;align-items:baseline;justify-content:space-between}
+.price small{display:block;font-size:15px;letter-spacing:.3em;color:#4A5670;margin-bottom:2px}
+.price b{font-size:46px;font-weight:600;color:#fff}.price b i{font-style:normal;font-weight:400;font-size:24px;color:#9AA6BC;margin-left:10px}.price small{margin:0}
+.btn{position:absolute;left:84px;right:84px;bottom:92px;display:flex;align-items:center;justify-content:space-between;padding:24px 36px;border-radius:20px;background:linear-gradient(160deg,#397DFF,#2A5FD0);box-shadow:0 0 60px rgba(57,125,255,.4);font-weight:600;font-size:32px;color:#fff}
+.btn span{font-weight:400;font-size:21px;color:#DCE8FF}
+.fine{position:absolute;left:84px;right:84px;bottom:46px;font-size:16px;color:#4A5670;letter-spacing:.02em}
+/* square */
+html.sq,body.sq{height:1080px}
+.sq h1{top:140px;font-size:64px;right:60px}
+.sq .sub{top:282px;font-size:25px;right:90px}
+.sq .stage{top:360px;height:470px;transform:scale(.82);transform-origin:top center}
+.sq .price{top:840px;left:60px;right:60px}.sq .price b{font-size:36px}.sq .price b i{font-size:19px}
+.sq .btn{bottom:82px;left:60px;right:60px;padding:18px 30px;font-size:27px}.sq .btn span{font-size:18px}
+.sq .fine{left:60px;right:60px;bottom:38px;font-size:14px}
+.sq .brand{left:60px}
+</style></head><body>
+<canvas id="sky" width="1080" height="1350"></canvas>
+<div class="beam"></div><div class="vig"></div>
+<div class="brand"><img src="crown.png" alt="">MILLIONAIRE HABITS OS</div>
+<h1>Start your own <em>online income</em> from your phone.</h1>
+<p class="sub">One small digital product. Free AI tools. <b>No experience needed.</b></p>
+<div class="stage">
+  <div class="floor"></div>
+  <div class="phone"><div class="scr"><div class="bar"></div><div class="tile">$</div><div class="l1"></div><div class="l2"></div><div class="pay">Buy now</div></div></div>
+  <div class="coin c1">$</div><div class="coin c2">$</div><div class="coin c3">$</div>
+</div>
+<div class="price"><small>MAKE YOUR FIRST ONLINE DOLLAR</small><b>$17<i>total, after tax</i></b></div>
+<div class="btn">Learn more<span>Instant PDF · starts today</span></div>
+<div class="fine">Results depend on your effort. Not a loan or an investment.</div>
+<script>
+if(location.hash==='#sq'){document.documentElement.classList.add('sq');document.body.classList.add('sq');}
+const c=document.getElementById('sky'),x=c.getContext('2d'),W=c.width,H=location.hash==='#sq'?1080:1350;c.height=H;let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<560;i++){const px=r()*W,py=r()*H,dx=Math.abs(px-W/2)/(W/2),dy=Math.abs(py-H/2)/(H/2),edge=Math.max(dx,dy);
+ if(edge<.6&&r()<.88)continue;const a=(.25+r()*.6)*Math.min(1,edge*1.3),rad=.5+r()*r()*1.8;
+ x.fillStyle=`rgba(217,227,242,${a})`;x.beginPath();x.arc(px,py,rad,0,7);x.fill();}
+function star(px,py,R,a){x.save();x.translate(px,py);const g=x.createRadialGradient(0,0,0,0,0,R*2.6);g.addColorStop(0,`rgba(141,181,255,${a*.6})`);g.addColorStop(1,'rgba(57,125,255,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,R*2.6,0,7);x.fill();
+ x.fillStyle=`rgba(141,181,255,${a})`;x.beginPath();x.moveTo(0,-R);x.quadraticCurveTo(R*.1,-R*.1,R,0);x.quadraticCurveTo(R*.1,R*.1,0,R);x.quadraticCurveTo(-R*.1,R*.1,-R,0);x.quadraticCurveTo(-R*.1,-R*.1,0,-R);x.fill();x.restore();}
+{star(1012,110,16,.7);star(36,560,11,.5);star(1030,H-260,18,.7);star(52,H-110,9,.45);}
+</script></body></html>
