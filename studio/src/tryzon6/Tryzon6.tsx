@@ -224,6 +224,28 @@ const Scale: React.FC<{x: number; ang: number; left: React.ReactNode; right: Rea
 
 /* ------------------------------------------------------------------ scenes (centred on CX; ground GY) */
 const Hang: React.FC<{x: number; y: number}> = ({x, y}) => <line x1={x} y1={-60} x2={x} y2={y} stroke={G2} strokeWidth={3} />;
+/* the figure: round head + rounded bust with arms; poses act out each beat (stand, cheer, point, tired, walk, sit) */
+type Pose = 'stand' | 'cheer' | 'point' | 'tired' | 'walk' | 'sit' | 'think';
+const Fig: React.FC<{x: number; y: number; s?: number; lit?: boolean; o?: number; pose?: Pose; k?: number; flip?: boolean}> = ({x, y, s = 1, lit = true, o = 1, pose = 'stand', k = 0, flip}) => {
+  const c = lit ? WH : G2;
+  const sl = pose === 'tired' ? 14 : 0; // slump
+  const bob = pose === 'walk' ? Math.abs(Math.sin(k * 9)) * -8 : pose === 'cheer' ? Math.abs(Math.sin(k * 6)) * -10 : 0;
+  const arm = (d: string) => <path d={d} fill="none" stroke={c} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />;
+  const sw = Math.sin(k * 9) * 16;
+  return (
+    <g transform={`translate(${x} ${y + bob}) scale(${flip ? -s : s} ${s})`} opacity={o}>
+      {lit && <circle cx={0} cy={-80} r={130} fill="url(#halo)" />}
+      {pose === 'sit' && <path d="M-70,-4 h140 M-60,-4 v-50 M60,-4 v4" stroke={c} strokeWidth={4} fill="none" />}
+      {pose === 'cheer' && <>{arm(`M-26,-58 L-58,-112 L-66,-150`)}{arm(`M26,-58 L58,-112 L66,-150`)}</>}
+      {pose === 'point' && <>{arm(`M26,-60 L80,-78 L118,-84`)}{arm(`M-26,-56 L-34,-16`)}</>}
+      {pose === 'tired' && <>{arm(`M-30,-46 L-40,-6`)}{arm(`M30,-46 L40,-6`)}</>}
+      {pose === 'walk' && <>{arm(`M-24,-56 L${-30 - sw},-14`)}{arm(`M24,-56 L${30 + sw},-14`)}<path d={`M-14,-4 L${-14 + sw},18 M14,-4 L${14 - sw},18`} stroke={c} strokeWidth={13} strokeLinecap="round" /></>}
+      {pose === 'think' && <>{arm(`M26,-58 L44,-92 L16,-112`)}</>}
+      <circle cx={0 + sl * 0.6} cy={-118 + sl} r={24} fill={c} />
+      <path d={pose === 'walk' ? 'M-34,-4 v-38 a34,34 0 0 1 68,0 v38 Z' : 'M-38,0 v-40 a38,38 0 0 1 76,0 v40 Z'} fill={c} />
+    </g>
+  );
+};
 const D: Record<string, React.FC<DP>> = {
   /* two coats: one costs two hundred pounds, the other thirty */
   coats: ({k, d, ev}) => { const a = E(ev, 0, d * 0.35), b = E(ev, 1, d * 0.7); const drop = (i: number) => p(k, 0.1 + i * 0.3, 0.9 + i * 0.3, back); const sw = (i: number) => Math.sin(k * 2.2 + i * 1.7) * 2.2 * Math.exp(-Math.max(0, k - 0.6 - i * 0.3) * 0.5); return (
@@ -233,6 +255,7 @@ const D: Record<string, React.FC<DP>> = {
       <g transform={`translate(0 ${(1 - drop(1)) * -300})`}><Coat x={CX + 290} y={GY - 470} rot={sw(1)} glow={0.5 * p(k, b, b + 0.5)} /></g>
       <PTag x={CX - 290 + 150} y={GY - 470 + 358} text="£200" e={p(k, a, a + 0.45, back)} hot s={0.9} />
       <PTag x={CX + 290 + 150} y={GY - 470 + 358} text="£30" e={p(k, b, b + 0.45, back)} rot={-8} s={0.9} />
+      <Fig x={CX + 700} y={GY} s={1.1} pose="think" k={k} flip o={p(k, 0.6, 1.2)} />
     </g>); },
   /* the cheap one feels like the smart move: a sixth of the price */
   sixth: ({k, d, ev}) => { const a = E(ev, 0, d * 0.2), b = E(ev, 1, d * 0.5), c = E(ev, 2, d * 0.8); const g = p(k, c, c + 0.9, ease); return (
@@ -267,7 +290,7 @@ const D: Record<string, React.FC<DP>> = {
       <Rail x0={CX - 600} x1={CX + 600} rodY={GY - 470} />
       {xs.map((dx, i) => { const e = p(k, at[i], at[i] + 0.5, back); return e <= 0 ? null : <g key={i} transform={`translate(0 ${(1 - e) * -160})`} opacity={clamp(e * 2)}><Coat x={CX + dx} y={GY - 470} s={0.62} torn={0.7} rot={Math.sin(k * 2 + i) * 1.2} /><PTag x={CX + dx + 92} y={GY - 470 + 222} text="£30" e={p(k, at[i] + 0.2, at[i] + 0.6, back)} s={0.6} rot={-6} /></g>; })}
       <text x={CX} y={GY - 36} fontFamily={SANS} fontSize={110} fontWeight={800} fill={WH} textAnchor="middle" filter="url(#glow)" opacity={p(k, 0.4, 0.8)}>{`£${30 * Math.max(1, n)}`}</text>
-      <Pop x={CX} y={GY - 560} text="YOU KEEP PAYING" k={k} at={c} dark s={26} />
+      <Fig x={CX + 730} y={GY} s={1.05} pose={k >= c ? 'tired' : 'stand'} k={k} flip lit={k < c} o={p(k, 0.2, 0.7)} />
     </g>); },
   /* the £200 coat, worn 300 times: about 67p a go */
   wear300: ({k, d, ev}) => { const a = E(ev, 0, 0.4), t3 = E(ev, 1, d * 0.45), s7 = E(ev, 2, d * 0.8); const n = 300 * p(k, t3 - 0.3, s7 - 0.1, inOut); return (
@@ -332,6 +355,7 @@ const D: Record<string, React.FC<DP>> = {
     <g><Spot x={CX} w={380} />
       <Hang x={CX - 780} y={GY - 470} />
       <Coat x={CX - 780} y={GY - 470} s={0.55} fine glow={0.4} rot={Math.sin(k * 2) * 1.2} />
+      <Fig x={CX - 580} y={GY} s={1.0} pose="point" k={k} o={p(k, 0.2, 0.7)} />
       <PTag x={CX + 720} y={GY - 600} text="÷ USES" s={1.1} e={p(k, 0.2, 0.8, back)} rot={-6} hot />
     </g>),
 };
