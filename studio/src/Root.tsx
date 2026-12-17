@@ -60,6 +60,7 @@ import {Tryzon3, TRYZON3_SECONDS} from './tryzon3/Tryzon3';
 import {Tryzon4, TRYZON4_SECONDS} from './tryzon4/Tryzon4';
 import {Tryzon5, TRYZON5_SECONDS} from './tryzon5/Tryzon5';
 import {Tryzon6, TRYZON6_SECONDS} from './tryzon6/Tryzon6';
+import {Tryzon7, TRYZON7_SECONDS} from './tryzon7/Tryzon7';
 import {BrandFilm, BRAND1_SECONDS} from './brand1/BrandFilm';
 import {Ad1, AD1_SECONDS} from './ad1/Ad1';
 import {Ad2, AD2_SECONDS} from './ad2/Ad2';
@@ -228,6 +229,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Tryzon4" component={Tryzon4} durationInFrames={Math.round(TRYZON4_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Tryzon5" component={Tryzon5} durationInFrames={Math.round(TRYZON5_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Tryzon6" component={Tryzon6} durationInFrames={Math.round(TRYZON6_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Tryzon7" component={Tryzon7} durationInFrames={Math.round(TRYZON7_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="BrandYouBuiltIt" component={BrandFilm} durationInFrames={Math.round(BRAND1_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad1" component={Ad1} durationInFrames={Math.round(AD1_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad2" component={Ad2} durationInFrames={Math.round(AD2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
