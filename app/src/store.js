@@ -1,11 +1,18 @@
-// Local-first state. Everything works offline; the account only adds online features.
+// Local-first state for Proof. The scoreboard, plan and interview all work offline;
+// the account adds the AI mentor, leagues and social.
 import { useEffect, useState } from 'preact/hooks';
 
-const KEY = 'mhos.v1';
+const KEY = 'proof.v1';
 export const DAY = 864e5;
-export const INTEREST = 0.05, INTEREST_CAP_DAYS = 14;
-export const PTS = { keep: 10, urge: 5, shutdown: 15, rule: 5, win: 3 };
-export const LEAGUES = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Sapphire', 'Crown'];
+export const LEAGUES = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Sapphire', 'Diamond'];
+export const UNITS = { done: '', min: 'min', pages: 'pages', times: 'times', reps: 'reps', km: 'km', posts: 'posts', calls: 'calls' };
+export const THEMES = [
+  { id: 'night', name: 'Night', bg: 'linear-gradient(180deg,#132449,#090B10)' },
+  { id: 'electric', name: 'Electric', bg: 'radial-gradient(80% 100% at 70% 0%,rgba(57,125,255,.75),transparent 70%),#0B0E14' },
+  { id: 'steel', name: 'Steel', bg: 'linear-gradient(160deg,#4A5670,#171D29 60%,#090B10)' },
+  { id: 'aurora', name: 'Aurora', bg: 'radial-gradient(60% 90% at 20% 0%,rgba(141,181,255,.55),transparent 70%),radial-gradient(60% 90% at 90% 20%,rgba(57,125,255,.5),transparent 70%),#090B10' },
+  { id: 'ice', name: 'Ice', bg: 'linear-gradient(180deg,#C9D1DE,#4A5670 55%,#090B10)' }
+];
 
 export const pad = n => String(n).padStart(2, '0');
 export const dk = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -22,28 +29,21 @@ export function weekKey(t = Date.now()) {
 }
 
 const fresh = () => ({
-  v: 1, createdAt: Date.now(), onboarded: false,
-  promises: [],            // {id,title,time,days:[0-6],cost,createdAt,archived}
-  log: {},                 // {date: {promiseId: 'kept'|'missed'}}
-  bill: [],                // {id,date,title,minutes,remaining}
-  payments: [],            // {id,ts,minutes}
-  rules: [],               // {id,text,lockedAt,log:{date:'kept'|'broken'},unlockAt}
-  bargains: [],            // {ruleId,ts}
-  urges: [],               // {ts,outcome:'survived'|'gave_in'}
-  shutdowns: {},           // {date:{kept,sent,firstHour,ts}}
-  events: [],              // {ts,k,pts}
-  firstHour: {},           // Pro {date:{owned:boolean,what}}
-  subs: [],                // Pro {id,name,price,cycle:'month'|'year',keep}
-  raise: { amount: 0, lifestyle: 30 },
-  wins: [],                // Pro {id,ts,text}
-  introDone: false,
-  blocked: [],             // chat user ids hidden on this phone
-  settledThrough: null,
+  v: 2, createdAt: Date.now(), onboarded: false,
+  profile: { name: '', goal: '', why: '', doing: '', blocker: '', category: 'other' },
+  plan: [],          // {id,title,target,unit,days:[0-6],createdAt,archived}
+  log: {},           // {date:{planId:number}}
+  mentorId: 'founder',
+  customMentor: null, // a searched "learn from" figure
+  threads: {},       // {mentorId:[{role,text,ts}]}
+  wins: [],          // {id,ts,text,shared}
+  theme: 'night',
+  blocked: [],
   updatedAt: Date.now()
 });
 
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return { ...fresh(), ...s }; } catch {}
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 2) return { ...fresh(), ...s }; } catch {}
   return fresh();
 }
 
@@ -68,174 +68,109 @@ export function useStore() {
   return s;
 }
 
-// ---------- promises & days
+// ---------- plan
 export const scheduledOn = (p, k) => !p.archived && p.days.includes(parseDk(k).getDay()) && p.createdAt < parseDk(k).getTime() + DAY;
-export const todaysPromises = (s, k = dk()) => s.promises.filter(p => scheduledOn(p, k)).sort((a, b) => (a.time || '99').localeCompare(b.time || '99'));
-
-function addEvent(d, k, pts) { d.events.push({ ts: Date.now(), k, pts }); d.events = d.events.filter(e => e.ts > Date.now() - 70 * DAY); }
-
-export function toggleKept(pid, k = dk()) {
-  update(d => {
-    d.log[k] = d.log[k] || {};
-    if (d.log[k][pid] === 'kept') { delete d.log[k][pid]; addEvent(d, 'unkeep', -PTS.keep); }
-    else { d.log[k][pid] = 'kept'; addEvent(d, 'keep', PTS.keep); }
-  });
+export const planFor = (s, k = dk()) => s.plan.filter(p => scheduledOn(p, k));
+export const fraction = (p, v) => Math.max(0, Math.min(1, (v || 0) / (p.target || 1)));
+export function setActual(pid, value, k = dk()) {
+  update(d => { d.log[k] = d.log[k] || {}; if (value > 0) d.log[k][pid] = value; else delete d.log[k][pid]; });
 }
+export const fmtAmount = (p, v) => p.unit === 'done' ? (v >= 1 ? 'Done' : 'Not yet') : p.unit === 'min' ? fmtMin(v || 0) : `${v || 0} ${UNITS[p.unit]}`;
+export const fmtTarget = p => p.unit === 'done' ? 'Once' : p.unit === 'min' ? fmtMin(p.target) : `${p.target} ${UNITS[p.unit]}`;
+export const fmtMin = m => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h}h ${r}m` : `${h}h`) : `${r}m`; };
 
-function charge(d, k, p) {
-  const minutes = p.cost || 30;
-  d.bill.push({ id: uid(), date: k, title: `Skipped: ${p.title}`, minutes, remaining: minutes, ts: parseDk(k).getTime() + DAY - 1 });
+// ---------- the score: how much of today's plan you actually did, 0–100
+export function dayScore(s, k = dk()) {
+  const items = planFor(s, k); if (!items.length) return null;
+  const l = s.log[k] || {};
+  return Math.round(100 * items.reduce((a, p) => a + fraction(p, l[p.id]), 0) / items.length);
 }
-
-// Days that ended without a promise being kept are charged to The Bill.
-export function settleDays() {
-  const s = state, today = dk(), yesterday = addDays(today, -1);
-  let from = s.settledThrough ? addDays(s.settledThrough, 1) : dk(new Date(s.createdAt));
-  if (from > yesterday) return;
-  if (from < addDays(today, -30)) from = addDays(today, -30);
-  update(d => {
-    for (let k = from; k <= yesterday; k = addDays(k, 1)) {
-      d.log[k] = d.log[k] || {};
-      for (const p of d.promises) {
-        if (!scheduledOn(p, k) || d.log[k][p.id]) continue;
-        d.log[k][p.id] = 'missed'; charge(d, k, p);
-      }
-    }
-    d.settledThrough = yesterday;
-  }, { touch: false });
+export function dayDone(s, k = dk()) {
+  const items = planFor(s, k), l = s.log[k] || {};
+  return { done: items.filter(p => fraction(p, l[p.id]) >= 1).length, total: items.length };
 }
-
-// ---------- The Bill: 5% a day on what's unpaid, capped at 14 days per charge
-const factor = (ts, now = Date.now()) => Math.pow(1 + INTEREST, Math.min(INTEREST_CAP_DAYS, Math.max(0, Math.floor((now - ts) / DAY))));
-export function billSummary(s) {
-  let balance = 0, principal = 0;
-  for (const it of s.bill) { if (it.remaining <= 0) continue; balance += it.remaining * factor(it.ts); principal += it.remaining; }
-  const weekAgo = Date.now() - 7 * DAY;
-  const addedWeek = s.bill.filter(i => i.ts > weekAgo).reduce((a, i) => a + i.minutes, 0);
-  const paidWeek = s.payments.filter(p => p.ts > weekAgo).reduce((a, p) => a + p.minutes, 0);
-  return { balance: Math.round(balance), interest: Math.round(balance - principal), addedWeek, paidWeek };
+export function monthSeries(s, y, m) {
+  const n = new Date(y, m + 1, 0).getDate(), today = dk();
+  return Array.from({ length: n }, (_, i) => { const k = dk(new Date(y, m, i + 1)); return k > today ? undefined : dayScore(s, k); });
 }
-export function pay(minutes) {
-  update(d => {
-    let left = minutes;
-    for (const it of d.bill.sort((a, b) => a.ts - b.ts)) {
-      if (left <= 0) break;
-      if (it.remaining <= 0) continue;
-      const f = factor(it.ts), owed = it.remaining * f, take = Math.min(left, owed);
-      it.remaining = Math.max(0, +(it.remaining - take / f).toFixed(3)); left -= take;
-    }
-    d.payments.push({ id: uid(), ts: Date.now(), minutes });
-    addEvent(d, 'pay', Math.max(1, Math.round(minutes / 6)));
-  });
-}
-export const fmtMin = m => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? `${h}h ${pad(r)}m` : `${r}m`; };
-
-// ---------- stats
-export function integrity(s, days = 30) {
-  let kept = 0, missed = 0; const today = dk();
-  for (let i = 0; i < days; i++) {
-    const k = addDays(today, -i), l = s.log[k]; if (!l) continue;
-    for (const v of Object.values(l)) v === 'kept' ? kept++ : missed++;
+export const avg = a => { const v = a.filter(x => x != null); return v.length ? Math.round(v.reduce((x, y) => x + y, 0) / v.length) : null; };
+export function yearSeries(s, y) { return Array.from({ length: 12 }, (_, m) => avg(monthSeries(s, y, m))); }
+export function rangeTotals(s, from, to) {
+  // planned vs actual per plan item across a date range
+  const out = {};
+  for (let k = from; k <= to; k = addDays(k, 1)) for (const p of planFor(s, k)) {
+    const o = out[p.id] = out[p.id] || { p, planned: 0, did: 0 };
+    o.planned += p.target; o.did += Math.min((s.log[k] || {})[p.id] || 0, p.target * 3);
   }
-  return { kept, total: kept + missed, pct: kept + missed ? Math.round(100 * kept / (kept + missed)) : null };
+  return Object.values(out);
 }
-export function integritySeries(s, days = 30) {
-  const out = []; const today = dk();
-  for (let i = days - 1; i >= 0; i--) {
-    let kept = 0, total = 0;
-    for (let j = 0; j < 14; j++) { const l = s.log[addDays(today, -i - j)]; if (!l) continue; for (const v of Object.values(l)) { total++; if (v === 'kept') kept++; } }
-    out.push(total ? kept / total : null);
-  }
-  return out;
-}
-const keptDay = (s, k) => s.log[k] && Object.values(s.log[k]).includes('kept');
+
+const counts = (s, k) => { const v = dayScore(s, k); return v != null && v >= 50; };
 export function streaks(s) {
   const today = dk();
-  let cur = 0, k = keptDay(s, today) ? today : addDays(today, -1);
-  while (keptDay(s, k)) { cur++; k = addDays(k, -1); }
+  let cur = 0, k = counts(s, today) ? today : addDays(today, -1);
+  while (counts(s, k)) { cur++; k = addDays(k, -1); }
   let best = cur, run = 0;
-  const days = Object.keys(s.log).sort();
-  let prev = null;
-  for (const d of days) {
-    if (!keptDay(s, d)) { run = 0; prev = d; continue; }
-    run = prev && addDays(prev, 1) === d && keptDay(s, prev) ? run + 1 : 1;
-    best = Math.max(best, run); prev = d;
+  const start = dk(new Date(s.createdAt));
+  for (let d = start; d <= today; d = addDays(d, 1)) { run = counts(s, d) ? run + 1 : 0; best = Math.max(best, run); }
+  return { current: cur, best };
+}
+// Weekly league points: the sum of this week's daily scores (Mon–Sun), up to 700.
+export function weekPoints(s) {
+  const t = new Date(); const wd = (t.getDay() + 6) % 7; let sum = 0;
+  for (let i = 0; i <= wd; i++) sum += dayScore(s, addDays(dk(), -i)) || 0;
+  return sum;
+}
+export function keptPct(s, days = 30) { return avg(Array.from({ length: days }, (_, i) => dayScore(s, addDays(dk(), -i)))); }
+
+// A short, honest note from the mentor, computed on the phone.
+export function nudge(s) {
+  const today = dk(), items = planFor(s, today);
+  if (!items.length) return 'Add something to today’s plan. A plan with nothing in it can’t be kept.';
+  let worst = null;
+  for (const p of s.plan.filter(x => !x.archived)) {
+    let miss = 0;
+    for (let i = 1; i <= 3; i++) { const k = addDays(today, -i); if (scheduledOn(p, k) && fraction(p, (s.log[k] || {})[p.id]) < 0.5) miss++; }
+    if (miss >= 2 && (!worst || miss > worst.miss)) worst = { p, miss };
   }
-  return { current: cur, best, keptToday: keptDay(s, today) };
-}
-export const MILESTONES = [3, 7, 14, 30, 60, 100, 365];
-export function weekStars(s) {
-  const wk = weekKey();
-  return Math.max(0, s.events.filter(e => weekKey(e.ts) === wk).reduce((a, e) => a + e.pts, 0));
-}
-export function weakestHour(s) {
-  const c = {}; s.urges.forEach(u => { const h = new Date(u.ts).getHours(); c[h] = (c[h] || 0) + 1; });
-  const h = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
-  if (!h) return null;
-  const n = +h[0]; return `${n % 12 || 12}${n < 12 ? 'am' : 'pm'}`;
+  if (worst) return `“${worst.p.title}” has slipped ${worst.miss} of the last 3 days. Make it smaller today, but do it.`;
+  const sc = dayScore(s, today);
+  if (sc >= 100) return 'Everything on today’s plan is done. That’s proof. Rest without guilt.';
+  const left = items.filter(p => fraction(p, (s.log[today] || {})[p.id]) < 1);
+  return sc > 0 ? `Good start. ${left.length} left: begin with “${left[0].title}”.` : `Nothing logged yet today. Start with the easiest one: “${left[0].title}”.`;
 }
 
-// ---------- rules (Decide once)
-export function ruleCheck(id, v, k = dk()) {
-  update(d => {
-    const r = d.rules.find(x => x.id === id); if (!r) return;
-    const was = r.log[k]; r.log[k] = v;
-    if (v === 'kept' && was !== 'kept') addEvent(d, 'rule', PTS.rule);
-    if (v !== 'kept' && was === 'kept') addEvent(d, 'unrule', -PTS.rule);
-  });
+// ---------- mentor threads (kept on the phone)
+export function addMsg(mid, role, text) {
+  update(d => { const t = d.threads[mid] = d.threads[mid] || []; t.push({ role, text, ts: Date.now() }); if (t.length > 200) t.splice(0, t.length - 200); });
 }
-export function bargain(id) { update(d => { const r = d.rules.find(x => x.id === id); if (!r || r.unlockAt) return; r.unlockAt = Date.now() + DAY; d.bargains.push({ ruleId: id, ts: Date.now() }); }); }
-export function keepRule(id) { update(d => { const r = d.rules.find(x => x.id === id); if (r) r.unlockAt = null; }); }
+export function clearThread(mid) { update(d => { d.threads[mid] = []; }); }
 
-export function urge(outcome) { update(d => { d.urges.push({ ts: Date.now(), outcome }); if (outcome === 'survived') addEvent(d, 'urge', PTS.urge); }); }
-
-export function closeDay({ sent, firstHour }) {
-  const k = dk();
-  update(d => {
-    d.log[k] = d.log[k] || {};
-    const kept = [], sentList = [];
-    for (const p of todaysPromises(d, k)) {
-      if (d.log[k][p.id] === 'kept') kept.push(p.title);
-      else if (!d.log[k][p.id]) { d.log[k][p.id] = 'missed'; charge(d, k, p); sentList.push(p.title); }
-    }
-    const first = !d.shutdowns[k];
-    d.shutdowns[k] = { kept: kept.join('. '), sent: sent || sentList.join('. '), firstHour: firstHour || '', ts: Date.now() };
-    if (first) addEvent(d, 'shutdown', PTS.shutdown);
-    d.settledThrough = k > (d.settledThrough || '') ? k : d.settledThrough;
-  });
+// What the mentor knows about you: goal, plan, last 7 days. Sent with each AI message.
+export function mentorContext(s) {
+  const today = dk(), p = s.profile;
+  const days = Array.from({ length: 7 }, (_, i) => { const k = addDays(today, -i); const sc = dayScore(s, k); return sc == null ? null : `${i === 0 ? 'today' : i === 1 ? 'yesterday' : k}: ${sc}%`; }).filter(Boolean);
+  const plan = s.plan.filter(x => !x.archived).map(x => `${x.title} (${fmtTarget(x)}; today: ${scheduledOn(x, today) ? fmtAmount(x, (s.log[today] || {})[x.id]) : 'not scheduled'})`);
+  return [
+    p.name && `Name: ${p.name}`, p.goal && `12-month goal: ${p.goal}`, p.why && `Why it matters: ${p.why}`,
+    p.doing && `What they do now each week: ${p.doing}`, p.blocker && `What gets in the way: ${p.blocker}`,
+    plan.length && `Daily plan: ${plan.join('; ')}`, days.length && `Proof score last 7 days: ${days.join(', ')}`,
+    `Current streak: ${streaks(s).current} days`
+  ].filter(Boolean).join('\n').slice(0, 3500);
 }
 
-// ---------- Pro pattern report (computed on the phone)
-export function patternReport(s) {
-  const byDay = [0, 0, 0, 0, 0, 0, 0], byBucket = {};
-  let misses = 0;
-  const today = dk();
-  for (let i = 0; i < 56; i++) {
-    const k = addDays(today, -i), l = s.log[k]; if (!l) continue;
-    for (const [pid, v] of Object.entries(l)) {
-      if (v !== 'missed') continue;
-      misses++;
-      const wd = (parseDk(k).getDay() + 6) % 7; byDay[wd]++;
-      const p = s.promises.find(x => x.id === pid);
-      const h = p && p.time ? +p.time.slice(0, 2) : null;
-      const b = h == null ? 'anytime' : h < 12 ? 'morning' : h < 17 ? 'afternoon' : h < 21 ? 'evening' : 'after 9pm';
-      const key = wd + '|' + b; byBucket[key] = (byBucket[key] || 0) + 1;
-    }
-  }
-  const top = Object.entries(byBucket).sort((a, b) => b[1] - a[1])[0];
-  const names = ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'];
-  const fh = Object.values(s.firstHour); const owned = fh.filter(x => x.owned).length;
-  const subsMonthly = s.subs.filter(x => !x.keep).reduce((a, x) => a + (x.cycle === 'year' ? x.price / 12 : +x.price), 0);
-  return {
-    misses, byDay,
-    worst: top ? { day: +top[0].split('|')[0], dayName: names[+top[0].split('|')[0]], bucket: top[0].split('|')[1], count: top[1] } : null,
-    firstHourPct: fh.length ? Math.round(100 * owned / fh.length) : null,
-    graveyard: Math.round(subsMonthly * 100) / 100,
-    raise: s.raise, wins: s.wins.length
-  };
-}
-
-// ---------- Pro modules
-export function addWin(text) { update(d => { d.wins.unshift({ id: uid(), ts: Date.now(), text }); addEvent(d, 'win', PTS.win); }); }
+export function addWin(text, shared = false) { update(d => { d.wins.unshift({ id: uid(), ts: Date.now(), text, shared }); }); }
 export function delWin(id) { update(d => { d.wins = d.wins.filter(w => w.id !== id); }); }
-export function setFirstHour(owned, what, k = dk()) { update(d => { d.firstHour[k] = { owned, what }; if (owned) addEvent(d, 'keep', PTS.keep); }); }
+
+// Starting plans per goal type (the user keeps what fits)
+export const STARTERS = {
+  money: [['Work on my online business', 60, 'min'], ['Post one piece of content', 1, 'posts'], ['Learn: read or watch', 20, 'min'], ['Track today’s spending', 1, 'done']],
+  business: [['Deep work on the business', 90, 'min'], ['Reach out to customers', 5, 'calls'], ['Post one piece of content', 1, 'posts'], ['Review the numbers', 1, 'done']],
+  fitness: [['Train', 45, 'min'], ['Walk', 5, 'km'], ['Hit my protein', 1, 'done'], ['In bed by 11', 1, 'done']],
+  skill: [['Practise the skill', 45, 'min'], ['Read', 20, 'pages'], ['Make one small thing', 1, 'done']],
+  creative: [['Create', 60, 'min'], ['Post one piece', 1, 'posts'], ['Study one great example', 15, 'min']],
+  other: [['Work on my goal', 60, 'min'], ['Read', 20, 'pages'], ['Move my body', 30, 'min']]
+};
+export function addPlanItem(title, target, unit, days = [0, 1, 2, 3, 4, 5, 6]) {
+  update(d => { d.plan.push({ id: uid(), title, target: unit === 'done' ? 1 : target, unit, days, createdAt: Date.now(), archived: false }); });
+}

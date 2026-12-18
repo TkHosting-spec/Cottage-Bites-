@@ -11,6 +11,7 @@
     "deploy:inline": "vite build && python3 tools/inline_deploy.py . && wrangler deploy -c .wrangler/inline/wrangler.json"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "preact": "10.24.3"
   },
   "devDependencies": {

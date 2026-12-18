@@ -1,8 +1,8 @@
 // One Durable Object per chat room. WebSocket hibernation keeps idle rooms free.
 const KEEP = 120, MAX_LEN = 400, GAP_MS = 3000;
-const LINK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|co|me|ly|gg|xyz|app|link|shop|store)\b)/i;
+export const LINK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|co|me|ly|gg|xyz|app|link|shop|store)\b)/i;
 const BAD = ['fuck', 'shit', 'cunt', 'nigg', 'faggot', 'retard', 'whore', 'slut', 'bitch'];
-const clean = t => BAD.reduce((s, w) => s.replace(new RegExp(w + '\\w*', 'gi'), m => m[0] + '•'.repeat(m.length - 1)), t);
+export const clean = t => BAD.reduce((s, w) => s.replace(new RegExp(w + '\\w*', 'gi'), m => m[0] + '•'.repeat(m.length - 1)), t);
 
 export class ChatRoom {
   constructor(state) {

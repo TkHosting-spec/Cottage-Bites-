@@ -1,8 +1,8 @@
 {
-  "name": "Kept \u00b7 by Millionaire Habits OS",
-  "short_name": "Kept",
-  "description": "Keep the promises you make to yourself. The daily tracker from Millionaire Habits OS.",
-  "start_url": "/#/today",
+  "name": "Proof \u00b7 by Millionaire Habits OS",
+  "short_name": "Proof",
+  "description": "Your AI mentor learns what you want, then keeps score of what you actually do.",
+  "start_url": "/#/score",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { useStore, weekStars, LEAGUES } from '../store.js';
+import { useStore, weekPoints, LEAGUES } from '../store.js';
 import { useSession, league, leaders, pushScore, errText } from '../api.js';
 import { Top, Section, Row, Icon, Star } from '../ui.jsx';
 import { AccountForm } from './Me.jsx';
@@ -14,13 +14,13 @@ export default function League() {
   useEffect(() => { if (!ses) return; pushScore(true); const t = setTimeout(load, 600); return () => clearTimeout(t); }, [ses && ses.token]);
 
   if (!ses) return <div class="page">
-    <Top title="League" sub="A weekly ranking with people at your level, worldwide." />
+    <Top title="Leagues" sub="A weekly ranking with people at your level, worldwide." />
     <div class="card">
-      <p class="body">Each week you’re grouped with 30 people. Stars from kept promises rank you. On Monday the top 7 move up a league and the bottom 5 drop.</p>
+      <p class="body">Each week you’re grouped with 30 people. Your daily proof scores add up to your points. On Monday the top 7 move up a league and the bottom 5 drop.</p>
       <div style={{ display: 'flex', gap: 6, marginTop: 16, flexWrap: 'wrap' }}>{LEAGUES.map((l, i) => <span class="badge" style={{ opacity: .45 + i * .09 }}>{l}</span>)}</div>
     </div>
     <Section title="Join this week">
-      <p class="note" style={{ margin: '0 4px 12px' }}>You have {weekStars(s)} stars this week. Create a free account to put them on the board.</p>
+      <p class="note" style={{ margin: '0 4px 12px' }}>You have {weekPoints(s)} points this week. Create a free account to put them on the board.</p>
       <AccountForm />
     </Section>
   </div>;
@@ -30,13 +30,13 @@ export default function League() {
   const gap = myIdx >= promote && rows[promote - 1] ? rows[promote - 1].stars - rows[myIdx].stars + 1 : 0;
   const above = top ? top.leagues.filter(l => l.league > myLeague) : [];
   return <div class="page">
-    <Top title="League" sub={data ? `Week ends in ${ends(data.endsAt)}. Top ${promote} move up.` : 'Loading this week…'} />
+    <Top title={`${LEAGUES[myLeague]} League`} sub={data ? `Week ends in ${ends(data.endsAt)}. Top ${promote} move up.` : 'Loading this week…'} />
     {err && <div class="card alert"><p class="body">{err}</p></div>}
     <div class="card hero">
       <div class="avatar" style={{ color: '#8DB5FF' }}><Icon n="league" size={28} /></div>
       <div style={{ minWidth: 0 }}>
         <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-.02em' }}>{LEAGUES[myLeague]} league</div>
-        <div class="muted" style={{ fontSize: 14, marginTop: 4 }}>{myIdx < 0 ? 'Keep a promise to join the board.' : myIdx < promote ? `#${myIdx + 1} · in the promotion zone` : `#${myIdx + 1} · ${gap} stars to the promotion zone`}</div>
+        <div class="muted" style={{ fontSize: 14, marginTop: 4 }}>{myIdx < 0 ? 'Log today’s plan to join the board.' : myIdx < promote ? `#${myIdx + 1} · in the promotion zone` : `#${myIdx + 1} · ${gap} points to the promotion zone`}</div>
       </div>
     </div>
     {ses.lastMove ? <p class="note">{ses.lastMove === 1 ? 'You moved up last week.' : 'You dropped last week. Win it back.'}</p> : null}
@@ -49,7 +49,7 @@ export default function League() {
           <Row cls={r.id === data.me ? 'me' : ''} onClick={() => setWho(r.id)} chev={false}
             lead={<span class="ic num" style={{ color: i < promote ? '#8DB5FF' : undefined }}>{i + 1}</span>}
             title={<>{r.name}{r.id === data.me && <span class="faint" style={{ fontWeight: 500 }}> (you)</span>}{!!r.pro && <span class="badge pro" style={{ marginLeft: 8 }}>Pro</span>}</>}
-            sub={`${r.streak}-day streak · ${r.integrity}% kept`}
+            sub={`${r.streak}-day streak · ${r.integrity}% avg score`}
             value={<span style={{ display: 'inline-flex', gap: 5, alignItems: 'center' }}><Star size={11} />{r.stars}</span>} />
         </>)}
       </div>
@@ -61,7 +61,7 @@ export default function League() {
           : above.map(l => <Row onClick={() => l.top[0] && setWho(l.top[0].id)} chev={!!l.top[0]} icon="league" iconClass="mute" title={l.name}
             sub={l.top.length ? `Top: ${l.top.slice(0, 3).map(p => `${p.name} (${p.stars})`).join(', ')}` : 'Nobody here yet. Be first.'} value={`${l.members}`} />)}
       </div>
-      <p class="note">Read their lounges in Chat. You can post there once you reach that league.</p>
+      <p class="note">Read their lounges in Social → Groups. Tap anyone to add them as a friend.</p>
     </Section>}
     <ProfileSheet id={who} onClose={() => setWho(null)} />
   </div>;

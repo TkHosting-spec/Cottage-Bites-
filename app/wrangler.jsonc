@@ -8,5 +8,6 @@
   "durable_objects": { "bindings": [{ "name": "CHAT", "class_name": "ChatRoom" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatRoom"] }],
   "vars": { "BILLING_PROVIDER": "" }
-  // Secrets (set with `wrangler secret put`): ADMIN_KEY
+  // Secrets (set with `wrangler secret put`): ADMIN_KEY, ANTHROPIC_API_KEY
+  // Optional vars: MENTOR_MODEL (default claude-opus-5-5), AI_DAILY_CAP (messages per day, all users)
 }

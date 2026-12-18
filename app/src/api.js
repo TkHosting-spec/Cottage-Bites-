@@ -1,6 +1,6 @@
 // Online layer. The app never depends on it: when offline, calls fail quietly and the phone keeps working.
 import { useEffect, useState } from 'preact/hooks';
-import { getState, integrity, streaks, weekStars, todaysPromises, replaceState, dk } from './store.js';
+import { getState, streaks, weekPoints, keptPct, dayDone, replaceState, dk } from './store.js';
 
 const SKEY = 'mhos.session';
 let session = (() => { try { return JSON.parse(localStorage.getItem(SKEY)) || null; } catch { return null; } })();
@@ -42,9 +42,9 @@ export function pushScore(now = false) {
   if (!session) return;
   clearTimeout(scoreTimer);
   scoreTimer = setTimeout(async () => {
-    const s = getState(), k = dk();
-    const today = { date: k, kept: todaysPromises(s, k).filter(p => (s.log[k] || {})[p.id] === 'kept').map(p => p.title).slice(0, 10), total: todaysPromises(s, k).length };
-    try { await call('/score', { method: 'POST', body: { stars: weekStars(s), streak: streaks(s).current, integrity: integrity(s).pct || 0, today } }); } catch {}
+    const s = getState(), k = dk(), dd = dayDone(s, k);
+    const today = { date: k, done: dd.done, total: dd.total };
+    try { await call('/score', { method: 'POST', body: { stars: weekPoints(s), streak: streaks(s).current, integrity: keptPct(s) || 0, today } }); } catch {}
   }, now ? 0 : 4000);
 }
 
@@ -55,6 +55,17 @@ export const chatHistory = room => call('/chat/' + room);
 export const report = (room, id) => call('/chat/report', { method: 'POST', body: { room, id } });
 export const checkout = plan => call('/billing/checkout', { method: 'POST', body: { plan } });
 export const partner = () => call('/partner');
+export const saveMe = b => call('/me', { method: 'PUT', body: b });
+export const askMentor = (mentor, messages, context) => call('/mentor', { method: 'POST', body: { mentor, messages, context } });
+export const friends = () => call('/friends');
+export const addFriend = b => call('/friends', { method: 'POST', body: b });
+export const removeFriend = id => call('/friends/' + id, { method: 'DELETE' });
+export const feed = scope => call('/feed?scope=' + scope);
+export const postWin = text => call('/posts', { method: 'POST', body: { text } });
+export const respect = id => call(`/posts/${id}/respect`, { method: 'POST' });
+export const reportPost = id => call(`/posts/${id}/report`, { method: 'POST' });
+export const deletePost = id => call('/posts/' + id, { method: 'DELETE' });
+export const dmRoom = (a, b) => `dm-${Math.min(a, b)}-${Math.max(a, b)}`;
 export const partnerInvite = () => call('/partner/invite', { method: 'POST' });
 export const partnerJoin = code => call('/partner/join', { method: 'POST', body: { code } });
 export const partnerLeave = () => call('/partner', { method: 'DELETE' });
@@ -85,6 +96,16 @@ export const ERR = {
   read_only: 'You can read this lounge. Reach the league to post.',
   payments_not_configured: 'Payments open soon. Pro isn’t on sale yet.',
   pro_required: 'This needs Pro.',
-  bad_code: 'That code didn’t work.'
+  bad_code: 'That code didn’t work.',
+  ai_not_configured: 'The AI mentor isn’t switched on yet. Your scoreboard still works.',
+  ai_busy: 'The mentor is busy right now. Try again in a minute.',
+  ai_error: 'The mentor couldn’t answer. Try again.',
+  ai_limit: 'That’s today’s 8 free mentor messages. Pro gives you 150 a day.',
+  ai_limit_pro: 'That’s today’s mentor limit. It resets at midnight UTC.',
+  bad_mentor: 'Pick a mentor from the library.',
+  no_user: 'No one has that username.',
+  self: 'That’s you.',
+  no_room: 'You can only message friends.',
+  auth: 'Log in first.'
 };
 export const errText = e => ERR[e && e.code] || 'Something went wrong. Try again.';

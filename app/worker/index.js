@@ -1,7 +1,9 @@
 // Millionaire Habits OS: API + chat. Static app is served by Workers Assets.
 export { ChatRoom } from './chat.js';
+import { LINK, clean } from './chat.js';
+import { mentorReply } from './mentor.js';
 
-const LEAGUES = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Sapphire', 'Crown'];
+const LEAGUES = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Sapphire', 'Diamond'];
 const COHORT = 30, PROMOTE = 7, DEMOTE = 5, MAX_WEEK_STARS = 3000;
 const enc = new TextEncoder();
 
@@ -43,7 +45,12 @@ async function userFrom(req, env) {
   return s;
 }
 const isPro = u => u.pro_until > Date.now();
-const pub = u => ({ id: u.id, name: u.username, league: u.league, leagueName: LEAGUES[u.league], streak: u.streak, best: u.best_streak, integrity: u.integrity, pro: isPro(u) });
+const pub = u => ({ id: u.id, name: u.username, league: u.league, leagueName: LEAGUES[u.league], streak: u.streak, best: u.best_streak, integrity: u.integrity, pro: isPro(u), goal: u.goal || '', theme: isPro(u) ? (u.theme || 'night') : 'night' });
+const FREE_AI = 8, PRO_AI = 150;
+const pair = (x, y) => x < y ? [x, y] : [y, x];
+const today = () => new Date().toISOString().slice(0, 10);
+async function friendsWith(env, a, b) { const [x, y] = pair(a, b); const r = await env.DB.prepare("SELECT status FROM friends WHERE a = ? AND b = ?").bind(x, y).first(); return r && r.status === 'friends'; }
+async function canRoom(env, u, room) { if (ROOMS.includes(room)) return true; const m = room.match(/^dm-(\d+)-(\d+)$/); if (!m) return false; const a = +m[1], b = +m[2]; if (a >= b || (u.id !== a && u.id !== b)) return false; return friendsWith(env, a, b); }
 
 // Settle last week's promotion / demotion lazily, the first time a user is seen in a new week.
 async function settle(env, u) {
@@ -151,9 +158,9 @@ async function route(req, env, url, p) {
   const ws = p.match(/^\/api\/chat\/([a-z0-9-]+)\/ws$/);
   if (ws) {
     if (!u) return err('auth', 401);
-    if (!ROOMS.includes(ws[1])) return err('no_room', 404);
+    if (!(await canRoom(env, u, ws[1]))) return err('no_room', 404);
     u = await settle(env, u);
-    const canPost = ws[1] === 'world' || ws[1] === `league-${u.league}`;
+    const canPost = ws[1] === 'world' || ws[1] === `league-${u.league}` || ws[1].startsWith('dm-');
     const stub = env.CHAT.get(env.CHAT.idFromName(ws[1]));
     const h = new Headers(req.headers);
     h.set('x-user', JSON.stringify({ ...pub(u), canPost }));
@@ -172,6 +179,10 @@ async function route(req, env, url, p) {
       env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM scores WHERE user_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM sync WHERE user_id = ?').bind(u.id),
+      env.DB.prepare('DELETE FROM friends WHERE a = ? OR b = ?').bind(u.id, u.id),
+      env.DB.prepare('DELETE FROM respects WHERE user_id = ?').bind(u.id),
+      env.DB.prepare('DELETE FROM posts WHERE user_id = ?').bind(u.id),
+      env.DB.prepare('DELETE FROM ai_usage WHERE user_id = ?').bind(u.id),
       env.DB.prepare('UPDATE users SET partner_id = NULL WHERE partner_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id)
     ]);
@@ -218,13 +229,16 @@ async function route(req, env, url, p) {
     const x = await env.DB.prepare('SELECT * FROM users WHERE id = ? AND banned = 0').bind(+prof[1]).first();
     if (!x) return err('not_found', 404);
     const s = await env.DB.prepare('SELECT stars FROM scores WHERE user_id = ? AND week = ?').bind(x.id, weekKey()).first();
-    return json({ ...pub(x), weekStars: s ? s.stars : 0, since: x.created_at });
+    const wins = await env.DB.prepare('SELECT id, text, created_at ts, respects FROM posts WHERE user_id = ? AND hidden = 0 ORDER BY id DESC LIMIT 3').bind(x.id).all();
+    let friend = 'none';
+    if (x.id !== u.id) { const [a, b] = pair(u.id, x.id); const f = await env.DB.prepare('SELECT status, requester FROM friends WHERE a = ? AND b = ?').bind(a, b).first(); if (f) friend = f.status === 'friends' ? 'friends' : f.requester === u.id ? 'sent' : 'received'; }
+    return json({ ...pub(x), weekStars: s ? s.stars : 0, since: x.created_at, wins: wins.results, friend, me: x.id === u.id });
   }
 
   // ---------- chat history + reports
   const hist = p.match(/^\/api\/chat\/([a-z0-9-]+)$/);
   if (hist && M === 'GET') {
-    if (!ROOMS.includes(hist[1])) return err('no_room', 404);
+    if (!(await canRoom(env, u, hist[1]))) return err('no_room', 404);
     return env.CHAT.get(env.CHAT.idFromName(hist[1])).fetch('https://chat/history');
   }
   if (p === '/api/chat/report' && M === 'POST') {
@@ -235,6 +249,96 @@ async function route(req, env, url, p) {
     if (n.n >= 3) await env.CHAT.get(env.CHAT.idFromName(room)).fetch('https://chat/hide', { method: 'POST', body: JSON.stringify({ id }) });
     return json({ ok: true });
   }
+
+  // ---------- profile details
+  if (p === '/api/me' && M === 'PUT') {
+    const b = await body(req);
+    const goal = typeof b.goal === 'string' ? clean(b.goal.replace(/\s+/g, ' ').trim()).slice(0, 120) : null;
+    const theme = typeof b.theme === 'string' && /^[a-z]{2,12}$/.test(b.theme) && isPro(u) ? b.theme : null;
+    await env.DB.prepare('UPDATE users SET goal = COALESCE(?, goal), theme = COALESCE(?, theme) WHERE id = ?').bind(goal, theme, u.id).run();
+    return json({ ok: true });
+  }
+
+  // ---------- AI mentor
+  if (p === '/api/mentor' && M === 'POST') {
+    if (!env.ANTHROPIC_API_KEY) return err('ai_not_configured', 503);
+    const day = today(), limit = isPro(u) ? PRO_AI : FREE_AI, cap = +(env.AI_DAILY_CAP || 3000);
+    const used = await env.DB.prepare('SELECT user_id, n FROM ai_usage WHERE day = ? AND user_id IN (?, 0)').bind(day, u.id).all();
+    const mine = (used.results.find(r => r.user_id === u.id) || { n: 0 }).n, all = (used.results.find(r => r.user_id === 0) || { n: 0 }).n;
+    if (mine >= limit) return err(isPro(u) ? 'ai_limit_pro' : 'ai_limit', 429);
+    if (all >= cap) return err('ai_busy', 429);
+    const r = await mentorReply(env, await body(req));
+    if (r.error) return err(r.error, r.status);
+    await env.DB.batch([
+      env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(u.id, day),
+      env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (0, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(day)
+    ]);
+    return json({ text: r.text, left: limit - mine - 1 });
+  }
+
+  // ---------- friends
+  if (p === '/api/friends' && M === 'GET') {
+    const r = await env.DB.prepare(`SELECT f.status, f.requester, u.* FROM friends f JOIN users u ON u.id = CASE WHEN f.a = ? THEN f.b ELSE f.a END
+      WHERE (f.a = ? OR f.b = ?) AND u.banned = 0 ORDER BY f.created_at DESC LIMIT 300`).bind(u.id, u.id, u.id).all();
+    const out = { friends: [], incoming: [], outgoing: [] };
+    for (const x of r.results) (x.status === 'friends' ? out.friends : x.requester === u.id ? out.outgoing : out.incoming).push(pub(x));
+    return json(out);
+  }
+  if (p === '/api/friends' && M === 'POST') {
+    const b = await body(req);
+    const x = b.id ? await env.DB.prepare('SELECT * FROM users WHERE id = ? AND banned = 0').bind(+b.id).first()
+      : await env.DB.prepare('SELECT * FROM users WHERE username = ? AND banned = 0').bind(String(b.username || '').trim()).first();
+    if (!x) return err('no_user', 404);
+    if (x.id === u.id) return err('self');
+    const [a, c] = pair(u.id, x.id);
+    const f = await env.DB.prepare('SELECT * FROM friends WHERE a = ? AND b = ?').bind(a, c).first();
+    if (!f) { await env.DB.prepare("INSERT INTO friends (a, b, status, requester, created_at) VALUES (?, ?, 'pending', ?, ?)").bind(a, c, u.id, Date.now()).run(); return json({ status: 'sent' }); }
+    if (f.status === 'pending' && f.requester !== u.id) { await env.DB.prepare("UPDATE friends SET status = 'friends' WHERE a = ? AND b = ?").bind(a, c).run(); return json({ status: 'friends' }); }
+    return json({ status: f.status === 'friends' ? 'friends' : 'sent' });
+  }
+  const fr = p.match(/^\/api\/friends\/(\d+)$/);
+  if (fr && M === 'DELETE') {
+    const [a, c] = pair(u.id, +fr[1]);
+    await env.DB.prepare('DELETE FROM friends WHERE a = ? AND b = ?').bind(a, c).run();
+    return json({ ok: true });
+  }
+
+  // ---------- feed: shared wins
+  if (p === '/api/feed' && M === 'GET') {
+    const scope = url.searchParams.get('scope') === 'friends' ? 'friends' : 'world';
+    const where = scope === 'friends' ? `AND (p.user_id = ?1 OR p.user_id IN (SELECT CASE WHEN a = ?1 THEN b ELSE a END FROM friends WHERE (a = ?1 OR b = ?1) AND status = 'friends'))` : '';
+    const r = await env.DB.prepare(`SELECT p.id, p.text, p.created_at ts, p.respects, p.user_id uid, u.username name, u.league, u.streak, u.pro_until > ?2 pro,
+      EXISTS(SELECT 1 FROM respects r WHERE r.post_id = p.id AND r.user_id = ?1) mine
+      FROM posts p JOIN users u ON u.id = p.user_id WHERE p.hidden = 0 AND u.banned = 0 ${where} ORDER BY p.id DESC LIMIT 40`).bind(u.id, Date.now()).all();
+    return json({ posts: r.results });
+  }
+  if (p === '/api/posts' && M === 'POST') {
+    const b = await body(req);
+    const text = String(b.text || '').replace(/\s+/g, ' ').trim();
+    if (!text) return err('bad_request');
+    if (text.length > 280) return err('too_long');
+    if (LINK.test(text)) return err('no_links');
+    const last = await env.DB.prepare('SELECT created_at FROM posts WHERE user_id = ? ORDER BY id DESC LIMIT 1').bind(u.id).first();
+    if (last && Date.now() - last.created_at < 60000) return err('slow_down', 429);
+    const r = await env.DB.prepare('INSERT INTO posts (user_id, text, created_at) VALUES (?, ?, ?) RETURNING id').bind(u.id, clean(text), Date.now()).first();
+    return json({ id: r.id });
+  }
+  const po = p.match(/^\/api\/posts\/(\d+)\/(respect|report)$/);
+  if (po && M === 'POST') {
+    const id = +po[1];
+    if (po[2] === 'respect') {
+      const had = await env.DB.prepare('DELETE FROM respects WHERE post_id = ? AND user_id = ? RETURNING post_id').bind(id, u.id).first();
+      if (!had) await env.DB.prepare('INSERT OR IGNORE INTO respects (post_id, user_id) VALUES (?, ?)').bind(id, u.id).run();
+      await env.DB.prepare('UPDATE posts SET respects = (SELECT COUNT(*) FROM respects WHERE post_id = ?) WHERE id = ?').bind(id, id).run();
+      return json({ mine: !had });
+    }
+    await env.DB.prepare('INSERT OR IGNORE INTO reports (room, msg_id, reporter_id, created_at) VALUES (?, ?, ?, ?)').bind('feed', String(id), u.id, Date.now()).run();
+    const n = await env.DB.prepare("SELECT COUNT(*) n FROM reports WHERE room = 'feed' AND msg_id = ?").bind(String(id)).first();
+    if (n.n >= 3) await env.DB.prepare('UPDATE posts SET hidden = 1 WHERE id = ?').bind(id).run();
+    return json({ ok: true });
+  }
+  const pd = p.match(/^\/api\/posts\/(\d+)$/);
+  if (pd && M === 'DELETE') { await env.DB.prepare('DELETE FROM posts WHERE id = ? AND user_id = ?').bind(+pd[1], u.id).run(); return json({ ok: true }); }
 
   // ---------- Pro: billing (provider plugs in here)
   if (p === '/api/billing/checkout' && M === 'POST') {

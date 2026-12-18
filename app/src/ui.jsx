@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { createPortal } from 'preact/compat';
 
 export const STAR = 'M12 1 Q13 11 23 12 Q13 13 12 23 Q11 13 1 12 Q11 11 12 1 Z';
 export const Star = ({ size = 12, fill = '#397DFF' }) => <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} fill={fill} /></svg>;
@@ -34,7 +35,18 @@ const P = {
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
   x: 'M6 6l12 12M18 6L6 18',
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
-  send: 'M4 12l16-8-6 16-2.5-6.5z'
+  send: 'M4 12l16-8-6 16-2.5-6.5z',
+  score: 'M4 20V11M10 20V5M16 20v-7M21 20H3',
+  mentor: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  social: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',
+  mic: 'M9 4a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
+  hang: 'M4 15c4-4 12-4 16 0l-2 3-3-1v-2.5c-2-.7-4-.7-6 0V17l-3 1z',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',
+  heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+  speaker: 'M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 0 1 0 6',
+  userPlus: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M19 8v6M16 11h6',
+  trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8'
 };
 export const Icon = ({ n, size = 20, sw = 1.8 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={sw} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={P[n]} /></svg>;
 
@@ -72,10 +84,10 @@ export function Ring({ value, total, size = 84 }) {
   </svg>;
 }
 
-const TABS = [['today', 'Today'], ['tools', 'Tools'], ['league', 'League'], ['chat', 'Chat'], ['you', 'You']];
+const TABS = [['score', 'Score', 'score'], ['mentor', 'Mentor', 'mentor'], ['leagues', 'Leagues', 'league'], ['social', 'Social', 'social'], ['you', 'You', 'you']];
 export function Nav({ tab }) {
-  return <nav class="tabbar" aria-label="Main">{TABS.map(([k, l]) =>
-    <a href={'#/' + k} class={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined}><Icon n={k} size={23} sw={tab === k ? 2.1 : 1.7} />{l}</a>)}</nav>;
+  return <nav class="tabbar" aria-label="Main">{TABS.map(([k, l, i]) =>
+    <a href={'#/' + k} class={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined}><Icon n={i} size={23} sw={tab === k ? 2.1 : 1.7} />{l}</a>)}</nav>;
 }
 
 export function Sheet({ open, onClose, children, title }) {
@@ -85,12 +97,12 @@ export function Sheet({ open, onClose, children, title }) {
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   }, [open]);
   if (!open) return null;
-  return <>
+  return createPortal(<>
     <div class="sheet-bg" onClick={onClose} />
     <div class="sheet" role="dialog" aria-modal="true" aria-label={title}><div class="grip" />
       {title && <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}><h2 class="sheet-t">{title}</h2><button class="icon-btn" style={{ width: 38, height: 38, borderRadius: 12 }} aria-label="Close" onClick={onClose}><Icon n="x" size={18} /></button></div>}
       {children}</div>
-  </>;
+  </>, document.body);
 }
 
 let toastSet;
@@ -101,3 +113,16 @@ export function Toaster() {
   useEffect(() => { if (!m) return; const t = setTimeout(() => set(null), 2800); return () => clearTimeout(t); }, [m]);
   return m ? <div class="toast" role="status">{m}</div> : null;
 }
+
+// Mentor avatars: archetypes are glowing orbs; Learn-from figures get a monogram tile (never a photo or likeness).
+export function Orb({ m, size = 44, live }) {
+  if (m && (m.id.startsWith('f-') || m.id.startsWith('c-')))
+    return <span class={'mono ' + tileFor(m.id)} style={{ width: size, height: size, fontSize: size * .36, borderRadius: size * .32 }} aria-hidden="true">{m.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase()}</span>;
+  return <span class={'orb ' + ((m && m.orb) || '') + (live ? ' live' : '')} style={{ width: size, height: size }} aria-hidden="true"><i /></span>;
+}
+const tileFor = id => 't' + ([...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 4);
+export function Seg({ value, options, onChange, label }) {
+  return <div class="seg" role="tablist" aria-label={label}>{options.map(([k, l]) =>
+    <button type="button" role="tab" aria-selected={value === k} class={value === k ? 'on' : ''} onClick={() => onChange(k)}>{l}</button>)}</div>;
+}
+export const Avatar = ({ name, size = 40, me }) => <span class={'av' + (me ? ' me' : '')} style={{ width: size, height: size, fontSize: size * .36 }} aria-hidden="true">{(name || '?').slice(0, 2).toUpperCase()}</span>;
