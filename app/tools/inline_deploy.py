@@ -24,6 +24,7 @@ const ASSETS = {{ async fetch(req) {{
 }} }};
 export default {{ fetch(req, env, ctx) {{ return real.fetch(req, {{ ...env, ASSETS }}, ctx); }} }};
 """
+os.makedirs(out, exist_ok=True)
 open(os.path.join(out, 'entry.js'), 'w').write(js)
 cfg = open(os.path.join(app, 'wrangler.jsonc')).read()
 cfg = re.sub(r'^\s*//.*$', '', cfg, flags=re.M)
