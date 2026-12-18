@@ -6,7 +6,7 @@ the final line, winding down with the shutdown. Every timed action in the compos
 picked from what the object does (coins clink, phones blip, things land, ticks, pens, paper, light).
 Levels: voice -16 LUFS, music bed -21.5 LUFS ducked at most 4 dB, SFX -26 LUFS, master -14 LUFS / -1.2 dBTP.
 100 % original, generated in code (tools/audiolib.py).
-usage: python3 tools/soundtrack_batch.py <proj>     (proj = xhour | phonecall | decideonce | backend | futurebill)
+usage: python3 tools/soundtrack_batch.py <proj>     (proj = xhour | phonecall | decideonce | backend | futurebill | diploma)
 """
 import json
 import os
@@ -23,9 +23,9 @@ import audiolib as A  # noqa: E402
 from audiolib import SR  # noqa: E402
 
 PROJ = sys.argv[1]
-TSX = {'xhour': 'XHour', 'phonecall': 'PhoneCall', 'decideonce': 'DecideOnce', 'backend': 'BackEnd', 'futurebill': 'FutureBill'}[PROJ]
+TSX = {'xhour': 'XHour', 'phonecall': 'PhoneCall', 'decideonce': 'DecideOnce', 'backend': 'BackEnd', 'futurebill': 'FutureBill', 'diploma': 'Diploma'}[PROJ]
 # semitone shift from D minor, BPM
-CFG = {'xhour': (5, 78), 'phonecall': (2, 82), 'decideonce': (-2, 80), 'backend': (-5, 84), 'futurebill': (3, 76)}[PROJ]
+CFG = {'xhour': (5, 78), 'phonecall': (2, 82), 'decideonce': (-2, 80), 'backend': (-5, 84), 'futurebill': (3, 76), 'diploma': (-3, 80)}[PROJ]
 A.reseed(20261219 + zlib.crc32(PROJ.encode()) % 1000)
 rng = np.random.default_rng(zlib.crc32(PROJ.encode()) % 997)
 TLN = json.load(open(f'src/{PROJ}/timeline_lines.json'))
@@ -63,7 +63,7 @@ tb = tb[:tb.index('\n};')]
 T = {}
 for k, l, w, fr in re.findall(r"(\w+): wd\((\d+), [\"']([^\"']+)[\"'](?:, ([\d.]+))?\)", tb):
     T[k] = (int(l), wd(int(l), w, float(fr or 0.5)))
-TURN = next((i for i, l in enumerate(WDS) if any(norm(x[0]) == "here's" for x in l)), NL // 2)
+TURN = 6 if PROJ == 'diploma' else next((i for i, l in enumerate(WDS) if any(norm(x[0]) == "here's" for x in l)), NL // 2)
 
 
 class Bus:

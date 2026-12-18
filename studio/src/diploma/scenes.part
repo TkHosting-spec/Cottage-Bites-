@@ -1,0 +1,209 @@
+/* ---------------------------------------------------------------- shared objects */
+/** a framed certificate; (x, yTop) = top of the frame */
+const cert = (g: G, x: number, y: number, w: number, lum: number, glow = 0) => {
+  const h = w * 0.74;
+  V.frame(g, x, y, w, h, lum, glow);
+  V.text(g, 'CERTIFICATE', x, y + h * 0.32, w * 0.07, D.col(D.K.card, lum), 700, w * 0.012);
+  g.fillStyle = D.col(D.K.grey, lum, 0.8);
+  [0.5, 0.6].forEach((u, i) => g.fillRect(x - w * (0.26 - i * 0.06), y + h * u, w * (0.52 - i * 0.12), 4));
+  g.fillStyle = D.col(D.K.b3, lum); g.beginPath(); g.arc(x + w * 0.24, y + h * 0.72, w * 0.05, 0, D.TAU); g.fill();
+};
+/** a spreadsheet on a glass panel; (x, y) = bottom centre; fill 0..1 fills the value column */
+const sheet = (g: G, x: number, y: number, w: number, h: number, lum: number, fill: number, lit = 0) => {
+  const top = y - h;
+  K3.glassPanel(g, x, top, w, h, lum, lit);
+  g.fillStyle = D.col(D.K.b3, lum, 0.85); D.rrect(g, x - w / 2 + 14, top + 14, w - 28, h * 0.13, 10); g.fill();
+  g.strokeStyle = D.col(D.K.line, lum, 0.35); g.lineWidth = 2;
+  const rows = 5, r0 = top + 14 + h * 0.13 + 8, rh = (h - (r0 - top) - 14) / rows;
+  for (let r = 1; r < rows; r++) { g.beginPath(); g.moveTo(x - w / 2 + 14, r0 + r * rh); g.lineTo(x + w / 2 - 14, r0 + r * rh); g.stroke(); }
+  for (const u of [0.38, 0.66]) { g.beginPath(); g.moveTo(x - w / 2 + w * u, r0); g.lineTo(x - w / 2 + w * u, y - 14); g.stroke(); }
+  for (let r = 0; r < rows; r++) {
+    const k = clamp(fill * rows - r); if (k <= 0) continue;
+    g.fillStyle = D.col(D.K.card, lum, 0.55); D.rrect(g, x - w / 2 + 26, r0 + r * rh + rh * 0.3, w * 0.25, rh * 0.4, 5); g.fill();
+    g.fillStyle = D.col(D.K.b3, lum, 0.9); D.rrect(g, x - w / 2 + w * 0.7, r0 + r * rh + rh * 0.3, (w * 0.26) * k, rh * 0.4, 5); g.fill();
+  }
+};
+/** a hand-drawn tick; k draws it */
+const tick = (g: G, x: number, y: number, s: number, k: number, lum: number) => {
+  if (k <= 0.003) return;
+  const pts = [[-0.5, 0], [-0.15, 0.38], [0.55, -0.45]], len1 = 0.5, u = clamp(k);
+  g.save(); g.strokeStyle = D.col(D.K.b3, lum * 1.3); g.lineWidth = s * 0.16; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(x + pts[0][0] * s, y + pts[0][1] * s);
+  if (u < len1) { const v = u / len1; g.lineTo(x + mix(pts[0][0], pts[1][0], v) * s, y + mix(pts[0][1], pts[1][1], v) * s); } else { g.lineTo(x + pts[1][0] * s, y + pts[1][1] * s); const v = (u - len1) / (1 - len1); g.lineTo(x + mix(pts[1][0], pts[2][0], v) * s, y + mix(pts[1][1], pts[2][1], v) * s); }
+  g.stroke(); g.restore();
+};
+/** a phone on the stage showing a SELL button (lit 0..1), or a sale (+$1) */
+const sellPhone = (g: G, x: number, y: number, w: number, lum: number, lit: number, sale = 0) => {
+  D.phone(g, x, y, w, w * 2, lum, (s, sw, sh) => {
+    s.fillStyle = 'rgba(16,20,30,1)'; s.fillRect(0, 0, sw, sh);
+    s.fillStyle = `rgba(233,238,246,${0.25})`; for (let i = 0; i < 3; i++) s.fillRect(sw * 0.14, sh * (0.14 + i * 0.07), sw * (0.72 - i * 0.18), sh * 0.03);
+    s.fillStyle = lit > 0.5 ? 'rgba(57,125,255,1)' : 'rgba(42,52,72,1)'; D.rrect(s, sw * 0.14, sh * 0.62, sw * 0.72, sh * 0.12, sh * 0.06); s.fill();
+    s.fillStyle = lit > 0.5 ? '#E9EEF6' : 'rgba(141,150,170,1)'; s.font = `700 ${Math.round(sw * 0.13)}px InterTightR`; s.textAlign = 'center'; s.textBaseline = 'middle'; s.fillText('SELL', sw / 2, sh * 0.68);
+    if (sale > 0.01) { s.globalAlpha = clamp(sale); s.fillStyle = 'rgba(57,125,255,0.95)'; D.rrect(s, sw * 0.08, sh * 0.32, sw * 0.84, sh * 0.16, sh * 0.03); s.fill(); s.fillStyle = '#E9EEF6'; s.font = `700 ${Math.round(sw * 0.1)}px InterTightR`; s.fillText('NEW ORDER  +$1', sw / 2, sh * 0.4); s.globalAlpha = 1; }
+  });
+  if (lit > 0.01) halo(g, x, y - w * 0.6, w * 1.4, 0.35 * lit * lum, '141,181,255');
+};
+
+/* ---------------------------------------------------------------- 0: nobody buying a budget spreadsheet asks if you've got a finance degree */
+const sc0 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t > LE(0) + 1.8) return;
+  const lt = flick(t, 0.05), L = lt, fill = sm(t, T.budget - 0.3, T.asks + 0.4), deg = sm(t, T.finance - 0.3, T.degree + 0.2);
+  if (P === 'B') { spot(g, c, t, X0 - 60, 180, 380, lt, 11, -1900); K3.pool(g, c, X0 - 60, 180, 420, 0.5 * lt, '170,200,255'); }
+  // the degree, far back on the wall: it fades as nobody asks for it
+  onZ(g, c, P, 900, () => { const lum = L * hz(900) * (1 - 0.6 * deg); halo(g, X0 + 300, -820, 260, 0.2 * lum * (1 - deg)); cert(g, X0 + 300, -1000, 420, lum, 0.3 * (1 - deg)); });
+  // the spreadsheet on its plinth, filling in
+  onZ(g, c, P, 180, () => { halo(g, X0 - 60, -420, 420, (0.25 + 0.2 * fill) * L, '141,181,255'); Pl.plinth(g, X0 - 60, 0, 300, 160, L); sheet(g, X0 - 60, -160, 460, 380, L, fill, 0.3 * fill); });
+};
+
+/* ---------------------------------------------------------------- 1: they ask one thing... will this fix my problem? (a magnifier reads the sheet; a tick) */
+const sc1 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(0) - 0.4 || t > LE(1) + 1.8) return;
+  const lt = flick(t, LS(1) - 0.35), L = lt, look = sm(t, T.one - 0.3, T.fix), ok = sm(t, T.problem - 0.1, T.problem + 0.5);
+  if (P === 'B') { spot(g, c, t, X1, 180, 420, lt, 21, -1900); K3.pool(g, c, X1, 180, 460, (0.45 + 0.3 * ok) * lt, '141,181,255'); }
+  onZ(g, c, P, 180, () => {
+    halo(g, X1, -420, 420, (0.25 + 0.3 * ok) * L, '141,181,255');
+    sheet(g, X1, -40, 520, 420, L, 1, 0.3 + 0.5 * ok);
+    // the magnifier sweeping the rows
+    const mx = X1 + mix(-140, 140, 0.5 + 0.5 * Math.sin((t - LS(1)) * 1.6)), my = -280 + 60 * Math.sin((t - LS(1)) * 1.1);
+    alpha(g, look * (1 - ok), () => Pl.magnifier(g, mx, my, 90, 0.8, L));
+    tick(g, X1, -560, 130, ok, L);
+  });
+};
+
+/* ---------------------------------------------------------------- 2: letters after your name before you can sell anything online (a name plate; SELL padlocked) */
+const LET = ['BSc', 'MBA', 'PhD'];
+const sc2 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(1) - 0.4 || t > LE(2) + 1.8) return;
+  const lt = flick(t, LS(2) - 0.35), L = lt, lets = sm(t, T.letters - 0.2, T.name + 0.6), lock = sm(t, T.sell - 0.3, T.sell + 0.3);
+  if (P === 'B') { spot(g, c, t, X2 - 200, 200, 320, lt, 31, -1900); K3.pool(g, c, X2 - 200, 200, 360, 0.45 * lt, '170,200,255'); spot(g, c, t, X2 + 250, 140, 280, lt, 32, -1800); K3.pool(g, c, X2 + 250, 140, 300, 0.4 * lt, '170,200,255'); }
+  // the name plate, and the letters that pile up above it
+  onZ(g, c, P, 200, () => {
+    halo(g, X2 - 200, -160, 300, 0.25 * L);
+    O.tentCard(g, X2 - 200, 0, 440, 190, L, 0);
+    V.text(g, 'YOUR NAME', X2 - 200, -78, 42, D.col(D.K.navy, 1), 700, 3);
+    LET.forEach((s, i) => { const k = clamp(lets * 3 - i); if (k <= 0) return; D.pill(g, X2 - 200, -270 - i * 110 - 40 * (1 - k), s, L * k, 1, 44, i === 2); });
+  });
+  // the phone with its SELL button, padlocked
+  onZ(g, c, P, 140, () => { sellPhone(g, X2 + 260, 0, 220, L, 0); O.padlock(g, X2 + 260, -190, 1.7, L, lock); });
+};
+
+/* ---------------------------------------------------------------- 3: what a buyer actually looks at: the problem, the fix, the price (three panels light; the certificate stays dark) */
+const PFP = ['PROBLEM', 'FIX', 'PRICE'];
+const sc3 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(2) - 0.4 || t > LE(3) + 1.8) return;
+  const lt = flick(t, LS(3) - 0.35), L = lt, ats = [T.problem2, T.fix2, T.price];
+  if (P === 'B') { ats.forEach((a, i) => { const k = sm(t, a - 0.4, a + 0.1); spot(g, c, t, X3 - 330 + i * 330, 140 + i * 80, 240, lt * k, 41 + i, -1800); K3.pool(g, c, X3 - 330 + i * 330, 140 + i * 80, 260, 0.5 * lt * k, '141,181,255'); }); }
+  onZ(g, c, P, 900, () => { cert(g, X3 + 360, -900, 340, L * hz(900) * 0.45, 0); });
+  [2, 1, 0].forEach((i) => {
+    const z = 140 + i * 80, a = ats[i], k = sm(t, a - 0.4, a + 0.1), x = X3 - 330 + i * 330;
+    onZ(g, c, P, z, () => {
+      const lum = L * hz(z);
+      g.save(); g.globalAlpha *= 0.35 + 0.65 * k;
+      halo(g, x, -260, 220, 0.3 * k * lum, '141,181,255');
+      K3.glassPanel(g, x, -520, 290, 380, lum, 0.6 * k);
+      tick(g, x, -360, 120, sm(t, a, a + 0.4), lum);
+      D.pill(g, x, -200, PFP[i], lum, 1, 32, k > 0.5);
+      g.restore();
+    });
+  });
+};
+
+/* ---------------------------------------------------------------- 4: someone who sorted their own money and turned it into a simple spreadsheet (scattered coins into stacks, stacks into a sheet) */
+const sc4 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(3) - 0.4 || t > LE(4) + 1.8) return;
+  const lt = flick(t, LS(4) - 0.35), L = lt, sort = sm(t, T.sorted - 0.3, T.money + 0.6), turn = sm(t, T.turned - 0.2, T.spreadsheet2 + 0.3);
+  if (P === 'B') { spot(g, c, t, X4, 200, 460, lt, 51, -1900); K3.pool(g, c, X4, 200, 500, 0.5 * lt, '170,200,255'); }
+  onZ(g, c, P, 200, () => {
+    halo(g, X4, -300, 460, (0.2 + 0.25 * turn) * L, '141,181,255');
+    for (let i = 0; i < 12; i++) {
+      const sx = X4 - 420 + D.hsh(i * 3.1) * 840, sy = -30 - D.hsh(i * 7.7) * 80, st = i % 3, tx = X4 - 360 + st * 120, ty = -14 - Math.floor(i / 3) * 30;
+      const x = mix(sx, tx, sort), y = mix(sy, ty, sort);
+      g.save(); g.globalAlpha *= 1 - turn; D.coin(g, x, y, 52, 16, L, 0.15); g.restore();
+    }
+    sheet(g, X4 + 150, 0, 520 * (0.4 + 0.6 * turn), 440 * (0.4 + 0.6 * turn), L * (0.3 + 0.7 * turn), turn, 0.5 * turn);
+  });
+};
+
+/* ---------------------------------------------------------------- 5: a student's study planner that works; a process written down for the next beginner (steps handed on) */
+const sc5 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(4) - 0.4 || t > LE(5) + 1.8) return;
+  const lt = flick(t, LS(5) - 0.35), L = lt, plan = sm(t, T.planner - 0.3, T.works + 0.4), wrote = sm(t, T.wrote - 0.3, T.wrote + 0.9), hand = sm(t, T.beginner - 0.5, T.beginner + 0.5);
+  if (P === 'B') { spot(g, c, t, X5 - 230, 200, 320, lt, 61, -1900); K3.pool(g, c, X5 - 230, 200, 340, 0.5 * lt, '170,200,255'); spot(g, c, t, X5 + 260, 160, 300, lt * wrote, 62, -1800); K3.pool(g, c, X5 + 260, 160, 320, 0.5 * lt * wrote, '141,181,255'); }
+  // the planner: a week of ticks
+  onZ(g, c, P, 200, () => {
+    halo(g, X5 - 230, -200, 320, 0.25 * L);
+    K3.glassPanel(g, X5 - 230, -560, 400, 540, L, 0.3 * plan);
+    V.text(g, 'STUDY PLAN', X5 - 230, -505, 32, D.col(D.K.card, L), 700, 3);
+    for (let r = 0; r < 5; r++) { const y = -430 + r * 88; g.strokeStyle = D.col(D.K.line, L, 0.6); g.lineWidth = 3; g.strokeRect(X5 - 390, y - 22, 44, 44); g.fillStyle = D.col(D.K.grey, L, 0.7); g.fillRect(X5 - 325, y - 3, 220, 7); tick(g, X5 - 368, y, 50, clamp(plan * 5 - r), L); }
+  });
+  // the steps, written and passed on to the next beginner
+  onZ(g, c, P, 160, () => {
+    if (wrote <= 0.003) return;
+    const x = mix(X5 + 180, X5 + 330, hand), y = -10 - Math.sin(hand * Math.PI) * 120;
+    g.save(); g.globalAlpha *= wrote;
+    halo(g, x, -200, 260, (0.2 + 0.3 * hand) * L, '141,181,255');
+    R.paper(g, x, y - 300, 240, 300, L, (s, w, len) => { for (let i = 0; i < 3; i++) { const k = clamp(wrote * 3 - i); s.fillStyle = D.K.b3; s.font = '700 24px InterTightR'; s.textAlign = 'center'; s.fillText(String(i + 1), -w / 2 + 40, -len + 70 + i * 80); s.fillStyle = 'rgba(74,86,112,0.6)'; s.fillRect(-w / 2 + 64, -len + 62 + i * 80, (w - 100) * k, 6); } }, 0.05 * hand);
+    D.pill(g, X5 + 330, -440, 'NEXT BEGINNER', L * hand, 1, 22, true);
+    g.restore();
+  });
+};
+
+/* ---------------------------------------------------------------- 6: knowing your stuff matters; a certificate on its own doesn't help anyone (a lit pile of books; the certificate alone in a case, HELPED 0) */
+const sc6 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(5) - 0.4 || t > LE(6) + 1.8) return;
+  const lt = flick(t, LS(6) - 0.35), L = lt, know = sm(t, T.knowing - 0.3, T.matters + 0.3), ce = sm(t, T.certificate - 0.4, T.certificate + 0.2), none = sm(t, T.anyone - 0.3, T.anyone + 0.3);
+  if (P === 'B') { spot(g, c, t, X6 - 260, 200, 300, lt, 71, -1900); K3.pool(g, c, X6 - 260, 200, 320, 0.45 * lt * know, '170,200,255'); spot(g, c, t, X6 + 200, 260, 300, lt * ce * (1 - 0.5 * none), 72, -1900); }
+  onZ(g, c, P, 200, () => { for (let i = 0; i < 4; i++) { const k = clamp(know * 4 - i); if (k <= 0) continue; g.save(); g.globalAlpha *= k; O.book(g, X6 - 260 + (i % 2) * 14, -i * 52 - 40 * (1 - k), 0.6, L, 0.4 * know, 0); g.restore(); } });
+  onZ(g, c, P, 260, () => {
+    if (ce <= 0.003) return; g.save(); g.globalAlpha *= ce;
+    Pl.plinth(g, X6 + 200, 0, 300, 140, L * hz(260));
+    cert(g, X6 + 200, -470, 300, L * hz(260) * (1 - 0.35 * none), 0.2 * (1 - none));
+    Pl.glassCase(g, X6 + 200, -140, 340, 420, 0.8, L * hz(260));
+    D.pill(g, X6 + 200, -600, 'HELPED: 0', L * none, 1, 26);
+    g.restore();
+  });
+};
+
+/* ---------------------------------------------------------------- 7: they don't pay for everything you know; they pay for what they can use (the tall book tower dims, one small tool lights and coins land on it) */
+const sc7 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(6) - 0.4 || t > LE(7) + 1.8) return;
+  const lt = flick(t, LS(7) - 0.35), L = lt, all = sm(t, T.everything - 0.4, T.know + 0.2), pay = sm(t, T.pay2 - 0.3, T.pay2 + 0.3), use = sm(t, T.use - 0.3, T.use + 0.3);
+  if (P === 'B') { spot(g, c, t, X7 - 250, 260, 320, lt * (1 - 0.6 * pay), 81, -1900); K3.pool(g, c, X7 - 250, 260, 340, 0.4 * lt * (1 - 0.6 * pay), '170,200,255'); spot(g, c, t, X7 + 230, 160, 280, lt * pay, 82, -1800); K3.pool(g, c, X7 + 230, 160, 300, 0.55 * lt * pay, '141,181,255'); }
+  onZ(g, c, P, 260, () => { for (let i = 0; i < 8; i++) { const k = clamp(all * 8 - i); if (k <= 0) continue; g.save(); g.globalAlpha *= k; O.book(g, X7 - 250 + ((i * 7) % 3 - 1) * 10, -i * 50, 0.56, L * hz(260) * (1 - 0.45 * pay), 0.3 * (1 - pay), 0); g.restore(); } });
+  onZ(g, c, P, 160, () => {
+    alpha(g, 0.3 + 0.7 * pay, () => { halo(g, X7 + 230, -200, 280, (0.2 + 0.35 * pay) * L, '141,181,255'); Pl.plinth(g, X7 + 230, 0, 240, 140, L); R.cube(g, X7 + 230, -140, 170, L, 0.4 + 0.6 * pay); });
+    for (let i = 0; i < 4; i++) fallCoin(g, X7 + 180 + i * 34, -1100, -150 - i * 6, (t - T.use - i * 0.18) / 0.5, 30, L);
+    void use;
+  });
+};
+
+/* ---------------------------------------------------------------- 8: your first online dollar: one small problem, solved for one person (one puzzle piece clicks in; the phone gets its first order) */
+const sc8 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(7) - 0.4 || t > LE(8) + 1.8) return;
+  const lt = flick(t, LS(8) - 0.35), L = lt, small = sm(t, T.small - 0.3, T.small + 0.3), solved = sm(t, T.solved - 0.3, T.solved + 0.3), sale = sm(t, T.person - 0.2, T.person + 0.3);
+  if (P === 'B') { spot(g, c, t, X8 - 220, 180, 300, lt, 91, -1900); K3.pool(g, c, X8 - 220, 180, 320, 0.5 * lt, '170,200,255'); spot(g, c, t, X8 + 230, 140, 280, lt * sale, 92, -1800); K3.pool(g, c, X8 + 230, 140, 300, 0.55 * lt * sale, '141,181,255'); }
+  // one small problem: a gap in a little block, then the piece that fills it
+  onZ(g, c, P, 180, () => {
+    halo(g, X8 - 220, -170, 260, (0.2 + 0.3 * solved) * L, '141,181,255');
+    R.cube(g, X8 - 220, 0, 230, L, 0.2 + 0.6 * solved);
+    const px = X8 - 220, py = mix(-720, -290, solved);
+    alpha(g, small * (1 - 0.6 * clamp((solved - 0.95) * 20)), () => { g.fillStyle = D.col(D.K.b3, L * 1.2); D.rrect(g, px - 50, py - 50, 100, 100, 14); g.fill(); });
+    if (solved > 0.98) halo(g, X8 - 220, -290, 260, 0.4 * pulse(t, T.solved + 0.3, 0.4) * L, '141,181,255');
+  });
+  // the phone: the first order lands
+  onZ(g, c, P, 140, () => { sellPhone(g, X8 + 240, 0, 220, L, 1, sale); fallCoin(g, X8 + 230, -1000, -420, (t - T.person - 0.2) / 0.5, 40, L); });
+};
+
+/* ---------------------------------------------------------------- 9: stop waiting for a qualification to give you permission. create value (the padlock opens and falls; SELL lights) */
+const sc9 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(8) - 0.4) return;
+  const lt = flick(t, LS(9) - 0.35), L = lt, open = sm(t, T.permission - 0.3, T.permission + 0.3), fall = drop(t, T.permission + 0.35, 0.45), lit = sm(t, T.create - 0.2, T.create + 0.3), fade = 1 - sm(t, AT - 0.3, AT + 0.9);
+  if (P === 'B') { spot(g, c, t, X9, 140, 380, lt * fade, 101, -1900); K3.pool(g, c, X9, 140, 420, (0.4 + 0.3 * lit) * lt * fade, '141,181,255'); }
+  onZ(g, c, P, 140, () => {
+    g.save(); g.globalAlpha *= fade;
+    sellPhone(g, X9, 0, 240, L, lit);
+    O.padlock(g, X9 + 140 * fall, -220 + 220 * fall, 1.8, L * (1 - 0.5 * fall), 1 - open);
+    g.restore();
+  });
+};
+const SCENES = [sc0, sc1, sc2, sc3, sc4, sc5, sc6, sc7, sc8, sc9];

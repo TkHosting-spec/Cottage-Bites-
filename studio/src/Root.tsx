@@ -69,6 +69,7 @@ import {Ad3, AD3_SECONDS} from './ad3/Ad3';
 import {Easier, EASIER_SECONDS} from './easier/Easier';
 import {MoreEnough, MORENOUGH_SECONDS} from './morenough/MoreEnough';
 import {Claps, CLAPS_SECONDS} from './claps/Claps';
+import {Diploma, DIPLOMA_SECONDS} from './diploma/Diploma';
 import {FutureBill, FUTUREBILL_SECONDS} from './futurebill/FutureBill';
 import {BackEnd, BACKEND_SECONDS} from './backend/BackEnd';
 import {DecideOnce, DECIDEONCE_SECONDS} from './decideonce/DecideOnce';
@@ -245,6 +246,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Easier" component={Easier} durationInFrames={Math.round(EASIER_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="MoreEnough" component={MoreEnough} durationInFrames={Math.round(MORENOUGH_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Claps" component={Claps} durationInFrames={Math.round(CLAPS_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Diploma" component={Diploma} durationInFrames={Math.round(DIPLOMA_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="FutureBill" component={FutureBill} durationInFrames={Math.round(FUTUREBILL_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="BackEnd" component={BackEnd} durationInFrames={Math.round(BACKEND_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="DecideOnce" component={DecideOnce} durationInFrames={Math.round(DECIDEONCE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
