@@ -7,7 +7,8 @@
     "build": "vite build",
     "dev": "vite build && wrangler dev",
     "db:local": "wrangler d1 execute mhos --local --file=worker/schema.sql",
-    "deploy": "vite build && wrangler deploy"
+    "deploy": "vite build && wrangler deploy",
+    "deploy:inline": "vite build && python3 tools/inline_deploy.py . && wrangler deploy -c .wrangler/inline/wrangler.json"
   },
   "dependencies": {
     "preact": "10.24.3"
