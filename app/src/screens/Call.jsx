@@ -33,16 +33,17 @@ export default function Call() {
   };
   const hint = { ready: 'Tap the mic and talk', listening: 'Listening… tap to send', thinking: 'Thinking…', speaking: 'Speaking · tap to interrupt' }[phase];
 
-  return <div class="call">
+  const live = phase === 'speaking' || phase === 'listening';
+  return <div class={'call' + (live ? '' : ' idle')}>
     <span class="tag" style={{ background: 'rgba(255,255,255,.06)', borderColor: 'transparent' }}><span style={{ width: 8, height: 8, borderRadius: 4, background: '#4ADE80' }} />{mmss(secs)}</span>
     <div style={{ position: 'relative', margin: '48px 0 0' }}>
-      <div style={{ position: 'absolute', inset: -30, borderRadius: '50%', border: '1px solid rgba(141,181,255,.16)' }} />
-      <div style={{ position: 'absolute', inset: -14, borderRadius: '50%', border: '1px solid rgba(141,181,255,.28)' }} />
-      <Orb m={m} size={200} live={phase === 'speaking' || phase === 'listening'} />
+      <div class="waves" aria-hidden="true"><span /><span /><span /></div>
+      <Orb m={m} size={200} live={live} />
     </div>
-    <div style={{ fontSize: 22, fontWeight: 700, marginTop: 44 }}>{isFigure(m) ? `Learn from ${m.name}` : m.name}</div>
+    <div style={{ fontSize: 22, fontWeight: 700, marginTop: 40, letterSpacing: '-.03em' }}>{isFigure(m) ? `Learn from ${m.name}` : m.name}</div>
     <div class="faint" style={{ fontSize: 14, marginTop: 4 }}>{hint}</div>
-    <div class="card" style={{ marginTop: 20, width: '100%', textAlign: 'left', minHeight: 96, fontSize: 15, lineHeight: 1.5 }} aria-live="polite">
+    <div class={'eq' + (live ? ' on' : '')} aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map(() => <i />)}</div>
+    <div class="card" style={{ marginTop: 16, width: '100%', textAlign: 'left', minHeight: 96, fontSize: 15, lineHeight: 1.5 }} aria-live="polite">
       {heard && <div class="faint" style={{ fontSize: 13, marginBottom: 8 }}>You: {heard}</div>}
       {caption || <span class="faint">Your mentor can see your plan and today’s score. Ask what to do next.</span>}
     </div>

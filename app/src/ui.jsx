@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { useCount, haptic } from './fx.jsx';
 import { createPortal } from 'preact/compat';
 
 export const STAR = 'M12 1 Q13 11 23 12 Q13 13 12 23 Q11 13 1 12 Q11 11 12 1 Z';
@@ -86,21 +87,31 @@ export function Ring({ value, total, size = 84 }) {
 
 const TABS = [['score', 'Score', 'score'], ['mentor', 'Mentor', 'mentor'], ['leagues', 'Leagues', 'league'], ['social', 'Social', 'social'], ['you', 'You', 'you']];
 export function Nav({ tab }) {
-  return <nav class="tabbar" aria-label="Main">{TABS.map(([k, l, i]) =>
+  const i0 = Math.max(0, TABS.findIndex(t => t[0] === tab));
+  return <nav class="tabbar" aria-label="Main"><span class="lamp" style={{ '--i': i0 }} aria-hidden="true" />{TABS.map(([k, l, i]) =>
     <a href={'#/' + k} class={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined}><Icon n={i} size={23} sw={tab === k ? 2.1 : 1.7} />{l}</a>)}</nav>;
 }
 
 export function Sheet({ open, onClose, children, title }) {
+  const [out, setOut] = useState(false), sh = useRef(null), drag = useRef(null);
+  const close = () => { if (out) return; setOut(true); setTimeout(() => { setOut(false); onClose(); }, 300); };
   useEffect(() => {
     if (!open) return;
-    const k = e => e.key === 'Escape' && onClose();
+    haptic(5);
+    const k = e => e.key === 'Escape' && close();
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   }, [open]);
   if (!open) return null;
+  const down = e => { if (sh.current.scrollTop > 0) return; drag.current = { y: e.clientY, d: 0 }; sh.current.style.transition = 'none'; };
+  const move = e => { const d = drag.current; if (!d) return; d.d = Math.max(0, e.clientY - d.y); sh.current.style.transform = `translateY(${d.d}px)`; };
+  const up = () => { const d = drag.current; drag.current = null; if (!d) return; const el = sh.current;
+    el.style.transition = 'transform .45s cubic-bezier(.34,1.56,.64,1)';
+    if (d.d > 110) { el.style.transform = 'translateY(100%)'; el.style.transition = 'transform .3s ease'; setTimeout(onClose, 260); } else el.style.transform = ''; };
   return createPortal(<>
-    <div class="sheet-bg" onClick={onClose} />
-    <div class="sheet" role="dialog" aria-modal="true" aria-label={title}><div class="grip" />
-      {title && <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}><h2 class="sheet-t">{title}</h2><button class="icon-btn" style={{ width: 38, height: 38, borderRadius: 12 }} aria-label="Close" onClick={onClose}><Icon n="x" size={18} /></button></div>}
+    <div class={'sheet-bg' + (out ? ' out' : '')} onClick={close} />
+    <div ref={sh} class={'sheet' + (out ? ' out' : '')} role="dialog" aria-modal="true" aria-label={title}>
+      <div class="grip" onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); down(e); }} onPointerMove={move} onPointerUp={up} onPointerCancel={up} />
+      {title && <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}><h2 class="sheet-t">{title}</h2><button class="icon-btn" style={{ width: 38, height: 38, borderRadius: 12 }} aria-label="Close" onClick={close}><Icon n="x" size={18} /></button></div>}
       {children}</div>
   </>, document.body);
 }
@@ -111,7 +122,7 @@ export function Toaster() {
   const [m, set] = useState(null);
   toastSet = set;
   useEffect(() => { if (!m) return; const t = setTimeout(() => set(null), 2800); return () => clearTimeout(t); }, [m]);
-  return m ? <div class="toast" role="status">{m}</div> : null;
+  return m ? <div class="toast" role="status" key={m}><Star size={14} fill="#8DB5FF" /><span>{m}</span></div> : null;
 }
 
 // Mentor avatars: archetypes are glowing orbs; Learn-from figures get a monogram tile (never a photo or likeness).
@@ -122,7 +133,28 @@ export function Orb({ m, size = 44, live }) {
 }
 const tileFor = id => 't' + ([...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 4);
 export function Seg({ value, options, onChange, label }) {
-  return <div class="seg" role="tablist" aria-label={label}>{options.map(([k, l]) =>
-    <button type="button" role="tab" aria-selected={value === k} class={value === k ? 'on' : ''} onClick={() => onChange(k)}>{l}</button>)}</div>;
+  const i0 = Math.max(0, options.findIndex(o => o[0] === value));
+  return <div class="seg" role="tablist" aria-label={label} style={{ '--n': options.length }}><span class="thumb" style={{ '--i': i0 }} aria-hidden="true" />{options.map(([k, l]) =>
+    <button type="button" role="tab" aria-selected={value === k} class={value === k ? 'on' : ''} onClick={() => { haptic(5); onChange(k); }}>{l}</button>)}</div>;
 }
 export const Avatar = ({ name, size = 40, me }) => <span class={'av' + (me ? ' me' : '')} style={{ width: size, height: size, fontSize: size * .36 }} aria-hidden="true">{(name || '?').slice(0, 2).toUpperCase()}</span>;
+
+// Proof score dial: a lit gradient arc with a spark at its tip, tick marks and a slow halo.
+export function Dial({ value, size = 128 }) {
+  const v = useCount(value ?? 0, 1400), f = Math.max(0, Math.min(1, (value || 0) / 100)), cx = size / 2, r = size / 2 - 10, c = 2 * Math.PI * r;
+  const a = -Math.PI / 2 + f * 2 * Math.PI, tipx = cx + r * Math.cos(a), tipy = cx + r * Math.sin(a);
+  const id = 'dg' + size;
+  return <div class="dial" style={{ width: size, height: size }} role="img" aria-label={`Proof score ${value ?? 'none'}`}>
+    <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden="true">
+      <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9EEF6" /><stop offset=".35" stop-color="#8DB5FF" /><stop offset="1" stop-color="#2F6BEB" /></linearGradient>
+        <filter id={id + 'b'} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" /></filter></defs>
+      <g class="halo"><circle cx={cx} cy={cx} r={r + 7} fill="none" stroke="rgba(141,181,255,.18)" stroke-width="1" stroke-dasharray="1 5" /></g>
+      {Array.from({ length: 40 }, (_, i) => { const t = i / 40 * 2 * Math.PI - Math.PI / 2, on = i / 40 < f; return <line x1={cx + (r - 13) * Math.cos(t)} y1={cx + (r - 13) * Math.sin(t)} x2={cx + (r - 16) * Math.cos(t)} y2={cx + (r - 16) * Math.sin(t)} stroke={on ? 'rgba(141,181,255,.7)' : 'rgba(255,255,255,.1)'} stroke-width="1.4" stroke-linecap="round" />; })}
+      <circle cx={cx} cy={cx} r={r} fill="none" stroke="rgba(255,255,255,.06)" stroke-width="8" />
+      {f > 0 && <circle class="arc" cx={cx} cy={cx} r={r} fill="none" stroke={`url(#${id})`} stroke-width="8" stroke-linecap="round" stroke-dasharray={c} stroke-dashoffset={c * (1 - f)} transform={`rotate(-90 ${cx} ${cx})`} filter={`url(#${id}b)`} opacity=".7" />}
+      {f > 0 && <circle class="arc" cx={cx} cy={cx} r={r} fill="none" stroke={`url(#${id})`} stroke-width="8" stroke-linecap="round" stroke-dasharray={c} stroke-dashoffset={c * (1 - f)} transform={`rotate(-90 ${cx} ${cx})`} />}
+      {f > 0 && <g style={{ transformOrigin: `${tipx}px ${tipy}px` }}><circle cx={tipx} cy={tipy} r="7" fill="rgba(141,181,255,.35)" filter={`url(#${id}b)`} /><circle cx={tipx} cy={tipy} r="3.2" fill="#fff" /></g>}
+    </svg>
+    <span class="num">{value == null ? '–' : v}{value != null && <small>%</small>}</span>
+  </div>;
+}

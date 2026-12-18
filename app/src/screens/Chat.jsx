@@ -83,12 +83,12 @@ export default function Room() {
   const title = dm ? dmName || 'Message' : lounge == null ? 'World' : `${LEAGUES[lounge]} lounge`;
   const sub = dm ? 'Only the two of you see this.' : lounge == null ? 'Everyone, every league.' : lounge === myLeague ? 'Your league. Only members post here.' : lounge > myLeague ? `Read only. Reach ${LEAGUES[lounge]} to post.` : 'Read only. You’ve moved past this league.';
 
-  return <div class="page" style={{ display: 'flex', flexDirection: 'column', height: '100dvh', paddingBottom: 'calc(74px + var(--safe-b))' }}>
+  return <div class="page" style={{ display: 'flex', flexDirection: 'column', height: '100dvh', paddingBottom: 'calc(90px + var(--safe-b))' }}>
     <Top back="social" title={title} sub={sub}
       action={!dm && <span class="tag" style={{ background: 'none', borderColor: 'var(--border2)' }}><span style={{ width: 8, height: 8, borderRadius: 4, background: status === 'live' ? '#4ADE80' : '#6B768C' }} />{status === 'live' ? `${online} here` : 'Connecting'}</span>} />
     <div ref={list} class="card" style={{ flex: 1, overflowY: 'auto', padding: '4px 16px' }} aria-live="polite">
       {shown.length === 0 && <div class="empty"><div class="ic"><Icon n="social" size={24} /></div><b>No messages yet</b><p>{dm ? 'Say hi.' : 'Share how today went.'}</p></div>}
-      {shown.map(m => <div style={{ padding: '12px 0', borderBottom: '1px solid var(--border)' }}>
+      {shown.map(m => <div style={{ padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,.05)', animation: 'rise .5s var(--ease) backwards' }}>
         <button onClick={() => setWho({ id: m.uid, msgId: m.id })} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'flex', gap: 8, alignItems: 'center', color: 'inherit', flexWrap: 'wrap' }}>
           <span style={{ fontSize: 15, fontWeight: 600, color: m.uid === ses.user.id ? '#8DB5FF' : '#E9EEF6' }}>{m.name}</span>
           <span class={'badge' + (m.league > myLeague ? ' up' : '')}>{LEAGUES[m.league]}</span>

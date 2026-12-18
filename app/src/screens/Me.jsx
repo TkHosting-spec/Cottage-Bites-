@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { useEffect } from 'preact/hooks';
 import { useStore, update, getState, replaceState, resetAll, LEAGUES, THEMES, streaks, keptPct, addWin, delWin } from '../store.js';
 import { useSession, signup, login, logout, deleteAccount, errText, syncNow, checkout, saveMe, isPro } from '../api.js';
-import { Top, Section, Row, Icon, Avatar, Sheet, toast } from '../ui.jsx';
+import { Top, Section, Row, Icon, Avatar, Sheet, Seg, toast } from '../ui.jsx';
 
 export function AccountForm({ onDone }) {
   const [mode, setMode] = useState('signup'), [u, setU] = useState(''), [p, setP] = useState(''), [busy, setBusy] = useState(false), [msg, setMsg] = useState('');
@@ -12,10 +12,7 @@ export function AccountForm({ onDone }) {
     catch (er) { setMsg(errText(er)); } finally { setBusy(false); }
   };
   return <form onSubmit={go} class="card">
-    <div class="seg" role="tablist">
-      <button type="button" role="tab" aria-selected={mode === 'signup'} class={mode === 'signup' ? 'on' : ''} onClick={() => setMode('signup')}>Create account</button>
-      <button type="button" role="tab" aria-selected={mode === 'login'} class={mode === 'login' ? 'on' : ''} onClick={() => setMode('login')}>Log in</button>
-    </div>
+    <Seg value={mode} onChange={setMode} label="Account" options={[['signup', 'Create account'], ['login', 'Log in']]} />
     <label class="field"><span>Username</span><input class="input" autocomplete="username" autocapitalize="off" maxLength={20} value={u} onInput={e => setU(e.currentTarget.value)} placeholder="Shown in chat and leagues" /></label>
     <label class="field"><span>Password</span><input class="input" type="password" autocomplete={mode === 'signup' ? 'new-password' : 'current-password'} value={p} onInput={e => setP(e.currentTarget.value)} placeholder="8 or more characters" /></label>
     {msg && <p role="alert" style={{ color: '#FF8A8A', fontSize: 14, margin: '12px 0 0' }}>{msg}</p>}
@@ -112,9 +109,7 @@ export function Plans() {
   const rows = [['Scoreboard: day, month, year', 1, 1, 1], ['Daily plan and streaks', 1, 1, 1], ['Works offline', 1, 1, 1], ['AI mentor chat', 0, '8/day', '150/day'], ['Leagues, friends, groups', 0, 1, 1], ['Voice calls with your mentor', 0, 0, 1], ['Learn from mode', 0, 0, 1], ['Profile themes', 0, 0, 1], ['Sync and backup', 0, 0, 1]];
   return <div class="page">
     <Top back="you" title="Proof Pro" sub="Talk to your mentor out loud, learn from the people you look up to, and make your profile yours." />
-    <div class="seg" role="radiogroup" aria-label="Billing">
-      {[['year', 'Yearly'], ['month', 'Monthly']].map(([k, l]) => <button role="radio" aria-checked={plan === k} class={plan === k ? 'on' : ''} onClick={() => setPlan(k)}>{l}</button>)}
-    </div>
+    <Seg value={plan} onChange={setPlan} label="Billing" options={[['year', 'Yearly'], ['month', 'Monthly']]} />
     <div class="card" style={{ marginTop: 12 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}><span class="big-num">{P[plan][0]}</span><span class="muted">{P[plan][1]}</span></div>
       <p class="accent" style={{ margin: '8px 0 0', fontSize: 14 }}>{P[plan][2]}</p>

@@ -47,7 +47,7 @@ export default function Mentor() {
         {thread.length < 2 && !busy && <div>{['What should I do first today?', 'Why do I keep missing things?', 'Make my plan easier'].map(q => <button class="opt" onClick={() => send(q)}>{q}</button>)}</div>}
         <div ref={end} />
       </div>
-      <form onSubmit={e => { e.preventDefault(); send(); }} style={{ display: 'flex', gap: 8, position: 'sticky', bottom: 'calc(74px + var(--safe-b))', paddingTop: 10, background: 'var(--bg)' }}>
+      <form class="composer" onSubmit={e => { e.preventDefault(); send(); }} style={{ display: 'flex', gap: 8, position: 'sticky', bottom: 'calc(88px + var(--safe-b))', paddingTop: 10, background: 'var(--bg)' }}>
         {canListen() && <button type="button" class={'btn ' + (rec ? 'primary' : 'secondary')} style={{ width: 52, padding: 0, flexShrink: 0 }} aria-label={rec ? 'Stop listening' : 'Talk'} onClick={mic}><Icon n="mic" /></button>}
         <input class="input" aria-label="Message your mentor" maxLength={1500} value={text} onInput={e => setText(e.currentTarget.value)} placeholder={rec ? 'Listening…' : 'Message your mentor'} />
         <button class="btn primary" style={{ width: 52, padding: 0, flexShrink: 0 }} aria-label="Send" disabled={!text.trim() || busy}><Icon n="send" /></button>

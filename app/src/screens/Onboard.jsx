@@ -51,14 +51,14 @@ export default function Onboard() {
 
   if (step === -1) return <div class="page nonav" style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
     <div style={{ textAlign: 'center' }}>
-      <img src="/icons/crown.png" alt="" style={{ width: 54, opacity: .95 }} />
-      <h1 class="title" style={{ fontSize: 40, marginTop: 18 }}>Proof</h1>
+      <div class="crown-hero"><img src="/icons/crown.png" alt="" /></div>
+      <h1 class="title wordmark" style={{ marginTop: 14 }}>Proof</h1>
       <p class="faint" style={{ margin: '6px 0 0', fontSize: 13, letterSpacing: '.12em', textTransform: 'uppercase' }}>by Millionaire Habits OS</p>
     </div>
     <div class="card" style={{ marginTop: 34 }}>
-      <p style={{ margin: 0, fontSize: 20, fontWeight: 600, lineHeight: 1.35, letterSpacing: '-.01em' }}>Anyone can say what they want. <span class="accent">Proof keeps score of what you actually do.</span></p>
-      {[['mentor', 'An AI mentor that learns your goal and checks in on you'], ['score', 'A daily, monthly and yearly scoreboard: planned vs done'], ['league', 'Worldwide leagues with people chasing the same things']].map(([i, t]) =>
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 16 }}><span style={{ color: '#8DB5FF' }}><Icon n={i} /></span><span class="muted" style={{ fontSize: 15 }}>{t}</span></div>)}
+      <p class="words" style={{ margin: 0, fontSize: 21, fontWeight: 600, lineHeight: 1.32, letterSpacing: '-.02em' }}>{'Anyone can say what they want.'.split(' ').map((w, i) => <span style={{ animationDelay: .2 + i * .04 + 's' }}>{w}&nbsp;</span>)}<span class="accent">{'Proof keeps score of what you actually do.'.split(' ').map((w, i) => <span style={{ animationDelay: .45 + i * .04 + 's' }}>{w}&nbsp;</span>)}</span></p>
+      {[['mentor', 'An AI mentor that learns your goal and checks in on you'], ['score', 'A daily, monthly and yearly scoreboard: planned vs done'], ['league', 'Worldwide leagues with people chasing the same things']].map(([i, t], n) =>
+        <div class="feat reveal" style={{ animationDelay: .75 + n * .1 + 's' }}><span class="fi"><Icon n={i} /></span><span class="muted" style={{ fontSize: 15, lineHeight: 1.4 }}>{t}</span></div>)}
     </div>
     <button class="btn primary block" style={{ marginTop: 22 }} onClick={start}>Start the 2-minute interview</button>
     <p class="note" style={{ textAlign: 'center' }}>Works offline. No account needed to start.</p>
@@ -82,7 +82,7 @@ export default function Onboard() {
       <div ref={end} />
     </div>
     {picks ? <button class="btn primary block" style={{ marginTop: 18 }} disabled={!picks.some(p => p.on)} onClick={finish}>Start keeping score</button>
-      : cur && <form onSubmit={e => { e.preventDefault(); answer(text); }} style={{ display: 'flex', gap: 8, paddingTop: 14, position: 'sticky', bottom: 0, background: 'var(--bg)', paddingBottom: 'calc(10px + var(--safe-b))' }}>
+      : cur && <form class="composer" onSubmit={e => { e.preventDefault(); answer(text); }} style={{ display: 'flex', gap: 8, paddingTop: 14, position: 'sticky', bottom: 0, background: 'var(--bg)', paddingBottom: 'calc(10px + var(--safe-b))' }}>
         <input class="input" autoFocus aria-label="Your answer" value={text} onInput={e => setText(e.currentTarget.value)} placeholder={cur.ph} maxLength={160} />
         <button class="btn primary" style={{ width: 52, padding: 0, flexShrink: 0 }} aria-label="Send" disabled={!text.trim() || typing}><Icon n="send" /></button>
       </form>}
