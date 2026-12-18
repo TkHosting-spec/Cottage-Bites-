@@ -36,7 +36,7 @@ function Day({ s, k }) {
       <div style={{ minWidth: 0 }}>
         <div class="kicker">Proof score</div>
         <div style={{ fontSize: 18, fontWeight: 600, marginTop: 8 }}>{dd.total ? `${dd.done} of ${dd.total} done` : 'Nothing planned'}</div>
-        <div class="muted" style={{ fontSize: 14, marginTop: 4 }}>{st.current ? `${st.current}-day streak` : 'Score 50+ to start a streak'}</div>
+        <div class="muted" style={{ fontSize: 14, marginTop: 4 }}>{st.current ? `${st.current}-day streak` : 'Do a lesson on Learn to start a streak'}</div>
       </div>
     </div>
     <Section title={isToday ? 'Plan → Proof' : 'That day'} action={<a href="#/plan">Edit plan</a>}>

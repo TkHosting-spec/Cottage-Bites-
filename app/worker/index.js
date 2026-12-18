@@ -1,7 +1,7 @@
 // Millionaire Habits OS: API + chat. Static app is served by Workers Assets.
 export { ChatRoom } from './chat.js';
 import { LINK, clean } from './chat.js';
-import { mentorReply } from './mentor.js';
+import { mentorReply, drillSet } from './mentor.js';
 
 const LEAGUES = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Sapphire', 'Diamond'];
 const COHORT = 30, PROMOTE = 7, DEMOTE = 5, MAX_WEEK_STARS = 3000;
@@ -182,7 +182,7 @@ async function route(req, env, url, p) {
       env.DB.prepare('DELETE FROM friends WHERE a = ? OR b = ?').bind(u.id, u.id),
       env.DB.prepare('DELETE FROM respects WHERE user_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM posts WHERE user_id = ?').bind(u.id),
-      env.DB.prepare('DELETE FROM ai_usage WHERE user_id = ?').bind(u.id),
+      env.DB.prepare('DELETE FROM ai_usage WHERE user_id IN (?, ?)').bind(u.id, -u.id),
       env.DB.prepare('UPDATE users SET partner_id = NULL WHERE partner_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id)
     ]);
@@ -274,6 +274,23 @@ async function route(req, env, url, p) {
       env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (0, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(day)
     ]);
     return json({ text: r.text, left: limit - mine - 1 });
+  }
+
+  // ---------- lessons (Free 3 new lessons a day, Pro 15; counted against the shared AI cap)
+  if (p === '/api/drill' && M === 'POST') {
+    if (!env.ANTHROPIC_API_KEY) return err('ai_not_configured', 503);
+    const day = today(), key = -u.id, cap = +(env.AI_DAILY_CAP || 3000);
+    const used = await env.DB.prepare('SELECT user_id, n FROM ai_usage WHERE day = ? AND user_id IN (?, 0)').bind(day, key).all();
+    const mine = (used.results.find(r => r.user_id === key) || { n: 0 }).n, all = (used.results.find(r => r.user_id === 0) || { n: 0 }).n;
+    if (mine >= (isPro(u) ? 15 : 3)) return err(isPro(u) ? 'lesson_limit_pro' : 'lesson_limit', 429);
+    if (all >= cap) return err('ai_busy', 429);
+    const r = await drillSet(env, await body(req));
+    if (r.error) return err(r.error, r.status);
+    await env.DB.batch([
+      env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(key, day),
+      env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (0, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(day)
+    ]);
+    return json(r);
   }
 
   // ---------- friends

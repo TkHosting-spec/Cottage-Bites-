@@ -85,7 +85,7 @@ export function Ring({ value, total, size = 84 }) {
   </svg>;
 }
 
-const TABS = [['score', 'Score', 'score'], ['mentor', 'Mentor', 'mentor'], ['leagues', 'Leagues', 'league'], ['social', 'Social', 'social'], ['you', 'You', 'you']];
+const TABS = [['learn', 'Learn', 'spark'], ['score', 'Score', 'score'], ['mentor', 'Mentor', 'mentor'], ['leagues', 'Leagues', 'league'], ['social', 'Social', 'social'], ['you', 'You', 'you']];
 export function Nav({ tab }) {
   const i0 = Math.max(0, TABS.findIndex(t => t[0] === tab));
   return <nav class="tabbar" aria-label="Main"><span class="lamp" style={{ '--i': i0 }} aria-hidden="true" />{TABS.map(([k, l, i]) =>

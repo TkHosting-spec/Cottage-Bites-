@@ -56,6 +56,7 @@ export const report = (room, id) => call('/chat/report', { method: 'POST', body:
 export const checkout = plan => call('/billing/checkout', { method: 'POST', body: { plan } });
 export const partner = () => call('/partner');
 export const saveMe = b => call('/me', { method: 'PUT', body: b });
+export const fetchLesson = b => call('/drill', { method: 'POST', body: b });
 export const askMentor = (mentor, messages, context) => call('/mentor', { method: 'POST', body: { mentor, messages, context } });
 export const friends = () => call('/friends');
 export const addFriend = b => call('/friends', { method: 'POST', body: b });
@@ -101,6 +102,8 @@ export const ERR = {
   ai_busy: 'The mentor is busy right now. Try again in a minute.',
   ai_error: 'The mentor couldn’t answer. Try again.',
   ai_limit: 'That’s today’s 8 free mentor messages. Pro gives you 150 a day.',
+  lesson_limit: 'That’s today’s 3 new lessons. Replay any lesson, or go Pro for 15 a day.',
+  lesson_limit_pro: 'That’s 15 new lessons today. Replay any lesson, or come back tomorrow.',
   ai_limit_pro: 'That’s today’s mentor limit. It resets at midnight UTC.',
   bad_mentor: 'Pick a mentor from the library.',
   no_user: 'No one has that username.',

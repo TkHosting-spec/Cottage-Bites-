@@ -1,0 +1,47 @@
+// Learn: a path of 5 chapters × 4 lessons for the user's track. Lessons unlock in order and get harder.
+import { useEffect, useRef } from 'preact/hooks';
+import { useStore, update, streaks, dk } from '../store.js';
+import { CURRICULUM, TRACK, lessonKey, nextLesson } from '../drills.js';
+import { Top, Icon, Star } from '../ui.jsx';
+
+const SWAY = [0, 62, 0, -62];
+
+export default function Learn() {
+  const s = useStore(), cat = s.track || s.profile.category || 'other', done = s.lessons || {}, nx = nextLesson(cat, done);
+  const st = streaks(s), today = (s.drills || {})[dk()], cur = useRef(null);
+  useEffect(() => { const el = cur.current; if (el && el.getBoundingClientRect().bottom > innerHeight - 110) el.scrollIntoView({ block: 'center' }); }, [cat]);
+  const total = 20, passed = Object.keys(done).filter(k => k.startsWith(cat + ':') && done[k].passed).length;
+  return <div class="page">
+    <Top title="Learn" sub={s.profile.goal ? `Lessons built around “${s.profile.goal}”.` : 'Short lessons that get harder as you level up.'}
+      action={<span class={'streak-pill big' + (today ? ' lit' : '')} title="Day streak"><Star size={15} fill={today ? '#0B0E14' : '#8DB5FF'} />{st.current}</span>} />
+    <div class="chips scroll" role="tablist" aria-label="Track">{Object.keys(CURRICULUM).map(k =>
+      <button role="tab" aria-selected={k === cat} class={'chip' + (k === cat ? ' on' : '')} onClick={() => update(d => { d.track = k; })}>{TRACK[k]}</button>)}</div>
+    <a class={'card drill-card' + (today ? ' done' : '')} href={nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}` : '#/lesson'} style={{ marginTop: 16 }}>
+      <span class="ds"><Star size={24} fill="#fff" /></span>
+      <span style={{ flex: 1, minWidth: 0 }}><b>{today ? 'Streak kept today' : 'Keep your streak'}</b>
+        <small>{nx ? `Next: ${CURRICULUM[cat][nx.ch][1][nx.l]} · 12 questions` : 'Path complete. Tap for a practice set.'}</small></span>
+      <Icon n="chevR" size={18} />
+    </a>
+    <div class="path-meta"><span>{TRACK[cat]} path</span><span>{passed} of {total} lessons</span></div>
+    <div class="pbar" style={{ margin: '0 4px 8px' }}><b style={{ width: passed / total * 100 + '%' }} /></div>
+    {CURRICULUM[cat].map(([title, lessons], ch) => {
+      const open = !nx || ch <= nx.ch, chPassed = lessons.filter((_, l) => (done[lessonKey(cat, ch, l)] || {}).passed).length;
+      return <section class={'chapter' + (open ? '' : ' locked')}>
+        <div class="ch-head">
+          <div><div class="kicker">Chapter {ch + 1} · Level {ch + 1}</div><h2>{title}</h2></div>
+          {open ? <span class="ch-count">{chPassed}/4</span> : <span class="ch-lock"><Icon n="lock" size={16} /></span>}
+        </div>
+        {!open && <p class="ch-note">Finish chapter {ch} to unlock. It’s a level harder.</p>}
+        <div class="nodes">{lessons.map((name, l) => {
+          const k = lessonKey(cat, ch, l), d = done[k] || {}, isCur = nx && nx.ch === ch && nx.l === l, can = d.passed || isCur;
+          const cls = d.passed ? 'done' : isCur ? 'cur' : 'lock';
+          const inner = <><span class="node-btn">{d.passed ? <Star size={26} fill="#0B0E14" /> : isCur ? <Star size={26} fill="#fff" /> : <Icon n="lock" size={20} />}</span>
+            <span class="node-t">{name}{d.passed && <small>{d.best}/{d.total || 12} best</small>}</span>{isCur && <span class="node-tip">Start</span>}</>;
+          return can ? <a ref={isCur ? cur : null} class={'node ' + cls} style={{ '--x': SWAY[l] + 'px', animationDelay: l * .06 + 's' }} href={`#/lesson?k=${k}`} aria-label={`Lesson ${l + 1}: ${name}`}>{inner}</a>
+            : <div class={'node ' + cls} style={{ '--x': SWAY[l] + 'px' }} aria-label={`Lesson ${l + 1}: ${name}, locked`}>{inner}</div>;
+        })}</div>
+      </section>;
+    })}
+    <a class="btn secondary block" href="#/lesson" style={{ marginTop: 20 }}><Icon n="sync" size={18} />Practice set (works offline)</a>
+  </div>;
+}

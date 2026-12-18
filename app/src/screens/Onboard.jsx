@@ -44,9 +44,9 @@ export default function Onboard() {
       d.profile = { name: ans.name, goal: ans.goal, why: ans.why, doing: ans.doing, blocker: ans.blocker, category: cat };
       d.plan = picks.filter(p => p.on).map(p => ({ id: p.id, title: p.title, target: p.unit === 'done' ? 1 : p.target, unit: p.unit, days: [0, 1, 2, 3, 4, 5, 6], createdAt: Date.now(), archived: false }));
       d.mentorId = mentor; d.onboarded = true;
-      d.threads[mentor] = [{ role: 'assistant', text: `${ans.name}, your plan is set. Log what you actually do each day on the Score tab, and talk to me here whenever you’re stuck. What’s the first thing you’ll do today?`, ts: Date.now() }];
+      d.threads[mentor] = [{ role: 'assistant', text: `${ans.name}, your plan is set. Do one lesson a day on the Learn tab to keep your streak, log what you actually do on the Score tab, and talk to me here whenever you’re stuck. What’s the first thing you’ll do today?`, ts: Date.now() }];
     });
-    location.hash = '#/score';
+    location.hash = '#/learn';
   };
 
   if (step === -1) return <div class="page nonav" style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>

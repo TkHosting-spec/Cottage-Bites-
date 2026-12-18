@@ -37,6 +37,10 @@ const fresh = () => ({
   customMentor: null, // a searched "learn from" figure
   threads: {},       // {mentorId:[{role,text,ts}]}
   wins: [],          // {id,ts,text,shared}
+  drills: {},        // {date:{xp,correct,total}} one daily drill per day
+  seen: [],          // question ids already answered (built-in set)
+  lessons: {},       // {'money:0-1': {passed,best,total,ts}}
+  sets: {},          // cached question sets per lesson
   theme: 'night',
   blocked: [],
   updatedAt: Date.now()
@@ -105,7 +109,8 @@ export function rangeTotals(s, from, to) {
   return Object.values(out);
 }
 
-const counts = (s, k) => { const v = dayScore(s, k); return v != null && v >= 50; };
+// A day counts toward the streak when that day's drill is finished.
+const counts = (s, k) => !!(s.drills && s.drills[k]);
 export function streaks(s) {
   const today = dk();
   let cur = 0, k = counts(s, today) ? today : addDays(today, -1);
@@ -118,7 +123,7 @@ export function streaks(s) {
 // Weekly league points: the sum of this week's daily scores (Mon–Sun), up to 700.
 export function weekPoints(s) {
   const t = new Date(); const wd = (t.getDay() + 6) % 7; let sum = 0;
-  for (let i = 0; i <= wd; i++) sum += dayScore(s, addDays(dk(), -i)) || 0;
+  for (let i = 0; i <= wd; i++) { const k = addDays(dk(), -i); sum += (dayScore(s, k) || 0) + ((s.drills && s.drills[k] && s.drills[k].xp) || 0); }
   return sum;
 }
 export function keptPct(s, days = 30) { return avg(Array.from({ length: days }, (_, i) => dayScore(s, addDays(dk(), -i)))); }
@@ -174,3 +179,16 @@ export const STARTERS = {
 export function addPlanItem(title, target, unit, days = [0, 1, 2, 3, 4, 5, 6]) {
   update(d => { d.plan.push({ id: uid(), title, target: unit === 'done' ? 1 : target, unit, days, createdAt: Date.now(), archived: false }); });
 }
+
+// A finished lesson (or offline practice) counts for today's streak; passing a lesson unlocks the next one.
+export function finishLesson(key, qs, correct, xp, passed) {
+  update(d => {
+    d.drills = d.drills || {}; const t = d.drills[dk()] || { xp: 0, lessons: 0, correct: 0, total: 0 };
+    d.drills[dk()] = { xp: t.xp + xp, lessons: (t.lessons || 0) + 1, correct: (t.correct || 0) + correct, total: (t.total || 0) + qs.length, ts: Date.now() };
+    d.seen = [...new Set([...(d.seen || []), ...qs.map(q => q.id)])].slice(-400);
+    d.recentQ = [...(d.recentQ || []), ...qs.map(q => q.q)].slice(-24);
+    if (key) { d.lessons = d.lessons || {}; const was = d.lessons[key] || {}; d.lessons[key] = { passed: !!(was.passed || passed), best: Math.max(was.best || 0, correct), total: qs.length, ts: Date.now() }; }
+  });
+}
+export function saveLessonSet(key, qs) { update(d => { d.sets = d.sets || {}; d.sets[key] = qs; const ks = Object.keys(d.sets); if (ks.length > 6) delete d.sets[ks[0]]; }, { touch: false }); }
+export const drillDone = s => !!(s.drills && s.drills[dk()]);

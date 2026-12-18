@@ -12,13 +12,15 @@ import League from './screens/League.jsx';
 import Social from './screens/Social.jsx';
 import Room from './screens/Chat.jsx';
 import You, { Plans } from './screens/Me.jsx';
+import Learn from './screens/Learn.jsx';
+import Lesson from './screens/Lesson.jsx';
 
 // route: [screen, tab it belongs to, is a tab root]
 const ROUTES = {
-  score: [Score, 'score', 1], mentor: [Mentor, 'mentor', 1], leagues: [League, 'leagues', 1], social: [Social, 'social', 1], you: [You, 'you', 1],
-  plan: [Plan, 'score'], mentors: [Library, 'mentor'], call: [Call, 'mentor'], room: [Room, 'social'], plans: [Plans, 'you']
+  learn: [Learn, 'learn', 1], score: [Score, 'score', 1], mentor: [Mentor, 'mentor', 1], leagues: [League, 'leagues', 1], social: [Social, 'social', 1], you: [You, 'you', 1],
+  plan: [Plan, 'score'], mentors: [Library, 'mentor'], call: [Call, 'mentor'], room: [Room, 'social'], plans: [Plans, 'you'], lesson: [Lesson, 'learn']
 };
-const ALIAS = { '': 'score', today: 'score', sky: 'score', league: 'leagues', chat: 'social', me: 'you' };
+const ALIAS = { '': 'learn', drill: 'lesson', today: 'score', sky: 'score', league: 'leagues', chat: 'social', me: 'you' };
 const read = () => { const r = location.hash.replace(/^#\/?/, '').split('?')[0]; return ALIAS[r] ?? (ROUTES[r] ? r : 'score'); };
 
 export function App() {
@@ -32,7 +34,7 @@ export function App() {
   const [Screen, tab] = ROUTES[route];
   return <><Sky /><div class="shell">
     <main class={tx.current} key={route + location.hash}><Screen /></main>
-    {route !== 'call' && <Nav tab={tab} />}
+    {route !== 'call' && route !== 'lesson' && <Nav tab={tab} />}
     <Toaster />
   </div></>;
 }
