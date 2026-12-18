@@ -1,30 +1,84 @@
 import { useEffect, useState } from 'preact/hooks';
-import { useSession } from './api.js';
 
 export const STAR = 'M12 1 Q13 11 23 12 Q13 13 12 23 Q11 13 1 12 Q11 11 12 1 Z';
 export const Star = ({ size = 12, fill = '#397DFF' }) => <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} fill={fill} /></svg>;
 
-export function Head({ left = 'Millionaire Habits OS', right, back }) {
-  const s = useSession();
-  return <>
-    <div class="head lbl">
-      {back ? <a href={back} aria-label="Back">← Back</a> : <span>{left}</span>}
-      {right !== undefined ? right : <a href="#/me" aria-label="Your account">{s ? s.user.name : 'Offline'} · Me</a>}
-    </div>
-    <div class="rule" />
-  </>;
-}
-export const H1 = ({ children, sm }) => <h1 class={'t' + (sm ? ' sm' : '')}>{children}</h1>;
-export const Sub = ({ children }) => <p class="sub">{children}</p>;
-export const Sec = ({ n, children, right }) => <div class="sec"><span class="lbl"><span class="n">{n}</span>{children}</span>{right != null && <span class="r">{right}</span>}</div>;
+const P = {
+  today: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+  tools: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  league: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4v4h-4z',
+  chat: 'M4 5h16v11H10l-6 4z',
+  you: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  chevR: 'M9 5l7 7-7 7', chevL: 'M15 5l-7 7 7 7',
+  plus: 'M12 5v14M5 12h14',
+  lock: 'M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+  list: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  bill: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+  rule: 'M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7zM9 12l2 2 4-4',
+  phone: 'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',
+  moon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
+  flame: 'M12 3c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-3 1.5-4.5 3-6 0 2 1 3 2 3 0-3 0-5 1-8z',
+  chart: 'M5 20V11M12 20V5M19 20v-7M3 20h18',
+  sunrise: 'M3 18h18M6 18a6 6 0 0 1 12 0M12 4v4M5 9l1.5 1.5M19 9l-1.5 1.5',
+  box: 'M4 8h16v12H4zM3 4h18v4H3zM10 12h4',
+  pie: 'M12 3v9h9A9 9 0 1 1 12 3zM15 3.5A9 9 0 0 1 20.5 9H15z',
+  spark: 'M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z',
+  users: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 3.5 6',
+  down: 'M12 4v11M7 10l5 5 5-5M5 20h14', up: 'M12 16V5M7 10l5-5 5 5M5 20h14',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
+  out: 'M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10',
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  sync: 'M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  x: 'M6 6l12 12M18 6L6 18',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
+  send: 'M4 12l16-8-6 16-2.5-6.5z'
+};
+export const Icon = ({ n, size = 20, sw = 1.8 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={sw} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={P[n]} /></svg>;
 
-const NAV = [['sky', 'Sky'], ['bill', 'Bill'], ['decide', 'Decide'], ['league', 'League'], ['chat', 'Chat']];
-export function Nav({ route }) {
-  return <nav class="nav" aria-label="Main"><div>{NAV.map(([k, l]) =>
-    <a href={'#/' + k} class={route === k ? 'on' : ''} aria-current={route === k ? 'page' : undefined}>{l}<i /></a>)}</div></nav>;
+// ---------- navigation
+let navCount = 0;
+if (typeof window !== 'undefined') addEventListener('hashchange', () => navCount++);
+export const goBack = parent => () => { if (navCount > 0 && history.length > 1) history.back(); else location.hash = '#/' + parent; };
+
+export function Top({ title, sub, back, action }) {
+  return <header class={'top' + (back ? ' sub-page' : '')}>
+    {back && <button class="back" onClick={goBack(back)}><Icon n="chevL" size={22} />Back</button>}
+    <div class="top-row"><div style={{ minWidth: 0 }}><h1 class="title">{title}</h1>{sub && <p class="desc">{sub}</p>}</div>{action}</div>
+  </header>;
+}
+export const Section = ({ title, action, children, style }) => <section class="sec2" style={style}>
+  {(title || action) && <div class="sec-h"><h2>{title}</h2>{action}</div>}{children}</section>;
+
+export function Row({ href, onClick, icon, iconClass = '', lead, title, sub, value, chev, cls = '', disabled, pressed, label }) {
+  const inner = <>{lead}{icon && <span class={'ic ' + iconClass}><Icon n={icon} /></span>}
+    <span class="tx"><b>{title}</b>{sub && <small>{sub}</small>}</span>
+    {value != null && <span class="val">{value}</span>}
+    {(chev ?? !!href) && <span class="chev"><Icon n="chevR" size={18} /></span>}</>;
+  if (href) return <a class={'li ' + cls} href={href} aria-label={label}>{inner}</a>;
+  return <button class={'li ' + cls} onClick={onClick} disabled={disabled} aria-pressed={pressed} aria-label={label}>{inner}</button>;
+}
+export const Empty = ({ icon, title, text, children }) => <div class="empty"><div class="ic"><Icon n={icon} size={24} /></div><b>{title}</b>{text && <p>{text}</p>}{children}</div>;
+
+export function Ring({ value, total, size = 84 }) {
+  const r = size / 2 - 6, c = 2 * Math.PI * r, f = total ? value / total : 0;
+  return <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${value} of ${total} kept`} style={{ flexShrink: 0 }}>
+    <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7" />
+    <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#397DFF" stroke-width="7" stroke-linecap="round" stroke-dasharray={`${c * f} ${c}`} transform={`rotate(-90 ${size / 2} ${size / 2})`} style={{ transition: 'stroke-dasharray .5s ease', filter: f ? 'drop-shadow(0 0 6px rgba(57,125,255,.6))' : 'none' }} />
+    {total > 0 && value === total ? <path d="M30 43l8 8 16-17" transform={`translate(${(size - 84) / 2} ${(size - 84) / 2})`} fill="none" stroke="#E9EEF6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      : <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#E9EEF6" font-size="20" font-weight="600">{total ? Math.round(f * 100) + '%' : '–'}</text>}
+  </svg>;
 }
 
-export function Sheet({ open, onClose, children, label }) {
+const TABS = [['today', 'Today'], ['tools', 'Tools'], ['league', 'League'], ['chat', 'Chat'], ['you', 'You']];
+export function Nav({ tab }) {
+  return <nav class="tabbar" aria-label="Main">{TABS.map(([k, l]) =>
+    <a href={'#/' + k} class={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined}><Icon n={k} size={23} sw={tab === k ? 2.1 : 1.7} />{l}</a>)}</nav>;
+}
+
+export function Sheet({ open, onClose, children, title }) {
   useEffect(() => {
     if (!open) return;
     const k = e => e.key === 'Escape' && onClose();
@@ -33,7 +87,9 @@ export function Sheet({ open, onClose, children, label }) {
   if (!open) return null;
   return <>
     <div class="sheet-bg" onClick={onClose} />
-    <div class="sheet" role="dialog" aria-modal="true" aria-label={label}><div class="grip" />{children}</div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label={title}><div class="grip" />
+      {title && <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}><h2 class="sheet-t">{title}</h2><button class="icon-btn" style={{ width: 38, height: 38, borderRadius: 12 }} aria-label="Close" onClick={onClose}><Icon n="x" size={18} /></button></div>}
+      {children}</div>
   </>;
 }
 
@@ -45,17 +101,3 @@ export function Toaster() {
   useEffect(() => { if (!m) return; const t = setTimeout(() => set(null), 2800); return () => clearTimeout(t); }, [m]);
   return m ? <div class="toast" role="status">{m}</div> : null;
 }
-
-export function Spark({ values, w = 112, h = 90 }) {
-  return <div role="img" aria-label="Integrity over 30 days" style={{ width: w, height: h, display: 'flex', alignItems: 'flex-end', gap: '1.5px' }}>
-    {values.map((v, i) => <div style={{ flex: 1, height: v == null ? 2 : Math.max(2, v * h), background: i === values.length - 1 ? '#397DFF' : v == null ? 'rgba(233,238,246,.08)' : 'rgba(233,238,246,.22)', boxShadow: i === values.length - 1 ? '0 0 10px #397DFF' : 'none' }} />)}
-  </div>;
-}
-
-export function ProLock({ what }) {
-  return <div style={{ marginTop: 28 }}>
-    <p class="sub" style={{ color: '#C9D1DE' }}>{what} is part of <span class="b">Pro</span>.</p>
-    <a class="pill light" style={{ marginTop: 16 }} href="#/plans">See Pro</a>
-  </div>;
-}
-export const leagueBadge = (name) => <span class="badge">{name}</span>;

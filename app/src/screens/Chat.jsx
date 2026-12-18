@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useStore, update, LEAGUES } from '../store.js';
 import { useSession, chatHistory, chatSocket, report, profile, errText, ERR } from '../api.js';
-import { Head, Sheet, Star, toast } from '../ui.jsx';
+import { Top, Section, Sheet, Star, Icon, toast } from '../ui.jsx';
 import { AccountForm } from './Me.jsx';
 
 export function ProfileSheet({ id, onClose, room, msgId }) {
@@ -9,21 +9,20 @@ export function ProfileSheet({ id, onClose, room, msgId }) {
   const [p, setP] = useState(null);
   useEffect(() => { setP(null); if (id) profile(id).then(setP).catch(() => setP(false)); }, [id]);
   const blocked = s.blocked.includes(id);
-  return <Sheet open={!!id} onClose={onClose} label="Profile">
-    {p === null && <p class="sub">Loading…</p>}
-    {p === false && <p class="sub">Couldn’t load this profile.</p>}
+  return <Sheet open={!!id} onClose={onClose} title={p ? p.name : 'Profile'}>
+    {p === null && <p class="body">Loading…</p>}
+    {p === false && <p class="body">Couldn’t load this profile.</p>}
     {p && <>
-      <div class="lbl b">{p.leagueName} league</div>
-      <h2 class="t sm" style={{ margin: '10px 0 0', fontSize: 30, fontWeight: 600, letterSpacing: '-.03em' }}>{p.name}{p.pro && <span class="badge pro" style={{ marginLeft: 10, verticalAlign: 'middle' }}>Pro</span>}</h2>
-      <div class="split" style={{ marginTop: 20 }}>
-        <div><div class="silver" style={{ fontSize: 34, letterSpacing: '-.04em' }}>{p.streak}</div><div class="cap">day streak</div></div><div class="vr" />
-        <div><div class="silver" style={{ fontSize: 34, letterSpacing: '-.04em' }}>{p.integrity}%</div><div class="cap">integrity</div></div><div class="vr" />
-        <div><div class="silver" style={{ fontSize: 34, letterSpacing: '-.04em' }}>{p.weekStars}</div><div class="cap">stars this week</div></div>
+      <p class="muted" style={{ margin: '0 0 14px', fontSize: 14 }}>{p.leagueName} league {!!p.pro && <span class="badge pro" style={{ marginLeft: 6 }}>Pro</span>}</p>
+      <div class="stats" style={{ marginTop: 0 }}>
+        <div class="stat"><b>{p.streak}</b><span>Day streak</span></div>
+        <div class="stat"><b>{p.integrity}%</b><span>Kept</span></div>
+        <div class="stat"><b>{p.weekStars}</b><span>Stars this week</span></div>
       </div>
-      <p class="note" style={{ marginTop: 14 }}>Best streak {p.best} days · on the record since {new Date(p.since).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</p>
+      <p class="note">Best streak {p.best} days · member since {new Date(p.since).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</p>
       <div class="btns">
-        <button class="pill line sm" onClick={() => { update(d => { d.blocked = blocked ? d.blocked.filter(x => x !== id) : [...d.blocked, id]; }); toast(blocked ? 'Unblocked.' : 'Blocked. You won’t see their messages.'); onClose(); }}>{blocked ? 'Unblock' : 'Block'}</button>
-        {msgId && <button class="pill line sm" onClick={async () => { try { await report(room, msgId); toast('Reported. Thanks.'); onClose(); } catch (e) { toast(errText(e)); } }}>Report message</button>}
+        <button class="btn secondary" onClick={() => { update(d => { d.blocked = blocked ? d.blocked.filter(x => x !== id) : [...d.blocked, id]; }); toast(blocked ? 'Unblocked.' : 'Blocked. You won’t see their messages.'); onClose(); }}>{blocked ? 'Unblock' : 'Block'}</button>
+        {msgId && <button class="btn secondary" onClick={async () => { try { await report(room, msgId); toast('Reported. Thanks.'); onClose(); } catch (e) { toast(errText(e)); } }}>Report message</button>}
       </div>
     </>}
   </Sheet>;
@@ -61,10 +60,12 @@ export default function Chat() {
   useEffect(() => { const el = list.current; if (el) el.scrollTop = el.scrollHeight; }, [msgs.length]);
 
   if (!ses) return <div class="page">
-    <Head right={<span>Chat</span>} />
-    <h1 class="t">Worldwide <span class="b">chat.</span></h1>
-    <p class="sub">Talk with people keeping the same kind of promises, everywhere. See who’s in the leagues above you, and read their lounges until you earn your way in.</p>
-    <AccountForm />
+    <Top title="Chat" sub="Talk with people keeping the same kind of promises, worldwide." />
+    <div class="card flush">
+      {[['globe', 'World', 'One room for everyone'], ['league', 'League lounges', 'A room for each league. Read the ones above you, post once you get there.']].map(([i, t, d]) =>
+        <div class="li"><span class="ic"><Icon n={i} /></span><span class="tx"><b>{t}</b><small>{d}</small></span></div>)}
+    </div>
+    <Section title="Join the chat"><AccountForm /></Section>
   </div>;
 
   const send = e => {
@@ -75,37 +76,34 @@ export default function Chat() {
   const rooms = [['world', 'World'], ...LEAGUES.map((l, i) => [`league-${i}`, l])];
   const lounge = room.startsWith('league-') ? +room.split('-')[1] : null;
   const shown = msgs.filter(m => !s.blocked.includes(m.uid));
+  const roomSub = lounge == null ? 'Everyone, every league.' : lounge === myLeague ? 'Your league’s lounge. Only members post here.' : lounge > myLeague ? `Read only. Reach ${LEAGUES[lounge]} to post here.` : 'Read only. You’ve moved past this league.';
 
-  return <div class="page" style={{ paddingBottom: 0, display: 'flex', flexDirection: 'column', height: '100dvh' }}>
-    <Head right={<span>{status === 'live' ? `${online} here now` : status === 'connecting' ? 'Connecting…' : 'Reconnecting…'}</span>} />
-    <div style={{ display: 'flex', gap: 6, overflowX: 'auto', margin: '14px -24px 0', padding: '0 24px 4px', scrollbarWidth: 'none' }} role="tablist" aria-label="Rooms">
+  return <div class="page" style={{ display: 'flex', flexDirection: 'column', height: '100dvh', paddingBottom: 'calc(74px + var(--safe-b))' }}>
+    <Top title={lounge == null ? 'World chat' : `${LEAGUES[lounge]} lounge`} sub={roomSub}
+      action={<span class="tag" style={{ background: 'none', borderColor: 'var(--border2)' }}><span style={{ width: 8, height: 8, borderRadius: 4, background: status === 'live' ? '#4ADE80' : '#6B768C' }} />{status === 'live' ? `${online} here` : 'Connecting'}</span>} />
+    <div class="chips scroll" role="tablist" aria-label="Rooms" style={{ marginTop: -8 }}>
       {rooms.map(([id, l], i) => {
-        const lg = i - 1, mine = lg === myLeague, above = lg > myLeague;
-        return <button role="tab" aria-selected={room === id} class={'chip' + (room === id ? ' on' : '')} style={{ flexShrink: 0 }} onClick={() => setRoom(id)}>
-          {l}{mine ? ' · you' : above ? ' ↑' : ''}</button>;
+        const lg = i - 1;
+        return <button role="tab" aria-selected={room === id} class={'chip' + (room === id ? ' on' : '')} onClick={() => setRoom(id)}>
+          {l}{lg === myLeague ? ' · you' : ''}{lg > myLeague ? <span style={{ marginLeft: 4, opacity: .6 }}><Icon n="lock" size={12} /></span> : null}</button>;
       })}
     </div>
-    <div style={{ marginTop: 10 }}>
-      <h1 class="t sm" style={{ marginTop: 6 }}>{lounge == null ? <>Worldwide. <span class="b">Everyone.</span></> : <>{LEAGUES[lounge]} <span class="b">lounge.</span></>}</h1>
-      <p class="note" style={{ marginTop: 6 }}>{lounge == null ? 'Every league, one room.' : lounge === myLeague ? 'Your league. Only members post here.' : lounge > myLeague ? `Read only. Reach ${LEAGUES[lounge]} to post.` : 'Read only. You’ve moved past this league.'}</p>
-    </div>
-    <div ref={list} style={{ flex: 1, overflowY: 'auto', marginTop: 12, borderTop: '1px solid var(--hair)' }} aria-live="polite">
-      {shown.length === 0 && <p class="sub" style={{ marginTop: 18 }}>No messages yet. Say how today went.</p>}
-      {shown.map(m => <div style={{ padding: '12px 0', borderBottom: '1px solid var(--hair2)' }}>
-        <button onClick={() => setWho({ id: m.uid, msgId: m.id })} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'flex', gap: 8, alignItems: 'center', color: 'inherit' }}>
-          <span style={{ fontSize: 14, fontWeight: 600, color: m.uid === ses.user.id ? '#8DB5FF' : '#E9EEF6' }}>{m.name}</span>
-          <span class="badge" style={m.league > myLeague ? { color: '#8DB5FF', borderColor: 'rgba(141,181,255,.4)' } : null}>{LEAGUES[m.league]}</span>
-          {m.pro && <span class="badge pro">Pro</span>}
-          <span class="note" style={{ display: 'flex', alignItems: 'center', gap: 4 }}><Star size={9} fill="#5C6780" />{m.streak}</span>
-          <span class="note">· {ago(m.ts)}</span>
+    <div ref={list} class="card" style={{ flex: 1, overflowY: 'auto', marginTop: 12, padding: '4px 16px' }} aria-live="polite">
+      {shown.length === 0 && <div class="empty"><div class="ic"><Icon n="chat" size={24} /></div><b>No messages yet</b><p>Say how today went.</p></div>}
+      {shown.map(m => <div style={{ padding: '12px 0', borderBottom: '1px solid var(--border)' }}>
+        <button onClick={() => setWho({ id: m.uid, msgId: m.id })} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'flex', gap: 8, alignItems: 'center', color: 'inherit', flexWrap: 'wrap' }}>
+          <span style={{ fontSize: 15, fontWeight: 600, color: m.uid === ses.user.id ? '#8DB5FF' : '#E9EEF6' }}>{m.name}</span>
+          <span class={'badge' + (m.league > myLeague ? ' up' : '')}>{LEAGUES[m.league]}</span>
+          {!!m.pro && <span class="badge pro">Pro</span>}
+          <span class="faint" style={{ fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icon n="flame" size={12} />{m.streak} · {ago(m.ts)}</span>
         </button>
         <div style={{ fontSize: 15, lineHeight: 1.45, color: '#C9D1DE', marginTop: 4, overflowWrap: 'anywhere' }}>{m.text}</div>
       </div>)}
     </div>
-    <form onSubmit={send} style={{ display: 'flex', gap: 8, padding: '12px 0 calc(84px + env(safe-area-inset-bottom,0px))' }}>
+    <form onSubmit={send} style={{ display: 'flex', gap: 8, paddingTop: 12 }}>
       <input class="input" aria-label="Message" maxLength={400} disabled={!canPost} value={text} onInput={e => setText(e.currentTarget.value)} placeholder={canPost ? 'Say how today went' : 'Read only'} />
-      <button class="pill light" style={{ height: 50, padding: '0 18px' }} disabled={!canPost || !text.trim()}>Send</button>
+      <button class="btn primary" style={{ width: 52, padding: 0, flexShrink: 0 }} aria-label="Send" disabled={!canPost || !text.trim()}><Icon n="send" /></button>
     </form>
-    <ProfileSheet id={who && who.id} msgId={who && who.msgId !== undefined && who.id !== ses.user.id ? who.msgId : null} room={room} onClose={() => setWho(null)} />
+    <ProfileSheet id={who && who.id} msgId={who && who.id !== ses.user.id ? who.msgId : null} room={room} onClose={() => setWho(null)} />
   </div>;
 }

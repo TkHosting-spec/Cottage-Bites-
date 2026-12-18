@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useStore, update, uid, dk, addDays, patternReport, addWin, delWin, setFirstHour } from '../store.js';
 import { useSession, isPro, checkout, partner, partnerInvite, partnerJoin, partnerLeave, errText } from '../api.js';
-import { Head, H1, Sub, Sec, Star, ProLock, Sheet, toast } from '../ui.jsx';
+import { Top, Section, Row, Sheet, Empty, Icon, toast } from '../ui.jsx';
 
 const money = n => (Math.round(n * 100) / 100).toLocaleString(undefined, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
@@ -10,85 +10,82 @@ export function Plans() {
   const ses = useSession();
   const [plan, setPlan] = useState('year'), [busy, setBusy] = useState(false);
   const go = async () => {
-    if (!ses) { location.hash = '#/me'; toast('Go online first. It takes ten seconds.'); return; }
+    if (!ses) { location.hash = '#/you'; toast('Create a free account first.'); return; }
     setBusy(true);
-    try { const r = await checkout(plan); if (r.url) location.href = r.url; }
-    catch (e) { toast(errText(e)); } finally { setBusy(false); }
+    try { const r = await checkout(plan); if (r.url) location.href = r.url; } catch (e) { toast(errText(e)); } finally { setBusy(false); }
   };
-  const P = { year: { price: '$39.99', per: 'per year', note: '$3.33 a month · two months free' }, month: { price: '$4.99', per: 'per month', note: 'Cancel any time' } };
+  const P = { year: ['$39.99', 'per year', '$3.33 a month, two months free'], month: ['$4.99', 'per month', 'Cancel any time'] };
+  const rows = [['Promises, The Bill, streaks', 1, 1, 1], ['Decide Once and The Reach', 1, 1, 1], ['Works offline', 1, 1, 1], ['Weekly leagues', 0, 1, 1], ['Worldwide chat', 0, 1, 1], ['Pattern report', 0, 0, 1], ['Sync and backup', 0, 0, 1], ['Partner', 0, 0, 1], ['4 money and focus tools', 0, 0, 1]];
   return <div class="page">
-    <Head back="#/me" right={<span>Pro</span>} />
-    <H1>See your pattern. <span class="b">Then break it.</span></H1>
-    <Sub>The free app keeps your promises. Pro tells you when and why you break them, backs everything up, and puts someone beside you.</Sub>
-    <div class="chips" role="radiogroup" aria-label="Billing" style={{ marginTop: 26 }}>
-      {['year', 'month'].map(k => <button role="radio" aria-checked={plan === k} class={'chip' + (plan === k ? ' on' : '')} onClick={() => setPlan(k)}>{k === 'year' ? 'Yearly' : 'Monthly'}</button>)}
+    <Top back="you" title="Kept Pro" sub="See when you break promises and why. Back up your record. Bring a partner." />
+    <div class="seg" role="radiogroup" aria-label="Billing">
+      {[['year', 'Yearly'], ['month', 'Monthly']].map(([k, l]) => <button role="radio" aria-checked={plan === k} class={plan === k ? 'on' : ''} onClick={() => setPlan(k)}>{l}</button>)}
     </div>
-    <div style={{ marginTop: 22, display: 'flex', alignItems: 'baseline', gap: 12 }}>
-      <span class="silver" style={{ fontSize: 64, fontWeight: 300, letterSpacing: '-.05em' }}>{P[plan].price}</span><span class="cap">{P[plan].per}</span>
+    <div class="card" style={{ marginTop: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}><span class="big-num">{P[plan][0]}</span><span class="muted">{P[plan][1]}</span></div>
+      <p class="accent" style={{ margin: '8px 0 0', fontSize: 14 }}>{P[plan][2]}</p>
+      <button class="btn primary block" style={{ marginTop: 18 }} disabled={busy} onClick={go}>{busy ? 'One moment…' : 'Start Pro'}</button>
     </div>
-    <p class="note b">{P[plan].note}</p>
-    <Sec n="01">Included</Sec>
-    {[['Pattern report', 'The day and hour you break promises most, every week.'], ['Sync and backup', 'Your record on every device. Lose the phone, keep the history.'], ['Accountability partner', 'One person sees your day. You see theirs.'], ['First Hour', 'Plan the first hour tonight. Own it tomorrow.'], ['Subscription Graveyard', 'What you pay for and never use, added up.'], ['Raise Split', 'Decide where a raise goes before it arrives.'], ['Nobody Claps', 'A private record of the work nobody sees.']].map(([t, d]) =>
-      <div class="row" style={{ cursor: 'default' }}><Star size={10} /><span class="tt">{t}<small>{d}</small></span></div>)}
-    <button class="pill light" style={{ width: '100%', marginTop: 28 }} disabled={busy} onClick={go}>{busy ? 'One moment' : `Start Pro · ${P[plan].price}`}</button>
-    <p class="note" style={{ marginTop: 12 }}>Renews automatically until you cancel. Everything you made stays yours if you stop.</p>
+    <Section title="Compare">
+      <div class="card flush">
+        <div class="li" style={{ minHeight: 44 }}><span class="tx" /><span style={{ display: 'flex', gap: 4 }}>{['Free', 'Online', 'Pro'].map(h => <span class="faint" style={{ width: 46, textAlign: 'center', fontSize: 12, fontWeight: 600 }}>{h}</span>)}</span></div>
+        {rows.map(([t, ...v]) => <div class="li" style={{ minHeight: 48 }}><span class="tx"><b style={{ fontSize: 15, fontWeight: 500 }}>{t}</b></span>
+          <span style={{ display: 'flex', gap: 4 }}>{v.map((x, i) => <span style={{ width: 46, display: 'grid', placeItems: 'center', color: x ? (i === 2 ? '#5B96FF' : '#C9D1DE') : '#3A4459' }}>{x ? <Icon n="check" size={18} sw={2.4} /> : '–'}</span>)}</span></div>)}
+      </div>
+      <p class="note">Online is free: just create an account. Pro renews until you cancel. Your record stays yours if you stop.</p>
+    </Section>
   </div>;
 }
 
-// ---------- Modules hub
-export function Modules() {
-  const pro = isPro();
-  const M = [['#/pro/report', 'Pattern report', 'When you break promises'], ['#/m/first-hour', 'First Hour', 'Own the morning before it starts'], ['#/m/graveyard', 'Subscription Graveyard', 'Money leaking every month'], ['#/m/raise', 'Raise Split', 'Give every raise a job'], ['#/m/claps', 'Nobody Claps', 'The work nobody sees'], ['#/partner', 'Partner', 'One person beside you']];
-  return <div class="page">
-    <Head back="#/sky" right={<span>{pro ? 'Pro' : 'Pro modules'}</span>} />
-    <H1>Pro <span class="b">modules.</span></H1>
-    <Sub>{pro ? 'Everything here works offline. Sync keeps it on every device.' : 'Unlock all six with Pro. Your free modules stay free.'}</Sub>
-    <Sec n="01" right={pro ? 'Unlocked' : 'Locked'}>Modules</Sec>
-    {M.map(([h, t, d], i) => <a class="row" href={pro ? h : '#/plans'}><span class="time">{String(i + 1).padStart(2, '0')}</span><span class="tt">{t}<small>{d}</small></span><span class="st">{pro ? '→' : 'Pro'}</span></a>)}
-    {!pro && <a class="pill light" style={{ marginTop: 24 }} href="#/plans">See Pro</a>}
-  </div>;
+function Gate({ title, sub, children }) {
+  return isPro() ? children : <div class="page"><Top back="tools" title={title} sub={sub} />
+    <div class="card"><Empty icon="lock" title="Part of Kept Pro" text="Unlock this and five more tools."><a class="btn primary" href="#/plans">See Pro</a></Empty></div></div>;
 }
-
-function Gate({ what, children }) { return isPro() ? children : <div class="page"><Head back="#/modules" right={<span>Pro</span>} /><H1>{what}.</H1><ProLock what={what} /></div>; }
 
 // ---------- Pattern report
 export function Report() {
-  const s = useStore(); const r = patternReport(s);
-  const max = Math.max(1, ...r.byDay);
-  return <Gate what="The pattern report"><div class="page">
-    <Head back="#/modules" right={<span>Last 8 weeks</span>} />
-    {r.worst ? <H1>{r.worst.dayName}, <span class="b">{r.worst.bucket}.</span></H1> : <H1>No pattern <span class="b">yet.</span></H1>}
-    <Sub>{r.worst ? `That’s when you break promises most: ${r.worst.count} of your ${r.misses} misses. Put your easiest promise there, or move the hard one.` : 'Close a few days first. The report needs misses to find a pattern.'}</Sub>
-    <Sec n="01" right={`${r.misses} misses`}>By day</Sec>
-    <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', height: 120, marginTop: 18 }} role="img" aria-label="Misses by weekday">
-      {r.byDay.map((v, i) => <div style={{ flex: 1, textAlign: 'center' }}>
-        <div style={{ height: Math.max(3, 96 * v / max), background: r.worst && r.worst.day === i ? '#397DFF' : 'rgba(233,238,246,.22)', boxShadow: r.worst && r.worst.day === i ? '0 0 14px rgba(57,125,255,.7)' : 'none', borderRadius: 2 }} />
-        <div class="lbl" style={{ fontSize: 9, marginTop: 8 }}>{'MTWTFSS'[i]}</div></div>)}
+  const s = useStore(), r = patternReport(s), max = Math.max(1, ...r.byDay);
+  return <Gate title="Pattern report" sub="When you break promises most."><div class="page">
+    <Top back="tools" title="Pattern report" sub="Your last 8 weeks, in one place." />
+    <div class="card">
+      <div class="kicker">Your weakest spot</div>
+      <div style={{ fontSize: 24, fontWeight: 700, marginTop: 8 }}>{r.worst ? `${r.worst.dayName}, ${r.worst.bucket}` : 'No pattern yet'}</div>
+      <p class="body" style={{ marginTop: 6, fontSize: 14 }}>{r.worst ? `${r.worst.count} of your ${r.misses} skipped promises happened then. Move your hardest promise away from it, or make it smaller.` : 'Close a few days first. The report needs some history.'}</p>
     </div>
-    <Sec n="02">This month</Sec>
-    <div class="split" style={{ marginTop: 16 }}>
-      <div><div class="silver" style={{ fontSize: 34 }}>{r.firstHourPct == null ? '–' : r.firstHourPct + '%'}</div><div class="cap">first hours owned</div></div><div class="vr" />
-      <div><div class="silver" style={{ fontSize: 34 }}>${money(r.graveyard)}</div><div class="cap">a month to cancel</div></div><div class="vr" />
-      <div><div class="silver" style={{ fontSize: 34 }}>{r.wins}</div><div class="cap">quiet wins</div></div>
-    </div>
+    <Section title="Skipped by day">
+      <div class="card"><div style={{ display: 'flex', gap: 10, alignItems: 'flex-end', height: 120 }} role="img" aria-label="Skipped promises by weekday">
+        {r.byDay.map((v, i) => <div style={{ flex: 1, textAlign: 'center' }}>
+          <div style={{ height: Math.max(3, 92 * v / max), borderRadius: 4, background: r.worst && r.worst.day === i ? '#397DFF' : 'rgba(233,238,246,.18)' }} />
+          <div class="faint" style={{ fontSize: 12, fontWeight: 600, marginTop: 8 }}>{'MTWTFSS'[i]}</div></div>)}
+      </div></div>
+    </Section>
+    <Section title="This month">
+      <div class="stats" style={{ marginTop: 0 }}>
+        <a class="stat" href="#/m/first-hour"><b>{r.firstHourPct == null ? '–' : r.firstHourPct + '%'}</b><span>First hours owned</span></a>
+        <a class="stat" href="#/m/graveyard"><b>${money(r.graveyard)}</b><span>A month to cancel</span></a>
+        <a class="stat" href="#/m/claps"><b>{r.wins}</b><span>Quiet wins</span></a>
+      </div>
+    </Section>
   </div></Gate>;
 }
 
 // ---------- First Hour
 export function FirstHour() {
-  const s = useStore(); const k = dk(), y = addDays(k, -1);
-  const plan = (s.shutdowns[y] && s.shutdowns[y].firstHour) || '';
-  const today = s.firstHour[k];
+  const s = useStore(), k = dk(), plan = (s.shutdowns[addDays(k, -1)] || {}).firstHour || '', today = s.firstHour[k];
   const days = Array.from({ length: 14 }, (_, i) => s.firstHour[addDays(k, i - 13)]);
-  return <Gate what="First Hour"><div class="page">
-    <Head back="#/modules" right={<span>First Hour</span>} />
-    <H1>{plan ? <>Last night you said: <span class="b">{plan}</span></> : <>No plan from <span class="b">last night.</span></>}</H1>
-    <Sub>{plan ? 'Did the first hour go to that?' : 'Tonight, close the day and write what your first hour is for.'}</Sub>
-    {today ? <p class="sub" style={{ color: '#C9D1DE', marginTop: 22 }}>{today.owned ? 'Owned. That’s the hardest hour of the day done.' : 'It got away. Write a smaller one tonight.'}</p>
-      : <div class="btns"><button class="pill light" onClick={() => { setFirstHour(true, plan); toast('First hour owned. +10'); }}>I owned it</button><button class="pill line" onClick={() => setFirstHour(false, plan)}>It got away</button></div>}
-    <Sec n="01" right="14 days">Record</Sec>
-    <div style={{ display: 'flex', gap: 6, marginTop: 16 }}>{days.map(d => <div style={{ flex: 1, height: 34, borderRadius: 3, background: !d ? 'rgba(233,238,246,.06)' : d.owned ? '#397DFF' : 'rgba(233,238,246,.22)', boxShadow: d && d.owned ? '0 0 10px rgba(57,125,255,.5)' : 'none' }} />)}</div>
-    <a class="pill line" style={{ marginTop: 26 }} href="#/shutdown">Plan tomorrow’s</a>
+  return <Gate title="First Hour" sub="Own the first hour of your day."><div class="page">
+    <Top back="tools" title="First Hour" sub="Plan it the night before. Own it in the morning." />
+    <div class="card">
+      <div class="kicker">Last night’s plan</div>
+      <div style={{ fontSize: 20, fontWeight: 700, marginTop: 8 }}>{plan || 'No plan from last night'}</div>
+      {today ? <p class="body" style={{ marginTop: 8 }}>{today.owned ? 'Owned. The hardest hour of the day is done.' : 'It got away. Plan a smaller one tonight.'}</p>
+        : plan ? <div class="btns"><button class="btn primary" onClick={() => { setFirstHour(true, plan); toast('First hour owned. +10'); }}>I owned it</button><button class="btn secondary" onClick={() => setFirstHour(false, plan)}>It got away</button></div>
+        : <a class="btn secondary block" style={{ marginTop: 14 }} href="#/shutdown">Plan it when you close the day</a>}
+    </div>
+    <Section title="Last 14 days">
+      <div class="card"><div style={{ display: 'flex', gap: 5 }}>{days.map(d => <div style={{ flex: 1, height: 36, borderRadius: 5, background: !d ? 'rgba(233,238,246,.06)' : d.owned ? '#397DFF' : 'rgba(233,238,246,.22)' }} />)}</div>
+        <p class="faint" style={{ fontSize: 13, margin: '10px 0 0' }}>Blue: owned · grey: got away</p></div>
+    </Section>
   </div></Gate>;
 }
 
@@ -97,62 +94,71 @@ export function Graveyard() {
   const s = useStore();
   const [open, setOpen] = useState(false), [f, setF] = useState({ name: '', price: '', cycle: 'month' });
   const monthly = x => x.cycle === 'year' ? x.price / 12 : +x.price;
-  const dead = s.subs.filter(x => !x.keep), kept = s.subs.filter(x => x.keep);
-  const m = dead.reduce((a, x) => a + monthly(x), 0);
-  const add = e => { e.preventDefault(); const p = parseFloat(f.price); if (!f.name.trim() || !(p > 0)) return; update(d => { d.subs.push({ id: uid(), name: f.name.trim().slice(0, 40), price: p, cycle: f.cycle, keep: false }); }); setF({ name: '', price: '', cycle: 'month' }); setOpen(false); };
-  return <Gate what="Subscription Graveyard"><div class="page">
-    <Head back="#/modules" right={<span>Graveyard</span>} />
-    <H1>${money(m)} a month. <span class="b">${money(m * 12)} a year.</span></H1>
-    <Sub>Everything you pay for and don’t use. Mark the ones you actually use as kept. The rest is money you can take back today.</Sub>
-    <Sec n="01" right={`${dead.length}`}>Not used</Sec>
-    {dead.length === 0 && <p class="sub">Add every subscription you pay for. Be honest.</p>}
-    {dead.map(x => <div class="row" style={{ cursor: 'default' }}><span class="tt">{x.name}<small>${money(x.price)} a {x.cycle}</small></span>
-      <span class="st" style={{ gap: 8 }}><button class="pill line sm" onClick={() => update(d => { d.subs.find(y => y.id === x.id).keep = true; })}>I use it</button>
-        <button class="pill line sm" aria-label={`Cancelled ${x.name}`} onClick={() => { update(d => { d.subs = d.subs.filter(y => y.id !== x.id); }); toast(`Cancelled. $${money(monthly(x) * 12)} a year back.`); }}>Cancelled</button></span></div>)}
-    {kept.length > 0 && <><Sec n="02" right={`${kept.length}`}>Kept</Sec>
-      {kept.map(x => <div class="row" style={{ cursor: 'default', opacity: .6 }}><span class="tt">{x.name}<small>${money(x.price)} a {x.cycle}</small></span><button class="pill line sm" onClick={() => update(d => { d.subs.find(y => y.id === x.id).keep = false; })}>Not really</button></div>)}</>}
-    <button class="pill light" style={{ marginTop: 24 }} onClick={() => setOpen(true)}>Add subscription</button>
-    <p class="note" style={{ marginTop: 14 }}>A tally for you, not financial advice. Cancel with the provider itself.</p>
-    <Sheet open={open} onClose={() => setOpen(false)} label="Add subscription"><form onSubmit={add}>
-      <label class="field"><span class="lbl">Name</span><input class="input" value={f.name} onInput={e => setF({ ...f, name: e.currentTarget.value })} placeholder="Streaming, app, gym…" /></label>
-      <label class="field"><span class="lbl">Price</span><input class="input" inputMode="decimal" value={f.price} onInput={e => setF({ ...f, price: e.currentTarget.value })} placeholder="9.99" /></label>
-      <div class="chips" style={{ marginTop: 14 }}>{['month', 'year'].map(c => <button type="button" class={'chip' + (f.cycle === c ? ' on' : '')} onClick={() => setF({ ...f, cycle: c })}>{c === 'month' ? 'Monthly' : 'Yearly'}</button>)}</div>
-      <button class="pill light" style={{ width: '100%', marginTop: 20 }}>Add</button></form></Sheet>
+  const dead = s.subs.filter(x => !x.keep), kept = s.subs.filter(x => x.keep), m = dead.reduce((a, x) => a + monthly(x), 0);
+  const add = e => { e.preventDefault(); const p = parseFloat(f.price); if (!f.name.trim() || !(p > 0)) return toast('Add a name and a price.'); update(d => { d.subs.push({ id: uid(), name: f.name.trim().slice(0, 40), price: p, cycle: f.cycle, keep: false }); }); setF({ name: '', price: '', cycle: 'month' }); setOpen(false); };
+  return <Gate title="Subscription Graveyard" sub="Money you pay for and never use."><div class="page">
+    <Top back="tools" title="Subscription Graveyard" sub="List what you pay for. Mark what you actually use. Cancel the rest."
+      action={<button class="icon-btn" aria-label="Add subscription" onClick={() => setOpen(true)}><Icon n="plus" /></button>} />
+    <div class="card">
+      <div class="kicker">You could take back</div>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginTop: 8 }}><span class="big-num">${money(m * 12)}</span><span class="muted">a year</span></div>
+      <p class="faint" style={{ margin: '6px 0 0', fontSize: 14 }}>${money(m)} a month across {dead.length} unused {dead.length === 1 ? 'subscription' : 'subscriptions'}</p>
+    </div>
+    <Section title="Not used">
+      <div class="card flush">
+        {dead.length === 0 ? <Empty icon="box" title="Nothing here yet" text="Add every subscription you pay for. Be honest."><button class="btn primary" onClick={() => setOpen(true)}>Add subscription</button></Empty>
+          : dead.map(x => <div class="li"><span class="tx"><b>{x.name}</b><small>${money(x.price)} a {x.cycle}</small></span>
+            <span style={{ display: 'flex', gap: 6 }}><button class="btn secondary sm" onClick={() => update(d => { d.subs.find(y => y.id === x.id).keep = true; })}>I use it</button>
+              <button class="btn primary sm" onClick={() => { update(d => { d.subs = d.subs.filter(y => y.id !== x.id); }); toast(`Cancelled. $${money(monthly(x) * 12)} a year back.`); }}>Cancelled</button></span></div>)}
+      </div>
+    </Section>
+    {kept.length > 0 && <Section title="Kept">
+      <div class="card flush">{kept.map(x => <div class="li"><span class="tx"><b>{x.name}</b><small>${money(x.price)} a {x.cycle}</small></span><button class="btn secondary sm" onClick={() => update(d => { d.subs.find(y => y.id === x.id).keep = false; })}>Not really</button></div>)}</div>
+    </Section>}
+    <p class="note">A tally for you, not financial advice. Cancel with each provider directly.</p>
+    <Sheet open={open} onClose={() => setOpen(false)} title="Add subscription"><form onSubmit={add}>
+      <label class="field"><span>Name</span><input class="input" value={f.name} onInput={e => setF({ ...f, name: e.currentTarget.value })} placeholder="Streaming, app, gym…" /></label>
+      <label class="field"><span>Price</span><input class="input" inputMode="decimal" value={f.price} onInput={e => setF({ ...f, price: e.currentTarget.value })} placeholder="9.99" /></label>
+      <div class="field"><span>Billed</span><div class="seg">{[['month', 'Monthly'], ['year', 'Yearly']].map(([c, l]) => <button type="button" class={f.cycle === c ? 'on' : ''} onClick={() => setF({ ...f, cycle: c })}>{l}</button>)}</div></div>
+      <div class="btns"><button class="btn primary">Add</button></div></form></Sheet>
   </div></Gate>;
 }
 
 // ---------- Raise Split
 export function Raise() {
-  const s = useStore(); const { amount, lifestyle } = s.raise;
-  const set = (k, v) => update(d => { d.raise[k] = v; });
-  const rest = 100 - lifestyle, own = amount * rest / 100;
-  return <Gate what="Raise Split"><div class="page">
-    <Head back="#/modules" right={<span>Raise Split</span>} />
-    <H1>Give the raise <span class="b">a job</span> before it arrives.</H1>
-    <Sub>Earning more changes your income. Where it goes changes your future. Decide the split once, today.</Sub>
-    <label class="field"><span class="lbl">Extra each month</span><input class="input" inputMode="decimal" value={amount || ''} onInput={e => set('amount', Math.max(0, parseFloat(e.currentTarget.value) || 0))} placeholder="200" /></label>
-    <label class="field"><span class="lbl">To lifestyle · {lifestyle}%</span><input type="range" min="0" max="100" step="5" value={lifestyle} onInput={e => set('lifestyle', +e.currentTarget.value)} style={{ width: '100%', accentColor: '#397DFF' }} /></label>
-    <div style={{ display: 'flex', height: 10, borderRadius: 5, overflow: 'hidden', marginTop: 18 }}><div style={{ width: lifestyle + '%', background: 'rgba(233,238,246,.25)' }} /><div style={{ flex: 1, background: '#397DFF', boxShadow: '0 0 12px #397DFF' }} /></div>
-    <div class="split" style={{ marginTop: 22 }}>
-      <div><div class="silver" style={{ fontSize: 34 }}>{money(amount * lifestyle / 100)}</div><div class="cap">a month to spend</div></div><div class="vr" />
-      <div><div class="silver b" style={{ fontSize: 34 }}>{money(own)}</div><div class="cap">a month you keep</div></div>
+  const s = useStore(), { amount, lifestyle } = s.raise, set = (k, v) => update(d => { d.raise[k] = v; });
+  const own = amount * (100 - lifestyle) / 100;
+  return <Gate title="Raise Split" sub="Give every raise a job."><div class="page">
+    <Top back="tools" title="Raise Split" sub="Decide where extra income goes before it arrives, so it doesn’t vanish into spending." />
+    <div class="card">
+      <label class="field" style={{ marginTop: 0 }}><span>Extra income each month</span><input class="input" inputMode="decimal" value={amount || ''} onInput={e => set('amount', Math.max(0, parseFloat(e.currentTarget.value) || 0))} placeholder="200" /></label>
+      <label class="field"><span>To lifestyle: {lifestyle}%</span><input type="range" min="0" max="100" step="5" value={lifestyle} onInput={e => set('lifestyle', +e.currentTarget.value)} style={{ width: '100%', accentColor: '#397DFF' }} /></label>
+      <div style={{ display: 'flex', height: 10, borderRadius: 5, overflow: 'hidden', marginTop: 14 }}><div style={{ width: lifestyle + '%', background: 'rgba(233,238,246,.25)' }} /><div style={{ flex: 1, background: '#397DFF' }} /></div>
     </div>
-    <p class="sub" style={{ color: '#C9D1DE', marginTop: 22 }}>{amount ? `Kept for a year, that’s ${money(own * 12)} you own instead of spend.` : 'Type the raise, even an imagined one.'}</p>
-    <p class="note">An illustration, not financial advice.</p>
+    <div class="stats two">
+      <div class="stat"><b>{money(amount * lifestyle / 100)}</b><span>A month to spend</span></div>
+      <div class="stat"><b class="accent">{money(own)}</b><span>A month you keep</span></div>
+    </div>
+    <p class="note">{amount ? `Kept for a year, that’s ${money(own * 12)} you own instead of spend. ` : ''}An illustration, not financial advice.</p>
   </div></Gate>;
 }
 
 // ---------- Nobody Claps
 export function Claps() {
-  const s = useStore(); const [t, setT] = useState('');
-  const add = e => { e.preventDefault(); const v = t.trim(); if (!v) return; addWin(v.slice(0, 200)); setT(''); toast('On the record. +3'); };
-  return <Gate what="Nobody Claps"><div class="page">
-    <Head back="#/modules" right={<span>{s.wins.length} wins</span>} />
-    <H1>The work <span class="b">nobody saw.</span></H1>
-    <Sub>Write down what you did today that nobody will notice. This record is only for you. It never goes online.</Sub>
-    <form onSubmit={add} style={{ display: 'flex', gap: 8, marginTop: 22 }}><input class="input" aria-label="Quiet win" value={t} onInput={e => setT(e.currentTarget.value)} placeholder="Finished the boring part" /><button class="pill light" style={{ height: 50 }} disabled={!t.trim()}>Add</button></form>
-    <Sec n="01">Record</Sec>
-    {s.wins.map(w => <div class="row" style={{ cursor: 'default' }}><Star size={10} /><span class="tt">{w.text}<small>{new Date(w.ts).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}</small></span><button class="link" aria-label="Delete" onClick={() => delWin(w.id)}>×</button></div>)}
+  const s = useStore(), [t, setT] = useState('');
+  const add = e => { e.preventDefault(); const v = t.trim(); if (!v) return; addWin(v.slice(0, 200)); setT(''); toast('Logged. +3 stars'); };
+  return <Gate title="Nobody Claps" sub="A private log of the quiet work."><div class="page">
+    <Top back="tools" title="Nobody Claps" sub="Write down the work nobody saw today. Only you can see this. It never goes online." />
+    <form onSubmit={add} class="card" style={{ display: 'flex', gap: 8, padding: 10 }}>
+      <input class="input" aria-label="Quiet win" value={t} onInput={e => setT(e.currentTarget.value)} placeholder="Finished the boring part" />
+      <button class="btn primary" style={{ flexShrink: 0 }} disabled={!t.trim()}>Add</button></form>
+    <Section title={`${s.wins.length} quiet ${s.wins.length === 1 ? 'win' : 'wins'}`}>
+      <div class="card flush">
+        {s.wins.length === 0 ? <Empty icon="spark" title="Nothing logged yet" text="Small counts. Fixed a bug. Sent the email. Didn’t quit." />
+          : s.wins.map(w => <div class="li"><span class="ic"><Icon n="spark" /></span><span class="tx"><b style={{ fontWeight: 500 }}>{w.text}</b><small>{new Date(w.ts).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}</small></span>
+            <button class="icon-btn" style={{ width: 36, height: 36, borderRadius: 10 }} aria-label="Delete" onClick={() => delWin(w.id)}><Icon n="x" size={16} /></button></div>)}
+      </div>
+    </Section>
   </div></Gate>;
 }
 
@@ -162,24 +168,26 @@ export function Partner() {
   const [d, setD] = useState(null), [code, setCode] = useState(''), [err, setErr] = useState('');
   const load = () => partner().then(setD).catch(e => setErr(errText(e)));
   useEffect(() => { if (ses && isPro()) load(); }, [ses && ses.token]);
-  if (!ses) return <div class="page"><Head back="#/modules" right={<span>Partner</span>} /><H1>One person <span class="b">beside you.</span></H1><Sub>Go online and get Pro to pair with a partner.</Sub><a class="pill light" style={{ marginTop: 20 }} href="#/me">Go online</a></div>;
-  return <Gate what="Accountability partner"><div class="page">
-    <Head back="#/modules" right={<span>Partner</span>} />
-    {err && <p class="sub" role="alert">{err}</p>}
+  if (!ses) return <div class="page"><Top back="tools" title="Partner" sub="One person who sees your day." />
+    <div class="card"><Empty icon="users" title="Go online first" text="Create a free account, then get Pro to pair with a partner."><a class="btn primary" href="#/you">Go online</a></Empty></div></div>;
+  return <Gate title="Partner" sub="One person who sees your day."><div class="page">
+    <Top back="tools" title="Partner" sub="Your partner sees your streak and what you kept today. Nothing else. You see theirs." />
+    {err && <div class="card alert"><p class="body">{err}</p></div>}
     {d && d.partner ? <>
-      <H1>{d.partner.name}. <span class="b">{d.partner.streak} day streak.</span></H1>
-      <Sub>{d.partner.integrity}% integrity over 30 days.</Sub>
-      <Sec n="01">Their today</Sec>
-      {d.partner.today && d.partner.today.kept && d.partner.today.kept.length ? d.partner.today.kept.map(t => <div class="row on" style={{ cursor: 'default' }}><Star size={10} /><span class="tt">{t}</span></div>) : <p class="sub">Nothing kept yet today.</p>}
-      <button class="pill line" style={{ marginTop: 26 }} onClick={async () => { if (!confirm('Stop being partners?')) return; await partnerLeave(); load(); }}>Unpair</button>
+      <div class="card hero"><div class="avatar">{d.partner.name[0].toUpperCase()}</div><div><div style={{ fontSize: 20, fontWeight: 700 }}>{d.partner.name}</div><div class="muted" style={{ fontSize: 14, marginTop: 4 }}>{d.partner.streak}-day streak · {d.partner.integrity}% kept</div></div></div>
+      <Section title="Kept today"><div class="card flush">
+        {d.partner.today && d.partner.today.kept && d.partner.today.kept.length ? d.partner.today.kept.map(t => <div class="li"><span class="ck on"><Icon n="check" size={16} sw={2.6} /></span><span class="tx"><b>{t}</b></span></div>)
+          : <Empty icon="clock" title="Nothing kept yet today" />}</div></Section>
+      <button class="btn secondary block cta" onClick={async () => { if (!confirm('Stop being partners?')) return; await partnerLeave(); load(); }}>Unpair</button>
     </> : <>
-      <H1>One person <span class="b">beside you.</span></H1>
-      <Sub>Your partner sees your streak and what you kept today. Nothing else. You see theirs.</Sub>
-      <Sec n="01">Invite</Sec>
-      {d && d.code ? <p class="silver" style={{ fontSize: 44, letterSpacing: '.12em', margin: '14px 0 0' }}>{d.code}</p> : <button class="pill light" style={{ marginTop: 14 }} onClick={async () => { try { const r = await partnerInvite(); setD({ ...d, code: r.code }); } catch (e) { toast(errText(e)); } }}>Make my code</button>}
-      <Sec n="02">Join</Sec>
-      <form style={{ display: 'flex', gap: 8, marginTop: 14 }} onSubmit={async e => { e.preventDefault(); try { await partnerJoin(code.trim()); toast('Paired.'); load(); } catch (er) { toast(errText(er)); } }}>
-        <input class="input" aria-label="Partner code" value={code} onInput={e => setCode(e.currentTarget.value)} placeholder="Their code" autocapitalize="characters" /><button class="pill light" style={{ height: 50 }}>Join</button></form>
+      <Section title="Invite someone" style={{ marginTop: 0 }}>
+        <div class="card">{d && d.code ? <><div class="kicker">Your code</div><div style={{ fontSize: 36, fontWeight: 700, letterSpacing: '.12em', marginTop: 8 }}>{d.code}</div><p class="faint" style={{ fontSize: 14, margin: '6px 0 0' }}>Send it to them. They enter it below on their phone.</p></>
+          : <button class="btn primary block" onClick={async () => { try { const r = await partnerInvite(); setD({ ...d, code: r.code }); } catch (e) { toast(errText(e)); } }}>Create my invite code</button>}</div>
+      </Section>
+      <Section title="Got a code?">
+        <form class="card" style={{ display: 'flex', gap: 8, padding: 10 }} onSubmit={async e => { e.preventDefault(); try { await partnerJoin(code.trim()); toast('Paired.'); load(); } catch (er) { toast(errText(er)); } }}>
+          <input class="input" aria-label="Partner code" value={code} onInput={e => setCode(e.currentTarget.value)} placeholder="Their code" autocapitalize="characters" /><button class="btn primary" style={{ flexShrink: 0 }}>Join</button></form>
+      </Section>
     </>}
   </div></Gate>;
 }

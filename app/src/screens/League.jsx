@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useStore, weekStars, LEAGUES } from '../store.js';
 import { useSession, league, leaders, pushScore, errText } from '../api.js';
-import { Head, H1, Sub, Sec, Star } from '../ui.jsx';
+import { Top, Section, Row, Icon, Star } from '../ui.jsx';
 import { AccountForm } from './Me.jsx';
 import { ProfileSheet } from './Chat.jsx';
 
@@ -10,46 +10,59 @@ function ends(t) { const s = Math.max(0, t - Date.now()); const d = Math.floor(s
 export default function League() {
   const s = useStore(), ses = useSession();
   const [data, setData] = useState(null), [top, setTop] = useState(null), [err, setErr] = useState(''), [who, setWho] = useState(null);
-  useEffect(() => { if (!ses) return; pushScore(true); const t = setTimeout(load, 600); return () => clearTimeout(t); }, [ses && ses.token]);
   const load = async () => { try { setData(await league()); setTop(await leaders()); setErr(''); } catch (e) { setErr(errText(e)); } };
+  useEffect(() => { if (!ses) return; pushScore(true); const t = setTimeout(load, 600); return () => clearTimeout(t); }, [ses && ses.token]);
 
   if (!ses) return <div class="page">
-    <Head right={<span>League</span>} />
-    <H1>Weekly leagues. <span class="b">Climb with stars.</span></H1>
-    <Sub>Every kept promise, payment, survived urge and closed day earns stars. Each week you’re grouped with 30 people at your level. The top 7 move up. The bottom 5 drop.</Sub>
-    <div style={{ display: 'flex', gap: 6, marginTop: 22, flexWrap: 'wrap' }}>{LEAGUES.map((l, i) => <span class="badge" style={{ opacity: .4 + i * .1 }}>{l}</span>)}</div>
-    <p class="sub" style={{ color: '#C9D1DE' }}>You have <b>{weekStars(s)}</b> stars this week. Go online to put them on the board.</p>
-    <AccountForm />
+    <Top title="League" sub="A weekly ranking with people at your level, worldwide." />
+    <div class="card">
+      <p class="body">Each week you’re grouped with 30 people. Stars from kept promises rank you. On Monday the top 7 move up a league and the bottom 5 drop.</p>
+      <div style={{ display: 'flex', gap: 6, marginTop: 16, flexWrap: 'wrap' }}>{LEAGUES.map((l, i) => <span class="badge" style={{ opacity: .45 + i * .09 }}>{l}</span>)}</div>
+    </div>
+    <Section title="Join this week">
+      <p class="note" style={{ margin: '0 4px 12px' }}>You have {weekStars(s)} stars this week. Create a free account to put them on the board.</p>
+      <AccountForm />
+    </Section>
   </div>;
 
-  const rows = data ? data.rows : [];
-  const myLeague = data ? data.league : ses.user.league;
+  const rows = data ? data.rows : [], myLeague = data ? data.league : ses.user.league;
+  const myIdx = data ? rows.findIndex(r => r.id === data.me) : -1, promote = data ? data.promote : 7;
+  const gap = myIdx >= promote && rows[promote - 1] ? rows[promote - 1].stars - rows[myIdx].stars + 1 : 0;
+  const above = top ? top.leagues.filter(l => l.league > myLeague) : [];
   return <div class="page">
-    <Head right={<span>{data ? `Ends in ${ends(data.endsAt)}` : 'League'}</span>} />
-    <H1>{LEAGUES[myLeague]} <span class="b">league.</span></H1>
-    <Sub>{ses.lastMove === 1 ? 'You moved up last week. ' : ses.lastMove === -1 ? 'You dropped last week. Win it back. ' : ''}Top {data && data.promote ? data.promote : 7} move up on Monday{data && data.demote ? `, bottom ${data.demote} drop` : ''}.</Sub>
-    {err && <p class="sub" role="alert" style={{ color: '#8DB5FF' }}>{err}</p>}
-    <Sec n="01" right={`${rows.length} of 30`}>This week</Sec>
-    {rows.map((r, i) => {
-      const me = r.id === data.me, n = rows.length;
-      const zone = data.promote && i === data.promote - 1 ? 'up' : data.demote && n >= 10 && i === n - data.demote - 1 ? 'down' : null;
-      return <>
-        <button class={'row' + (me ? ' on' : '')} onClick={() => setWho(r.id)} style={me ? { background: 'linear-gradient(90deg, rgba(57,125,255,.12), transparent)' } : null}>
-          <span class="time" style={{ color: i < (data.promote || 0) ? '#5B96FF' : undefined }}>{String(i + 1).padStart(2, '0')}</span>
-          <span class="tt">{r.name}{r.pro ? <span class="badge pro" style={{ marginLeft: 8 }}>Pro</span> : null}<small>{r.streak}-day streak · {r.integrity}% integrity</small></span>
-          <span class="tab" style={{ fontWeight: 600, display: 'flex', gap: 6, alignItems: 'center' }}><Star size={10} />{r.stars}</span>
-        </button>
-        {zone && <div class="lbl" style={{ fontSize: 9, color: zone === 'up' ? '#5B96FF' : '#5C6780', padding: '8px 0', borderBottom: `1px dashed ${zone === 'up' ? 'rgba(91,150,255,.5)' : 'rgba(92,103,128,.5)'}` }}>{zone === 'up' ? '↑ Promotion zone' : '↓ Demotion zone'}</div>}
-      </>;
-    })}
-    {top && <>
-      <Sec n="02" right="Top this week">Above you</Sec>
-      {top.leagues.filter(l => l.league > myLeague).map(l => <div style={{ padding: '14px 0', borderBottom: '1px solid var(--hair2)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}><span class="lbl">{l.name}</span><span class="note">{l.members} members</span></div>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>{l.top.length ? l.top.map(p => <button class="chip" onClick={() => setWho(p.id)}>{p.name} · {p.stars}</button>) : <span class="note">Nobody here yet. Be first.</span>}</div>
-      </div>)}
-      {top.leagues.filter(l => l.league > myLeague).length === 0 && <p class="sub">You’re in the top league. Hold it.</p>}
-    </>}
+    <Top title="League" sub={data ? `Week ends in ${ends(data.endsAt)}. Top ${promote} move up.` : 'Loading this week…'} />
+    {err && <div class="card alert"><p class="body">{err}</p></div>}
+    <div class="card hero">
+      <div class="avatar" style={{ color: '#8DB5FF' }}><Icon n="league" size={28} /></div>
+      <div style={{ minWidth: 0 }}>
+        <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-.02em' }}>{LEAGUES[myLeague]} league</div>
+        <div class="muted" style={{ fontSize: 14, marginTop: 4 }}>{myIdx < 0 ? 'Keep a promise to join the board.' : myIdx < promote ? `#${myIdx + 1} · in the promotion zone` : `#${myIdx + 1} · ${gap} stars to the promotion zone`}</div>
+      </div>
+    </div>
+    {ses.lastMove ? <p class="note">{ses.lastMove === 1 ? 'You moved up last week.' : 'You dropped last week. Win it back.'}</p> : null}
+
+    <Section title="This week" action={<span class="faint" style={{ fontSize: 13 }}>{rows.length} of 30</span>}>
+      <div class="card flush">
+        {rows.map((r, i) => <>
+          {i === promote && rows.length > promote && <div class="zone up">↑ Promotion zone above</div>}
+          {!!data.demote && rows.length >= 10 && i === rows.length - data.demote && <div class="zone">↓ Demotion zone</div>}
+          <Row cls={r.id === data.me ? 'me' : ''} onClick={() => setWho(r.id)} chev={false}
+            lead={<span class="ic num" style={{ color: i < promote ? '#8DB5FF' : undefined }}>{i + 1}</span>}
+            title={<>{r.name}{r.id === data.me && <span class="faint" style={{ fontWeight: 500 }}> (you)</span>}{!!r.pro && <span class="badge pro" style={{ marginLeft: 8 }}>Pro</span>}</>}
+            sub={`${r.streak}-day streak · ${r.integrity}% kept`}
+            value={<span style={{ display: 'inline-flex', gap: 5, alignItems: 'center' }}><Star size={11} />{r.stars}</span>} />
+        </>)}
+      </div>
+    </Section>
+
+    {top && <Section title="Leagues above you">
+      <div class="card flush">
+        {above.length === 0 ? <Row disabled chev={false} icon="league" title="You’re in the top league" sub="Hold your place." />
+          : above.map(l => <Row onClick={() => l.top[0] && setWho(l.top[0].id)} chev={!!l.top[0]} icon="league" iconClass="mute" title={l.name}
+            sub={l.top.length ? `Top: ${l.top.slice(0, 3).map(p => `${p.name} (${p.stars})`).join(', ')}` : 'Nobody here yet. Be first.'} value={`${l.members}`} />)}
+      </div>
+      <p class="note">Read their lounges in Chat. You can post there once you reach that league.</p>
+    </Section>}
     <ProfileSheet id={who} onClose={() => setWho(null)} />
   </div>;
 }

@@ -1,58 +1,57 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useStore, update, uid, ruleCheck, bargain, keepRule, dk, DAY } from '../store.js';
 import { pushScore } from '../api.js';
-import { Head, H1, Sub, Sec, Sheet, toast } from '../ui.jsx';
+import { Top, Section, Sheet, Empty, Icon, toast } from '../ui.jsx';
 
-const Lock = () => <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#5B96FF" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2.5" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>;
 const left = t => { const s = Math.max(0, Math.floor((t - Date.now()) / 1000)); return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 
 export default function Decide() {
   const s = useStore(), k = dk();
   const [open, setOpen] = useState(false), [text, setText] = useState(''), [, tick] = useState(0);
-  const pending = s.rules.find(r => r.unlockAt);
+  const pending = s.rules.find(r => r.unlockAt && r.unlockAt > Date.now());
   useEffect(() => { if (!pending) return; const i = setInterval(() => tick(x => x + 1), 1000); return () => clearInterval(i); }, [!!pending]);
   const week = s.bargains.filter(b => b.ts > Date.now() - 7 * DAY).length;
-  const add = e => { e.preventDefault(); if (!text.trim()) return; update(d => { d.rules.push({ id: uid(), text: text.trim().slice(0, 80), lockedAt: Date.now(), log: {}, unlockAt: null }); }); setText(''); setOpen(false); toast('Locked. You don’t have to decide this again.'); };
+  const add = e => { e.preventDefault(); if (!text.trim()) return; update(d => { d.rules.push({ id: uid(), text: text.trim().slice(0, 80), lockedAt: Date.now(), log: {}, unlockAt: null }); }); setText(''); setOpen(false); toast('Locked. No more debating it.'); };
   const del = id => { update(d => { d.rules = d.rules.filter(r => r.id !== id); }); toast('Rule removed.'); };
   const days = r => Math.max(0, Math.floor((Date.now() - r.lockedAt) / DAY));
   const kept = r => Object.values(r.log).filter(v => v === 'kept').length, total = r => Object.keys(r.log).length;
 
   return <div class="page">
-    <Head right={<span>Rules</span>} />
-    <H1>Decide <span class="b">once.</span></H1>
-    <Sub>Make the decision one time. Then stop arguing with yourself every morning.</Sub>
-    <div class="split" style={{ marginTop: 22 }}>
-      <div><div class="silver big">{s.rules.length}</div><div class="cap">rules locked</div></div><div class="vr" />
-      <div><div class="silver big">{week}</div><div class="cap">times you tried to bargain this week</div></div>
+    <Top back="tools" title="Decide Once" sub="Decisions you’ve already made, so you stop arguing with yourself every morning."
+      action={<button class="icon-btn" aria-label="Lock a new rule" onClick={() => setOpen(true)}><Icon n="plus" /></button>} />
+    <div class="stats two" style={{ marginTop: 0 }}>
+      <div class="stat"><b>{s.rules.length}</b><span>Rules locked</span></div>
+      <div class="stat"><b>{week}</b><span>Times you tried to change one this week</span></div>
     </div>
-    <Sec n="01" right="Kept today?">Locked</Sec>
-    {s.rules.length === 0 && <p class="sub">No rules yet. Lock one decision you keep re-making.</p>}
-    {s.rules.map(r => {
-      const v = r.log[k], unlocked = r.unlockAt && r.unlockAt <= Date.now();
-      return <div class="row" style={{ cursor: 'default', alignItems: 'flex-start', paddingTop: 14, paddingBottom: 14 }}>
-        <span style={{ paddingTop: 3 }}><Lock /></span>
-        <span class="tt">{r.text}<small>Locked {days(r)} days ago · kept {kept(r)}/{total(r)}</small>
-          <span class="chips" style={{ marginTop: 10 }}>
-            <button class={'chip' + (v === 'kept' ? ' on' : '')} aria-pressed={v === 'kept'} onClick={() => { ruleCheck(r.id, 'kept'); pushScore(); }}>Kept</button>
-            <button class={'chip' + (v === 'broken' ? ' on' : '')} aria-pressed={v === 'broken'} onClick={() => ruleCheck(r.id, 'broken')}>Broke it</button>
-            {unlocked ? <button class="chip" onClick={() => del(r.id)}>Delete</button> : !r.unlockAt && <button class="chip" onClick={() => bargain(r.id)}>Change</button>}
-          </span>
-        </span>
-      </div>;
-    })}
-    {pending && pending.unlockAt > Date.now() && <>
-      <Sec n="02" right={<span class="tab" style={{ fontSize: 20, fontWeight: 600, color: '#E9EEF6' }}>{left(pending.unlockAt)}</span>}>Bargaining detected</Sec>
-      <p class="sub" style={{ color: '#C9D1DE' }}>You already decided <b style={{ color: '#fff' }}>“{pending.text}”</b>. The edit unlocks in 24 hours if you still want it.</p>
-      <div class="btns"><button class="pill light" onClick={() => { keepRule(pending.id); toast('Good. Rule stays.'); }}>Keep my rule</button><button class="pill line" onClick={() => toast('Okay. Check back tomorrow.')}>Wait 24h</button></div>
-    </>}
-    <div class="btns"><button class="pill line" onClick={() => setOpen(true)}>Lock a new rule</button></div>
-    <Sheet open={open} onClose={() => setOpen(false)} label="New rule">
+    {pending && <div class="card alert" style={{ marginTop: 12 }}>
+      <div class="kicker" style={{ color: '#8DB5FF' }}>Change requested</div>
+      <p class="body" style={{ marginTop: 8 }}>You already decided <b style={{ color: '#fff' }}>“{pending.text}”</b>. You can change it in <b class="accent" style={{ fontVariantNumeric: 'tabular-nums' }}>{left(pending.unlockAt)}</b> if you still want to.</p>
+      <div class="btns"><button class="btn primary" onClick={() => { keepRule(pending.id); toast('Good. The rule stays.'); }}>Keep my rule</button></div>
+    </div>}
+    <Section title="Your rules" action={<span class="faint" style={{ fontSize: 13 }}>Kept today?</span>}>
+      <div class="card flush">
+        {s.rules.length === 0 ? <Empty icon="rule" title="No rules yet" text="Lock one decision you keep re-making. “I train at 7am, Mon, Wed, Fri.”"><button class="btn primary" onClick={() => setOpen(true)}>Lock a rule</button></Empty>
+          : s.rules.map(r => {
+            const v = r.log[k], unlocked = r.unlockAt && r.unlockAt <= Date.now();
+            return <div class="li" style={{ alignItems: 'flex-start' }}>
+              <span class="ic"><Icon n="rule" /></span>
+              <span class="tx"><b>{r.text}</b><small>Locked {days(r)} {days(r) === 1 ? 'day' : 'days'} ago · kept {kept(r)} of {total(r)}</small>
+                <span class="chips" style={{ marginTop: 10 }}>
+                  <button class={'chip' + (v === 'kept' ? ' on' : '')} aria-pressed={v === 'kept'} onClick={() => { ruleCheck(r.id, 'kept'); pushScore(); }}>Kept</button>
+                  <button class={'chip' + (v === 'broken' ? ' on' : '')} aria-pressed={v === 'broken'} onClick={() => ruleCheck(r.id, 'broken')}>Broke it</button>
+                  {unlocked ? <button class="chip" onClick={() => del(r.id)}>Delete</button> : !r.unlockAt && <button class="chip" onClick={() => { bargain(r.id); toast('You can change it in 24 hours.'); }}>Change</button>}
+                </span>
+              </span>
+            </div>;
+          })}
+      </div>
+    </Section>
+    <p class="note">Changing a locked rule takes 24 hours. That pause is the point.</p>
+    <Sheet open={open} onClose={() => setOpen(false)} title="Lock a rule">
       <form onSubmit={add}>
-        <div class="lbl b">Lock a rule</div>
-        <p class="sub" style={{ color: '#C9D1DE' }}>Write it as a fact, not a hope. “I train at 7am. Mon, Wed, Fri.”</p>
-        <label class="field"><span class="lbl">The rule</span><input class="input" maxLength={80} value={text} onInput={e => setText(e.currentTarget.value)} autoFocus /></label>
-        <p class="note" style={{ marginTop: 10 }}>Once locked, changing it takes 24 hours. That’s the point.</p>
-        <div class="btns"><button class="pill light">Lock it</button></div>
+        <p class="body" style={{ marginTop: 4 }}>Write it as a fact, not a hope.</p>
+        <label class="field"><span>The rule</span><input class="input" maxLength={80} value={text} onInput={e => setText(e.currentTarget.value)} placeholder="I train at 7am. Mon, Wed, Fri." /></label>
+        <div class="btns"><button class="btn primary">Lock it</button></div>
       </form>
     </Sheet>
   </div>;

@@ -36,6 +36,7 @@ const fresh = () => ({
   subs: [],                // Pro {id,name,price,cycle:'month'|'year',keep}
   raise: { amount: 0, lifestyle: 30 },
   wins: [],                // Pro {id,ts,text}
+  introDone: false,
   blocked: [],             // chat user ids hidden on this phone
   settledThrough: null,
   updatedAt: Date.now()
