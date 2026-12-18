@@ -7,7 +7,7 @@
   "d1_databases": [{ "binding": "DB", "database_name": "mhos", "database_id": "b39c9cea-e60f-4ca7-b0bd-62bdae5a6af7" }],
   "durable_objects": { "bindings": [{ "name": "CHAT", "class_name": "ChatRoom" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatRoom"] }],
-  "vars": { "BILLING_PROVIDER": "", "EMAIL_PROVIDER": "brevo", "APP_URL": "https://mhos-app.mhos.workers.dev" }
+  "vars": { "BILLING_PROVIDER": "", "EMAIL_PROVIDER": "mailjet", "APP_URL": "https://mhos-app.mhos.workers.dev" }
   // Secrets (set with `wrangler secret put` or the dashboard): ADMIN_KEY, ANTHROPIC_API_KEY, EMAIL_API_KEY
   // Email: EMAIL_FROM (e.g. "Proof <you@example.com>", the sender confirmed in Brevo)
   // Optional vars: MENTOR_MODEL (default claude-opus-5-5), AI_DAILY_CAP (messages per day, all users)
