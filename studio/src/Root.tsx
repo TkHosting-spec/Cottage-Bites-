@@ -61,12 +61,19 @@ import {Tryzon4, TRYZON4_SECONDS} from './tryzon4/Tryzon4';
 import {Tryzon5, TRYZON5_SECONDS} from './tryzon5/Tryzon5';
 import {Tryzon6, TRYZON6_SECONDS} from './tryzon6/Tryzon6';
 import {Tryzon7, TRYZON7_SECONDS} from './tryzon7/Tryzon7';
+import {Tryzon8, TRYZON8_SECONDS} from './tryzon8/Tryzon8';
 import {BrandFilm, BRAND1_SECONDS} from './brand1/BrandFilm';
 import {Ad1, AD1_SECONDS} from './ad1/Ad1';
 import {Ad2, AD2_SECONDS} from './ad2/Ad2';
 import {Ad3, AD3_SECONDS} from './ad3/Ad3';
 import {Easier, EASIER_SECONDS} from './easier/Easier';
 import {MoreEnough, MORENOUGH_SECONDS} from './morenough/MoreEnough';
+import {Claps, CLAPS_SECONDS} from './claps/Claps';
+import {FutureBill, FUTUREBILL_SECONDS} from './futurebill/FutureBill';
+import {BackEnd, BACKEND_SECONDS} from './backend/BackEnd';
+import {DecideOnce, DECIDEONCE_SECONDS} from './decideonce/DecideOnce';
+import {PhoneCall, PHONECALL_SECONDS} from './phonecall/PhoneCall';
+import {XHour, XHOUR_SECONDS} from './xhour/XHour';
 import {Ad4, AD4_SECONDS} from './ad4/Ad4';
 import {Ad5, AD5_SECONDS} from './ad5/Ad5';
 import {Ad6, AD6_SECONDS} from './ad6/Ad6';
@@ -230,12 +237,19 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Tryzon5" component={Tryzon5} durationInFrames={Math.round(TRYZON5_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Tryzon6" component={Tryzon6} durationInFrames={Math.round(TRYZON6_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Tryzon7" component={Tryzon7} durationInFrames={Math.round(TRYZON7_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Tryzon8" component={Tryzon8} durationInFrames={Math.round(TRYZON8_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="BrandYouBuiltIt" component={BrandFilm} durationInFrames={Math.round(BRAND1_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad1" component={Ad1} durationInFrames={Math.round(AD1_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad2" component={Ad2} durationInFrames={Math.round(AD2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad3" component={Ad3} durationInFrames={Math.round(AD3_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Easier" component={Easier} durationInFrames={Math.round(EASIER_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="MoreEnough" component={MoreEnough} durationInFrames={Math.round(MORENOUGH_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Claps" component={Claps} durationInFrames={Math.round(CLAPS_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="FutureBill" component={FutureBill} durationInFrames={Math.round(FUTUREBILL_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="BackEnd" component={BackEnd} durationInFrames={Math.round(BACKEND_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="DecideOnce" component={DecideOnce} durationInFrames={Math.round(DECIDEONCE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="PhoneCall" component={PhoneCall} durationInFrames={Math.round(PHONECALL_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="XHour" component={XHour} durationInFrames={Math.round(XHOUR_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad4" component={Ad4} durationInFrames={Math.round(AD4_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad5" component={Ad5} durationInFrames={Math.round(AD5_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad7" component={Ad7} durationInFrames={Math.round(AD7_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />

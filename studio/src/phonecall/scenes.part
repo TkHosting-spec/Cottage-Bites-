@@ -1,0 +1,175 @@
+/* ---------------------------------------------------------------- shared: the phone, lying on the stage (glows and buzzes when it calls) */
+const callPhone = (g: G, x: number, y: number, w: number, L: number, buzz: number, t: number, lit = 0) => {
+  const jx = Math.sin(t * 61) * 5 * buzz, h = w * 2;
+  if (lit + buzz > 0.01) halo(g, x, y - h / 2, w * 1.6, (0.25 * lit + 0.45 * buzz) * L, '141,181,255');
+  D.phone(g, x + jx, y, w, h, L, (s, sw, sh) => {
+    s.fillStyle = `rgba(23,29,41,1)`; s.fillRect(0, 0, sw, sh);
+    const a = clamp(lit + buzz); if (a <= 0.01) return;
+    s.fillStyle = `rgba(57,125,255,${0.35 * a})`; s.fillRect(0, 0, sw, sh);
+    for (let i = 0; i < 3; i++) { s.fillStyle = `rgba(233,238,246,${0.8 * a})`; D.rrect(s, sw * 0.1, sh * (0.18 + i * 0.16), sw * 0.8, sh * 0.11, sw * 0.05); s.fill(); }
+  });
+  if (buzz > 0.01) V.lighter(g, () => { for (let k = 0; k < 2; k++) { const u = ((t * 1.6 + k * 0.5) % 1); g.strokeStyle = `rgba(141,181,255,${0.5 * buzz * (1 - u) * L})`; g.lineWidth = 3; g.beginPath(); g.ellipse(x, y - h / 2, w * (0.7 + u * 0.6), h * (0.62 + u * 0.4), 0, 0, D.TAU); g.stroke(); } });
+};
+
+/* ---------------------------------------------------------------- 0: one full work day without picking up your phone every time something gets hard */
+const sc0 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t > LE(0) + 1.8) return;
+  const lt = flick(t, 0.05), L = lt, day = sm(t, T.full - 0.2, LE(0)), hard = pulse(t, T.hard, 0.35);
+  if (P === 'B') { spot(g, c, t, X0 - 120, 160, 420, lt, 11, -1900); K3.pool(g, c, X0 - 120, 160, 460, 0.5 * lt, '170,200,255'); }
+  // the working day behind: a stopwatch sweeping nine to five
+  onZ(g, c, P, 600, () => { halo(g, X0 + 330, -880, 250, 0.2 * L); M5.stopwatch(g, X0 + 330, -880, 170, L * hz(600), day, '9–5', 0.2); });
+  // the work and the phone beside it
+  onZ(g, c, P, 160, () => {
+    halo(g, X0 - 160, -400, 420, (0.25 + 0.25 * hard) * L);
+    V.screen(g, X0 - 160, 0, 560, 380, L, 0.35 + 0.1 * day, 0);
+    callPhone(g, X0 + 300, 0, 120, L, hard, t, 0);
+  });
+};
+
+/* ---------------------------------------------------------------- 1: the task gets tricky... and your hand's already reaching (the pull) */
+const sc1 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(0) - 0.4 || t > LE(1) + 1.8) return;
+  const lt = flick(t, LS(1) - 0.35), L = lt, tr = sm(t, T.tricky - 0.3, T.tricky + 0.3), pull = sm(t, T.reaching - 0.6, T.reaching + 0.4);
+  if (P === 'B') { spot(g, c, t, X1 - 200, 180, 360, lt, 21, -1900); K3.pool(g, c, X1 - 200, 180, 400, 0.5 * lt, '170,200,255'); K3.pool(g, c, X1 + 260, 100, 300, 0.5 * lt * pull, '141,181,255'); }
+  onZ(g, c, P, 180, () => {
+    halo(g, X1 - 200, -400, 400, 0.25 * L);
+    V.screen(g, X1 - 200, 0, 520, 360, L, 0.42, 0);
+    // the tricky bit: a red-free warning stripe on the screen (a stuck progress bar flashing)
+    alpha(g, tr * (0.5 + 0.5 * Math.sin(t * 9)), () => { g.strokeStyle = `rgba(141,181,255,${0.9 * L})`; g.lineWidth = 6; D.rrect(g, X1 - 470, -500, 540, 360, 18); g.stroke(); });
+  });
+  // the phone slides toward you and the tether between the work and the phone pulls taut
+  onZ(g, c, P, 100, () => {
+    const x = mix(X1 + 360, X1 + 200, pull), y = 0;
+    M5.tether(g, X1 - 60, -300, x, y - 140, L * (0.4 + 0.6 * pull), mix(120, 10, pull), 0, t, 3);
+    callPhone(g, x, y, 130 * (1 + 0.15 * pull), L, 0.6 * pull, t, 0.4 * pull);
+  });
+};
+
+/* ---------------------------------------------------------------- 2: hard email? messages. boring spreadsheet? scroll. two quiet seconds? a video */
+const PAIRS = [{k: 'email', dx: -360}, {k: 'spreadsheet', dx: 0}, {k: 'seconds', dx: 360}];
+const sc2 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(1) - 0.4 || t > LE(2) + 1.8) return;
+  const lt = flick(t, LS(2) - 0.35), L = lt;
+  const ats = [[T.email, T.messages], [T.spreadsheet, T.scroll], [T.seconds, T.video]];
+  if (P === 'B') PAIRS.forEach((q, i) => { const k = sm(t, ats[i][0] - 0.4, ats[i][0] + 0.2); spot(g, c, t, X2 + q.dx, 200, 220, lt * k, 31 + i, -1800); K3.pool(g, c, X2 + q.dx, 200, 240, 0.45 * lt * k, '170,200,255'); });
+  PAIRS.forEach((q, i) => {
+    const [a0, a1] = ats[i], k = sm(t, a0 - 0.4, a0 + 0.2), esc = sm(t, a1 - 0.3, a1 + 0.3), x = X2 + q.dx;
+    onZ(g, c, P, 200, () => {
+      if (k <= 0.003) return;
+      g.save(); g.globalAlpha *= k;
+      // the hard thing, lifting away as the phone takes its place
+      g.save(); g.globalAlpha *= 1 - 0.75 * esc; g.translate(0, -60 * esc);
+      if (i === 0) M5.envelope(g, x, -330, 240, L, 0);
+      if (i === 1) { K3.glassPanel(g, x - 130, -470, 260, 220, L, 0.3); g.strokeStyle = `rgba(201,209,222,${0.5 * L})`; g.lineWidth = 2; for (let r = 1; r < 5; r++) { g.beginPath(); g.moveTo(x - 120, -470 + r * 44); g.lineTo(x + 120, -470 + r * 44); g.stroke(); } for (let cc = 1; cc < 4; cc++) { g.beginPath(); g.moveTo(x - 130 + cc * 65, -460); g.lineTo(x - 130 + cc * 65, -260); g.stroke(); } }
+      if (i === 2) { g.strokeStyle = `rgba(201,209,222,${0.6 * L})`; g.lineWidth = 3; g.setLineDash([10, 10]); D.rrect(g, x - 110, -460, 220, 200, 18); g.stroke(); g.setLineDash([]); }
+      g.restore();
+      // the escape
+      callPhone(g, x, mix(60, 0, esc), 110, L * esc, 0, t, esc);
+      g.restore();
+    });
+  });
+};
+
+/* ---------------------------------------------------------------- 3: you don't need the phone. you need a way out. it's always right there */
+const sc3 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(2) - 0.4 || t > LE(3) + 1.8) return;
+  const lt = flick(t, LS(3) - 0.35), L = lt, way = sm(t, T.way - 0.3, T.out + 0.3), there = pulse(t, T.there, 0.5);
+  if (P === 'B') { spot(g, c, t, X3, 300, 420, lt, 41, -2000); K3.pool(g, c, X3, 300, 460, 0.5 * lt * (0.5 + 0.5 * way), '141,181,255'); K3.cast(g, c, X3, 310, 300, 600, 0.45 * lt * way); }
+  // the door: the phone screen is its glowing exit
+  onZ(g, c, P, 300, () => {
+    halo(g, X3, -400, 420, (0.25 + 0.35 * way) * L, '141,181,255');
+    R.door(g, X3, 0, 360, 720, L * hz(300), 0.55 * way, way);
+    D.pill(g, X3, -800, 'EXIT', L * way, 1, 28, true);
+  });
+  onZ(g, c, P, 110, () => { callPhone(g, X3 + 300, 0, 120, L, 0.4 * there, t, 0.6 * way); });
+};
+
+/* ---------------------------------------------------------------- 4: the phone isn't the real problem. it's how fast you reach for it */
+const sc4 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(3) - 0.4 || t > LE(4) + 1.8) return;
+  const lt = flick(t, LS(4) - 0.35), L = lt, prob = sm(t, T.problem - 0.4, T.problem + 0.2), fast = sm(t, T.fast - 0.3, T.reach + 0.4);
+  if (P === 'B') { spot(g, c, t, X4 - 240, 150, 300, lt, 51, -1800); K3.pool(g, c, X4 - 240, 150, 320, 0.45 * lt, '170,200,255'); spot(g, c, t, X4 + 240, 150, 320, lt * fast, 52, -1800); K3.pool(g, c, X4 + 240, 150, 340, 0.5 * lt * fast, '141,181,255'); }
+  // the phone on a plinth: just an object, quiet
+  onZ(g, c, P, 150, () => { Pl.plinth(g, X4 - 240, 0, 240, 260, L); callPhone(g, X4 - 240, -260, 110, L * (1 - 0.3 * prob), 0, t, 0); });
+  // the stopwatch: how fast you go for it
+  onZ(g, c, P, 150, () => { if (fast <= 0.003) return; g.save(); g.globalAlpha *= fast; halo(g, X4 + 240, -260, 300, 0.4 * L, '141,181,255'); M5.stopwatch(g, X4 + 240, -260, 170, L, mix(0, 0.08, fast), '0.4 s', fast); g.restore(); });
+};
+
+/* ---------------------------------------------------------------- 5: every escape makes the next hard moment feel a little harder (the step grows) */
+const sc5 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(4) - 0.4 || t > LE(5) + 1.8) return;
+  const lt = flick(t, LS(5) - 0.35), L = lt, n = sm(t, T.escape - 0.4, T.harder + 0.3);
+  if (P === 'B') { spot(g, c, t, X5, 200, 460, lt, 61, -1900); K3.pool(g, c, X5, 200, 500, 0.5 * lt, '170,200,255'); K3.cast(g, c, X5 + 100, 210, 400, 500, 0.4 * lt * n); }
+  onZ(g, c, P, 200, () => {
+    for (let i = 0; i < 4; i++) {
+      const k = clamp(n * 4 - i); if (k <= 0) continue;
+      const hgt = 110 + i * 110, x = X5 - 360 + i * 240;
+      halo(g, x, -hgt / 2, 160, 0.15 * L * k);
+      O.brick(g, x, 0, 200, hgt * k, L, i === 3 ? 0.6 * pulse(t, T.harder, 0.5) + 0.2 : 0.15, 1);
+    }
+    // the little phone at the foot of each step (every escape)
+    for (let i = 0; i < 4; i++) { const k = clamp(n * 4 - i); if (k <= 0) continue; callPhone(g, X5 - 470 + i * 240, 0, 48, L * k * 0.85, 0, t, 0.3); }
+  });
+};
+
+/* ---------------------------------------------------------------- 6: the work that pays off gets boring in the middle. every single time (a long flat middle) */
+const sc6 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(5) - 0.4 || t > LE(6) + 1.8) return;
+  const lt = flick(t, LS(6) - 0.35), L = lt, draw = sm(t, LS(6), T.boring + 0.4), mid = sm(t, T.middle - 0.4, T.middle + 0.4);
+  if (P === 'B') { spot(g, c, t, X6, 260, 560, lt, 71, -2000); K3.pool(g, c, X6, 260, 600, 0.45 * lt, '170,200,255'); }
+  const pts: number[][] = [];
+  const N = 40;
+  for (let i = 0; i <= N * draw; i++) { const u = i / N; const y = u < 0.25 ? -200 - 520 * u : u < 0.78 ? -330 - 20 * Math.sin(u * 30) * 0.3 : -330 - 1300 * (u - 0.78) ** 1.4; pts.push([X6 - 520 + u * 1040, y, 260]); }
+  if (P !== 'R') ribbon(g, c, pts, L * (P === 'F' ? 1 : 0), 18, 3.6);
+  // three things that pay off, above the start
+  const ats = [T.business, T.skill, T.project];
+  onZ(g, c, P, 260, () => {
+    ats.forEach((a0, i) => { const k = sm(t, a0 - 0.3, a0 + 0.3); if (k <= 0.003) return; const x = X6 - 420 + i * 120, y = -760; g.save(); g.globalAlpha *= k * (1 - 0.5 * mid); const fn = i === 0 ? R.iconRocket : i === 1 ? R.iconBook : R.iconKey; halo(g, x, y, 90, 0.3 * L, '141,181,255'); fn(g, x, y, 0.9, D.K.card); g.restore(); });
+    // the dot crawling through the flat middle
+    if (draw > 0.3) { const u = mix(0.3, 0.6, mid) + 0.02 * Math.sin(t * 2); const q = pts[Math.min(pts.length - 1, Math.floor(u * N))]; if (q) spark(g, c, q[0], q[1], 260, 16, L); }
+    D.pill(g, X6, -230, 'THE MIDDLE', L * mid, 1, 26);
+  });
+};
+
+/* ---------------------------------------------------------------- 7: stay. phone in another room. ten more minutes. then ten more */
+const sc7 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(6) - 0.4 || t > LE(7) + 1.8) return;
+  const lt = flick(t, LS(7) - 0.35), L = lt, room = sm(t, T.room - 0.6, T.room + 0.3), t1 = sm(t, T.ten - 0.1, T.then - 0.1), t2 = sm(t, T.then, LE(7) + 0.9);
+  if (P === 'B') { spot(g, c, t, X7 - 200, 160, 360, lt, 81, -1900); K3.pool(g, c, X7 - 200, 160, 400, 0.55 * lt, '170,200,255'); spot(g, c, t, X7 + 380, 900, 240, lt * (1 - room) * 0.6, 82, -2100); }
+  // another room: the phone goes behind a door far back, and the door closes
+  onZ(g, c, P, 900, () => { halo(g, X7 + 380, -380, 260, 0.15 * L); R.door(g, X7 + 380, 0, 300, 640, L * hz(900), 0.7 * (1 - room), 0.4 * (1 - room)); if (room < 0.98) callPhone(g, X7 + 380, 0, 90, L * hz(900) * (1 - room), 0.4 * (1 - room), t, 0.3); });
+  // the work and two ten-minute timers
+  onZ(g, c, P, 160, () => {
+    halo(g, X7 - 200, -380, 400, 0.25 * L);
+    V.screen(g, X7 - 200, 0, 480, 330, L, 0.45 + 0.15 * (t1 + t2), 0);
+    if (t1 > 0.003 || t2 > 0.003) { halo(g, X7 + 150, -150, 200, 0.35 * L * Math.max(t1, t2) , '141,181,255'); M5.timer(g, X7 + 150, 0, 110, L, t2 > 0.003 ? 1 - t2 : 1 - t1, 0.5); }
+    D.pill(g, X7 + 150, -320, t2 > 0.003 ? '+10 MIN' : '10 MIN', L * Math.max(sm(t, T.ten - 0.3, T.ten + 0.1), 0), 1, 26, t2 > 0.003);
+  });
+};
+
+/* ---------------------------------------------------------------- 8: the real skill: staying when it stops being fun (the bar fills, steady) */
+const sc8 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(7) - 0.4 || t > LE(8) + 1.8) return;
+  const lt = flick(t, LS(8) - 0.35), L = lt, prog = sm(t, LS(8) - 0.2, LE(8) + 0.8), stay = sm(t, T.staying - 0.3, T.staying + 0.5);
+  if (P === 'B') { spot(g, c, t, X8, 160, 460, lt, 91, -1900); K3.pool(g, c, X8, 160, 500, 0.55 * lt * (0.6 + 0.4 * stay), '141,181,255'); K3.cast(g, c, X8, 170, 500, 400, 0.4 * lt); }
+  onZ(g, c, P, 160, () => {
+    halo(g, X8, -420, 480, (0.25 + 0.3 * stay) * L, '141,181,255');
+    V.screen(g, X8, 0, 640, 420, L, 0.55 + 0.4 * prog, 0);
+    glints(g, t, [[X8 + 260, -540, 18], [X8 - 240, -360, 14]], L * stay, 7);
+  });
+};
+
+/* ---------------------------------------------------------------- 9: learn to stay with the work... even when your phone is calling */
+const sc9 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(8) - 0.4) return;
+  const lt = flick(t, LS(9) - 0.35), L = lt, call = sm(t, T.calling - 0.5, T.calling + 0.2), fade = 1 - sm(t, AT - 0.3, AT + 0.9), work = sm(t, T.work - 0.3, T.work + 0.5);
+  if (P === 'B') { spot(g, c, t, X9, 160, 440, lt * fade, 101, -2000); K3.pool(g, c, X9, 160, 480, 0.6 * lt * fade, '141,181,255'); }
+  onZ(g, c, P, 760, () => { g.save(); g.globalAlpha *= fade; callPhone(g, X9 + 420, 0, 90, L * hz(760) * 0.8, call * (1 - sm(t, AT - 1.2, AT - 0.4)), t, 0); g.restore(); });
+  onZ(g, c, P, 160, () => {
+    g.save(); g.globalAlpha *= fade;
+    halo(g, X9, -420, 480, (0.3 + 0.35 * work) * L, '141,181,255');
+    V.screen(g, X9, 0, 600, 400, L, 0.95, 0);
+    g.restore();
+  });
+};
+const SCENES = [sc0, sc1, sc2, sc3, sc4, sc5, sc6, sc7, sc8, sc9];

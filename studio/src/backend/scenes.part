@@ -1,0 +1,132 @@
+/* ---------------------------------------------------------------- shared: the back end (crates, cables and a heap of fixes behind the shop) */
+const backEnd = (g: G, x: number, L: number, t: number, lit: number, broken: number) => {
+  Sp.heap(g, x - 160, 0, 360, L, 1);
+  for (let i = 0; i < 3; i++) O.brick(g, x + 130 + i * 40, -i * 110, 200, 100, L, 0.15 + 0.6 * lit * pulse(((t * 0.8) % 1), i / 3, 0.25), 1);
+  M5.tether(g, x - 330, -260, x + 40, -420, L * (0.5 + 0.5 * lit), 120, broken, t, 2);
+  M5.tether(g, x - 40, -120, x + 330, -330, L * (0.5 + 0.5 * lit), 90, broken * 0.6, t, 5);
+  if (lit > 0.01) V.lighter(g, () => D.glowDot(g, x, -260, 420, 0.25 * lit * L, '57,125,255'));
+};
+
+/* ---------------------------------------------------------------- 0: a business can look easy: a nice page, happy customers, sales coming in */
+const sc0 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t > LE(0) + 1.8) return;
+  const lt = flick(t, 0.05), L = lt, page = sm(t, T.page - 0.4, T.page + 0.3), happy = sm(t, T.happy - 0.3, T.happy + 0.3), sales = sm(t, T.sales - 0.3, LE(0) + 0.5);
+  if (P === 'B') { spot(g, c, t, X0, 300, 460, lt, 11, -2000); K3.pool(g, c, X0, 300, 500, 0.55 * lt, '170,200,255'); K3.cast(g, c, X0, 310, 480, 700, 0.4 * lt); }
+  onZ(g, c, P, 300, () => { halo(g, X0, -400, 520, (0.25 + 0.2 * page) * L); D.facade(g, X0, 0, 620, 720, L * hz(300), 0, 0.4 * page); });
+  // orders popping in front
+  onZ(g, c, P, 110, () => {
+    ['★★★★★', 'NEW ORDER', 'NEW ORDER', 'NEW ORDER'].forEach((txt, i) => { const a0 = i === 0 ? T.happy : T.sales + (i - 1) * 0.4, k = sm(t, a0 - 0.2, a0 + 0.2) * (1 - sm(t, LE(0) + 0.6, LE(0) + 1.2)); D.pill(g, X0 + (i % 2 ? 260 : -250), -820 + i * 120, txt, L * k, mix(0.6, 1, k), 28, i > 0); });
+    for (let j = 0; j < 6; j++) { const u = clamp((t - T.sales - j * 0.25) / 0.4); if (u <= 0) continue; fallCoin(g, X0 - 200 + j * 80, -500, -30, u, 38, L); }
+    void happy; void sales;
+  });
+};
+
+/* ---------------------------------------------------------------- 1: what you don't see is everything that broke on the way (the shop turns; behind it, the mess) */
+const sc1 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(0) - 0.4 || t > LE(1) + 1.8) return;
+  const lt = flick(t, LS(1) - 0.35), L = lt, turn = sm(t, LS(1) - 0.2, T.see + 0.4), brk = sm(t, T.broke - 0.3, T.broke + 0.3);
+  if (P === 'B') { spot(g, c, t, X1, 260, 480, lt, 21, -2000); K3.pool(g, c, X1, 260, 520, 0.45 * lt, '170,200,255'); }
+  onZ(g, c, P, 460, () => { halo(g, X1, -360, 480, 0.2 * L * (1 - turn)); D.facade(g, X1, 0, 620, 720, L * hz(460) * (1 - 0.5 * turn), turn * 1.45, 0); });
+  onZ(g, c, P, 200, () => { if (turn <= 0.01) return; g.save(); g.globalAlpha *= turn; backEnd(g, X1, L, t, 0.2, brk); g.restore(); });
+};
+
+/* ---------------------------------------------------------------- 2: the page nobody clicked, the checkout that failed at midnight, the email you couldn't answer */
+const sc2 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(1) - 0.4 || t > LE(2) + 1.8) return;
+  const lt = flick(t, LS(2) - 0.35), L = lt;
+  const at3 = [T.clicked, T.midnight, T.answer], dx = [-380, 0, 380], z = [260, 420, 260];
+  at3.forEach((a0, i) => {
+    const k = sm(t, a0 - 0.6, a0 - 0.1), x = X2 + dx[i];
+    if (P === 'B') { spot(g, c, t, x, z[i], 220, lt * k, 31 + i, -1800); K3.pool(g, c, x, z[i], 240, 0.45 * lt * k, '170,200,255'); }
+    onZ(g, c, P, z[i], () => {
+      if (k <= 0.003) return;
+      g.save(); g.globalAlpha *= k; const lum = L * hz(z[i]);
+      if (i === 0) { K3.glassPanel(g, x - 150, -520, 300, 260, lum, 0.3); g.fillStyle = D.col(D.K.card, lum); g.font = '300 90px InterTightR'; g.textAlign = 'center'; g.fillText('0', x, -330); g.fillStyle = D.col(D.K.mid, lum); g.font = '500 24px InterTightR'; g.fillText('CLICKS', x, -450); V.cursor(g, x + 110, -280, 1.2, lum, 0); }
+      if (i === 1) { K3.glassPanel(g, x - 150, -560, 300, 300, lum, 0.3); g.fillStyle = D.col(D.K.mid, lum); g.font = '500 24px InterTightR'; g.textAlign = 'center'; g.fillText('CHECKOUT', x, -500); g.fillStyle = D.col(D.K.card, lum); g.font = '300 70px InterTightR'; g.fillText('00:00', x, -400); D.pill(g, x, -320, 'PAYMENT FAILED', lum * sm(t, a0 - 0.2, a0 + 0.2), 1, 22, true); }
+      if (i === 2) { M5.envelope(g, x, -380, 260, lum, 0); D.pill(g, x + 120, -500, '?', lum * sm(t, a0 - 0.2, a0 + 0.2), 1.2, 30, true); }
+      g.restore();
+    });
+  });
+};
+
+/* ---------------------------------------------------------------- 3: someone selling one simple guide. writing it was the easy part */
+const sc3 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(2) - 0.4 || t > LE(3) + 1.8) return;
+  const lt = flick(t, LS(3) - 0.35), L = lt, gd = sm(t, T.guide - 0.4, T.guide + 0.3), easy = sm(t, T.easy - 0.3, T.easy + 0.4);
+  if (P === 'B') { spot(g, c, t, X3, 150, 360, lt, 41, -1900); K3.pool(g, c, X3, 150, 400, 0.55 * lt, '170,200,255'); }
+  onZ(g, c, P, 150, () => {
+    Pl.plinth(g, X3, 0, 300, 300, L);
+    halo(g, X3, -460, 320, (0.3 + 0.3 * gd) * L, '141,181,255');
+    O.book(g, X3, -300, 1.2, L, gd, 0.3 * easy);
+    D.pill(g, X3, -720, 'THE EASY PART', L * easy, 1, 26);
+  });
+};
+
+/* ---------------------------------------------------------------- 4: then: what people wanted, how to explain it, how to take payment, what to fix (the puzzle around the guide) */
+const sc4 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(3) - 0.4 || t > LE(4) + 1.8) return;
+  const lt = flick(t, LS(4) - 0.35), L = lt;
+  const ats = [T.wanted, T.explain, T.payment, T.fix];
+  if (P === 'B') { spot(g, c, t, X4, 260, 520, lt, 51, -2000); K3.pool(g, c, X4, 260, 560, 0.5 * lt, '170,200,255'); }
+  const pieces: M5.Piece[] = Array.from({length: 12}, (_, i) => { const a0 = ats[Math.min(3, Math.floor(i / 3))] + (i % 3) * 0.12; return {k: sm(t, a0 - 0.3, a0 + 0.3), dx: (D.hsh(i * 3.1) - 0.5) * 500, dy: -200 - D.hsh(i * 5.7) * 300, rot: (D.hsh(i * 7.3) - 0.5) * 1.4}; });
+  onZ(g, c, P, 260, () => { halo(g, X4, -330, 420, 0.25 * L); M5.puzzle(g, X4, 0, 1.25, L * hz(260), pieces, sm(t, T.fix + 0.2, T.fix + 0.8)); });
+  onZ(g, c, P, 110, () => {
+    [['WHAT THEY WANT', -300, -860], ['HOW TO EXPLAIN IT', 300, -760], ['TAKING PAYMENT', -280, -660], ['WHAT TO FIX', 300, -560]].forEach(([txt, dx, y], i) => { const k = env(t, ats[i] - 0.3, LE(4) + 0.6, 0.25); D.pill(g, X4 + (dx as number), y as number, txt as string, L * k, mix(0.7, 1, k), 24, i === 3); });
+  });
+};
+
+/* ---------------------------------------------------------------- 5: the skill nobody talks about. not working hard. figuring it out */
+const sc5 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(4) - 0.4 || t > LE(5) + 1.8) return;
+  const lt = flick(t, LS(5) - 0.35), L = lt, fig = sm(t, T.figuring - 0.4, T.out + 0.3), hard = sm(t, T.hard - 0.3, T.hard + 0.3);
+  if (P === 'B') { spot(g, c, t, X5, 180, 400, lt, 61, -1900); K3.pool(g, c, X5, 180, 440, 0.5 * lt * (0.6 + 0.4 * fig), '141,181,255'); }
+  // working hard: a pile of drafts, dimming
+  onZ(g, c, P, 420, () => { Mo.pagePile(g, X5 - 360, 0, 12, 240, L * hz(420) * (1 - 0.5 * fig)); void hard; });
+  // figuring it out: the magnifier slides over a single knot that comes undone and lights up
+  onZ(g, c, P, 180, () => {
+    halo(g, X5 + 40, -260, 300, (0.2 + 0.5 * fig) * L, '141,181,255');
+    M5.tether(g, X5 - 160, -200, X5 + 240, -200, L, 40 * (1 - fig), 0, t, 7);
+    if (fig < 0.95) { g.strokeStyle = `rgba(201,209,222,${(1 - fig) * L})`; g.lineWidth = 6; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(X5 + 40 + Math.sin(k * 2.1) * 20, -200 + Math.cos(k * 1.7) * 16, 30 + k * 6, k, k + 4.2); g.stroke(); } }
+    const mx = mix(X5 + 260, X5 + 50, sm(t, LS(5) + 0.5, T.figuring)); Pl.magnifier(g, mx, -220, 90, 0.8, L);
+  });
+};
+
+/* ---------------------------------------------------------------- 6: builders don't avoid problems; they just don't wait for perfect (a rough block, carved anyway) */
+const sc6 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(5) - 0.4 || t > LE(6) + 1.8) return;
+  const lt = flick(t, LS(6) - 0.35), L = lt, carve = sm(t, T.build - 0.3, LE(6) + 0.5), perf = sm(t, T.perfect - 0.3, T.perfect + 0.3), hit = (t * 2.4) % 1;
+  if (P === 'B') { spot(g, c, t, X6, 160, 380, lt, 71, -1900); K3.pool(g, c, X6, 160, 420, 0.55 * lt, '170,200,255'); }
+  onZ(g, c, P, 160, () => {
+    V.plinth(g, X6, 0, 360, 160, L);
+    halo(g, X6, -380, 300, 0.25 * L);
+    V.clay(g, X6, -160, 300, 380, L, carve);
+    V.chisel(g, X6 + 160, -300, -0.6, 1.1, L);
+    V.mallet(g, X6 + 300, -380 - 40 * Math.sin(hit * Math.PI), -0.5 + 0.3 * Math.sin(hit * Math.PI), 0.7, L);
+    if (hit < 0.12) Mo.sparks(g, X6 + 150, -300, 1 - hit / 0.12, Math.floor(t * 2.4), L);
+    D.pill(g, X6, -760, 'NOT PERFECT. STARTED.', L * perf, 1, 24, true);
+  });
+};
+
+/* ---------------------------------------------------------------- 7: the polished result isn't proof it went smoothly; it's proof someone figured out what to do when it didn't */
+const sc7 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(6) - 0.4 || t > LE(7) + 1.8) return;
+  const lt = flick(t, LS(7) - 0.35), L = lt, pol = sm(t, T.polished - 0.4, T.polished + 0.3), proof = sm(t, T.proof2 - 0.4, T.figured + 0.4);
+  if (P === 'B') { spot(g, c, t, X7 - 160, 150, 320, lt, 81, -1900); K3.pool(g, c, X7 - 160, 150, 340, 0.55 * lt, '170,200,255'); spot(g, c, t, X7 + 260, 480, 360, lt * proof, 82, -2000); K3.pool(g, c, X7 + 260, 480, 380, 0.45 * lt * proof, '141,181,255'); }
+  onZ(g, c, P, 480, () => { if (proof <= 0.003) return; g.save(); g.globalAlpha *= proof; backEnd(g, X7 + 260, L * hz(480), t, proof, 0); g.restore(); });
+  onZ(g, c, P, 150, () => {
+    Pl.plinth(g, X7 - 160, 0, 260, 220, L);
+    halo(g, X7 - 160, -360, 300, (0.25 + 0.35 * pol) * L, '141,181,255');
+    R.cube(g, X7 - 160, -220, 200, L, 0.5 * pol, 1);
+    glints(g, t, [[X7 - 230, -400, 22], [X7 - 80, -320, 16]], L * pol, 3);
+  });
+};
+
+/* ---------------------------------------------------------------- 8: nobody sees the back end... but that's where the real work happens */
+const sc8 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LE(7) - 0.4) return;
+  const lt = flick(t, LS(8) - 0.35), L = lt, back = sm(t, T.back - 0.3, T.back + 0.6), real = sm(t, T.real - 0.3, T.happens + 0.4), fade = 1 - sm(t, AT - 0.3, AT + 0.9);
+  if (P === 'B') { spot(g, c, t, X8 - 280, 420, 340, lt * fade * (1 - 0.5 * back), 91, -1900); spot(g, c, t, X8 + 220, 200, 420, lt * fade * back, 92, -2000); K3.pool(g, c, X8 + 220, 200, 460, 0.6 * lt * fade * back, '141,181,255'); }
+  onZ(g, c, P, 520, () => { g.save(); g.globalAlpha *= fade; D.facade(g, X8 - 300, 0, 480, 600, L * hz(520) * (1 - 0.5 * back), 0, 0); g.restore(); });
+  onZ(g, c, P, 200, () => { g.save(); g.globalAlpha *= fade * back; backEnd(g, X8 + 220, L, t, 0.4 + 0.6 * real, 0); g.restore(); });
+};
+const SCENES = [sc0, sc1, sc2, sc3, sc4, sc5, sc6, sc7, sc8];
