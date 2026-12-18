@@ -171,9 +171,11 @@ const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 const sc0 = (g: G, c: Cam, t: number, P: Pass) => {
   if (t > LE(0) + 1.8) return;
   const lt = flick(t, 0.05), L = lt, made = sm(t, T.made - 0.5, T.made + 0.1), hit = pulse(t, T.yesterday, 0.25), wob = 1 - sm(t, T.decision - 0.3, T.made);
-  if (P === 'B') { spot(g, c, t, X0 - 200, 160, 340, lt, 11, -1900); K3.pool(g, c, X0 - 200, 160, 380, 0.5 * lt, '170,200,255'); spot(g, c, t, X0 + 260, 160, 300, lt * made, 12, -1800); K3.pool(g, c, X0 + 260, 160, 320, (0.45 + 0.4 * hit) * lt * made, '141,181,255'); }
+  if (P === 'B') { spot(g, c, t, X0 - 90, 160, 340, lt, 11, -1900); K3.pool(g, c, X0 - 90, 160, 380, 0.5 * lt, '170,200,255'); spot(g, c, t, X0 + 260, 160, 300, lt * made, 12, -1800); K3.pool(g, c, X0 + 260, 160, 320, (0.45 + 0.4 * hit) * lt * made, '141,181,255'); }
   // the lever you push back and forth every morning
-  onZ(g, c, P, 160, () => { halo(g, X0 - 200, -160, 300, 0.25 * L); Sp.lever(g, X0 - 200, 0, 2.4, L, Math.sin(t * 3.4) * wob + (1 - wob), 0.3 * (1 - wob)); });
+  onZ(g, c, P, 160, () => { halo(g, X0 - 90, -220, 380, 0.3 * L); Sp.lever(g, X0 - 90, 0, 3.6, L, Math.sin(t * 3.4) * wob + (1 - wob), 0.3 * (1 - wob)); });
+  // every morning: the week behind, one day lighting on each push of the lever
+  onZ(g, c, P, 300, () => { ['MON', 'TUE', 'WED', 'THU', 'FRI'].forEach((d, i) => { const on = clamp(t * 1.08 - i * 0.9 - 0.3); if (on <= 0) return; D.pill(g, X0 - 440 + i * 230, -820, d, L * hz(300) * on * (0.55 + 0.45 * pulse(t, 0.3 + i * 0.85 + 0.9, 0.4)), 1, 40, i === Math.floor(t * 1.08 - 0.3) % 5); }); });
   // the gavel: decided, yesterday
   onZ(g, c, P, 160, () => {
     if (made <= 0.003) return;
@@ -216,14 +218,14 @@ const sc2 = (g: G, c: Cam, t: number, P: Pass) => {
 /* ---------------------------------------------------------------- 3: you're not lazy. you're deciding the same thing, over and over (the same coin, flipped again and again) */
 const sc3 = (g: G, c: Cam, t: number, P: Pass) => {
   if (t < LE(2) - 0.4 || t > LE(3) + 1.8) return;
-  const lt = flick(t, LS(3) - 0.35), L = lt, lazy = sm(t, T.lazy - 0.4, T.lazy + 0.2), over = sm(t, T.same - 0.3, T.over2 + 0.4);
+  const lt = flick(t, LS(3) - 0.35), L = lt, lazy = sm(t, T.lazy - 0.4, T.lazy + 0.2), over = sm(t, LS(3) - 0.2, T.over2 + 0.4);
   if (P === 'B') { spot(g, c, t, X3, 160, 420, lt, 41, -1900); K3.pool(g, c, X3, 160, 460, 0.5 * lt, '170,200,255'); }
   onZ(g, c, P, 160, () => {
     for (let i = 0; i < 6; i++) {
       const k = clamp(over * 6 - i); if (k <= 0) continue;
       const x = X3 - 450 + i * 180, hop = Math.abs(Math.sin((t * 2.2 + i * 0.37) * Math.PI)), y = -90 - 240 * hop;
       g.save(); g.globalAlpha *= k * (i === 5 ? 1 : 0.45 + 0.08 * i);
-      O.coin(g, x, y, 62, t * 9 + i, 0.2, L);
+      O.coin(g, x, y, 78, t * 9 + i, 0.2, L);
       D.floorShadow(g, x, 0, 60 * (1 - 0.5 * hop), 0.4 * L);
       g.restore();
     }

@@ -223,8 +223,8 @@ const sc4 = (g: G, c: Cam, t: number, P: Pass) => {
   const lt = flick(t, LS(4) - 0.35), L = lt, rep = sm(t, LS(4) - 0.2, LE(4) + 0.8);
   if (P === 'B') { spot(g, c, t, X4, 300, 520, lt, 51, -2000); K3.pool(g, c, X4, 300, 560, 0.45 * lt, '170,200,255'); }
   for (let i = 0; i < 5; i++) {
-    const k = clamp(rep * 5 - i), z = 160 + i * 220, x = X4 - 260 + i * 140;
-    onZ(g, c, P, z, () => { if (k <= 0) return; g.save(); g.globalAlpha *= k; const lum = L * hz(z); D.phone(g, x, 0, 110, 220, lum, (s, w, h) => { s.fillStyle = 'rgba(57,125,255,0.5)'; s.fillRect(0, 0, w, h); }); Sp.parcel(g, x + 150, 0, 0.6, lum); g.restore(); });
+    const k = clamp(rep * 5 - i), z = 160 + i * 110, x = X4 - 230 + i * 120;
+    onZ(g, c, P, z, () => { if (k <= 0) return; g.save(); g.globalAlpha *= k; const lum = L * hz(z); D.phone(g, x, 0, 130, 260, lum, (s, w, h) => { s.fillStyle = 'rgba(57,125,255,0.5)'; s.fillRect(0, 0, w, h); }); Sp.parcel(g, x + 150, 0, 0.6, lum); g.restore(); });
   }
 };
 
@@ -234,7 +234,7 @@ const sc5 = (g: G, c: Cam, t: number, P: Pass) => {
   const lt = flick(t, LS(5) - 0.35), L = lt, ideas = sm(t, T.ideas - 0.5, T.ideas + 0.3), kept = sm(t, T.kept - 0.3, T.promises + 0.4);
   if (P === 'B') { spot(g, c, t, X5 - 240, 300, 360, lt, 61, -1900); K3.pool(g, c, X5 - 240, 300, 400, 0.5 * lt * ideas, '141,181,255'); spot(g, c, t, X5 + 260, 160, 300, lt * kept, 62, -1800); }
   // plenty of ideas: a cluster of lit bulbs
-  [[-360, 420], [-240, 300], [-120, 420], [-300, 560], [-180, 560]].forEach((q, i) => onZ(g, c, P, q[1], () => { const k = clamp(ideas * 5 - i); if (k <= 0) return; V.bulb(g, X5 + q[0], 0, 0.75, L * hz(q[1]), k, 0, t); }));
+  [[-400, 260], [-250, 200], [-100, 260], [-330, 360], [-170, 360]].forEach((q, i) => onZ(g, c, P, q[1], () => { const k = clamp(ideas * 5 - i); if (k <= 0) return; halo(g, X5 + q[0], -160, 140, 0.25 * L * k, '141,181,255'); V.bulb(g, X5 + q[0], 0, 1.05, L * hz(q[1]), k, 0, t); }));
   // kept promises: three seals, all cracked
   onZ(g, c, P, 160, () => { if (kept <= 0.003) return; g.save(); g.globalAlpha *= kept; for (let i = 0; i < 3; i++) { halo(g, X5 + 160 + i * 130, -80, 100, 0.15 * L); Sp.seal(g, X5 + 160 + i * 130, -40, 1.0, L, sm(t, T.promises - 0.2 + i * 0.15, T.promises + 0.3 + i * 0.15)); } g.restore(); });
 };
@@ -243,12 +243,12 @@ const sc5 = (g: G, c: Cam, t: number, P: Pass) => {
 const sc6 = (g: G, c: Cam, t: number, P: Pass) => {
   if (t < LE(5) - 0.4 || t > LE(6) + 1.8) return;
   const lt = flick(t, LS(6) - 0.35), L = lt, fut = sm(t, T.future - 0.4, T.future + 0.4), later = sm(t, T.later - 0.4, T.holding + 0.3), bill = sm(t, T.bill - 0.4, T.bill + 0.3);
-  if (P === 'B') { spot(g, c, t, X6 + 220, 900, 320, lt * fut, 71, -2100); K3.pool(g, c, X6 + 220, 900, 360, 0.5 * lt * fut, '170,200,255'); }
+  if (P === 'B') { spot(g, c, t, X6 + 120, 420, 380, lt * (0.5 + 0.5 * fut), 71, -2000); K3.pool(g, c, X6 + 120, 420, 420, (0.3 + 0.3 * fut) * lt, '170,200,255'); }
   // the empty chair waiting further down the stage: future you
-  onZ(g, c, P, 900, () => { halo(g, X6 + 220, -260, 300, 0.25 * L * fut); O.chair(g, X6 + 220, 0, 1.5, L * hz(900) * (0.4 + 0.6 * fut)); if (bill > 0.003) { g.save(); g.globalAlpha *= bill; R.paper(g, X6 + 220, -150, 180, 120, L * hz(900), billRows('TOTAL', 'ALL OF IT'), 0); g.restore(); } });
+  onZ(g, c, P, 420, () => { halo(g, X6 + 120, -300, 380, (0.2 + 0.25 * fut) * L); O.chair(g, X6 + 120, 0, 2.2, L * hz(420) * (0.6 + 0.4 * fut)); if (bill > 0.003) { g.save(); g.globalAlpha *= bill; R.paper(g, X6 + 120, -230, 240, 160, L * hz(420), billRows('TOTAL', 'ALL OF IT'), 0); g.restore(); } });
   // the receipt reaches all the way back to it
   const pts: number[][] = []; const n = Math.floor(30 * later);
-  for (let i = 0; i <= n; i++) { const u = i / 30; pts.push([X6 - 300 + u * 520, -6, 140 + u * 760]); }
+  for (let i = 0; i <= n; i++) { const u = i / 30; pts.push([X6 - 340 + u * 460, -6, 140 + u * 280]); }
   ribbon(g, c, pts, L * (P === 'F' ? 0.7 : 0), 10, 2.4);
 };
 

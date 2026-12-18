@@ -42,7 +42,7 @@ S = [
     ('alone', starts[6], [w(7, 'knowing') - 0.1, w(7, 'certificate') - 0.1, w(7, 'anyone') - 0.1]),
     ('use', starts[7], [w(8, 'everything') - 0.1, w(8, 'pay', 2) - 0.1, w(8, 'use') - 0.1]),
     ('dollar', starts[8], [w(9, 'dollar') - 0.1, w(9, 'small') - 0.1, w(9, 'solved') - 0.1, w(9, 'person') - 0.1]),
-    ('final', split - 0.1, []),
+    ('final', split2 - 0.35, []),
 ]
 demos = []
 for i, (sid, s, ev) in enumerate(S):

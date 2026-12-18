@@ -257,23 +257,25 @@ const sc4 = (g: G, c: Cam, t: number, P: Pass) => {
   // the phone on a plinth: just an object, quiet
   onZ(g, c, P, 150, () => { Pl.plinth(g, X4 - 240, 0, 240, 260, L); callPhone(g, X4 - 240, -260, 110, L * (1 - 0.3 * prob), 0, t, 0); });
   // the stopwatch: how fast you go for it
-  onZ(g, c, P, 150, () => { if (fast <= 0.003) return; g.save(); g.globalAlpha *= fast; halo(g, X4 + 240, -260, 300, 0.4 * L, '141,181,255'); M5.stopwatch(g, X4 + 240, -260, 170, L, mix(0, 0.08, fast), '0.4 s', fast); g.restore(); });
+  onZ(g, c, P, 150, () => { const a = 0.45 + 0.55 * fast; g.save(); g.globalAlpha *= a; halo(g, X4 + 240, -260, 300, (0.2 + 0.3 * fast) * L, '141,181,255'); M5.stopwatch(g, X4 + 240, -260, 190, L, mix(0, 0.08, fast) + 0.02 * Math.sin(t * 0.7), '0.4 s', fast); g.restore(); });
+  // how fast: the phone leaves the plinth again and again (afterimages arcing toward you)
+  onZ(g, c, P, 120, () => { if (fast <= 0.003) return; for (let i = 0; i < 4; i++) { const u = ((t - T.fast) * 1.4 + i * 0.25) % 1; if (u < 0) continue; const x = mix(X4 - 240, X4 + 40, u), y = -260 - Math.sin(u * Math.PI) * 220; g.save(); g.globalAlpha *= fast * (1 - u) * 0.55; callPhone(g, x, y, 100, L, 0, t, 0.8); g.restore(); } });
 };
 
 /* ---------------------------------------------------------------- 5: every escape makes the next hard moment feel a little harder (the step grows) */
 const sc5 = (g: G, c: Cam, t: number, P: Pass) => {
   if (t < LE(4) - 0.4 || t > LE(5) + 1.8) return;
-  const lt = flick(t, LS(5) - 0.35), L = lt, n = sm(t, T.escape - 0.4, T.harder + 0.3);
+  const lt = flick(t, LS(5) - 0.35), L = lt, n = sm(t, LS(5) - 0.6, T.harder + 0.3);
   if (P === 'B') { spot(g, c, t, X5, 200, 460, lt, 61, -1900); K3.pool(g, c, X5, 200, 500, 0.5 * lt, '170,200,255'); K3.cast(g, c, X5 + 100, 210, 400, 500, 0.4 * lt * n); }
   onZ(g, c, P, 200, () => {
     for (let i = 0; i < 4; i++) {
       const k = clamp(n * 4 - i); if (k <= 0) continue;
-      const hgt = 110 + i * 110, x = X5 - 360 + i * 240;
+      const hgt = 150 + i * 150, x = X5 - 450 + i * 235;
       halo(g, x, -hgt / 2, 160, 0.15 * L * k);
-      O.brick(g, x, 0, 200, hgt * k, L, i === 3 ? 0.6 * pulse(t, T.harder, 0.5) + 0.2 : 0.15, 1);
+      O.brick(g, x, 0, 210, hgt * k, L, i === 3 ? 0.6 * pulse(t, T.harder, 0.5) + 0.2 : 0.15, 1);
     }
     // the little phone at the foot of each step (every escape)
-    for (let i = 0; i < 4; i++) { const k = clamp(n * 4 - i); if (k <= 0) continue; callPhone(g, X5 - 470 + i * 240, 0, 48, L * k * 0.85, 0, t, 0.3); }
+    for (let i = 0; i < 4; i++) { const k = clamp(n * 4 - i); if (k <= 0) continue; callPhone(g, X5 - 575 + i * 235, 0, 60, L * k * 0.9, 0, t, 0.3); }
   });
 };
 

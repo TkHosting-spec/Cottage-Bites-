@@ -111,7 +111,7 @@ const Cert: React.FC<{x: number; y: number; s?: number; o?: number; rot?: number
 const Plate: React.FC<{x: number; y: number; n: number; o?: number}> = ({x, y, n, o = 1}) => {
   const L = ['BSc', 'MBA', 'PhD', 'CPA'];
   const k = clamp(n);
-  const w = 340 + 4 * 112 * k;
+  const w = 380 + 4 * 112 * k;
   return (
     <g opacity={o} transform={`translate(${x} ${y})`}>
       <rect x={-w / 2} y={-60} width={w} height={120} rx={18} fill={BG} stroke={WH} strokeWidth={SW} />
