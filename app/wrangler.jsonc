@@ -1,0 +1,12 @@
+{
+  // Millionaire Habits OS app: static app + API + chat, one Worker.
+  "name": "mhos-app",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "mhos", "database_id": "REPLACE_WITH_YOUR_D1_ID" }],
+  "durable_objects": { "bindings": [{ "name": "CHAT", "class_name": "ChatRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatRoom"] }],
+  "vars": { "BILLING_PROVIDER": "" }
+  // Secrets (set with `wrangler secret put`): ADMIN_KEY
+}

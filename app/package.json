@@ -1,0 +1,20 @@
+{
+  "name": "mhos-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:web": "vite",
+    "build": "vite build",
+    "dev": "vite build && wrangler dev",
+    "db:local": "wrangler d1 execute mhos --local --file=worker/schema.sql",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "dependencies": {
+    "preact": "10.24.3"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "2.9.1",
+    "vite": "5.4.11",
+    "wrangler": "4.165.0"
+  }
+}

@@ -1,0 +1,90 @@
+// Online layer. The app never depends on it: when offline, calls fail quietly and the phone keeps working.
+import { useEffect, useState } from 'preact/hooks';
+import { getState, integrity, streaks, weekStars, todaysPromises, replaceState, dk } from './store.js';
+
+const SKEY = 'mhos.session';
+let session = (() => { try { return JSON.parse(localStorage.getItem(SKEY)) || null; } catch { return null; } })();
+const subs = new Set();
+function setSession(s) { session = s; try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch {} subs.forEach(f => f(session)); }
+export const getSession = () => session;
+export function useSession() {
+  const [s, set] = useState(session);
+  useEffect(() => { subs.add(set); return () => subs.delete(set); }, []);
+  return s;
+}
+export const isPro = () => !!(session && session.user && session.user.pro);
+
+export class ApiError extends Error { constructor(code, status) { super(code); this.code = code; this.status = status; } }
+async function call(path, { method = 'GET', body, auth = true } = {}) {
+  const headers = { 'content-type': 'application/json' };
+  if (auth && session) headers.authorization = 'Bearer ' + session.token;
+  let res;
+  try { res = await fetch('/api' + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }); }
+  catch { throw new ApiError('offline', 0); }
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && auth && session) setSession(null);
+  if (!res.ok) throw new ApiError(data.error || 'error', res.status);
+  return data;
+}
+
+export async function signup(username, password) { const r = await call('/auth/signup', { method: 'POST', body: { username, password }, auth: false }); setSession({ token: r.token, user: r.user }); pushScore(true); return r; }
+export async function login(username, password) { const r = await call('/auth/login', { method: 'POST', body: { username, password }, auth: false }); setSession({ token: r.token, user: r.user }); await refreshMe(); pushScore(true); return r; }
+export async function logout() { try { await call('/auth/logout', { method: 'POST' }); } catch {} setSession(null); }
+export async function deleteAccount() { await call('/account', { method: 'DELETE' }); setSession(null); }
+export async function refreshMe() {
+  if (!session) return null;
+  try { const r = await call('/me'); setSession({ ...session, user: r.user, lastMove: r.lastMove, billing: r.billing, checkedAt: Date.now() }); return r; }
+  catch (e) { return null; }
+}
+
+let scoreTimer;
+export function pushScore(now = false) {
+  if (!session) return;
+  clearTimeout(scoreTimer);
+  scoreTimer = setTimeout(async () => {
+    const s = getState(), k = dk();
+    const today = { date: k, kept: todaysPromises(s, k).filter(p => (s.log[k] || {})[p.id] === 'kept').map(p => p.title).slice(0, 10), total: todaysPromises(s, k).length };
+    try { await call('/score', { method: 'POST', body: { stars: weekStars(s), streak: streaks(s).current, integrity: integrity(s).pct || 0, today } }); } catch {}
+  }, now ? 0 : 4000);
+}
+
+export const league = () => call('/league');
+export const leaders = () => call('/leaders');
+export const profile = id => call('/profile/' + id);
+export const chatHistory = room => call('/chat/' + room);
+export const report = (room, id) => call('/chat/report', { method: 'POST', body: { room, id } });
+export const checkout = plan => call('/billing/checkout', { method: 'POST', body: { plan } });
+export const partner = () => call('/partner');
+export const partnerInvite = () => call('/partner/invite', { method: 'POST' });
+export const partnerJoin = code => call('/partner/join', { method: 'POST', body: { code } });
+export const partnerLeave = () => call('/partner', { method: 'DELETE' });
+
+export function chatSocket(room) {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  return new WebSocket(`${proto}://${location.host}/api/chat/${room}/ws?token=${encodeURIComponent(session.token)}`);
+}
+
+// Pro sync: newest copy wins.
+export async function syncNow() {
+  const local = getState();
+  const remote = await call('/sync');
+  if (remote.data && remote.updatedAt > local.updatedAt) { replaceState(remote.data); return 'pulled'; }
+  await call('/sync', { method: 'PUT', body: { data: getState(), updatedAt: getState().updatedAt } });
+  return 'pushed';
+}
+
+export const ERR = {
+  offline: 'You’re offline. Everything on your phone still works.',
+  bad_username: 'Usernames are 3–20 letters, numbers or _.',
+  bad_password: 'Use at least 8 characters.',
+  username_taken: 'That username is taken.',
+  wrong_login: 'Username or password is wrong.',
+  slow_down: 'One message every few seconds.',
+  no_links: 'Links aren’t allowed in chat.',
+  too_long: 'Keep it under 400 characters.',
+  read_only: 'You can read this lounge. Reach the league to post.',
+  payments_not_configured: 'Payments open soon. Pro isn’t on sale yet.',
+  pro_required: 'This needs Pro.',
+  bad_code: 'That code didn’t work.'
+};
+export const errText = e => ERR[e && e.code] || 'Something went wrong. Try again.';
