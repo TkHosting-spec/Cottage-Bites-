@@ -34,7 +34,9 @@ const fresh = () => ({
   plan: [],          // {id,title,target,unit,days:[0-6],createdAt,archived}
   log: {},           // {date:{planId:number}}
   mentorId: 'founder',
-  customMentor: null, // a searched "learn from" figure
+  customMentor: null, // a requested "learn from" figure that has been approved
+  extraFigures: [],   // people added to Learn from after approved requests
+  figReqs: [],        // this user's requests: { name, slug, status: pending | approved | declined }
   threads: {},       // {mentorId:[{role,text,ts}]}
   wins: [],          // {id,ts,text,shared}
   drills: {},        // {date:{xp,correct,total}} one daily drill per day

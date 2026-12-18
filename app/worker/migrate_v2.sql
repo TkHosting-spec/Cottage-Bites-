@@ -36,3 +36,19 @@ CREATE TABLE IF NOT EXISTS ip_usage (
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (ip, day)
 );
+CREATE TABLE IF NOT EXISTS figure_requests (
+  user_id INTEGER NOT NULL,
+  slug TEXT NOT NULL,
+  name TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending',   -- pending | approved | declined
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, slug)
+);
+CREATE INDEX IF NOT EXISTS figure_requests_slug ON figure_requests(slug, status);
+CREATE TABLE IF NOT EXISTS figures (
+  slug TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  known TEXT NOT NULL,
+  cats TEXT NOT NULL DEFAULT '[]',
+  added_at INTEGER NOT NULL
+);

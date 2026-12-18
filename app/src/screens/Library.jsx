@@ -1,7 +1,7 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { useStore, update } from '../store.js';
-import { ARCHETYPES, FIGURES, CATS, RECOMMEND, LABEL, isFigure, customFigure, mentorById } from '../mentors.js';
-import { isPro } from '../api.js';
+import { ARCHETYPES, FIGURES, CATS, RECOMMEND, LABEL, isFigure, mentorById, slugOf } from '../mentors.js';
+import { isPro, useSession, approvedFigures, myFigureRequests, requestFigure, errText } from '../api.js';
 import { Top, Section, Sheet, Icon, Orb, toast } from '../ui.jsx';
 
 function Detail({ m, onClose }) {
@@ -30,8 +30,23 @@ export default function Library() {
   const s = useStore(), [q, setQ] = useState(''), [cat, setCat] = useState(null), [open, setOpen] = useState(null);
   const rec = mentorById(RECOMMEND[s.profile.category] || 'coach');
   const match = m => (!cat || m.cats.includes(cat)) && (!q || (m.name + ' ' + (m.tag || m.known)).toLowerCase().includes(q.toLowerCase()));
-  const arch = ARCHETYPES.filter(match), figs = FIGURES.filter(match);
-  const exact = FIGURES.some(f => f.name.toLowerCase() === q.trim().toLowerCase());
+  const ses = useSession(), [sending, setSending] = useState(false);
+  useEffect(() => {
+    approvedFigures().then(r => update(d => { d.extraFigures = r.figures || []; })).catch(() => {});
+    if (ses) myFigureRequests().then(r => update(d => { d.figReqs = r.requests || []; })).catch(() => {});
+  }, [ses && ses.token]);
+  const all = [...FIGURES, ...(s.extraFigures || []).filter(x => !FIGURES.some(f => f.name.toLowerCase() === x.name.toLowerCase()))];
+  const arch = ARCHETYPES.filter(match), figs = all.filter(match);
+  const name = q.trim().replace(/\s+/g, ' '), slug = slugOf(name);
+  const exact = all.some(f => slugOf(f.name) === slug);
+  const mine = (s.figReqs || []).find(r => r.slug === slug);
+  const ask = async () => {
+    if (!ses) { toast('Create a free account to send a request.'); location.hash = '#/you'; return; }
+    setSending(true);
+    try { const r = await requestFigure(name); update(d => { d.figReqs = [r, ...(d.figReqs || []).filter(x => x.slug !== r.slug)]; }); toast(r.status === 'approved' ? `${r.name} is already in Learn from.` : `Request sent for ${r.name}.`); if (r.status === 'approved') approvedFigures().then(x => update(d => { d.extraFigures = x.figures || []; })).catch(() => {}); }
+    catch (e) { toast(errText(e)); } finally { setSending(false); }
+  };
+  const STATUS = { pending: 'Request pending', approved: 'Added', declined: 'Not added' };
   return <div class="page">
     <Top back="mentor" title="Mentors" sub="Pick who coaches you. Switch any time." />
     <label class="card" style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '4px 14px', borderRadius: 14 }}>
@@ -56,10 +71,18 @@ export default function Library() {
       <p class="note" style={{ margin: '0 4px 12px' }}>Your mentor teaches how well-known people approach work, money and craft, based on their public interviews and books, and applies it to your plan. It never pretends to be them.</p>
       <div class="card flush">
         {figs.map(m => <button class="li" onClick={() => setOpen(m)}><Orb m={m} size={40} /><span class="tx"><b>{m.name}</b><small>{m.known}</small></span>{s.mentorId === m.id ? <span class="badge up">Current</span> : <span class="chev"><Icon n="chevR" size={18} /></span>}</button>)}
-        {q.trim().length >= 3 && !exact && <button class="li" onClick={() => setOpen(customFigure(q))}><span class="ic"><Icon n="search" /></span><span class="tx"><b>Learn from “{q.trim()}”</b><small>Any well-known public figure</small></span><span class="chev"><Icon n="chevR" size={18} /></span></button>}
-        {figs.length === 0 && q.trim().length < 3 && <div class="li"><span class="tx"><small>Type a name to search anyone well known.</small></span></div>}
+        {name.length >= 3 && !exact && (mine
+          ? <div class="li"><span class="ic"><Icon n="you" /></span><span class="tx"><b>{mine.name}</b><small>{mine.status === 'pending' ? 'Waiting for approval' : mine.status === 'declined' ? 'We couldn’t add this person.' : 'Added. Search again to open.'}</small></span><span class={'badge' + (mine.status === 'pending' ? ' pend' : '')}>{STATUS[mine.status]}</span></div>
+          : <button class="li" disabled={sending} onClick={ask}><span class="ic"><Icon n="plus" /></span><span class="tx"><b>Request “{name}”</b><small>Not in the list yet. Ask us to add them.</small></span><span class="chev"><Icon n="chevR" size={18} /></span></button>)}
+        {figs.length === 0 && name.length < 3 && <div class="li"><span class="tx"><small>Type a name to search, or request someone new.</small></span></div>}
       </div>
     </Section>
+    {(s.figReqs || []).length > 0 && !q && <Section title="Your requests">
+      <div class="card flush">{s.figReqs.slice(0, 10).map(r => {
+        const f = r.status === 'approved' && all.find(x => slugOf(x.name) === r.slug);
+        return <button class="li" disabled={!f} onClick={() => f && setOpen(f)}><span class="tx"><b>{r.name}</b></span><span class={'badge' + (r.status === 'pending' ? ' pend' : r.status === 'approved' ? ' up' : '')}>{STATUS[r.status]}</span></button>;
+      })}</div>
+    </Section>}
     <Detail m={open} onClose={() => setOpen(null)} />
   </div>;
 }

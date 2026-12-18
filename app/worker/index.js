@@ -45,6 +45,8 @@ async function userFrom(req, env) {
   return s;
 }
 const isPro = u => u.pro_until > Date.now();
+const NAME_OK = /^[\p{L}\p{M}][\p{L}\p{M} .'’&-]{1,59}$/u, FSLUG = /^[a-z0-9-]{2,40}$/;
+const slugOf = n => n.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const pub = u => ({ id: u.id, name: u.username, league: u.league, leagueName: LEAGUES[u.league], streak: u.streak, best: u.best_streak, integrity: u.integrity, pro: isPro(u), goal: u.goal || '', theme: isPro(u) ? (u.theme || 'night') : 'night' });
 const FREE_AI = 8, PRO_AI = 150;
 const pair = (x, y) => x < y ? [x, y] : [y, x];
@@ -112,6 +114,22 @@ async function route(req, env, url, p) {
     if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 16 || !safeEqual(await sha(k), await sha(env.ADMIN_KEY))) return err('forbidden', 403);
     const b = await body(req);
     const x = b.username ? await env.DB.prepare('SELECT * FROM users WHERE username = ?').bind(b.username).first() : null;
+    if (p === '/api/admin/figure-requests') {
+      const r = await env.DB.prepare(`SELECT slug, MIN(name) AS name, COUNT(*) AS votes, MIN(created_at) AS first FROM figure_requests WHERE status = 'pending' GROUP BY slug ORDER BY votes DESC, first LIMIT 200`).all();
+      return json({ pending: r.results });
+    }
+    if (p === '/api/admin/figure-approve' && FSLUG.test(b.slug || '') && NAME_OK.test(String(b.name || '').trim())) {
+      const cats = JSON.stringify((Array.isArray(b.cats) ? b.cats : []).filter(c => ['Business', 'Money', 'Creative', 'Sport', 'Mindset'].includes(c)));
+      await env.DB.batch([
+        env.DB.prepare('INSERT INTO figures (slug, name, known, cats, added_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(slug) DO UPDATE SET name = excluded.name, known = excluded.known, cats = excluded.cats').bind(b.slug, String(b.name).trim(), String(b.known || 'Their publicly known approach').slice(0, 80), cats, Date.now()),
+        env.DB.prepare(`UPDATE figure_requests SET status = 'approved' WHERE slug = ?`).bind(b.slug)
+      ]);
+      return json({ ok: true });
+    }
+    if (p === '/api/admin/figure-decline' && FSLUG.test(b.slug || '')) {
+      await env.DB.prepare(`UPDATE figure_requests SET status = 'declined' WHERE slug = ?`).bind(b.slug).run();
+      return json({ ok: true });
+    }
     if (p === '/api/admin/grant' && x) {
       const days = Math.max(0, Math.min(3660, +b.days || 0));
       const until = days ? Math.max(Date.now(), x.pro_until) + days * 864e5 : 0;
@@ -165,6 +183,12 @@ async function route(req, env, url, p) {
     return json(await newSession(env, u));
   }
 
+  // ---------- people added to "Learn from" after a request was approved (public list)
+  if (p === '/api/figures' && M === 'GET') {
+    const r = await env.DB.prepare('SELECT slug, name, known, cats FROM figures ORDER BY name LIMIT 500').all();
+    return json({ figures: r.results.map(x => ({ id: 'c-' + x.slug, name: x.name, known: x.known, cats: JSON.parse(x.cats || '[]'), custom: true })) });
+  }
+
   let u = await userFrom(req, env);
   if (p === '/api/auth/logout' && M === 'POST') {
     const tok = (req.headers.get('authorization') || '').slice(7);
@@ -201,6 +225,7 @@ async function route(req, env, url, p) {
       env.DB.prepare('DELETE FROM respects WHERE user_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM posts WHERE user_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM ai_usage WHERE user_id IN (?, ?)').bind(u.id, -u.id),
+      env.DB.prepare('DELETE FROM figure_requests WHERE user_id = ?').bind(u.id),
       env.DB.prepare('UPDATE users SET partner_id = NULL WHERE partner_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id)
     ]);
@@ -285,7 +310,13 @@ async function route(req, env, url, p) {
     const mine = (used.results.find(r => r.user_id === u.id) || { n: 0 }).n, all = (used.results.find(r => r.user_id === 0) || { n: 0 }).n;
     if (mine >= limit) return err(isPro(u) ? 'ai_limit_pro' : 'ai_limit', 429);
     if (all >= cap) return err('ai_busy', 429);
-    const r = await mentorReply(env, await body(req));
+    const mb = await body(req);
+    if (mb.mentor && String(mb.mentor.id || '').startsWith('c-')) {   // requested people only once approved
+      const f = await env.DB.prepare('SELECT name FROM figures WHERE slug = ?').bind(String(mb.mentor.id).slice(2)).first();
+      if (!f) return err('figure_pending', 403);
+      mb.mentor.name = f.name;
+    }
+    const r = await mentorReply(env, mb);
     if (r.error) return err(r.error, r.status);
     await env.DB.batch([
       env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(u.id, day),
@@ -309,6 +340,22 @@ async function route(req, env, url, p) {
       env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (0, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(day)
     ]);
     return json(r);
+  }
+
+  // ---------- "Learn from" requests: ask for someone who isn't in the list; they appear for everyone once approved
+  if (p === '/api/figure-requests' && M === 'GET') {
+    const r = await env.DB.prepare('SELECT name, slug, status FROM figure_requests WHERE user_id = ? ORDER BY created_at DESC LIMIT 50').bind(u.id).all();
+    return json({ requests: r.results });
+  }
+  if (p === '/api/figure-requests' && M === 'POST') {
+    const name = String((await body(req)).name || '').trim().replace(/\s+/g, ' ');
+    if (!NAME_OK.test(name)) return err('bad_name');
+    const slug = slugOf(name);
+    if (await env.DB.prepare('SELECT 1 FROM figures WHERE slug = ?').bind(slug).first()) return json({ name, slug, status: 'approved' });
+    const n = await env.DB.prepare(`SELECT COUNT(*) AS n FROM figure_requests WHERE user_id = ? AND status = 'pending'`).bind(u.id).first();
+    if (n.n >= 10) return err('too_many_requests', 429);
+    await env.DB.prepare(`INSERT INTO figure_requests (user_id, slug, name, status, created_at) VALUES (?, ?, ?, 'pending', ?) ON CONFLICT(user_id, slug) DO NOTHING`).bind(u.id, slug, name, Date.now()).run();
+    return json({ name, slug, status: 'pending' });
   }
 
   // ---------- friends

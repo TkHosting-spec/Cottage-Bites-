@@ -528,3 +528,5 @@ textarea.input{padding-top:14px}
 .share-line{display:flex;align-items:center;justify-content:space-between;width:100%;padding:18px 22px;font:inherit;font-size:15px;color:var(--glow);cursor:pointer;text-align:left}
 .toast{bottom:calc(104px + var(--safe-b))}
 body:has(.composer) .toast,body:has(.drill) .toast{bottom:calc(172px + var(--safe-b))}
+.badge.pend{color:#C9D1DE;border-color:rgba(201,209,222,.28);background:rgba(201,209,222,.05);white-space:nowrap}
+.badge.pend::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#8DB5FF;margin-right:6px;vertical-align:1px;animation:breathe 2.4s ease-in-out infinite}

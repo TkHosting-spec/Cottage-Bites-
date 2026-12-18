@@ -32,6 +32,11 @@ export const FIGURES = [
   { id: 'f-kobe', name: 'Kobe Bryant', cats: ['Sport', 'Mindset'], known: 'Work ethic and the "Mamba mentality"' },
   { id: 'f-serena', name: 'Serena Williams', cats: ['Sport', 'Mindset'], known: 'Resilience and long careers at the top' },
   { id: 'f-ronaldo', name: 'Cristiano Ronaldo', cats: ['Sport'], known: 'Training, recovery and self-discipline' },
+  { id: 'f-hart', name: 'Kevin Hart', cats: ['Creative', 'Business', 'Mindset'], known: 'Work ethic, betting on yourself and building a brand' },
+  { id: 'f-garyvee', name: 'Gary Vaynerchuk', cats: ['Business', 'Creative'], known: 'Attention, content volume and patience' },
+  { id: 'f-goggins', name: 'David Goggins', cats: ['Sport', 'Mindset'], known: 'Mental toughness and doing hard things on purpose' },
+  { id: 'f-robbins', name: 'Mel Robbins', cats: ['Mindset'], known: 'Acting before you feel ready' },
+  { id: 'f-kiyosaki', name: 'Robert Kiyosaki', cats: ['Money'], known: 'Assets, cash flow and financial education' },
   { id: 'f-arnold', name: 'Arnold Schwarzenegger', cats: ['Sport', 'Business'], known: 'Clear goals across three careers' }
 ];
 
@@ -43,6 +48,7 @@ export function mentorById(id, custom) {
   return ARCHETYPES.find(m => m.id === id) || FIGURES.find(m => m.id === id) || (custom && custom.id === id ? custom : null) || ARCHETYPES[0];
 }
 export const isFigure = m => !!m && (m.id.startsWith('f-') || m.id.startsWith('c-'));
+export const slugOf = n => n.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 export const customFigure = name => ({ id: 'c-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40), name: name.trim().slice(0, 60), cats: [], known: 'Their publicly known approach', custom: true });
 export const LABEL = name => `Learn from mode: based on ${name}’s public interviews, books and talks. Not ${name}, and not affiliated with or endorsed by them.`;
 

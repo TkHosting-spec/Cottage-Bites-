@@ -13,7 +13,8 @@ const FIGURES = {
   'f-hormozi': 'Alex Hormozi', 'f-buffett': 'Warren Buffett', 'f-munger': 'Charlie Munger', 'f-gadzhi': 'Iman Gadzhi', 'f-musk': 'Elon Musk',
   'f-jobs': 'Steve Jobs', 'f-bezos': 'Jeff Bezos', 'f-blakely': 'Sara Blakely', 'f-mrbeast': 'MrBeast', 'f-dalio': 'Ray Dalio', 'f-naval': 'Naval Ravikant',
   'f-oprah': 'Oprah Winfrey', 'f-drake': 'Drake', 'f-taylor': 'Taylor Swift', 'f-rihanna': 'Rihanna', 'f-jordan': 'Michael Jordan', 'f-kobe': 'Kobe Bryant',
-  'f-serena': 'Serena Williams', 'f-ronaldo': 'Cristiano Ronaldo', 'f-arnold': 'Arnold Schwarzenegger'
+  'f-serena': 'Serena Williams', 'f-ronaldo': 'Cristiano Ronaldo', 'f-arnold': 'Arnold Schwarzenegger',
+  'f-hart': 'Kevin Hart', 'f-garyvee': 'Gary Vaynerchuk', 'f-goggins': 'David Goggins', 'f-robbins': 'Mel Robbins', 'f-kiyosaki': 'Robert Kiyosaki'
 };
 const NAME_OK = /^[\p{L}\p{M}][\p{L}\p{M} .'’&-]{1,59}$/u;
 

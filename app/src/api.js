@@ -57,6 +57,9 @@ export const checkout = plan => call('/billing/checkout', { method: 'POST', body
 export const partner = () => call('/partner');
 export const saveMe = b => call('/me', { method: 'PUT', body: b });
 export const fetchLesson = b => call('/drill', { method: 'POST', body: b });
+export const approvedFigures = () => call('/figures', { auth: false });
+export const myFigureRequests = () => call('/figure-requests');
+export const requestFigure = name => call('/figure-requests', { method: 'POST', body: { name } });
 export const interview = messages => call('/interview', { method: 'POST', body: { messages }, auth: false });
 export const askMentor = (mentor, messages, context) => call('/mentor', { method: 'POST', body: { mentor, messages, context } });
 export const friends = () => call('/friends');
@@ -103,6 +106,9 @@ export const ERR = {
   ai_busy: 'The mentor is busy right now. Try again in a minute.',
   ai_error: 'The mentor couldn’t answer. Try again.',
   ai_limit: 'That’s today’s 8 free mentor messages. Pro gives you 150 a day.',
+  figure_pending: 'That request is still pending. They’ll appear in Learn from once they’re added.',
+  bad_name: 'Type the person’s name as it’s usually written.',
+  too_many_requests: 'You have 10 requests waiting already. We’ll get to them.',
   interview_limit: 'Too many interviews from this network today. Let’s keep going here.',
   lesson_limit: 'That’s today’s 3 new lessons. Replay any lesson, or go Pro for 15 a day.',
   lesson_limit_pro: 'That’s 15 new lessons today. Replay any lesson, or come back tomorrow.',
