@@ -22,7 +22,7 @@ export function Sky() {
   const ref = useRef(null);
   useEffect(() => {
     const cv = ref.current, c = cv.getContext('2d');
-    let W = 0, H = 0, dpr = 1, raf = 0, last = 0, tx = 0, ty = 0, px = 0, py = 0, shoot = null, nextShoot = 9000, base = null, field = [];
+    let W = 0, H = 0, dpr = 1, raf = 0, last = 0, tx = 0, ty = 0, px = 0, py = 0, shoot = null, nextShoot = 25000, base = null, field = [];
     const live = [], DOT = dotSprite(16), img = bgImage();
     const rnd = (() => { let s = 20261122; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
     const paintBase = () => {   // background, cover-fit, painted once per size
@@ -32,19 +32,19 @@ export function Sky() {
     };
     // the dense faint field lives in two pre-drawn layers (far and mid depth); bright stars are drawn live so they can twinkle
     const paintField = () => {
-      field = [[.05, .12], [.14, .06]].map(([depth, share]) => {
+      field = [[.05, .035]].map(([depth, share]) => {
         const L = document.createElement('canvas'); L.width = Math.round(W * dpr); L.height = Math.round(H * 1.5 * dpr); const g = L.getContext('2d');
         const n = Math.round(W * H / 430 * share);   // light: the photo already holds the star field; these only add depth on scroll
         for (let i = 0; i < n; i++) {
-          const x = rnd() * L.width, y = rnd() * L.height, m = Math.pow(rnd(), 3), r = (.32 + m * .55) * dpr;
-          g.globalAlpha = .25 + m * .6; g.fillStyle = m > .5 ? '#FFFFFF' : '#D9E3F2';
+          const x = rnd() * L.width, y = rnd() * L.height, m = Math.pow(rnd(), 3), r = (.28 + m * .35) * dpr;
+          g.globalAlpha = .12 + m * .3; g.fillStyle = m > .5 ? '#FFFFFF' : '#D9E3F2';
           g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
         }
         return { L, depth };
       });
       live.length = 0;
-      const n = Math.round(W * H / 5200);
-      for (let i = 0; i < n; i++) { const m = Math.pow(rnd(), 2.4); live.push({ x: rnd() * W, y: rnd() * H * 1.5, r: .75 + m * 1.25, L: .45 + m * .55, ph: rnd() * 6.28, sp: .4 + rnd() * 1.6, tw: .2 + rnd() * .5 }); }
+      const n = Math.round(W * H / 11000);   // a few soft, slow stars for life and depth
+      for (let i = 0; i < n; i++) { const m = Math.pow(rnd(), 2.4); live.push({ x: rnd() * W, y: rnd() * H * 1.5, r: .55 + m * .6, L: .22 + m * .33, ph: rnd() * 6.28, sp: .15 + rnd() * .45, tw: .35 + rnd() * .4 }); }
     };
     const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; paintBase(); paintField(); };
     img.addEventListener('load', paintBase);
@@ -52,7 +52,7 @@ export function Sky() {
     const onMove = e => { tx = (e.clientX / W - .5) * 2; ty = (e.clientY / H - .5) * 2; };
     let drift = 0;
     const draw = t => {
-      const dt = Math.min(64, t - last || 16); last = t; drift += dt * .004;
+      const dt = Math.min(64, t - last || 16); last = t; drift += dt * .0025;
       px += (tx - px) * .04; py += (ty - py) * .04;
       c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
       c.drawImage(base, 0, 0);
@@ -72,12 +72,12 @@ export function Sky() {
       }
       c.globalAlpha = 1;
       nextShoot -= dt;   // a rare shooting star, high up near the edges
-      if (!shoot && nextShoot < 0) { const left = Math.random() < .5; shoot = { x: left ? -20 : W + 20, y: H * (.04 + Math.random() * .14), vx: (left ? 1 : -1) * (.55 + Math.random() * .25), vy: .16 + Math.random() * .06, life: 0 }; nextShoot = 12000 + Math.random() * 12000; }
+      if (!shoot && nextShoot < 0) { const left = Math.random() < .5; shoot = { x: left ? -20 : W + 20, y: H * (.04 + Math.random() * .14), vx: (left ? 1 : -1) * (.55 + Math.random() * .25), vy: .16 + Math.random() * .06, life: 0 }; nextShoot = 40000 + Math.random() * 40000; }
       if (shoot) {
         shoot.life += dt; shoot.x += shoot.vx * dt; shoot.y += shoot.vy * dt;
         const k = Math.hypot(shoot.vx, shoot.vy), Ln = 100, ex = shoot.x - shoot.vx / k * Ln, ey = shoot.y - shoot.vy / k * Ln, fade = Math.max(0, Math.min(1, (1300 - shoot.life) / 400));
         const lg = c.createLinearGradient(shoot.x, shoot.y, ex, ey);
-        lg.addColorStop(0, `rgba(255,255,255,${.8 * fade})`); lg.addColorStop(.25, `rgba(217,227,242,${.35 * fade})`); lg.addColorStop(1, 'rgba(217,227,242,0)');
+        lg.addColorStop(0, `rgba(255,255,255,${.4 * fade})`); lg.addColorStop(.25, `rgba(217,227,242,${.16 * fade})`); lg.addColorStop(1, 'rgba(217,227,242,0)');
         c.strokeStyle = lg; c.lineCap = 'round'; c.lineWidth = 1; c.beginPath(); c.moveTo(shoot.x, shoot.y); c.lineTo(ex, ey); c.stroke();
         if (shoot.life > 1300) shoot = null;
       }
