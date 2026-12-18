@@ -6,7 +6,7 @@ export const haptic = (ms = 8) => { try { navigator.vibrate && navigator.vibrate
 
 // ---------- the sky: the Millionaire Habits OS profile banner, alive
 // Reference: studio/brand/reference/banner-current.png. A deep navy-black night with soft cloud haze and
-// dark corners (public/sky/banner-bg.jpg, baked from the banner's own layers), covered in a dense field of
+// dark corners. Background photo: public/sky/night.jpg (client's night sky, 18 Dec 2026), with a light field of
 // tiny, crisp Silver #D9E3F2 pinpoint stars, most faint, a few bright. No nebula, no coloured stars:
 // the only blue is the glow around the crown. Alive: slow drift, gentle twinkle, depth parallax, a rare shooting star.
 function dotSprite(px) {
@@ -16,7 +16,7 @@ function dotSprite(px) {
   g.fillStyle = rg; g.fillRect(0, 0, px, px); return c;
 }
 let BG = null;
-const bgImage = () => { if (!BG) { BG = new Image(); BG.src = '/sky/banner-bg.jpg'; } return BG; };
+const bgImage = () => { if (!BG) { BG = new Image(); BG.src = '/sky/night.jpg'; } return BG; };
 
 export function Sky() {
   const ref = useRef(null);
@@ -32,9 +32,9 @@ export function Sky() {
     };
     // the dense faint field lives in two pre-drawn layers (far and mid depth); bright stars are drawn live so they can twinkle
     const paintField = () => {
-      field = [[.05, .55], [.14, .3]].map(([depth, share]) => {
+      field = [[.05, .12], [.14, .06]].map(([depth, share]) => {
         const L = document.createElement('canvas'); L.width = Math.round(W * dpr); L.height = Math.round(H * 1.5 * dpr); const g = L.getContext('2d');
-        const n = Math.round(W * H / 430 * share);   // banner-dense, eased slightly so text always reads cleanly
+        const n = Math.round(W * H / 430 * share);   // light: the photo already holds the star field; these only add depth on scroll
         for (let i = 0; i < n; i++) {
           const x = rnd() * L.width, y = rnd() * L.height, m = Math.pow(rnd(), 3), r = (.32 + m * .55) * dpr;
           g.globalAlpha = .25 + m * .6; g.fillStyle = m > .5 ? '#FFFFFF' : '#D9E3F2';
@@ -43,7 +43,7 @@ export function Sky() {
         return { L, depth };
       });
       live.length = 0;
-      const n = Math.round(W * H / 2400);
+      const n = Math.round(W * H / 5200);
       for (let i = 0; i < n; i++) { const m = Math.pow(rnd(), 2.4); live.push({ x: rnd() * W, y: rnd() * H * 1.5, r: .75 + m * 1.25, L: .45 + m * .55, ph: rnd() * 6.28, sp: .4 + rnd() * 1.6, tw: .2 + rnd() * .5 }); }
     };
     const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; paintBase(); paintField(); };

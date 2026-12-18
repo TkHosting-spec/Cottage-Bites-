@@ -1,6 +1,6 @@
 // Millionaire Habits OS: offline shell. Pages network-first, static files cache-first, /api never cached.
-const V = 'proof-v3';
-self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/crown.png', '/sky/banner-bg.jpg'])).then(() => self.skipWaiting())); });
+const V = 'proof-v4';
+self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/crown.png', '/sky/night.jpg'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
