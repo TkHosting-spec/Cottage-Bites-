@@ -68,7 +68,7 @@ async function useToken(env, t, kind) {
   return r.user_id;
 }
 
-// ---------- email (Resend or Brevo, chosen by EMAIL_PROVIDER; key in the EMAIL_API_KEY secret)
+// ---------- email (Resend, Brevo or Mailjet, chosen by EMAIL_PROVIDER; key in the EMAIL_API_KEY secret)
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function mailHtml(title, lines, button, link, foot) {
   return `<!doctype html><html><body style="margin:0;background:#090B10;font-family:Inter,Helvetica,Arial,sans-serif;color:#E9EEF6">
@@ -96,6 +96,11 @@ export async function sendMail(env, to, subject, html, text) {
       const m = from.match(/^(.*)<(.+)>$/), sender = m ? { name: m[1].trim(), email: m[2].trim() } : { email: from };
       res = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' },
         body: JSON.stringify({ sender, to: [{ email: to }], subject, htmlContent: html, textContent: text }) });
+    } else if (provider === 'mailjet') {
+      // EMAIL_API_KEY holds "apiKey:secretKey"
+      const m = from.match(/^(.*)<(.+)>$/), sender = m ? { Name: m[1].trim(), Email: m[2].trim() } : { Email: from };
+      res = await fetch('https://api.mailjet.com/v3.1/send', { method: 'POST', headers: { authorization: 'Basic ' + btoa(key), 'content-type': 'application/json' },
+        body: JSON.stringify({ Messages: [{ From: sender, To: [{ Email: to }], Subject: subject, HTMLPart: html, TextPart: text }] }) });
     } else return false;
     if (!res.ok) console.error('email', provider, res.status, (await res.text()).slice(0, 300));
     return res.ok;
