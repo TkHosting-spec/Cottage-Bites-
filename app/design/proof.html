@@ -1,0 +1,190 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Proof screens</title>
+<style>
+@font-face{font-family:'IT';font-weight:400;src:url(inter-tight-latin-400-normal.woff2)}
+@font-face{font-family:'IT';font-weight:500;src:url(inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:'IT';font-weight:600;src:url(inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:'IT';font-weight:700;src:url(inter-tight-latin-700-normal.woff2)}
+:root{--bg:#090B10;--navy:#0B0E14;--deep:#171D29;--blue:#397DFF;--glow:#8DB5FF;--card:#E9EEF6;--line:#C9D1DE;--grey:#4A5670;--dim:#2A3448;--t2:#A3AEC2;--t3:#6B768C;--b:rgba(255,255,255,.07);--s:rgba(23,29,41,.7)}
+*{box-sizing:border-box;margin:0}
+body{background:#05060A;color:var(--card);font-family:IT,system-ui,sans-serif;-webkit-font-smoothing:antialiased;width:1560px;padding:56px 60px 64px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px}
+.head h1{font-size:44px;font-weight:600;letter-spacing:-.02em}.head h1 span{color:var(--blue)}
+.head p{color:var(--t2);font-size:17px;margin-top:8px;max-width:760px;line-height:1.45}
+.head img{height:64px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px}
+.cap{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--glow);text-transform:uppercase;margin:0 0 12px 4px}
+.cap small{display:block;color:var(--t3);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px;margin-top:3px}
+.ph{position:relative;width:340px;height:736px;border-radius:44px;background:radial-gradient(130% 40% at 100% 0%,rgba(57,125,255,.13),transparent 60%),var(--bg);border:1px solid rgba(255,255,255,.09);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 6px #0d1017}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#D9E3F2aa,transparent),radial-gradient(1px 1px at 82% 9%,#D9E3F288,transparent),radial-gradient(1.2px 1.2px at 64% 30%,#D9E3F266,transparent),radial-gradient(1px 1px at 30% 62%,#D9E3F244,transparent),radial-gradient(1px 1px at 90% 70%,#D9E3F255,transparent),radial-gradient(1px 1px at 8% 88%,#D9E3F244,transparent);pointer-events:none}
+.in{position:relative;padding:50px 20px 0;height:100%}
+.sb{position:absolute;top:16px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#cfd6e2}
+.t{font-size:26px;font-weight:700;letter-spacing:-.02em}.sub{color:var(--t2);font-size:13.5px;margin-top:4px}
+.k{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--t3);text-transform:uppercase}
+.card{background:var(--s);border:1px solid var(--b);border-radius:20px;padding:16px;backdrop-filter:blur(8px)}
+.row{display:flex;align-items:center;gap:12px}
+.blue{color:var(--blue)}.glow{color:var(--glow)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:99px;background:rgba(57,125,255,.14);color:var(--glow);font-size:12px;font-weight:600}
+.pill.g{background:rgba(255,255,255,.06);color:var(--t2)}
+.pro{font-size:10px;font-weight:700;letter-spacing:.1em;padding:3px 7px;border-radius:6px;background:linear-gradient(135deg,#397DFF,#8DB5FF);color:#06080d}
+.tab{position:absolute;left:0;right:0;bottom:0;height:78px;background:rgba(9,11,16,.92);border-top:1px solid var(--b);display:flex;justify-content:space-around;padding-top:12px}
+.tab div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--t3)}
+.tab div.on{color:var(--card)}.tab svg{width:22px;height:22px}
+.tab div.on svg{color:var(--blue)}
+.btn{height:48px;border-radius:14px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(57,125,255,.35)}
+.btn.s{background:rgba(255,255,255,.06);color:var(--card);box-shadow:none;border:1px solid var(--b)}
+/* chat */
+.bub{max-width:82%;padding:11px 14px;border-radius:18px;font-size:14px;line-height:1.42;margin-bottom:10px}
+.ai{background:var(--deep);border:1px solid var(--b);border-bottom-left-radius:6px}
+.me{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.opt{display:inline-flex;height:34px;align-items:center;padding:0 13px;border-radius:99px;border:1px solid rgba(141,181,255,.35);color:var(--glow);font-size:13px;font-weight:500;margin:0 6px 8px 0}
+/* orb avatar */
+.orb{border-radius:50%;position:relative;flex:none;background:radial-gradient(circle at 35% 30%,#cfe0ff,#5b8fff 35%,#1a3a8a 70%,#0b1430);box-shadow:0 0 30px rgba(57,125,255,.45)}
+.orb.b{background:radial-gradient(circle at 35% 30%,#fff,#9fb4d6 35%,#3a4a68 70%,#101624)}
+.orb.c{background:conic-gradient(from 200deg,#397DFF,#8DB5FF,#E9EEF6,#397DFF);}
+.orb.d{background:radial-gradient(circle at 60% 35%,#8DB5FF,#2a5ad8 45%,#0b1430)}
+.orb.e{background:linear-gradient(160deg,#E9EEF6,#4A5670 60%,#171D29)}
+.orb.f{background:radial-gradient(circle at 30% 70%,#397DFF,#171D29 70%)}
+.orb i{position:absolute;inset:18%;border-radius:50%;border:1.5px solid rgba(255,255,255,.35)}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.bar b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#397DFF,#8DB5FF)}
+.seg{display:flex;background:rgba(255,255,255,.05);border-radius:12px;padding:3px;gap:3px}.seg span{flex:1;text-align:center;font-size:13px;font-weight:600;padding:8px 0;border-radius:9px;color:var(--t2)}.seg span.on{background:var(--deep);color:var(--card);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+.lb{display:flex;align-items:center;gap:11px;padding:10px 4px;border-bottom:1px solid var(--b)}
+.lb .n{width:22px;font-size:13px;font-weight:600;color:var(--t3);text-align:center}
+.av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--dim);color:var(--card);flex:none}
+.lb .x{flex:1}.lb .x b{font-size:14px;font-weight:600;display:block}.lb .x small{font-size:12px;color:var(--t3)}
+.lb .v{font-size:15px;font-weight:600}
+</style></head><body>
+<div class="head"><div><h1>Proof <span>·</span> <span style="color:var(--t2);font-weight:500">by Millionaire Habits OS</span></h1>
+<p>Your AI mentor learns what you want, then keeps score of what you actually do. Eight key screens, house palette and Inter Tight. Working name: Proof.</p></div><img src="crown.png"></div>
+<div class="grid">
+
+<!-- 1 Onboarding interview -->
+<div><div class="cap">1 · First open<small>The mentor interviews you</small></div>
+<div class="ph"><div class="stars"></div><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+<div class="row" style="justify-content:space-between;margin-bottom:16px"><div class="k">Getting to know you</div><div class="k glow">3 / 6</div></div>
+<div class="bar" style="margin-bottom:22px"><b style="width:50%"></b></div>
+<div class="row" style="margin-bottom:14px"><div class="orb" style="width:44px;height:44px"><i></i></div><div><b style="font-size:15px">Your mentor</b><div class="sub" style="margin:0">Listening</div></div></div>
+<div class="bub ai">What do you want to have achieved by this time next year?</div>
+<div class="bub me">Make $2k a month from my own online store, so I'm not relying only on my job.</div>
+<div class="bub ai">Good. Be honest: what are you actually doing about it right now, each week?</div>
+<div style="margin-top:6px"><span class="opt">Nothing yet</span><span class="opt">A few hours</span><span class="opt">Every day</span><span class="opt">I keep starting and stopping</span></div>
+<div class="card row" style="position:absolute;left:20px;right:20px;bottom:30px;padding:10px 10px 10px 16px;border-radius:16px"><span style="flex:1;color:var(--t3);font-size:14px">Type, or hold to talk…</span><div class="orb" style="width:38px;height:38px;box-shadow:none;background:var(--blue)"></div></div>
+</div></div></div>
+
+<!-- 2 Scoreboard -->
+<div><div class="cap">2 · Scoreboard<small>Planned vs what you actually did</small></div>
+<div class="ph"><div class="stars"></div><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+<div class="t">Today</div><div class="sub">Thursday · Day 23 streak 🔥</div>
+<div class="seg" style="margin:16px 0"><span class="on">Day</span><span>Month</span><span>Year</span></div>
+<div class="card" style="display:flex;align-items:center;gap:18px">
+<svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="9"/><circle cx="52" cy="52" r="44" fill="none" stroke="#397DFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="276" stroke-dasharray="276" stroke-dashoffset="61" transform="rotate(-90 52 52)"/><text x="52" y="57" text-anchor="middle" fill="#E9EEF6" font-size="28" font-weight="300" font-family="IT">78</text></svg>
+<div><div class="k">Proof score</div><div style="font-size:15px;font-weight:600;margin-top:6px">4 of 5 done</div><div class="sub">Top 12% of your league today</div></div></div>
+<div class="k" style="margin:20px 0 10px">Plan → Proof</div>
+<div class="card" style="padding:4px 16px">
+<div class="lb"><span class="x"><b>Ship store homepage</b><small>Planned 2h · Did 2h 20m</small></span><span class="pill">✓ Done</span></div>
+<div class="lb"><span class="x"><b>Post 1 TikTok</b><small>Planned 1 · Did 1</small></span><span class="pill">✓ Done</span></div>
+<div class="lb"><span class="x"><b>Read 20 pages</b><small>Planned 20 · Did 8</small></span><span class="pill g">40%</span></div>
+<div class="lb" style="border:0"><span class="x"><b>Gym</b><small>Planned 6pm</small></span><span class="pill g">Later</span></div></div>
+<div class="card row" style="margin-top:14px;padding:12px 14px"><div class="orb" style="width:34px;height:34px;box-shadow:none"><i></i></div><span style="font-size:13px;line-height:1.4;color:var(--t2)">"Reading's slipped 3 days running. 10 pages before bed?"</span></div>
+</div><div class="tab"><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Score</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Mentor</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/></svg>Leagues</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>Social</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>You</div></div></div></div>
+
+<!-- 3 Month -->
+<div><div class="cap">3 · Month & Year<small>The trend you can't argue with</small></div>
+<div class="ph"><div class="stars"></div><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+<div class="t">December</div><div class="sub">Your plan vs your proof</div>
+<div class="seg" style="margin:16px 0"><span>Day</span><span class="on">Month</span><span>Year</span></div>
+<div class="card"><div class="row" style="justify-content:space-between"><div><div class="k">Kept</div><div style="font-size:40px;font-weight:300;margin-top:4px">71<span style="font-size:20px;color:var(--t3)">%</span></div></div><span class="pill">▲ 9% vs Nov</span></div>
+<svg width="100%" height="120" viewBox="0 0 280 120" style="margin-top:10px"><g fill="rgba(255,255,255,.06)">
+<rect x="2" y="20" width="10" height="100" rx="3"/><rect x="18" y="20" width="10" height="100" rx="3"/><rect x="34" y="20" width="10" height="100" rx="3"/><rect x="50" y="20" width="10" height="100" rx="3"/><rect x="66" y="20" width="10" height="100" rx="3"/><rect x="82" y="20" width="10" height="100" rx="3"/><rect x="98" y="20" width="10" height="100" rx="3"/><rect x="114" y="20" width="10" height="100" rx="3"/><rect x="130" y="20" width="10" height="100" rx="3"/><rect x="146" y="20" width="10" height="100" rx="3"/><rect x="162" y="20" width="10" height="100" rx="3"/><rect x="178" y="20" width="10" height="100" rx="3"/><rect x="194" y="20" width="10" height="100" rx="3"/><rect x="210" y="20" width="10" height="100" rx="3"/><rect x="226" y="20" width="10" height="100" rx="3"/><rect x="242" y="20" width="10" height="100" rx="3"/><rect x="258" y="20" width="10" height="100" rx="3"/></g>
+<g fill="#397DFF"><rect x="2" y="70" width="10" height="50" rx="3"/><rect x="18" y="60" width="10" height="60" rx="3"/><rect x="34" y="88" width="10" height="32" rx="3"/><rect x="50" y="50" width="10" height="70" rx="3"/><rect x="66" y="45" width="10" height="75" rx="3"/><rect x="82" y="95" width="10" height="25" rx="3"/><rect x="98" y="40" width="10" height="80" rx="3"/><rect x="114" y="38" width="10" height="82" rx="3"/><rect x="130" y="55" width="10" height="65" rx="3"/><rect x="146" y="30" width="10" height="90" rx="3"/><rect x="162" y="34" width="10" height="86" rx="3"/><rect x="178" y="60" width="10" height="60" rx="3"/><rect x="194" y="28" width="10" height="92" rx="3"/><rect x="210" y="26" width="10" height="94" rx="3"/><rect x="226" y="32" width="10" height="88" rx="3"/><rect x="242" y="24" width="10" height="96" rx="3"/><rect x="258" y="22" width="10" height="98" rx="3" fill="#8DB5FF"/></g></svg>
+<div class="row" style="justify-content:space-between;font-size:11px;color:var(--t3);margin-top:6px"><span>1 Dec</span><span>Today</span></div></div>
+<div class="k" style="margin:20px 0 10px">Goal: $2k / month store</div>
+<div class="card"><div class="row" style="justify-content:space-between;font-size:13px;margin-bottom:8px"><span>Store built</span><span class="glow">80%</span></div><div class="bar"><b style="width:80%"></b></div>
+<div class="row" style="justify-content:space-between;font-size:13px;margin:14px 0 8px"><span>Content posted</span><span class="glow">18 / 30</span></div><div class="bar"><b style="width:60%"></b></div>
+<div class="row" style="justify-content:space-between;font-size:13px;margin:14px 0 8px"><span>Hours worked</span><span class="glow">41 / 60</span></div><div class="bar"><b style="width:68%"></b></div></div>
+</div></div></div>
+
+<!-- 4 Mentor call -->
+<div><div class="cap">4 · Mentor call <span class="pro" style="vertical-align:2px">PRO</span><small>Voice & video-style sessions</small></div>
+<div class="ph" style="background:radial-gradient(80% 50% at 50% 36%,rgba(57,125,255,.28),transparent 70%),#06080d"><div class="stars"></div><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in" style="text-align:center">
+<div class="pill g" style="margin-top:4px">● 04:12</div>
+<div style="position:relative;width:220px;height:220px;margin:46px auto 0">
+<div style="position:absolute;inset:-34px;border-radius:50%;border:1px solid rgba(141,181,255,.16)"></div><div style="position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(141,181,255,.28)"></div>
+<div class="orb" style="width:220px;height:220px;box-shadow:0 0 90px rgba(57,125,255,.55)"><i style="inset:22%"></i><i style="inset:38%;border-color:rgba(255,255,255,.55)"></i></div></div>
+<div style="font-size:22px;font-weight:700;margin-top:52px">The Founder</div><div class="sub">Blunt. Numbers first. Builds businesses.</div>
+<svg width="200" height="40" viewBox="0 0 200 40" style="margin:18px auto 0;display:block"><g fill="#8DB5FF">
+<rect x="10" y="16" width="4" height="8" rx="2"/><rect x="22" y="10" width="4" height="20" rx="2"/><rect x="34" y="4" width="4" height="32" rx="2"/><rect x="46" y="12" width="4" height="16" rx="2"/><rect x="58" y="6" width="4" height="28" rx="2"/><rect x="70" y="14" width="4" height="12" rx="2"/><rect x="82" y="2" width="4" height="36" rx="2"/><rect x="94" y="9" width="4" height="22" rx="2"/><rect x="106" y="5" width="4" height="30" rx="2"/><rect x="118" y="13" width="4" height="14" rx="2"/><rect x="130" y="7" width="4" height="26" rx="2"/><rect x="142" y="15" width="4" height="10" rx="2"/><rect x="154" y="10" width="4" height="20" rx="2"/><rect x="166" y="16" width="4" height="8" rx="2"/><rect x="178" y="18" width="4" height="4" rx="2"/></g></svg>
+<div class="card" style="margin-top:16px;text-align:left;font-size:14px;line-height:1.45">"You planned five product videos this week and posted one. What got in the way: time, or fear of posting?"</div>
+<div class="row" style="justify-content:center;gap:22px;position:absolute;left:0;right:0;bottom:38px">
+<div class="av" style="width:56px;height:56px;background:rgba(255,255,255,.08)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9EEF6" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div>
+<div class="av" style="width:66px;height:66px;background:#E5484D"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+<div class="av" style="width:56px;height:56px;background:rgba(255,255,255,.08)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9EEF6" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div></div>
+</div></div></div>
+
+<!-- 5 Mentor library -->
+<div><div class="cap">5 · Mentor library <span class="pro" style="vertical-align:2px">PRO</span><small>Search, filter, recommended for your goal</small></div>
+<div class="ph"><div class="stars"></div><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+<div class="t">Mentors</div><div class="sub">Pick who coaches you this week</div>
+<div class="card row" style="margin:16px 0 12px;padding:11px 14px;border-radius:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B768C" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span style="color:var(--t3);font-size:14px">Search mentors or goals</span></div>
+<div style="white-space:nowrap;overflow:hidden;margin-bottom:16px"><span class="pill">Business</span> <span class="pill g">Money</span> <span class="pill g">Fitness</span> <span class="pill g">Creative</span> <span class="pill g">Sales</span></div>
+<div class="card" style="background:linear-gradient(135deg,rgba(57,125,255,.22),rgba(23,29,41,.7));border-color:rgba(141,181,255,.25)">
+<div class="k glow">Best for your goal</div>
+<div class="row" style="margin-top:12px"><div class="orb" style="width:58px;height:58px"><i></i></div><div style="flex:1"><b style="font-size:17px">The Founder</b><div class="sub" style="margin-top:2px">Starting & scaling a business</div></div></div>
+<div class="row" style="gap:10px;margin-top:14px"><div class="btn" style="flex:1;height:40px;font-size:14px">Call</div><div class="btn s" style="flex:1;height:40px;font-size:14px">Chat</div></div></div>
+<div class="row" style="gap:12px;margin-top:12px">
+<div class="card" style="flex:1;padding:14px"><div class="orb b" style="width:44px;height:44px"><i></i></div><b style="display:block;font-size:14px;margin-top:10px">The Closer</b><div class="sub" style="font-size:12px">Sales & confidence</div></div>
+<div class="card" style="flex:1;padding:14px"><div class="orb d" style="width:44px;height:44px"><i></i></div><b style="display:block;font-size:14px;margin-top:10px">The Athlete</b><div class="sub" style="font-size:12px">Discipline & body</div></div></div>
+<div class="row" style="gap:12px;margin-top:12px">
+<div class="card" style="flex:1;padding:14px"><div class="orb c" style="width:44px;height:44px"><i></i></div><b style="display:block;font-size:14px;margin-top:10px">The Creator</b><div class="sub" style="font-size:12px">Content & audience</div></div>
+<div class="card" style="flex:1;padding:14px"><div class="orb e" style="width:44px;height:44px"><i></i></div><b style="display:block;font-size:14px;margin-top:10px">The Investor</b><div class="sub" style="font-size:12px">Long-term money</div></div></div>
+</div><div class="tab"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Score</div><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Mentor</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/></svg>Leagues</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>Social</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>You</div></div></div></div>
+
+<!-- 6 Leagues -->
+<div><div class="cap">6 · Worldwide leagues<small>Compete by category, see who's above you</small></div>
+<div class="ph"><div class="stars"></div><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+<div class="t">Sapphire League</div><div class="sub">Business · resets Sunday</div>
+<div style="white-space:nowrap;overflow:hidden;margin:14px 0"><span class="pill">Business</span> <span class="pill g">Fitness</span> <span class="pill g">Learning</span> <span class="pill g">Friends</span></div>
+<div class="card" style="text-align:center;background:linear-gradient(180deg,rgba(57,125,255,.18),rgba(23,29,41,.7))"><div class="k">Your rank</div><div style="font-size:44px;font-weight:300;margin:4px 0">#7 <span style="font-size:15px;color:var(--t3);font-weight:500">of 30</span></div><div class="sub" style="margin:0">142 pts to the promotion zone ▲</div></div>
+<div class="card" style="padding:2px 14px;margin-top:14px">
+<div class="lb"><span class="n">1</span><span class="av" style="background:#397DFF">AK</span><span class="x"><b>akin.builds</b><small>🇳🇬 · 41-day streak</small></span><span class="v">2,410</span></div>
+<div class="lb"><span class="n">2</span><span class="av">MR</span><span class="x"><b>maria_ships</b><small>🇧🇷 · 33-day streak</small></span><span class="v">2,288</span></div>
+<div class="lb"><span class="n">3</span><span class="av">JT</span><span class="x"><b>jt.capital</b><small>🇬🇧 · 28-day streak</small></span><span class="v">2,104</span></div>
+<div class="lb" style="justify-content:center;border-color:rgba(57,125,255,.4)"><span class="k glow" style="letter-spacing:.12em">Promotion zone ▲</span></div>
+<div class="lb" style="background:rgba(57,125,255,.1);margin:0 -14px;padding:10px 18px;border:0"><span class="n glow">7</span><span class="av" style="background:linear-gradient(135deg,#397DFF,#8DB5FF);color:#06080d">YOU</span><span class="x"><b>You</b><small>🔥 23-day streak</small></span><span class="v">1,962</span></div>
+<div class="lb" style="border:0"><span class="n">8</span><span class="av">SL</span><span class="x"><b>sol.learns</b><small>🇿🇦 · 12-day streak</small></span><span class="v">1,940</span></div></div>
+<div class="row" style="gap:10px;margin-top:12px"><span class="pill g">Diamond league above →</span></div>
+</div><div class="tab"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Score</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Mentor</div><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/></svg>Leagues</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>Social</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>You</div></div></div></div>
+
+<!-- 7 Social -->
+<div><div class="cap">7 · Social<small>Friends, DMs, groups, shared wins</small></div>
+<div class="ph"><div class="stars"></div><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+<div class="row" style="justify-content:space-between"><div class="t">Social</div><span class="pill">+ Add friend</span></div>
+<div class="seg" style="margin:16px 0"><span class="on">Feed</span><span>Messages</span><span>Groups</span></div>
+<div class="card"><div class="row"><span class="av" style="background:#397DFF">AK</span><div style="flex:1"><b style="font-size:14px">akin.builds</b> <span class="pill" style="height:20px;font-size:10px">Diamond</span><div class="sub" style="margin:2px 0 0;font-size:12px">2h ago</div></div></div>
+<div style="margin:12px 0;padding:14px;border-radius:14px;background:rgba(57,125,255,.12);border:1px solid rgba(141,181,255,.2)"><div class="k glow">Proof</div><div style="font-size:17px;font-weight:600;margin-top:6px">First $1,000 month 🎉</div><div class="sub" style="font-size:12px">Goal: online store · 94 days tracked</div></div>
+<div class="row" style="gap:16px;font-size:13px;color:var(--t2)"><span>🔥 Respect 128</span><span>💬 14</span></div></div>
+<div class="k" style="margin:18px 0 10px">Your groups</div>
+<div class="card" style="padding:4px 14px">
+<div class="lb"><span class="av" style="border-radius:12px;background:var(--deep)">🛒</span><span class="x"><b>Store builders</b><small>maria: posted my first ad today</small></span><span class="pill" style="height:22px">3</span></div>
+<div class="lb" style="border:0"><span class="av" style="border-radius:12px;background:var(--deep)">⏰</span><span class="x"><b>5am club · UK</b><small>12 checked in today</small></span></div></div>
+</div><div class="tab"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Score</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Mentor</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/></svg>Leagues</div><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>Social</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>You</div></div></div></div>
+
+<!-- 8 Profile -->
+<div><div class="cap">8 · Profile <span class="pro" style="vertical-align:2px">PRO THEMES</span><small>Your record, your look</small></div>
+<div class="ph"><div style="position:absolute;inset:0 0 auto;height:200px;background:radial-gradient(70% 90% at 70% 0%,rgba(57,125,255,.55),transparent 70%),linear-gradient(180deg,#132449,#090B10)"></div><div class="stars"></div><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+<div class="row" style="justify-content:flex-end"><span class="pill g">🎨 Theme</span></div>
+<div style="text-align:center;margin-top:40px"><div class="av" style="width:92px;height:92px;margin:0 auto;font-size:30px;background:linear-gradient(135deg,#397DFF,#8DB5FF);color:#06080d;border:4px solid #090B10">TK</div>
+<div style="font-size:22px;font-weight:700;margin-top:10px">tk.builds</div><div class="sub">Building an online store · Sapphire League</div></div>
+<div class="row" style="gap:8px;margin-top:18px">
+<div class="card" style="flex:1;text-align:center;padding:12px 6px"><div style="font-size:24px;font-weight:300">23</div><div class="k" style="font-size:9.5px">Streak</div></div>
+<div class="card" style="flex:1;text-align:center;padding:12px 6px"><div style="font-size:24px;font-weight:300">71%</div><div class="k" style="font-size:9.5px">Kept</div></div>
+<div class="card" style="flex:1;text-align:center;padding:12px 6px"><div style="font-size:24px;font-weight:300">#7</div><div class="k" style="font-size:9.5px">Rank</div></div></div>
+<div class="k" style="margin:18px 0 10px">Showcase</div>
+<div class="row" style="gap:8px">
+<div class="card" style="flex:1;padding:12px;text-align:center"><div style="font-size:24px">🏆</div><div style="font-size:11.5px;font-weight:600;margin-top:6px">30-day streak</div></div>
+<div class="card" style="flex:1;padding:12px;text-align:center"><div style="font-size:24px">💷</div><div style="font-size:11.5px;font-weight:600;margin-top:6px">First sale</div></div>
+<div class="card" style="flex:1;padding:12px;text-align:center"><div style="font-size:24px">📈</div><div style="font-size:11.5px;font-weight:600;margin-top:6px">Promoted ×3</div></div></div>
+<div class="row" style="gap:10px;margin-top:16px"><div class="btn" style="flex:1;height:42px;font-size:14px">Add friend</div><div class="btn s" style="flex:1;height:42px;font-size:14px">Message</div></div>
+</div></div></div>
+
+</div></body></html>
