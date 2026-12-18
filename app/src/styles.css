@@ -355,9 +355,9 @@ textarea.input{padding-top:14px}
 
 /* welcome */
 .crown-hero{position:relative;width:132px;height:132px;margin:0 auto;display:grid;place-items:center}
-.crown-hero::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(141,181,255,.7),transparent 25%,transparent 50%,rgba(57,125,255,.6),transparent 75%);
-  -webkit-mask:radial-gradient(closest-side,transparent 94%,#000 95%);mask:radial-gradient(closest-side,transparent 94%,#000 95%);animation:spin 9s linear infinite}
-.crown-hero::after{content:'';position:absolute;inset:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(57,125,255,.35),transparent);filter:blur(8px);animation:breathe 4s ease-in-out infinite}
+.crown-hero::before{content:'';position:absolute;left:50%;top:50%;width:250px;height:126px;transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid rgba(201,209,222,.08);outline:1px solid rgba(201,209,222,.04);outline-offset:26px;pointer-events:none}
+.crown-hero::after{content:'';position:absolute;inset:-30px -60px;border-radius:50%;background:radial-gradient(closest-side,rgba(57,125,255,.45),rgba(46,96,214,.16) 45%,transparent 75%);animation:breathe 5s ease-in-out infinite;pointer-events:none}
 .crown-hero img{position:relative;z-index:1;width:70px;filter:drop-shadow(0 0 18px rgba(141,181,255,.6));animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-5px)}}
 .wordmark{font-size:52px!important;letter-spacing:-.06em!important;font-weight:600}
@@ -467,10 +467,18 @@ textarea.input{padding-top:14px}
 .opening.leave{opacity:0;transform:scale(1.06);filter:blur(10px);pointer-events:none}
 @keyframes opIn{from{opacity:0}}
 /* a soft dark focal pool so the words sit in their own pocket of night */
-.op-veil{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(70% 42% at 50% 47%,rgba(9,11,16,.72),rgba(9,11,16,.38) 60%,transparent 100%),linear-gradient(180deg,rgba(9,11,16,.55),transparent 22%,transparent 78%,rgba(9,11,16,.7))}
-.op-brand{position:relative;display:flex;align-items:center;gap:10px;font-weight:600;font-size:21px;letter-spacing:-.03em;color:#E9EEF6;animation:word 1s var(--ease) .15s backwards}
-.op-brand img{width:30px;filter:drop-shadow(0 0 10px rgba(141,181,255,.7))}
+.op-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 30% at 50% 47%,rgba(11,14,20,.28),transparent 100%)}
+.op-brand{position:relative;display:flex;align-items:center;gap:16px;margin-top:10px;animation:word 1.2s var(--ease) .15s backwards}
+/* the banner lockup: crown in a soft blue glow with faint elliptical orbits, a hairline, wide-tracked caps */
+.op-crown{position:relative;width:58px;height:58px;display:grid;place-items:center}
+.op-crown::before{content:'';position:absolute;inset:-46px -70px;border-radius:50%;background:radial-gradient(closest-side,rgba(57,125,255,.42),rgba(46,96,214,.16) 45%,transparent 75%);pointer-events:none;animation:breathe 5s ease-in-out infinite}
+.op-crown .orbit{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(201,209,222,.07);transform:translate(-50%,-50%);pointer-events:none}
+.op-crown .o1{width:190px;height:96px}.op-crown .o2{width:290px;height:150px;border-color:rgba(201,209,222,.045)}
+.op-crown img{position:relative;width:52px;filter:drop-shadow(0 0 12px rgba(141,181,255,.75))}
+.op-div{width:1px;height:40px;background:linear-gradient(180deg,transparent,rgba(201,209,222,.35),transparent)}
+.op-word{display:flex;flex-direction:column;gap:5px}
+.op-word b{font-weight:500;font-size:20px;letter-spacing:.32em;color:#E3E9F3;background:linear-gradient(180deg,#FFFFFF,#C9D1DE);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.op-word small{font-weight:500;font-size:9.5px;letter-spacing:.3em;color:rgba(201,209,222,.6)}
 .op-quote{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:460px;width:100%;
   background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s var(--ease)}
 .op-quote.out{opacity:0;transform:translateY(-14px) scale(.98);filter:blur(8px)}

@@ -25,7 +25,11 @@ export default function Opening({ onDone }) {
   const len = words.length, wordGap = Math.min(.085, 1.5 / len);
   return <div class={'opening' + (leaving ? ' leave' : '')} role="dialog" aria-label="Quote of the moment">
     <div class="op-veil" />
-    <header class="op-brand"><img src="/icons/crown.png" alt="" /><span>Proof</span></header>
+    <header class="op-brand">
+      <span class="op-crown"><i class="orbit o1" /><i class="orbit o2" /><img src="/icons/crown.png" alt="" /></span>
+      <span class="op-div" />
+      <span class="op-word"><b>PROOF</b><small>MILLIONAIRE HABITS OS</small></span>
+    </header>
 
     <button class={'op-quote' + (out ? ' out' : '')} key={q.k} onClick={another} aria-label="Show another quote">
       <svg class="op-mark" viewBox="0 0 64 44" aria-hidden="true">
