@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IT;src:url(inter-tight-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:IT;src:url(inter-tight-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:IT;src:url(inter-tight-latin-600-normal.woff2);font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#090B10;overflow:hidden}
+#s{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#131a2a 0%,#0B0E14 45%,#05070b 100%);font-family:IT}
+canvas{position:absolute;inset:0}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(57,125,255,.28),rgba(57,125,255,0) 65%)}
+.crown{position:absolute;filter:drop-shadow(0 0 30px rgba(141,181,255,.35))}
+.t{position:absolute;color:#E9EEF6;font-weight:600;letter-spacing:.06em;text-align:center;width:100%}
+.t b{color:#397DFF;font-weight:600}
+.sub{position:absolute;color:#8DB5FF;font-weight:500;letter-spacing:.32em;text-align:center;width:100%;text-transform:uppercase;opacity:.85}
+.line{position:absolute;height:1px;background:linear-gradient(90deg,transparent,#397DFF,transparent)}
+.floor{position:absolute;left:0;right:0;height:40%;bottom:0;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(57,125,255,.10),transparent 70%)}
+</style></head><body><div id="s"><canvas id="c"></canvas></div>
+<script>
+const mode=location.hash.slice(1)||'icon';
+const S={icon:[1024,1024],banner:[1920,1080],splash:[1920,1080],header:[1600,640]}[mode];
+const [W,H]=S;const s=document.getElementById('s');s.style.width=W+'px';s.style.height=H+'px';
+const c=document.getElementById('c');c.width=W;c.height=H;const g=c.getContext('2d');
+let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const n=Math.round(W*H/1400);
+for(let i=0;i<n;i++){const x=r()*W,y=r()*H,z=r();const rad=z<.92?.5+r()*.7:1.1+r()*1.4;
+ // keep centre calmer
+ const dx=(x-W/2)/W,dy=(y-H/2)/H,d=Math.sqrt(dx*dx+dy*dy);const a=(.25+r()*.75)*(mode=='icon'?Math.min(1,.25+d*2):Math.min(1,.35+d*1.6));
+ g.fillStyle=r()<.25?`rgba(141,181,255,${a})`:`rgba(217,227,242,${a})`;g.beginPath();g.arc(x,y,rad,0,7);g.fill();
+ if(rad>2.1){g.fillStyle=`rgba(141,181,255,${a*.15})`;g.beginPath();g.arc(x,y,rad*4,0,7);g.fill();}}
+function star(x,y,R,col){g.save();g.translate(x,y);const gr=g.createRadialGradient(0,0,0,0,0,R*1.6);gr.addColorStop(0,'rgba(141,181,255,.5)');gr.addColorStop(1,'rgba(57,125,255,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,R*1.6,0,7);g.fill();
+ g.fillStyle=col;g.beginPath();const k=R*.13;g.moveTo(0,-R);g.quadraticCurveTo(k,-k,R,0);g.quadraticCurveTo(k,k,0,R);g.quadraticCurveTo(-k,k,-R,0);g.quadraticCurveTo(-k,-k,0,-R);g.fill();g.restore();}
+function add(html){s.insertAdjacentHTML('beforeend',html)}
+function crown(cx,cy,size){add(`<div class="glow" style="left:${cx-size}px;top:${cy-size}px;width:${size*2}px;height:${size*2}px"></div><img class="crown" src="crown.png" style="left:${cx-size/2}px;top:${cy-size/2}px;width:${size}px">`)}
+if(mode=='icon'){crown(512,520,700)}
+if(mode=='banner'){ // Discord shows banner ~960x540, top-cropped area at left; keep content central
+ add('<div class="floor"></div>');crown(960,400,420);
+ add(`<div class="t" style="top:640px;font-size:78px">MILLIONAIRE HABITS <b>OS</b></div>`);
+ add(`<div class="line" style="left:660px;width:600px;top:760px"></div>`);
+ add(`<div class="sub" style="top:790px;font-size:28px">Wealth · Systems · Decisions</div>`);
+ star(150,170,26,'#8DB5FF');star(1780,880,20,'#8DB5FF');}
+if(mode=='splash'){add('<div class="floor"></div>');crown(960,380,380);
+ add(`<div class="t" style="top:600px;font-size:84px">You're in the right room.</div>`);
+ add(`<div class="sub" style="top:730px;font-size:26px">Millionaire Habits OS · The community</div>`);
+ star(170,150,24,'#8DB5FF');star(1760,900,18,'#8DB5FF');}
+if(mode=='header'){crown(800,210,250);
+ add(`<div class="t" style="top:380px;font-size:66px">Welcome. <b>Start here.</b></div>`);
+ add(`<div class="sub" style="top:480px;font-size:22px">Read the rules · Introduce yourself · Pick your path</div>`);
+ star(110,110,18,'#8DB5FF');star(1500,540,16,'#8DB5FF');}
+</script></body></html>
