@@ -9,23 +9,24 @@ const ago = t => { const m = Math.floor((Date.now() - t) / 6e4); return m < 1 ? 
 
 function Feed({ ses, onWho }) {
   const s = useStore();
-  const [scope, setScope] = useState('world'), [posts, setPosts] = useState(null), [text, setText] = useState(''), [busy, setBusy] = useState(false);
+  const [scope, setScope] = useState('world'), [posts, setPosts] = useState(null), [text, setText] = useState(''), [busy, setBusy] = useState(false), [open, setOpen] = useState(false);
   const load = () => feed(scope).then(r => setPosts(r.posts)).catch(e => { setPosts([]); toast(errText(e)); });
   useEffect(() => { setPosts(null); load(); }, [scope]);
   const st = streaks(s), sc = dayScore(s);
   const ideas = [st.current >= 3 && `${st.current}-day streak and counting.`, sc >= 100 && 'Finished my whole plan today.', s.profile.goal && `Working on: ${s.profile.goal}. Day ${Math.max(1, Math.ceil((Date.now() - s.createdAt) / 864e5))}.`].filter(Boolean);
   const share = async e => {
     e && e.preventDefault(); const t = text.trim(); if (!t) return; setBusy(true);
-    try { await postWin(t); addWin(t, true); setText(''); toast('Shared.'); load(); } catch (er) { toast(errText(er)); } finally { setBusy(false); }
+    try { await postWin(t); addWin(t, true); setText(''); setOpen(false); toast('Shared.'); load(); } catch (er) { toast(errText(er)); } finally { setBusy(false); }
   };
   return <>
-    <form class="card" onSubmit={share}>
-      <div class="kicker">Share a win</div>
-      <textarea class="input" style={{ height: 76, padding: 12, marginTop: 10, resize: 'none', lineHeight: 1.4 }} maxLength={280} value={text} onInput={e => setText(e.currentTarget.value)} placeholder="What did you actually get done?" aria-label="Your win" />
-      {ideas.length > 0 && !text && <div style={{ marginTop: 10 }}>{ideas.map(i => <button type="button" class="opt" onClick={() => setText(i)}>{i}</button>)}</div>}
-      <button class="btn primary sm" style={{ marginTop: 10 }} disabled={!text.trim() || busy}>Share</button>
-    </form>
-    <div class="chips" style={{ margin: '16px 0 10px' }}>{[['world', 'Everyone'], ['friends', 'Friends']].map(([k, l]) => <button class={'chip' + (scope === k ? ' on' : '')} onClick={() => setScope(k)}>{l}</button>)}</div>
+    {/* one quiet line until you tap it; the composer only opens when you want it */}
+    {!open ? <button class="card share-line" onClick={() => setOpen(true)}><span class="faint">Share a win…</span><Icon n="send" size={18} /></button>
+      : <form class="card" onSubmit={share}>
+      <textarea class="input" autoFocus style={{ height: 84, padding: 14, resize: 'none', lineHeight: 1.45 }} maxLength={280} value={text} onInput={e => setText(e.currentTarget.value)} placeholder="What did you actually get done?" aria-label="Your win" />
+      {ideas.length > 0 && !text && <div style={{ marginTop: 12 }}>{ideas.map(i => <button type="button" class="opt" onClick={() => setText(i)}>{i}</button>)}</div>}
+      <div style={{ display: 'flex', gap: 10, marginTop: 12 }}><button type="button" class="btn sm" onClick={() => { setOpen(false); setText(''); }}>Cancel</button><button class="btn primary sm" disabled={!text.trim() || busy}>Share</button></div>
+    </form>}
+    <div class="chips" style={{ margin: '28px 0 14px' }}>{[['world', 'Everyone'], ['friends', 'Friends']].map(([k, l]) => <button class={'chip' + (scope === k ? ' on' : '')} onClick={() => setScope(k)}>{l}</button>)}</div>
     <div class="card flush">
       {posts === null && <div class="post faint">Loading…</div>}
       {posts && posts.length === 0 && <Empty icon="trophy" title="Nothing here yet" text={scope === 'friends' ? 'Add friends to see their wins.' : 'Be the first to share a win.'} />}

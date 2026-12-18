@@ -34,7 +34,7 @@ export function Sky() {
     const paintField = () => {
       field = [[.05, .55], [.14, .3]].map(([depth, share]) => {
         const L = document.createElement('canvas'); L.width = Math.round(W * dpr); L.height = Math.round(H * 1.5 * dpr); const g = L.getContext('2d');
-        const n = Math.round(W * H / 300 * share);
+        const n = Math.round(W * H / 430 * share);   // banner-dense, eased slightly so text always reads cleanly
         for (let i = 0; i < n; i++) {
           const x = rnd() * L.width, y = rnd() * L.height, m = Math.pow(rnd(), 3), r = (.32 + m * .55) * dpr;
           g.globalAlpha = .25 + m * .6; g.fillStyle = m > .5 ? '#FFFFFF' : '#D9E3F2';
@@ -43,7 +43,7 @@ export function Sky() {
         return { L, depth };
       });
       live.length = 0;
-      const n = Math.round(W * H / 1500);
+      const n = Math.round(W * H / 2400);
       for (let i = 0; i < n; i++) { const m = Math.pow(rnd(), 2.4); live.push({ x: rnd() * W, y: rnd() * H * 1.5, r: .75 + m * 1.25, L: .45 + m * .55, ph: rnd() * 6.28, sp: .4 + rnd() * 1.6, tw: .2 + rnd() * .5 }); }
     };
     const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; paintBase(); paintField(); };

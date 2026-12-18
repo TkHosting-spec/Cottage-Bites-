@@ -504,3 +504,27 @@ textarea.input{padding-top:14px}
 .op-orb:active .core{transform:scale(.9)}
 .op-hint{font-size:12.5px;color:#4A5670;letter-spacing:.02em;color:rgba(201,209,222,.5)}
 @media (prefers-reduced-motion:reduce){.opening,.op-text span,.op-mark,.op-rule,.op-who,.op-foot,.op-brand{animation-duration:.01s!important;animation-delay:0s!important}.op-orb .core{animation:none}}
+
+/* ---------- calm layer: breathing room and a clear hierarchy (one accent per screen, quiet section labels) */
+.page{padding-left:22px;padding-right:22px}
+.top{margin-bottom:30px}
+.sec2{margin-top:38px}
+.sec-h{margin:0 2px 12px}
+/* section labels are quiet sentence-case captions, not glowing all-caps tags */
+.sec-h h2{font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text3)}
+.sec-h h2::before{display:none}
+/* the star marker stays only on the one highlighted label inside a hero card */
+.kicker::before{width:6px;height:6px;opacity:.85}
+.card{padding:22px}
+.card.flush{padding:4px 0}
+.li{min-height:68px;padding:14px 20px;gap:16px}
+.stat{padding:16px 15px}
+.chips{gap:8px}
+.opt{margin:0 8px 10px 0}
+/* notifications float above the dock and composer, never over a page title */
+.toast{top:auto;bottom:calc(172px + var(--safe-b));max-width:calc(100% - 48px);padding:10px 16px 10px 12px;font-size:14px;border-radius:16px}
+.toast svg{animation:none}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px) scale(.96)}}
+.share-line{display:flex;align-items:center;justify-content:space-between;width:100%;padding:18px 22px;font:inherit;font-size:15px;color:var(--glow);cursor:pointer;text-align:left}
+.toast{bottom:calc(104px + var(--safe-b))}
+body:has(.composer) .toast,body:has(.drill) .toast{bottom:calc(172px + var(--safe-b))}
