@@ -45,6 +45,7 @@ async function userFrom(req, env) {
   return s;
 }
 const isPro = u => u.pro_until > Date.now();
+const x0 = b => typeof b.username === 'string' && b.username.length > 0;
 const NAME_OK = /^[\p{L}\p{M}][\p{L}\p{M} .'’&-]{1,59}$/u, FSLUG = /^[a-z0-9-]{2,40}$/;
 const slugOf = n => n.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const pub = u => ({ id: u.id, name: u.username, league: u.league, leagueName: LEAGUES[u.league], streak: u.streak, best: u.best_streak, integrity: u.integrity, pro: isPro(u), goal: u.goal || '', theme: isPro(u) ? (u.theme || 'night') : 'night' });
@@ -110,9 +111,16 @@ async function route(req, env, url, p) {
 
   // ---------- admin (testing + support). Needs the ADMIN_KEY secret.
   if (p.startsWith('/api/admin/')) {
+    // either the ADMIN_KEY secret, or a signed-in account marked as admin (the in-app review page)
     const k = req.headers.get('x-admin-key') || '';
-    if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 16 || !safeEqual(await sha(k), await sha(env.ADMIN_KEY))) return err('forbidden', 403);
+    const keyOk = !!k && !!env.ADMIN_KEY && env.ADMIN_KEY.length >= 16 && safeEqual(await sha(k), await sha(env.ADMIN_KEY));
+    const au = keyOk ? null : await userFrom(req, env);
+    if (!keyOk && !(au && au.admin && !au.banned)) return err('forbidden', 403);
     const b = await body(req);
+    if (p === '/api/admin/make-admin' && keyOk && x0(b)) {   // key only: an admin account can't create more admins
+      const r = await env.DB.prepare('UPDATE users SET admin = ? WHERE username = ?').bind(b.admin === false ? 0 : 1, b.username).run();
+      return json({ ok: r.meta.changes === 1 });
+    }
     const x = b.username ? await env.DB.prepare('SELECT * FROM users WHERE username = ?').bind(b.username).first() : null;
     if (p === '/api/admin/figure-requests') {
       const r = await env.DB.prepare(`SELECT slug, MIN(name) AS name, COUNT(*) AS votes, MIN(created_at) AS first FROM figure_requests WHERE status = 'pending' GROUP BY slug ORDER BY votes DESC, first LIMIT 200`).all();
@@ -124,6 +132,10 @@ async function route(req, env, url, p) {
         env.DB.prepare('INSERT INTO figures (slug, name, known, cats, added_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(slug) DO UPDATE SET name = excluded.name, known = excluded.known, cats = excluded.cats').bind(b.slug, String(b.name).trim(), String(b.known || 'Their publicly known approach').slice(0, 80), cats, Date.now()),
         env.DB.prepare(`UPDATE figure_requests SET status = 'approved' WHERE slug = ?`).bind(b.slug)
       ]);
+      return json({ ok: true });
+    }
+    if (p === '/api/admin/figure-remove' && FSLUG.test(b.slug || '')) {
+      await env.DB.batch([env.DB.prepare('DELETE FROM figures WHERE slug = ?').bind(b.slug), env.DB.prepare(`UPDATE figure_requests SET status = 'declined' WHERE slug = ?`).bind(b.slug)]);
       return json({ ok: true });
     }
     if (p === '/api/admin/figure-decline' && FSLUG.test(b.slug || '')) {
@@ -213,7 +225,7 @@ async function route(req, env, url, p) {
 
   if (p === '/api/me' && M === 'GET') {
     u = await settle(env, u);
-    return json({ user: pub(u), lastMove: u.lastMove || 0, week: weekKey(), leagues: LEAGUES, billing: !!env.BILLING_PROVIDER });
+    return json({ user: { ...pub(u), admin: !!u.admin }, lastMove: u.lastMove || 0, week: weekKey(), leagues: LEAGUES, billing: !!env.BILLING_PROVIDER });
   }
 
   if (p === '/api/account' && M === 'DELETE') {

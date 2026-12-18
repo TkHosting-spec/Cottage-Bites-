@@ -1,6 +1,7 @@
 -- Run once on a database created before Proof (v2).
 ALTER TABLE users ADD COLUMN goal TEXT;
 ALTER TABLE users ADD COLUMN theme TEXT;
+ALTER TABLE users ADD COLUMN admin INTEGER NOT NULL DEFAULT 0;
 CREATE TABLE IF NOT EXISTS friends (
   a INTEGER NOT NULL,              -- smaller user id
   b INTEGER NOT NULL,

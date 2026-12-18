@@ -120,3 +120,9 @@ export const ERR = {
   auth: 'Log in first.'
 };
 export const errText = e => ERR[e && e.code] || 'Something went wrong. Try again.';
+
+// review page (signed-in admin account; the worker checks admin on every call)
+export const adminPending = () => call('/admin/figure-requests', { method: 'POST', body: {} });
+export const adminApprove = f => call('/admin/figure-approve', { method: 'POST', body: f });
+export const adminDecline = slug => call('/admin/figure-decline', { method: 'POST', body: { slug } });
+export const adminRemove = slug => call('/admin/figure-remove', { method: 'POST', body: { slug } });

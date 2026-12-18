@@ -59,6 +59,7 @@ export default function You() {
 
     <Section title="Plan">
       <div class="card flush">
+        {ses && ses.user && ses.user.admin && <Row href="#/review" icon="list" title="Requests to review" sub="Approve people for Learn from" />}
         <Row href="#/plan" icon="list" title="Your daily plan" sub={`${s.plan.filter(p => !p.archived).length} items`} />
         <Row href="#/plans" icon="bolt" title={pro ? 'Proof Pro' : 'Proof Free'} sub={pro ? 'Voice calls, Learn from mode, themes, sync' : 'Voice calls, Learn from mode, 150 mentor messages a day'} value={pro ? 'Active' : 'Upgrade'} />
         {pro && <Row icon="sync" title="Sync now" sub="Back up and pull from your other devices" chev={false} onClick={async () => { try { toast((await syncNow()) === 'pulled' ? 'Synced from your other device.' : 'Backed up.'); } catch (e) { toast(errText(e)); } }} />}

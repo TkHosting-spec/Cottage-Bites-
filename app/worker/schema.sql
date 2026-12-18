@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS users (
   partner_id INTEGER,
   invite_code TEXT,
   banned INTEGER NOT NULL DEFAULT 0,
+  admin INTEGER NOT NULL DEFAULT 0,
   goal TEXT,
   theme TEXT
 );
