@@ -11,6 +11,10 @@ export default function Mentor() {
   const thread = s.threads[m.id] || [];
   const [text, setText] = useState(''), [busy, setBusy] = useState(false), [rec, setRec] = useState(null);
   const end = useRef(null);
+  // suggested questions come from this person's own goal, blocker and plan, never a stock list
+  const cut = (t, n = 34) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
+  const pf = s.profile || {}, live = s.plan.filter(x => !x.archived);
+  const chips = [pf.goal && `Next step toward “${cut(pf.goal)}”?`, pf.blocker && `Help me with “${cut(pf.blocker, 30)}”`, live[0] && `Make “${cut(live[0].title, 26)}” stick`].filter(Boolean);
   useEffect(() => { end.current && end.current.scrollIntoView({ block: 'end' }); }, [thread.length, busy]);
 
   const send = async v => {
@@ -44,7 +48,7 @@ export default function Mentor() {
         {thread.length === 0 && <div class="bub ai">Tell me what’s going on today. I can see your plan and your scores.</div>}
         {thread.map(x => <div class={'bub ' + (x.role === 'user' ? 'me' : 'ai')}>{x.text}</div>)}
         {busy && <div class="bub ai"><span class="typing"><i /><i /><i /></span></div>}
-        {thread.length < 2 && !busy && <div>{['What should I do first today?', 'Why do I keep missing things?', 'Make my plan easier'].map(q => <button class="opt" onClick={() => send(q)}>{q}</button>)}</div>}
+        {thread.length < 2 && !busy && <div>{chips.map(q => <button class="opt" onClick={() => send(q)}>{q}</button>)}</div>}
         <div ref={end} />
       </div>
       <form class="composer" onSubmit={e => { e.preventDefault(); send(); }} style={{ display: 'flex', gap: 8, position: 'sticky', bottom: 'calc(88px + var(--safe-b))', paddingTop: 10, background: 'var(--bg)' }}>

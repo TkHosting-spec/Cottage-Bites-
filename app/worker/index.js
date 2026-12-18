@@ -1,7 +1,7 @@
 // Millionaire Habits OS: API + chat. Static app is served by Workers Assets.
 export { ChatRoom } from './chat.js';
 import { LINK, clean } from './chat.js';
-import { mentorReply, drillSet } from './mentor.js';
+import { mentorReply, drillSet, interviewTurn } from './mentor.js';
 
 const LEAGUES = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Sapphire', 'Diamond'];
 const COHORT = 30, PROMOTE = 7, DEMOTE = 5, MAX_WEEK_STARS = 3000;
@@ -127,6 +127,24 @@ async function route(req, env, url, p) {
       return json({ ok: true });
     }
     return err('bad_request');
+  }
+
+  // ---------- first conversation (no account needed; limited per IP, IP stored only as a daily salted hash)
+  if (p === '/api/interview' && M === 'POST') {
+    if (!env.ANTHROPIC_API_KEY) return err('ai_not_configured', 503);
+    const day = today(), cap = +(env.AI_DAILY_CAP || 3000);
+    const ip = await sha('ip:' + day + ':' + (req.headers.get('cf-connecting-ip') || 'local'));
+    const mine = await env.DB.prepare('SELECT n FROM ip_usage WHERE ip = ? AND day = ?').bind(ip, day).first();
+    const all = await env.DB.prepare('SELECT n FROM ai_usage WHERE user_id = 0 AND day = ?').bind(day).first();
+    if (mine && mine.n >= 60) return err('interview_limit', 429);
+    if (all && all.n >= cap) return err('ai_busy', 429);
+    const r = await interviewTurn(env, await body(req));
+    if (r.error) return err(r.error, r.status);
+    await env.DB.batch([
+      env.DB.prepare('INSERT INTO ip_usage (ip, day, n) VALUES (?, ?, 1) ON CONFLICT(ip, day) DO UPDATE SET n = n + 1').bind(ip, day),
+      env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (0, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(day)
+    ]);
+    return json(r);
   }
 
   // ---------- accounts

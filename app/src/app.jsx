@@ -3,6 +3,7 @@ import { Sky, installPointerLight } from './fx.jsx';
 import { useStore } from './store.js';
 import { Nav, Toaster } from './ui.jsx';
 import Onboard from './screens/Onboard.jsx';
+import Opening from './screens/Opening.jsx';
 import Score from './screens/Score.jsx';
 import Plan from './screens/Plan.jsx';
 import Mentor from './screens/Mentor.jsx';
@@ -28,8 +29,10 @@ export function App() {
   const [route, setRoute] = useState(read());
   const prev = useRef(route), tx = useRef('tx-tab');
   if (prev.current !== route) { const a = ROUTES[prev.current], b = ROUTES[route]; tx.current = !b[2] ? 'tx-push' : !a[2] && a[1] === b[1] ? 'tx-pop' : 'tx-tab'; prev.current = route; }
+  const [opening, setOpening] = useState(() => { try { return localStorage.getItem('proof.noOpening') !== '1'; } catch { return true; } });  // flag only used by automated tests
   useEffect(() => { installPointerLight(); }, []);
   useEffect(() => { const f = () => { setRoute(read()); scrollTo(0, 0); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  if (opening) return <><Sky /><Opening onDone={() => setOpening(false)} /></>;
   if (!s.onboarded) return <><Sky /><div class="shell"><main class="tx-tab"><Onboard /></main><Toaster /></div></>;
   const [Screen, tab] = ROUTES[route];
   return <><Sky /><div class="shell">

@@ -157,7 +157,7 @@ export function mentorContext(s) {
   const days = Array.from({ length: 7 }, (_, i) => { const k = addDays(today, -i); const sc = dayScore(s, k); return sc == null ? null : `${i === 0 ? 'today' : i === 1 ? 'yesterday' : k}: ${sc}%`; }).filter(Boolean);
   const plan = s.plan.filter(x => !x.archived).map(x => `${x.title} (${fmtTarget(x)}; today: ${scheduledOn(x, today) ? fmtAmount(x, (s.log[today] || {})[x.id]) : 'not scheduled'})`);
   return [
-    p.name && `Name: ${p.name}`, p.goal && `12-month goal: ${p.goal}`, p.why && `Why it matters: ${p.why}`,
+    p.name && `Name: ${p.name}`, p.interests && `Interested in: ${p.interests}`, p.goal && `12-month goal: ${p.goal}`, p.why && `Why it matters: ${p.why}`,
     p.doing && `What they do now each week: ${p.doing}`, p.blocker && `What gets in the way: ${p.blocker}`,
     plan.length && `Daily plan: ${plan.join('; ')}`, days.length && `Proof score last 7 days: ${days.join(', ')}`,
     `Current streak: ${streaks(s).current} days`

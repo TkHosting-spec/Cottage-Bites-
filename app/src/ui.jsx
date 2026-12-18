@@ -3,7 +3,23 @@ import { useCount, haptic } from './fx.jsx';
 import { createPortal } from 'preact/compat';
 
 export const STAR = 'M12 1 Q13 11 23 12 Q13 13 12 23 Q11 13 1 12 Q11 11 12 1 Z';
-export const Star = ({ size = 12, fill = '#397DFF' }) => <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} fill={fill} /></svg>;
+// A luminous star: soft halo, fine diffraction rays, a white-hot core fading into the brand blue.
+let sid = 0;
+export const Star = ({ size = 12, fill = '#397DFF', glow = true }) => {
+  const id = useRef(null); if (!id.current) id.current = 'st' + (++sid);
+  const g = id.current, lit = glow && size >= 10;
+  return <svg class="lstar" width={size} height={size} viewBox="-6 -6 36 36" style={{ overflow: 'visible' }} aria-hidden="true">
+    <defs>
+      <radialGradient id={g + 'h'}><stop offset="0" stop-color={fill} stop-opacity=".55" /><stop offset=".35" stop-color={fill} stop-opacity=".16" /><stop offset="1" stop-color={fill} stop-opacity="0" /></radialGradient>
+      <radialGradient id={g + 'c'}><stop offset="0" stop-color="#fff" /><stop offset=".22" stop-color="#EAF2FF" /><stop offset=".55" stop-color="#8DB5FF" /><stop offset="1" stop-color={fill} /></radialGradient>
+      <linearGradient id={g + 'r'} x1="0" x2="1"><stop offset="0" stop-color="#8DB5FF" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".9" /><stop offset="1" stop-color="#8DB5FF" stop-opacity="0" /></linearGradient>
+    </defs>
+    {lit && <circle cx="12" cy="12" r="17" fill={`url(#${g}h)`} />}
+    {lit && <g opacity=".7"><rect x="-5" y="11.7" width="34" height=".6" fill={`url(#${g}r)`} /><rect x="-5" y="11.7" width="34" height=".6" fill={`url(#${g}r)`} transform="rotate(90 12 12)" /></g>}
+    <path d={STAR} fill={`url(#${g}c)`} />
+    <circle cx="12" cy="12" r="1.6" fill="#fff" />
+  </svg>;
+};
 
 const P = {
   today: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
