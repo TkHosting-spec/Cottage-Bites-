@@ -1,25 +1,11 @@
 import { useState } from 'preact/hooks';
 import { useEffect } from 'preact/hooks';
 import { useStore, update, getState, replaceState, resetAll, LEAGUES, THEMES, streaks, keptPct, addWin, delWin } from '../store.js';
-import { useSession, signup, login, logout, deleteAccount, errText, syncNow, checkout, saveMe, isPro } from '../api.js';
+import { useSession, errText, syncNow, checkout, saveMe, isPro } from '../api.js';
+import { AuthForm, AccountCard } from './Auth.jsx';
 import { Top, Section, Row, Icon, Avatar, Sheet, Seg, toast } from '../ui.jsx';
 
-export function AccountForm({ onDone }) {
-  const [mode, setMode] = useState('signup'), [u, setU] = useState(''), [p, setP] = useState(''), [busy, setBusy] = useState(false), [msg, setMsg] = useState('');
-  const go = async e => {
-    e.preventDefault(); setBusy(true); setMsg('');
-    try { await (mode === 'signup' ? signup(u.trim(), p) : login(u.trim(), p)); toast('You’re online.'); onDone && onDone(); }
-    catch (er) { setMsg(errText(er)); } finally { setBusy(false); }
-  };
-  return <form onSubmit={go} class="card">
-    <Seg value={mode} onChange={setMode} label="Account" options={[['signup', 'Create account'], ['login', 'Log in']]} />
-    <label class="field"><span>Username</span><input class="input" autocomplete="username" autocapitalize="off" maxLength={20} value={u} onInput={e => setU(e.currentTarget.value)} placeholder="Shown in chat and leagues" /></label>
-    <label class="field"><span>Password</span><input class="input" type="password" autocomplete={mode === 'signup' ? 'new-password' : 'current-password'} value={p} onInput={e => setP(e.currentTarget.value)} placeholder="8 or more characters" /></label>
-    {msg && <p role="alert" style={{ color: '#FF8A8A', fontSize: 14, margin: '12px 0 0' }}>{msg}</p>}
-    <button class="btn primary block" style={{ marginTop: 18 }} disabled={busy}>{busy ? 'One moment…' : mode === 'signup' ? 'Create account' : 'Log in'}</button>
-    <p class="note" style={{ margin: '12px 0 0' }}>No email needed. Your plan and scores stay on this phone either way. Chat is for ages 13+.</p>
-  </form>;
-}
+export { AuthForm as AccountForm } from './Auth.jsx';
 
 export default function You() {
   const s = useStore(), ses = useSession(), st = streaks(s), pro = isPro();
@@ -54,15 +40,18 @@ export default function You() {
         {[['mentor', 'AI mentor', 'Talk to your mentor about your plan and scores'], ['league', 'Worldwide leagues', 'Climb from Iron to Diamond every week'], ['social', 'Friends, messages, groups', 'Share wins with people chasing the same things']].map(([i, t, d]) =>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '6px 0' }}><span style={{ color: '#8DB5FF' }}><Icon n={i} /></span><span><b style={{ fontSize: 15 }}>{t}</b><br /><span class="faint" style={{ fontSize: 13 }}>{d}</span></span></div>)}
       </div>
-      <AccountForm />
+      <AuthForm />
     </Section>}
+
+    {ses && <Section title="Account"><AccountCard /></Section>}
 
     <Section title="Plan">
       <div class="card flush">
         {ses && ses.user && ses.user.admin && <Row href="#/review" icon="list" title="Requests to review" sub="Approve people for Learn from" />}
+        <Row href="#/story" icon="heart" title="My story" sub="Your dreams, goals and answers. Edit or delete any time" />
         <Row href="#/plan" icon="list" title="Your daily plan" sub={`${s.plan.filter(p => !p.archived).length} items`} />
-        <Row href="#/plans" icon="bolt" title={pro ? 'Proof Pro' : 'Proof Free'} sub={pro ? 'Voice calls, Learn from mode, themes, sync' : 'Voice calls, Learn from mode, 150 mentor messages a day'} value={pro ? 'Active' : 'Upgrade'} />
-        {pro && <Row icon="sync" title="Sync now" sub="Back up and pull from your other devices" chev={false} onClick={async () => { try { toast((await syncNow()) === 'pulled' ? 'Synced from your other device.' : 'Backed up.'); } catch (e) { toast(errText(e)); } }} />}
+        <Row href="#/plans" icon="bolt" title={pro ? 'Proof Pro' : 'Proof Free'} sub={pro ? 'Voice calls, Learn from mode, themes' : 'Voice calls, Learn from mode, 150 mentor messages a day'} value={pro ? 'Active' : 'Upgrade'} />
+        {ses && <Row icon="sync" title="Saved to your account" sub={s.syncedAt ? `Last saved ${new Date(s.syncedAt).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}. Tap to sync now` : 'Tap to sync now'} chev={false} onClick={async () => { try { toast((await syncNow()) === 'pulled' ? 'Synced from your other device.' : 'Backed up.'); } catch (e) { toast(errText(e)); } }} />}
       </div>
     </Section>
 
@@ -70,17 +59,9 @@ export default function You() {
       <div class="card flush">
         <Row icon="down" title="Export my record" sub={`${Object.keys(s.log).length} days logged`} chev={false} onClick={exportData} />
         <label class="li" style={{ cursor: 'pointer' }}><span class="ic"><Icon n="up" /></span><span class="tx"><b>Import a record</b><small>Restore from an exported file</small></span><input type="file" accept="application/json" onChange={importData} style={{ display: 'none' }} /></label>
-        <Row icon="edit" title="Redo the interview" sub="Change your goal and starting plan" chev={false} onClick={() => { if (confirm('Redo the interview? Your logged days stay.')) update(d => { d.onboarded = false; }); }} />
-        <Row cls="danger" icon="trash" title="Erase this phone" sub="Deletes your record from this device" chev={false} onClick={() => { if (confirm('Erase everything on this phone? This can’t be undone.')) { resetAll(); location.hash = '#/'; } }} />
+        <Row cls="danger" icon="trash" title="Erase this phone" sub="Deletes your record from this device" chev={false} onClick={() => { if (confirm(ses ? 'Erase this phone? Your account keeps its saved copy.' : 'Erase everything on this phone? This can’t be undone.')) { resetAll(); location.hash = '#/'; } }} />
       </div>
     </Section>
-
-    {ses && <Section title="Account">
-      <div class="card flush">
-        <Row icon="out" title="Log out" sub="Your record stays on this phone" chev={false} onClick={() => { logout(); toast('Logged out.'); }} />
-        <Row cls="danger" icon="trash" title="Delete account" sub="Removes your league place, posts, friends and backups" chev={false} onClick={async () => { if (!confirm('Delete your online account? This phone keeps its record.')) return; try { await deleteAccount(); toast('Account deleted.'); } catch (e) { toast(errText(e)); } }} />
-      </div>
-    </Section>}
 
     <div style={{ textAlign: 'center', marginTop: 30 }}>
       <img src="/icons/crown.png" alt="" style={{ width: 28, opacity: .8 }} />
@@ -107,7 +88,7 @@ export function Plans() {
     try { const r = await checkout(plan); if (r.url) location.href = r.url; } catch (e) { toast(errText(e)); } finally { setBusy(false); }
   };
   const P = { year: ['$39.99', 'per year', '$3.33 a month, two months free'], month: ['$4.99', 'per month', 'Cancel any time'] };
-  const rows = [['Scoreboard: day, month, year', 1, 1, 1], ['Daily plan and streaks', 1, 1, 1], ['Works offline', 1, 1, 1], ['AI mentor chat', 0, '8/day', '150/day'], ['Leagues, friends, groups', 0, 1, 1], ['Voice calls with your mentor', 0, 0, 1], ['Learn from mode', 0, 0, 1], ['Profile themes', 0, 0, 1], ['Sync and backup', 0, 0, 1]];
+  const rows = [['Scoreboard: day, month, year', 1, 1, 1], ['Daily plan and streaks', 1, 1, 1], ['Works offline', 1, 1, 1], ['AI mentor chat', 0, '8/day', '150/day'], ['Leagues, friends, groups', 0, 1, 1], ['Voice calls with your mentor', 0, 0, 1], ['Learn from mode', 0, 0, 1], ['Profile themes', 0, 0, 1], ['Saved to your account, every device', 0, 1, 1]];
   return <div class="page">
     <Top back="you" title="Proof Pro" sub="Talk to your mentor out loud, learn from the people you look up to, and make your profile yours." />
     <Seg value={plan} onChange={setPlan} label="Billing" options={[['year', 'Yearly'], ['month', 'Monthly']]} />

@@ -16,6 +16,8 @@ export default function Mentor() {
   const pf = s.profile || {}, live = s.plan.filter(x => !x.archived);
   const chips = [pf.goal && `Next step toward “${cut(pf.goal)}”?`, pf.blocker && `Help me with “${cut(pf.blocker, 30)}”`, live[0] && `Make “${cut(live[0].title, 26)}” stick`].filter(Boolean);
   useEffect(() => { end.current && end.current.scrollIntoView({ block: 'end' }); }, [thread.length, busy]);
+  // a question handed over from Home (#/mentor?q=...) is sent once, then the address is cleaned
+  useEffect(() => { const q = new URLSearchParams(location.hash.split('?')[1] || '').get('q'); if (q) { history.replaceState(null, '', '#/mentor'); send(q.slice(0, 300)); } }, []);
 
   const send = async v => {
     v = (v ?? text).trim(); if (!v || busy) return;

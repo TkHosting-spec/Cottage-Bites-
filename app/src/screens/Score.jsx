@@ -25,10 +25,26 @@ function LogSheet({ item, k, onClose }) {
   </Sheet>;
 }
 
-function Day({ s, k }) {
-  const items = planFor(s, k), l = s.log[k] || {}, sc = dayScore(s, k), dd = dayDone(s, k), st = streaks(s), m = mentorById(s.mentorId, s.customMentor);
+export function TodayPlan({ s, k = dk(), title }) {
+  const items = planFor(s, k), l = s.log[k] || {};
   const [open, setOpen] = useState(null);
   const tap = (p, e) => { if (p.unit === 'done') { const on = fraction(p, l[p.id]) < 1; setActual(p.id, on ? 1 : 0, k); pushScore(); if (on) { haptic(14); burst(e.currentTarget.querySelector('.ck')); } } else setOpen(p); };
+  return <>
+    <Section title={title || (k === dk() ? 'Plan → Proof' : 'That day')} action={<a href="#/plan">Edit plan</a>}>
+      {items.length === 0 ? <div class="card"><Empty icon="list" title="No plan for this day" text="Add what you intend to do. Then log what you actually did."><a class="btn primary sm" href="#/plan">Add to plan</a></Empty></div>
+        : <div class="card flush">{items.map(p => { const v = l[p.id] || 0, f = fraction(p, v);
+          return <button class={'li' + (f >= 1 ? ' kept' : '')} onClick={e => tap(p, e)} aria-label={`${p.title}: ${fmtAmount(p, v)} of ${fmtTarget(p)}`}>
+            <span class={'ck' + (f >= 1 ? ' on' : '')}>{f >= 1 ? <Icon n="check" size={16} sw={2.6} /> : f > 0 ? <span style={{ fontSize: 10, fontWeight: 700, color: '#8DB5FF' }}>{Math.round(f * 100)}</span> : null}</span>
+            <span class="tx"><b>{p.title}</b><small>Planned {fmtTarget(p)}{p.unit !== 'done' ? ` · Did ${fmtAmount(p, v)}` : ''}</small></span>
+            {p.unit !== 'done' && <span class="chev"><Icon n="plus" size={18} /></span>}
+          </button>; })}</div>}
+    </Section>
+    <LogSheet item={open} k={k} onClose={() => setOpen(null)} />
+  </>;
+}
+
+function Day({ s, k }) {
+  const sc = dayScore(s, k), dd = dayDone(s, k), st = streaks(s), m = mentorById(s.mentorId, s.customMentor);
   const isToday = k === dk();
   return <>
     <div class="card hero" style={{ gap: 20 }}>
@@ -39,18 +55,9 @@ function Day({ s, k }) {
         <div class="muted" style={{ fontSize: 14, marginTop: 4 }}>{st.current ? `${st.current}-day streak` : 'Do a lesson on Learn to start a streak'}</div>
       </div>
     </div>
-    <Section title={isToday ? 'Plan → Proof' : 'That day'} action={<a href="#/plan">Edit plan</a>}>
-      {items.length === 0 ? <div class="card"><Empty icon="list" title="No plan for this day" text="Add what you intend to do. Then log what you actually did."><a class="btn primary sm" href="#/plan">Add to plan</a></Empty></div>
-        : <div class="card flush">{items.map(p => { const v = l[p.id] || 0, f = fraction(p, v);
-          return <button class={'li' + (f >= 1 ? ' kept' : '')} onClick={e => tap(p, e)} aria-label={`${p.title}: ${fmtAmount(p, v)} of ${fmtTarget(p)}`}>
-            <span class={'ck' + (f >= 1 ? ' on' : '')}>{f >= 1 ? <Icon n="check" size={16} sw={2.6} /> : f > 0 ? <span style={{ fontSize: 10, fontWeight: 700, color: '#8DB5FF' }}>{Math.round(f * 100)}</span> : null}</span>
-            <span class="tx"><b>{p.title}</b><small>Planned {fmtTarget(p)}{p.unit !== 'done' ? ` · Did ${fmtAmount(p, v)}` : ''}</small></span>
-            {p.unit !== 'done' && <span class="chev"><Icon n="plus" size={18} /></span>}
-          </button>; })}</div>}
-    </Section>
+    <TodayPlan s={s} k={k} />
     {isToday && <a class="card" href="#/mentor" style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 14, textDecoration: 'none', color: 'inherit' }}>
       <Orb m={m} size={38} /><span style={{ fontSize: 14, lineHeight: 1.45, color: '#C9D1DE', flex: 1 }}>{nudge(s)}</span><span class="chev faint"><Icon n="chevR" size={18} /></span></a>}
-    <LogSheet item={open} k={k} onClose={() => setOpen(null)} />
   </>;
 }
 

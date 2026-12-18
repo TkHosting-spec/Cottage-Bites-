@@ -1,6 +1,6 @@
 // Online layer. The app never depends on it: when offline, calls fail quietly and the phone keeps working.
 import { useEffect, useState } from 'preact/hooks';
-import { getState, streaks, weekPoints, keptPct, dayDone, replaceState, dk } from './store.js';
+import { getState, update, onChange, resetAll, streaks, weekPoints, keptPct, dayDone, replaceState, dk } from './store.js';
 
 const SKEY = 'mhos.session';
 let session = (() => { try { return JSON.parse(localStorage.getItem(SKEY)) || null; } catch { return null; } })();
@@ -27,14 +27,68 @@ async function call(path, { method = 'GET', body, auth = true } = {}) {
   return data;
 }
 
-export async function signup(username, password) { const r = await call('/auth/signup', { method: 'POST', body: { username, password }, auth: false }); setSession({ token: r.token, user: r.user }); pushScore(true); return r; }
-export async function login(username, password) { const r = await call('/auth/login', { method: 'POST', body: { username, password }, auth: false }); setSession({ token: r.token, user: r.user }); await refreshMe(); pushScore(true); return r; }
-export async function logout() { try { await call('/auth/logout', { method: 'POST' }); } catch {} setSession(null); }
-export async function deleteAccount() { await call('/account', { method: 'DELETE' }); setSession(null); }
+// ---------- accounts: email + password, verification, reset; the session token persists on this phone
+// Each account owns its data: on sign-in the phone takes the account's saved copy; local data made before any
+// account is adopted by the first account, but another person's data is never carried into a different account.
+async function adopt(r, created) {
+  setSession({ token: r.token, user: r.user });
+  const local = getState();
+  let remote = null; try { remote = await call('/sync'); } catch {}
+  if (remote && remote.data) replaceState({ ...remote.data, owner: r.user.id });
+  else { if (local.owner && local.owner !== r.user.id) resetAll(); update(d => { d.owner = r.user.id; }); await pushNow(); }
+  pushScore(true); refreshMe();
+  return r;
+}
+export async function signup(name, email, password, confirm) { const r = await call('/auth/signup', { method: 'POST', body: { name, email, password, confirm }, auth: false }); return adopt(r, true); }
+export async function login(email, password) { const r = await call('/auth/login', { method: 'POST', body: { email, password }, auth: false }); return adopt(r, false); }
+export const forgotPassword = email => call('/auth/forgot', { method: 'POST', body: { email }, auth: false });
+export const verifyEmail = token => call('/auth/verify', { method: 'POST', body: { token }, auth: false });
+export async function resetPassword(token, password, confirm) { const r = await call('/auth/reset', { method: 'POST', body: { token, password, confirm }, auth: false }); return adopt(r, false); }
+export const resendVerify = () => call('/auth/resend', { method: 'POST' });
+export const changePassword = (current, password, confirm) => call('/auth/password', { method: 'POST', body: { current, password, confirm } });
+export const addEmail = (name, email, password) => call('/auth/email', { method: 'POST', body: { name, email, password } });
+// logging out saves everything to the account first, then removes it from this phone
+export async function logout(everywhere = false) {
+  try { await pushNow(); } catch {}
+  try { await call(everywhere ? '/auth/logout-all' : '/auth/logout', { method: 'POST' }); } catch {}
+  setSession(null); resetAll();
+  try { localStorage.removeItem('proof.discovery'); } catch {}
+}
+export async function deleteAccount() { await call('/account', { method: 'DELETE' }); setSession(null); resetAll(); try { localStorage.removeItem('proof.discovery'); } catch {} }
 export async function refreshMe() {
   if (!session) return null;
   try { const r = await call('/me'); setSession({ ...session, user: r.user, lastMove: r.lastMove, billing: r.billing, checkedAt: Date.now() }); return r; }
   catch (e) { return null; }
+}
+// client-side password check, the same rules the server applies (the server is the one that decides)
+export function passwordIssue(pw, email = '', name = '') {
+  if (pw.length < 10) return 'At least 10 characters';
+  if (pw.length > 128) return 'At most 128 characters';
+  if (!(pw.length >= 16 || (/[A-Za-z]/.test(pw) && /[0-9\W_]/.test(pw)))) return 'Mix letters with a number or symbol';
+  const low = pw.toLowerCase(), local = email.split('@')[0].toLowerCase();
+  if (/^(.)\1+$/.test(pw) || /^(password|qwerty|123456|abc123|letmein|welcome)/.test(low)) return 'Too common';
+  if (local.length >= 4 && low.includes(local)) return 'Don’t use your email in it';
+  if (name && name.split(/\s+/).some(w => w.length >= 4 && low.includes(w.toLowerCase()))) return 'Don’t use your name in it';
+  return '';
+}
+export const emailOk = e => /^[^\s@"(),:;<>[\]\\]{1,64}@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,24}$/.test(e.trim()) && e.trim().length <= 254;
+
+// ---------- the account's private copy of everything: story, plan, record, conversations, achievements
+let syncTimer, pushing = null;
+async function pushNow() {
+  if (!session) return;
+  const s = getState();
+  pushing = call('/sync', { method: 'PUT', body: { data: s, updatedAt: s.updatedAt || Date.now() } }).then(() => update(d => { d.syncedAt = Date.now(); }, { touch: false })).catch(() => {});
+  return pushing;
+}
+export function startAutoSync() {
+  // after any change, save to the account a few seconds later (and when the app goes to the background)
+  let last = getState().updatedAt;
+  onChange(st => { if (!session || st.updatedAt === last) return; last = st.updatedAt; clearTimeout(syncTimer); syncTimer = setTimeout(pushNow, 4000); });
+  addEventListener('visibilitychange', () => { if (document.hidden && session) { clearTimeout(syncTimer); pushNow(); } });
+  addEventListener('online', () => session && pushNow());
+  // on open, take the account's copy if another device saved something newer
+  if (session) call('/sync').then(r => { if (r.data && r.updatedAt > (getState().updatedAt || 0)) replaceState({ ...r.data, owner: session.user.id }); else if (!r.data || r.updatedAt < (getState().updatedAt || 0)) pushNow(); }).catch(() => {});
 }
 
 let scoreTimer;
@@ -60,7 +114,7 @@ export const fetchLesson = b => call('/drill', { method: 'POST', body: b });
 export const approvedFigures = () => call('/figures', { auth: false });
 export const myFigureRequests = () => call('/figure-requests');
 export const requestFigure = name => call('/figure-requests', { method: 'POST', body: { name } });
-export const interview = messages => call('/interview', { method: 'POST', body: { messages }, auth: false });
+export const interview = (messages, known = {}, finish = false) => call('/interview', { method: 'POST', body: { messages, known, finish, turns: messages.filter(m => m.role === 'user').length }, auth: false });
 export const askMentor = (mentor, messages, context) => call('/mentor', { method: 'POST', body: { mentor, messages, context } });
 export const friends = () => call('/friends');
 export const addFriend = b => call('/friends', { method: 'POST', body: b });
@@ -84,17 +138,30 @@ export function chatSocket(room) {
 export async function syncNow() {
   const local = getState();
   const remote = await call('/sync');
-  if (remote.data && remote.updatedAt > local.updatedAt) { replaceState(remote.data); return 'pulled'; }
-  await call('/sync', { method: 'PUT', body: { data: getState(), updatedAt: getState().updatedAt } });
+  if (remote.data && remote.updatedAt > local.updatedAt) { replaceState({ ...remote.data, owner: session.user.id }); return 'pulled'; }
+  await pushNow();
   return 'pushed';
 }
 
 export const ERR = {
   offline: 'You’re offline. Everything on your phone still works.',
-  bad_username: 'Usernames are 3–20 letters, numbers or _.',
-  bad_password: 'Use at least 8 characters.',
-  username_taken: 'That username is taken.',
-  wrong_login: 'Username or password is wrong.',
+  bad_email: 'That email address doesn’t look right. Check it and try again.',
+  bad_name_full: 'Type your name using letters (spaces, hyphens and apostrophes are fine).',
+  email_taken: 'There’s already an account with that email. Log in instead, or reset your password.',
+  password_short: 'Your password needs at least 10 characters.',
+  password_long: 'Your password can be at most 128 characters.',
+  password_simple: 'Mix letters with at least one number or symbol (or use 16+ characters).',
+  password_common: 'That password is too common. Choose something harder to guess.',
+  password_personal: 'Don’t use your name or email in your password.',
+  password_mismatch: 'The two passwords don’t match.',
+  wrong_login: 'That email and password don’t match an account.',
+  wrong_password: 'Your current password is wrong.',
+  too_many_attempts: 'Too many attempts. Wait a few minutes and try again.',
+  bad_link: 'This link has expired or has already been used. Ask for a new one.',
+  email_not_configured: 'We couldn’t send the email right now. Please try again later.',
+  verify_email: 'Confirm your email first. Check your inbox for the link.',
+  banned: 'This account has been suspended.',
+  no_email: 'Add an email to your account first.',
   slow_down: 'One message every few seconds.',
   no_links: 'Links aren’t allowed in chat.',
   too_long: 'Keep it under 400 characters.',
@@ -117,7 +184,7 @@ export const ERR = {
   no_user: 'No one has that username.',
   self: 'That’s you.',
   no_room: 'You can only message friends.',
-  auth: 'Log in first.'
+  auth: 'Your session ended. Log in again.'
 };
 export const errText = e => ERR[e && e.code] || 'Something went wrong. Try again.';
 
@@ -126,3 +193,7 @@ export const adminPending = () => call('/admin/figure-requests', { method: 'POST
 export const adminApprove = f => call('/admin/figure-approve', { method: 'POST', body: f });
 export const adminDecline = slug => call('/admin/figure-decline', { method: 'POST', body: { slug } });
 export const adminRemove = slug => call('/admin/figure-remove', { method: 'POST', body: { slug } });
+
+// community pulse (public) and the shared daily challenge
+export const pulse = () => call('/pulse', { auth: false });
+export const challengeDoneApi = () => call('/challenge', { method: 'POST', body: {} });

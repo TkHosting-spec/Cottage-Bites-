@@ -63,6 +63,7 @@ const P = {
   heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
   speaker: 'M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 0 1 0 6',
   userPlus: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M19 8v6M16 11h6',
+  home: 'M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z',
   trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8'
 };
 export const Icon = ({ n, size = 20, sw = 1.8 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={sw} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={P[n]} /></svg>;
@@ -101,7 +102,7 @@ export function Ring({ value, total, size = 84 }) {
   </svg>;
 }
 
-const TABS = [['learn', 'Learn', 'spark'], ['score', 'Score', 'score'], ['mentor', 'Mentor', 'mentor'], ['leagues', 'Leagues', 'league'], ['social', 'Social', 'social'], ['you', 'You', 'you']];
+const TABS = [['home', 'Home', 'home'], ['learn', 'Learn', 'spark'], ['mentor', 'Mentor', 'mentor'], ['leagues', 'Leagues', 'league'], ['social', 'Social', 'social'], ['you', 'You', 'you']];
 export function Nav({ tab }) {
   const i0 = Math.max(0, TABS.findIndex(t => t[0] === tab));
   return <nav class="tabbar" aria-label="Main"><span class="lamp" style={{ '--i': i0 }} aria-hidden="true" />{TABS.map(([k, l, i]) =>

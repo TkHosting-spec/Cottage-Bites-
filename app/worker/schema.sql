@@ -2,6 +2,10 @@
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  email TEXT,                     -- lowercased; unique (index below)
+  full_name TEXT,
+  email_verified INTEGER NOT NULL DEFAULT 0,
+  pass_changed_at INTEGER NOT NULL DEFAULT 0,
   pass_hash TEXT NOT NULL,
   salt TEXT NOT NULL,
   created_at INTEGER NOT NULL,
@@ -22,7 +26,8 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash TEXT PRIMARY KEY,
   user_id INTEGER NOT NULL,
-  created_at INTEGER NOT NULL
+  created_at INTEGER NOT NULL,
+  last_seen INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS cohorts (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -104,4 +109,27 @@ CREATE TABLE IF NOT EXISTS figures (
   known TEXT NOT NULL,
   cats TEXT NOT NULL DEFAULT '[]',
   added_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS challenge_done (
+  user_id INTEGER NOT NULL,
+  day TEXT NOT NULL,               -- UTC date, the same challenge for everyone
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, day)
+);
+CREATE INDEX IF NOT EXISTS challenge_day ON challenge_done(day);
+
+CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS auth_tokens (
+  token_hash TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  kind TEXT NOT NULL,            -- verify | reset
+  expires_at INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS auth_tokens_user ON auth_tokens(user_id, kind);
+CREATE TABLE IF NOT EXISTS auth_limits (
+  k TEXT PRIMARY KEY,
+  n INTEGER NOT NULL,
+  reset_at INTEGER NOT NULL
 );

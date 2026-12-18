@@ -2,6 +2,7 @@
 export { ChatRoom } from './chat.js';
 import { LINK, clean } from './chat.js';
 import { mentorReply, drillSet, interviewTurn } from './mentor.js';
+import { authRoutes, SESSION_DAYS } from './auth.js';
 
 const LEAGUES = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Sapphire', 'Diamond'];
 const COHORT = 30, PROMOTE = 7, DEMOTE = 5, MAX_WEEK_STARS = 3000;
@@ -40,8 +41,13 @@ async function userFrom(req, env) {
   const h = req.headers.get('authorization') || '';
   const tok = h.startsWith('Bearer ') ? h.slice(7) : new URL(req.url).searchParams.get('token');
   if (!tok || tok.length > 128) return null;
-  const s = await env.DB.prepare('SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?').bind(await sha(tok)).first();
-  if (!s || s.banned) return null;
+  const th = await sha(tok);
+  const s = await env.DB.prepare('SELECT u.*, s.last_seen s_seen, s.created_at s_created FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?').bind(th).first();
+  if (!s) return null;
+  const seen = s.s_seen || s.s_created, now = Date.now();
+  if (now - seen > SESSION_DAYS * 864e5) { await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(th).run(); return null; }
+  if (s.banned) return null;
+  if (now - seen > 864e5) await env.DB.prepare('UPDATE sessions SET last_seen = ? WHERE token_hash = ?').bind(now, th).run();
   return s;
 }
 const isPro = u => u.pro_until > Date.now();
@@ -166,7 +172,7 @@ async function route(req, env, url, p) {
     const ip = await sha('ip:' + day + ':' + (req.headers.get('cf-connecting-ip') || 'local'));
     const mine = await env.DB.prepare('SELECT n FROM ip_usage WHERE ip = ? AND day = ?').bind(ip, day).first();
     const all = await env.DB.prepare('SELECT n FROM ai_usage WHERE user_id = 0 AND day = ?').bind(day).first();
-    if (mine && mine.n >= 60) return err('interview_limit', 429);
+    if (mine && mine.n >= 150) return err('interview_limit', 429);
     if (all && all.n >= cap) return err('ai_busy', 429);
     const r = await interviewTurn(env, await body(req));
     if (r.error) return err(r.error, r.status);
@@ -178,35 +184,35 @@ async function route(req, env, url, p) {
   }
 
   // ---------- accounts
-  if (p === '/api/auth/signup' && M === 'POST') {
-    const { username = '', password = '' } = await body(req);
-    if (!USERNAME.test(username)) return err('bad_username');
-    if (password.length < 8 || password.length > 200) return err('bad_password');
-    const salt = rand(16);
-    const r = await env.DB.prepare('INSERT INTO users (username, pass_hash, salt, created_at, league_week) VALUES (?, ?, ?, ?, ?) ON CONFLICT(username) DO NOTHING RETURNING *')
-      .bind(username, await hashPass(password, salt), salt, Date.now(), weekKey()).first();
-    if (!r) return err('username_taken', 409);
-    return json(await newSession(env, r));
-  }
-  if (p === '/api/auth/login' && M === 'POST') {
-    const { username = '', password = '' } = await body(req);
-    const u = await env.DB.prepare('SELECT * FROM users WHERE username = ?').bind(username).first();
-    if (!u || u.banned || !safeEqual(await hashPass(password, u.salt), u.pass_hash)) return err('wrong_login', 401);
-    return json(await newSession(env, u));
+  // ---------- accounts (worker/auth.js)
+  if (p.startsWith('/api/auth/')) {
+    const r = await authRoutes(req, env, url, p, M, { json, err, body, newSession, userFrom, weekKey });
+    if (r) return r;
   }
 
   // ---------- people added to "Learn from" after a request was approved (public list)
+  // ---------- community pulse: real, live counts and the latest public wins (public, so new phones never open to an empty room)
+  if (p === '/api/pulse' && M === 'GET') {
+    const day = today(), since = Date.now() - 864e5, d0 = Date.parse(day);
+    const [members, active, joined, chal, wins, recent, top] = await Promise.all([
+      env.DB.prepare('SELECT COUNT(*) n FROM users WHERE banned = 0').first(),
+      env.DB.prepare('SELECT COUNT(DISTINCT user_id) n FROM scores WHERE updated_at > ?').bind(since).first(),
+      env.DB.prepare('SELECT COUNT(*) n FROM users WHERE created_at >= ?').bind(d0).first(),
+      env.DB.prepare('SELECT COUNT(*) n FROM challenge_done WHERE day = ?').bind(day).first(),
+      env.DB.prepare('SELECT COUNT(*) n FROM posts WHERE created_at >= ? AND hidden = 0').bind(d0).first(),
+      env.DB.prepare(`SELECT p.id, p.text, p.created_at ts, p.respects, u.username name, u.league, u.streak FROM posts p JOIN users u ON u.id = p.user_id
+        WHERE p.hidden = 0 AND u.banned = 0 ORDER BY p.id DESC LIMIT 6`).all(),
+      env.DB.prepare('SELECT username name, streak, league FROM users WHERE banned = 0 AND streak > 0 ORDER BY streak DESC LIMIT 3').all()
+    ]);
+    return json({ day, members: members.n, active: active.n, joined: joined.n, challenge: chal.n, wins: wins.n, recent: recent.results, streaks: top.results, leagues: LEAGUES });
+  }
+
   if (p === '/api/figures' && M === 'GET') {
     const r = await env.DB.prepare('SELECT slug, name, known, cats FROM figures ORDER BY name LIMIT 500').all();
     return json({ figures: r.results.map(x => ({ id: 'c-' + x.slug, name: x.name, known: x.known, cats: JSON.parse(x.cats || '[]'), custom: true })) });
   }
 
   let u = await userFrom(req, env);
-  if (p === '/api/auth/logout' && M === 'POST') {
-    const tok = (req.headers.get('authorization') || '').slice(7);
-    if (tok) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha(tok)).run();
-    return json({ ok: true });
-  }
 
   // Chat websocket (auth via ?token=)
   const ws = p.match(/^\/api\/chat\/([a-z0-9-]+)\/ws$/);
@@ -214,7 +220,7 @@ async function route(req, env, url, p) {
     if (!u) return err('auth', 401);
     if (!(await canRoom(env, u, ws[1]))) return err('no_room', 404);
     u = await settle(env, u);
-    const canPost = ws[1] === 'world' || ws[1] === `league-${u.league}` || ws[1].startsWith('dm-');
+    const canPost = !!u.email_verified && (ws[1] === 'world' || ws[1] === `league-${u.league}` || ws[1].startsWith('dm-'));
     const stub = env.CHAT.get(env.CHAT.idFromName(ws[1]));
     const h = new Headers(req.headers);
     h.set('x-user', JSON.stringify({ ...pub(u), canPost }));
@@ -225,12 +231,13 @@ async function route(req, env, url, p) {
 
   if (p === '/api/me' && M === 'GET') {
     u = await settle(env, u);
-    return json({ user: { ...pub(u), admin: !!u.admin }, lastMove: u.lastMove || 0, week: weekKey(), leagues: LEAGUES, billing: !!env.BILLING_PROVIDER });
+    return json({ user: { ...pub(u), admin: !!u.admin, email: u.email || '', fullName: u.full_name || '', verified: !!u.email_verified }, lastMove: u.lastMove || 0, week: weekKey(), leagues: LEAGUES, billing: !!env.BILLING_PROVIDER });
   }
 
   if (p === '/api/account' && M === 'DELETE') {
     await env.DB.batch([
       env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u.id),
+      env.DB.prepare('DELETE FROM auth_tokens WHERE user_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM scores WHERE user_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM sync WHERE user_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM friends WHERE a = ? OR b = ?').bind(u.id, u.id),
@@ -238,6 +245,7 @@ async function route(req, env, url, p) {
       env.DB.prepare('DELETE FROM posts WHERE user_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM ai_usage WHERE user_id IN (?, ?)').bind(u.id, -u.id),
       env.DB.prepare('DELETE FROM figure_requests WHERE user_id = ?').bind(u.id),
+      env.DB.prepare('DELETE FROM challenge_done WHERE user_id = ?').bind(u.id),
       env.DB.prepare('UPDATE users SET partner_id = NULL WHERE partner_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id)
     ]);
@@ -355,6 +363,12 @@ async function route(req, env, url, p) {
   }
 
   // ---------- "Learn from" requests: ask for someone who isn't in the list; they appear for everyone once approved
+  if (p === '/api/challenge' && M === 'POST') {
+    const day = today();
+    await env.DB.prepare('INSERT OR IGNORE INTO challenge_done (user_id, day, created_at) VALUES (?, ?, ?)').bind(u.id, day, Date.now()).run();
+    const n = await env.DB.prepare('SELECT COUNT(*) n FROM challenge_done WHERE day = ?').bind(day).first();
+    return json({ ok: true, count: n.n });
+  }
   if (p === '/api/figure-requests' && M === 'GET') {
     const r = await env.DB.prepare('SELECT name, slug, status FROM figure_requests WHERE user_id = ? ORDER BY created_at DESC LIMIT 50').bind(u.id).all();
     return json({ requests: r.results });
@@ -379,6 +393,7 @@ async function route(req, env, url, p) {
     return json(out);
   }
   if (p === '/api/friends' && M === 'POST') {
+    if (!u.email_verified) return err('verify_email', 403);
     const b = await body(req);
     const x = b.id ? await env.DB.prepare('SELECT * FROM users WHERE id = ? AND banned = 0').bind(+b.id).first()
       : await env.DB.prepare('SELECT * FROM users WHERE username = ? AND banned = 0').bind(String(b.username || '').trim()).first();
@@ -407,6 +422,7 @@ async function route(req, env, url, p) {
     return json({ posts: r.results });
   }
   if (p === '/api/posts' && M === 'POST') {
+    if (!u.email_verified) return err('verify_email', 403);
     const b = await body(req);
     const text = String(b.text || '').replace(/\s+/g, ' ').trim();
     if (!text) return err('bad_request');
@@ -444,8 +460,8 @@ async function route(req, env, url, p) {
   if (p === '/api/billing/webhook') return err('payments_not_configured', 501);
 
   // ---------- Pro: sync
+  // every account keeps its own private copy of the app's data (story, plan, record, conversations, achievements)
   if (p === '/api/sync') {
-    if (!isPro(u)) return err('pro_required', 402);
     if (M === 'GET') {
       const r = await env.DB.prepare('SELECT data, updated_at FROM sync WHERE user_id = ?').bind(u.id).first();
       return json(r ? { data: JSON.parse(r.data), updatedAt: r.updated_at } : { data: null, updatedAt: 0 });
@@ -504,6 +520,6 @@ function weekEnd() {
 
 async function newSession(env, u) {
   const token = rand(32);
-  await env.DB.prepare('INSERT INTO sessions (token_hash, user_id, created_at) VALUES (?, ?, ?)').bind(await sha(token), u.id, Date.now()).run();
-  return { token, user: pub(u) };
+  await env.DB.prepare('INSERT INTO sessions (token_hash, user_id, created_at, last_seen) VALUES (?, ?, ?, ?)').bind(await sha(token), u.id, Date.now(), Date.now()).run();
+  return { token, user: { ...pub(u), admin: !!u.admin, email: u.email || '', fullName: u.full_name || '', verified: !!u.email_verified } };
 }

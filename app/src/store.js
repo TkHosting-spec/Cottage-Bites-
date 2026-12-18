@@ -31,6 +31,7 @@ export function weekKey(t = Date.now()) {
 const fresh = () => ({
   v: 2, createdAt: Date.now(), onboarded: false,
   profile: { name: '', goal: '', why: '', doing: '', blocker: '', category: 'other' },
+  milestones: [],    // {id,title,done,doneAt} stepping stones toward their 90-day target
   plan: [],          // {id,title,target,unit,days:[0-6],createdAt,archived}
   log: {},           // {date:{planId:number}}
   mentorId: 'founder',
@@ -67,6 +68,7 @@ export function update(fn, { touch = true } = {}) {
   subs.forEach(f => f(state));
 }
 export function replaceState(s) { update(d => { Object.keys(d).forEach(k => delete d[k]); Object.assign(d, fresh(), s); }, { touch: false }); }
+export const onChange = f => { subs.add(f); return () => subs.delete(f); };
 export function resetAll() { replaceState(fresh()); }
 export function useStore() {
   const [s, set] = useState(state);
@@ -159,11 +161,17 @@ export function mentorContext(s) {
   const days = Array.from({ length: 7 }, (_, i) => { const k = addDays(today, -i); const sc = dayScore(s, k); return sc == null ? null : `${i === 0 ? 'today' : i === 1 ? 'yesterday' : k}: ${sc}%`; }).filter(Boolean);
   const plan = s.plan.filter(x => !x.archived).map(x => `${x.title} (${fmtTarget(x)}; today: ${scheduledOn(x, today) ? fmtAmount(x, (s.log[today] || {})[x.id]) : 'not scheduled'})`);
   return [
-    p.name && `Name: ${p.name}`, p.interests && `Interested in: ${p.interests}`, p.goal && `12-month goal: ${p.goal}`, p.why && `Why it matters: ${p.why}`,
-    p.doing && `What they do now each week: ${p.doing}`, p.blocker && `What gets in the way: ${p.blocker}`,
+    p.name && `Name: ${p.name}`, p.dream && `Their dream (5 years): ${p.dream}`, p.goal && `12-month goal: ${p.goal}`, p.target90 && `90-day target: ${p.target90}`,
+    p.money && `Money goal: ${p.money}`, p.work && `Work goal: ${p.work}`, p.personal && `Personal goal: ${p.personal}`, p.lifestyle && `Ideal lifestyle: ${p.lifestyle}`,
+    p.priority && `Top priority this month: ${p.priority}`, p.change && `What they want to change: ${p.change}`, p.doing && `What they do now: ${p.doing}`,
+    p.tried && `Tried before: ${p.tried}`, p.routine && `Routine and responsibilities: ${p.routine}`, p.time && `Time available a day: ${p.time}`,
+    p.blocker && `What gets in the way: ${p.blocker}`, p.fears && `Fears and doubts: ${p.fears}`, p.belief && `A belief they want to test: ${p.belief}`,
+    p.strengths && `Strengths: ${p.strengths}`, p.interests && `Interests: ${p.interests}`, p.motivators && `What drives them: ${p.motivators}`,
+    p.why && `Why it matters: ${p.why}`, p.sacrifice && `Willing to give up: ${p.sacrifice}`,
+    (s.milestones || []).length && `Stepping stones: ${s.milestones.map(m => (m.done ? '[done] ' : '') + m.title).join('; ')}`,
     plan.length && `Daily plan: ${plan.join('; ')}`, days.length && `Proof score last 7 days: ${days.join(', ')}`,
     `Current streak: ${streaks(s).current} days`
-  ].filter(Boolean).join('\n').slice(0, 3500);
+  ].filter(Boolean).join('\n').slice(0, 5000);
 }
 
 export function addWin(text, shared = false) { update(d => { d.wins.unshift({ id: uid(), ts: Date.now(), text, shared }); }); }

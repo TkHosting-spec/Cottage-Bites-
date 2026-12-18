@@ -28,9 +28,9 @@ export default function Review() {
     approvedFigures().then(r => { setLive(r.figures || []); update(d => { d.extraFigures = r.figures || []; }); }).catch(() => {});
   };
   useEffect(() => { if (ses && ses.user && ses.user.admin) load(); }, [ses && ses.token]);
-  if (!ses || !ses.user || !ses.user.admin) return <div class="page"><Top title="Requests" back="#/you" /><div class="card"><p class="faint" style={{ margin: 0 }}>This page is only for the Proof team.</p></div></div>;
+  if (!ses || !ses.user || !ses.user.admin) return <div class="page"><Top title="Requests" back="you" /><div class="card"><p class="faint" style={{ margin: 0 }}>This page is only for the Proof team.</p></div></div>;
   return <div class="page">
-    <Top title="Requests" sub="People users asked to learn from. Approve to add them to Learn from for everyone." back="#/you" />
+    <Top title="Requests" sub="People users asked to learn from. Approve to add them to Learn from for everyone." back="you" />
     {err && <div class="card"><p class="faint" style={{ margin: 0 }}>{err}</p></div>}
     <Section title={pending ? `Waiting · ${pending.length}` : 'Waiting'}>
       {pending === null ? <div class="card"><p class="faint" style={{ margin: 0 }}>Loading…</p></div>
