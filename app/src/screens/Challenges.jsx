@@ -107,7 +107,7 @@ function Friends({ s, ses }) {
   if (!fc.data) return <SkelList n={2} label="Loading friends’ challenges" />;
   const inc = fc.data.incoming, out = fc.data.outgoing, today = dk();
   return <>
-    {inc.length === 0 && out.length === 0 && <div class="card"><Empty icon="users" title="No friend challenges yet" text="Send one to a friend. Nothing pushes like someone checking in beside you." /></div>}
+    {inc.length === 0 && out.length === 0 && <div class="card"><Empty icon="users" title="No friend challenges yet" row text="Send one to a friend. Nothing pushes like someone checking in beside you." /></div>}
     {inc.length > 0 && <div class="chal-list">{inc.map(c => <ChallengeCard key={c.id}
       c={{ title: c.title, icon: 'users', tag: `From ${c.user.name}`, got: c.progress, target: c.days, why: c.status === 'sent' ? `${c.days}-day challenge` : null, kindTone: 'friend' }}
       action={c.status === 'sent' ? <span class="chal-btns"><button class="btn sm secondary" disabled={busy === c.id} onClick={() => act(c, 'decline')}>Decline</button><button class="btn sm primary compete" disabled={busy === c.id} onClick={() => act(c, 'accept')}>Accept</button></span>
@@ -131,7 +131,7 @@ export default function Challenges() {
   useEffect(() => { const go = () => { const m = /^#\/challenges\?s=(\w+)/.exec(location.hash); if (m) { setTimeout(() => jump(m[1]), 120); history.replaceState(null, '', '#/challenges'); } };
     go(); addEventListener('hashchange', go); return () => removeEventListener('hashchange', go); }, []);
   return <div class="page challenges">
-    <AppBar title="Challenges" sub="Short pushes toward your goal" signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />
+    <AppBar title="Challenges" signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />
     <div class="chips scroll jump">{JUMP.map(([k, l]) => <button class="chip" onClick={() => jump(k)}>{l}{k === 'active' && act.length ? ` · ${act.length}` : ''}</button>)}</div>
 
     <Section title="Active" id="ch-active">
@@ -143,7 +143,7 @@ export default function Challenges() {
     </Section>
 
     <Section title="For you" id="ch-foryou">
-      {sug.length === 0 ? <div class="card"><Empty icon="target" title="You’re in all of them" text="Finish one and new ones appear here." /></div>
+      {sug.length === 0 ? <div class="card"><Empty icon="target" title="You’re in all of them" row text="Finish one and new ones appear here." /></div>
         : <div class="chal-list">{sug.map(c => <ChallengeCard key={c.id} c={{ ...c, tag: `${c.days} days · goal ${c.target}`, got: 0, preview: true }}
           action={<button class="btn sm primary" onClick={e => { haptic(10); burst(e.currentTarget, 10); join(c); toast('Challenge started. Good luck.'); }}>Start</button>} />)}</div>}
     </Section>
@@ -164,7 +164,7 @@ export default function Challenges() {
     </Section>
 
     <Section title="Completed" id="ch-won" action={won.length ? <span class="achieve-ink">{challengeXp(s)} XP earned</span> : null}>
-      {won.length === 0 ? <div class="card"><Empty icon="trophy" title="Your wins will live here" text="Every challenge you finish adds XP and stays on your record." /></div>
+      {won.length === 0 ? <div class="card"><Empty icon="trophy" title="Your wins will live here" row text="Every challenge you finish adds XP and stays on your record." /></div>
         : <div class="card flush">{won.slice(0, 12).map(c => <div class="li"><span class="ic achieve"><Icon n="trophy" size={17} /></span>
           <span class="tx"><b>{c.title}</b><small>{new Date(c.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</small></span><span class="val achieve-ink">+{c.xp}</span></div>)}</div>}
     </Section>

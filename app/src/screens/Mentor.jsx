@@ -28,7 +28,7 @@ function MentorStrip({ s, m }) {
   return <div class="mstrip" role="list" aria-label="Mentors" ref={row}>
     {list.map(x => <button role="listitem" class={'ms' + (x.id === m.id ? ' on' : '')} onClick={() => pick(x)} aria-pressed={x.id === m.id} aria-label={isFigure(x) ? `Learn from ${x.name}` : x.name}>
       <span class="ms-orb"><Orb m={x} size={50} />{isFigure(x) && !isPro() && <i class="ms-lock"><Icon n="lock" size={11} sw={2.2} /></i>}</span>
-      <b>{isFigure(x) ? x.name : first(x.name)}</b><small>{isFigure(x) ? 'Learn from' : 'Mentor'}</small></button>)}
+      <b>{isFigure(x) ? x.name : first(x.name)}</b>{isFigure(x) && <small>Learn from</small>}</button>)}
     <a role="listitem" class="ms more" href="#/mentors"><span class="ms-orb"><Icon n="search" size={20} /></span><b>See all</b><small>Search</small></a>
   </div>;
 }

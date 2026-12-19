@@ -67,7 +67,7 @@ export default function League({ embedded }) {
         <b>{r.name}{r.id === data.me ? ' (you)' : ''}</b><small><Star size={10} />{r.stars}</small>
         <span class="pd-base" /></a>; })}</div>}
 
-    <Section title="This week" action={<span class="faint" style={{ fontSize: 13 }}>{rows.length} of 30</span>}>
+    {(rest.length > 0 || rows.length === 0) && <Section title="This week" action={<span class="faint" style={{ fontSize: 13 }}>{rows.length} {rows.length === 1 ? 'person' : 'people'}</span>}>
       <div class="card flush lgx-list" style={leagueVars(myLeague + (next ? 1 : 0))}>
         {rows.length === 0 && <Row disabled chev={false} icon="league" title="Nobody on the board yet" sub="Finish a lesson to be first." />}
         {rest.map((r, j) => { const i = j + off;
@@ -84,7 +84,7 @@ export default function League({ embedded }) {
             </a>
           </>; })}
       </div>
-    </Section>
+    </Section>}
 
     {next && <section class="card lgx-next" style={leagueVars(myLeague + 1)}>
       <LeagueBadge l={myLeague + 1} size={48} />

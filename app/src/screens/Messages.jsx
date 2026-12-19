@@ -12,7 +12,7 @@ export default function Messages() {
   const s = useStore(), ses = useSession(), live = useLive(); useReadTick();
   const fr = useLoad(ses ? 'friends' : '', () => friends());
   useEffect(() => { refreshLive(); }, []);
-  const bar = <AppBar back="home" title="Messages" signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />;
+  const bar = <AppBar back="home" noMsg title="Messages" signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />;
   if (!ses) return <div class="page">{bar}
     <div class="card"><p class="body">Private messages with your friends, the World chat and a lounge for your league. Create a free account to start.</p></div>
     <Section title="Join"><AuthForm /></Section>

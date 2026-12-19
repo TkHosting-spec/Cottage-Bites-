@@ -55,7 +55,7 @@ function Vision({ s, st }) {
   return <section class="card hero2" aria-label="The life you’re building">
     <span class="h2-aura" aria-hidden="true" /><span class="h2-sweep" aria-hidden="true" />
     <div class="h2-top"><span class="kicker">The life you’re building</span><a class="h2-map" href="#/goals">Roadmap <Icon n="chevR" size={13} /></a></div>
-    <h2 class="h2-goal">{words.map((w, i) => <span key={i} style={{ animationDelay: .25 + i * .06 + 's' }}>{w} </span>)}</h2>
+    <h2 class={'h2-goal' + (goal.length > 90 ? ' xlong' : goal.length > 55 ? ' long' : '')}>{words.map((w, i) => <span key={i} style={{ animationDelay: .25 + i * .06 + 's' }}>{w} </span>)}</h2>
     <div class="h2-day"><i />Day <Count v={day} dur={1100} /> of building it</div>
     {pf.dream && pf.goal && pf.dream !== pf.goal && <p class="h2-dream">“{pf.dream}”</p>}
     <PathArt ms={ms} pct={pct} />

@@ -144,8 +144,8 @@ export function MyProfile() {
   const ms = s.milestones || [], next = ms.find(m => !m.done), tl = timeline(s).slice(0, 4);
   const name = u ? u.name : s.profile.name || 'You';
   return <div class="page pf">
-    <Top back="home" title="" action={<a class="icon-btn" href="#/settings" aria-label="Settings"><Icon n="gear" size={19} /></a>} />
-    <Header name={name} pic={u ? u.avatar : s.avatar} handle={u && u.name} theme={isPro() || FREE_BANNERS.includes(bannerId(s.theme)) ? s.theme : 'night'} league={u ? u.league : null} pro={u && u.pro} bio={u && u.bio} goal={s.profile.goal} verified={u && u.verified}>
+    <Top back="home" title="" />
+    <Header name={name} pic={u ? u.avatar : s.avatar} handle={u && u.name} theme={isPro() || FREE_BANNERS.includes(bannerId(s.theme)) ? s.theme : 'night'} league={u ? u.league : null} pro={u && u.pro} bio={u && u.bio} verified={u && u.verified}>
       <div class="pf-btns"><button class="btn secondary sm" onClick={() => setEdit(true)}><Icon n="edit" size={15} />Edit profile</button>
         <a class="btn secondary sm" href="#/settings"><Icon n="gear" size={15} />Settings</a></div>
       {!u && <p class="note" style={{ textAlign: 'center' }}>Only on this phone. <a href="#/settings">Create an account</a> to save it and join the community.</p>}

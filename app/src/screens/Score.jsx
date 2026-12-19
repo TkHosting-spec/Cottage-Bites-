@@ -72,12 +72,13 @@ export function Month({ s }) {
         <div><div class="kicker">Average score</div><div class="big-num" style={{ marginTop: 6 }}>{a == null ? '–' : <Count v={a} />}<span class="faint" style={{ fontSize: 20 }}>{a != null ? '%' : ''}</span></div></div>
         {a != null && b != null && <span class="tag">{a >= b ? '▲' : '▼'} {Math.abs(a - b)} vs last month</span>}
       </div>
+      {a == null ? <p class="chart-empty">No scored days this month yet. Plan a day under Today and its score shows up here.</p> : <>
       <div class="bars" style={{ marginTop: 16 }} role="img" aria-label="Daily scores this month">
         {series.map((v, i) => <div class={i + 1 === today ? 'today' : ''} style={{ '--i': i }}><b style={{ height: (v || 0) + '%' }} /></div>)}
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, marginTop: 6 }} class="faint"><span>1 {now.toLocaleString(undefined, { month: 'short' })}</span><span>Today</span></div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, marginTop: 6 }} class="faint"><span>1 {now.toLocaleString(undefined, { month: 'short' })}</span><span>Today</span></div></>}
     </div>
-    <Section title={s.profile.goal ? `Toward: ${s.profile.goal}` : 'This month, planned vs done'}>
+    <Section title="This month, planned vs done">
       {totals.length === 0 ? <div class="card"><p class="body">Log a few days and your totals show up here.</p></div>
         : <div class="card">{totals.map(({ p, planned, did }, i) => <div style={{ marginTop: i ? 16 : 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 14, marginBottom: 8 }}><span>{p.title}</span><span class="accent">{p.unit === 'min' ? `${fmtMin(did)} / ${fmtMin(planned)}` : `${did} / ${planned}`}</span></div>
@@ -93,10 +94,11 @@ export function Year({ s }) {
     <div class="card">
       <div class="kicker">{y} average</div>
       <div class="big-num" style={{ marginTop: 6 }}>{a == null ? '–' : <Count v={a} />}<span class="faint" style={{ fontSize: 20 }}>{a != null ? '%' : ''}</span></div>
+      {a == null ? <p class="chart-empty">Your monthly averages build up here as you score days.</p> : <>
       <div class="bars" style={{ marginTop: 16, gap: 8 }} role="img" aria-label="Average score by month">
         {series.map((v, i) => <div class={i === new Date().getMonth() ? 'today' : ''} style={{ '--i': i * 2 }}><b style={{ height: (v || 0) + '%' }} /></div>)}
       </div>
-      <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>{[...M].map(c => <span class="faint" style={{ flex: 1, textAlign: 'center', fontSize: 11, fontWeight: 600 }}>{c}</span>)}</div>
+      <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>{[...M].map(c => <span class="faint" style={{ flex: 1, textAlign: 'center', fontSize: 11, fontWeight: 600 }}>{c}</span>)}</div></>}
     </div>
     <div class="stats">
       <div class="stat"><b><Count v={st.best} /></b><span>Best streak</span></div>

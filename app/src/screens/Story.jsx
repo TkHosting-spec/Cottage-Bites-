@@ -21,6 +21,8 @@ function Field({ k, label, v }) {
     <textarea class="input" rows={2} value={t} maxLength={200} autoFocus onInput={e => setT(e.currentTarget.value)} placeholder="In your own words" />
     <div class="st-act"><button class="btn sm primary">Save</button><button type="button" class="btn sm secondary" onClick={() => { setT(v || ''); setEdit(false); }}>Cancel</button></div>
   </form>;
+  if (!v) return <div class="st-row empty"><small>{label}</small>
+    <button class="link-btn" onClick={() => setEdit(true)}><Icon n="plus" size={14} />Add</button></div>;
   return <div class="st-row">
     <small>{label}</small>
     {v ? <p>{v}</p> : <p class="faint">Not shared</p>}

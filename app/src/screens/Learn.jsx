@@ -34,8 +34,9 @@ export default function Learn({ embedded }) {
           <div><div class="kicker">Chapter {ch + 1} · Level {ch + 1}</div><h2>{title}</h2></div>
           {open ? <span class="ch-count">{chPassed}/4</span> : <span class="ch-lock"><Icon n="lock" size={16} /></span>}
         </div>
-        {!open && <p class="ch-note">Finish chapter {ch} to unlock. It’s a level harder.</p>}
-        <div class="nodes">{lessons.map((name, l) => {
+        {!open && <div class="ch-locked"><p class="ch-note">Finish chapter {ch} to unlock. It’s a level harder.</p>
+          <ol class="ch-list">{lessons.map((name, l) => <li key={l}><span>{l + 1}</span>{name}</li>)}</ol></div>}
+        {open && <div class="nodes">{lessons.map((name, l) => {
           const k = lessonKey(cat, ch, l), d = done[k] || {}, isCur = nx && nx.ch === ch && nx.l === l, can = d.passed || isCur;
           const cls = d.passed ? 'done' : isCur ? 'cur' : 'lock';
           const sd = sectionsDone(d, l), nd = sd.filter(Boolean).length, ns = sectionCount(l);
@@ -44,7 +45,7 @@ export default function Learn({ embedded }) {
             <span class="node-t">{name}<small>{d.passed ? 'All sections done' : `${nd} of ${ns} sections`}</small></span>{isCur && <span class="node-tip">{nd ? `Section ${nd + 1}` : 'Start'}</span>}</>;
           return can ? <a ref={isCur ? cur : null} class={'node ' + cls} style={{ '--x': SWAY[l] + 'px', animationDelay: l * .06 + 's' }} href={`#/lesson?k=${k}`} aria-label={`Lesson ${l + 1}: ${name}`}>{inner}</a>
             : <div class={'node ' + cls} style={{ '--x': SWAY[l] + 'px' }} aria-label={`Lesson ${l + 1}: ${name}, locked`}>{inner}</div>;
-        })}</div>
+        })}</div>}
       </section>;
     })}
     {!online && <p class="note" style={{ marginTop: 20, textAlign: 'center' }}>You’re offline. Lessons need a connection, and only a finished lesson keeps your streak.</p>}

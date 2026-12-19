@@ -24,10 +24,10 @@ export function Plans() {
       <button class="btn primary block" style={{ marginTop: 18 }} disabled={busy} onClick={go}>{busy ? 'One moment…' : 'Start Pro'}</button>
     </div>
     <Section title="Compare">
-      <div class="card flush">
-        <div class="li" style={{ minHeight: 44 }}><span class="tx" /><span style={{ display: 'flex', gap: 4 }}>{['Offline', 'Free', 'Pro'].map(h => <span class="faint" style={{ width: 54, textAlign: 'center', fontSize: 12, fontWeight: 600 }}>{h}</span>)}</span></div>
-        {rows.map(([t, ...v]) => <div class="li" style={{ minHeight: 48 }}><span class="tx"><b style={{ fontSize: 15, fontWeight: 500 }}>{t}</b></span>
-          <span style={{ display: 'flex', gap: 4 }}>{v.map((x, i) => <span style={{ width: 54, display: 'grid', placeItems: 'center', fontSize: 12, fontWeight: 600, color: x ? (i === 2 ? '#5B96FF' : '#C9D1DE') : '#3A4459' }}>{x === 1 ? <Icon n="check" size={18} sw={2.4} /> : x || '–'}</span>)}</span></div>)}
+      <div class="card flush plan-cmp">
+        <div class="li" style={{ minHeight: 44 }}><span class="tx" /><span style={{ display: 'flex', gap: 4 }}>{['Offline', 'Free', 'Pro'].map(h => <span class="faint" style={{ width: 46, textAlign: 'center', fontSize: 12, fontWeight: 600 }}>{h}</span>)}</span></div>
+        {rows.map(([t, ...v]) => <div class="li" style={{ minHeight: 48 }}><span class="tx"><b style={{ fontSize: 14.5, fontWeight: 500 }}>{t}</b></span>
+          <span style={{ display: 'flex', gap: 4 }}>{v.map((x, i) => <span style={{ width: 46, display: 'grid', placeItems: 'center', fontSize: 12, fontWeight: 600, color: x ? (i === 2 ? '#5B96FF' : '#C9D1DE') : '#3A4459' }}>{x === 1 ? <Icon n="check" size={18} sw={2.4} /> : x || '–'}</span>)}</span></div>)}
       </div>
       <p class="note">Free just needs an account. Pro is a one-time pass paid securely on our Shopify store. It never renews by itself, and your record stays yours when it ends. Learn from mode teaches public figures’ publicly known approach. It never impersonates them and isn’t endorsed by them.</p>
     </Section>
