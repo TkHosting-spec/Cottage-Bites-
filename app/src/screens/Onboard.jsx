@@ -1,3 +1,4 @@
+import { track } from '../telemetry.js';
 // First open: a short discovery conversation (about 7 questions) before anything else. The guide learns your dreams, where you are,
 // what gets in the way, what drives you and what you'll commit to, then builds your plan from your own words.
 // Online, the AI runs the conversation and picks each question from your last answer; offline (or if the AI is
@@ -193,7 +194,7 @@ export default function Onboard() {
       d.profile = { ...clean(ans), name: ans.name || '', goal: ans.goal || ans.dream || 'Get 1% closer every day', category: cat };
       d.milestones = stones.map(t => ({ id: uid(), title: t, done: false }));
       d.plan = picks.filter(p => p.on).map(p => ({ id: p.id, title: p.title, target: p.unit === 'done' ? 1 : p.target, unit: p.unit, days: [0, 1, 2, 3, 4, 5, 6], createdAt: Date.now(), archived: false }));
-      d.mentorId = mentor; d.onboarded = true; d.discoveredAt = Date.now();
+      d.mentorId = mentor; d.onboarded = true; track('onboard_done'); d.discoveredAt = Date.now();
       const g = ans.goal || ans.dream;
       d.threads[mentor] = [{ role: 'assistant', text: `${ans.name || 'Right'}, here’s how we’ll do this. We’re not changing your whole life overnight. We’re getting you 1% closer${g ? ` to “${g}”` : ''} every day.${ans.belief ? ` And we’ll test “${ans.belief}” against what you actually do.` : ''} Today’s 1% is “${(picks.find(p => p.on) || {}).title || 'one small step'}”. When will you do it?`, ts: Date.now() }];
     });

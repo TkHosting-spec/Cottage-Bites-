@@ -1,3 +1,4 @@
+import { track } from './telemetry.js';
 // Online layer. The app never depends on it: when offline, calls fail quietly and the phone keeps working.
 import { useEffect, useState } from 'preact/hooks';
 import { getState, update, onChange, resetAll, streaks, weekPoints, keptPct, dayDone, replaceState, dk } from './store.js';
@@ -60,10 +61,10 @@ async function adopt(r, created) {
   pushScore(true); refreshMe();
   return r;
 }
-export async function signup(name, email, password, confirm) { const r = await call('/auth/signup', { method: 'POST', body: { name, email, password, confirm }, auth: false }); return adopt(r, true); }
+export async function signup(name, email, password, confirm) { const r = await call('/auth/signup', { method: 'POST', body: { name, email, password, confirm }, auth: false }); track('signup'); return adopt(r, true); }
 export async function googleConfig() { try { return (await call('/auth/config', { auth: false })).google || ''; } catch { return ''; } }
 export async function googleLogin(credential) { const r = await call('/auth/google', { method: 'POST', body: { credential }, auth: false }); await adopt(r, r.created); return r; }
-export async function login(email, password) { const r = await call('/auth/login', { method: 'POST', body: { email, password }, auth: false }); return adopt(r, false); }
+export async function login(email, password) { const r = await call('/auth/login', { method: 'POST', body: { email, password }, auth: false }); track('login'); return adopt(r, false); }
 export const forgotPassword = email => call('/auth/forgot', { method: 'POST', body: { email }, auth: false });
 export const verifyEmail = token => call('/auth/verify', { method: 'POST', body: { token }, auth: false });
 export async function resetPassword(token, password, confirm) { const r = await call('/auth/reset', { method: 'POST', body: { token, password, confirm }, auth: false }); return adopt(r, false); }
@@ -101,7 +102,7 @@ let syncTimer, pushing = null;
 export async function pushNow() {
   if (!session) return;
   const s = getState();
-  pushing = call('/sync', { method: 'PUT', body: { data: s, updatedAt: s.updatedAt || Date.now() } }).then(() => update(d => { d.syncedAt = Date.now(); }, { touch: false })).catch(() => {});
+  pushing = call('/sync', { method: 'PUT', body: { data: s, updatedAt: s.updatedAt || Date.now() } }).then(() => update(d => { d.syncedAt = Date.now(); }, { touch: false })).catch(e => { if (navigator.onLine) track('sync_fail'); });
   return pushing;
 }
 export function startAutoSync() {
@@ -145,7 +146,8 @@ export const friends = () => call('/friends');
 export const searchUsers = q => call('/users?q=' + encodeURIComponent(q));
 export const inbox = () => call('/inbox');
 export const activity = () => call('/activity');
-export const sendLegal = b => call('/legal', { method: 'POST', body: b, auth: !!session });
+export const sendLegal = b => call('/legal', { method: 'POST', body: b, auth: !!session }).then(r => { track('support_sent'); return r; });
+export const myRequests = () => call('/legal/mine');
 export const addFriend = b => call('/friends', { method: 'POST', body: b });
 export const removeFriend = id => call('/friends/' + id, { method: 'DELETE' });
 export const feed = scope => call('/feed?scope=' + scope);

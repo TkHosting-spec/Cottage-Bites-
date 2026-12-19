@@ -1,3 +1,4 @@
+import { shareText } from '../device.js';
 // Profiles. Your own (#/profile) and anyone else's (#/u?id=…), laid out the same way:
 // who they are → what they're working toward → their numbers → achievements and wins → how to interact.
 import { useEffect, useState } from 'preact/hooks';
@@ -6,7 +7,7 @@ import { level, BADGES, timeline } from '../progress.js';
 import { useSession, profile, addFriend, removeFriend, dmRoom, saveMe, refreshMe, isPro, errText, checkUsername, changeUsername, pushNow } from '../api.js';
 import { AVATARS, FINISHES, unlocked, lessonsPassed, parsePic, joinPic, picNeedsPro, avatarOf } from '../avatars.js';
 import { Banner, BANNERS, FREE_BANNERS, bannerId } from '../banners.jsx';
-import { Top, Section, Icon, Avatar, Sheet, toast, Spin } from '../ui.jsx';
+import { Top, Section, Icon, Avatar, Sheet, toast, Spin, IconButton } from '../ui.jsx';
 import { LeagueTag, LeagueBadge } from '../leagues.jsx';
 import { useLoad, optimistic, SkelCard, ErrorState, ago, dropCache } from '../kit.jsx';
 import { Medal } from '../celebrate.jsx';
@@ -147,7 +148,8 @@ export function MyProfile() {
     <Top back="home" title="" />
     <Header name={name} pic={u ? u.avatar : s.avatar} handle={u && u.name} theme={isPro() || FREE_BANNERS.includes(bannerId(s.theme)) ? s.theme : 'night'} league={u ? u.league : null} pro={u && u.pro} bio={u && u.bio} verified={u && u.verified}>
       <div class="pf-btns"><button class="btn secondary sm" onClick={() => setEdit(true)}><Icon n="edit" size={15} />Edit profile</button>
-        <a class="btn secondary sm" href="#/settings"><Icon n="gear" size={15} />Settings</a></div>
+        <a class="btn secondary sm" href="#/settings"><Icon n="gear" size={15} />Settings</a>
+        <IconButton icon="share" label="Share my goal" cls="pf-share" onClick={() => { const g = s.profile.goal || s.profile.dream; shareText({ title: 'Proof', text: g ? `I’m working toward this: “${g}”. Tracking it daily on Proof.` : 'I’m tracking my goals daily on Proof.' }); }} /></div>
       {!u && <p class="note" style={{ textAlign: 'center' }}>Only on this phone. <a href="#/settings">Create an account</a> to save it and join the community.</p>}
     </Header>
     <Stats items={[[st.current, 'Day streak'], [st.best, 'Best streak'], [keptPct(s) != null ? keptPct(s) + '%' : '–', '30-day score'], [L.n, 'Level']]} />

@@ -23,6 +23,7 @@ import { MyProfile, UserProfile } from './screens/Profile.jsx';
 import Settings from './screens/Settings.jsx';
 import Activity from './screens/Activity.jsx';
 import { LegalDoc, Report } from './screens/Legal.jsx';
+import Help from './screens/Help.jsx';
 import Lesson from './screens/Lesson.jsx';
 import Review from './screens/Review.jsx';
 import Story from './screens/Story.jsx';
@@ -46,7 +47,7 @@ const ROUTES = {
   mentors: [Library, 'mentor'], call: [Call, 'mentor'],
   u: [UserProfile, 'community'], room: [Room, 'home'],
   profile: [MyProfile, 'home'], badges: [Badges, 'home'], activity: [Activity, 'home'],
-  settings: [Settings, 'home'], plans: [Plans, 'home'], review: [Review, 'home'], legal: [LegalDoc, 'home'], report: [Report, 'home']
+  settings: [Settings, 'home'], plans: [Plans, 'home'], review: [Review, 'home'], legal: [LegalDoc, 'home'], report: [Report, 'home'], help: [Help, 'home']
 };
 // old addresses (bookmarks, links in emails, installed shortcuts) keep working
 const ALIAS = { '': 'home', challenge: 'challenges', drill: 'lesson', today: 'home', sky: 'home', score: 'goals', learn: 'goals', league: 'community', leagues: 'community', social: 'community', chat: 'messages', you: 'profile', me: 'profile' };

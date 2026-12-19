@@ -6,11 +6,13 @@ import { AuthForm, AccountCard } from './Auth.jsx';
 import { Top, Section, Row, Icon, Sheet, toast } from '../ui.jsx';
 import { StreakPicker, FIGS, figureOf } from '../streakfig.jsx';
 import { streaks } from '../store.js';
+import { statsOff, setStatsOff } from '../telemetry.js';
 
 const HOURS = [7, 9, 12, 15, 18, 19, 20, 21];
 const hourText = h => new Date(2000, 0, 1, h).toLocaleTimeString(undefined, { hour: 'numeric' });
 
 export default function Settings() {
+  const [stats, setStats] = useState(statsOff());
   const s = useStore(), ses = useSession(), pro = isPro(), u = ses && ses.user;
   const rm = s.reminders || { on: true, hour: 19 };
   const [remOpen, setRemOpen] = useState(false), [figOpen, setFigOpen] = useState(false);
@@ -79,9 +81,15 @@ export default function Settings() {
       </div>
     </Section>
 
+    <Section title="Privacy">
+      <div class="card flush">
+        <Row icon="shield" title="Anonymous usage stats" sub="Counts and crash reports that help us fix problems. No account or content." value={stats ? 'Off' : 'On'} pressed={!stats} onClick={() => { setStatsOff(!stats); setStats(!stats); toast(stats ? 'Usage stats on.' : 'Usage stats off.'); }} />
+      </div>
+    </Section>
+
     <Section title="Help">
       <div class="card flush">
-        <Row href="#/report?k=contact" icon="msg" title="Contact support" sub="Questions, bugs or feedback" />
+        <Row href="#/help" icon="msg" title="Help centre" sub="Answers, bug reports, feedback and your requests" />
         <Row href="#/report?k=safety" icon="flag" title="Report a safety problem" />
         <Row href="#/report?k=privacy" icon="lock" title="Privacy request" sub="Access, correction or deletion" />
       </div>

@@ -77,6 +77,7 @@ const themeOf = u => { const t = OLD_THEMES[u.theme] || u.theme || 'night'; retu
 const pub = u => ({ id: u.id, name: u.username, avatar: avOut(u.avatar, isPro(u)), league: u.league, leagueName: LEAGUES[u.league], streak: u.streak, best: u.best_streak, integrity: u.integrity, pro: isPro(u), goal: u.show_goal === 0 ? '' : (u.goal || ''), bio: u.bio || '', theme: themeOf(u) });
 const FREE_AI = 8, PRO_AI = 150;
 const pair = (x, y) => x < y ? [x, y] : [y, x];
+const EVENTS = new Set(['app_open', 'signup', 'login', 'onboard_done', 'lesson_done', 'stone_done', 'goal_set', 'challenge_done', 'challenge_join', 'mentor_ok', 'mentor_fail', 'sync_fail', 'screen_error', 'share', 'calendar_add', 'support_sent', 'install']);
 const today = () => new Date().toISOString().slice(0, 10);
 async function friendsWith(env, a, b) { const [x, y] = pair(a, b); const r = await env.DB.prepare("SELECT status FROM friends WHERE a = ? AND b = ?").bind(x, y).first(); return r && r.status === 'friends'; }
 async function canRoom(env, u, room) { if (ROOMS.includes(room)) return true; const m = room.match(/^dm-(\d+)-(\d+)$/); if (!m) return false; const a = +m[1], b = +m[2]; if (a >= b || (u.id !== a && u.id !== b)) return false; return friendsWith(env, a, b); }
@@ -196,6 +197,12 @@ async function route(req, env, url, p) {
       const r = await env.DB.prepare("SELECT id, kind, subject, details, contact, created_at, status FROM legal_reports WHERE status = 'open' ORDER BY id DESC LIMIT 200").all();
       return json({ reports: r.results });
     }
+    if (p === '/api/admin/usage') {
+      const since = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+      const ev = await env.DB.prepare('SELECT day, name, n FROM usage_events WHERE day >= ? ORDER BY day DESC, n DESC').bind(since).all();
+      const er = await env.DB.prepare('SELECT day, msg, src, n FROM client_errors WHERE day >= ? ORDER BY day DESC, n DESC LIMIT 100').bind(since).all();
+      return json({ events: ev.results, errors: er.results });
+    }
     if (p === '/api/admin/figure-requests') {
       const r = await env.DB.prepare(`SELECT slug, MIN(name) AS name, COUNT(*) AS votes, MIN(created_at) AS first FROM figure_requests WHERE status = 'pending' GROUP BY slug ORDER BY votes DESC, first LIMIT 200`).all();
       return json({ pending: r.results });
@@ -287,9 +294,30 @@ async function route(req, env, url, p) {
   }
 
   // ---------- legal: IP infringement, privacy requests, safety and general contact. Open to anyone (rights holders may not have accounts).
+  // your own support requests and their status (never anyone else's)
+  if (p === '/api/legal/mine' && M === 'GET') {
+    const lu = await userFrom(req, env); if (!lu) return err('unauthorized', 401);
+    const r = await env.DB.prepare('SELECT id, kind, subject, created_at, status FROM legal_reports WHERE user_id = ? ORDER BY id DESC LIMIT 30').bind(lu.id).all();
+    return json({ items: r.results.map(x => ({ ref: 'PR-' + String(x.id).padStart(5, '0'), kind: x.kind, subject: x.subject, at: x.created_at, status: x.status })) });
+  }
+  // anonymous usage counts and crash reports: event names from a fixed list, counted per day; no user, IP or content kept
+  if (p === '/api/events' && M === 'POST') {
+    const b = await body(req), day = today();
+    const ip = await sha('ev:' + day + ':' + (req.headers.get('cf-connecting-ip') || 'local'));
+    const used = await env.DB.prepare('INSERT INTO ip_usage (ip, day, n) VALUES (?, ?, 1) ON CONFLICT(ip, day) DO UPDATE SET n = n + 1 RETURNING n').bind(ip, day).first();
+    if (used && used.n > 200) return json({ ok: true });
+    const st = [];
+    for (const [k, v] of Object.entries(b.events || {}).slice(0, 30)) if (EVENTS.has(k)) st.push(env.DB.prepare('INSERT INTO usage_events (day, name, n) VALUES (?, ?, ?) ON CONFLICT(day, name) DO UPDATE SET n = n + excluded.n').bind(day, k, Math.max(1, Math.min(50, +v || 1))));
+    for (const e of (Array.isArray(b.errors) ? b.errors : []).slice(0, 5)) {
+      const msg = String(e.msg || '').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').slice(0, 300), src = String(e.src || '').replace(/\?.*/, '').slice(0, 200);
+      if (msg) st.push(env.DB.prepare('INSERT INTO client_errors (day, sig, msg, src, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(day, sig) DO UPDATE SET n = n + 1').bind(day, (await sha(msg + src)).slice(0, 16), msg, src));
+    }
+    if (st.length) await env.DB.batch(st);
+    return json({ ok: true });
+  }
   if (p === '/api/legal' && M === 'POST') {
     const b = await body(req);
-    const kind = ['ip', 'privacy', 'safety', 'contact'].includes(b.kind) ? b.kind : null;
+    const kind = ['ip', 'privacy', 'safety', 'contact', 'bug', 'feedback'].includes(b.kind) ? b.kind : null;
     const details = typeof b.details === 'string' ? b.details.trim().slice(0, 4000) : '';
     const subject = typeof b.subject === 'string' ? b.subject.trim().slice(0, 300) : '';
     const contact = typeof b.contact === 'string' ? b.contact.trim().slice(0, 254) : '';

@@ -35,7 +35,7 @@ const DOCS = {
       'Mailjet sends account emails (confirm your email, reset your password).',
       'Google, only if you choose Continue with Google.',
       'Anthropic, only if we switch the AI to Claude in future; this page will say so first.')}
-    {P('We don’t sell your data, and there are no advertising or analytics trackers in the app. Proof Pro is paid for on our Shopify store (mh-os-store.myshopify.com). Shopify and its payment providers handle your card and billing details; Proof never sees or stores them. We receive the order number, the email used, the plan bought and your Proof account number, so Pro can be switched on for the right account.')}
+    {P('We don’t sell your data, and there are no advertising trackers or third-party analytics in the app. To find and fix problems, the app sends anonymous first-party usage counts (for example “a lesson was finished”) and crash messages; they carry no account, message content or IP address, are stored only as daily totals, and you can switch them off in Settings → Privacy. Proof Pro is paid for on our Shopify store (mh-os-store.myshopify.com). Shopify and its payment providers handle your card and billing details; Proof never sees or stores them. We receive the order number, the email used, the plan bought and your Proof account number, so Pro can be switched on for the right account.')}
     <h2>How long we keep it</h2>
     {L('Account data: until you delete your account.', 'Sign-in sessions: they end after 180 days without use, or when you sign out.', 'Chat: the latest 120 messages per room.', 'Requests and reports: as long as needed to handle them.')}
     <h2>Your choices and rights</h2>
@@ -122,6 +122,8 @@ export function LegalDoc() {
 }
 
 const KINDS = {
+  bug: ['Report a bug', 'What went wrong?', 'What you tapped, what you expected, and what happened instead. Your phone model helps too.'],
+  feedback: ['Send feedback', 'What’s on your mind?', 'An idea, something you love, or something that gets in your way.'],
   contact: ['Contact support', 'What can we help with?', 'Describe the question, bug or idea. For a bug, say what you tapped and what happened.'],
   safety: ['Report a safety problem', 'What happened?', 'Who was involved (username), where (post, message or profile) and what was said or done.'],
   privacy: ['Privacy request', 'What would you like us to do?', 'For example: send me a copy of my data, correct something, or delete my account and data.'],
@@ -144,7 +146,7 @@ export function Report() {
   if (done) return <div class="page"><Top back="settings" title={title} />
     <div class="card empty"><Icon n="check" size={28} sw={2.4} /><b>Sent. Reference {done}</b>
       <p class="body">{kind === 'contact' ? 'Thanks. We read every message.' : 'We’ll review it and act where needed.'} {contact || ses ? 'If we need to reply, we’ll use the details you gave.' : ''}</p>
-      <a class="btn secondary sm" href="#/settings">Back to Settings</a></div></div>;
+      <a class="btn secondary sm" href="#/help">See your requests</a></div></div>;
   return <div class="page">
     <Top back="settings" title={title} sub={kind === 'ip' ? 'Rights holders don’t need an account.' : ses ? `Sent from your account (${ses.user.name}).` : 'You can send this without an account.'} />
     <form class="card" onSubmit={send} noValidate>

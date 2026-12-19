@@ -24,7 +24,7 @@ function Editor({ item, onClose }) {
     {unit !== 'done' && <label class="field"><span>Daily target ({UNIT_LABEL[unit].toLowerCase()})</span><input class="input" type="number" inputMode="numeric" min="1" value={target} onInput={e => setTarget(e.currentTarget.value)} /></label>}
     <div class="field"><span>On these days</span><div class="chips">{DAYS.map((l, i) => <button type="button" aria-pressed={days.includes(i)} class={'chip' + (days.includes(i) ? ' on' : '')} onClick={() => setDays(ds => ds.includes(i) ? (ds.length > 1 ? ds.filter(x => x !== i) : ds) : [...ds, i])}>{l}</button>)}</div></div>
     <div class="btns">
-      {item.id && <button class="btn secondary" onClick={() => { update(d => { const x = d.plan.find(p => p.id === item.id); if (x) x.archived = true; }); toast('Removed from your plan. Past days keep their score.'); onClose(); }}>Remove</button>}
+      {item.id && <button class="btn danger" onClick={() => { update(d => { const x = d.plan.find(p => p.id === item.id); if (x) x.archived = true; }); toast('Removed from your plan. Past days keep their score.'); onClose(); }}>Remove</button>}
       <button class="btn primary" disabled={!t.trim()} onClick={save}>Save</button>
     </div>
   </Sheet>;

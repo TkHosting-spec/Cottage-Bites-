@@ -1,3 +1,4 @@
+import { track } from './telemetry.js';
 // Progress layer: levels, achievements, the shared daily challenge and the mentor's daily note.
 // Everything here is computed on the phone from the user's own record, so it works offline.
 import { dk, addDays, dayScore, planFor, fraction, streaks, update, getState } from './store.js';
@@ -99,7 +100,7 @@ export function todaysChallenge() {
   return { day: d, title, why, photo: photo || null };
 }
 export const challengeDone = s => !!(s.challenges || {})[utcDay()];
-export function markChallenge() { update(d => { d.challenges = d.challenges || {}; d.challenges[utcDay()] = Date.now(); }); }
+export function markChallenge() { track('challenge_done'); update(d => { d.challenges = d.challenges || {}; d.challenges[utcDay()] = Date.now(); }); }
 
 // ---------- the mentor's daily note: built from this person's own goal, plan and record
 export function greeting(name) {

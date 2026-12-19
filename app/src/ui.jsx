@@ -81,6 +81,7 @@ const P = {
   up2: 'M12 19V5M6 11l6-6 6 6',
   dn2: 'M12 5v14M6 13l6 6 6-6',
   cal: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',
+  share: 'M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7',
   trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8'
 };
 export const Icon = ({ n, size = 20, sw = 1.8 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={sw} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={P[n]} /></svg>;
@@ -232,3 +233,36 @@ export function Dial({ value, size = 128 }) {
 
 // Small inline spinner for buttons that are working ("Saving", "Sending").
 export const Spin = () => <span class="spin" aria-hidden="true" />;
+
+// The one button. Variants: primary | secondary | outline | ghost | danger; sizes: xs | sm | (default) | lg.
+// onClick may return a promise: the button shows a spinner while it runs, ignores repeat taps, then briefly shows
+// success (a tick and okText) or failure (shake, error text under it, tap again to retry). Loading is real work only.
+export function Button({ variant = 'primary', size, block, icon, iconRight, onClick, href, children, label, type = 'button', disabled, busy, okText, errText: errMsg, confirm: ask, cls = '', ...rest }) {
+  const [st, setSt] = useState(''), [msg, setMsg] = useState(''), lock = useRef(false), live = useRef(true);
+  useEffect(() => () => { live.current = false; }, []);
+  const loading = busy || st === 'busy';
+  const run = async e => {
+    if (lock.current || disabled || loading) { e && e.preventDefault(); return; }
+    if (ask && !window.confirm(ask)) return;
+    const r = onClick && onClick(e);
+    if (!r || typeof r.then !== 'function') return;
+    lock.current = true; setSt('busy'); setMsg('');
+    try { await r; if (!live.current) return; haptic(10); setSt(okText ? 'ok' : ''); if (okText) setTimeout(() => live.current && setSt(''), 1600); }
+    catch (x) { if (!live.current) return; haptic(30); setSt('err'); setMsg(errMsg || (x && x.message && !/^\w+$/.test(x.message) ? x.message : 'That didn’t work. Tap to try again.')); setTimeout(() => live.current && setSt(s => s === 'err' ? '' : s), 2400); }
+    finally { lock.current = false; }
+  };
+  const c = ['btn', variant, size, block && 'block', st === 'ok' && 'is-ok', st === 'err' && 'is-err', cls].filter(Boolean).join(' ');
+  const inner = <>{loading && <span class="b-spin"><Spin /></span>}
+    <span class="b-lab" style={{ display: 'inline-flex', alignItems: 'center', gap: 'inherit' }}>{st === 'ok' ? <><Icon n="check" size={17} sw={2.6} />{okText}</> : st === 'err' ? <><Icon n="alert" size={17} />Try again</> : <>{icon && <Icon n={icon} size={18} />}{children}{iconRight && <Icon n={iconRight} size={16} />}</>}</span></>;
+  const el = href && !disabled
+    ? <a class={c} href={href} aria-label={label} onClick={onClick} {...rest}>{inner}</a>
+    : <button class={c} type={type} disabled={disabled} aria-busy={loading ? 'true' : undefined} aria-label={label} onClick={type === 'submit' && !onClick ? undefined : run} {...rest}>{inner}</button>;
+  return msg && st === 'err' ? <div style={{ display: block ? 'block' : 'inline-block' }}>{el}<span class="b-msg" role="alert">{msg}</span></div> : el;
+}
+// icon-only control: always has an accessible name
+export const IconButton = ({ icon, label, onClick, href, size = 19, cls = '', ...rest }) => href
+  ? <a class={'icon-btn ' + cls} href={href} aria-label={label} title={label} {...rest}><Icon n={icon} size={size} /></a>
+  : <button type="button" class={'icon-btn ' + cls} aria-label={label} title={label} onClick={onClick} {...rest}><Icon n={icon} size={size} /></button>;
+export const Fab = ({ icon = 'plus', label, onClick, href }) => href
+  ? <a class="fab" href={href} aria-label={label}><Icon n={icon} size={24} sw={2.2} /></a>
+  : <button type="button" class="fab" aria-label={label} onClick={onClick}><Icon n={icon} size={24} sw={2.2} /></button>;

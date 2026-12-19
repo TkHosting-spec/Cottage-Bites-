@@ -61,7 +61,7 @@ function Feed({ ses }) {
         <textarea class="input" autoFocus style={{ height: 84, padding: 14, resize: 'none', lineHeight: 1.45 }} maxLength={280} value={text} onInput={e => setText(e.currentTarget.value)} placeholder="What did you actually get done?" aria-label="Your win" />
         {ideas.length > 0 && !text && <div style={{ marginTop: 12 }}>{ideas.map(i => <button type="button" class="opt" onClick={() => setText(i)}>{i}</button>)}</div>}
         <div class="composer-foot"><span class="faint">{text.length}/280 · drafts are saved</span>
-          <span style={{ display: 'flex', gap: 8 }}><button type="button" class="btn sm" onClick={() => setOpen(false)}>Later</button><button class="btn primary sm" disabled={!text.trim() || busy}>Share</button></span></div>
+          <span style={{ display: 'flex', gap: 8 }}><button type="button" class="btn ghost sm" onClick={() => setOpen(false)}>Later</button><button class="btn primary sm" disabled={!text.trim() || busy}>Share</button></span></div>
       </form>}
     <div class="chips" style={{ margin: '22px 0 12px' }}>{[['world', 'Everyone'], ['friends', 'Friends']].map(([k, l]) => <button class={'chip' + (scope === k ? ' on' : '')} aria-pressed={scope === k} onClick={() => setScope(k)}>{l}</button>)}</div>
     {error && !data ? <ErrorState error={error} onRetry={reload} />

@@ -1,3 +1,4 @@
+import { track } from './telemetry.js';
 // Sending a message to the current mentor. The thread lives on the phone (and syncs to the account); the server sees the last turns.
 // One message is in flight at a time, app-wide, so double taps, Enter + click or switching tabs can never send twice.
 // A message that fails stays in the thread marked "Not sent" with a retry; retrying re-sends that same message, never a copy.
@@ -38,10 +39,10 @@ export async function talk(text, retryId) {
     const thread = (getState().threads[m.id] || []).filter(x => x.id === id || !x.status);
     const r = await askMentor(mentorRef(m), thread.slice(-16).map(x => ({ role: x.role, text: x.text })), mentorContext(getState()));
     setMsg(m.id, id, { status: null, error: null, code: null });
-    addMsg(m.id, 'assistant', r.text);
+    addMsg(m.id, 'assistant', r.text); track('mentor_ok');
     return r;
   } catch (e) {
-    setMsg(m.id, id, { status: 'failed', error: errText(e), code: e && e.code });
+    setMsg(m.id, id, { status: 'failed', error: errText(e), code: e && e.code }); track('mentor_fail');
     throw e;
   } finally { setInflight(null); }
 }

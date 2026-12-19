@@ -1,3 +1,4 @@
+import { track } from '../telemetry.js';
 // Home answers five questions at a glance, in this order: what am I building, how am I doing (streak, level, league),
 // what do I do today, which challenge am I in, and what does my mentor think. Community sits last, compact.
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -84,7 +85,7 @@ function Today({ s, ses, cat, nx }) {
       <Icon n="chevR" size={17} />
     </a>
     {next && <div class={'t2-row t2-stone'}>
-      <button class="t2-tick" onClick={e => { haptic(14); burst(e.currentTarget, 12); update(d => { const x = (d.milestones || []).find(m => m.id === next.id); if (x) { x.done = true; x.doneAt = Date.now(); } }); toast('Stepping stone done.'); setTimeout(() => celebrate(collect()), 600); }} aria-label={'Mark done: ' + next.title}><i /></button>
+      <button class="t2-tick" onClick={e => { haptic(14); burst(e.currentTarget, 12); update(d => { const x = (d.milestones || []).find(m => m.id === next.id); if (x) { x.done = true; x.doneAt = Date.now(); } }); toast('Stepping stone done.'); track('stone_done'); setTimeout(() => celebrate(collect()), 600); }} aria-label={'Mark done: ' + next.title}><i /></button>
       <a class="tx" href="#/goals"><small>Next stepping stone{next.due ? ' · ' + dueText(next.due) : ''}</small><b>{next.title}</b></a>
     </div>}
     <p class="t2-week">{now === 0 && before === 0 ? 'Your week starts with the first lesson.' : <>Lessons on <b>{now}</b> of the last 7 days{before > 0 || now > 0 ? <span class={diff > 0 ? 'up' : diff < 0 ? 'down' : ''}>{diff > 0 ? ` · ${diff} more than the week before` : diff < 0 ? ` · ${-diff} fewer than the week before` : ' · same as the week before'}</span> : null}</>}</p>

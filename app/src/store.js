@@ -1,3 +1,4 @@
+import { track } from './telemetry.js';
 // Local-first state for Proof. The scoreboard, plan and interview all work offline;
 // the account adds the AI mentor, leagues and social.
 import { useEffect, useState } from 'preact/hooks';
@@ -244,6 +245,7 @@ export function addPlanItem(title, target, unit, days = [0, 1, 2, 3, 4, 5, 6]) {
 
 // A finished lesson counts for today's streak; passing a lesson unlocks the next one.
 export function finishLesson(key, qs, correct, xp, passed, sec = null, secs = 0) {
+  track('lesson_done');
   update(d => {
     d.drills = d.drills || {}; const t = d.drills[dk()] || { xp: 0, lessons: 0, correct: 0, total: 0 };
     d.drills[dk()] = { xp: t.xp + xp, lessons: (t.lessons || 0) + 1, correct: (t.correct || 0) + correct, total: (t.total || 0) + qs.length, ts: Date.now() };

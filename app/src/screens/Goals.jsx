@@ -1,3 +1,5 @@
+import { addToCalendar } from '../device.js';
+import { track } from '../telemetry.js';
 // Goals: everything about where you're going and how it's going.
 // Roadmap (dream → 12 months → 90 days → this month, and dated stepping stones), Today (daily actions),
 // Lessons (the skill path) and Progress (streak history, insights, league comparison, charts, growth timeline).
@@ -48,8 +50,9 @@ function StoneSheet({ stone, onClose }) {
     <label class="field"><span>What’s the milestone?</span><input class="input" autoFocus={isNew} maxLength={90} value={t} onInput={e => setT(e.currentTarget.value)} placeholder="e.g. First 10 customers" /></label>
     <label class="field"><span>Target date (optional)</span><input class="input" type="date" value={due} min={isNew ? dk() : undefined} onInput={e => setDue(e.currentTarget.value)} /></label>
     {!isNew && <div class="btns"><button class="btn secondary" onClick={() => move(-1)} aria-label="Move earlier"><Icon n="up2" size={17} />Earlier</button><button class="btn secondary" onClick={() => move(1)} aria-label="Move later"><Icon n="dn2" size={17} />Later</button></div>}
+    {!isNew && stone.due && !stone.done && <button class="btn outline block" style={{ marginBottom: 10 }} onClick={() => addToCalendar({ title: 'Proof: ' + stone.title, date: stone.due, note: 'A stepping stone toward your goal in Proof.' })}><Icon n="cal" size={17} />Add deadline to calendar</button>}
     <div class="btns">
-      {!isNew && <button class="btn secondary" onClick={() => { if (!confirm('Delete this stepping stone?')) return; update(d => { d.milestones = d.milestones.filter(m => m.id !== stone.id); }); toast('Deleted.'); onClose(); }}>Delete</button>}
+      {!isNew && <button class="btn danger" onClick={() => { if (!confirm('Delete this stepping stone?')) return; update(d => { d.milestones = d.milestones.filter(m => m.id !== stone.id); }); toast('Deleted.'); onClose(); }}>Delete</button>}
       <button class="btn primary" disabled={!t.trim()} onClick={save}>Save</button>
     </div>
   </Sheet>;
@@ -60,7 +63,7 @@ function Roadmap({ s }) {
   const [goalOpen, setGoalOpen] = useState(false), [stone, setStone] = useState(null);
   const tick = (e, m) => {
     haptic(12); if (!m.done) burst(e.currentTarget, 12);
-    update(d => { const x = d.milestones.find(y => y.id === m.id); x.done = !x.done; x.doneAt = x.done ? Date.now() : 0; });
+    update(d => { const x = d.milestones.find(y => y.id === m.id); x.done = !x.done; x.doneAt = x.done ? Date.now() : 0; if (x.done) track('stone_done'); });
     if (!m.done) { toast('Stepping stone reached.'); const left = ms.filter(x => !x.done).length - 1;
       setTimeout(() => celebrate([{ kind: 'badge', id: left ? 'stone' : 'roadmap', title: left ? 'Stepping stone reached' : 'Roadmap complete', text: m.title, icon: left ? 'target' : 'trophy', left }]), 350); }
   };

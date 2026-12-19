@@ -1,3 +1,4 @@
+import { track, reportError } from './telemetry.js';
 // App infrastructure shared by every screen: skeleton loaders, load/error states, an error boundary,
 // the offline banner, saved drafts and remembered navigation, optimistic updates with rollback, and read markers.
 import { Component } from 'preact';
@@ -138,7 +139,7 @@ export function NetBanner() {
 // ---------- error boundary: one broken screen never takes down the app
 export class Boundary extends Component {
   constructor() { super(); this.state = { err: null }; }
-  componentDidCatch(err) { console.error('[proof] screen error', err); this.setState({ err }); }
+  componentDidCatch(err) { console.error('[proof] screen error', err); track('screen_error'); reportError(err && err.message, 'screen:' + location.hash.split('?')[0]); this.setState({ err }); }
   render() {
     if (!this.state.err) return this.props.children;
     return <div class="page"><div class="card errstate big" role="alert">
