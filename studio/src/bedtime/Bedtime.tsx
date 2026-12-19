@@ -204,7 +204,7 @@ const clockFace = (g: G, x: number, y: number, r: number, h: number, L: number, 
 const moon = (g: G, x: number, y: number, r: number, a: number) => {
   if (a <= 0.003) return;
   V.lighter(g, () => D.glowDot(g, x, y, r * 3, 0.22 * a, '170,200,255'));
-  g.save(); g.globalAlpha *= a; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.arc(x + r * 0.45, y - r * 0.2, r * 0.85, 0, Math.PI * 2, true); g.fillStyle = D.K.card; g.fill('evenodd'); g.restore();
+  g.save(); g.globalAlpha *= a; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = D.K.card; g.fill(); g.globalAlpha = 1; g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(x + r * 0.45, y - r * 0.2, r * 0.85, 0, Math.PI * 2); g.fill(); g.restore();
 };
 /** a phone screen: a scrolling feed */
 const feed = (u: number) => (g2: G, w: number, h: number) => {
