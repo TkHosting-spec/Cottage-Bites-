@@ -161,7 +161,7 @@ export default function Goals() {
   const [tab, setTab] = useRemember('goals', 'roadmap');
   useEffect(() => { if (q && TABS.some(t => t[0] === q)) { setTab(q); history.replaceState(null, '', '#/goals'); } }, [q]);
   return <div class="page">
-    <AppBar title="Goals" signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />
+    <AppBar back="home" title="Goals" signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />
     <Seg value={tab} onChange={setTab} label="Goals" options={TABS} />
     <div class="seg-body" key={tab}>{tab === 'roadmap' ? <Roadmap s={s} /> : tab === 'today' ? <Today s={s} /> : tab === 'lessons' ? <Learn embedded /> : <Progress s={s} />}</div>
   </div>;

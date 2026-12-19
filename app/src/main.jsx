@@ -4,6 +4,8 @@ import { App } from './app.jsx';
 import { refreshMe, pushScore } from './api.js';
 
 render(<App />, document.getElementById('app'));
+// launch screen: fade out as soon as the first frame of the app is painted (no added delay)
+requestAnimationFrame(() => requestAnimationFrame(() => { const sp = document.getElementById('splash'); if (!sp) return; sp.classList.add('out'); setTimeout(() => sp.remove(), 500); }));
 refreshMe();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshMe(); else pushScore(true); });
 addEventListener('online', () => { refreshMe(); pushScore(true); });

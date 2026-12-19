@@ -1394,7 +1394,7 @@ a.bub-fail{text-decoration:none}
 .bub.ai{-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* ---------- tab switching: a quick fade on the tab root only; nothing inside re-animates */
-main.tabroot.tx-tab{animation:tabIn .22s var(--ease) both}
+main.tabroot.tx-tab{animation:tabIn .22s var(--ease) backwards}
 main.tabroot .page>*,main.tabroot.tx-tab .page>*{animation:none!important}
 @keyframes tabIn{from{opacity:.0;transform:translateY(4px)}to{opacity:1;transform:none}}
 main.tabroot[hidden]{display:none!important}
@@ -1983,3 +1983,77 @@ body:has(.netbar:not(.ok)) .drill-top{margin-top:44px}
 .share-line .faint{font-size:15px}
 .share-line svg{color:var(--glow)}
 @media (max-width:400px){.page.home .appbar .title{font-size:clamp(22px,6.3vw,32px)!important}}
+
+/* =================== NATIVE APP LAYER v6: chrome, touch, nav bars, surfaces =================== */
+/* touch behaviour of an app, not a web page */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior-y:none}
+input,textarea,[contenteditable],.bubble,.msg-b,.legal,.legal *,.selectable{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+button,a,.li,.chip,.btn,.icon-btn,input,select,textarea,label{touch-action:manipulation}
+img,svg{-webkit-user-drag:none}
+input,textarea,select{font-size:max(16px,1em)}
+.page{--pg:20px}
+@media (max-width:374px),(min-width:720px){.page{--pg:var(--gutter)}}
+
+/* compact navigation bar on pushed screens */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:25;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;
+  max-width:var(--shell-w);margin:0 auto;height:52px;padding:var(--safe-t) calc(var(--pg,20px) - 6px) 0;box-sizing:content-box}
+.top.sub-page,.appbar.sub-page{padding-top:48px}
+.page>.navbar{animation:none!important}
+.navbar::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--sc,0);
+  background:linear-gradient(180deg,rgba(9,11,16,.86),rgba(11,14,20,.74));-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
+  box-shadow:inset 0 -1px 0 rgba(201,209,222,.08);transition:opacity .2s linear}
+.nb-back{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;color:var(--text,#E9EEF6);
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 6px 16px -8px rgba(0,0,0,.8);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .4s var(--spring,cubic-bezier(.3,1.4,.5,1)),background .2s}
+.nb-back svg{margin-left:-2px}
+.nb-back:active{transform:scale(.88);background:rgba(57,125,255,.18)}
+.nb-title{justify-self:center;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--text,#E9EEF6);
+  opacity:var(--sc,0);transform:translateY(calc((1 - var(--sc,0)) * 6px))}
+.top.sub-page .top-row{margin-top:2px}
+.top.sub-page .title:empty{display:none}
+
+/* status bar scrim on tab screens: content never collides with the clock once scrolled */
+.topscrim{position:fixed;top:0;left:0;right:0;z-index:24;height:calc(var(--safe-t) + 10px);pointer-events:none;opacity:var(--sc,0);
+  background:linear-gradient(180deg,rgba(9,11,16,.92),rgba(9,11,16,0));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+
+/* brand skeletons: navy base with a soft Electric Blue sheen, no grey flashing */
+.skel{background:linear-gradient(100deg,rgba(23,29,41,.55) 30%,rgba(57,125,255,.10) 50%,rgba(23,29,41,.55) 70%);background-size:220% 100%;animation:shimmer 1.6s cubic-bezier(.4,0,.2,1) infinite;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+
+/* surface material: one key light from the top, a hairline edge highlight, a soft contact shadow */
+.card,.mcard{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(201,209,222,.07),0 18px 40px -26px rgba(0,0,0,.9)}
+
+/* press feedback everywhere it was missing */
+.chip,.tabbar a,.nb-back,.li{-webkit-tap-highlight-color:transparent}
+.li{transition:background .25s,transform .35s var(--spring,cubic-bezier(.3,1.4,.5,1))}
+.li:active:not(:disabled){transform:scale(.985)}
+.chip{transition:transform .35s var(--spring,cubic-bezier(.3,1.4,.5,1)),background .2s,color .2s}
+
+/* pushed screens slide in like a native stack; going back slides the other way */
+@keyframes txPush{from{opacity:.2;transform:translate3d(28%,0,0)}to{opacity:1;transform:none}}
+@keyframes txPop{from{opacity:.4;transform:translate3d(-14%,0,0)}to{opacity:1;transform:none}}
+main.tx-push{animation:txPush .34s cubic-bezier(.2,.8,.2,1) backwards}
+main.tx-pop{animation:txPop .3s cubic-bezier(.2,.8,.2,1) backwards}
+@media (prefers-reduced-motion:reduce){main.tx-push,main.tx-pop{animation:none}}
+
+/* Home command centre: stepping-stone tick, your challenges with deadlines */
+.t2-stone{display:flex;align-items:center;gap:12px}
+.t2-stone .tx{flex:1;min-width:0;text-decoration:none;color:inherit}
+.t2-stone .tx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t2-tick{width:34px;height:34px;flex-shrink:0;border-radius:50%;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.t2-tick i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.8px rgba(141,181,255,.55);transition:box-shadow .2s,transform .35s var(--spring,cubic-bezier(.3,1.4,.5,1))}
+.t2-tick:active i{transform:scale(.8);box-shadow:inset 0 0 0 11px #397DFF}
+.act2{margin:18px 0 0;padding:16px 16px 6px;border-radius:var(--r-card,20px);background:rgba(11,14,20,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(201,209,222,.07)}
+.act2-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.act2-h a{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:var(--glow,#8DB5FF);text-decoration:none}
+.act2-row{display:flex;align-items:center;gap:12px;padding:11px 0;text-decoration:none;color:inherit}
+.act2-row+.act2-row{border-top:1px solid rgba(201,209,222,.07)}
+.act2-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;color:#8DB5FF;background:rgba(57,125,255,.12)}
+.act2-row .tx{flex:1;min-width:0}
+.act2-row .tx b{display:block;font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.act2-bar{display:block;height:4px;margin-top:8px;border-radius:2px;background:rgba(201,209,222,.1);overflow:hidden}
+.act2-bar em{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#397DFF,#8DB5FF);box-shadow:0 0 8px rgba(57,125,255,.6);transition:width .6s var(--ease)}
+.act2-left{text-align:right;flex-shrink:0}.act2-left b{display:block;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.act2-left small{font-size:12px;color:var(--text3)}
+.act2-left.soon small{color:#FFC48A}

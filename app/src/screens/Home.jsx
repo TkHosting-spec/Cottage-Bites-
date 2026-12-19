@@ -66,6 +66,7 @@ function Vision({ s, st }) {
 // Today: the two things worth doing, one tap each. A lesson section keeps the streak; the daily challenge is shared
 // worldwide. Under them, this week against last week, so progress is measured against yourself.
 function Today({ s, ses, cat, nx }) {
+  const next = (s.milestones || []).find(m => !m.done);
   const t = dk(), rec = nx ? (s.lessons || {})[lessonKey(cat, nx.ch, nx.l)] : null, n = nx ? sectionCount(nx.l) : 0, sec = nx ? nextSection(rec, nx.l) : 0;
   const lessonOn = progressDay(s, t), c = todaysChallenge(), chOn = challengeDone(s), done = (lessonOn ? 1 : 0) + (chOn ? 1 : 0);
   const days = k => Array.from({ length: 7 }, (_, i) => progressDay(s, addDays(t, -i - k)) ? 1 : 0).reduce((a, b) => a + b, 0);
@@ -82,6 +83,10 @@ function Today({ s, ses, cat, nx }) {
       <span class="tx"><small>{chOn ? 'Challenge done' : 'Daily challenge · worldwide · +25 XP'}</small><b>{c.title}</b></span>
       <Icon n="chevR" size={17} />
     </a>
+    {next && <div class={'t2-row t2-stone'}>
+      <button class="t2-tick" onClick={e => { haptic(14); burst(e.currentTarget, 12); update(d => { const x = (d.milestones || []).find(m => m.id === next.id); if (x) { x.done = true; x.doneAt = Date.now(); } }); toast('Stepping stone done.'); setTimeout(() => celebrate(collect()), 600); }} aria-label={'Mark done: ' + next.title}><i /></button>
+      <a class="tx" href="#/goals"><small>Next stepping stone{next.due ? ' · ' + dueText(next.due) : ''}</small><b>{next.title}</b></a>
+    </div>}
     <p class="t2-week">{now === 0 && before === 0 ? 'Your week starts with the first lesson.' : <>Lessons on <b>{now}</b> of the last 7 days{before > 0 || now > 0 ? <span class={diff > 0 ? 'up' : diff < 0 ? 'down' : ''}>{diff > 0 ? ` · ${diff} more than the week before` : diff < 0 ? ` · ${-diff} fewer than the week before` : ' · same as the week before'}</span> : null}</>}</p>
   </section>;
 }
@@ -175,6 +180,23 @@ function HomeChallenges({ s, ses }) {
   </Section>;
 }
 
+const dueText = d => { const n = Math.round((new Date(d + 'T12:00') - new Date(dk() + 'T12:00')) / 864e5); return isNaN(n) ? '' : n < 0 ? `${-n} ${n === -1 ? 'day' : 'days'} overdue` : n === 0 ? 'due today' : `${n} ${n === 1 ? 'day' : 'days'} left`; };
+
+// your own active challenges, each with its deadline and progress; hidden when you have none
+function Active({ s }) {
+  const a = activeList(s).sort((x, y) => x.left - y.left).slice(0, 3);
+  if (!a.length) return null;
+  return <section class="act2" aria-label="Your challenges">
+    <div class="act2-h"><span class="kicker">Your challenges</span><a href="#/challenges?s=active">All <Icon n="chevR" size={13} /></a></div>
+    {a.map(c => { const f = Math.min(1, c.got / (c.target || 1));
+      return <a key={c.id} class="act2-row" href="#/challenges?s=active">
+        <span class="act2-ic"><Icon n={c.icon || 'bolt'} size={16} /></span>
+        <span class="tx"><b>{c.title}</b><i class="act2-bar"><em style={{ width: f * 100 + '%' }} /></i></span>
+        <span class={'act2-left' + (c.left <= 1 ? ' soon' : '')}><b>{c.got}/{c.target}</b><small>{c.left <= 0 ? 'last day' : `${c.left}d left`}</small></span>
+      </a>; })}
+  </section>;
+}
+
 const firstName = n => String(n || '').trim().split(/\s+/)[0].slice(0, 20);
 
 export default function Home() {
@@ -192,6 +214,7 @@ export default function Home() {
     <VerifyBanner />
     <Vision s={s} st={st} />
     <Today s={s} ses={ses} cat={cat} nx={nx} />
+    <Active s={s} />
     <div class="card mbar">
       <a class="mbar-main" href="#/mentor"><Orb m={note.m} size={40} /><span class="tx"><b>{note.m.name}</b><small>{top ? top.title : note.text}</small></span><Icon n="chevR" size={18} /></a>
       {q && <button class="chip mbar-q" onClick={() => ask(q)}>{q}</button>}

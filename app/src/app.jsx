@@ -4,7 +4,7 @@ try { document.documentElement.classList.toggle('xmas', !!xmas()); } catch {}
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Sky, installPointerLight } from './fx.jsx';
 import { useStore } from './store.js';
-import { Nav, Toaster, setUnreadMsgs } from './ui.jsx';
+import { Nav, Toaster, setUnreadMsgs, goBack } from './ui.jsx';
 import { Boundary, NetBanner } from './kit.jsx';
 import { useLive, unreadMessages, newActivity, syncAppBadge } from './live.js';
 import Onboard from './screens/Onboard.jsx';
@@ -40,9 +40,9 @@ import { InstallGate, shouldOfferInstall } from './install.jsx';
 // route: [screen, tab it belongs to, is a tab root]. Five tabs; everything else is a page pushed on top of one.
 // Messages opens from the envelope in every app bar (with an unread count), so it is a page, not a tab.
 const ROUTES = {
-  home: [Home, 'home', 1], goals: [Goals, 'goals', 1], mentor: [Mentor, 'mentor', 1], community: [Community, 'community', 1], challenges: [Challenges, 'challenges', 1],
+  home: [Home, 'home', 1], goals: [Goals, 'home', 1], mentor: [Mentor, 'mentor', 1], community: [Community, 'community', 1], challenges: [Challenges, 'challenges', 1],
   messages: [Messages, 'home'],
-  plan: [Plan, 'goals'], lesson: [Lesson, 'goals'], story: [Story, 'goals'],
+  plan: [Plan, 'home'], lesson: [Lesson, 'home'], story: [Story, 'home'],
   mentors: [Library, 'mentor'], call: [Call, 'mentor'],
   u: [UserProfile, 'community'], room: [Room, 'home'],
   profile: [MyProfile, 'home'], badges: [Badges, 'home'], activity: [Activity, 'home'],
@@ -69,6 +69,27 @@ export function App() {
   // the quote shows once when the app is opened, never again on a refresh (sessionStorage survives reloads, not a fresh launch)
   const [opening, setOpening] = useState(() => { try { return localStorage.getItem('proof.noOpening') !== '1' && sessionStorage.getItem('proof.opened') !== '1'; } catch { return true; } });  // flag only used by automated tests
   useEffect(() => { installPointerLight(); startAutoSync(); }, []);
+  // one rAF-throttled scroll listener drives the compact bars (--sc: 0 at the top, 1 once the large title has gone)
+  useEffect(() => { let q = 0; const root = document.documentElement;
+    const f = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; root.style.setProperty('--sc', Math.min(1, Math.max(0, (scrollY - 18) / 42)).toFixed(2)); }); };
+    addEventListener('scroll', f, { passive: true }); f(); return () => removeEventListener('scroll', f); }, []);
+  // swipe from the left edge to go back on pushed screens, like a native app
+  const routeRef = useRef(route); routeRef.current = route;
+  useEffect(() => {
+    let st = null;
+    const pushed = () => document.querySelector('.shell>main:not(.tabroot)');
+    const down = e => { const t = e.touches[0], r = ROUTES[routeRef.current]; if (e.touches.length !== 1 || t.clientX > 24 || !r || r[2] || NO_NAV.has(routeRef.current)) return; const el = pushed(); if (el) st = { x: t.clientX, y: t.clientY, el, dx: 0, t: Date.now(), on: false }; };
+    const move = e => { if (!st) return; const t = e.touches[0], dx = t.clientX - st.x, dy = t.clientY - st.y;
+      if (!st.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > dx) { st = null; return; } if (dx < 10) return; st.on = true; st.el.style.transition = 'none'; st.el.style.animation = 'none'; }
+      st.dx = Math.max(0, dx); st.el.style.transform = `translate3d(${st.dx}px,0,0)`; st.el.style.opacity = String(1 - Math.min(.5, st.dx / innerWidth)); };
+    const up = () => { if (!st) return; const { el, dx, t, on } = st; st = null; if (!on) return;
+      const go = dx > innerWidth * .33 || (dx > 50 && dx / (Date.now() - t) > .5);
+      el.style.transition = 'transform .22s cubic-bezier(.2,.8,.2,1),opacity .22s';
+      if (go) { el.style.transform = 'translate3d(100%,0,0)'; el.style.opacity = '0'; setTimeout(() => goBack(ROUTES[routeRef.current][1])(), 160); }
+      else { el.style.transform = ''; el.style.opacity = ''; } };
+    addEventListener('touchstart', down, { passive: true }); addEventListener('touchmove', move, { passive: true }); addEventListener('touchend', up); addEventListener('touchcancel', up);
+    return () => { removeEventListener('touchstart', down); removeEventListener('touchmove', move); removeEventListener('touchend', up); removeEventListener('touchcancel', up); };
+  }, []);
   const [, bump] = useState(0);
   useEffect(() => { const f = () => { scrolls.current[last.current] = scrollY; setRoute(read()); setOpened(location.hash); bump(x => x + 1); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   // a tab comes back where you left it; a page opens at the top
@@ -85,7 +106,7 @@ export function App() {
   if (arrive) return <><Sky /><Snow /><Arrival onDone={() => { update(d => { d.lastArrival = dk(); }, { touch: false }); setArrive(false); location.hash = '#/home'; }} /></>;
   if (!s.onboarded) return <><Sky /><Snow /><div class="shell"><NetBanner /><main class="tx-tab"><Onboard /></main><Toaster /></div></>;
   const [Screen, tab] = ROUTES[route];
-  return <><Sky /><Snow /><BannerDefs /><div class="shell">
+  return <><Sky /><Snow /><BannerDefs /><div class="topscrim" aria-hidden="true" /><div class="shell">
     <NetBanner />
     {[...alive.current].map(r => { const S = ROUTES[r][0], on = r === route;
       return <main key={r} class={'tabroot' + (on ? ' ' + tx.current : '')} hidden={!on}><Boundary><S /></Boundary></main>; })}

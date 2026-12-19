@@ -90,11 +90,15 @@ let navCount = 0;
 if (typeof window !== 'undefined') addEventListener('hashchange', () => navCount++);
 export const goBack = parent => () => { if (navCount > 0 && history.length > 1) history.back(); else location.hash = '#/' + parent; };
 
+// compact native-style bar for pushed screens: round back button, small title that fades in once the large title scrolls away
+export const NavBar = ({ back, title }) => <div class="navbar">
+  <button class="nb-back" onClick={goBack(back)} aria-label="Back"><Icon n="chevL" size={22} sw={2.1} /></button>
+  <span class="nb-title" aria-hidden="true">{title}</span><span class="nb-end" />
+</div>;
 export function Top({ title, sub, back, action }) {
-  return <header class={'top' + (back ? ' sub-page' : '')}>
-    {back && <button class="back" onClick={goBack(back)}><Icon n="chevL" size={22} />Back</button>}
+  return <>{back && <NavBar back={back} title={title} />}<header class={'top' + (back ? ' sub-page' : '')}>
     <div class="top-row"><div style={{ minWidth: 0 }}><h1 class="title">{title}</h1>{sub && <p class="desc">{sub}</p>}</div>{action}</div>
-  </header>;
+  </header></>;
 }
 export const Section = ({ title, action, children, style, id }) => <section class="sec2" style={style} id={id}>
   {(title || action) && <div class="sec-h"><h2>{title}</h2>{action}</div>}{children}</section>;
@@ -121,7 +125,7 @@ export function Ring({ value, total, size = 84 }) {
   </svg>;
 }
 
-const TABS = [['home', 'Home', 'home'], ['goals', 'Goals', 'target'], ['challenges', 'Challenges', 'bolt'], ['mentor', 'Mentor', 'spark'], ['community', 'Community', 'social']];
+const TABS = [['home', 'Home', 'home'], ['mentor', 'Mentor', 'spark'], ['challenges', 'Challenges', 'bolt'], ['community', 'Community', 'social']];
 export function Nav({ tab, badges = {} }) {
   const i0 = TABS.findIndex(t => t[0] === tab);
   const lamp = useRef(null);
@@ -140,8 +144,7 @@ function useUnreadMsgs() { const [n, set] = useState(unreadN); useEffect(() => {
 
 export function AppBar({ title, kicker, sub, action, bell = 0, name, signedIn, back, noMsg }) {
   const msgs = useUnreadMsgs();
-  return <header class="appbar">
-    {back && <button class="back" onClick={goBack(back)}><Icon n="chevL" size={22} />Back</button>}
+  return <>{back && <NavBar back={back} title={title} />}<header class={'appbar' + (back ? ' sub-page' : '')}>
     <div class="ab-row">
       <div class="ab-t">{kicker && <p class="ab-kicker">{kicker}</p>}<h1 class="title">{title}</h1>{sub && <p class="desc">{sub}</p>}</div>
       <div class="ab-act">{action}
@@ -150,7 +153,7 @@ export function AppBar({ title, kicker, sub, action, bell = 0, name, signedIn, b
         <a class="ab-me" href="#/profile" aria-label="Your profile"><Avatar name={name || 'You'} size={36} me /></a>
       </div>
     </div>
-  </header>;
+  </header></>;
 }
 
 export function Sheet({ open, onClose, children, title }) {
