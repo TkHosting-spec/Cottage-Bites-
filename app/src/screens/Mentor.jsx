@@ -1,12 +1,36 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { useStore, clearThread } from '../store.js';
-import { isFigure, LABEL } from '../mentors.js';
+import { useStore, clearThread, update } from '../store.js';
+import { isFigure, LABEL, ARCHETYPES, FIGURES } from '../mentors.js';
 import { useSession, errText, isPro } from '../api.js';
 import { currentMentor, talk, canListen, listen, useTalking } from '../talk.js';
 import { AppBar, Icon, Orb, toast } from '../ui.jsx';
 import { useDraft } from '../kit.jsx';
 import { useLive, newActivity } from '../live.js';
 import { AccountForm } from './Me.jsx';
+
+// a row of mentors right on the Mentor tab: the six characters, then "Learn from" people who fit this person's interest
+const CAT_OF = { money: 'Money', business: 'Business', fitness: 'Sport', skill: 'Mindset', creative: 'Creative', other: 'Mindset' };
+function MentorStrip({ s, m }) {
+  const cat = CAT_OF[s.track || (s.profile && s.profile.category)] || 'Business';
+  const figs = [...FIGURES.filter(f => f.cats.includes(cat)), ...FIGURES.filter(f => !f.cats.includes(cat))].slice(0, 8);
+  const list = [...ARCHETYPES, ...figs];
+  if (isFigure(m) && !list.some(x => x.id === m.id)) list.unshift(m);
+  const pick = x => {
+    if (x.id === m.id) return;
+    if (isFigure(x) && !isPro()) { toast(`Learn from ${x.name} is part of Pro.`); location.hash = '#/plans'; return; }
+    update(d => { d.mentorId = x.id; });
+    toast(isFigure(x) ? `Learning from ${x.name}.` : `Now talking to ${x.name}.`);
+  };
+  const first = n => n.replace(/^The /, '').split(' ')[0], row = useRef(null);
+  // bring the current mentor into view when the tab opens or the mentor changes
+  useEffect(() => { const r = row.current, on = r && r.querySelector('.ms.on'); if (on) r.scrollTo({ left: Math.max(0, on.offsetLeft - r.clientWidth / 2 + on.clientWidth / 2), behavior: 'smooth' }); }, [m.id]);
+  return <div class="mstrip" role="list" aria-label="Mentors" ref={row}>
+    {list.map(x => <button role="listitem" class={'ms' + (x.id === m.id ? ' on' : '')} onClick={() => pick(x)} aria-pressed={x.id === m.id} aria-label={isFigure(x) ? `Learn from ${x.name}` : x.name}>
+      <span class="ms-orb"><Orb m={x} size={50} />{isFigure(x) && !isPro() && <i class="ms-lock"><Icon n="lock" size={11} sw={2.2} /></i>}</span>
+      <b>{first(x.name)}</b><small>{isFigure(x) ? 'Learn from' : 'Mentor'}</small></button>)}
+    <a role="listitem" class="ms more" href="#/mentors"><span class="ms-orb"><Icon n="search" size={20} /></span><b>See all</b><small>Search</small></a>
+  </div>;
+}
 
 export default function Mentor() {
   const s = useStore(), ses = useSession(), m = currentMentor(s), feedLive = useLive();
@@ -36,7 +60,8 @@ export default function Mentor() {
 
   return <div class="page" style={{ display: 'flex', flexDirection: 'column', minHeight: '100dvh' }}>
     <AppBar title="Mentor" signedIn={!!ses} bell={newActivity(feedLive)} name={ses ? ses.user.name : s.profile.name} action={<a class="icon-btn" href="#/mentors" aria-label="Change mentor"><Icon n="search" size={19} /></a>} />
-    <div class="card hero" style={{ marginTop: -6, padding: 16, gap: 14 }}>
+    <MentorStrip s={s} m={m} />
+    <div class="card hero" style={{ marginTop: 4, padding: 16, gap: 14 }}>
       <Orb m={m} size={52} live={busy} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 17, fontWeight: 700 }}>{isFigure(m) ? `Learn from ${m.name}` : m.name}</div>
