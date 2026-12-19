@@ -1,5 +1,5 @@
-// Launch screen: one quote at a time over the sky, written in word by word.
-// Tap the quote for another; tap the light to enter now, or wait and it opens by itself.
+// Launch screen: exactly ONE quote per opening, written in word by word over the sky.
+// Tapping the quote never swaps it; tap the light to enter now, or wait and it opens by itself.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { nextQuotes } from '../quotes.js';
 import { haptic, Count } from '../fx.jsx';
@@ -21,8 +21,8 @@ function nextLine() {
 }
 
 export default function Opening({ onDone }) {
-  const [q, setQ] = useState(() => ({ k: 0, v: nextLine() }));
-  const [leaving, setLeaving] = useState(false), [out, setOut] = useState(false);
+  const [q] = useState(() => ({ k: 0, v: nextLine() }));
+  const [leaving, setLeaving] = useState(false);
   const gone = useRef(false), timer = useRef(0);
   // each quote stays long enough to read twice, then the app opens by itself; Enter (or the light) opens it at once
   const HOLD = Math.min(9000, 3600 + q.v[0].split(' ').length * 260);
@@ -31,14 +31,8 @@ export default function Opening({ onDone }) {
     if (gone.current) return;            // one navigation only, whether it came from the timer, a tap or a key
     gone.current = true; clearTimeout(timer.current); haptic(8); setLeaving(true); setTimeout(onDone, 800);
   };
-  const another = () => {
-    if (out || gone.current) return;
-    haptic(5); clearTimeout(timer.current); setOut(true);
-    setTimeout(() => { if (gone.current) return; setQ(p => ({ k: p.k + 1, v: nextLine() })); setOut(false); }, 560);
-  };
-  // the countdown restarts with every quote, so reading another never blocks the way in
-  useEffect(() => { if (out) return; timer.current = setTimeout(enter, HOLD); return () => clearTimeout(timer.current); }, [q.k, out]);
-  useEffect(() => { const f = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } else if (e.key === 'ArrowRight') another(); }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); });
+  useEffect(() => { timer.current = setTimeout(enter, HOLD); return () => clearTimeout(timer.current); }, []);
+  useEffect(() => { const f = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enter(); } }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); });
 
   const [text, who] = q.v, words = text.split(' ');
   const len = words.length, wordGap = Math.min(.085, 1.5 / len);
@@ -50,7 +44,7 @@ export default function Opening({ onDone }) {
       <span class="op-word"><b>PROOF</b><small>MILLIONAIRE HABITS OS</small></span>
     </header>
 
-    <button class={'op-quote' + (out ? ' out' : '')} key={q.k} onClick={another} aria-label="Show another quote">
+    <div class="op-quote">
       <svg class="op-mark" viewBox="0 0 64 44" aria-hidden="true">
         <defs><linearGradient id="opq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF2FF" /><stop offset=".45" stop-color="#8DB5FF" /><stop offset="1" stop-color="#397DFF" /></linearGradient></defs>
         <path fill="url(#opq)" d="M4 44V28C4 13 11 4 26 1l2 6C19 10 15 15 15 22h11v22H4Zm34 0V28C38 13 45 4 60 1l2 6c-9 3-13 8-13 15h11v22H38Z" />
@@ -60,10 +54,10 @@ export default function Opening({ onDone }) {
       </p>
       <i class="op-rule" style={{ animationDelay: .7 + len * wordGap + 's' }} />
       <span class={'op-who' + (who === 'From your story' ? ' story' : '')} style={{ animationDelay: .85 + len * wordGap + 's' }}>{who}</span>
-    </button>
+    </div>
 
     <footer class="op-foot">
-      <button class={'op-orb' + (out || leaving ? '' : ' timing')} key={'o' + q.k} style={{ '--hold': HOLD + 'ms' }} onClick={enter} aria-label="Enter Proof">
+      <button class={'op-orb' + (leaving ? '' : ' timing')} style={{ '--hold': HOLD + 'ms' }} onClick={enter} aria-label="Enter Proof">
         <svg viewBox="0 0 88 88" aria-hidden="true"><circle class="trk" cx="44" cy="44" r="41" /><circle class="run" cx="44" cy="44" r="41" /></svg>
         <span class="core" />
       </button>
