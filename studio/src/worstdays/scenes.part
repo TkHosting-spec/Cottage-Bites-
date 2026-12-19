@@ -1,0 +1,213 @@
+/* ---------------------------------------------------------------- shared: an umbrella (open 0..1), drawn on a world plane */
+const umbrella = (g: G, x: number, y: number, s: number, open: number, L: number, wet = 0) => {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  const o = clamp(open), w = mix(26, 230, o), h = mix(300, 120, o), top = -560;
+  g.lineCap = 'round';
+  g.strokeStyle = D.col(D.K.line, L * 0.9); g.lineWidth = 9;
+  g.beginPath(); g.moveTo(0, top); g.lineTo(0, -40); g.stroke();
+  g.beginPath(); g.arc(-26, -40, 26, 0, Math.PI); g.stroke();
+  g.beginPath(); g.moveTo(0, top - 30);
+  for (let i = 0; i <= 4; i++) { const xx = -w + (2 * w * i) / 4; g.quadraticCurveTo(xx - w / 4, top + h * 0.25, xx, top + h * (i % 1 === 0 ? 0.55 : 0.5)); }
+  g.lineTo(w, top + h * 0.55);
+  g.quadraticCurveTo(w * 0.6, top - h * 0.5, 0, top - 30 - h * 0.25 * o);
+  g.quadraticCurveTo(-w * 0.6, top - h * 0.5, -w, top + h * 0.55);
+  g.closePath();
+  const gr = g.createLinearGradient(0, top - h, 0, top + h * 0.6);
+  gr.addColorStop(0, D.col(D.K.b3, L * (0.7 + 0.3 * o), 0.95)); gr.addColorStop(1, D.col(D.K.deep, L));
+  g.fillStyle = gr; g.fill();
+  g.strokeStyle = D.col(D.K.glow, L * 0.8); g.lineWidth = 3; g.stroke();
+  if (wet > 0.01) for (let i = 0; i < 5; i++) D.glowDot(g, -w + (2 * w * (i + 0.5)) / 5, top + h * 0.6 + 10, 10, 0.3 * wet, '141,181,255');
+  g.lineCap = 'butt';
+  g.restore();
+};
+/** a soft, high "sun" glow for good weather */
+const sunGlow = (g: G, x: number, y: number, a: number) => { if (a <= 0.003) return; halo(g, x, y, 520, 0.22 * a, '141,181,255'); halo(g, x, y, 160, 0.35 * a, '214,228,255'); };
+/** a small tick that writes itself */
+const tick = (g: G, x: number, y: number, s: number, k: number, L: number) => {
+  if (k <= 0.003) return;
+  V.lighter(g, () => {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    g.beginPath(); g.moveTo(-20, 0); g.lineTo(-6, 14); g.lineTo(22, -18);
+    g.setLineDash([80]); g.lineDashOffset = 80 * (1 - clamp(k));
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = `rgba(57,125,255,${0.5 * L})`; g.lineWidth = 14; g.stroke();
+    g.strokeStyle = `rgba(214,228,255,${0.95 * L})`; g.lineWidth = 5; g.stroke();
+    g.setLineDash([]); g.lineCap = 'butt';
+    g.restore();
+  });
+};
+const BRW = {tabs: [0], active: 0, content: 1, cursor: 0};
+
+/* ---------------------------------------------------------------- 0: your routine works great... on the days you don't really need it (an umbrella, open in sunshine) */
+const sc0 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t > LE(0) + 1.8) return;
+  const L = flick(t, 0.05), op = sm(t, 0.3, T.great + 0.2), sun = sm(t, T.days - 0.4, T.days + 0.4), dry = pulse(t, T.need + 0.2, 0.5);
+  if (P === 'B') { spot(g, c, t, X0, 140, 380, L, 11, -1900); K3.pool(g, c, X0, 140, 420, 0.55 * L, '170,200,255'); K3.cast(g, c, X0, 150, 360, 160, 0.5 * L * op); }
+  onZ(g, c, P, 700, () => sunGlow(g, X0 + 260, -1250, sun * L * hz(700)));
+  onZ(g, c, P, 140, () => {
+    halo(g, X0, -620, 420, (0.18 + 0.15 * dry) * L);
+    umbrella(g, X0, 0, 1.05, op, L);
+    R.mug(g, X0 + 300, 0, 1.6, L, t, 1);
+  });
+};
+
+/* ---------------------------------------------------------------- 1: up at six. gym. read. two hours on the side project (four things tick, one by one) */
+const sc1 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(1) - 1.4 || t > LE(1) + 1.8) return;
+  const L = flick(t, LS(1) - 0.7);
+  const at4 = [T.six, T.gym, T.read, T.project];
+  const xs = [-420, -140, 140, 430];
+  if (P === 'B') { spot(g, c, t, X1, 140, 560, L, 21, -1900); K3.pool(g, c, X1, 140, 620, 0.5 * L, '170,200,255'); }
+  onZ(g, c, P, 700, () => sunGlow(g, X1 + 200, -1250, L * hz(700)));
+  onZ(g, c, P, 140, () => {
+    const k = at4.map((a) => pop(t, a - 0.25));
+    if (k[0] > 0.01) { g.save(); g.translate(X1 + xs[0], 0); g.scale(k[0], k[0]); E.alarm(g, 0, 0, 0.8, '06:00', L, pulse(t, T.six + 0.2, 0.4), 0, t); g.restore(); }
+    if (k[1] > 0.01) { g.save(); g.translate(X1 + xs[1], 0); g.scale(k[1], k[1]); E.dumbbell(g, 0, -10 - 60 * pulse(t, T.gym + 0.3, 0.3), 0.6, L, 0.4); g.restore(); }
+    if (k[2] > 0.01) { g.save(); g.translate(X1 + xs[2], 0); g.scale(k[2], k[2]); O.book(g, 0, 0, 0.55, L, 0.6, sm(t, T.read, T.read + 0.6)); g.restore(); }
+    if (k[3] > 0.01) { g.save(); g.translate(X1 + xs[3], 0); g.scale(k[3], k[3]); M.laptop(g, 0, 0, 0.55, 1, L, BRW, t); g.restore(); }
+    at4.forEach((a, i) => tick(g, X1 + xs[i], -400, 1.3, sm(t, a + 0.15, a + 0.5), L));
+  });
+};
+
+/* ---------------------------------------------------------------- 2: one bad night. a long shift. a bad mood. and the whole plan goes in the bin (rain; it all drops into a tray) */
+const sc2 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(2) - 1.4 || t > LE(2) + 1.8) return;
+  const L = flick(t, LS(2) - 0.7), cl = sm(t, T.night - 0.5, T.night + 0.6), shift = sm(t, T.shift - 0.3, T.shift + 0.4), mood = sm(t, T.mood - 0.3, T.mood + 0.5), bin = clamp((t - T.bin + 0.6) / 0.9);
+  if (P === 'B') { spot(g, c, t, X2, 140, 560, L * (1 - 0.45 * mood), 31, -1900); K3.pool(g, c, X2, 140, 600, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    Pl.cloud(g, X2 - 40 + (1 - cl) * 500, -980, 1.15 * (0.8 + 0.4 * mood), cl, L * (0.8 - 0.3 * mood));
+    E.rain(g, X2 - 40, -880, -40, 900, cl * (0.4 + 0.6 * mood), t);
+    alpha(g, sm(t, T.night - 0.3, T.night + 0.3) * (1 - sm(t, T.bin - 0.6, T.bin)), () => O.bed(g, X2 - 300, 0, 520, L * 0.6, 0.6));
+    alpha(g, shift * (1 - sm(t, T.bin - 0.6, T.bin)), () => E.alarm(g, X2 + 260, 0, 0.7, '23:40', L * 0.8, 0, 0, t));
+    // the routine's four things fall into the tray
+    M.tray(g, X2 + 20, 0, 420, L, () => {
+      ['a', 'd', 'b', 'l'].forEach((kind, i) => {
+        const u = clamp(bin * 1.4 - i * 0.15); if (u <= 0) return;
+        const x = -120 + i * 80, y = mix(-700, -60, u * u);
+        g.save(); g.translate(x, y); g.rotate(u * (i % 2 ? 0.6 : -0.5));
+        if (kind === 'a') E.alarm(g, 0, 0, 0.35, '06:00', L * 0.7, 0, 0, t);
+        else if (kind === 'd') E.dumbbell(g, 0, 0, 0.3, L * 0.7, 0);
+        else if (kind === 'b') O.book(g, 0, 0, 0.28, L * 0.7, 0, 0);
+        else M.laptop(g, 0, 0, 0.28, 0.5, L * 0.7, BRW, t);
+        g.restore();
+      });
+    }, 0);
+  });
+};
+
+/* ---------------------------------------------------------------- 3: most routines are built for the you that only turns up on good days (a week where only the sunny days are lit) */
+const sc3 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(3) - 1.4 || t > LE(3) + 1.8) return;
+  const L = flick(t, LS(3) - 0.7), wk = sm(t, T.built - 0.4, T.built + 1.2), good = sm(t, T.good - 0.3, T.good + 0.5);
+  const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], sunny = [1, 0, 0, 1, 0, 0, 0];
+  if (P === 'B') { spot(g, c, t, X3, 140, 620, L, 41, -1900); K3.pool(g, c, X3, 140, 680, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    DAYS.forEach((d, i) => {
+      const k = clamp(wk * 7 - i); if (k <= 0.01) return;
+      const x = X3 - 3 * 150 + i * 150;
+      g.save(); g.translate(x, (1 - k) * -40); g.globalAlpha = k;
+      E.dayBlock(g, 0, 0, 1.15, d, L, sunny[i] * good, sunny[i] ? 0 : good * 0.8, t);
+      g.restore();
+      if (sunny[i]) sunGlow(g, x, -420, good * 0.5 * L);
+    });
+  });
+};
+
+/* ---------------------------------------------------------------- 4: good day, two hours. bad day, fifteen minutes (a big ring and a small one) */
+const sc4 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(4) - 1.4 || t > LE(4) + 1.8) return;
+  const L = flick(t, LS(4) - 0.7), lp = pop(t, T.business - 0.3), two = sm(t, T.two - 0.2, T.two + 1.0), fif = sm(t, T.fifteen - 0.2, T.fifteen + 0.8);
+  if (P === 'B') { spot(g, c, t, X4, 140, 560, L, 51, -1900); K3.pool(g, c, X4, 140, 620, 0.5 * L, '170,200,255'); K3.cast(g, c, X4, 150, 300, 140, 0.4 * L * lp); }
+  onZ(g, c, P, 140, () => {
+    if (lp > 0.01) { g.save(); g.translate(X4, 0); g.scale(lp, lp); M.laptop(g, 0, 0, 0.8, 1, L, BRW, t); g.restore(); }
+    alpha(g, sm(t, T.good2 - 0.3, T.good2 + 0.2), () => M.stopwatch(g, X4 - 300, -620, 120, L, two, '2h', 0.5 * two));
+    alpha(g, sm(t, T.bad2 - 0.3, T.bad2 + 0.2), () => M.stopwatch(g, X4 + 320, -560, 70, L, fif * 0.125, '15m', 0.3 * fif));
+  });
+};
+
+/* ---------------------------------------------------------------- 5: fifteen minutes aren't a failure. one email sent. one page written (the timer runs; a letter flies; a page fills) */
+const sc5 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(5) - 1.4 || t > LE(5) + 1.8) return;
+  const L = flick(t, LS(5) - 0.7), run = sm(t, LS(5), LE(5) + 0.6), sent = sm(t, T.sent - 0.2, T.sent + 0.9), wr = sm(t, T.written - 0.6, T.written + 0.6);
+  if (P === 'B') { spot(g, c, t, X5, 140, 560, L, 61, -1900); K3.pool(g, c, X5, 140, 620, 0.5 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    M.timer(g, X5 - 330, 0, 110, L, 1 - run, pulse(t, T.failure + 0.2, 0.4));
+    const ex = mix(X5 - 40, X5 + 220, sent), ey = mix(-520, -1200, sent * sent);
+    alpha(g, sm(t, T.email - 0.4, T.email) * (1 - sm(t, T.sent + 0.6, T.sent + 0.9)), () => M.envelope(g, ex, ey, 170, L, sent > 0.3 ? 1 : 0));
+    if (sent > 0.1) ribbon(g, c, [[X5 - 40, -520, 140], [X5 + 80, -800, 140], [ex, ey, 140]], 0.5 * (1 - sm(t, T.sent + 0.5, T.sent + 1)));
+    onZ(g, c, P, 140, () => R.notebook(g, X5 + 260, 0, 380, L, wr));
+    tick(g, X5 + 260, -360, 1.2, sm(t, T.written + 0.3, T.written + 0.7), L);
+  });
+};
+
+/* ---------------------------------------------------------------- 6: a minimum version. small enough for your worst day, with room to do more on a good one (one block that always stays lit; more on good days) */
+const sc6 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(6) - 1.4 || t > LE(6) + 1.8) return;
+  const L = flick(t, LS(6) - 0.7), mn = pop(t, T.minimum - 0.2), wd0 = sm(t, T.worst - 0.3, T.worst + 0.4), more = clamp((t - T.more + 0.2) / 1.0);
+  if (P === 'B') { spot(g, c, t, X6, 140, 420, L, 71, -1900); K3.pool(g, c, X6, 140, 460, 0.55 * L, '141,181,255'); }
+  onZ(g, c, P, 140, () => {
+    E.rain(g, X6, -900, -200, 420, wd0 * (1 - sm(t, T.more - 0.4, T.more + 0.4)) * 0.8, t);
+    halo(g, X6, -100, 260, 0.35 * mn * L, '141,181,255');
+  });
+  const H = 130;
+  if (mn > 0.01) box(g, c, P, X6 - 130, X6 + 130, -H * mn, 0, 60, 220, L, {glow: 0.8});
+  for (let i = 0; i < 3; i++) {
+    const k = clamp(more * 3 - i); if (k <= 0.01) continue;
+    const y0 = -H - i * H, yy = mix(-1200, y0, k * k);
+    box(g, c, P, X6 - 130, X6 + 130, yy - H + 6, yy, 60, 220, L * 0.85, {glow: 0.15});
+  }
+  onZ(g, c, P, 60, () => D.pill(g, X6, 80, 'MINIMUM', mn * (P === 'R' ? 0 : 1), 1, 30, true));
+};
+
+/* ---------------------------------------------------------------- 7: consistency isn't your best every day; one bad day doesn't undo everything (a run of days, one short, the line holds) */
+const sc7 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(7) - 1.4 || t > LE(7) + 1.8) return;
+  const L = flick(t, LS(7) - 0.7), grow0 = sm(t, LS(7) - 0.3, T.every + 0.6), bad = sm(t, T.bad3 - 0.3, T.bad3 + 0.4), hold = sm(t, T.undo - 0.2, T.undo + 0.8);
+  const hs = [300, 420, 260, 80, 340, 460, 380];
+  if (P === 'B') { spot(g, c, t, X7, 140, 640, L, 81, -1900); K3.pool(g, c, X7, 140, 700, 0.45 * L, '170,200,255'); }
+  const tops: number[][] = [];
+  hs.forEach((h0, i) => {
+    const k = clamp(grow0 * 7 - i); const x = X7 - 3 * 160 + i * 160;
+    const h = i === 3 ? mix(h0 * 2.5, h0, bad) : h0;
+    if (k > 0.01) box(g, c, P, x - 55, x + 55, -h * k, 0, 100, 200, L * (i === 3 ? 0.8 : 0.9), {glow: i === 3 ? 0.5 * bad : 0.1});
+    tops.push([x, -h * k - 30, 100]);
+  });
+  if (P === 'F' && hold > 0.01) ribbon(g, c, tops.slice(0, Math.max(2, Math.round(1 + hold * 6))), hold * L);
+};
+
+/* ---------------------------------------------------------------- 8: the strongest routine stops your worst days becoming normal (a line that dips and bounces off a lit floor) */
+const sc8 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(8) - 1.4 || t > LE(8) + 1.8) return;
+  const L = flick(t, LS(8) - 0.7), draw = sm(t, LS(8) - 0.2, LE(8) - 0.2), rail = sm(t, T.stops - 0.4, T.stops + 0.4), worst = pulse(t, T.worst2 + 0.2, 0.5);
+  const FY = -260;
+  if (P === 'B') { spot(g, c, t, X8, 140, 640, L, 91, -1900); K3.pool(g, c, X8, 140, 700, 0.45 * L, '170,200,255'); }
+  // the floor that catches the line
+  if (rail > 0.01) box(g, c, P, X8 - 560, X8 - 560 + 1120 * rail, FY, FY + 18, 120, 150, L, {glow: 0.9 * (0.6 + 0.4 * worst)});
+  if (P === 'F') {
+    const N = 40, pts: number[][] = [];
+    for (let i = 0; i <= N * draw; i++) {
+      const u = i / N, x = X8 - 560 + 1120 * u;
+      let y = -700 + Math.sin(u * 9) * 230 - u * 160 + Math.sin(u * 23) * 50;
+      if (rail > 0.5) y = Math.min(y, FY - 20 - 20 * Math.abs(Math.sin(u * 9))); else y = Math.min(y, -40);
+      pts.push([x, y, 130]);
+    }
+    ribbon(g, c, pts, L);
+    if (pts.length > 1) spark(g, c, pts[pts.length - 1][0], pts[pts.length - 1][1], 130, 16, L);
+  }
+};
+
+/* ---------------------------------------------------------------- 9: build a routine you can follow... even when life doesn't go to plan (rain falls; the small lamp stays on) */
+const sc9 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(9) - 1.4) return;
+  const L = flick(t, LS(9) - 0.7), rn = sm(t, T.even - 0.6, T.even + 0.2) * (1 - sm(t, T.plan + 0.3, AT)), lit = sm(t, T.follow - 0.4, T.follow + 0.4);
+  if (P === 'B') { spot(g, c, t, X9, 140, 420, L * (0.5 + 0.5 * lit), 101, -1900); K3.pool(g, c, X9, 140, 460, 0.55 * L * (0.5 + 0.5 * lit), '141,181,255'); }
+  onZ(g, c, P, 140, () => {
+    Pl.cloud(g, X9 + 40, -1040, 1.1, rn, L * 0.6);
+    E.rain(g, X9 + 40, -960, -20, 900, rn * 0.9, t);
+    halo(g, X9 - 120, -380, 360, 0.3 * lit * L, '214,228,255');
+    R.lamp(g, X9 - 120, 0, 2.2, L, lit);
+    R.mug(g, X9 + 230, 0, 1.4, L, t, lit);
+  });
+};
+
+const SCENES = [sc0, sc1, sc2, sc3, sc4, sc5, sc6, sc7, sc8, sc9];

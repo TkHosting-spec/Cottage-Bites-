@@ -71,6 +71,9 @@ import {Easier, EASIER_SECONDS} from './easier/Easier';
 import {MoreEnough, MORENOUGH_SECONDS} from './morenough/MoreEnough';
 import {Claps, CLAPS_SECONDS} from './claps/Claps';
 import {LookBroke, LOOKBROKE_SECONDS} from './lookbroke/LookBroke';
+import {Bedtime, BEDTIME_SECONDS} from './bedtime/Bedtime';
+import {WorstDays, WORSTDAYS_SECONDS} from './worstdays/WorstDays';
+import {Room, ROOM_SECONDS} from './room/Room';
 import {Diploma, DIPLOMA_SECONDS} from './diploma/Diploma';
 import {FutureBill, FUTUREBILL_SECONDS} from './futurebill/FutureBill';
 import {BackEnd, BACKEND_SECONDS} from './backend/BackEnd';
@@ -249,6 +252,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Easier" component={Easier} durationInFrames={Math.round(EASIER_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="MoreEnough" component={MoreEnough} durationInFrames={Math.round(MORENOUGH_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="LookBroke" component={LookBroke} durationInFrames={Math.round(LOOKBROKE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Bedtime" component={Bedtime} durationInFrames={Math.round(BEDTIME_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="WorstDays" component={WorstDays} durationInFrames={Math.round(WORSTDAYS_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Room" component={Room} durationInFrames={Math.round(ROOM_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Claps" component={Claps} durationInFrames={Math.round(CLAPS_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Diploma" component={Diploma} durationInFrames={Math.round(DIPLOMA_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="FutureBill" component={FutureBill} durationInFrames={Math.round(FUTUREBILL_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
