@@ -1,4 +1,6 @@
 import { Snow } from './xmas.jsx';
+import { xmas } from './season.js';
+try { document.documentElement.classList.toggle('xmas', !!xmas()); } catch {}
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Sky, installPointerLight } from './fx.jsx';
 import { useStore } from './store.js';

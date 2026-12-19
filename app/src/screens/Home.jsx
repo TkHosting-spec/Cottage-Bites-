@@ -15,7 +15,6 @@ import { StreakFig, figureOf } from '../streakfig.jsx';
 import { featured, activeList, weekly } from '../challenges.js';
 import { LeagueBadge, leagueStyle } from '../leagues.jsx';
 import { VerifyBanner } from './Auth.jsx';
-import { XmasCard } from '../xmas.jsx';
 import { xmas, xmasGreeting } from '../season.js';
 
 const ago = t => { const m = Math.max(1, Math.round((Date.now() - t) / 6e4)); return m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`; };
@@ -60,8 +59,8 @@ function Vision({ s, st }) {
       </a>
       <a class="h2-map" href="#/goals">Roadmap <Icon n="chevR" size={13} /></a></div>
     <span class="kicker h2-k">The life you’re building</span>
-    <div class="h2-day"><span class="h2-dl">Day</span><b><Count v={day} dur={1100} /></b><span class="h2-dof">of building it</span></div>
     <h2 class="h2-goal">{words.map((w, i) => <span key={i} style={{ animationDelay: .25 + i * .06 + 's' }}>{w} </span>)}</h2>
+    <div class="h2-day"><i />Day <Count v={day} dur={1100} /> of building it</div>
     {pf.dream && pf.goal && pf.dream !== pf.goal && <p class="h2-dream">“{pf.dream}”</p>}
     {pf.why && <p class="h2-why"><b>Why:</b> {pf.why}</p>}
     <PathArt ms={ms} pct={pct} />
@@ -172,7 +171,6 @@ export default function Home() {
 
     <VerifyBanner />
     <Vision s={s} st={st} />
-    <XmasCard name={firstName(s.profile.name || (ses && ses.user.name))} />
     <Status s={s} ses={ses} st={st} />
     {rem.length > 0 && <div class="reminders" role="list">{rem.slice(0, 2).map(r => <a role="listitem" class="rem" href={r.href}><Icon n={r.icon} size={16} /><span>{r.text}</span><Icon n="chevR" size={15} /></a>)}</div>}
 
