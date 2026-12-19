@@ -116,8 +116,11 @@ export function Ring({ value, total, size = 84 }) {
 const TABS = [['home', 'Home', 'home'], ['goals', 'Goals', 'target'], ['challenges', 'Challenges', 'bolt'], ['mentor', 'Mentor', 'spark'], ['community', 'Community', 'social']];
 export function Nav({ tab, badges = {} }) {
   const i0 = TABS.findIndex(t => t[0] === tab);
-  return <nav class="tabbar" aria-label="Main">{i0 >= 0 && <span class="lamp" style={{ '--i': i0 }} aria-hidden="true" />}{TABS.map(([k, l, i]) =>
-    <a href={'#/' + k} class={tab === k ? 'on' : ''} onClick={e => { if (location.hash.replace(/\?.*/, '') === '#/' + k) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } }} aria-current={tab === k ? 'page' : undefined} aria-label={badges[k] ? `${l}, ${badges[k]} new` : l}>
+  const lamp = useRef(null);
+  // move the highlight the moment a tab is touched, before the new page renders
+  const press = n => { if (lamp.current) lamp.current.style.setProperty('--i', n); };
+  return <nav class="tabbar" aria-label="Main">{i0 >= 0 && <span ref={lamp} class="lamp" style={{ '--i': i0, '--n': TABS.length }} aria-hidden="true" />}{TABS.map(([k, l, i], n) =>
+    <a href={'#/' + k} class={tab === k ? 'on' : ''} onPointerDown={() => press(n)} onPointerCancel={() => press(i0)} onClick={e => { if (location.hash.replace(/\?.*/, '') === '#/' + k) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } }} aria-current={tab === k ? 'page' : undefined} aria-label={badges[k] ? `${l}, ${badges[k]} new` : l}>
       <span class="tb-ic"><Icon n={i} size={23} sw={tab === k ? 2.1 : 1.7} />{badges[k] > 0 && <i class="tb-dot">{badges[k] > 9 ? '9+' : badges[k]}</i>}</span>{l}</a>)}</nav>;
 }
 

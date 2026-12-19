@@ -249,7 +249,7 @@ textarea.input{padding-top:14px}
 .tabbar{left:12px;right:12px;bottom:calc(10px + var(--safe-b));max-width:436px;border-radius:26px;border:0;padding:6px;
   background:linear-gradient(180deg,rgba(26,33,48,.86),rgba(12,15,22,.93));-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
   box-shadow:0 20px 40px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07)}
-.tabbar .lamp{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 6);transform:translateX(calc(var(--i) * 100%));transition:transform .6s var(--spring);pointer-events:none}
+.tabbar .lamp{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / var(--n,5));transform:translate3d(calc(var(--i) * 100%),0,0);transition:transform .38s cubic-bezier(.25,1,.35,1);will-change:transform;pointer-events:none}
 .tabbar .lamp::before{content:'';position:absolute;inset:0 3px;border-radius:20px;background:radial-gradient(80% 90% at 50% 0%,rgba(57,125,255,.35),rgba(57,125,255,.06) 70%,transparent);box-shadow:inset 0 0 0 1px rgba(141,181,255,.16)}
 .tabbar .lamp::after{content:'';position:absolute;top:-6px;left:50%;width:26px;height:2px;margin-left:-13px;border-radius:2px;background:#8DB5FF;box-shadow:0 0 12px 2px rgba(57,125,255,.9)}
 .tabbar a{position:relative;z-index:1;transition:color .35s}
