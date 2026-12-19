@@ -135,6 +135,8 @@ function HomeChallenges({ s, ses }) {
   </Section>;
 }
 
+const firstName = n => String(n || '').trim().split(/\s+/)[0].slice(0, 20);
+
 export default function Home() {
   const s = useStore(), ses = useSession(), live = useLive(), st = streaks(s), note = mentorNote(s), ins = insights(s), rem = reminders(s);
   const cat = s.track || s.profile.category || 'other', nx = nextLesson(cat, s.lessons || {}), lessonToday = !!(s.drills || {})[dk()];
@@ -143,7 +145,7 @@ export default function Home() {
   useEffect(() => { const t = setTimeout(() => celebrate(collect()), 700); return () => clearTimeout(t); }, []);
   const top = ins.ready && ins.items[0], q = (top && top.ask) || note.asks[0];
   return <div class="page home">
-    <AppBar title={greeting(s.profile.name)} sub={new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}
+    <AppBar kicker={greeting()} title={firstName(s.profile.name || (ses && ses.user.name)) || 'Welcome'}
       signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />
 
     <VerifyBanner />

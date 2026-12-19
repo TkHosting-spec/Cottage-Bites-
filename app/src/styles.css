@@ -1399,3 +1399,8 @@ main.tabroot .page>*,main.tabroot.tx-tab .page>*{animation:none!important}
 @keyframes tabIn{from{opacity:.0;transform:translateY(4px)}to{opacity:1;transform:none}}
 main.tabroot[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){main.tabroot.tx-tab{animation:none}}
+
+/* Home: the user's name is the headline; a quiet greeting sits above it */
+.ab-kicker{margin:0 0 2px;font-size:13px;font-weight:500;letter-spacing:.01em;color:var(--text3)}
+.page.home .appbar .title{font-size:clamp(30px,8.4vw,36px)!important;font-weight:650;letter-spacing:-.03em;line-height:1.1;color:#F4F7FC;
+  background:linear-gradient(180deg,#FFFFFF 30%,#C9D8F2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:2px}

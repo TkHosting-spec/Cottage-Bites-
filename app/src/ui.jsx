@@ -130,12 +130,12 @@ let unreadN = 0; const unreadSubs = new Set();
 export function setUnreadMsgs(n) { if (n === unreadN) return; unreadN = n; unreadSubs.forEach(f => f(n)); }
 function useUnreadMsgs() { const [n, set] = useState(unreadN); useEffect(() => { unreadSubs.add(set); set(unreadN); return () => unreadSubs.delete(set); }, []); return n; }
 
-export function AppBar({ title, sub, action, bell = 0, name, signedIn, back }) {
+export function AppBar({ title, kicker, sub, action, bell = 0, name, signedIn, back }) {
   const msgs = useUnreadMsgs();
   return <header class="appbar">
     {back && <button class="back" onClick={goBack(back)}><Icon n="chevL" size={22} />Back</button>}
     <div class="ab-row">
-      <div class="ab-t"><h1 class="title">{title}</h1>{sub && <p class="desc">{sub}</p>}</div>
+      <div class="ab-t">{kicker && <p class="ab-kicker">{kicker}</p>}<h1 class="title">{title}</h1>{sub && <p class="desc">{sub}</p>}</div>
       <div class="ab-act">{action}
         {signedIn && <a class="icon-btn ab-msg" href="#/messages" aria-label={msgs ? `Messages, ${msgs} unread` : 'Messages'}><Icon n="msg" size={19} />{msgs > 0 && <i class="tb-dot">{msgs > 9 ? '9+' : msgs}</i>}</a>}
         {signedIn && <a class="icon-btn ab-bell" href="#/activity" aria-label={bell ? `Activity, ${bell} new` : 'Activity'}><Icon n="bell" size={19} />{bell > 0 && <i class="tb-dot">{bell > 9 ? '9+' : bell}</i>}</a>}
