@@ -112,7 +112,7 @@ export function startAutoSync() {
   addEventListener('visibilitychange', () => { if (document.hidden && session) { clearTimeout(syncTimer); pushNow(); } });
   addEventListener('online', () => session && pushNow());
   // on open, take the account's copy if another device saved something newer
-  if (session) call('/sync').then(r => { if (r.data && r.updatedAt > (getState().updatedAt || 0)) replaceState({ ...r.data, owner: session.user.id }); else if (!r.data || r.updatedAt < (getState().updatedAt || 0)) pushNow(); }).catch(() => {});
+  if (session) call('/sync').then(r => { if (r.resetAt && r.resetAt > (getState().resetSeen || 0)) { try { localStorage.removeItem('proof.discovery'); } catch {} replaceState({ ...(r.data || {}), owner: session.user.id, resetSeen: r.resetAt }); location.hash = '#/'; return; } if (r.data && r.updatedAt > (getState().updatedAt || 0)) replaceState({ ...r.data, owner: session.user.id }); else if (!r.data || r.updatedAt < (getState().updatedAt || 0)) pushNow(); }).catch(() => {});
 }
 
 let scoreTimer;

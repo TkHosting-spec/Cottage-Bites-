@@ -705,7 +705,8 @@ async function route(req, env, url, p) {
   if (p === '/api/sync') {
     if (M === 'GET') {
       const r = await env.DB.prepare('SELECT data, updated_at FROM sync WHERE user_id = ?').bind(u.id).first();
-      return json(r ? { data: JSON.parse(r.data), updatedAt: r.updated_at } : { data: null, updatedAt: 0 });
+      const resetAt = u.reset_at || 0;   // an account reset: every device starts over from the saved copy
+      return json(r ? { data: JSON.parse(r.data), updatedAt: r.updated_at, resetAt } : { data: null, updatedAt: 0, resetAt });
     }
     if (M === 'PUT') {
       const raw = await req.text();
