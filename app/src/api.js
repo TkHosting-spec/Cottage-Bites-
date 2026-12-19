@@ -177,6 +177,7 @@ export const ERR = {
   username_cooldown: 'You can change your username once every 2 weeks.',
   bad_username: 'Usernames are 3 to 20 letters, numbers or underscores.',
   avatar_locked: 'Pass more lessons to unlock that picture.',
+  avatar_pro: 'That picture or finish is part of Pro.',
   offline: 'You’re offline. Everything on your phone still works.',
   bad_email: 'That email address doesn’t look right. Check it and try again.',
   bad_name_full: 'Type your name using letters (spaces, hyphens and apostrophes are fine).',

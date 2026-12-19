@@ -4,7 +4,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { useStore, update, LEAGUES, streaks, keptPct, addWin, delWin } from '../store.js';
 import { level, BADGES, timeline } from '../progress.js';
 import { useSession, profile, addFriend, removeFriend, dmRoom, saveMe, refreshMe, isPro, errText, checkUsername, changeUsername, pushNow } from '../api.js';
-import { AVATARS, unlocked, lessonsPassed } from '../avatars.js';
+import { AVATARS, FINISHES, unlocked, lessonsPassed, parsePic, joinPic, picNeedsPro, avatarOf } from '../avatars.js';
 import { Banner, BANNERS, FREE_BANNERS, bannerId } from '../banners.jsx';
 import { Top, Section, Icon, Avatar, Sheet, toast, Spin } from '../ui.jsx';
 import { LeagueTag, LeagueBadge } from '../leagues.jsx';
@@ -38,6 +38,36 @@ function UsernameField({ u, value, setValue, status }) {
     <small id="un-msg" class={'un-msg ' + (status.ok === false ? 'bad' : status.ok ? 'good' : '')} aria-live="polite">{status.text}</small></label>;
 }
 // Banner picker: a live preview on top, then the two free banners and the eight living Pro ones.
+// Profile picture: a live preview, objects (free, earned by lessons, Pro) and colour finishes (Pro). Free users can try Pro looks in the preview.
+function AvatarPicker({ s, pro, pic, setPic, label, onClose }) {
+  const { obj, fin } = parsePic(pic), passed = lessonsPassed(s), cur = avatarOf(obj), curFin = FINISHES.find(f => f.id === fin);
+  const locked = !pro && picNeedsPro(pic);
+  const setObj = o => setPic(joinPic(o, fin)), setFin = f => setPic(joinPic(obj, f));
+  const Opt = ({ a }) => { const earnedOk = !a || unlocked(a, s), on = obj === (a ? a.id : null), isPro = a && a.pro;
+    return <button type="button" role="radio" aria-checked={on} class={'av-opt' + (on ? ' on' : '') + (a && !earnedOk ? ' locked' : '')}
+      onClick={() => a && !earnedOk ? toast(`Pass ${a.lessons} lesson${a.lessons > 1 ? 's' : ''} to unlock the ${a.name.toLowerCase()} (${passed}/${a.lessons}).`) : setObj(a ? a.id : null)}>
+      <Avatar name={label} pic={joinPic(a ? a.id : null, fin)} size={46} />
+      {a && !earnedOk && <i class="av-lock"><Icon n="lock" size={11} sw={2.2} /></i>}{isPro && !pro && <i class="av-pro">PRO</i>}
+      <small>{a ? (earnedOk ? a.name : `${passed}/${a.lessons}`) : 'Initials'}</small></button>; };
+  return <div class="field"><span>Profile picture</span>
+    <div class={'av-preview' + (locked ? ' locked' : '')}>
+      <Avatar name={label} pic={pic} size={78} me />
+      <div class="avp-t"><b>{cur ? cur.name : 'Initials'}</b><small>{curFin.name}{curFin.live ? ' · animated' : ''}</small></div>
+      {locked && <a class="bn-pv-lock av-pv-lock" href="#/plans" onClick={onClose}><span class="badge pro">Pro</span>Preview · Unlock</a>}
+    </div>
+    <div class="bn-group-h"><b>Pictures</b><small>{passed < 20 ? 'Pass lessons to earn 4 more' : 'All lesson pictures earned'}</small></div>
+    <div class="av-grid" role="radiogroup" aria-label="Profile picture">
+      <Opt a={null} />{AVATARS.filter(a => !a.pro).map(a => <Opt a={a} />)}
+    </div>
+    <div class="bn-group-h pro"><b><span class="badge pro">Pro</span> Exclusive pictures</b><small>8 designs</small></div>
+    <div class="av-grid" role="radiogroup" aria-label="Pro pictures">{AVATARS.filter(a => a.pro).map(a => <Opt a={a} />)}</div>
+    <div class="bn-group-h pro"><b><span class="badge pro">Pro</span> Colours &amp; finishes</b><small>Works on any picture</small></div>
+    <div class="fin-row" role="radiogroup" aria-label="Colour finish">{FINISHES.map(f =>
+      <button type="button" role="radio" aria-checked={fin === f.id} class={'fin-opt' + (fin === f.id ? ' on' : '')} onClick={() => setFin(f.id)}>
+        <span class={'fin-sw' + (f.id !== 'classic' ? ' fin fin-' + f.id : '')} />{f.pro && !pro && <i class="fin-lock"><Icon n="lock" size={9} sw={2.4} /></i>}<small>{f.name}</small></button>)}</div>
+  </div>;
+}
+
 function BannerPicker({ pro, theme, setTheme, onClose }) {
   const [peek, setPeek] = useState(null), shown = peek || theme, info = BANNERS.find(b => b.id === shown), locked = !pro && !info.free;
   const pick = b => { if (!pro && !b.free) { setPeek(b.id); return; } setPeek(null); setTheme(b.id); };
@@ -81,27 +111,21 @@ function EditSheet({ open, onClose }) {
     if (u && handle !== u.name && st.ok === false) { toast(st.text); return; }
     setBusy(true);
     const okTheme = pro || FREE_BANNERS.includes(theme);
-    update(d => { d.profile.goal = goal.trim(); d.profile.name = nm; d.avatar = pic; if (okTheme) d.theme = theme; });
+    const okPic = pro || !picNeedsPro(pic), savePic = okPic ? pic : (u ? u.avatar || null : s.avatar || null);
+    update(d => { d.profile.goal = goal.trim(); d.profile.name = nm; d.avatar = savePic; if (okTheme) d.theme = theme; });
     try {
       if (ses) {
-        if (pic && AVATARS.find(a => a.id === pic && a.lessons)) await pushNow();   // the server checks earned pictures against saved lessons
-        await saveMe({ bio: bio.trim(), goal: goal.trim(), showGoal: show, fullName: nm, avatar: pic, ...(okTheme ? { theme } : {}) });
+        if (savePic && (avatarOf(savePic) || {}).lessons) await pushNow();   // the server checks earned pictures against saved lessons
+        await saveMe({ bio: bio.trim(), goal: goal.trim(), showGoal: show, fullName: nm, avatar: savePic, ...(okTheme ? { theme } : {}) });
         if (handle !== u.name) await changeUsername(handle);
         await refreshMe(); dropCache('profile:');
       }
-      toast('Profile saved.'); onClose();
+      toast(okPic ? 'Profile saved.' : 'Saved. Pro pictures and finishes need Pro, so your picture stayed the same.'); onClose();
     } catch (e) { toast(e && e.code === 'username_cooldown' && e.data && e.data.renameAt ? `You can change your username again on ${fmtDay(e.data.renameAt)}.` : errText(e)); }
     finally { setBusy(false); }
   };
   return <Sheet open={open} onClose={onClose} title="Edit profile">
-    <div class="field"><span>Profile picture <small class="faint">{passed < 20 ? 'pass lessons to unlock the last four' : 'all unlocked'}</small></span>
-      <div class="av-grid" role="radiogroup" aria-label="Profile picture">
-        <button type="button" role="radio" aria-checked={!pic} class={'av-opt' + (!pic ? ' on' : '')} onClick={() => setPic(null)}><Avatar name={name || (u && u.name) || 'Me'} size={46} /><small>Initials</small></button>
-        {AVATARS.map(a => { const open_ = unlocked(a, s);
-          return <button type="button" role="radio" aria-checked={pic === a.id} class={'av-opt' + (pic === a.id ? ' on' : '') + (open_ ? '' : ' locked')}
-            onClick={() => open_ ? setPic(a.id) : toast(`Pass ${a.lessons} lesson${a.lessons > 1 ? 's' : ''} to unlock the ${a.name.toLowerCase()} (${passed}/${a.lessons}).`)}>
-            <Avatar pic={a.id} size={46} />{!open_ && <i class="av-lock"><Icon n="lock" size={11} sw={2.2} /></i>}<small>{open_ ? a.name : `${passed}/${a.lessons}`}</small></button>; })}
-      </div></div>
+    <AvatarPicker s={s} pro={pro} pic={pic} setPic={setPic} label={name || (u && u.name) || 'Me'} onClose={onClose} />
     <label class="field"><span>Your name <small class="faint">only you see this · change it any time</small></span><input class="input" maxLength={80} value={name} onInput={e => setName(e.currentTarget.value)} placeholder="Your name" autocomplete="name" /></label>
     {ses && <UsernameField u={u} value={handle} setValue={setHandle} status={st} />}
     {ses && <label class="field"><span>Bio <small class="faint">{bio.length}/160</small></span><textarea class="input" rows={3} maxLength={160} value={bio} onInput={e => setBio(e.currentTarget.value)} placeholder="Who you are and what you’re building. No links." style={{ height: 'auto', padding: 14, resize: 'none' }} /></label>}

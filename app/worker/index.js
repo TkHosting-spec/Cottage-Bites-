@@ -58,6 +58,15 @@ const RESERVED = /^(admin|administrator|support|proof|mhos|millionaire_?habits.*
 const AVATARS = ['flame', 'coins', 'book', 'mic', 'dumbbell', 'car', 'house', 'plane', 'trophy', 'rocket', 'diamond', 'crown'];
 // the last four are earned in lessons: lessons passed needed (checked against the account's saved progress)
 const AVATAR_LESSONS = { trophy: 1, rocket: 4, diamond: 12, crown: 20 };
+// Pro pictures and colour finishes. Stored as 'object' or 'object:finish' ('initials:gold' for initials with a finish).
+const PRO_AVATARS = ['bolt', 'globe', 'peak', 'king', 'key', 'watch', 'compass', 'laptop'];
+const FINISHES = ['gold', 'rose', 'platinum', 'emerald', 'ruby', 'amethyst', 'obsidian', 'aurora', 'holo'];
+const parseAv = v => { if (typeof v !== 'string') return null; const [o, f, x] = v.split(':'); if (x !== undefined) return null;
+  const okObj = o === 'initials' || AVATARS.includes(o) || PRO_AVATARS.includes(o); if (!okObj || (f !== undefined && !FINISHES.includes(f)) || (o === 'initials' && !f)) return null;
+  return { obj: o, fin: f || null, pro: !!f || PRO_AVATARS.includes(o) }; };
+// what others see: Pro looks only while Pro lasts (then the plain object, or initials)
+const avRows = rs => (rs || []).map(x => ({ ...x, avatar: avOut(x.avatar, !!x.pro) }));
+const avOut = (v, pro) => { const a = parseAv(v); if (!a) return null; if (!a.pro || pro) return v; return a.obj === 'initials' || PRO_AVATARS.includes(a.obj) ? null : a.obj; };
 const nextRename = u => (u.username_changed_at || 0) ? u.username_changed_at + RENAME_MS : 0;
 const x0 = b => typeof b.username === 'string' && b.username.length > 0;
 const NAME_OK = /^[\p{L}\p{M}][\p{L}\p{M} .'’&-]{1,59}$/u, FSLUG = /^[a-z0-9-]{2,40}$/;
@@ -65,7 +74,7 @@ const slugOf = n => n.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g
 const THEME_IDS = ['night', 'steel', 'orbit', 'crown', 'warp', 'constellation', 'horizon', 'ascend', 'grid', 'silk'], FREE_THEME_IDS = ['night', 'steel'];
 const OLD_THEMES = { electric: 'warp', aurora: 'silk', ice: 'horizon', dawn: 'horizon', glacier: 'silk', deep: 'grid' };
 const themeOf = u => { const t = OLD_THEMES[u.theme] || u.theme || 'night'; return THEME_IDS.includes(t) && (FREE_THEME_IDS.includes(t) || isPro(u)) ? t : 'night'; };
-const pub = u => ({ id: u.id, name: u.username, avatar: AVATARS.includes(u.avatar) ? u.avatar : null, league: u.league, leagueName: LEAGUES[u.league], streak: u.streak, best: u.best_streak, integrity: u.integrity, pro: isPro(u), goal: u.show_goal === 0 ? '' : (u.goal || ''), bio: u.bio || '', theme: themeOf(u) });
+const pub = u => ({ id: u.id, name: u.username, avatar: avOut(u.avatar, isPro(u)), league: u.league, leagueName: LEAGUES[u.league], streak: u.streak, best: u.best_streak, integrity: u.integrity, pro: isPro(u), goal: u.show_goal === 0 ? '' : (u.goal || ''), bio: u.bio || '', theme: themeOf(u) });
 const FREE_AI = 8, PRO_AI = 150;
 const pair = (x, y) => x < y ? [x, y] : [y, x];
 const today = () => new Date().toISOString().slice(0, 10);
@@ -270,11 +279,11 @@ async function route(req, env, url, p) {
       env.DB.prepare('SELECT COUNT(*) n FROM users WHERE created_at >= ?').bind(d0).first(),
       env.DB.prepare('SELECT COUNT(*) n FROM challenge_done WHERE day = ?').bind(day).first(),
       env.DB.prepare('SELECT COUNT(*) n FROM posts WHERE created_at >= ? AND hidden = 0').bind(d0).first(),
-      env.DB.prepare(`SELECT p.id, p.text, p.created_at ts, p.respects, u.username name, u.avatar, u.league, u.streak FROM posts p JOIN users u ON u.id = p.user_id
-        WHERE p.hidden = 0 AND u.banned = 0 ORDER BY p.id DESC LIMIT 6`).all(),
+      env.DB.prepare(`SELECT p.id, p.text, p.created_at ts, p.respects, u.username name, u.avatar, u.league, u.streak, u.pro_until > ? pro FROM posts p JOIN users u ON u.id = p.user_id
+        WHERE p.hidden = 0 AND u.banned = 0 ORDER BY p.id DESC LIMIT 6`).bind(Date.now()).all(),
       env.DB.prepare('SELECT username name, streak, league FROM users WHERE banned = 0 AND streak > 0 ORDER BY streak DESC LIMIT 3').all()
     ]);
-    return json({ day, members: members.n, active: active.n, joined: joined.n, challenge: chal.n, wins: wins.n, recent: recent.results, streaks: top.results, leagues: LEAGUES });
+    return json({ day, members: members.n, active: active.n, joined: joined.n, challenge: chal.n, wins: wins.n, recent: avRows(recent.results), streaks: top.results, leagues: LEAGUES });
   }
 
   // ---------- legal: IP infringement, privacy requests, safety and general contact. Open to anyone (rights holders may not have accounts).
@@ -366,7 +375,7 @@ async function route(req, env, url, p) {
     const cid = await cohortFor(env, u, wk);
     const rows = await env.DB.prepare(`SELECT u.id, u.username name, u.avatar, u.league, u.streak, u.integrity, u.pro_until > ? pro, s.stars
       FROM scores s JOIN users u ON u.id = s.user_id WHERE s.cohort_id = ? AND u.banned = 0 ORDER BY s.stars DESC, s.updated_at ASC`).bind(Date.now(), cid).all();
-    return json({ league: u.league, leagueName: LEAGUES[u.league], week: wk, promote: u.league < LEAGUES.length - 1 ? PROMOTE : 0, demote: u.league > 0 ? DEMOTE : 0, endsAt: weekEnd(), rows: rows.results, me: u.id });
+    return json({ league: u.league, leagueName: LEAGUES[u.league], week: wk, promote: u.league < LEAGUES.length - 1 ? PROMOTE : 0, demote: u.league > 0 ? DEMOTE : 0, endsAt: weekEnd(), rows: avRows(rows.results), me: u.id });
   }
   if (p === '/api/leaders' && M === 'GET') {
     const wk = weekKey();
@@ -375,7 +384,7 @@ async function route(req, env, url, p) {
       const r = await env.DB.prepare(`SELECT u.id, u.username name, u.avatar, u.league, u.streak, u.integrity, u.pro_until > ? pro, s.stars
         FROM scores s JOIN users u ON u.id = s.user_id WHERE s.week = ? AND u.league = ? AND u.banned = 0 ORDER BY s.stars DESC LIMIT 5`).bind(Date.now(), wk, l).all();
       const n = await env.DB.prepare('SELECT COUNT(*) n FROM users WHERE league = ? AND banned = 0').bind(l).first();
-      out.push({ league: l, name: LEAGUES[l], members: n.n, top: r.results });
+      out.push({ league: l, name: LEAGUES[l], members: n.n, top: avRows(r.results) });
     }
     return json({ week: wk, leagues: out });
   }
@@ -439,11 +448,12 @@ async function route(req, env, url, p) {
     if (bio && LINK.test(bio)) return err('no_links');
     const sg = typeof b.showGoal === 'boolean' ? (b.showGoal ? 1 : 0) : null;
     // your name (private, used for greetings and emails): change it as often as you like
-    const avatar = b.avatar === null ? '' : (typeof b.avatar === 'string' && AVATARS.includes(b.avatar) ? b.avatar : null);   // '' clears it
-    if (avatar && AVATAR_LESSONS[avatar]) {
+    const av = b.avatar === null ? null : parseAv(b.avatar), avatar = b.avatar === null ? '' : (av ? b.avatar : null);   // '' clears it
+    if (av && av.pro && !isPro(u)) return err('avatar_pro', 403);
+    if (av && AVATAR_LESSONS[av.obj]) {
       const r = await env.DB.prepare('SELECT data FROM sync WHERE user_id = ?').bind(u.id).first();
       let passed = 0; try { passed = Object.values((JSON.parse(r.data) || {}).lessons || {}).filter(x => x && x.passed).length; } catch {}
-      if (passed < AVATAR_LESSONS[avatar]) return err('avatar_locked', 403);
+      if (passed < AVATAR_LESSONS[av.obj]) return err('avatar_locked', 403);
     }
     let fullName = null;
     if (typeof b.fullName === 'string') { fullName = b.fullName.trim().replace(/\s+/g, ' ').slice(0, 80); if (!validName(fullName)) return err('bad_name_full'); }
@@ -619,7 +629,7 @@ async function route(req, env, url, p) {
     const r = await env.DB.prepare(`SELECT p.id, p.text, p.created_at ts, p.respects, p.user_id uid, u.username name, u.avatar, u.league, u.streak, u.pro_until > ?2 pro,
       EXISTS(SELECT 1 FROM respects r WHERE r.post_id = p.id AND r.user_id = ?1) mine
       FROM posts p JOIN users u ON u.id = p.user_id WHERE p.hidden = 0 AND u.banned = 0 ${where} ORDER BY p.id DESC LIMIT 40`).bind(u.id, Date.now()).all();
-    return json({ posts: r.results });
+    return json({ posts: avRows(r.results) });
   }
   if (p === '/api/posts' && M === 'POST') {
     if (!u.email_verified) return err('verify_email', 403);

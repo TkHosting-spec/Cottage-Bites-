@@ -1546,3 +1546,35 @@ body:has(.netbar:not(.ok)) .drill-top{margin-top:44px}
 .bnt-lock{background:rgba(57,125,255,.18);color:#8DB5FF}.bnt-ok{background:#397DFF;color:#fff}
 .pf-banner.bn{-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
 .pf-banner.bn::after{display:none}
+
+/* ---------- profile picture finishes (Pro) ---------- */
+.av{position:relative;overflow:hidden}
+.av b{font-weight:700;position:relative;z-index:1}
+.av svg{position:relative;z-index:1}
+.av.fin{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 2px 3px rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.35),0 10px 24px -12px rgba(0,0,0,.8)}
+.av.fin svg{filter:none}
+.fin-gold{background:radial-gradient(circle at 30% 22%,#fff6d0,#f0c75a 30%,#b8862a 62%,#5e3c08)!important;color:#3a2400!important}
+.fin-rose{background:radial-gradient(circle at 30% 22%,#ffe6df,#eaa597 32%,#b9655c 64%,#5a2a2c)!important;color:#3d1517!important}
+.fin-platinum{background:radial-gradient(circle at 30% 22%,#ffffff,#dfe5ee 32%,#9aa4b5 64%,#4a5366)!important;color:#1b2232!important}
+.fin-emerald{background:radial-gradient(circle at 30% 22%,#d6fff0,#3fd49a 30%,#118a5e 62%,#053625)!important;color:#eafff5!important}
+.fin-ruby{background:radial-gradient(circle at 30% 22%,#ffd3da,#f2486a 30%,#a3132f 62%,#460512)!important;color:#fff1f4!important}
+.fin-amethyst{background:radial-gradient(circle at 30% 22%,#f0e4ff,#a97cff 30%,#6236c4 62%,#241052)!important;color:#f6f0ff!important}
+.fin-obsidian{background:radial-gradient(circle at 30% 22%,#4a5670,#151a26 45%,#05070b)!important;color:#8DB5FF!important;box-shadow:inset 0 0 0 1.5px rgba(141,181,255,.6),0 0 22px -4px rgba(57,125,255,.9)!important}
+.fin-obsidian svg{filter:drop-shadow(0 0 5px rgba(141,181,255,.9))!important}
+.fin-aurora{background:#0b1030!important;color:#fff!important}
+.fin-aurora::before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 0deg,#397DFF,#2fd4c0,#8b6bff,#ff7ab8,#397DFF);filter:blur(6px);animation:finSpin 6s linear infinite;opacity:.9}
+.fin-holo{background:linear-gradient(135deg,#dfe5ee,#aab4c6)!important;color:#141a28!important}
+.fin-holo::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,120,200,.55) 35%,rgba(120,220,255,.6) 50%,rgba(170,255,170,.5) 62%,transparent 78%);background-size:250% 100%;animation:finSheen 3.2s ease-in-out infinite;mix-blend-mode:color-burn}
+@keyframes finSpin{to{transform:rotate(360deg)}}
+@keyframes finSheen{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.fin-aurora::before,.fin-holo::before{animation:none}}
+.av-preview{position:relative;display:flex;align-items:center;gap:16px;padding:16px;margin-top:8px;border-radius:18px;background:radial-gradient(120% 140% at 0% 0%,rgba(57,125,255,.18),transparent 60%),rgba(255,255,255,.025);border:1px solid rgba(141,181,255,.18)}
+.avp-t{display:flex;flex-direction:column;gap:2px}.avp-t b{font-size:16px}.avp-t small{font-size:12.5px;color:#C9D1DE}
+.av-pv-lock{top:auto!important;bottom:12px;right:12px}
+.av-pro{position:absolute;top:4px;right:4px;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.08em;padding:2px 4px;border-radius:5px;background:#8DB5FF;color:#0B0E14}
+.fin-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 6px}
+.fin-opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0;background:none;border:0;color:var(--text2,#C9D1DE);font:inherit;cursor:pointer}
+.fin-opt small{font-size:10.5px;line-height:1.1;text-align:center}
+.fin-sw{position:relative;overflow:hidden;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#2f4a86,#171D29 62%,#0B0E14);box-shadow:inset 0 0 0 1px rgba(141,181,255,.3)}
+.fin-opt.on .fin-sw{outline:2px solid #8DB5FF;outline-offset:3px}
+.fin-lock{position:absolute;top:28px;left:50%;margin-left:8px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:#0B0E14;border:1px solid rgba(141,181,255,.35);color:#8DB5FF}

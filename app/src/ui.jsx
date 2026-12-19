@@ -1,5 +1,5 @@
 import { picOf } from './mentors.js';
-import { avatarOf } from './avatars.js';
+import { avatarOf, parsePic } from './avatars.js';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useCount, haptic } from './fx.jsx';
 import { createPortal } from 'preact/compat';
@@ -199,10 +199,10 @@ export function Seg({ value, options, onChange, label }) {
     <button type="button" role="tab" aria-selected={value === k} class={value === k ? 'on' : ''} onClick={() => { haptic(5); onChange(k); }}>{l}</button>)}</div>;
 }
 export const Avatar = ({ name, size = 40, me, pic }) => {
-  const a = avatarOf(pic);
-  if (a) return <span class={'av obj ' + (a.lessons ? 'earned' : '') + (me ? ' me' : '')} style={{ width: size, height: size }} aria-hidden="true">
+  const { obj, fin } = parsePic(pic), a = avatarOf(obj), f = fin !== 'classic' ? ' fin fin-' + fin : '';
+  if (a) return <span class={'av obj' + (a.lessons && !f ? ' earned' : '') + f + (me ? ' me' : '')} style={{ width: size, height: size }} aria-hidden="true">
     <svg viewBox="0 0 24 24" width={size * .54} height={size * .54} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={a.d} /></svg></span>;
-  return <span class={'av' + (me ? ' me' : '')} style={{ width: size, height: size, fontSize: size * .36 }} aria-hidden="true">{(name || '?').slice(0, 2).toUpperCase()}</span>;
+  return <span class={'av' + f + (me ? ' me' : '')} style={{ width: size, height: size, fontSize: size * .36 }} aria-hidden="true"><b>{(name || '?').slice(0, 2).toUpperCase()}</b></span>;
 };
 
 // Proof score dial: a lit gradient arc with a spark at its tip, tick marks and a slow halo.
