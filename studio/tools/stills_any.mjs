@@ -2,7 +2,7 @@
 import {bundle} from '@remotion/bundler';
 import {renderStill, selectComposition} from '@remotion/renderer';
 const [id, out, frames, scale='0.5'] = process.argv.slice(2);
-const serveUrl = await bundle({entryPoint: 'src/index.ts'});
+const serveUrl = await bundle({entryPoint: 'src/index.ts', publicDir: process.env.PUBLIC_DIR || undefined});
 const be='/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const composition = await selectComposition({serveUrl, id, browserExecutable: be});
 for (const f of frames.split(',').map(Number)) {
