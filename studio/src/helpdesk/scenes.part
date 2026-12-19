@@ -227,7 +227,7 @@ const sc8 = (g: G, c: Cam, t: number, P: Pass) => {
 /* ---------------------------------------------------------------- 9: don't just learn how things work. learn how to figure things out (the last piece clicks in) */
 const sc9 = (g: G, c: Cam, t: number, P: Pass) => {
   if (t < LS(9) - 1.4) return;
-  const L = flick(t, LS(9) - 0.7), done = sm(t, T.figure - 0.1, T.out + 0.2);
+  const L = flick(t, LS(9) - 0.7), done = sm(t, T.figure9 - 0.1, T.out9 + 0.2);
   if (P === 'B') { spot(g, c, t, X9, 140, 560, L, 101, -1900); K3.pool(g, c, X9, 140, 600, 0.5 * L, '141,181,255'); }
   onZ(g, c, P, 140, () => {
     const pieces = Array.from({length: 12}, (_, i) => {

@@ -17,10 +17,10 @@
 2. Your first customer feels like the finish line. It isn't.
 3. Ten customers means ten inboxes. Orders to deliver. Money to manage. Decisions you've never made before.
 4. Here's how I see it. Every level up comes with new jobs attached.
-5. Getting fit means keeping the habits. More money means better choices, when there's more to spend.
-6. So sometimes you stall right before things take off. You delay. Go back to what feels safe. Find a reason to wait.
+5. Getting fit means keeping the habits.
+6. So sometimes you stall right before things take off. You delay. Go back to what feels safe.
 7. It's not laziness. Part of you knows the next level asks more of you.
-8. Picture someone who sees that coming, and gets ready early. Simple systems. Better habits. Before they need them.
+8. Picture someone who sees that coming, and gets ready early. Simple systems. Better habits.
 9. Sometimes you're not scared of failing. You're uneasy about what succeeding would ask of you.
 10. So don't just prepare to get what you want... prepare to handle it.
 
