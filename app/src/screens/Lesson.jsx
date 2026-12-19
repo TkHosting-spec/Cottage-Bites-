@@ -1,4 +1,4 @@
-// A lesson: 12 questions that get harder as you go. 70% passes and unlocks the next lesson.
+// A lesson: 12 questions that get harder as you go, in 3 or 4 parts (Warm-up → Challenge) with a short break between. 70% passes and unlocks the next lesson.
 // Lessons are written around your goal by the AI, so they need a connection. Finishing one (pass or not) keeps today's streak; passing unlocks the next.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useStore, dk, streaks, finishLesson, saveLessonSet, learnerContext } from '../store.js';
@@ -8,12 +8,19 @@ import { Icon, Star, goBack } from '../ui.jsx';
 import { burst, haptic, Count } from '../fx.jsx';
 
 const L = 'ABCD';
+// Split a lesson into parts. Earlier lessons in a chapter: 3 parts; later ones: 4. Questions are already easiest-first.
+const PART_NAMES = { 3: ['Warm-up', 'Apply it', 'Challenge'], 4: ['Warm-up', 'Build', 'Apply it', 'Challenge'] };
+function partsOf(n, lesson) {
+  const k = Math.min(n, lesson >= 2 ? 4 : 3), out = [];
+  for (let j = 0; j < k; j++) out.push({ name: PART_NAMES[k] ? PART_NAMES[k][j] : `Part ${j + 1}`, from: Math.round(j * n / k), to: Math.round((j + 1) * n / k) });
+  return out;
+}
 const readKey = () => new URLSearchParams(location.hash.split('?')[1] || '').get('k');
 
 export default function Lesson() {
   const s = useStore(), key = readKey(), p = parseKey(key), cat = p ? p.cat : (s.profile.category || 'other');
   const practice = !p;
-  const [qs, setQs] = useState(null), [i, setI] = useState(0), [pick, setPick] = useState(null), [right, setRight] = useState(0), [combo, setCombo] = useState(0), [result, setResult] = useState(null);
+  const [qs, setQs] = useState(null), [i, setI] = useState(0), [pick, setPick] = useState(null), [right, setRight] = useState(0), [combo, setCombo] = useState(0), [result, setResult] = useState(null), [brk, setBrk] = useState(null), [partRight, setPartRight] = useState(0);
   const btns = useRef([]), close = goBack('goals?t=lessons');
 
   const [block, setBlock] = useState(null), [tries, setTries] = useState(0);
@@ -38,14 +45,17 @@ export default function Lesson() {
   if (result) return <Result s={s} r={result} close={close} />;
   if (!qs) return <div class="drill"><div class="drill-load"><span class="spin-star"><Star size={34} fill="#8DB5FF" /></span><p class="muted">Writing this lesson around your goal…</p></div></div>;
 
+  const parts = partsOf(qs.length, p ? p.l : 0), pi = parts.findIndex(x => i >= x.from && i < x.to), part = parts[pi];
+  if (brk) return <PartBreak parts={parts} b={brk} close={close} go={() => { setBrk(null); setI(i + 1); setPick(null); setPartRight(0); }} />;
   const q = qs[i], answered = pick != null, ok = answered && pick === q.a, last = i === qs.length - 1, real = !practice;
   const choose = n => {
     if (answered) return;
     setPick(n);
-    if (n === q.a) { setRight(r => r + 1); setCombo(c => c + 1); haptic(14); burst(btns.current[n], 14); }
+    if (n === q.a) { setRight(r => r + 1); setPartRight(r => r + 1); setCombo(c => c + 1); haptic(14); burst(btns.current[n], 14); }
     else { setCombo(0); haptic([30, 40, 30]); }
   };
   const next = () => {
+    if (!last && i + 1 === part.to) { haptic(18); setBrk({ done: pi, right: partRight, total: part.to - part.from }); return; }
     if (!last) { setI(i + 1); setPick(null); return; }
     const passed = real && right / qs.length >= PASS, xp = right * 10 + (passed ? 30 : 10);
     const chapterDone = passed && p.l === 3 && !((s.lessons || {})[key] || {}).passed;
@@ -56,11 +66,14 @@ export default function Lesson() {
   return <div class="drill">
     <div class="drill-top">
       <button class="icon-btn" aria-label="Close" onClick={close}><Icon n="x" size={18} /></button>
-      <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax={qs.length} aria-valuenow={i + (answered ? 1 : 0)}><b style={{ width: (i + (answered ? 1 : 0)) / qs.length * 100 + '%' }} /></div>
+      <div class="pseg" role="progressbar" aria-valuemin="0" aria-valuemax={qs.length} aria-valuenow={i + (answered ? 1 : 0)}>
+        {parts.map((x, j) => { const got = Math.max(0, Math.min(x.to - x.from, i + (answered ? 1 : 0) - x.from));
+          return <span class={'pbar' + (j === pi ? ' cur' : '')} key={j}><b style={{ width: got / (x.to - x.from) * 100 + '%' }} /></span>; })}
+      </div>
       <span class="streak-pill"><Star size={12} fill="#8DB5FF" />{streaks(s).current}</span>
     </div>
         <div class="drill-body" key={i}>
-      <div class="kicker">{practice ? `${TRACK[cat]} review` : `Chapter ${p.ch + 1} · Lesson ${p.l + 1}`} · {combo >= 3 ? `${combo} in a row` : `${i + 1} of ${qs.length}`}</div>
+      <div class="kicker">Part {pi + 1} of {parts.length} · {part.name} · {combo >= 3 ? `${combo} in a row` : `${i - part.from + 1} of ${part.to - part.from}`}</div>
       <h1 class="drill-q">{q.q}</h1>
       <div class="opts" role="radiogroup">
         {q.opts.map((o, n) => <button ref={el => (btns.current[n] = el)} role="radio" aria-checked={pick === n} disabled={answered && n !== pick && n !== q.a}
@@ -71,8 +84,24 @@ export default function Lesson() {
     {answered && <div class={'verdict' + (ok ? ' ok' : '')} role="status">
       <b>{ok ? <><Star size={14} fill="#8DB5FF" /> Correct · +10</> : 'Not quite'}</b>
       <p>{q.why}</p>
-      <button class="btn primary block" onClick={next}>{last ? 'Finish lesson' : 'Continue'}</button>
+      <button class="btn primary block" onClick={next}>{last ? 'Finish lesson' : i + 1 === part.to ? `Finish part ${pi + 1}` : 'Continue'}</button>
     </div>}
+  </div>;
+}
+
+function PartBreak({ parts, b, go, close }) {
+  const nx = parts[b.done + 1], perfect = b.right === b.total;
+  return <div class="drill">
+    <div class="drill-top"><button class="icon-btn" aria-label="Close" onClick={close}><Icon n="x" size={18} /></button>
+      <div class="pseg">{parts.map((x, j) => <span class="pbar" key={j}><b style={{ width: j <= b.done ? '100%' : '0%' }} /></span>)}</div></div>
+    <div class="part-brk">
+      <div class="pb-steps">{parts.map((x, j) => <span class={j <= b.done ? 'done' : j === b.done + 1 ? 'next' : ''} key={j}><i>{j <= b.done ? <Icon n="check" size={14} sw={2.6} /> : j + 1}</i><small>{x.name}</small></span>)}</div>
+      <div class="kicker">Part {b.done + 1} done</div>
+      <h1 class="pb-h">{perfect ? 'Perfect part.' : b.right >= b.total / 2 ? 'Nice work.' : 'Keep going.'}</h1>
+      <p class="pb-score"><b>{b.right}</b>/{b.total} right</p>
+      <p class="muted pb-next">Next: <b>{nx.name}</b> · {nx.to - nx.from} questions{b.done + 1 === parts.length - 1 ? ', the hardest ones' : ''}</p>
+      <button class="btn primary block" onClick={go}>Start part {b.done + 2}</button>
+    </div>
   </div>;
 }
 
