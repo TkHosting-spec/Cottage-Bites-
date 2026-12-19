@@ -1,5 +1,5 @@
 // A lesson: 12 questions that get harder as you go. 70% passes and unlocks the next lesson.
-// Offline (or when lessons can't be written right now) you get a practice set from the built-in questions: it keeps the streak but doesn't unlock anything.
+// Lessons are written around your goal by the AI, so they need a connection. Finishing one (pass or not) keeps today's streak; passing unlocks the next.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useStore, dk, streaks, finishLesson, saveLessonSet, learnerContext } from '../store.js';
 import { CURRICULUM, TRACK, PER_LESSON, PASS, parseKey, offlineSet, nextLesson, lessonKey } from '../drills.js';
@@ -13,26 +13,32 @@ const readKey = () => new URLSearchParams(location.hash.split('?')[1] || '').get
 export default function Lesson() {
   const s = useStore(), key = readKey(), p = parseKey(key), cat = p ? p.cat : (s.profile.category || 'other');
   const practice = !p;
-  const [qs, setQs] = useState(null), [note, setNote] = useState(''), [i, setI] = useState(0), [pick, setPick] = useState(null), [right, setRight] = useState(0), [combo, setCombo] = useState(0), [result, setResult] = useState(null);
+  const [qs, setQs] = useState(null), [i, setI] = useState(0), [pick, setPick] = useState(null), [right, setRight] = useState(0), [combo, setCombo] = useState(0), [result, setResult] = useState(null);
   const btns = useRef([]), close = goBack('goals?t=lessons');
 
+  const [block, setBlock] = useState(null), [tries, setTries] = useState(0);
   useEffect(() => {
-    const fallback = why => { setNote(why); setQs(offlineSet(cat, dk(), s.seen)); };
-    if (practice) { setQs(offlineSet(cat, dk(), s.seen)); return; }
+    setBlock(null); setQs(null);
+    if (!navigator.onLine) return setBlock({ icon: 'wifi', title: 'You’re offline', text: 'Lessons need a connection. Reconnect and your lesson will load. Your streak only goes up when you finish a lesson.', retry: true });
+    if (!getSession()) return setBlock({ icon: 'user', title: 'Create a free account', text: 'Lessons are written around your goal, so they need an account. It’s free.', href: '#/mentor', cta: 'Create account' });
+    if (practice) { setQs(offlineSet(cat, dk(), s.seen)); return; }   // the whole path is finished: a review set from your track
     const cached = (s.sets || {})[key];
     if (cached && cached.length >= 10) { setQs(cached); return; }
-    if (!navigator.onLine) return fallback('You’re offline, so this is a practice set from your track. It keeps your streak; the lesson unlocks when you’re back online.');
-    if (!getSession()) return fallback('Create a free account (Mentor tab) to get lessons written around your goal. For now, here’s a practice set that keeps your streak.');
     const [chT, ls] = CURRICULUM[p.cat][p.ch];
     fetchLesson({ category: p.cat, chapter: p.ch, lesson: p.l, chapterTitle: chT, lessonTitle: ls[p.l], goal: s.profile.goal, about: learnerContext(s), recent: s.recentQ || [], count: PER_LESSON })
       .then(r => { saveLessonSet(key, r.questions); setQs(r.questions); })
-      .catch(e => fallback(errText(e) + ' Here’s a practice set so your streak is safe.'));
-  }, []);
+      .catch(e => setBlock({ icon: 'alert', title: 'Couldn’t load this lesson', text: errText(e), retry: true }));
+  }, [tries]);
+  useEffect(() => { if (!block || !block.retry) return; const on = () => setTries(t => t + 1); addEventListener('online', on); return () => removeEventListener('online', on); }, [block]);
 
+  if (block) return <div class="drill"><div class="drill-top"><button class="icon-btn" aria-label="Close" onClick={close}><Icon n="x" size={18} /></button></div>
+    <div class="drill-load"><span class="spin-star" style={{ animation: 'none', opacity: .7 }}><Icon n={block.icon} size={30} /></span>
+      <h2 class="title" style={{ fontSize: 22, margin: '6px 0 0' }}>{block.title}</h2><p class="muted" style={{ maxWidth: 300, textAlign: 'center', lineHeight: 1.45 }}>{block.text}</p>
+      {block.retry ? <button class="btn primary" onClick={() => setTries(t => t + 1)}>Try again</button> : <a class="btn primary" href={block.href}>{block.cta}</a>}</div></div>;
   if (result) return <Result s={s} r={result} close={close} />;
   if (!qs) return <div class="drill"><div class="drill-load"><span class="spin-star"><Star size={34} fill="#8DB5FF" /></span><p class="muted">Writing this lesson around your goal…</p></div></div>;
 
-  const q = qs[i], answered = pick != null, ok = answered && pick === q.a, last = i === qs.length - 1, real = !practice && !note;
+  const q = qs[i], answered = pick != null, ok = answered && pick === q.a, last = i === qs.length - 1, real = !practice;
   const choose = n => {
     if (answered) return;
     setPick(n);
@@ -43,7 +49,7 @@ export default function Lesson() {
     if (!last) { setI(i + 1); setPick(null); return; }
     const passed = real && right / qs.length >= PASS, xp = right * 10 + (passed ? 30 : 10);
     const chapterDone = passed && p.l === 3 && !((s.lessons || {})[key] || {}).passed;
-    finishLesson(real ? key : null, qs, right, xp, passed); pushScore(); haptic(24);
+    finishLesson(real ? key : null, qs, right, xp, passed);   // any finished lesson keeps the streak pushScore(); haptic(24);
     setResult({ right, total: qs.length, xp, passed, real, chapterDone, p });
   };
 
@@ -53,9 +59,8 @@ export default function Lesson() {
       <div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax={qs.length} aria-valuenow={i + (answered ? 1 : 0)}><b style={{ width: (i + (answered ? 1 : 0)) / qs.length * 100 + '%' }} /></div>
       <span class="streak-pill"><Star size={12} fill="#8DB5FF" />{streaks(s).current}</span>
     </div>
-    {note && i === 0 && !answered && <div class="label-note" style={{ marginTop: 14 }}>{note}</div>}
-    <div class="drill-body" key={i}>
-      <div class="kicker">{practice || note ? `${TRACK[cat]} practice` : `Chapter ${p.ch + 1} · Lesson ${p.l + 1}`} · {combo >= 3 ? `${combo} in a row` : `${i + 1} of ${qs.length}`}</div>
+        <div class="drill-body" key={i}>
+      <div class="kicker">{practice ? `${TRACK[cat]} review` : `Chapter ${p.ch + 1} · Lesson ${p.l + 1}`} · {combo >= 3 ? `${combo} in a row` : `${i + 1} of ${qs.length}`}</div>
       <h1 class="drill-q">{q.q}</h1>
       <div class="opts" role="radiogroup">
         {q.opts.map((o, n) => <button ref={el => (btns.current[n] = el)} role="radio" aria-checked={pick === n} disabled={answered && n !== pick && n !== q.a}
@@ -75,7 +80,7 @@ function Result({ s, r, close }) {
   const st = streaks(s), cat = r.p ? r.p.cat : (s.profile.category || 'other'), nx = nextLesson(cat, s.lessons || {});
   const today = (s.drills || {})[dk()] || {}, first = (today.lessons || 0) === 1;
   const week = Array.from({ length: 7 }, (_, n) => { const t = new Date(); t.setDate(t.getDate() - 6 + n); const k = dk(t); return { on: !!(s.drills || {})[k], l: t.toLocaleDateString(undefined, { weekday: 'narrow' }) }; });
-  const head = r.chapterDone ? `Chapter ${r.p.ch + 1} complete` : r.passed ? 'Lesson passed' : r.real ? 'Almost. Try it again' : 'Practice done';
+  const head = r.chapterDone ? `Chapter ${r.p.ch + 1} complete` : r.passed ? 'Lesson passed' : r.real ? 'Almost. Try it again' : 'Review done';
   const sub = r.chapterDone ? (r.p.ch < 4 ? `Chapter ${r.p.ch + 2}: ${CURRICULUM[cat][r.p.ch + 1][0]} is unlocked. It’s a level harder.` : 'You finished the whole path. Replay any lesson to sharpen up.')
     : r.passed ? 'Next lesson unlocked. It’s a little harder.' : r.real ? `You need ${Math.ceil(r.total * PASS)} right to pass. Your streak still counts today.` : 'Your streak counts for today.';
   return <div class="drill result">

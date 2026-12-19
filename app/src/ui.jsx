@@ -1,4 +1,5 @@
 import { picOf } from './mentors.js';
+import { avatarOf } from './avatars.js';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useCount, haptic } from './fx.jsx';
 import { createPortal } from 'preact/compat';
@@ -23,6 +24,9 @@ export const Star = ({ size = 12, fill = '#397DFF', glow = true }) => {
 };
 
 const P = {
+  wifi: 'M2 8.8a15 15 0 0 1 20 0M5.5 12.4a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18',
+  alert: 'M12 3 2 20h20L12 3zM12 10v4M12 17h.01',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
   today: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
   tools: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   league: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4v4h-4z',
@@ -194,7 +198,12 @@ export function Seg({ value, options, onChange, label }) {
   return <div class="seg" role="tablist" aria-label={label} style={{ '--n': options.length }}><span class="thumb" style={{ '--i': i0 }} aria-hidden="true" />{options.map(([k, l]) =>
     <button type="button" role="tab" aria-selected={value === k} class={value === k ? 'on' : ''} onClick={() => { haptic(5); onChange(k); }}>{l}</button>)}</div>;
 }
-export const Avatar = ({ name, size = 40, me }) => <span class={'av' + (me ? ' me' : '')} style={{ width: size, height: size, fontSize: size * .36 }} aria-hidden="true">{(name || '?').slice(0, 2).toUpperCase()}</span>;
+export const Avatar = ({ name, size = 40, me, pic }) => {
+  const a = avatarOf(pic);
+  if (a) return <span class={'av obj ' + (a.lessons ? 'earned' : '') + (me ? ' me' : '')} style={{ width: size, height: size }} aria-hidden="true">
+    <svg viewBox="0 0 24 24" width={size * .54} height={size * .54} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={a.d} /></svg></span>;
+  return <span class={'av' + (me ? ' me' : '')} style={{ width: size, height: size, fontSize: size * .36 }} aria-hidden="true">{(name || '?').slice(0, 2).toUpperCase()}</span>;
+};
 
 // Proof score dial: a lit gradient arc with a spark at its tip, tick marks and a slow halo.
 export function Dial({ value, size = 128 }) {

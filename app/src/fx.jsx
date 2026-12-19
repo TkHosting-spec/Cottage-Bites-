@@ -23,7 +23,7 @@ export function Sky() {
   const ref = useRef(null);
   useEffect(() => {
     const cv = ref.current, c = cv.getContext('2d');
-    let W = 0, H = 0, dpr = 1, raf = 0, last = 0, tx = 0, ty = 0, px = 0, py = 0, shoot = null, nextShoot = 25000, base = null, field = [];
+    let W = 0, H = 0, dpr = 1, raf = 0, last = 0, tx = 0, ty = 0, px = 0, py = 0, shoot = null, nextShoot = 6000, base = null, field = [];
     const live = [], DOT = dotSprite(16), img = bgImage();
     const rnd = (() => { let s = 20261122; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
     const paintBase = () => {   // background, cover-fit, painted once per size
@@ -45,7 +45,7 @@ export function Sky() {
       });
       live.length = 0;
       const n = Math.round(W * H / 11000);   // a few soft, slow stars for life and depth
-      for (let i = 0; i < n; i++) { const m = Math.pow(rnd(), 2.4); live.push({ x: rnd() * W, y: rnd() * H * 1.5, r: .55 + m * .6, L: .22 + m * .33, ph: rnd() * 6.28, sp: .15 + rnd() * .45, tw: .35 + rnd() * .4 }); }
+      for (let i = 0; i < n; i++) { const m = Math.pow(rnd(), 2.4); live.push({ x: rnd() * W, y: rnd() * H * 1.5, r: .55 + m * .6, L: .22 + m * .33, ph: rnd() * 6.28, sp: .35 + rnd() * .8, tw: .45 + rnd() * .45, dz: 1.2 + m * 2.4 }); }   // nearer (brighter) stars drift faster: parallax
     };
     const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; paintBase(); paintField(); };
     img.addEventListener('load', paintBase);
@@ -54,14 +54,13 @@ export function Sky() {
     let drift = 0;
     const still = reduce();   // reduced motion: the photo stays put
     const draw = t => {
-      const dt = Math.min(64, t - last || 16); last = t; drift += dt * .0025;
+      const dt = Math.min(64, t - last || 16); last = t; drift += dt * (still ? .004 : .011);
       px += (tx - px) * .04; py += (ty - py) * .04;
       c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
-      // the photo itself breathes: a very slow drift and zoom (a full cycle takes about a minute), always overscanned so no edge shows
-      if (still) c.drawImage(base, 0, 0);
-      else {
-        const k = 1.07 + .014 * Math.sin(t / 52000), mx = (k - 1) / 2;
-        const ox = (Math.sin(t / 61000) * .55 + px * .2) * mx * cv.width, oy = (Math.cos(t / 73000) * .55 + py * .2) * mx * cv.height;
+      // the photo is always moving: a slow glide and breathing zoom (about 20 s a cycle; gentler with reduced motion), overscanned so no edge shows
+      {
+        const g = still ? .35 : 1, k = 1.1 + .03 * g * Math.sin(t / 19000), mx = (k - 1) / 2;
+        const ox = (Math.sin(t / 23000) * .7 * g + px * .2) * mx * cv.width, oy = (Math.cos(t / 29000) * .7 * g + py * .2) * mx * cv.height;
         c.setTransform(k, 0, 0, k, cv.width * (1 - k) / 2 + ox, cv.height * (1 - k) / 2 + oy);
         c.drawImage(base, 0, 0);
         c.setTransform(1, 0, 0, 1, 0, 0);
@@ -69,20 +68,20 @@ export function Sky() {
       const sy = scrollY;
       c.globalCompositeOperation = 'lighter';
       for (const { L, depth } of field) {   // wrap each layer vertically as it drifts upward
-        const span = L.height, off = ((drift * depth * 6 + sy * depth) * dpr) % span, ox = px * depth * 18 * dpr, oy = py * depth * 12 * dpr;
+        const span = L.height, off = ((drift * depth * 10 + sy * depth) * dpr) % span, ox = px * depth * 18 * dpr, oy = py * depth * 12 * dpr;
         c.drawImage(L, ox, -off + oy); c.drawImage(L, ox, span - off + oy);
       }
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       const span = H * 1.5;
       for (const s of live) {
-        let y = (s.y - drift * 1.6 - sy * .26) % span; if (y < -10) y += span;
+        let y = (s.y - drift * s.dz - sy * .26) % span; if (y < -10) y += span;
         if (y > H + 10) continue;
-        const x = s.x + px * 5, a = s.L * (1 - s.tw + s.tw * (.5 + .5 * Math.sin(t / 1000 * s.sp + s.ph)));
+        const x = s.x + px * 5 + Math.sin(t / 9000 + s.ph) * 6, a = s.L * (1 - s.tw + s.tw * (.5 + .5 * Math.sin(t / 1000 * s.sp + s.ph)));
         c.globalAlpha = a; c.drawImage(DOT, x - s.r * 2, y + py * 3 - s.r * 2, s.r * 4, s.r * 4);
       }
       c.globalAlpha = 1;
       nextShoot -= dt;   // a rare shooting star, high up near the edges
-      if (!shoot && nextShoot < 0) { const left = Math.random() < .5; shoot = { x: left ? -20 : W + 20, y: H * (.04 + Math.random() * .14), vx: (left ? 1 : -1) * (.55 + Math.random() * .25), vy: .16 + Math.random() * .06, life: 0 }; nextShoot = 40000 + Math.random() * 40000; }
+      if (!still && !shoot && nextShoot < 0) { const left = Math.random() < .5; shoot = { x: left ? -20 : W + 20, y: H * (.04 + Math.random() * .14), vx: (left ? 1 : -1) * (.55 + Math.random() * .25), vy: .16 + Math.random() * .06, life: 0 }; nextShoot = 14000 + Math.random() * 16000; }
       if (shoot) {
         shoot.life += dt; shoot.x += shoot.vx * dt; shoot.y += shoot.vy * dt;
         const k = Math.hypot(shoot.vx, shoot.vy), Ln = 100, ex = shoot.x - shoot.vx / k * Ln, ey = shoot.y - shoot.vy / k * Ln, fade = Math.max(0, Math.min(1, (1300 - shoot.life) / 400));
@@ -91,7 +90,7 @@ export function Sky() {
         c.strokeStyle = lg; c.lineCap = 'round'; c.lineWidth = 1; c.beginPath(); c.moveTo(shoot.x, shoot.y); c.lineTo(ex, ey); c.stroke();
         if (shoot.life > 1300) shoot = null;
       }
-      if (!reduce()) raf = requestAnimationFrame(draw);
+      raf = requestAnimationFrame(draw);
     };
     const vis = () => { cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(draw); };
     size(); raf = requestAnimationFrame(draw);

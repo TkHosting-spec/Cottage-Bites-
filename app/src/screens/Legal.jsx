@@ -35,7 +35,7 @@ const DOCS = {
       'Mailjet sends account emails (confirm your email, reset your password).',
       'Google, only if you choose Continue with Google.',
       'Anthropic, only if we switch the AI to Claude in future; this page will say so first.')}
-    {P('We don’t sell your data, and there are no advertising or analytics trackers in the app. Payments are not active yet; when they are, the payment provider will be listed here before anything is charged.')}
+    {P('We don’t sell your data, and there are no advertising or analytics trackers in the app. Proof Pro is paid for on our Shopify store (mh-os-store.myshopify.com). Shopify and its payment providers handle your card and billing details; Proof never sees or stores them. We receive the order number, the email used, the plan bought and your Proof account number, so Pro can be switched on for the right account.')}
     <h2>How long we keep it</h2>
     {L('Account data: until you delete your account.', 'Sign-in sessions: they end after 180 days without use, or when you sign out.', 'Chat: the latest 120 messages per room.', 'Requests and reports: as long as needed to handle them.')}
     <h2>Your choices and rights</h2>
@@ -70,7 +70,7 @@ const DOCS = {
     <h2>Our content</h2>
     {P('The Proof name, the Millionaire Habits OS brand and crown, the app’s design, lessons and text belong to Millionaire Habits OS. Please don’t copy or resell them.')}
     <h2>Pro plans</h2>
-    {P('Proof Pro is shown as a monthly or yearly plan. Payments aren’t active yet. Before you can buy, these terms will be updated with the price, renewal and cancellation rules, and the provider that handles payment.')}
+    {P('Proof Pro is sold as a one-time pass on our Shopify store: 1 month for $4.99 or 1 year for $39.99 (USD, plus any tax shown at checkout). It does not renew automatically and nothing is charged again unless you buy another pass, which adds its time to what you have left. Pro switches on for the account you were signed in with when you started checkout, or for the account with the email you paid with. Refund questions go through the store’s refund policy and the contact form.')}
     <h2>Availability</h2>
     {P('We work to keep Proof running, but we can’t promise it will always be available or error-free, and features may change. As far as the law allows, Proof is provided “as is” and we aren’t liable for indirect losses. Nothing here limits rights you have under consumer law where you live.')}
     <h2>Ending</h2>
@@ -91,7 +91,7 @@ const DOCS = {
     <h2>Moderation</h2>
     {L('Anyone can report a post, message or profile.', 'Content reported by 3 people is hidden automatically until it’s reviewed.', 'Blocking hides a person’s posts and messages on your device.', 'Links aren’t allowed in posts or chat.')}
     <h2>Payments</h2>
-    {P('Proof takes no payments yet and stores no card details. Proof has no connection with SideShift or any crypto payment service.')}
+    {P('Pro is paid for on our Shopify store; Shopify and its payment providers process the payment, and Proof stores no card details. Shopify tells our server when an order is paid (order number, email, plan, account number) and the server adds the Pro time once per order. Proof has no connection with SideShift or any crypto payment service.')}
     <h2>Testing and quality</h2>
     {P('Each release is checked against an automated test suite (accounts, onboarding, goals, lessons, mentor, profiles, community, messages, settings, navigation, saving and offline use) and reviewed on phone-sized screens before it goes live.')}
     <h2>Requests</h2>

@@ -44,7 +44,7 @@ async function call(path, { method = 'GET', body, auth = true, timeout = 20000 }
   // an answer from our server with a known reason (e.g. the AI service failed) means the server itself is fine
   setDown(res.status >= 500 && !data.error);
   if (res.status === 401 && auth && session) setSession(null);
-  if (!res.ok) throw new ApiError(data.error || 'error', res.status);
+  if (!res.ok) { const e = new ApiError(data.error || 'error', res.status); e.data = data; throw e; }
   return data;
 }
 
@@ -98,7 +98,7 @@ export const emailOk = e => /^[^\s@"(),:;<>[\]\\]{1,64}@(?:[A-Za-z0-9](?:[A-Za-z
 
 // ---------- the account's private copy of everything: story, plan, record, conversations, achievements
 let syncTimer, pushing = null;
-async function pushNow() {
+export async function pushNow() {
   if (!session) return;
   const s = getState();
   pushing = call('/sync', { method: 'PUT', body: { data: s, updatedAt: s.updatedAt || Date.now() } }).then(() => update(d => { d.syncedAt = Date.now(); }, { touch: false })).catch(() => {});
@@ -133,6 +133,8 @@ export const report = (room, id) => call('/chat/report', { method: 'POST', body:
 export const checkout = plan => call('/billing/checkout', { method: 'POST', body: { plan } });
 export const partner = () => call('/partner');
 export const saveMe = b => call('/me', { method: 'PUT', body: b });
+export const checkUsername = u => call('/username/check?u=' + encodeURIComponent(u));
+export const changeUsername = username => call('/username', { method: 'PUT', body: { username } });
 export const fetchLesson = b => call('/drill', { method: 'POST', body: b });
 export const approvedFigures = () => call('/figures', { auth: false });
 export const myFigureRequests = () => call('/figure-requests');
@@ -171,6 +173,10 @@ export async function syncNow() {
 }
 
 export const ERR = {
+  username_taken: 'That username is taken. Try another one.',
+  username_cooldown: 'You can change your username once every 2 weeks.',
+  bad_username: 'Usernames are 3 to 20 letters, numbers or underscores.',
+  avatar_locked: 'Pass more lessons to unlock that picture.',
   offline: 'You’re offline. Everything on your phone still works.',
   bad_email: 'That email address doesn’t look right. Check it and try again.',
   bad_name_full: 'Type your name using letters (spaces, hyphens and apostrophes are fine).',

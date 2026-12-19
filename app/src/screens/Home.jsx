@@ -82,7 +82,7 @@ function Pulse({ ses }) {
     </div>
     {p.recent.length > 0 && <div class="pulse-feed">{p.recent.slice(0, 3).map((x, i) =>
       <div class="pf-row" key={x.id} style={{ animationDelay: i * .08 + 's' }}>
-        <Avatar name={x.name} size={34} />
+        <Avatar name={x.name} pic={x.avatar} size={34} />
         <span class="tx"><b>{x.name}<span class="faint"> · {LEAGUES[x.league]}{x.streak ? ` · ${x.streak}-day streak` : ''}</span></b><small>{x.text}</small></span>
         <button class={'respect' + (x.mine ? ' on' : '')} onClick={e => give(e, x)} aria-label="Give respect"><Star size={13} fill={x.mine ? '#fff' : '#8DB5FF'} glow={false} />{x.respects || ''}</button>
       </div>)}</div>}
@@ -140,7 +140,7 @@ const firstName = n => String(n || '').trim().split(/\s+/)[0].slice(0, 20);
 
 export default function Home() {
   const s = useStore(), ses = useSession(), live = useLive(), st = streaks(s), note = mentorNote(s), ins = insights(s), rem = reminders(s);
-  const cat = s.track || s.profile.category || 'other', nx = nextLesson(cat, s.lessons || {}), lessonToday = !!(s.drills || {})[dk()];
+  const cat = s.track || s.profile.category || 'other', nx = nextLesson(cat, s.lessons || {}), lessonToday = (((s.drills || {})[dk()] || {}).lessons || 0) > 0;
   const dd = dayDone(s, dk());
   const ask = q => { location.hash = '#/mentor?q=' + encodeURIComponent(q); };
   useEffect(() => { const t = setTimeout(() => celebrate(collect()), 700); return () => clearTimeout(t); }, []);
@@ -167,7 +167,7 @@ export default function Home() {
 
     <a class={'card lrow' + (lessonToday ? ' done' : '')} href={nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}` : '#/lesson'}>
       <span class="lr-ic">{lessonToday ? <Icon n="check" size={18} sw={2.4} /> : <Icon n="spark" size={18} />}</span>
-      <span class="tx"><small>{lessonToday ? 'Lesson done today' : 'Today’s lesson'}</small><b>{nx ? CURRICULUM[cat][nx.ch][1][nx.l] : 'Practice set'}</b></span>
+      <span class="tx"><small>{lessonToday ? 'Lesson done today' : 'Today’s lesson'}</small><b>{nx ? CURRICULUM[cat][nx.ch][1][nx.l] : 'Review set'}</b></span>
       <Icon n="chevR" size={18} />
     </a>
 

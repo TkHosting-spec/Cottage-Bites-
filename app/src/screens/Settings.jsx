@@ -30,7 +30,7 @@ export default function Settings() {
       <div class="card flush">
         <Row href="#/story" icon="heart" title="My story" sub="Your dreams, goals and answers. Edit or delete any time" />
         <Row href="#/goals" icon="target" title="Goal roadmap" sub={s.profile.goal || 'Set your goal and stepping stones'} />
-        <Row href="#/plan" icon="list" title="Daily actions" sub={`${s.plan.filter(p => !p.archived).length} actions count toward your streak`} />
+        <Row href="#/plan" icon="list" title="Daily actions" sub={`${s.plan.filter(p => !p.archived).length} actions count toward your score`} />
         <Row href="#/mentors" icon="mentor" title="Mentor style" sub="Choose who coaches you" />
         <Row icon="flame" title="Streak symbol" sub="What your streak looks like: coins, medal, car, fame and more" value={FIGS[figureOf(s)][0]} onClick={() => setFigOpen(true)} />
       </div>

@@ -113,7 +113,7 @@ function Friends({ s, ses }) {
       action={c.status === 'sent' ? <span class="chal-btns"><button class="btn sm secondary" disabled={busy === c.id} onClick={() => act(c, 'decline')}>Decline</button><button class="btn sm primary compete" disabled={busy === c.id} onClick={() => act(c, 'accept')}>Accept</button></span>
         : c.status === 'active' ? <button class="btn sm primary compete" disabled={busy === c.id || c.lastDay === today} onClick={() => act(c, 'checkin')}>{c.lastDay === today ? <><Icon n="check" size={15} sw={2.4} />Checked in</> : 'Check in today'}</button>
         : <span class="chal-done"><Icon n="trophy" size={15} />Completed</span>} />)}</div>}
-    {out.length > 0 && <div class="card flush" style={{ marginTop: 12 }}>{out.map(c => <div class="li"><Avatar name={c.user.name} size={34} />
+    {out.length > 0 && <div class="card flush" style={{ marginTop: 12 }}>{out.map(c => <div class="li"><Avatar name={c.user.name} pic={c.user.avatar} size={34} />
       <span class="tx"><b>{c.title}</b><small>To {c.user.name} · {c.status === 'sent' ? 'waiting for them to accept' : c.status === 'done' ? 'completed' : `${c.progress} of ${c.days} days`}</small></span></div>)}</div>}
     <button class="btn secondary block" style={{ marginTop: 12 }} onClick={() => setOpen(true)}><Icon n="userPlus" size={17} />Challenge a friend</button>
     <SendSheet open={open} onClose={sent => { setOpen(false); if (sent) fc.reload(); }} friendsList={fr.data ? fr.data.friends : []} s={s} />

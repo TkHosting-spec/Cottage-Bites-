@@ -6,13 +6,20 @@ const KEY = 'proof.v1';
 export const DAY = 864e5;
 export const LEAGUES = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Sapphire', 'Diamond'];
 export const UNITS = { done: '', min: 'min', pages: 'pages', times: 'times', reps: 'reps', km: 'km', posts: 'posts', calls: 'calls' };
+// profile banners: two defaults for everyone, the rest with Pro
 export const THEMES = [
-  { id: 'night', name: 'Night', bg: 'linear-gradient(180deg,#132449,#090B10)' },
+  { id: 'night', name: 'Night', free: true, bg: 'linear-gradient(180deg,#132449,#090B10)' },
+  { id: 'steel', name: 'Steel', free: true, bg: 'linear-gradient(160deg,#4A5670,#171D29 60%,#090B10)' },
   { id: 'electric', name: 'Electric', bg: 'radial-gradient(80% 100% at 70% 0%,rgba(57,125,255,.75),transparent 70%),#0B0E14' },
-  { id: 'steel', name: 'Steel', bg: 'linear-gradient(160deg,#4A5670,#171D29 60%,#090B10)' },
   { id: 'aurora', name: 'Aurora', bg: 'radial-gradient(60% 90% at 20% 0%,rgba(141,181,255,.55),transparent 70%),radial-gradient(60% 90% at 90% 20%,rgba(57,125,255,.5),transparent 70%),#090B10' },
-  { id: 'ice', name: 'Ice', bg: 'linear-gradient(180deg,#C9D1DE,#4A5670 55%,#090B10)' }
+  { id: 'ice', name: 'Ice', bg: 'linear-gradient(180deg,#C9D1DE,#4A5670 55%,#090B10)' },
+  { id: 'orbit', name: 'Orbit', bg: 'radial-gradient(circle at 50% 120%,transparent 38%,rgba(141,181,255,.35) 39%,transparent 40.5%,transparent 52%,rgba(141,181,255,.22) 53%,transparent 54.5%),radial-gradient(60% 80% at 50% 100%,rgba(57,125,255,.45),transparent 70%),#090B10' },
+  { id: 'dawn', name: 'Dawn', bg: 'linear-gradient(180deg,#0B0E14,#171D29 45%,#2b4f9c 85%,#8DB5FF)' },
+  { id: 'crown', name: 'Crown', bg: 'radial-gradient(30% 70% at 50% 0%,rgba(233,238,246,.55),transparent 70%),radial-gradient(70% 100% at 50% 0%,rgba(57,125,255,.45),transparent 75%),#090B10' },
+  { id: 'deep', name: 'Deep sea', bg: 'linear-gradient(200deg,#0b2a55,#0B0E14 55%,#000)' },
+  { id: 'glacier', name: 'Glacier', bg: 'linear-gradient(120deg,rgba(201,209,222,.35),transparent 40%),linear-gradient(300deg,rgba(57,125,255,.4),transparent 50%),#0B0E14' }
 ];
+export const FREE_THEMES = THEMES.filter(t => t.free).map(t => t.id);
 
 export const pad = n => String(n).padStart(2, '0');
 export const dk = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -116,7 +123,8 @@ export function rangeTotals(s, from, to) {
 
 // A streak day is a day of real progress: at least one daily action fully done, or a lesson passed.
 // Opening the app doesn't count. Missing a day ends the run, but the record keeps every day you showed up.
-export const progressDay = (s, k) => !!(s.drills && s.drills[k]) || planFor(s, k).some(p => fraction(p, (s.log[k] || {})[p.id]) >= 1);
+// The streak is kept only by finishing a lesson (lessons need a connection). Daily actions count for the score, not the streak.
+export const progressDay = (s, k) => !!(s.drills && s.drills[k] && (s.drills[k].lessons || 0) > 0);
 export function streaks(s) {
   const today = dk(), on = progressDay(s, today);
   let cur = 0, k = on ? today : addDays(today, -1);
@@ -232,7 +240,7 @@ export function addPlanItem(title, target, unit, days = [0, 1, 2, 3, 4, 5, 6]) {
   update(d => { d.plan.push({ id: uid(), title, target: unit === 'done' ? 1 : target, unit, days, createdAt: Date.now(), archived: false }); });
 }
 
-// A finished lesson (or offline practice) counts for today's streak; passing a lesson unlocks the next one.
+// A finished lesson counts for today's streak; passing a lesson unlocks the next one.
 export function finishLesson(key, qs, correct, xp, passed) {
   update(d => {
     d.drills = d.drills || {}; const t = d.drills[dk()] || { xp: 0, lessons: 0, correct: 0, total: 0 };

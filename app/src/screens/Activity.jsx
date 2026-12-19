@@ -31,7 +31,7 @@ export default function Activity() {
         : error && !data ? <ErrorState error={error} onRetry={reload} />
         : items.length === 0 ? <div class="card empty"><Icon n="bell" size={26} /><b>All quiet</b><p class="body">When someone adds you, messages you or respects a win you shared, you’ll see it here.</p><a class="btn secondary sm" href="#/community">Find people</a></div>
         : <div class="card flush act-list">{items.map(x => <div class={'li act' + (x.ts > seen ? ' new' : '')}>
-            <a class="li-main" href={href(x)}><Avatar name={x.user.name} size={40} />
+            <a class="li-main" href={href(x)}><Avatar name={x.user.name} pic={x.user.avatar} size={40} />
               <span class="tx"><b>{x.user.name} <span class="faint act-what">{WHAT[x.kind]}</span></b>{x.text && <small class="clip">“{x.text}”</small>}</span></a>
             {x.kind === 'request' ? <span class="act-btns"><button class="btn primary xs" onClick={() => accept(x)}>Accept</button><button class="icon-btn sm" aria-label={`Decline ${x.user.name}`} onClick={() => decline(x)}><Icon n="x" size={16} /></button></span>
               : <time class="faint">{ago(x.ts)}</time>}

@@ -139,7 +139,7 @@ export function nextLesson(cat, done) {
   return null;
 }
 
-// Offline practice: 12 questions from the built-in set (your track first). Keeps the streak; doesn't unlock lessons.
+// Review set: 12 questions from the built-in set (your track first), for when the whole path is finished. Needs a connection like any lesson.
 export function offlineSet(cat, day, seen = [], n = PER_LESSON) {
   const r = rng(day + cat + seen.length), [main, ...side] = MIX[cat] || MIX.other, has = new Set(seen);
   const order = pool => { const fresh = pool.filter(q => !has.has(q[0])), old = pool.filter(q => has.has(q[0])); return [...shuffle(fresh, r), ...shuffle(old, r)]; };

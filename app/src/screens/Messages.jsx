@@ -29,11 +29,11 @@ export default function Messages() {
         : <div class="card flush">
           {threads.map(t => { const unread = !t.lastMine && t.ts > readAt(t.room);
             return <a class={'li thread' + (unread ? ' unread' : '')} href={roomHref(t.user)}>
-              <Avatar name={t.user.name} size={42} />
+              <Avatar name={t.user.name} pic={t.user.avatar} size={42} />
               <span class="tx"><b>{t.user.name}</b><small>{t.lastMine ? 'You: ' : ''}{t.last}</small></span>
               <span class="th-meta"><time>{ago(t.ts)}</time>{unread && <i class="udot" aria-label="Unread" />}</span>
             </a>; })}
-          {quiet.map(u => <a class="li thread" href={roomHref(u)}><Avatar name={u.name} size={42} /><span class="tx"><b>{u.name}</b><small class="faint">Say hi. You’re friends.</small></span><span class="chev"><Icon n="chevR" size={18} /></span></a>)}
+          {quiet.map(u => <a class="li thread" href={roomHref(u)}><Avatar name={u.name} pic={u.avatar} size={42} /><span class="tx"><b>{u.name}</b><small class="faint">Say hi. You’re friends.</small></span><span class="chev"><Icon n="chevR" size={18} /></span></a>)}
         </div>}
     </Section>
     <Section title="Groups">

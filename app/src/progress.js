@@ -121,7 +121,7 @@ export function mentorNote(s) {
   else if (pf.belief && new Date().getDate() % 3 === 0) text = `You once said “${pf.belief}”. Today’s plan is a small test of that. Start with “${left[0].title}” and let the result answer it.`;
   else if (pf.blocker) text = `You told me “${pf.blocker}” gets in the way. Today, do “${left[0].title}” before it gets a vote.`;
   else text = `First move today: “${left[0].title}”. The rest gets easier once that’s done.`;
-  if (st.current >= 3 && !st.today) text += ` Your ${st.current}-day streak needs one finished action or a lesson today.`;
+  if (st.current >= 3 && !st.today) text += ` Your ${st.current}-day streak needs a finished lesson today.`;
   else if (!st.current && st.lastRun >= 3) text = `Welcome back. Your ${st.lastRun}-day run is part of your record and nothing erases it. ` + text;
   const cut = (t, n = 30) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
   const asks = [
@@ -214,7 +214,7 @@ export function reminders(s) {
   const left = planFor(s, today).filter(p => fraction(p, (s.log[today] || {})[p.id]) < 1);
   const rm = s.reminders || { on: true, hour: 19 };
   if (rm.on === false) return [];
-  if (st.current > 0 && !st.today && h >= Math.min(rm.hour, 20)) out.push({ icon: 'flame', text: `Your ${st.current}-day streak needs one finished action or a lesson before midnight.`, href: '#/goals?t=today' });
+  if (st.current > 0 && !st.today && h >= Math.min(rm.hour, 20)) out.push({ icon: 'flame', text: `Your ${st.current}-day streak needs a finished lesson before midnight.`, href: '#/goals?t=today' });
   if (!st.current && st.lastRun >= 2 && h >= 8) out.push({ icon: 'flame', text: `Fresh start: finish one action today to begin your next run. Your best is ${st.best} days.`, href: '#/goals?t=today' });
   if (left.length && h >= rm.hour) out.push({ icon: 'list', text: `${left.length} ${left.length === 1 ? 'thing' : 'things'} left on today’s plan. Start with “${left[0].title}”.`, href: '#/goals?t=today' });
   const due = (s.milestones || []).find(m => !m.done && m.due === today);

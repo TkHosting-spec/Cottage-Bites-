@@ -3,7 +3,7 @@ export { ChatRoom } from './chat.js';
 import { LINK, clean } from './chat.js';
 import { mentorReply, drillSet, interviewTurn } from './mentor.js';
 import { verifyPhoto } from './verify.js';
-import { authRoutes, SESSION_DAYS } from './auth.js';
+import { authRoutes, SESSION_DAYS, validName } from './auth.js';
 
 const LEAGUES = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Sapphire', 'Diamond'];
 const COHORT = 30, PROMOTE = 7, DEMOTE = 5, MAX_WEEK_STARS = 3000;
@@ -52,10 +52,19 @@ async function userFrom(req, env) {
   return s;
 }
 const isPro = u => u.pro_until > Date.now();
+// usernames: 3-20 letters, numbers or underscores; changeable once every 14 days
+const USERNAME = /^[A-Za-z0-9_]{3,20}$/, RENAME_MS = 14 * 864e5;
+const RESERVED = /^(admin|administrator|support|proof|mhos|millionaire_?habits.*|moderator|mod|staff|official|system|help|null|undefined)$/i;
+const AVATARS = ['flame', 'coins', 'book', 'mic', 'dumbbell', 'car', 'house', 'plane', 'trophy', 'rocket', 'diamond', 'crown'];
+// the last four are earned in lessons: lessons passed needed (checked against the account's saved progress)
+const AVATAR_LESSONS = { trophy: 1, rocket: 4, diamond: 12, crown: 20 };
+const nextRename = u => (u.username_changed_at || 0) ? u.username_changed_at + RENAME_MS : 0;
 const x0 = b => typeof b.username === 'string' && b.username.length > 0;
 const NAME_OK = /^[\p{L}\p{M}][\p{L}\p{M} .'’&-]{1,59}$/u, FSLUG = /^[a-z0-9-]{2,40}$/;
 const slugOf = n => n.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
-const pub = u => ({ id: u.id, name: u.username, league: u.league, leagueName: LEAGUES[u.league], streak: u.streak, best: u.best_streak, integrity: u.integrity, pro: isPro(u), goal: u.show_goal === 0 ? '' : (u.goal || ''), bio: u.bio || '', theme: isPro(u) ? (u.theme || 'night') : 'night' });
+const THEME_IDS = ['night', 'steel', 'electric', 'aurora', 'ice', 'orbit', 'dawn', 'crown', 'deep', 'glacier'], FREE_THEME_IDS = ['night', 'steel'];
+const themeOf = u => { const t = u.theme || 'night'; return THEME_IDS.includes(t) && (FREE_THEME_IDS.includes(t) || isPro(u)) ? t : 'night'; };
+const pub = u => ({ id: u.id, name: u.username, avatar: AVATARS.includes(u.avatar) ? u.avatar : null, league: u.league, leagueName: LEAGUES[u.league], streak: u.streak, best: u.best_streak, integrity: u.integrity, pro: isPro(u), goal: u.show_goal === 0 ? '' : (u.goal || ''), bio: u.bio || '', theme: themeOf(u) });
 const FREE_AI = 8, PRO_AI = 150;
 const pair = (x, y) => x < y ? [x, y] : [y, x];
 const today = () => new Date().toISOString().slice(0, 10);
@@ -92,7 +101,6 @@ async function cohortFor(env, u, wk) {
   return c.id;
 }
 
-const USERNAME = /^[A-Za-z0-9_]{3,20}$/;
 const ROOMS = ['world', ...LEAGUES.map((_, i) => `league-${i}`)];
 
 export default {
@@ -111,10 +119,54 @@ export default {
 
 async function body(req) { try { return await req.json(); } catch { return {}; } }
 
+
+// ---------- Pro bought on the Shopify store (one-time passes, no auto-renew)
+const SHOP = 'mh-os-store.myshopify.com';
+const PRO_VARIANTS = { month: '69852658598112', year: '69852658630880' };
+const PRO_DAYS = { 'PROOF-PRO-1M': 31, 'PROOF-PRO-1Y': 366, '69852658598112': 31, '69852658630880': 366 };
+async function addPro(env, uid, days) {
+  const x = await env.DB.prepare('SELECT pro_until FROM users WHERE id = ?').bind(uid).first(); if (!x) return;
+  await env.DB.prepare('UPDATE users SET pro_until = ? WHERE id = ?').bind(Math.max(Date.now(), x.pro_until || 0) + days * 864e5, uid).run();
+}
+// a paid order that arrived before its buyer had an account (or bought with the same email): claim it now
+async function claimOrders(env, u) {
+  if (!u.email) return u;
+  const r = await env.DB.prepare('SELECT order_id, days FROM shop_orders WHERE email = ? AND user_id IS NULL').bind(u.email.toLowerCase()).all();
+  if (!r.results.length) return u;
+  for (const o of r.results) {
+    const c = await env.DB.prepare('UPDATE shop_orders SET user_id = ?, claimed_at = ? WHERE order_id = ? AND user_id IS NULL').bind(u.id, Date.now(), o.order_id).run();
+    if (c.meta.changes) await addPro(env, u.id, o.days);
+  }
+  return await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(u.id).first() || u;
+}
+async function shopPaid(req, env) {
+  const o = await req.json().catch(() => null); if (!o || !o.id) return json({ ok: true });
+  if (o.financial_status && !['paid', 'partially_refunded'].includes(o.financial_status)) return json({ ok: true, skipped: 'not_paid' });
+  let days = 0;
+  for (const li of o.line_items || []) days += (PRO_DAYS[li.sku] || PRO_DAYS[String(li.variant_id)] || 0) * Math.max(1, +li.quantity || 1);
+  if (!days) return json({ ok: true, skipped: 'no_pro' });
+  const email = String(o.email || o.contact_email || (o.customer && o.customer.email) || '').toLowerCase().trim();
+  const attr = (o.note_attributes || []).find(a => a && a.name === 'proof_uid');
+  let uid = attr && /^\d+$/.test(String(attr.value)) ? +attr.value : null;
+  if (uid && !(await env.DB.prepare('SELECT id FROM users WHERE id = ?').bind(uid).first())) uid = null;
+  if (!uid && email) { const x = await env.DB.prepare('SELECT id FROM users WHERE lower(email) = ?').bind(email).first(); if (x) uid = x.id; }
+  const ins = await env.DB.prepare('INSERT OR IGNORE INTO shop_orders (order_id, email, user_id, days, created_at, claimed_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(String(o.id), email || null, uid, days, Date.now(), uid ? Date.now() : null).run();
+  if (ins.meta.changes && uid) await addPro(env, uid, days);
+  return json({ ok: true });
+}
+
 async function route(req, env, url, p) {
   const M = req.method;
 
   if (p === '/api/health') return json({ ok: true, week: weekKey() });
+
+  // Shopify "order paid" webhook. The secret token in the address is the lock; only Pro products add time.
+  const sh = p.match(/^\/api\/shop\/paid\/([A-Za-z0-9_-]{20,})$/);
+  if (sh && M === 'POST') {
+    if (!env.SHOP_HOOK_TOKEN || !safeEqual(await sha(sh[1]), await sha(env.SHOP_HOOK_TOKEN))) return err('forbidden', 403);
+    return shopPaid(req, env);
+  }
 
   // ---------- admin (testing + support). Needs the ADMIN_KEY secret.
   if (p.startsWith('/api/admin/')) {
@@ -217,7 +269,7 @@ async function route(req, env, url, p) {
       env.DB.prepare('SELECT COUNT(*) n FROM users WHERE created_at >= ?').bind(d0).first(),
       env.DB.prepare('SELECT COUNT(*) n FROM challenge_done WHERE day = ?').bind(day).first(),
       env.DB.prepare('SELECT COUNT(*) n FROM posts WHERE created_at >= ? AND hidden = 0').bind(d0).first(),
-      env.DB.prepare(`SELECT p.id, p.text, p.created_at ts, p.respects, u.username name, u.league, u.streak FROM posts p JOIN users u ON u.id = p.user_id
+      env.DB.prepare(`SELECT p.id, p.text, p.created_at ts, p.respects, u.username name, u.avatar, u.league, u.streak FROM posts p JOIN users u ON u.id = p.user_id
         WHERE p.hidden = 0 AND u.banned = 0 ORDER BY p.id DESC LIMIT 6`).all(),
       env.DB.prepare('SELECT username name, streak, league FROM users WHERE banned = 0 AND streak > 0 ORDER BY streak DESC LIMIT 3').all()
     ]);
@@ -266,7 +318,8 @@ async function route(req, env, url, p) {
 
   if (p === '/api/me' && M === 'GET') {
     u = await settle(env, u);
-    return json({ user: { ...pub(u), admin: !!u.admin, email: u.email || '', fullName: u.full_name || '', verified: !!u.email_verified, showGoal: u.show_goal !== 0, google: !!u.google_sub }, lastMove: u.lastMove || 0, week: weekKey(), leagues: LEAGUES, billing: !!env.BILLING_PROVIDER });
+    u = await claimOrders(env, u);
+    return json({ user: { ...pub(u), admin: !!u.admin, email: u.email || '', fullName: u.full_name || '', verified: !!u.email_verified, showGoal: u.show_goal !== 0, google: !!u.google_sub, renameAt: nextRename(u) }, lastMove: u.lastMove || 0, week: weekKey(), leagues: LEAGUES, billing: true });
   }
 
   if (p === '/api/account' && M === 'DELETE') {
@@ -310,7 +363,7 @@ async function route(req, env, url, p) {
     u = await settle(env, u);
     const wk = weekKey();
     const cid = await cohortFor(env, u, wk);
-    const rows = await env.DB.prepare(`SELECT u.id, u.username name, u.league, u.streak, u.integrity, u.pro_until > ? pro, s.stars
+    const rows = await env.DB.prepare(`SELECT u.id, u.username name, u.avatar, u.league, u.streak, u.integrity, u.pro_until > ? pro, s.stars
       FROM scores s JOIN users u ON u.id = s.user_id WHERE s.cohort_id = ? AND u.banned = 0 ORDER BY s.stars DESC, s.updated_at ASC`).bind(Date.now(), cid).all();
     return json({ league: u.league, leagueName: LEAGUES[u.league], week: wk, promote: u.league < LEAGUES.length - 1 ? PROMOTE : 0, demote: u.league > 0 ? DEMOTE : 0, endsAt: weekEnd(), rows: rows.results, me: u.id });
   }
@@ -318,7 +371,7 @@ async function route(req, env, url, p) {
     const wk = weekKey();
     const out = [];
     for (let l = LEAGUES.length - 1; l >= 0; l--) {
-      const r = await env.DB.prepare(`SELECT u.id, u.username name, u.league, u.streak, u.integrity, u.pro_until > ? pro, s.stars
+      const r = await env.DB.prepare(`SELECT u.id, u.username name, u.avatar, u.league, u.streak, u.integrity, u.pro_until > ? pro, s.stars
         FROM scores s JOIN users u ON u.id = s.user_id WHERE s.week = ? AND u.league = ? AND u.banned = 0 ORDER BY s.stars DESC LIMIT 5`).bind(Date.now(), wk, l).all();
       const n = await env.DB.prepare('SELECT COUNT(*) n FROM users WHERE league = ? AND banned = 0').bind(l).first();
       out.push({ league: l, name: LEAGUES[l], members: n.n, top: r.results });
@@ -353,15 +406,47 @@ async function route(req, env, url, p) {
     return json({ ok: true });
   }
 
+  // ---------- username: check, then change (once every 14 days)
+  if (p === '/api/username/check' && M === 'GET') {
+    const n = String(url.searchParams.get('u') || '').trim();
+    if (!USERNAME.test(n)) return json({ ok: false, reason: 'bad_username' });
+    if (n.toLowerCase() === u.username.toLowerCase()) return json({ ok: true, same: true });
+    if (RESERVED.test(n) || clean(n) !== n) return json({ ok: false, reason: 'username_taken' });
+    const t = await env.DB.prepare('SELECT 1 FROM users WHERE username = ? AND id != ?').bind(n, u.id).first();
+    return json({ ok: !t, reason: t ? 'username_taken' : null });
+  }
+  if (p === '/api/username' && M === 'PUT') {
+    const n = String((await body(req)).username || '').trim();
+    if (!USERNAME.test(n)) return err('bad_username');
+    if (n === u.username) return json({ ok: true, username: n, renameAt: nextRename(u) });
+    const next = nextRename(u);
+    if (next > Date.now()) return json({ error: 'username_cooldown', renameAt: next }, 429);
+    if (RESERVED.test(n) || clean(n) !== n) return err('username_taken', 409);
+    if (await env.DB.prepare('SELECT 1 FROM users WHERE username = ? AND id != ?').bind(n, u.id).first()) return err('username_taken', 409);
+    const now = Date.now();
+    try { await env.DB.prepare('UPDATE users SET username = ?, username_changed_at = ? WHERE id = ?').bind(n, now, u.id).run(); }
+    catch { return err('username_taken', 409); }   // someone took it a moment ago (unique index)
+    return json({ ok: true, username: n, renameAt: now + RENAME_MS });
+  }
+
   // ---------- profile details
   if (p === '/api/me' && M === 'PUT') {
     const b = await body(req);
     const goal = typeof b.goal === 'string' ? clean(b.goal.replace(/\s+/g, ' ').trim()).slice(0, 120) : null;
-    const theme = typeof b.theme === 'string' && /^[a-z]{2,12}$/.test(b.theme) && isPro(u) ? b.theme : null;
+    const theme = typeof b.theme === 'string' && THEME_IDS.includes(b.theme) && (FREE_THEME_IDS.includes(b.theme) || isPro(u)) ? b.theme : null;
     const bio = typeof b.bio === 'string' ? clean(b.bio.replace(/\s+/g, ' ').trim()).slice(0, 160) : null;
     if (bio && LINK.test(bio)) return err('no_links');
     const sg = typeof b.showGoal === 'boolean' ? (b.showGoal ? 1 : 0) : null;
-    await env.DB.prepare('UPDATE users SET goal = COALESCE(?, goal), theme = COALESCE(?, theme), bio = COALESCE(?, bio), show_goal = COALESCE(?, show_goal) WHERE id = ?').bind(goal, theme, bio, sg, u.id).run();
+    // your name (private, used for greetings and emails): change it as often as you like
+    const avatar = b.avatar === null ? '' : (typeof b.avatar === 'string' && AVATARS.includes(b.avatar) ? b.avatar : null);   // '' clears it
+    if (avatar && AVATAR_LESSONS[avatar]) {
+      const r = await env.DB.prepare('SELECT data FROM sync WHERE user_id = ?').bind(u.id).first();
+      let passed = 0; try { passed = Object.values((JSON.parse(r.data) || {}).lessons || {}).filter(x => x && x.passed).length; } catch {}
+      if (passed < AVATAR_LESSONS[avatar]) return err('avatar_locked', 403);
+    }
+    let fullName = null;
+    if (typeof b.fullName === 'string') { fullName = b.fullName.trim().replace(/\s+/g, ' ').slice(0, 80); if (!validName(fullName)) return err('bad_name_full'); }
+    await env.DB.prepare(`UPDATE users SET goal = COALESCE(?, goal), theme = COALESCE(?, theme), bio = COALESCE(?, bio), show_goal = COALESCE(?, show_goal), full_name = COALESCE(?, full_name), avatar = CASE WHEN ? IS NULL THEN avatar WHEN ? = '' THEN NULL ELSE ? END WHERE id = ?`).bind(goal, theme, bio, sg, fullName, avatar, avatar, avatar, u.id).run();
     return json({ ok: true });
   }
 
@@ -530,7 +615,7 @@ async function route(req, env, url, p) {
   if (p === '/api/feed' && M === 'GET') {
     const scope = url.searchParams.get('scope') === 'friends' ? 'friends' : 'world';
     const where = scope === 'friends' ? `AND (p.user_id = ?1 OR p.user_id IN (SELECT CASE WHEN a = ?1 THEN b ELSE a END FROM friends WHERE (a = ?1 OR b = ?1) AND status = 'friends'))` : '';
-    const r = await env.DB.prepare(`SELECT p.id, p.text, p.created_at ts, p.respects, p.user_id uid, u.username name, u.league, u.streak, u.pro_until > ?2 pro,
+    const r = await env.DB.prepare(`SELECT p.id, p.text, p.created_at ts, p.respects, p.user_id uid, u.username name, u.avatar, u.league, u.streak, u.pro_until > ?2 pro,
       EXISTS(SELECT 1 FROM respects r WHERE r.post_id = p.id AND r.user_id = ?1) mine
       FROM posts p JOIN users u ON u.id = p.user_id WHERE p.hidden = 0 AND u.banned = 0 ${where} ORDER BY p.id DESC LIMIT 40`).bind(u.id, Date.now()).all();
     return json({ posts: r.results });
@@ -568,10 +653,13 @@ async function route(req, env, url, p) {
   if (p === '/api/billing/checkout' && M === 'POST') {
     const { plan } = await body(req);
     if (!['month', 'year'].includes(plan)) return err('bad_plan');
-    if (!env.BILLING_PROVIDER) return err('payments_not_configured', 501);
-    return err('provider_not_implemented', 501);
+    // Shopify checkout for a one-time pass, tied to this account (and its email as a backup)
+    const q = new URLSearchParams();
+    if (u.email) q.set('checkout[email]', u.email);
+    q.set('attributes[proof_uid]', String(u.id));
+    q.set('attributes[proof_user]', u.username);
+    return json({ url: `https://${SHOP}/cart/${PRO_VARIANTS[plan]}:1?${q}` });
   }
-  if (p === '/api/billing/webhook') return err('payments_not_configured', 501);
 
   // ---------- Pro: sync
   // every account keeps its own private copy of the app's data (story, plan, record, conversations, achievements)

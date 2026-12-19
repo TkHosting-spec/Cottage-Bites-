@@ -3,12 +3,13 @@ import { useEffect, useRef } from 'preact/hooks';
 import { useStore, update, streaks, dk } from '../store.js';
 import { CURRICULUM, TRACK, lessonKey, nextLesson } from '../drills.js';
 import { Top, Icon, Star } from '../ui.jsx';
+import { useOnline } from '../kit.jsx';
 
 const SWAY = [0, 62, 0, -62];
 
 export default function Learn({ embedded }) {
   const s = useStore(), cat = s.track || s.profile.category || 'other', done = s.lessons || {}, nx = nextLesson(cat, done);
-  const st = streaks(s), today = (s.drills || {})[dk()], cur = useRef(null);
+  const st = streaks(s), today = (s.drills || {})[dk()], cur = useRef(null), online = useOnline();
   useEffect(() => { const el = cur.current; if (el && el.getBoundingClientRect().bottom > innerHeight - 110) el.scrollIntoView({ block: 'center' }); }, [cat]);
   const total = 20, passed = Object.keys(done).filter(k => k.startsWith(cat + ':') && done[k].passed).length;
   return <div class={embedded ? '' : 'page'}>
@@ -42,6 +43,6 @@ export default function Learn({ embedded }) {
         })}</div>
       </section>;
     })}
-    <a class="btn secondary block" href="#/lesson" style={{ marginTop: 20 }}><Icon n="sync" size={18} />Practice set (works offline)</a>
+    {!online && <p class="note" style={{ marginTop: 20, textAlign: 'center' }}>You’re offline. Lessons need a connection, and only a finished lesson keeps your streak.</p>}
   </div>;
 }
