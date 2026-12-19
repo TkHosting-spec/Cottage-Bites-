@@ -484,13 +484,13 @@ async function route(req, env, url, p) {
     return json({ text: r.text, left: limit - mine - 1 });
   }
 
-  // ---------- lessons (Free 3 new lessons a day, Pro 15; counted against the shared AI cap)
+  // ---------- lesson sections (Free 8 new sections a day, Pro 32; counted against the shared AI cap)
   if (p === '/api/drill' && M === 'POST') {
     if (!env.ANTHROPIC_API_KEY && !env.AI) return err('ai_not_configured', 503);
     const day = today(), key = -u.id, cap = +(env.AI_DAILY_CAP || 3000);
     const used = await env.DB.prepare('SELECT user_id, n FROM ai_usage WHERE day = ? AND user_id IN (?, 0)').bind(day, key).all();
     const mine = (used.results.find(r => r.user_id === key) || { n: 0 }).n, all = (used.results.find(r => r.user_id === 0) || { n: 0 }).n;
-    if (mine >= (isPro(u) ? 15 : 3)) return err(isPro(u) ? 'lesson_limit_pro' : 'lesson_limit', 429);
+    if (mine >= (isPro(u) ? 32 : 8)) return err(isPro(u) ? 'lesson_limit_pro' : 'lesson_limit', 429);
     if (all >= cap) return err('ai_busy', 429);
     const r = await drillSet(env, await body(req));
     if (r.error) return err(r.error, r.status);

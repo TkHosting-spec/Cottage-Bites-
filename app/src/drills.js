@@ -131,6 +131,13 @@ export const CURRICULUM = {
 export const PER_LESSON = 12, PASS = 0.7;
 export const lessonKey = (cat, ch, l) => `${cat}:${ch}-${l}`;
 export const parseKey = k => { const m = /^(\w+):(\d)-(\d)$/.exec(k || ''); return m && CURRICULUM[m[1]] ? { cat: m[1], ch: +m[2], l: +m[3] } : null; };
+// Every lesson has 3 sections (the first two lessons of a chapter) or 4 (the last two), each a set of 12 questions.
+const SEC_NAMES = { 3: ['Warm-up', 'Apply it', 'Challenge'], 4: ['Warm-up', 'Build', 'Apply it', 'Challenge'] };
+export const sectionCount = l => (l >= 2 ? 4 : 3);
+export const sectionName = (l, j) => SEC_NAMES[sectionCount(l)][j];
+// sections done for a lesson record; a lesson passed before sections existed counts as all done
+export const sectionsDone = (rec, l) => { const n = sectionCount(l), x = rec || {}; return Array.from({ length: n }, (_, j) => !!(x.passed || (x.parts || [])[j])); };
+export const nextSection = (rec, l) => { const d = sectionsDone(rec, l), j = d.indexOf(false); return j < 0 ? 0 : j; };
 export const levelOf = (ch, l) => ch * 4 + l + 1; // 1..20
 export const lessonTitle = k => { const p = parseKey(k); return p ? CURRICULUM[p.cat][p.ch][1][p.l] : ''; };
 // First lesson not yet passed, in order. Everything after it is locked.

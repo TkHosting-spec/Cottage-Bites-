@@ -15,6 +15,8 @@ import { StreakFig, figureOf } from '../streakfig.jsx';
 import { featured, activeList, weekly } from '../challenges.js';
 import { LeagueBadge, leagueStyle } from '../leagues.jsx';
 import { VerifyBanner } from './Auth.jsx';
+import { XmasCard } from '../xmas.jsx';
+import { xmas, xmasGreeting } from '../season.js';
 
 const ago = t => { const m = Math.max(1, Math.round((Date.now() - t) / 6e4)); return m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`; };
 
@@ -165,11 +167,12 @@ export default function Home() {
   useEffect(() => { const t = setTimeout(() => celebrate(collect()), 700); return () => clearTimeout(t); }, []);
   const top = ins.ready && ins.items[0], q = (top && top.ask) || note.asks[0];
   return <div class="page home">
-    <AppBar kicker={greeting()} title={firstName(s.profile.name || (ses && ses.user.name)) || 'Welcome'}
+    <AppBar kicker={xmas() ? xmasGreeting(xmas()) : greeting()} title={firstName(s.profile.name || (ses && ses.user.name)) || 'Welcome'}
       signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />
 
     <VerifyBanner />
     <Vision s={s} st={st} />
+    <XmasCard name={firstName(s.profile.name || (ses && ses.user.name))} />
     <Status s={s} ses={ses} st={st} />
     {rem.length > 0 && <div class="reminders" role="list">{rem.slice(0, 2).map(r => <a role="listitem" class="rem" href={r.href}><Icon n={r.icon} size={16} /><span>{r.text}</span><Icon n="chevR" size={15} /></a>)}</div>}
 

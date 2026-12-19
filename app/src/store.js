@@ -243,13 +243,16 @@ export function addPlanItem(title, target, unit, days = [0, 1, 2, 3, 4, 5, 6]) {
 }
 
 // A finished lesson counts for today's streak; passing a lesson unlocks the next one.
-export function finishLesson(key, qs, correct, xp, passed) {
+export function finishLesson(key, qs, correct, xp, passed, sec = null, secs = 0) {
   update(d => {
     d.drills = d.drills || {}; const t = d.drills[dk()] || { xp: 0, lessons: 0, correct: 0, total: 0 };
     d.drills[dk()] = { xp: t.xp + xp, lessons: (t.lessons || 0) + 1, correct: (t.correct || 0) + correct, total: (t.total || 0) + qs.length, ts: Date.now() };
     d.seen = [...new Set([...(d.seen || []), ...qs.map(q => q.id)])].slice(-400);
     d.recentQ = [...(d.recentQ || []), ...qs.map(q => q.q)].slice(-24);
-    if (key) { d.lessons = d.lessons || {}; const was = d.lessons[key] || {}; d.lessons[key] = { passed: !!(was.passed || passed), best: Math.max(was.best || 0, correct), total: qs.length, ts: Date.now() }; }
+    if (key) { d.lessons = d.lessons || {}; const was = d.lessons[key] || {}, parts = [...(was.parts || [])];
+      if (sec != null) { if (passed) parts[sec] = true; }
+      const all = sec == null ? passed : secs > 0 && Array.from({ length: secs }, (_, j) => !!parts[j]).every(Boolean);
+      d.lessons[key] = { passed: !!(was.passed || all), parts, best: Math.max(was.best || 0, correct), total: qs.length, ts: Date.now() }; }
   });
 }
 export function saveLessonSet(key, qs) { update(d => { d.sets = d.sets || {}; d.sets[key] = qs; const ks = Object.keys(d.sets); if (ks.length > 6) delete d.sets[ks[0]]; }, { touch: false }); }

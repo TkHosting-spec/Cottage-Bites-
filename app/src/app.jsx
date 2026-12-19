@@ -1,3 +1,4 @@
+import { Snow } from './xmas.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Sky, installPointerLight } from './fx.jsx';
 import { useStore } from './store.js';
@@ -76,13 +77,13 @@ export function App() {
   // milestones: check after changes settle, celebrate each new one once
   useEffect(() => { if (!s.onboarded || opening || arrive) return; const t = setTimeout(() => celebrate(collect()), 1200); return () => clearTimeout(t); }, [s.updatedAt, opening, arrive]);
   const link = /^#\/(verify|reset)\?/.exec(location.hash);
-  if (link) return <><Sky /><div class="shell"><main class="tx-tab"><AuthLink kind={link[1]} onClose={() => { setRoute(read()); bump(x => x + 1); }} /></main><Toaster /></div></>;
-  if (gate) return <><Sky /><InstallGate onSkip={() => setGate(false)} /></>;
-  if (opening) return <><Sky /><Opening onDone={() => { try { sessionStorage.setItem('proof.opened', '1'); } catch {} setOpening(false); if (s.onboarded && s.lastArrival !== dk()) setArrive(true); }} /></>;
-  if (arrive) return <><Sky /><Arrival onDone={() => { update(d => { d.lastArrival = dk(); }, { touch: false }); setArrive(false); location.hash = '#/home'; }} /></>;
-  if (!s.onboarded) return <><Sky /><div class="shell"><NetBanner /><main class="tx-tab"><Onboard /></main><Toaster /></div></>;
+  if (link) return <><Sky /><Snow /><div class="shell"><main class="tx-tab"><AuthLink kind={link[1]} onClose={() => { setRoute(read()); bump(x => x + 1); }} /></main><Toaster /></div></>;
+  if (gate) return <><Sky /><Snow /><InstallGate onSkip={() => setGate(false)} /></>;
+  if (opening) return <><Sky /><Snow /><Opening onDone={() => { try { sessionStorage.setItem('proof.opened', '1'); } catch {} setOpening(false); if (s.onboarded && s.lastArrival !== dk()) setArrive(true); }} /></>;
+  if (arrive) return <><Sky /><Snow /><Arrival onDone={() => { update(d => { d.lastArrival = dk(); }, { touch: false }); setArrive(false); location.hash = '#/home'; }} /></>;
+  if (!s.onboarded) return <><Sky /><Snow /><div class="shell"><NetBanner /><main class="tx-tab"><Onboard /></main><Toaster /></div></>;
   const [Screen, tab] = ROUTES[route];
-  return <><Sky /><BannerDefs /><div class="shell">
+  return <><Sky /><Snow /><BannerDefs /><div class="shell">
     <NetBanner />
     {[...alive.current].map(r => { const S = ROUTES[r][0], on = r === route;
       return <main key={r} class={'tabroot' + (on ? ' ' + tx.current : '')} hidden={!on}><Boundary><S /></Boundary></main>; })}

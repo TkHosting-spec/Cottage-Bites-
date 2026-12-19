@@ -1,7 +1,9 @@
-// Learn: a path of 5 chapters × 4 lessons for the user's track. Lessons unlock in order and get harder.
+// Learn: a path of 5 chapters × 4 lessons for the user's track. Each lesson has 3–4 sections of 12 questions, shown as a
+// segmented ring around it. Lessons unlock in order and get harder.
 import { useEffect, useRef } from 'preact/hooks';
 import { useStore, update, streaks, dk } from '../store.js';
-import { CURRICULUM, TRACK, lessonKey, nextLesson } from '../drills.js';
+import { CURRICULUM, TRACK, lessonKey, nextLesson, sectionCount, sectionsDone, nextSection } from '../drills.js';
+import { SecRing } from '../secring.jsx';
 import { Top, Icon, Star } from '../ui.jsx';
 import { useOnline } from '../kit.jsx';
 
@@ -20,7 +22,7 @@ export default function Learn({ embedded }) {
     <a class={'card drill-card' + (today ? ' done' : '')} href={nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}` : '#/lesson'} style={{ marginTop: 16 }}>
       <span class="ds"><Star size={24} fill="#fff" /></span>
       <span style={{ flex: 1, minWidth: 0 }}><b>{today ? 'Lesson done today' : 'Today’s lesson'}</b>
-        <small>{nx ? `Next: ${CURRICULUM[cat][nx.ch][1][nx.l]} · 12 questions` : 'Path complete. Tap for a practice set.'}</small></span>
+        <small>{nx ? `Next: ${CURRICULUM[cat][nx.ch][1][nx.l]} · section ${nextSection(done[lessonKey(cat, nx.ch, nx.l)], nx.l) + 1} of ${sectionCount(nx.l)}` : 'Path complete. Tap for a practice set.'}</small></span>
       <Icon n="chevR" size={18} />
     </a>
     <div class="path-meta"><span>{TRACK[cat]} path</span><span>{passed} of {total} lessons</span></div>
@@ -36,8 +38,10 @@ export default function Learn({ embedded }) {
         <div class="nodes">{lessons.map((name, l) => {
           const k = lessonKey(cat, ch, l), d = done[k] || {}, isCur = nx && nx.ch === ch && nx.l === l, can = d.passed || isCur;
           const cls = d.passed ? 'done' : isCur ? 'cur' : 'lock';
-          const inner = <><span class="node-btn">{d.passed ? <Star size={26} fill="#0B0E14" /> : isCur ? <Star size={26} fill="#fff" /> : <Icon n="lock" size={20} />}</span>
-            <span class="node-t">{name}{d.passed && <small>{d.best}/{d.total || 12} best</small>}</span>{isCur && <span class="node-tip">Start</span>}</>;
+          const sd = sectionsDone(d, l), nd = sd.filter(Boolean).length, ns = sectionCount(l);
+          const inner = <><span class="node-btn"><SecRing n={ns} done={sd} cur={isCur ? nextSection(d, l) : -1} size={isCur ? 106 : 92} sw={isCur ? 4.5 : 3.5} cls={cls} />
+              {d.passed ? <Star size={26} fill="#0B0E14" /> : isCur ? <Star size={26} fill="#fff" /> : <Icon n="lock" size={20} />}</span>
+            <span class="node-t">{name}<small>{d.passed ? 'All sections done' : `${nd} of ${ns} sections`}</small></span>{isCur && <span class="node-tip">{nd ? `Section ${nd + 1}` : 'Start'}</span>}</>;
           return can ? <a ref={isCur ? cur : null} class={'node ' + cls} style={{ '--x': SWAY[l] + 'px', animationDelay: l * .06 + 's' }} href={`#/lesson?k=${k}`} aria-label={`Lesson ${l + 1}: ${name}`}>{inner}</a>
             : <div class={'node ' + cls} style={{ '--x': SWAY[l] + 'px' }} aria-label={`Lesson ${l + 1}: ${name}, locked`}>{inner}</div>;
         })}</div>
