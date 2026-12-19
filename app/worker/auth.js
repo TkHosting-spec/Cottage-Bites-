@@ -156,6 +156,46 @@ export async function authRoutes(req, env, url, p, M, { json, err, body, newSess
     return json({ ...(await newSession(env, u)), emailSent: sent });
   }
 
+  // public settings the sign-in screen needs (the Google client ID is public by design)
+  if (p === '/api/auth/config' && M === 'GET') return json({ google: env.GOOGLE_CLIENT_ID || '' });
+
+  // Continue with Google: the phone gets a signed ID token from Google; Google checks its signature for us,
+  // we check it was issued for this app, then log in the matching account or create one.
+  if (p === '/api/auth/google' && M === 'POST') {
+    if (!env.GOOGLE_CLIENT_ID) return err('google_off', 503);
+    if (await limited(env, 'google:' + ip, 40, 36e5)) return err('too_many_attempts', 429);
+    const b = await body(req), cred = typeof b.credential === 'string' ? b.credential : '';
+    if (!cred || cred.length > 4096) return err('google_failed', 401);
+    let t = null;
+    try { const r = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(cred)); if (r.ok) t = await r.json(); } catch {}
+    if (!t || t.aud !== env.GOOGLE_CLIENT_ID || !['accounts.google.com', 'https://accounts.google.com'].includes(t.iss)
+      || !t.sub || Number(t.exp) * 1000 < Date.now()) return err('google_failed', 401);
+    const email = normEmail(t.email || ''), gverified = t.email_verified === true || t.email_verified === 'true';
+    if (!validEmail(email) || !gverified) return err('google_unverified', 401);
+    let u = await env.DB.prepare('SELECT * FROM users WHERE google_sub = ?').bind(t.sub).first();
+    let created = false;
+    if (!u) {
+      u = await env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(email).first();
+      if (u) {   // same email Google has verified: link Google to the existing account
+        if (u.google_sub && u.google_sub !== t.sub) return err('google_failed', 401);
+        await env.DB.prepare('UPDATE users SET google_sub = ?, email_verified = 1 WHERE id = ?').bind(t.sub, u.id).run();
+        u = { ...u, google_sub: t.sub, email_verified: 1 };
+      } else {
+        let name = typeof t.name === 'string' ? t.name.trim().replace(/\s+/g, ' ').slice(0, 80) : '';
+        if (!validName(name)) name = (typeof t.given_name === 'string' && validName(t.given_name.trim())) ? t.given_name.trim() : 'Member';
+        // no password yet: a random one nobody knows; "Forgot password" sets a real one if they ever want it
+        const salt = rand(16), handle = await handleFor(env, name);
+        u = await env.DB.prepare(`INSERT INTO users (username, email, full_name, pass_hash, salt, created_at, league_week, email_verified, pass_changed_at, google_sub)
+          VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING RETURNING *`)
+          .bind(handle, email, name, await hashPass(rand(32), salt), salt, Date.now(), weekKey(), Date.now(), t.sub).first();
+        if (!u) return err('google_failed', 409);
+        created = true;
+      }
+    }
+    if (u.banned) return err('banned', 403);
+    return json({ ...(await newSession(env, u)), created });
+  }
+
   if (p === '/api/auth/login' && M === 'POST') {
     const b = await body(req), id = typeof b.email === 'string' ? b.email.trim() : '', pw = typeof b.password === 'string' ? b.password : '';
     if (!id || !pw) return err('wrong_login', 401);

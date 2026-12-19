@@ -794,3 +794,10 @@ a.streak-pill{text-decoration:none;color:inherit}
 .acct-rows{margin:0 -16px -6px}
 .acct-form{display:flex;flex-direction:column;gap:10px;padding:4px 16px 14px}
 .acct .li.danger b{color:#ff9a9a}
+/* Continue with Google */
+.af-google{display:none;flex-direction:column;gap:14px;margin:4px 0 2px}
+.af-google.on{display:flex}
+.af-gbtn{display:flex;justify-content:center;min-height:44px;width:100%}
+.af-gbtn iframe{margin:0 auto!important;border-radius:999px}
+.af-or{display:flex;align-items:center;gap:12px;color:var(--text3);font-size:12px;letter-spacing:.04em}
+.af-or::before,.af-or::after{content:"";flex:1;height:1px;background:rgba(201,209,222,.14)}

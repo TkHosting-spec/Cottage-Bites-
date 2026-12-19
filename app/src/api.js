@@ -40,6 +40,8 @@ async function adopt(r, created) {
   return r;
 }
 export async function signup(name, email, password, confirm) { const r = await call('/auth/signup', { method: 'POST', body: { name, email, password, confirm }, auth: false }); return adopt(r, true); }
+export async function googleConfig() { try { return (await call('/auth/config', { auth: false })).google || ''; } catch { return ''; } }
+export async function googleLogin(credential) { const r = await call('/auth/google', { method: 'POST', body: { credential }, auth: false }); await adopt(r, r.created); return r; }
 export async function login(email, password) { const r = await call('/auth/login', { method: 'POST', body: { email, password }, auth: false }); return adopt(r, false); }
 export const forgotPassword = email => call('/auth/forgot', { method: 'POST', body: { email }, auth: false });
 export const verifyEmail = token => call('/auth/verify', { method: 'POST', body: { token }, auth: false });
@@ -157,6 +159,9 @@ export const ERR = {
   wrong_login: 'That email and password don’t match an account.',
   wrong_password: 'Your current password is wrong.',
   too_many_attempts: 'Too many attempts. Wait a few minutes and try again.',
+  google_off: 'Google sign-in isn’t switched on yet. Use your email for now.',
+  google_failed: 'Google sign-in didn’t work. Try again, or use your email.',
+  google_unverified: 'That Google account has no confirmed email. Use your email instead.',
   bad_link: 'This link has expired or has already been used. Ask for a new one.',
   email_not_configured: 'We couldn’t send the email right now. Please try again later.',
   verify_email: 'Confirm your email first. Check your inbox for the link.',

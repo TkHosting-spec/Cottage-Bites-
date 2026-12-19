@@ -119,6 +119,8 @@ CREATE TABLE IF NOT EXISTS challenge_done (
 CREATE INDEX IF NOT EXISTS challenge_day ON challenge_done(day);
 
 CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email);
+ALTER TABLE users ADD COLUMN google_sub TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS users_google ON users(google_sub);
 CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
 CREATE TABLE IF NOT EXISTS auth_tokens (
   token_hash TEXT PRIMARY KEY,

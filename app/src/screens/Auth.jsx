@@ -1,7 +1,7 @@
 // Accounts: create account, log in, forgot password, the email verification and reset links,
 // the "confirm your email" banner and the account card on the You tab.
-import { useEffect, useState } from 'preact/hooks';
-import { signup, login, forgotPassword, verifyEmail, resetPassword, resendVerify, changePassword, addEmail, logout, deleteAccount, refreshMe, useSession, errText, passwordIssue, emailOk } from '../api.js';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { googleConfig, googleLogin, signup, login, forgotPassword, verifyEmail, resetPassword, resendVerify, changePassword, addEmail, logout, deleteAccount, refreshMe, useSession, errText, passwordIssue, emailOk } from '../api.js';
 import { Icon, toast } from '../ui.jsx';
 
 function Pw({ label, value, onInput, auto, show, setShow, invalid, id }) {
@@ -15,6 +15,38 @@ function Pw({ label, value, onInput, auto, show, setShow, invalid, id }) {
 const strength = pw => { let n = 0; if (pw.length >= 10) n++; if (pw.length >= 14) n++; if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) n++; if (/[0-9]/.test(pw)) n++; if (/[^A-Za-z0-9]/.test(pw)) n++; return Math.min(4, n); };
 
 // mode: signup | login | forgot
+// Continue with Google: Google's own button (Google Identity Services). Hidden until the app has a Google client ID.
+let gisLoad = null;
+const loadGis = () => gisLoad || (gisLoad = new Promise((ok, no) => {
+  if (window.google?.accounts?.id) return ok();
+  const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+  sc.onload = ok; sc.onerror = () => { gisLoad = null; no(); }; document.head.appendChild(sc);
+}));
+function GoogleButton({ mode, onDone, setMsg }) {
+  const box = useRef(null), [ready, setReady] = useState(false), [busy, setBusy] = useState(false);
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      const id = await googleConfig(); if (!id || !live) return;
+      try { await loadGis(); } catch { return; }
+      if (!live || !box.current) return;
+      google.accounts.id.initialize({ client_id: id, ux_mode: 'popup', cancel_on_tap_outside: true, callback: async r => {
+        setBusy(true); setMsg('');
+        try { const res = await googleLogin(r.credential); toast(res.created ? 'Account created with Google.' : 'Welcome back.'); onDone && onDone(res.created ? 'signup' : 'login'); }
+        catch (er) { setMsg(errText(er)); } finally { setBusy(false); }
+      } });
+      const w = Math.min(400, Math.max(220, box.current.clientWidth || 320));
+      google.accounts.id.renderButton(box.current, { theme: 'filled_black', size: 'large', shape: 'pill', text: mode === 'login' ? 'signin_with' : 'continue_with', width: w, logo_alignment: 'center' });
+      setReady(true);
+    })();
+    return () => { live = false; };
+  }, [mode]);
+  return <div class={'af-google' + (ready ? ' on' : '')} aria-busy={busy}>
+    <div class="af-gbtn" ref={box} />
+    {ready && <div class="af-or"><span>or use your email</span></div>}
+  </div>;
+}
+
 export function AuthForm({ initial = 'signup', onDone, compact }) {
   const [mode, setMode] = useState(initial), [name, setName] = useState(''), [email, setEmail] = useState(''), [pw, setPw] = useState(''), [pw2, setPw2] = useState('');
   const [show, setShow] = useState(false), [busy, setBusy] = useState(false), [msg, setMsg] = useState(''), [sent, setSent] = useState(false), [touched, setTouched] = useState(false);
@@ -48,6 +80,7 @@ export function AuthForm({ initial = 'signup', onDone, compact }) {
       <button type="button" role="tab" aria-selected={mode === 'signup'} class={mode === 'signup' ? 'on' : ''} onClick={() => sw('signup')}>Create account</button>
       <button type="button" role="tab" aria-selected={mode === 'login'} class={mode === 'login' ? 'on' : ''} onClick={() => sw('login')}>Log in</button>
     </div>}
+    {mode !== 'forgot' && <GoogleButton mode={mode} onDone={onDone} setMsg={setMsg} />}
     {mode === 'forgot' && <><h2 class="af-h">Reset your password</h2><p class="af-p">Type the email for your account and we’ll send you a secure link to choose a new password.</p></>}
     {mode === 'signup' && <label class="field af-field"><span>Full name</span><input class={'input' + (touched && name.trim().length < 2 ? ' bad' : '')} autocomplete="name" value={name} maxLength={80} onInput={e => setName(e.currentTarget.value)} /></label>}
     <label class="field af-field"><span>Email address</span><input class={'input' + (touched && !emailOk(email) && mode !== 'login' ? ' bad' : '')} type="email" inputMode="email" autocomplete={mode === 'login' ? 'username' : 'email'} autocapitalize="off" spellcheck={false} value={email} maxLength={254} onInput={e => setEmail(e.currentTarget.value)} /></label>
