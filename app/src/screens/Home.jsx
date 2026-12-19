@@ -41,7 +41,7 @@ function PathArt({ ms, pct }) {
     <image href="/icons/crown.png" x="291" y="2" width="30" height="30" class="h2-crown" style={{ opacity: .45 + .55 * pct / 100 }} />
   </svg>;
 }
-function Vision({ s }) {
+function Vision({ s, st }) {
   const pf = s.profile || {}, ms = s.milestones || [], done = ms.filter(m => m.done).length;
   if (!pf.dream && !pf.goal && !ms.length) return <a class="card hero2 empty" href="#/goals"><span class="h2-aura" aria-hidden="true" />
     <span class="kicker">The life you’re building</span><b class="h2-goal">Start with the life you want.</b>
@@ -51,7 +51,13 @@ function Vision({ s }) {
   const goal = String(pf.goal || pf.dream || ''), words = goal.split(/\s+/).filter(Boolean);
   return <section class="card hero2" aria-label="The life you’re building">
     <span class="h2-aura" aria-hidden="true" /><span class="h2-sweep" aria-hidden="true" />
-    <div class="h2-top"><span class="kicker">The life you’re building</span><a class="h2-map" href="#/goals">Roadmap <Icon n="chevR" size={13} /></a></div>
+    <div class="h2-top">
+      <a class={'h2-streak' + (st.current > 0 ? ' lit' : '')} href="#/goals?t=progress" aria-label={`${st.current} day streak`}>
+        <span class="h2-sf"><i class="h2-orbit" /><StreakFig fig={figureOf(s)} n={st.current} lit={st.current > 0} size={22} /></span>
+        <b><Count v={st.current} /></b><small>{st.current === 1 ? 'day' : 'days'}</small>
+      </a>
+      <a class="h2-map" href="#/goals">Roadmap <Icon n="chevR" size={13} /></a></div>
+    <span class="kicker h2-k">The life you’re building</span>
     <div class="h2-day"><span class="h2-dl">Day</span><b><Count v={day} dur={1100} /></b><span class="h2-dof">of building it</span></div>
     <h2 class="h2-goal">{words.map((w, i) => <span key={i} style={{ animationDelay: .25 + i * .06 + 's' }}>{w} </span>)}</h2>
     {pf.dream && pf.goal && pf.dream !== pf.goal && <p class="h2-dream">“{pf.dream}”</p>}
@@ -163,7 +169,7 @@ export default function Home() {
       signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />
 
     <VerifyBanner />
-    <Vision s={s} />
+    <Vision s={s} st={st} />
     <Status s={s} ses={ses} st={st} />
     {rem.length > 0 && <div class="reminders" role="list">{rem.slice(0, 2).map(r => <a role="listitem" class="rem" href={r.href}><Icon n={r.icon} size={16} /><span>{r.text}</span><Icon n="chevR" size={15} /></a>)}</div>}
 
