@@ -1,6 +1,6 @@
 // Private video album: /<key>/ lists the folders, /<key>/f/<folder> lists its videos,
-// /<key>/v/<folder>/<slug>.mp4 streams the original MP4 rebuilt from 24 MiB pieces (Range supported),
-// add ?dl=1 to download it. Anything else is a 404. The key exists only in the asset paths.
+// /<key>/v/<folder>/<slug>.mp4 streams the original MP4 rebuilt from 24 MiB pieces kept in KV (Range supported),
+// add ?dl=1 to download it. Anything else is a 404. The key exists only in the KV key names.
 const CH = 24 * 1024 * 1024;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const mb = (n) => (n / 1048576).toFixed(0) + ' MB';
@@ -27,10 +27,7 @@ const CSS = `:root{--bg:#090B10;--navy:#0B0E14;--deep:#171D29;--blue:#397DFF;--g
 const page = (title, body) => new Response(`<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><title>${esc(title)}</title><link rel=preconnect href=https://fonts.googleapis.com><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600&display=swap" rel=stylesheet><style>${CSS}</style></head><body><div class=wrap>${body}</div></body></html>`,
   {headers: {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'referrer-policy': 'no-referrer'}});
 
-async function manifest(env, req, key) {
-  const r = await env.ASSETS.fetch(new Request(new URL(`/${key}/manifest.json`, req.url)));
-  return r.ok ? r.json() : null;
-}
+const manifest = (env, req, key) => env.V.get(`${key}/manifest.json`, 'json');
 
 async function stream(env, req, key, folder, v) {
   const size = v.size, dl = new URL(req.url).searchParams.has('dl');
@@ -49,11 +46,10 @@ async function stream(env, req, key, folder, v) {
         if (!reader) {
           if (i > last) { ctl.close(); return; }
           const s = Math.max(a, i * CH) - i * CH, e = Math.min(b, (i + 1) * CH - 1) - i * CH;
-          const u = new URL(`/${key}/${folder}/${v.slug}/p${String(i).padStart(3, '0')}`, req.url);
-          const r = await env.ASSETS.fetch(new Request(u, {headers: {range: `bytes=${s}-${e}`}}));
-          if (r.status === 206 || (s === 0 && e === CH - 1) || (s === 0 && r.ok && Number(r.headers.get('content-length')) === e + 1)) reader = r.body.getReader();
-          else { const buf = new Uint8Array(await r.arrayBuffer()); ctl.enqueue(buf.subarray(s, e + 1)); i++; return; }
+          const k = `${key}/${folder}/${v.slug}/p${String(i).padStart(3, '0')}`;
           i++;
+          if (s === 0 && e >= Math.min(CH, size - (i - 1) * CH) - 1) { reader = (await env.V.get(k, 'stream')).getReader(); }
+          else { const buf = new Uint8Array(await env.V.get(k, 'arrayBuffer')); ctl.enqueue(buf.subarray(s, e + 1)); return; }
         }
         const {done, value} = await reader.read();
         if (done) { reader = null; continue; }
