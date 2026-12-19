@@ -62,8 +62,9 @@ const nextRename = u => (u.username_changed_at || 0) ? u.username_changed_at + R
 const x0 = b => typeof b.username === 'string' && b.username.length > 0;
 const NAME_OK = /^[\p{L}\p{M}][\p{L}\p{M} .'’&-]{1,59}$/u, FSLUG = /^[a-z0-9-]{2,40}$/;
 const slugOf = n => n.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
-const THEME_IDS = ['night', 'steel', 'electric', 'aurora', 'ice', 'orbit', 'dawn', 'crown', 'deep', 'glacier'], FREE_THEME_IDS = ['night', 'steel'];
-const themeOf = u => { const t = u.theme || 'night'; return THEME_IDS.includes(t) && (FREE_THEME_IDS.includes(t) || isPro(u)) ? t : 'night'; };
+const THEME_IDS = ['night', 'steel', 'orbit', 'crown', 'warp', 'constellation', 'horizon', 'ascend', 'grid', 'silk'], FREE_THEME_IDS = ['night', 'steel'];
+const OLD_THEMES = { electric: 'warp', aurora: 'silk', ice: 'horizon', dawn: 'horizon', glacier: 'silk', deep: 'grid' };
+const themeOf = u => { const t = OLD_THEMES[u.theme] || u.theme || 'night'; return THEME_IDS.includes(t) && (FREE_THEME_IDS.includes(t) || isPro(u)) ? t : 'night'; };
 const pub = u => ({ id: u.id, name: u.username, avatar: AVATARS.includes(u.avatar) ? u.avatar : null, league: u.league, leagueName: LEAGUES[u.league], streak: u.streak, best: u.best_streak, integrity: u.integrity, pro: isPro(u), goal: u.show_goal === 0 ? '' : (u.goal || ''), bio: u.bio || '', theme: themeOf(u) });
 const FREE_AI = 8, PRO_AI = 150;
 const pair = (x, y) => x < y ? [x, y] : [y, x];

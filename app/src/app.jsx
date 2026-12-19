@@ -6,6 +6,7 @@ import { Boundary, NetBanner } from './kit.jsx';
 import { useLive, unreadMessages, newActivity, syncAppBadge } from './live.js';
 import Onboard from './screens/Onboard.jsx';
 import Opening from './screens/Opening.jsx';
+import { BannerDefs } from './banners.jsx';
 import Plan from './screens/Plan.jsx';
 import Mentor from './screens/Mentor.jsx';
 import Library from './screens/Library.jsx';
@@ -81,7 +82,7 @@ export function App() {
   if (arrive) return <><Sky /><Arrival onDone={() => { update(d => { d.lastArrival = dk(); }, { touch: false }); setArrive(false); location.hash = '#/home'; }} /></>;
   if (!s.onboarded) return <><Sky /><div class="shell"><NetBanner /><main class="tx-tab"><Onboard /></main><Toaster /></div></>;
   const [Screen, tab] = ROUTES[route];
-  return <><Sky /><div class="shell">
+  return <><Sky /><BannerDefs /><div class="shell">
     <NetBanner />
     {[...alive.current].map(r => { const S = ROUTES[r][0], on = r === route;
       return <main key={r} class={'tabroot' + (on ? ' ' + tx.current : '')} hidden={!on}><Boundary><S /></Boundary></main>; })}

@@ -1,21 +1,21 @@
 // Profiles. Your own (#/profile) and anyone else's (#/u?id=…), laid out the same way:
 // who they are → what they're working toward → their numbers → achievements and wins → how to interact.
 import { useEffect, useState } from 'preact/hooks';
-import { useStore, update, THEMES, FREE_THEMES, LEAGUES, streaks, keptPct, addWin, delWin } from '../store.js';
+import { useStore, update, LEAGUES, streaks, keptPct, addWin, delWin } from '../store.js';
 import { level, BADGES, timeline } from '../progress.js';
 import { useSession, profile, addFriend, removeFriend, dmRoom, saveMe, refreshMe, isPro, errText, checkUsername, changeUsername, pushNow } from '../api.js';
 import { AVATARS, unlocked, lessonsPassed } from '../avatars.js';
+import { Banner, BANNERS, FREE_BANNERS, bannerId } from '../banners.jsx';
 import { Top, Section, Icon, Avatar, Sheet, toast, Spin } from '../ui.jsx';
 import { LeagueTag, LeagueBadge } from '../leagues.jsx';
 import { useLoad, optimistic, SkelCard, ErrorState, ago, dropCache } from '../kit.jsx';
 import { Medal } from '../celebrate.jsx';
 
-const themeBg = id => (THEMES.find(t => t.id === id) || THEMES[0]).bg;
 const since = t => new Date(t).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
 
 function Header({ name, handle, theme, league, pro, bio, goal, verified, pic, children }) {
   return <>
-    <div class="pf-banner" style={{ background: themeBg(theme) }} />
+    <Banner id={theme} cls="pf-banner" />
     <div class="pf-head">
       <span class="pf-av"><Avatar name={name} pic={pic} size={84} me /></span>
       <h1 class="pf-name">{name}{verified && <span class="pf-ok" title="Email confirmed"><Icon n="check" size={12} sw={3} /></span>}</h1>
@@ -37,12 +37,33 @@ function UsernameField({ u, value, setValue, status }) {
       onInput={e => setValue(e.currentTarget.value.replace(/[^A-Za-z0-9_]/g, ''))} aria-describedby="un-msg" /></div>
     <small id="un-msg" class={'un-msg ' + (status.ok === false ? 'bad' : status.ok ? 'good' : '')} aria-live="polite">{status.text}</small></label>;
 }
+// Banner picker: a live preview on top, then the two free banners and the eight living Pro ones.
+function BannerPicker({ pro, theme, setTheme, onClose }) {
+  const [peek, setPeek] = useState(null), shown = peek || theme, info = BANNERS.find(b => b.id === shown), locked = !pro && !info.free;
+  const pick = b => { if (!pro && !b.free) { setPeek(b.id); return; } setPeek(null); setTheme(b.id); };
+  const Tile = ({ b }) => { const lock = !pro && !b.free, on = theme === b.id && !peek, pv = peek === b.id;
+    return <button type="button" class={'bnt' + (on ? ' on' : '') + (pv ? ' peek' : '') + (b.free ? ' free' : ' pro')} aria-pressed={on} aria-label={`${b.name}${lock ? ', Pro banner, tap to preview' : ''}`} onClick={() => pick(b)}>
+      <Banner id={b.id} still={!(on || pv)} cls="bnt-art" />
+      <span class="bnt-meta"><b>{b.name}</b>{lock ? <i class="bnt-lock"><Icon n="lock" size={10} sw={2.4} /></i> : on ? <i class="bnt-ok"><Icon n="check" size={11} sw={3} /></i> : null}</span></button>; };
+  return <div class="field"><span>Profile banner</span>
+    <div class={'bn-preview' + (locked ? ' locked' : '')}>
+      <Banner id={shown} />
+      <div class="bn-pv-cap"><b>{info.name}</b><small>{info.tag}</small></div>
+      {locked && <a class="bn-pv-lock" href="#/plans" onClick={onClose}><span class="badge pro">Pro</span>Preview · Unlock all 8</a>}
+    </div>
+    <div class="bn-group-h"><b>Free</b><small>Plain colours</small></div>
+    <div class="bn-tiles">{BANNERS.filter(b => b.free).map(b => <Tile b={b} />)}</div>
+    <div class="bn-group-h pro"><b><span class="badge pro">Pro</span> Living banners</b><small>Animated art, 8 designs</small></div>
+    <div class="bn-tiles">{BANNERS.filter(b => !b.free).map(b => <Tile b={b} />)}</div>
+  </div>;
+}
+
 function EditSheet({ open, onClose }) {
   const s = useStore(), ses = useSession(), u = ses && ses.user, pro = isPro();
   const [bio, setBio] = useState(''), [goal, setGoal] = useState(''), [show, setShow] = useState(true), [theme, setTheme] = useState('night'), [busy, setBusy] = useState(false);
   const [name, setName] = useState(''), [handle, setHandle] = useState(''), [pic, setPic] = useState(null), [st, setSt] = useState({});
   const passed = lessonsPassed(s);
-  useEffect(() => { if (open) { setBio((u && u.bio) || ''); setGoal(s.profile.goal || ''); setShow(!u || u.showGoal !== false); setTheme(s.theme || 'night');
+  useEffect(() => { if (open) { setBio((u && u.bio) || ''); setGoal(s.profile.goal || ''); setShow(!u || u.showGoal !== false); setTheme(bannerId(s.theme));
     setName((u && u.fullName) || s.profile.name || ''); setHandle(u ? u.name : ''); setPic(u ? u.avatar || null : s.avatar || null); setSt({}); } }, [open]);
   // live check: is the username free?
   useEffect(() => {
@@ -59,7 +80,7 @@ function EditSheet({ open, onClose }) {
     if (nm.length < 1) { toast('Type your name.'); return; }
     if (u && handle !== u.name && st.ok === false) { toast(st.text); return; }
     setBusy(true);
-    const okTheme = pro || FREE_THEMES.includes(theme);
+    const okTheme = pro || FREE_BANNERS.includes(theme);
     update(d => { d.profile.goal = goal.trim(); d.profile.name = nm; d.avatar = pic; if (okTheme) d.theme = theme; });
     try {
       if (ses) {
@@ -86,11 +107,7 @@ function EditSheet({ open, onClose }) {
     {ses && <label class="field"><span>Bio <small class="faint">{bio.length}/160</small></span><textarea class="input" rows={3} maxLength={160} value={bio} onInput={e => setBio(e.currentTarget.value)} placeholder="Who you are and what you’re building. No links." style={{ height: 'auto', padding: 14, resize: 'none' }} /></label>}
     <label class="field"><span>Goal shown on your profile</span><input class="input" maxLength={120} value={goal} onInput={e => setGoal(e.currentTarget.value)} placeholder="e.g. Launch my store by June" /></label>
     {ses && <label class="toggle"><input type="checkbox" checked={show} onChange={e => setShow(e.currentTarget.checked)} /><span class="tg" /><span><b>Show my goal to others</b><small>When off, only you can see it.</small></span></label>}
-    <div class="field"><span>Profile banner <small class="faint">{pro ? `${THEMES.length} banners` : `${FREE_THEMES.length} defaults · ${THEMES.length - FREE_THEMES.length} more with Pro`}</small></span>
-      <div class="theme-row">{THEMES.map(t => { const lock = !pro && !t.free;
-        return <button type="button" class={'theme-sw' + (theme === t.id ? ' on' : '') + (lock ? ' locked' : '')} style={{ background: t.bg }} aria-label={t.name + (lock ? ' (Pro)' : '')} aria-pressed={theme === t.id}
-          onClick={() => lock ? toast(`${t.name} is a Pro banner. Upgrade to Pro for all ${THEMES.length}.`) : setTheme(t.id)}>{lock && <i class="ts-lock"><Icon n="lock" size={10} sw={2.4} /></i>}</button>; })}</div>
-      {!pro && <a class="link-sm" href="#/plans" onClick={onClose}>See Pro banners</a>}</div>
+    <BannerPicker pro={pro} theme={theme} setTheme={setTheme} onClose={onClose} />
     <p class="note">Your name and email are never shown to other people. Others see your username and profile picture.</p>
     <button class="btn primary block" style={{ marginTop: 10 }} disabled={busy} onClick={save}>{busy ? <><Spin />Saving</> : 'Save changes'}</button>
   </Sheet>;
@@ -104,7 +121,7 @@ export function MyProfile() {
   const name = u ? u.name : s.profile.name || 'You';
   return <div class="page pf">
     <Top back="home" title="" action={<a class="icon-btn" href="#/settings" aria-label="Settings"><Icon n="gear" size={19} /></a>} />
-    <Header name={name} pic={u ? u.avatar : s.avatar} handle={u && u.name} theme={isPro() || FREE_THEMES.includes(s.theme) ? s.theme : 'night'} league={u ? u.league : null} pro={u && u.pro} bio={u && u.bio} goal={s.profile.goal} verified={u && u.verified}>
+    <Header name={name} pic={u ? u.avatar : s.avatar} handle={u && u.name} theme={isPro() || FREE_BANNERS.includes(bannerId(s.theme)) ? s.theme : 'night'} league={u ? u.league : null} pro={u && u.pro} bio={u && u.bio} goal={s.profile.goal} verified={u && u.verified}>
       <div class="pf-btns"><button class="btn secondary sm" onClick={() => setEdit(true)}><Icon n="edit" size={15} />Edit profile</button>
         <a class="btn secondary sm" href="#/settings"><Icon n="gear" size={15} />Settings</a></div>
       {!u && <p class="note" style={{ textAlign: 'center' }}>Only on this phone. <a href="#/settings">Create an account</a> to save it and join the community.</p>}
