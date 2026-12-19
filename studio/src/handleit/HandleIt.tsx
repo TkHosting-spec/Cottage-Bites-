@@ -275,7 +275,11 @@ const sc2 = (g: G, c: Cam, t: number, P: Pass) => {
   });
   onZ(g, c, P, 140, () => {
     // ten envelopes into the tray
-    M.tray(g, X2 - 380, 0, 300, L, () => { for (let i = 0; i < n; i++) M.envelope(g, X2 - 380 + ((i % 3) - 1) * 18, -40 - i * 13, 200, L * 0.55); }, 0);
+    // an open inbox tray: back wall, the envelopes, then the front lip
+    g.fillStyle = D.col(D.K.dim, L * 0.9); D.rrect(g, X2 - 380 - 150, -150, 300, 150, 12); g.fill();
+    for (let i = 0; i < n; i++) M.envelope(g, X2 - 380 + ((i % 3) - 1) * 18, -40 - i * 13, 200, L * 0.55);
+    D.rrect(g, X2 - 380 - 170, -70, 340, 70, 14); { const gr = g.createLinearGradient(0, -70, 0, 0); gr.addColorStop(0, D.col(D.K.grey, L * 1.2)); gr.addColorStop(1, D.col(D.K.dim, L)); g.fillStyle = gr; g.fill(); }
+    g.fillStyle = `rgba(57,125,255,${0.8 * L})`; g.fillRect(X2 - 380 - 150, -70, 300, 4);
     for (let i = 0; i < 10; i++) {
       const at0 = mix(T.ten, T.inboxes, i / 10), k = clamp((t - at0) / 0.45);
       if (k <= 0 || k >= 1) continue;

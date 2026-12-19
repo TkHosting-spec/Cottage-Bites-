@@ -1,0 +1,222 @@
+/* ---------------------------------------------------------------- shared props */
+const BLUE = '141,181,255';
+const txt = (g: G, s: string, x: number, y: number, size: number, col: string, w = 500) => { g.font = `${w} ${size}px InterTightR`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x, y); };
+/** a document file standing up: folded corner, a few lines, a tag; dim 0..1 greys it */
+const fileDoc = (g: G, x: number, y: number, w: number, L: number, tag = 'PDF', lit = 0, dim = 0) => {
+  const h = w * 1.3, f = w * 0.26, l = L * (1 - 0.45 * dim);
+  if (lit > 0.01) V.lighter(g, () => D.glowDot(g, x, y - h / 2, w * 1.4, 0.3 * lit * L, BLUE));
+  g.beginPath(); g.moveTo(x - w / 2, y); g.lineTo(x - w / 2, y - h); g.lineTo(x + w / 2 - f, y - h); g.lineTo(x + w / 2, y - h + f); g.lineTo(x + w / 2, y); g.closePath();
+  const gr = g.createLinearGradient(0, y - h, 0, y); gr.addColorStop(0, D.col(D.K.card, l * 0.9)); gr.addColorStop(1, D.col(D.K.line, l * 0.65)); g.fillStyle = gr; g.fill();
+  g.beginPath(); g.moveTo(x + w / 2 - f, y - h); g.lineTo(x + w / 2 - f, y - h + f); g.lineTo(x + w / 2, y - h + f); g.closePath(); g.fillStyle = D.col(D.K.grey, l); g.fill();
+  for (let i = 0; i < 4; i++) { g.fillStyle = D.col(D.K.grey, l * 0.9); g.fillRect(x - w / 2 + w * 0.14, y - h + h * 0.3 + i * h * 0.1, w * (0.62 - (i % 2) * 0.16), h * 0.035); }
+  if (tag) { D.rrect(g, x - w * 0.3, y - h * 0.2 - h * 0.07, w * 0.6, h * 0.14, h * 0.05); g.fillStyle = dim > 0.5 ? D.col(D.K.grey, l) : `rgba(57,125,255,${0.9 * l})`; g.fill(); txt(g, tag, x, y - h * 0.2, h * 0.08, D.col(D.K.card, l), 700); }
+};
+/** a donut chart standing on a small stand: k 0..1 how settled the segments are (messy -> neat), fill 0..1 */
+const donut = (g: G, x: number, cy: number, r: number, L: number, k: number, fill = 1, stand = true) => {
+  if (stand) { g.fillStyle = D.col(D.K.dim, L); D.rrect(g, x - 90, -24, 180, 24, 8); g.fill(); g.fillRect(x - 10, cy + r * 0.5, 20, -cy - r * 0.5); }
+  const segs = [0.38, 0.24, 0.2, 0.18], cols = ['57,125,255', '141,181,255', '201,209,222', '74,86,112'];
+  let a0 = -Math.PI / 2;
+  segs.forEach((s, i) => {
+    const sweep = s * Math.PI * 2 * fill, wob = (1 - k) * (0.5 + i * 0.3), off = (1 - k) * 40 * (i % 2 ? 1 : -1);
+    const mid = a0 + sweep / 2 + wob;
+    g.beginPath(); g.arc(x + Math.cos(mid) * off * 0.3, cy + Math.sin(mid) * off * 0.3, r, a0 + wob, a0 + wob + sweep * (0.6 + 0.4 * k)); g.lineWidth = r * 0.42;
+    g.strokeStyle = `rgba(${cols[i]},${(0.45 + 0.5 * k) * L})`; g.stroke();
+    a0 += sweep;
+  });
+  if (k > 0.6) V.lighter(g, () => D.glowDot(g, x, cy, r * 1.8, 0.2 * (k - 0.6) * 2.5 * L, BLUE));
+};
+/** a key, upright; turn 0..1 rotates it a quarter turn */
+const key = (g: G, x: number, y: number, s: number, L: number, turn = 0, lit = 0) => {
+  if (lit > 0.01) V.lighter(g, () => D.glowDot(g, x, y - 260 * s, 340 * s, 0.4 * lit * L, BLUE));
+  g.save(); g.translate(x, y - 260 * s); g.scale(1 - 0.6 * Math.sin(turn * Math.PI), 1); g.scale(s, s);
+  const gr = g.createLinearGradient(-80, -200, 80, 200); gr.addColorStop(0, D.col(D.K.card, L)); gr.addColorStop(0.5, D.col(D.K.line, L * 0.9)); gr.addColorStop(1, D.col(D.K.grey, L));
+  g.fillStyle = gr;
+  g.beginPath(); g.arc(0, -120, 90, 0, Math.PI * 2); g.arc(0, -120, 42, 0, Math.PI * 2, true); g.fill();
+  g.fillRect(-18, -40, 36, 260);
+  g.fillRect(18, 120, 50, 26); g.fillRect(18, 170, 70, 26);
+  g.restore();
+};
+/** the sun coming up behind the floor line (rise 0..1) */
+const sunrise = (g: G, x: number, L: number, rise: number) => {
+  if (rise <= 0.01) return;
+  const r = 300, cy = mix(r * 0.9, -r * 0.35, rise);
+  g.save(); g.beginPath(); g.rect(x - 1400, -2600, 2800, 2600); g.clip();
+  V.lighter(g, () => D.glowDot(g, x, cy, r * 3.2, 0.35 * rise * L, '170,200,255'));
+  for (let i = 0; i < 12; i++) { const a = Math.PI + (i + 0.5) / 12 * Math.PI; g.strokeStyle = `rgba(${BLUE},${0.25 * rise * L})`; g.lineWidth = 10; g.beginPath(); g.moveTo(x + Math.cos(a) * r * 1.2, cy + Math.sin(a) * r * 1.2); g.lineTo(x + Math.cos(a) * r * (1.5 + 0.2 * Math.sin(i * 2)), cy + Math.sin(a) * r * (1.5 + 0.2 * Math.sin(i * 2))); g.stroke(); }
+  g.beginPath(); g.arc(x, cy, r, 0, Math.PI * 2);
+  const gr = g.createLinearGradient(0, cy - r, 0, cy + r); gr.addColorStop(0, D.col(D.K.card, L)); gr.addColorStop(1, `rgba(57,125,255,${L})`); g.fillStyle = gr; g.fill();
+  g.restore();
+};
+
+/* ---------------------------------------------------------------- 0: nobody wakes up thinking... I really need a PDF today */
+const sc0 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t > LE(0) + 1.8) return;
+  const L = flick(t, 0.05), ring = env(t, 0.2, T.wakes + 0.6, 0.2), think = sm(t, T.thinking - 0.3, T.thinking + 0.1), no = sm(t, T.today - 0.1, T.today + 0.4);
+  if (P === 'B') { spot(g, c, t, X0, 140, 600, L, 11, -1900); K3.pool(g, c, X0, 140, 700, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    O.bed(g, X0 - 80, 0, 640, L, 0.6 + 0.1 * Math.sin(t * 2));
+    E.alarm(g, X0 + 380, 0, 0.9, '07:00', L, ring, ring, t);
+    // the thought: a file, crossed out
+    if (think > 0.01) {
+      g.save(); g.globalAlpha *= think;
+      M.bubble(g, X0 - 80, -560, 420, 300, L * 0.9, -1, 0, 0, t, 0, 0);
+      fileDoc(g, X0 - 80, -455, 120, L, 'PDF', 0, no);
+      if (no > 0.01) { g.strokeStyle = `rgba(${BLUE},${0.95 * L})`; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(X0 - 200, -470); g.lineTo(mix(X0 - 200, X0 + 40, no), mix(-470, -650, no)); g.stroke(); g.lineCap = 'butt'; }
+      g.restore();
+    }
+  });
+};
+
+/* ---------------------------------------------------------------- 1: they want a budget that finally makes sense. a plan that works. one problem gone */
+const sc1 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(1) - 1.4 || t > LE(1) + 1.8) return;
+  const L = flick(t, LS(1) - 0.7), bud = pop(t, T.budget - 0.35), sense = sm(t, T.makes - 0.3, T.sense + 0.3), plan = pop(t, T.plan - 0.35), works = sm(t, T.works - 0.2, T.works + 0.5), gone = sm(t, T.gone - 0.4, T.gone + 0.5);
+  if (P === 'B') { spot(g, c, t, X1 - 380, 140, 360, L, 21, -1900); spot(g, c, t, X1 + 380, 140, 360, L, 22, -1900); K3.pool(g, c, X1, 140, 760, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 260, () => {
+    // one problem gone: a storm cloud dissolving into light
+    if (t > T.one - 0.5) { Pl.cloud(g, X1, -700 - gone * 80, 1.3, (1 - gone) * sm(t, T.one - 0.5, T.one), L); if (gone > 0.01) { halo(g, X1, -720, 260, 0.45 * gone * (1 - 0.5 * sm(t, T.gone + 0.6, LE(1) + 1))  * L, BLUE); O.star4(g, X1, -720, 60 * gone, D.col(D.K.card, L)); } }
+  });
+  onZ(g, c, P, 140, () => {
+    if (bud > 0.01) { g.save(); g.translate(X1 - 380, 0); g.scale(bud, bud); donut(g, 0, -330, 150, L, sense); g.restore(); }
+    if (plan > 0.01) {
+      g.save(); g.translate(X1 + 380, 0); g.scale(plan, plan);
+      D.rrect(g, -150, -410, 300, 300, 14); g.fillStyle = D.col(D.K.deep, L); g.fill(); g.strokeStyle = D.col(D.K.line, L, 0.85); g.lineWidth = 2.5; g.stroke();
+      g.save(); D.rrect(g, -150, -410, 300, 300, 14); g.clip(); g.fillStyle = `rgba(57,125,255,${0.9 * L})`; g.fillRect(-150, -410, 300, 66); g.restore();
+      for (let i = 0; i < 6; i++) { D.rrect(g, -125 + (i % 3) * 90, -290 + Math.floor(i / 3) * 80, 70, 64, 8); g.fillStyle = D.col(D.K.navy, L * 1.3); g.fill(); }
+      for (let i = 0; i < 6; i++) { const k = sm(t, T.plan + i * 0.12, T.plan + i * 0.12 + 0.25) * (i < 3 ? 1 : works); if (k <= 0.01) continue; const x = -90 + (i % 3) * 90, y = -250 + Math.floor(i / 3) * 80; g.save(); g.strokeStyle = `rgba(${BLUE},${0.95 * L})`; g.lineWidth = 9; g.lineCap = 'round'; g.setLineDash([60, 200]); g.lineDashOffset = 60 * (1 - k); g.beginPath(); g.moveTo(x - 18, y); g.lineTo(x - 6, y + 13); g.lineTo(x + 20, y - 17); g.stroke(); g.restore(); }
+      g.restore();
+    }
+  });
+};
+
+/* ---------------------------------------------------------------- 2: here's the mistake. people sell what the thing is, not what it does (the spec tag dims; the file's light projects what it does) */
+const sc2 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(2) - 1.4 || t > LE(2) + 1.8) return;
+  const L = flick(t, LS(2) - 0.7), is = sm(t, T.thing - 0.3, T.is + 0.2), does = sm(t, T.not - 0.2, T.does + 0.4);
+  if (P === 'B') { spot(g, c, t, X2, 140, 520, L, 31, -1900); K3.pool(g, c, X2, 140, 640, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    Pl.plinth(g, X2, 0, 300, 160, L);
+    fileDoc(g, X2, -160, 190, L, 'PDF', does, 0);
+    // what it is: a hanging spec tag
+    if (P !== 'R') D.pill(g, X2 - 300, -560, '30 pages · PDF', pop(t, T.sell - 0.3) * (1 - 0.6 * does), 1.0, 30, false);
+    // what it does: the light opens into a neat budget, floating above
+    if (does > 0.01) {
+      g.save(); g.globalAlpha *= does;
+      g.beginPath(); g.moveTo(X2 - 40, -420); g.lineTo(X2 + 40, -420); g.lineTo(X2 + 260, -760); g.lineTo(X2 - 260, -760); g.closePath(); g.fillStyle = `rgba(${BLUE},${0.1 * L})`; g.fill();
+      donut(g, X2, -880 - 20 * does, 120 * does, L, does, does, false);
+      g.restore();
+    }
+  });
+};
+
+/* ---------------------------------------------------------------- 3: a thirty-page budgeting guide. "thirty pages of financial information." who's excited by that? (a pile of pages; a flat line) */
+const sc3 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(3) - 1.4 || t > LE(3) + 1.8) return;
+  const L = flick(t, LS(3) - 0.7), n = 30 * clamp((t - T.thirty + 0.3) / 1.6), flat = sm(t, T.whos - 0.4, T.excited);
+  if (P === 'B') { spot(g, c, t, X3 - 200, 140, 420, L, 41, -1900); K3.pool(g, c, X3, 140, 640, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    for (let i = 0; i < Math.ceil(n); i++) { const fr = i < Math.floor(n) ? 1 : n - Math.floor(n), y = -i * 9 - (1 - fr) * 260; D.rrect(g, X3 - 200 - 150 + Math.sin(i * 1.7) * 8, y - 18, 300, 18, 4); g.fillStyle = D.col(i % 2 ? D.K.grey : D.K.line, L * (0.5 + 0.08 * (i % 3))); g.fill(); }
+    if (P !== 'R') D.pill(g, X3 - 200, -420, `${Math.round(n)} pages`, pop(t, T.thirty - 0.2) * (1 - 0.5 * flat), 1.0, 30, false);
+  });
+  if (P === 'F' && flat > 0.01) {
+    // a pulse monitor line that goes flat
+    const pts: number[][] = [];
+    for (let i = 0; i <= 40; i++) { const u = i / 40, x = X3 + 120 + u * 520, spike = i % 10 === 5 ? -120 : i % 10 === 6 ? 60 : 0; pts.push([x, -330 + spike * (1 - flat) * (u < 0.5 ? 1 : 0.2), 200]); }
+    ribbon(g, c, pts.slice(0, Math.max(2, Math.round(41 * sm(t, T.whos - 0.4, T.that)))), 0.7 * L * flat, 10, 2.4);
+  }
+};
+
+/* ---------------------------------------------------------------- 4: now try this. "see where your money goes, and build a budget you'll actually stick to." (coins flow into a neat budget) */
+const sc4 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(4) - 1.4 || t > LE(4) + 1.8) return;
+  const L = flick(t, LS(4) - 0.7), see = sm(t, T.see - 0.3, T.goes + 0.3), build = sm(t, T.build - 0.3, T.stick + 0.3);
+  if (P === 'B') { spot(g, c, t, X4 + 200, 140, 480, L, 51, -1900); K3.pool(g, c, X4, 140, 680, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    donut(g, X4 + 200, -380, 190, L, build, 0.25 + 0.75 * build);
+    // coins rolling in along an arc, one by one
+    for (let i = 0; i < 9; i++) {
+      const at0 = mix(T.see, T.stick, i / 9), k = clamp((t - at0) / 0.8);
+      if (k <= 0 || k >= 1) continue;
+      const x = mix(X4 - 560, X4 + 200, k), y = mix(-120, -380, k) - Math.sin(k * Math.PI) * 220;
+      D.coin(g, x, y, 34, 10, L * 0.9 * see, 0.4);
+    }
+  });
+};
+
+/* ---------------------------------------------------------------- 5: same file. completely different reason to buy */
+const sc5 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(5) - 1.4 || t > LE(5) + 1.8) return;
+  const L = flick(t, LS(5) - 0.7), diff = sm(t, T.completely - 0.2, T.reason + 0.2), buy = sm(t, T.buy - 0.3, T.buy + 0.3);
+  if (P === 'B') { spot(g, c, t, X5, 140, 480, L, 61, -1900); K3.pool(g, c, X5, 140, 600, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    // the same file, side by side with itself: the left one grey, the right one lit
+    fileDoc(g, X5 - 260, 0, 230, L, 'PDF', 0, diff);
+    fileDoc(g, X5 + 260, 0, 230, L, 'PDF', diff, 0);
+    if (diff > 0.01) { g.save(); g.globalAlpha *= diff; donut(g, X5 + 260, -440, 70, L, 1, 1, false); g.restore(); }
+    if (P !== 'R') D.pill(g, X5 + 260, 90, 'Add to cart', pop(t, T.buy - 0.3), 1.1, 32, true);
+  });
+};
+
+/* ---------------------------------------------------------------- 6: a template saves time. a study planner sorts your week. a guide saves you working it all out alone */
+const sc6 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(6) - 1.4 || t > LE(6) + 1.8) return;
+  const L = flick(t, LS(6) - 0.7), tm = pop(t, T.template - 0.35), wk = pop(t, T.planner - 0.35), gd = pop(t, T.guide - 0.35);
+  if (P === 'B') { spot(g, c, t, X6 - 420, 140, 320, L, 71, -1900); spot(g, c, t, X6, 140, 320, L, 72, -1900); spot(g, c, t, X6 + 420, 140, 320, L, 73, -1900); K3.pool(g, c, X6, 140, 820, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    // time saved: the stopwatch hand winds back
+    if (tm > 0.01) { g.save(); g.translate(X6 - 420, 0); g.scale(tm, tm); M.stopwatch(g, 0, -190, 130, L, 0.75 - 0.5 * sm(t, T.saves - 0.1, T.time + 0.5), '', sm(t, T.time, T.time + 0.4)); g.restore(); }
+    // the week sorted: seven blocks shuffle into order
+    if (wk > 0.01) {
+      const srt = sm(t, T.sorts - 0.2, T.week + 0.3), order = [3, 0, 5, 1, 6, 2, 4];
+      g.save(); g.translate(X6, 0); g.scale(wk, wk);
+      for (let i = 0; i < 7; i++) { const from = order[i], x = mix(-150 + from * 50, -150 + i * 50, srt), y = mix(-60 - (from % 3) * 70, -60 - i * 26, srt); D.rrect(g, x - 22, y - 22, 44, 44, 8); g.fillStyle = srt > 0.9 && i < 5 ? `rgba(57,125,255,${0.85 * L})` : D.col(D.K.grey, L * 1.1); g.fill(); }
+      g.restore();
+    }
+    // the guide: a lamp lighting an open notebook
+    if (gd > 0.01) { g.save(); g.translate(X6 + 420, 0); g.scale(gd, gd); R.notebook(g, 40, 0, 220, L, sm(t, T.working, T.alone)); R.lamp(g, -90, 0, 1.1, L, sm(t, T.guide, T.guide + 0.3)); g.restore(); }
+  });
+};
+
+/* ---------------------------------------------------------------- 7: start with the problem. who has it, what they want instead, and how your thing gets them closer */
+const sc7 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(7) - 1.4 || t > LE(7) + 1.8) return;
+  const L = flick(t, LS(7) - 0.7), prob = pop(t, T.problem - 0.35), want = pop(t, T.want - 0.35), how = sm(t, T.how - 0.2, T.closer + 0.3);
+  if (P === 'B') { spot(g, c, t, X7 - 380, 140, 340, L, 81, -1900); spot(g, c, t, X7 + 380, 140, 340, L * want, 82, -1900); K3.pool(g, c, X7, 140, 760, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    // the problem: a tangled knot of line on the left
+    if (prob > 0.01) { g.save(); g.translate(X7 - 380, -260); g.scale(prob, prob); g.strokeStyle = D.col(D.K.line, L * 0.8); g.lineWidth = 9; g.beginPath(); for (let i = 0; i <= 80; i++) { const a = i / 80 * Math.PI * 6; const r = 70 + 40 * Math.sin(a * 1.7); g.lineTo(Math.cos(a) * r + Math.sin(a * 2.3) * 30, Math.sin(a) * r * 0.8); } g.stroke(); g.restore(); Pl.plinth(g, X7 - 380, 0, 220, 120, L); }
+    if (P !== 'R') D.pill(g, X7 - 380, -470, 'who has it', pop(t, T.who - 0.3), 1.0, 28, false);
+    // what they want: a lit star on the right
+    if (want > 0.01) { Pl.plinth(g, X7 + 380, 0, 220, 120, L); halo(g, X7 + 380, -260, 240, 0.45 * want * L, BLUE); O.star4(g, X7 + 380, -260, 90 * want, D.col(D.K.card, L)); }
+    // how your thing gets them closer: the file travels the bridge
+    if (how > 0.01) { const x = mix(X7 - 280, X7 + 240, how), y = -230 - Math.sin(how * Math.PI) * 140; fileDoc(g, x, y + 60, 90, L, '', how, 0); }
+  });
+  if (P === 'F' && how > 0.01) {
+    const a = [X7 - 300, -260, 140], b = [X7 + 300, -260, 140];
+    ribbon(g, c, [a, bez(a, [X7, -480, 140], b, how * 0.99)], 0.6 * L, 10, 2.4);
+  }
+};
+
+/* ---------------------------------------------------------------- 8: people aren't buying the format. they're buying the better day they think it'll bring (the file turns into a sunrise) */
+const sc8 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(8) - 1.4 || t > LE(8) + 1.8) return;
+  const L = flick(t, LS(8) - 0.7), fmt = 1 - sm(t, T.theyre - 0.2, T.better), rise = sm(t, T.buying2 - 0.3, T.day + 0.6);
+  if (P === 'B') { spot(g, c, t, X8, 140, 480, L * (0.4 + 0.6 * fmt), 91, -1900); K3.pool(g, c, X8, 140, 680, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 520, () => { sunrise(g, X8, L, rise); });
+  onZ(g, c, P, 140, () => {
+    if (fmt > 0.01) { g.save(); g.globalAlpha *= fmt; g.translate(X8, 0); g.scale(0.6 + 0.4 * fmt, 0.6 + 0.4 * fmt); fileDoc(g, 0, 0, 240, L, 'PDF', 0, 0); g.restore(); }
+  });
+};
+
+/* ---------------------------------------------------------------- 9: so stop selling files... start selling solutions (the files fall away; a key turns) */
+const sc9 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(9) - 1.4) return;
+  const L = flick(t, LS(9) - 0.7), away = sm(t, T.files - 0.2, T.files + 0.7), k = sm(t, T.start - 0.3, T.solutions), turn = sm(t, T.solutions - 0.1, T.solutions + 0.6);
+  if (P === 'B') { spot(g, c, t, X9, 140, 560, L, 101, -1900); K3.pool(g, c, X9, 140, 600, 0.5 * L, '141,181,255'); }
+  onZ(g, c, P, 140, () => {
+    for (let i = 0; i < 3; i++) { const a = clamp(sm(t, LS(9) - 0.6 + i * 0.15, LS(9) - 0.2 + i * 0.15) - away); if (a <= 0.01) continue; g.save(); g.globalAlpha *= a; fileDoc(g, X9 + (i - 1) * 260, away * 300, 170, L, 'PDF', 0, 0.3); g.restore(); }
+    if (k > 0.01) { g.save(); g.globalAlpha *= k; key(g, X9, 0, 1.2, L, turn, turn); g.restore(); }
+  });
+};
+
+const SCENES = [sc0, sc1, sc2, sc3, sc4, sc5, sc6, sc7, sc8, sc9];
