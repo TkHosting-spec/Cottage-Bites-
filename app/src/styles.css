@@ -1740,53 +1740,13 @@ body:has(.netbar:not(.ok)) .drill-top{margin-top:44px}
 .badge2.locked .bd-ic{color:#9AA6BC}
 @media (prefers-reduced-motion:reduce){.bd-shine,.bd-spk{animation:none!important}}
 
-/* ---------- Home v4: the streak hero. One card, one job: keep the streak. */
-.shero{position:relative;overflow:visible!important;isolation:isolate;padding:20px 18px 16px!important;border-radius:26px!important;
-  background:radial-gradient(120% 80% at 18% 0%,color-mix(in srgb,var(--sb) 16%,transparent),transparent 60%),linear-gradient(165deg,rgba(23,29,41,.92),rgba(11,14,20,.94))!important}
-.shero:not(.on){--sa:#8DB5FF;--sb:#397DFF;--sg:rgba(57,125,255,.45)}
-.sh-aura{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:-1}
-.sh-aura::before{content:'';position:absolute;width:220px;height:220px;left:-60px;top:-90px;border-radius:50%;background:radial-gradient(circle,var(--sg),transparent 65%);opacity:.55;animation:shAura 7s ease-in-out infinite alternate}
-@keyframes shAura{to{transform:translate(30px,16px) scale(1.12);opacity:.8}}
-.sh-main{display:flex;align-items:center;gap:16px}
-.sh-fig{position:relative;width:76px;height:76px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;
-  background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--sb) 22%,transparent),rgba(255,255,255,.02) 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.sh-fig .sfig{animation:sfFloat 3.2s ease-in-out infinite}
-.sh-ring{position:absolute;inset:-5px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--sa) 45%,transparent);opacity:.0;animation:shPing 2.8s ease-out infinite}
-.shero.on .sh-ring{opacity:1}
-@keyframes shPing{0%{transform:scale(.88);opacity:.7}100%{transform:scale(1.18);opacity:0}}
-.sh-orbit{position:absolute;inset:0;border-radius:50%;animation:spin 6s linear infinite}
-.sh-orbit::after{content:'';position:absolute;top:-2px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--sa);box-shadow:0 0 10px var(--sa),0 0 18px var(--sg)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.sh-num{display:flex;flex-direction:column;min-width:0}
-.sh-num b{font-size:52px;line-height:.95;font-weight:300;letter-spacing:-.04em;font-variant-numeric:tabular-nums;
-  background:linear-gradient(180deg,#fff,var(--sa));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sh-num small{margin-top:4px;font-size:14px;font-weight:500;color:var(--muted,#9AA6BD)}
-.sh-best{margin-left:auto;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-end;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#7F8BA3}
-.sh-best b{font-size:18px;font-weight:600;letter-spacing:0;color:#C9D1DE;text-transform:none}
-.sh-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:20px 0 0}
-.sh-d{display:flex;flex-direction:column;align-items:center;gap:6px;animation:shIn .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes shIn{from{opacity:0;transform:translateY(6px)}}
-.sh-d i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);color:#0B0E14}
-.sh-d.kept i{background:linear-gradient(180deg,var(--sa),var(--sb));box-shadow:0 0 14px var(--sg)}
-.sh-d.now:not(.kept) i{box-shadow:inset 0 0 0 1.5px var(--sa),0 0 12px var(--sg);animation:shNow 1.8s ease-in-out infinite}
-@keyframes shNow{50%{box-shadow:inset 0 0 0 1.5px var(--sa),0 0 2px transparent}}
-.sh-d.fut i{opacity:.45}
-.sh-d small{font-size:11px;font-weight:600;color:#6F7B93}
-.sh-d.now small{color:#E9EEF6}
-.sh-line{margin:16px 2px 0;font-size:14px;line-height:1.45;color:#B5C0D3}
-.sh-go{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 10px 10px 12px;border-radius:18px;text-decoration:none;color:#fff;
-  background:linear-gradient(180deg,#4A8BFF,#2F6EF0);box-shadow:0 10px 26px rgba(57,125,255,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s}
-.sh-go:active{transform:scale(.98)}
-.sh-go.done{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.sh-go .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.sh-go .tx small{font-size:12px;font-weight:500;opacity:.82}
-.sh-go .tx b{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-go .sh-arrow{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}
-.sh-go .secring{position:static;transform:rotate(-90deg);flex-shrink:0;display:block}
-.sh-go:not(.done) .secring .sr-seg{stroke:rgba(255,255,255,.3)}
-.sh-go:not(.done) .secring .sr-seg.on{stroke:#fff}
-.sh-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.15)}
-.home .hero2{margin-top:14px}
-.home .hero2 .h2-top{margin-bottom:2px}
-.home .card.mbar{margin-top:14px}
-@media (prefers-reduced-motion:reduce){.sh-orbit,.sh-ring,.sh-aura::before,.sh-d.now i{animation:none}}
+/* Home: streak count in the top bar, beside messages */
+.ab-streak{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px 0 8px;border-radius:18px;text-decoration:none;color:#C9D1DE;
+  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.ab-streak b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.ab-streak .abs-fig{display:grid;place-items:center}
+.ab-streak.lit{color:#F4F7FC;box-shadow:inset 0 0 0 1px rgba(141,181,255,.28),0 0 16px rgba(57,125,255,.18)}
+.ab-streak.lit .sfig{animation:sfFloat 3s ease-in-out infinite}
+.ab-streak.lit:not(.kept) .abs-fig{animation:absPulse 2s ease-in-out infinite}
+@keyframes absPulse{50%{filter:brightness(1.6) drop-shadow(0 0 6px rgba(141,181,255,.9))}}
+.home .card.lrow{margin-top:14px}

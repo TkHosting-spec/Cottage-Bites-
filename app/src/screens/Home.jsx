@@ -62,36 +62,6 @@ function Vision({ s, st }) {
   </section>;
 }
 
-// The reason people open the app: keep the streak. One card, one job: how long it is, the week at a glance,
-// and the one button that keeps it alive today (the next lesson section).
-const WD = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-function StreakHero({ s, st, cat }) {
-  const today = dk(), t = tierOf(st.current), nx = nextLesson(cat, s.lessons || {});
-  const wd = (new Date().getDay() + 6) % 7, week = WD.map((l, i) => { const k = addDays(today, i - wd); return { l, k, kept: progressDay(s, k), now: k === today, future: k > today }; });
-  const rec = nx ? (s.lessons || {})[lessonKey(cat, nx.ch, nx.l)] : null, n = nx ? sectionCount(nx.l) : 0, sec = nx ? nextSection(rec, nx.l) : 0;
-  const href = nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}&s=${sec}` : '#/lesson';
-  const line = st.today ? 'Kept today. Come back tomorrow to make it ' + (st.current + 1) + '.'
-    : st.current === 0 ? 'Finish one lesson section to start your streak.'
-    : st.missed > 0 ? `You’ve missed ${st.missed} ${st.missed === 1 ? 'day' : 'days'}. ${st.left} more and it resets. Do one section now.`
-    : 'One section today keeps it alive.';
-  return <section class={'card shero' + (st.today ? ' kept' : '') + (st.current ? ' on' : '')} style={{ '--sa': t.a, '--sb': t.b, '--sg': t.glow }} aria-label="Your streak">
-    <span class="sh-aura" aria-hidden="true" />
-    <div class="sh-main">
-      <a class="sh-fig" href="#/goals?t=progress" aria-label="Streak details"><i class="sh-ring" /><i class="sh-orbit" /><StreakFig fig={figureOf(s)} n={st.current} lit={st.current > 0} size={46} /></a>
-      <div class="sh-num"><b><Count v={st.current} /></b><small>{st.current === 1 ? 'day streak' : 'day streak'}</small></div>
-      {st.best > 0 && <span class="sh-best">Best<b>{st.best}</b></span>}
-    </div>
-    <div class="sh-week" role="list" aria-label="This week">{week.map((d, i) =>
-      <span role="listitem" key={i} class={'sh-d' + (d.kept ? ' kept' : '') + (d.now ? ' now' : '') + (d.future ? ' fut' : '')} style={{ animationDelay: .15 + i * .05 + 's' }}>
-        <i>{d.kept && <Icon n="check" size={13} sw={2.8} />}</i><small>{d.l}</small></span>)}</div>
-    <p class="sh-line">{line}</p>
-    <a class={'sh-go' + (st.today ? ' done' : '')} href={href}>
-      {nx ? <SecRing n={n} done={sectionsDone(rec, nx.l)} cur={sec} size={38} sw={3} cls="sh-ring2" /> : <span class="sh-ic"><Icon n="spark" size={18} /></span>}
-      <span class="tx"><small>{st.today ? 'Keep going' : 'Keep your streak'}{nx ? ` · Section ${sec + 1} of ${n}` : ''}</small><b>{nx ? CURRICULUM[cat][nx.ch][1][nx.l] : 'Review set'}</b></span>
-      <span class="sh-arrow"><Icon n="chevR" size={18} sw={2.4} /></span>
-    </a>
-  </section>;
-}
 
 function Recap({ s }) {
   const w = lastWeek(s), key = 'recap:' + w.from;
@@ -193,10 +163,16 @@ export default function Home() {
   const top = ins.ready && ins.items[0], q = (top && top.ask) || note.asks[0];
   return <div class="page home">
     <AppBar kicker={xmas() ? xmasGreeting(xmas()) : greeting()} title={firstName(s.profile.name || (ses && ses.user.name)) || 'Welcome'}
-      signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />
+      signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name}
+      action={<a class={'ab-streak' + (st.current > 0 ? ' lit' : '') + (st.today ? ' kept' : '')} href="#/goals?t=progress" aria-label={`${st.current} day streak${st.today ? ', kept today' : ''}`}>
+        <span class="abs-fig"><StreakFig fig={figureOf(s)} n={st.current} lit={st.current > 0} size={18} /></span><b><Count v={st.current} /></b></a>} />
     <VerifyBanner />
-    <StreakHero s={s} st={st} cat={cat} />
     <Vision s={s} st={st} />
+    <a class={'card lrow' + (lessonToday ? ' done' : '')} href={nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}&s=${nextSection((s.lessons || {})[lessonKey(cat, nx.ch, nx.l)], nx.l)}` : '#/lesson'}>
+      <span class="lr-ic">{lessonToday ? <Icon n="check" size={18} sw={2.4} /> : <Icon n="spark" size={18} />}</span>
+      <span class="tx"><small>{lessonToday ? 'Lesson done today' : 'Today’s lesson'}</small><b>{nx ? CURRICULUM[cat][nx.ch][1][nx.l] : 'Review set'}</b></span>
+      <Icon n="chevR" size={18} />
+    </a>
     <div class="card mbar">
       <a class="mbar-main" href="#/mentor"><Orb m={note.m} size={40} /><span class="tx"><b>{note.m.name}</b><small>{top ? top.title : note.text}</small></span><Icon n="chevR" size={18} /></a>
       {q && <button class="chip mbar-q" onClick={() => ask(q)}>{q}</button>}
