@@ -6,10 +6,10 @@ import { Top, Icon, toast } from '../ui.jsx';
 import { clearDraft } from './Onboard.jsx';
 
 export const STORY = [
-  ['Your dream', [['dream', 'Five years from now'], ['goal', 'In 12 months'], ['money', 'Money'], ['work', 'Work'], ['personal', 'Personal'], ['lifestyle', 'Your ideal week']]],
-  ['Where you are', [['change', 'What you want to change'], ['doing', 'What you’re doing now'], ['tried', 'What you’ve tried'], ['routine', 'Your normal day'], ['time', 'Time you have each day']]],
+  ['Your ambition', [['goal', 'What you want'], ['dream', 'The bigger picture'], ['vision', 'A year from now'], ['money', 'Money'], ['work', 'Work'], ['personal', 'Personal'], ['lifestyle', 'Your ideal week']]],
+  ['Where you are', [['stage', 'How far along you are'], ['change', 'What you want to change'], ['doing', 'What you’re doing now'], ['tried', 'What you’ve tried'], ['routine', 'Your normal day'], ['time', 'Time you have each day']]],
   ['What gets in the way', [['blocker', 'What gets in the way'], ['fears', 'Fears and doubts'], ['belief', 'The belief we’re testing']]],
-  ['What drives you', [['strengths', 'Your strengths'], ['interests', 'Your interests'], ['motivators', 'What drives you'], ['why', 'Why it matters']]],
+  ['What drives you', [['strengths', 'Your strengths'], ['learn', 'How you like to learn'], ['interests', 'Your interests'], ['motivators', 'What drives you'], ['why', 'Why it matters']]],
   ['Your commitment', [['sacrifice', 'What you’ll give up'], ['target90', 'In 90 days'], ['priority', 'Your one priority']]]
 ];
 

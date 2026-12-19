@@ -221,6 +221,7 @@ export function mentorContext(s) {
     p.blocker && `What gets in the way: ${p.blocker}`, p.fears && `Fears and doubts: ${p.fears}`, p.belief && `A belief they want to test: ${p.belief}`,
     p.strengths && `Strengths: ${p.strengths}`, p.interests && `Interests: ${p.interests}`, p.motivators && `What drives them: ${p.motivators}`,
     p.why && `Why it matters: ${p.why}`, p.sacrifice && `Willing to give up: ${p.sacrifice}`,
+    p.stage && `How far along they are: ${p.stage}`, p.learn && `How they like to learn: ${p.learn}`, p.vision && `What would make them proud a year from now: ${p.vision}`,
     (s.milestones || []).length && `Stepping stones: ${s.milestones.map(m => (m.done ? '[done] ' : '') + m.title).join('; ')}`,
     plan.length && `Daily plan: ${plan.join('; ')}`, days.length && `Proof score last 7 days: ${days.join(', ')}`,
     `Current streak: ${streaks(s).current} days`

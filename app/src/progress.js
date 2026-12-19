@@ -179,6 +179,8 @@ export function storyLines(pf = {}) {
   if (pf.lifestyle) L.push(`The life you described: ${q(pf.lifestyle)}. It gets built one ordinary day at a time.`);
   if (pf.priority) L.push(`Your one priority this month: ${q(pf.priority)}.`);
   if (pf.strengths) L.push(`You said you’re good at ${q(pf.strengths)}. Use it today.`);
+  if (pf.vision) L.push(`A year from now you want to look back on ${q(pf.vision)}. Today counts toward it.`);
+  if (pf.change) L.push(`You said you want to change ${q(pf.change)}. One small rep of it today.`);
   return L;
 }
 

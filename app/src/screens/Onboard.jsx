@@ -23,42 +23,38 @@ const BY = {
   other: { doing: ['Nothing yet', 'A few hours a week', 'Something every day', 'I keep starting and stopping'], blocker: ['My phone', 'No time', 'I don’t know where to start', 'I lose motivation'] }
 };
 // The scripted discovery (used offline or when the AI is unavailable): five chapters, every question skippable.
-const CH = { dream: 'Your dream', now: 'Where you are', obstacles: 'What gets in the way', drive: 'What drives you', commitment: 'Your commitment' };
+const CH = { dream: 'Your ambition', now: 'Where you are', obstacles: 'What’s in the way', drive: 'You', commitment: 'One year from now' };
 const CH_KEYS = Object.keys(CH);
-const CH_INTRO = {
-  dream: 'Let’s start with the big picture.',
-  now: 'Now, where you are today. No judgement, just the honest starting point.',
-  obstacles: 'Let’s talk about what gets in the way. Skip anything you’d rather not answer.',
-  drive: 'Now the good part: what you’re good at and what drives you.',
-  commitment: 'Last part. Let’s make it concrete.'
+const CH_INTRO = {};
+const STAGES = ['Just getting started', 'Have a plan, no action yet', 'Making progress', 'Progress, but stuck', 'Already working seriously'];
+const OBSTACLES = ['Money or resources', 'Knowledge or skills', 'Fear of failure', 'Procrastination', 'Lack of direction', 'Lack of confidence'];
+const LEARN = ['Step by step', 'Practical challenges', 'Detailed lessons', 'Talking it through', 'A mix'];
+const TIMES = ['10–15 minutes', '30 minutes', '1 hour', '2+ hours', 'Depends on the day'];
+// a vague or unsure ambition gets one gentle follow-up; a clear one doesn't
+const UNSURE = /not sure|don.?t know|no idea|unsure|idk/i;
+const vague = g => !g || /not sure|don.?t know|no idea|unsure|idk|anything|everything|^success|^rich|^better/i.test(g) || g.trim().split(/\s+/).length < 3;
+const FOLLOW = {
+  money: ['What would you sell, or what are you selling now?', 'Not sure yet', 'A digital product', 'A service'],
+  business: ['What’s the business, and do you have customers yet?', 'Just an idea', 'A few customers', 'Steady customers'],
+  fitness: ['What do you train for, and where are you starting from?', 'Starting from zero', 'Training on and off', 'Training seriously'],
+  skill: ['Which skill, and what would you use it for?', 'For a new job', 'For my own project', 'Just for me'],
+  creative: ['Which platform, and what do you make?', 'TikTok', 'YouTube', 'Instagram'],
+  other: ['That’s okay. What do you enjoy, or what do people come to you for?']
 };
 const Q = [
-  { k: 'name', c: 'dream', q: 'First, what should I call you?', ph: 'Your first name', noSkip: true },
-  { k: 'dream', c: 'dream', q: n => `Good to meet you, ${n}. If nothing held you back, what would your life look like five years from now?`, ph: 'Describe it in your own words' },
-  { k: 'goal', c: 'dream', q: () => 'Now bring it closer. What do you want to be true 12 months from now? Be specific. A number helps.', ph: 'e.g. Make $1,000 a month from my own store', opts: () => CATS.map(c => c[1]) },
-  { k: 'money', c: 'dream', q: () => 'Money-wise, what would you want? An amount a month, savings, being debt-free…', ph: 'Your money goal', opts: () => ['Replace my salary', 'An extra $1,000 a month', 'Get out of debt'] },
-  { k: 'lifestyle', c: 'dream', q: () => 'And day to day, what would your ideal week look like?', ph: 'Your ideal week', opts: () => ['Work from anywhere', 'More time with family', 'Travel more'] },
-  { k: 'change', c: 'now', q: () => 'What’s the one thing about your life right now you most want to change?', ph: 'Be honest' },
-  { k: 'doing', c: 'now', q: a => a.goal ? `“${a.goal}”. What are you actually doing about it right now?` : 'What are you actually doing about it right now?', ph: 'What you really do each week', opts: a => BY[a.category || 'other'].doing },
-  { k: 'tried', c: 'now', q: () => 'Have you tried before? What happened?', ph: 'What you tried and how it went', opts: () => ['This is my first real try', 'Started, then stopped', 'Some progress, then stalled'] },
+  { k: 'name', c: 'dream', q: 'What should I call you?', ph: 'Your first name', noSkip: true },
+  { k: 'goal', c: 'dream', q: n => `Good to meet you, ${n}. So tell me: what’s the thing you most want to achieve or become? Big or small, it’s yours.`, ph: 'In your own words', opts: () => CATS.map(c => c[1]) },
+  { k: 'work', c: 'dream', when: a => vague(a.goal) || CATS.some(c => c[1] === a.goal), q: a => (FOLLOW[a.category || 'other'] || FOLLOW.other)[0], ph: 'A little more detail', opts: a => (FOLLOW[a.category || 'other'] || FOLLOW.other).slice(1) },
+  { k: 'why', c: 'dream', q: () => 'Why does that matter to you? What would change in your life if you got there?', ph: 'The real reason', opts: () => ['Freedom', 'Look after my family', 'Prove it to myself'] },
+  { k: 'stage', c: 'now', q: () => 'Where are you with it right now? No wrong answer, it just tells me where to start.', ph: 'Where you are', opts: () => STAGES },
+  { k: 'blocker', c: 'obstacles', q: () => 'What’s the biggest thing standing in your way? Pick one or say it your way.', ph: 'Say it your way', opts: () => OBSTACLES },
+  { k: 'change', c: 'obstacles', q: () => 'If you could change one thing about yourself to make this easier, what would it be?', ph: 'One thing', opts: () => ['Be more consistent', 'Be more confident', 'Stop overthinking'] },
   { k: 'routine', c: 'now', q: () => 'What does a normal day look like for you?', ph: 'Work, study, family…', opts: () => ['Full-time job', 'Student', 'Busy with family', 'Self-employed'] },
-  { k: 'time', c: 'now', q: () => 'Realistically, how much time can you give this on a normal day?', ph: 'e.g. 45 minutes', opts: () => ['15 minutes', '30–60 minutes', '1–2 hours', 'More than 2 hours'] },
-  { k: 'blocker', c: 'obstacles', q: () => 'What usually gets in the way?', ph: 'Be honest', opts: a => BY[a.category || 'other'].blocker },
-  { k: 'fears', c: 'obstacles', q: () => 'What’s your biggest fear or doubt about going for it?', ph: 'Your fear, in your words', opts: () => ['That I’ll fail', 'What people will think', 'Wasting time and money'] },
-  { k: 'belief', c: 'obstacles', q: () => 'Which of these sounds most like the voice in your head about it?', ph: 'The belief, in your words', opts: a => BELIEFS[a.category] || BELIEFS.other },
-  { k: 'strengths', c: 'drive', q: () => 'What are you naturally good at? What do people come to you for?', ph: 'Your strengths' },
-  { k: 'interests', c: 'drive', q: () => 'What could you talk about for hours?', ph: 'Your interests and passions' },
-  { k: 'motivators', c: 'drive', q: () => 'Who or what drives you? A person, a moment, a reason.', ph: 'What drives you', opts: () => ['My family', 'Proving people wrong', 'Freedom'] },
-  { k: 'why', c: 'drive', q: () => 'Why does this goal really matter to you?', ph: 'The real reason', opts: () => ['Freedom from my 9–5', 'Look after my family', 'Prove it to myself'] },
-  { k: 'sacrifice', c: 'commitment', q: () => 'What are you willing to give up or change to make room for this?', ph: 'What you’ll trade for it', opts: () => ['Less scrolling', 'Less TV and gaming', 'Waking up earlier'] },
-  { k: 'target90', c: 'commitment', q: () => 'What would real progress look like 90 days from now?', ph: 'Your 90-day target' },
-  { k: 'priority', c: 'commitment', q: () => 'Last one. If you could only focus on one thing this month, what would it be?', ph: 'Your one priority' }
+  { k: 'strengths', c: 'drive', q: () => 'What are you naturally good at? The thing people come to you for.', ph: 'Your strengths' },
+  { k: 'learn', c: 'drive', q: () => 'How do you like to learn new things?', ph: 'How you learn best', opts: () => LEARN },
+  { k: 'time', c: 'now', q: () => 'Honestly, how much time can you give this on a normal day?', ph: 'e.g. 45 minutes', opts: () => TIMES },
+  { k: 'vision', c: 'commitment', q: () => 'Last one. Picture a year from today. What would make you proud to look back on?', ph: 'One year from now' }
 ];
-// the short path: seven essentials (testers found 20 questions too many)
-const KEEP = ['name', 'goal', 'why', 'doing', 'time', 'blocker', 'target90'];
-Q.splice(0, Q.length, ...KEEP.map(k => Q.find(q => q.k === k)));
-Q.find(q => q.k === 'why').c = 'dream';
-Q.find(q => q.k === 'target90').q = () => 'Last one. What would real progress look like 90 days from now?';
 const BELIEFS = {
   money: ['I’m not a sales person', 'It’s too saturated now', 'I need money to make money', 'Nobody would buy from me'],
   business: ['I have to do it all myself', 'I’m too small to compete', 'I’m not a natural leader', 'It’s too risky to grow'],
@@ -68,11 +64,11 @@ const BELIEFS = {
   other: ['I’m not that type of person', 'It’s too late for me', 'I need more time first', 'I always give up']
 };
 const ACK = {
-  belief: { _: 'Thank you. We won’t argue with that belief. We’ll test it, one small action at a time, and let your record answer it.' },
-  doing: { 'Nothing yet': 'Good. Starting from zero means every day you log is progress.', 'I keep starting and stopping': 'That’s the most common one. A scoreboard helps, because you can see the gap.' },
-  blocker: { 'My phone': 'Noted. We’ll plan around it, not pretend it isn’t there.', 'No time': 'Then the plan has to be small. Small and done beats big and skipped.', 'No time after work': 'Then the plan has to fit the time you do have.' },
-  fears: { _: 'That’s an honest answer. Fear doesn’t have to go away first. We’ll make the steps small enough to take anyway.' },
-  tried: { 'Started, then stopped': 'Then this time we’ll build it so stopping for a day doesn’t mean stopping.' }
+  why: { _: v => `“${v}”. That’s the reason I’ll hold onto for the days it feels hard.` },
+  stage: { 'Just getting started': 'Good. Starting from zero means every small step counts.', 'Have a plan, no action yet': 'Then we’ll turn the plan into one small action a day.', 'Progress, but stuck': 'Stuck usually means the next step isn’t clear yet. We’ll fix that.', _: 'Good, that tells me where to start.' },
+  blocker: { 'Fear of failure': 'That’s honest. Fear doesn’t have to go first. We’ll make the steps small enough to take anyway.', 'Procrastination': 'Then the steps have to be small enough that starting is easy.', 'Lack of direction': 'Then step one is a clear direction. We’ll find it together.', 'Lack of confidence': 'Confidence follows evidence. We’ll build you some, one day at a time.', _: 'Noted. We’ll plan around it, not pretend it isn’t there.' },
+  learn: { _: 'Got it. I’ll teach you that way.' },
+  time: { '10–15 minutes': 'Then we keep it small. Small and done beats big and skipped.', 'Depends on the day': 'Then we plan for the busy days, and the good days are a bonus.', _: 'Good. I’ll fit the plan to that.' }
 };
 const SKIPPED = ['No problem, we’ll skip that.', 'That’s fine. Moving on.', 'Sure, let’s leave that one.'];
 // suggested stepping stones for the scripted path; the last one is their own 90-day target when they gave one
@@ -87,7 +83,9 @@ const STONES = {
 const catOf = goal => { const g = goal.toLowerCase(); const hit = CATS.find(c => c[1] === goal); if (hit) return hit[0];
   if (/\$|£|€|money|income|sell|store|online/.test(g)) return 'money'; if (/business|client|customer|agency/.test(g)) return 'business';
   if (/fit|gym|weight|run|muscle|health/.test(g)) return 'fitness'; if (/follow|audience|content|youtube|tiktok|music|art/.test(g)) return 'creative'; if (/learn|skill|code|language|study/.test(g)) return 'skill'; return 'other'; };
-const askText = (q, a) => typeof q.q === 'function' ? q.q(q.k === 'dream' ? a.name : a) : q.q;
+const lower = t => { t = String(t).trim().replace(/[.!]+$/, ''); return /^I\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); };
+const LEARN_SAY = { 'Step by step': 'step by step', 'Practical challenges': 'by doing', 'Detailed lessons': 'from detailed lessons', 'Talking it through': 'by talking it through', 'A mix': 'with a mix' };
+const askText = (q, a) => typeof q.q === 'function' ? q.q(q.k === 'goal' ? a.name : a) : q.q;
 
 // the discovery is saved on this phone after every answer, so it can be finished later
 const DRAFT = 'proof.discovery';
@@ -110,16 +108,15 @@ export default function Onboard() {
 
   const say = (t, delay = 650) => new Promise(r => { setTyping(true); setTimeout(() => { setTyping(false); setChat(c => [...c, { role: 'ai', t }]); r(); }, delay); });
   // the next scripted question that hasn't been answered or skipped yet
-  const nextIdx = (a, sk) => Q.findIndex(q => !(q.k in a) && !sk.includes(q.k) && !(q.k === 'goal' && a.goal));
+  const nextIdx = (a, sk) => Q.findIndex(q => !(q.k in a) && !sk.includes(q.k) && !(q.k === 'goal' && a.goal) && (!q.when || q.when(a)) && !(q.when && sk.includes('goal')));
   const ask = async (i, a, prev) => {
     if (i < 0) return wrapScripted(a);
     const q = Q[i];
-    if (q.k !== 'name' && (!prev || prev.c !== q.c)) await say(CH_INTRO[q.c], 500);
-    await say(askText(q, a)); lastStep.current = i; setStep(i);
+        await say(askText(q, a)); lastStep.current = i; setStep(i);
   };
   const start = async () => {
     setStep(0);
-    await say('Hi. I’m your guide in Proof. Before I build anything, I want to really understand you: what you dream about, where you are now, what gets in the way and what drives you. Take your time. Everything else in the app is built from this.', 400);
+    await say('Hi there! I’m your personal Mentor. I’m here to help you turn that dream of yours into something real. We’ll take it one step at a time, and I’ll be with you along the way.', 500);
     await ask(0, {});
   };
   // pick up where they left off
@@ -133,7 +130,12 @@ export default function Onboard() {
     })();
   }, []);
 
-  const toPicks = (plan, cat) => (plan && plan.length ? plan.map(p => [p.title, p.target, p.unit]) : STARTERS[cat]).map(([title, target, unit]) => ({ id: uid(), title, target, unit, on: true }));
+  const toPicks = (plan, cat, time) => {
+    const cap = { '10–15 minutes': 15, '30 minutes': 30, '1 hour': 60 }[time];
+    const rows = (plan && plan.length ? plan.map(p => [p.title, p.target, p.unit]) : STARTERS[cat]).map(([title, target, unit]) => ({ id: uid(), title, target: !plan && cap && unit === 'min' ? Math.min(target, Math.max(5, Math.round(cap * .6 / 5) * 5)) : target, unit, on: true }));
+    if (!plan && cap && cap <= 15) rows.forEach((r, i) => { if (i >= 2) r.on = false; });
+    return rows;
+  };
 
   // one AI turn; on any failure, carry on with the scripted questions that are still open
   const aiTurn = async (msgs, a, finishNow = false) => {
@@ -151,7 +153,7 @@ export default function Onboard() {
       } else setAi({ msgs: next, options: r.options || [], progress: r.progress, chapter: r.chapter, profile: r.profile });
     } catch (e) {
       setTyping(false); setAi(false);
-      if (e.code && e.code !== 'offline' && !/^ai_(not_configured|key_rejected|no_credit)$/.test(e.code)) await say(ERR[e.code] || 'I lost the connection for a second. Let’s keep going here.', 300);
+      // the conversation simply carries on with the built-in questions; no error talk in the middle of getting to know someone
       const b = { ...known }; if (b.goal && !b.category) b.category = catOf(b.goal);
       setAns(b);
       const i = nextIdx(b, skipped); return ask(i, b, i >= 0 ? Q[i] : null);
@@ -169,17 +171,17 @@ export default function Onboard() {
     setStep(-2);
     if (k === 'name' && ai === null && navigator.onLine !== false) return aiTurn([{ role: 'user', text: `My name is ${a.name}.` }], a);
     if (skip) await say(SKIPPED[sk.length % SKIPPED.length], 450);
-    else { const ack = ACK[k] && (ACK[k][v] || ACK[k]._); if (ack) await say(ack, 600); }
+    else { let ack = ACK[k] && (ACK[k][v] || ACK[k]._); if (typeof ack === 'function') ack = ack(v.length > 70 ? v.slice(0, 67).trimEnd() + '…' : v); if (ack) await say(ack, 600); }
     const i = nextIdx(a, sk);
     return ask(i, a, q);
   };
 
   const wrapScripted = async a => {
-    const parts = [a.dream && `you dream of “${a.dream}”`, a.goal && `this year you want “${a.goal}”`, a.blocker && `what trips you up is “${a.blocker}”`, a.belief && `part of you believes “${a.belief}”`].filter(Boolean);
-    await say(`Thank you${a.name ? ', ' + a.name : ''}. Here’s what I heard: ${parts.length ? parts.join(', ') + '.' : 'you’d rather keep most of it to yourself for now, and that’s fine.'} We’re not changing all of it overnight. We’re getting 1% closer every day. Here’s your plan. Keep what fits, drop the rest.`, 900);
+    const q2 = t => `“${String(t).trim().replace(/[.!]+$/, '')}”`;
+    await say(`Thank you${a.name ? ', ' + a.name : ''}. I’ve got a clear picture${a.goal && !UNSURE.test(a.goal) ? `: you want ${q2(a.goal)}` : ''}${a.why ? `, and it matters because of ${q2(a.why)}` : ''}. We won’t change everything overnight. We’ll get 1% closer every day. Here’s a daily plan to start with. Keep what fits.`, 900);
     const cat = a.category || 'other';
-    setStones([...STONES[cat], ...(a.target90 ? [a.target90] : [])].slice(0, 5));
-    setPicks(toPicks(null, cat));
+    setStones([...STONES[cat].slice(0, 4), ...(a.vision ? [a.vision.slice(0, 90)] : [])].slice(0, 5));
+    setPicks(toPicks(null, cat, a.time));
   };
   // build the plan now with what they've shared so far
   const wrapNow = () => {
@@ -191,12 +193,18 @@ export default function Onboard() {
   const finish = () => {
     const cat = ans.category || 'other', mentor = RECOMMEND[cat] || 'coach';
     update(d => {
-      d.profile = { ...clean(ans), name: ans.name || '', goal: ans.goal || ans.dream || 'Get 1% closer every day', category: cat };
+      const unsure = !ans.goal || UNSURE.test(ans.goal), goal = unsure ? (ans.vision || ans.dream || 'Find my direction') : ans.goal;
+      d.profile = { ...clean(ans), name: ans.name || '', goal: goal.slice(0, 120), category: cat };
       d.milestones = stones.map(t => ({ id: uid(), title: t, done: false }));
       d.plan = picks.filter(p => p.on).map(p => ({ id: p.id, title: p.title, target: p.unit === 'done' ? 1 : p.target, unit: p.unit, days: [0, 1, 2, 3, 4, 5, 6], createdAt: Date.now(), archived: false }));
       d.mentorId = mentor; d.onboarded = true; track('onboard_done'); d.discoveredAt = Date.now();
-      const g = ans.goal || ans.dream;
-      d.threads[mentor] = [{ role: 'assistant', text: `${ans.name || 'Right'}, here’s how we’ll do this. We’re not changing your whole life overnight. We’re getting you 1% closer${g ? ` to “${g}”` : ''} every day.${ans.belief ? ` And we’ll test “${ans.belief}” against what you actually do.` : ''} Today’s 1% is “${(picks.find(p => p.on) || {}).title || 'one small step'}”. When will you do it?`, ts: Date.now() }];
+      const g = unsure ? '' : goal, nm = ans.name || 'Right';
+      const qt = t => `“${String(t).trim().replace(/[.!]+$/, '')}”`;
+      const lines = [`${nm}, I’ve got you.${g ? ` We’re working toward ${qt(g)}.` : ` We’ll find your direction together${ans.work ? `, starting from ${qt(ans.work)}` : ans.strengths ? `, starting from what you’re good at: ${qt(ans.strengths)}` : ''}.`}${ans.why ? ` You told me why it matters: ${qt(ans.why)}. I’ll remind you of that on the hard days.` : ''}`,
+        ans.blocker ? `You said ${qt(ans.blocker)} gets in the way, so the steps stay small enough to take anyway.` : 'The steps stay small enough to take on your busiest day.',
+        LEARN_SAY[ans.learn] ? `You learn best ${LEARN_SAY[ans.learn]}, so that’s how I’ll teach.` : '',
+        'Today’s job is one small move. What’s on your mind about it?'].filter(Boolean);
+      d.threads[mentor] = [{ role: 'assistant', text: lines.join(' '), ts: Date.now() }];
     });
     clearDraft();
     location.hash = '#/home';
@@ -215,41 +223,23 @@ export default function Onboard() {
     <button class="btn primary block" onClick={() => setPaused(false)}>Keep going now</button>
   </div>;
 
-  if (portrait) {
-    const first = picks.find(p => p.on);
-    const rows = [['Your dream', ans.dream], ['In 12 months', ans.goal], ['In 90 days', ans.target90], ['Where you are', ans.doing || ans.change], ['The belief we’ll test', ans.belief], ['Why it matters', ans.why]].filter(r => r[1]);
-    return <div class="page nonav portrait-page">
-      <div class="kicker">Your story, in your words</div>
-      <h1 class="pt-h">{ans.name ? `${ans.name}, this is day one.` : 'This is day one.'}</h1>
-      {rows.length > 0 && <div class="card pt-card">
-        {rows.map(([k, v], n) => <div class="pt-row" style={{ animationDelay: .15 + n * .1 + 's' }}><small>{k}</small><b>{v}</b></div>)}
-      </div>}
-      {stones.length > 0 && <div class="card pt-card">
-        <small class="pt-lbl">Your stepping stones</small>
-        {stones.map((t, n) => <div class="pt-stone" style={{ animationDelay: .3 + n * .1 + 's' }}><span>{n + 1}</span><b>{t}</b></div>)}
-      </div>}
-      {first && <div class="card pt-card"><div class="pt-first"><span class="pt-one">1%</span><span><small>Your first 1% today</small><b>{first.title}</b></span></div></div>}
-      <p class="pt-note">You don’t have to become that person today. Just 1% closer. You can read, change or delete any of this in You → My story.</p>
-      <button class="btn primary block" onClick={finish}>Take my first step</button>
-      <button class="link-btn" style={{ alignSelf: 'center' }} onClick={() => setPortrait(false)}>Change my plan</button>
-    </div>;
-  }
+  if (portrait) return <Summary ans={ans} setAns={setAns} stones={stones} first={picks.find(p => p.on)} onDone={finish} onBack={() => setPortrait(false)} />;
 
   const cur = ai ? { ph: 'Type your answer', opts: () => ai.options } : step >= 0 ? Q[step] : null;
   const answered = Object.keys(clean(ans)).length + skipped.length;
-  const progress = picks ? 100 : ai ? ai.progress : Math.round(answered / Q.length * 100);
+  const progress = picks ? 100 : ai ? ai.progress : Math.min(100, Math.round(answered / (Q.length - 1) * 100));
   const chapter = picks ? 'commitment' : ai ? ai.chapter || 'dream' : (Q[step >= 0 ? step : lastStep.current] || Q[0]).c;
   const ci = CH_KEYS.indexOf(chapter);
   const opts = cur && cur.opts && !typing && !picks ? cur.opts(ans) || [] : [];
-  const canWrap = !picks && !typing && (ai ? ai.progress >= 35 : answered >= 8);
+  const canWrap = !picks && !typing && (ai ? ai.progress >= 45 : answered >= 6);
   const canSkip = cur && !picks && !(cur.noSkip) && !(ai && ai.msgs.length < 2);
   return <div class="page nonav" style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column' }}>
     <div class="disc-top">
-      <span class="kicker">{picks ? 'Your plan' : `Chapter ${ci + 1} of 5 · ${CH[chapter]}`}</span>
+      <span class="kicker">{picks ? 'Your plan' : `Getting to know you · ${CH[chapter]}`}</span>
       {!picks && <button class="link-btn disc-save" onClick={() => setPaused(true)}>Save & finish later</button>}
     </div>
     <div class="disc-chapters" aria-label={`${progress}% understood`}>{CH_KEYS.map((k, n) => <i class={n < ci ? 'done' : n === ci ? 'on' : ''}><b style={{ width: n < ci ? '100%' : n === ci ? (picks ? 100 : Math.max(8, Math.min(100, (progress - n * 20) * 5))) + '%' : 0 }} /></i>)}</div>
-    <div style={{ display: 'flex', gap: 12, alignItems: 'center', margin: '18px 0 12px' }}><Orb m={ARCHETYPES[0]} size={42} live={typing} /><div><b style={{ fontSize: 15 }}>Your guide</b><div class="faint" style={{ fontSize: 13 }}>{typing ? 'Typing…' : 'Listening'}</div></div></div>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', margin: '18px 0 12px' }}><Orb m={ARCHETYPES[0]} size={42} live={typing} /><div><b style={{ fontSize: 15 }}>Your Mentor</b><div class="faint" style={{ fontSize: 13 }}>{typing ? 'Typing…' : 'Listening'}</div></div></div>
     <p class="disc-privacy"><Icon n="lock" size={14} /> Your answers stay on this phone. Skip anything you’d rather not share, and change or delete it any time.</p>
     <div style={{ flex: 1 }} aria-live="polite">
       {chat.map(m => <div class={'bub ' + (m.role === 'ai' ? 'ai' : 'me') + (m.skip ? ' skip' : '')}>{m.t}</div>)}
@@ -316,5 +306,36 @@ function PromiseIntro({ onStart, onLogin, signedIn }) {
       <p class="note" style={{ textAlign: 'center', margin: '12px 0 0' }}>{i < 2 ? <button class="link-btn" style={{ marginTop: 0, color: 'var(--text3)', fontWeight: 500 }} onClick={onStart}>Skip</button> : 'Take your time. Save and finish later whenever you like.'}</p>
       {!signedIn && <p class="note" style={{ textAlign: 'center', margin: '6px 0 0' }}><button class="link-btn" style={{ marginTop: 0 }} onClick={onLogin}>I already have an account</button></p>}
     </footer>
+  </div>;
+}
+
+// ---------- the discovery summary: what the Mentor understood, in their words. Tap anything to correct it.
+const SUM = [['name', 'What I call you'], ['goal', 'What you want'], ['work', 'More about it'], ['why', 'Why it matters'], ['stage', 'Where you are'], ['blocker', 'What’s in the way'],
+  ['change', 'What you want to change'], ['strengths', 'Your strengths'], ['routine', 'Your normal day'], ['time', 'Time each day'], ['learn', 'How you learn'], ['vision', 'A year from now']];
+function Summary({ ans, setAns, stones, first, onDone, onBack }) {
+  const [edit, setEdit] = useState(null), [t, setT] = useState('');
+  const open = k => { setEdit(k); setT(ans[k] || ''); };
+  const save = e => { e.preventDefault(); const v = t.trim(); setAns(a => { const b = { ...a }; if (v) b[edit] = v.slice(0, edit === 'name' ? 30 : 200); else if (edit !== 'name') delete b[edit]; if (edit === 'goal' && v) b.category = catOf(v); return b; }); setEdit(null); };
+  const rows = SUM.filter(([k]) => ans[k] || ['goal', 'why', 'vision'].includes(k));
+  return <div class="page nonav portrait-page">
+    <div class="kicker">What I understood</div>
+    <h1 class="pt-h">{ans.name ? `Here’s you, ${ans.name}.` : 'Here’s what you told me.'}</h1>
+    <p class="pt-note" style={{ marginTop: 0 }}>Did I get it right? Tap anything to correct it.</p>
+    <div class="card pt-card">
+      {rows.map(([k, label], n) => edit === k
+        ? <form class="pt-row pt-edit" onSubmit={save}><small>{label}</small>
+          <textarea class="input" rows={2} autoFocus value={t} maxLength={k === 'name' ? 30 : 200} onInput={e => setT(e.currentTarget.value)} placeholder="In your own words" />
+          <div class="pt-act"><button class="btn sm primary">Save</button><button type="button" class="btn sm secondary" onClick={() => setEdit(null)}>Cancel</button></div></form>
+        : <button class="pt-row pt-tap" style={{ animationDelay: .1 + n * .06 + 's' }} onClick={() => open(k)} aria-label={`Change ${label}`}>
+          <small>{label}</small>{ans[k] ? <b>{ans[k]}</b> : <b class="faint">Not shared · add</b>}<Icon n="edit" size={14} /></button>)}
+    </div>
+    {stones.length > 0 && <div class="card pt-card">
+      <small class="pt-lbl">Your stepping stones</small>
+      {stones.map((t, n) => <div class="pt-stone" style={{ animationDelay: .3 + n * .1 + 's' }}><span>{n + 1}</span><b>{t}</b></div>)}
+    </div>}
+    {first && <div class="card pt-card"><div class="pt-first"><span class="pt-one">1%</span><span><small>Your first 1% today</small><b>{first.title}</b></span></div></div>}
+    <p class="pt-note">Your home screen, lessons, challenges and Mentor are built from this. You can change it any time in You → My story.</p>
+    <button class="btn primary block" disabled={!!edit} onClick={onDone}>That’s me. Let’s start</button>
+    <button class="link-btn" style={{ alignSelf: 'center' }} onClick={onBack}>Change my daily plan</button>
   </div>;
 }
