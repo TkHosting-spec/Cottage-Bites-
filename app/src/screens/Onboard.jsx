@@ -145,7 +145,7 @@ export default function Onboard() {
       } else setAi({ msgs: next, options: r.options || [], progress: r.progress, chapter: r.chapter, profile: r.profile });
     } catch (e) {
       setTyping(false); setAi(false);
-      if (e.code && e.code !== 'offline' && e.code !== 'ai_not_configured') await say(ERR[e.code] || 'I lost the connection for a second. Let’s keep going here.', 300);
+      if (e.code && e.code !== 'offline' && !/^ai_(not_configured|key_rejected|no_credit)$/.test(e.code)) await say(ERR[e.code] || 'I lost the connection for a second. Let’s keep going here.', 300);
       const b = { ...known }; if (b.goal && !b.category) b.category = catOf(b.goal);
       setAns(b);
       const i = nextIdx(b, skipped); return ask(i, b, i >= 0 ? Q[i] : null);

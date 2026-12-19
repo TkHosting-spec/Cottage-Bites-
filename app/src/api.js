@@ -202,6 +202,8 @@ export const ERR = {
   pro_required: 'This needs Pro.',
   bad_code: 'That code didn’t work.',
   ai_not_configured: 'The AI mentor isn’t switched on yet. Your scoreboard still works.',
+  ai_key_rejected: 'The AI mentor isn’t switched on yet. Your scoreboard still works.',
+  ai_no_credit: 'The AI mentor isn’t switched on yet. Your scoreboard still works.',
   ai_busy: 'The mentor is busy right now. Try again in a minute.',
   ai_error: 'The mentor couldn’t answer. Try again.',
   timeout: 'That took too long. Check your connection and try again.',

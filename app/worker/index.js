@@ -368,7 +368,7 @@ async function route(req, env, url, p) {
       mb.mentor.name = f.name;
     }
     const r = await mentorReply(env, mb);
-    if (r.error) return err(r.error, r.status);
+    if (r.error) return r.why ? Response.json({ error: r.error, why: r.why }, { status: r.status }) : err(r.error, r.status);
     await env.DB.batch([
       env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(u.id, day),
       env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (0, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(day)
