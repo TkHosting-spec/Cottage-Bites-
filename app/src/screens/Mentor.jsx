@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useStore, clearThread, update } from '../store.js';
-import { isFigure, LABEL, ARCHETYPES, FIGURES } from '../mentors.js';
+import { isFigure, LABEL, ARCHETYPES, FIGURES, PICS } from '../mentors.js';
 import { useSession, errText, isPro } from '../api.js';
 import { currentMentor, talk, canListen, listen, useTalking } from '../talk.js';
 import { AppBar, Icon, Orb, toast } from '../ui.jsx';
@@ -12,7 +12,8 @@ import { AccountForm } from './Me.jsx';
 const CAT_OF = { money: 'Money', business: 'Business', fitness: 'Sport', skill: 'Mindset', creative: 'Creative', other: 'Mindset' };
 function MentorStrip({ s, m }) {
   const cat = CAT_OF[s.track || (s.profile && s.profile.category)] || 'Business';
-  const figs = [...FIGURES.filter(f => f.cats.includes(cat)), ...FIGURES.filter(f => !f.cats.includes(cat))].slice(0, 8);
+  const rank = f => (PICS.has(f.id) ? 0 : 2) + (f.cats.includes(cat) ? 0 : 1);
+  const figs = [...FIGURES].sort((a, b) => rank(a) - rank(b)).slice(0, 10);
   const list = [...ARCHETYPES, ...figs];
   if (isFigure(m) && !list.some(x => x.id === m.id)) list.unshift(m);
   const pick = x => {
@@ -27,7 +28,7 @@ function MentorStrip({ s, m }) {
   return <div class="mstrip" role="list" aria-label="Mentors" ref={row}>
     {list.map(x => <button role="listitem" class={'ms' + (x.id === m.id ? ' on' : '')} onClick={() => pick(x)} aria-pressed={x.id === m.id} aria-label={isFigure(x) ? `Learn from ${x.name}` : x.name}>
       <span class="ms-orb"><Orb m={x} size={50} />{isFigure(x) && !isPro() && <i class="ms-lock"><Icon n="lock" size={11} sw={2.2} /></i>}</span>
-      <b>{first(x.name)}</b><small>{isFigure(x) ? 'Learn from' : 'Mentor'}</small></button>)}
+      <b>{isFigure(x) ? x.name : first(x.name)}</b><small>{isFigure(x) ? 'Learn from' : 'Mentor'}</small></button>)}
     <a role="listitem" class="ms more" href="#/mentors"><span class="ms-orb"><Icon n="search" size={20} /></span><b>See all</b><small>Search</small></a>
   </div>;
 }

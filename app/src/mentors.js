@@ -32,6 +32,7 @@ export const FIGURES = [
   { id: 'f-kobe', name: 'Kobe Bryant', cats: ['Sport', 'Mindset'], known: 'Work ethic and the "Mamba mentality"' },
   { id: 'f-serena', name: 'Serena Williams', cats: ['Sport', 'Mindset'], known: 'Resilience and long careers at the top' },
   { id: 'f-ronaldo', name: 'Cristiano Ronaldo', cats: ['Sport'], known: 'Training, recovery and self-discipline' },
+  { id: 'f-sapp', name: 'Shelby Sapp', cats: ['Business', 'Mindset'], known: 'Her public approach to business and building a personal brand' },
   { id: 'f-hart', name: 'Kevin Hart', cats: ['Creative', 'Business', 'Mindset'], known: 'Work ethic, betting on yourself and building a brand' },
   { id: 'f-garyvee', name: 'Gary Vaynerchuk', cats: ['Business', 'Creative'], known: 'Attention, content volume and patience' },
   { id: 'f-goggins', name: 'David Goggins', cats: ['Sport', 'Mindset'], known: 'Mental toughness and doing hard things on purpose' },
@@ -47,6 +48,9 @@ export const tileClass = id => ['t0', 't1', 't2', 't3'][hue(id)];
 export function mentorById(id, custom) {
   return ARCHETYPES.find(m => m.id === id) || FIGURES.find(m => m.id === id) || (custom && custom.id === id ? custom : null) || ARCHETYPES[0];
 }
+// cartoon portraits supplied by the brand (public/mentors/<id>.webp); others show initials
+export const PICS = new Set(['f-ronaldo', 'f-buffett', 'f-musk', 'f-hormozi', 'f-gadzhi', 'f-sapp']);
+export const picOf = m => m && PICS.has(m.id) ? `/mentors/${m.id}.webp` : null;
 export const isFigure = m => !!m && (m.id.startsWith('f-') || m.id.startsWith('c-'));
 export const slugOf = n => n.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 export const customFigure = name => ({ id: 'c-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40), name: name.trim().slice(0, 60), cats: [], known: 'Their publicly known approach', custom: true });

@@ -1,3 +1,4 @@
+import { picOf } from './mentors.js';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useCount, haptic } from './fx.jsx';
 import { createPortal } from 'preact/compat';
@@ -181,6 +182,8 @@ export function Toaster() {
 
 // Mentor avatars: archetypes are glowing orbs; Learn-from figures get a monogram tile (never a photo or likeness).
 export function Orb({ m, size = 44, live }) {
+  const pic = picOf(m);
+  if (pic) return <span class="mono pic" style={{ width: size, height: size, borderRadius: size * .32 }} aria-hidden="true"><img src={pic} alt="" width={size} height={size} loading="lazy" decoding="async" /></span>;
   if (m && (m.id.startsWith('f-') || m.id.startsWith('c-')))
     return <span class={'mono ' + tileFor(m.id)} style={{ width: size, height: size, fontSize: size * .36, borderRadius: size * .32 }} aria-hidden="true">{m.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase()}</span>;
   return <span class={'orb ' + ((m && m.orb) || '') + (live ? ' live' : '')} style={{ width: size, height: size }} aria-hidden="true"><i /></span>;
