@@ -19,17 +19,7 @@ import { VerifyBanner } from './Auth.jsx';
 const ago = t => { const m = Math.max(1, Math.round((Date.now() - t) / 6e4)); return m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`; };
 
 // The hero: the life they're building. Their own goal written in word by word, the day count, a glowing path of
-// their stepping stones climbing to the crown, what 1% a day adds up to, and the one next step. Only their own words.
-const HERO_LINES = [
-  'Nobody sees the days in between. That is where it gets built.',
-  'You don’t need a perfect day. You need today.',
-  'The version of you who has this did exactly what today asks.',
-  'Small, finished, repeated. That’s the whole secret.',
-  'Every kept day is proof you’re becoming them.',
-  'Motivation fades. Proof stacks up.',
-  'Today’s step is small on purpose. Do it anyway.',
-  'One percent today. Look back in a year.',
-];
+// their stepping stones climbing to the crown. Minimal on purpose: nothing competes with the goal. Only their own words.
 function PathArt({ ms, pct }) {
   const ref = useRef(null), [pts, setPts] = useState([]), [len, setLen] = useState(0);
   const n = Math.min(ms.length, 6), list = ms.length ? ms.slice(0, 6) : [null, null, null], k = list.length;
@@ -51,19 +41,14 @@ function PathArt({ ms, pct }) {
     <image href="/icons/crown.png" x="291" y="2" width="30" height="30" class="h2-crown" style={{ opacity: .45 + .55 * pct / 100 }} />
   </svg>;
 }
-function Vision({ s, st, nx, cat, lessonToday }) {
-  const pf = s.profile || {}, ms = s.milestones || [], done = ms.filter(m => m.done).length, next = ms.find(m => !m.done);
+function Vision({ s }) {
+  const pf = s.profile || {}, ms = s.milestones || [], done = ms.filter(m => m.done).length;
   if (!pf.dream && !pf.goal && !ms.length) return <a class="card hero2 empty" href="#/goals"><span class="h2-aura" aria-hidden="true" />
     <span class="kicker">The life you’re building</span><b class="h2-goal">Start with the life you want.</b>
     <small class="h2-dream">Write your goal and the stepping stones to it. Everything in Proof is built around it.</small>
     <span class="btn primary sm" style={{ marginTop: 16 }}>Set my goal <Icon n="chevR" size={15} /></span></a>;
-  const tick = (e, m) => { haptic(12); burst(e.currentTarget, 12); update(d => { const x = d.milestones.find(y => y.id === m.id); x.done = true; x.doneAt = Date.now(); });
-    toast('Stepping stone reached.'); setTimeout(() => celebrate([{ kind: 'badge', id: 'stone', title: 'Stepping stone reached', text: m.title, icon: 'target' }]), 400); };
   const pct = ms.length ? Math.round(done / ms.length * 100) : 0, day = Math.max(1, Math.floor((Date.now() - (s.createdAt || Date.now())) / 864e5) + 1);
-  const kept = st.total || 0, comp = Math.round((Math.pow(1.01, kept) - 1) * 100);
   const goal = String(pf.goal || pf.dream || ''), words = goal.split(/\s+/).filter(Boolean);
-  const line = HERO_LINES[(Math.floor(Date.now() / 864e5)) % HERO_LINES.length];
-  const days = next && next.due ? Math.round((Date.parse(next.due + 'T12:00') - Date.parse(dk() + 'T12:00')) / 864e5) : null;
   return <section class="card hero2" aria-label="The life you’re building">
     <span class="h2-aura" aria-hidden="true" /><span class="h2-sweep" aria-hidden="true" />
     <div class="h2-top"><span class="kicker">The life you’re building</span><a class="h2-map" href="#/goals">Roadmap <Icon n="chevR" size={13} /></a></div>
@@ -72,16 +57,6 @@ function Vision({ s, st, nx, cat, lessonToday }) {
     {pf.dream && pf.goal && pf.dream !== pf.goal && <p class="h2-dream">“{pf.dream}”</p>}
     {pf.why && <p class="h2-why"><b>Why:</b> {pf.why}</p>}
     <PathArt ms={ms} pct={pct} />
-    <div class="h2-stats">
-      <span><b>{ms.length ? `${done}/${ms.length}` : '–'}</b><small>stepping stones</small></span>
-      <span><b>{kept}</b><small>{kept === 1 ? 'day kept' : 'days kept'}</small></span>
-      <span class="cmp"><b>+{comp}%</b><small>1% a day, compounded</small></span>
-    </div>
-    {next ? <button class="h2-next" onClick={e => tick(e, next)}><span class="ck" /><span class="tx"><small>Next stepping stone{days != null ? ` · ${days < 0 ? `${-days}d overdue` : days === 0 ? 'due today' : `${days}d left`}` : ''}</small><b>{next.title}</b></span><em>Tap when done</em></button>
-      : <a class="h2-next" href="#/goals"><span class="ck plus"><Icon n="plus" size={14} /></span><span class="tx"><small>{ms.length ? 'Every stone reached' : 'No stepping stones yet'}</small><b>{ms.length ? 'Set the next one' : 'Break your goal into steps'}</b></span><Icon n="chevR" size={16} /></a>}
-    <a class={'btn primary h2-cta' + (lessonToday ? ' done' : '')} href={nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}` : '#/lesson'}>
-      {lessonToday ? <><Icon n="check" size={17} sw={2.4} />Today’s step is done</> : <>Take today’s step<Icon n="chevR" size={17} /></>}</a>
-    <p class="h2-line">{line}</p>
   </section>;
 }
 
@@ -188,7 +163,7 @@ export default function Home() {
       signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />
 
     <VerifyBanner />
-    <Vision s={s} st={st} nx={nx} cat={cat} lessonToday={lessonToday} />
+    <Vision s={s} />
     <Status s={s} ses={ses} st={st} />
     {rem.length > 0 && <div class="reminders" role="list">{rem.slice(0, 2).map(r => <a role="listitem" class="rem" href={r.href}><Icon n={r.icon} size={16} /><span>{r.text}</span><Icon n="chevR" size={15} /></a>)}</div>}
 
@@ -202,6 +177,12 @@ export default function Home() {
         {q && <button class="chip mbar-q" onClick={() => ask(q)}>{q}</button>}
       </div>
     </Section>
+
+    <a class={'card lrow' + (lessonToday ? ' done' : '')} href={nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}` : '#/lesson'}>
+      <span class="lr-ic">{lessonToday ? <Icon n="check" size={18} sw={2.4} /> : <Icon n="spark" size={18} />}</span>
+      <span class="tx"><small>{lessonToday ? 'Lesson done today' : 'Today’s lesson'}</small><b>{nx ? CURRICULUM[cat][nx.ch][1][nx.l] : 'Review set'}</b></span>
+      <Icon n="chevR" size={18} />
+    </a>
 
     <Recap s={s} />
 
