@@ -164,6 +164,20 @@ export function setMsg(mid, id, patch) {
 }
 export function clearThread(mid) { update(d => { d.threads[mid] = []; }); }
 
+// What lessons know about you: the parts of your story that let questions be set in your own world (no scores, no plan log).
+export function learnerContext(s) {
+  const p = s.profile || {};
+  return [
+    p.goal && `12-month goal: ${p.goal}`, p.target90 && `90-day target: ${p.target90}`, p.dream && `Dream: ${p.dream}`,
+    p.doing && `What they do now: ${p.doing}`, p.work && `Work: ${p.work}`, p.money && `Money goal: ${p.money}`,
+    p.interests && `Interests: ${p.interests}`, p.strengths && `Strengths: ${p.strengths}`, p.tried && `Tried before: ${p.tried}`,
+    p.blocker && `What gets in the way: ${p.blocker}`, p.belief && `A belief they want to test: ${p.belief}`, p.time && `Time a day: ${p.time}`,
+    p.priority && `Top priority: ${p.priority}`,
+    (s.milestones || []).length && `Stepping stones: ${s.milestones.map(m => m.title).join('; ')}`,
+    s.plan && s.plan.filter(x => !x.archived).length && `Daily actions: ${s.plan.filter(x => !x.archived).map(x => x.title).join('; ')}`
+  ].filter(Boolean).join('\n').slice(0, 2000);
+}
+
 // What the mentor knows about you: goal, plan, last 7 days. Sent with each AI message.
 export function mentorContext(s) {
   const today = dk(), p = s.profile;

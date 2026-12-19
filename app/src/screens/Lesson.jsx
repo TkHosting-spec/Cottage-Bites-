@@ -1,7 +1,7 @@
 // A lesson: 12 questions that get harder as you go. 70% passes and unlocks the next lesson.
 // Offline (or when lessons can't be written right now) you get a practice set from the built-in questions: it keeps the streak but doesn't unlock anything.
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { useStore, dk, streaks, finishLesson, saveLessonSet } from '../store.js';
+import { useStore, dk, streaks, finishLesson, saveLessonSet, learnerContext } from '../store.js';
 import { CURRICULUM, TRACK, PER_LESSON, PASS, parseKey, offlineSet, nextLesson, lessonKey } from '../drills.js';
 import { getSession, fetchLesson, pushScore, errText } from '../api.js';
 import { Icon, Star, goBack } from '../ui.jsx';
@@ -24,7 +24,7 @@ export default function Lesson() {
     if (!navigator.onLine) return fallback('You’re offline, so this is a practice set from your track. It keeps your streak; the lesson unlocks when you’re back online.');
     if (!getSession()) return fallback('Create a free account (Mentor tab) to get lessons written around your goal. For now, here’s a practice set that keeps your streak.');
     const [chT, ls] = CURRICULUM[p.cat][p.ch];
-    fetchLesson({ category: p.cat, chapter: p.ch, lesson: p.l, chapterTitle: chT, lessonTitle: ls[p.l], goal: s.profile.goal, recent: s.recentQ || [], count: PER_LESSON })
+    fetchLesson({ category: p.cat, chapter: p.ch, lesson: p.l, chapterTitle: chT, lessonTitle: ls[p.l], goal: s.profile.goal, about: learnerContext(s), recent: s.recentQ || [], count: PER_LESSON })
       .then(r => { saveLessonSet(key, r.questions); setQs(r.questions); })
       .catch(e => fallback(errText(e) + ' Here’s a practice set so your streak is safe.'));
   }, []);
