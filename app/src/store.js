@@ -38,7 +38,8 @@ const fresh = () => ({
   customMentor: null, // a requested "learn from" figure that has been approved
   extraFigures: [],   // people added to Learn from after approved requests
   figReqs: [],        // this user's requests: { name, slug, status: pending | approved | declined }
-  threads: {},       // {mentorId:[{role,text,ts}]}
+  threads: {},       // {mentorId:[{role,text,ts}]} the open conversation with each mentor
+  recents: [],       // finished conversations: {id, mentorId, title, ts, msgs}
   wins: [],          // {id,ts,text,shared}
   drills: {},        // {date:{xp,correct,total}} one daily drill per day
   seen: [],          // question ids already answered (built-in set)
@@ -163,6 +164,24 @@ export function setMsg(mid, id, patch) {
     if (patch === null) t.splice(i, 1); else { Object.assign(t[i], patch); for (const k in patch) if (patch[k] == null) delete t[i][k]; } });
 }
 export function clearThread(mid) { update(d => { d.threads[mid] = []; }); }
+// A finished conversation moves to Recents and the mentor starts fresh. Nothing is lost: it can be reopened.
+const finished = t => t.filter(x => !x.status);
+export function archiveThread(mid) {
+  update(d => {
+    const t = finished(d.threads[mid] || []), firstQ = t.find(x => x.role === 'user');
+    if (firstQ) {
+      const title = firstQ.text.replace(/\s+/g, ' ').trim();
+      d.recents = [{ id: uid(), mentorId: mid, title: title.length > 70 ? title.slice(0, 69).trimEnd() + '…' : title, ts: t[t.length - 1].ts, msgs: t }, ...(d.recents || [])].slice(0, 40);
+    }
+    d.threads[mid] = [];
+  });
+}
+export function openRecent(id) {
+  const r = (getState().recents || []).find(x => x.id === id); if (!r) return;
+  archiveThread(r.mentorId);
+  update(d => { d.recents = d.recents.filter(x => x.id !== id); d.threads[r.mentorId] = r.msgs; d.mentorId = r.mentorId; });
+}
+export function deleteRecent(id) { update(d => { d.recents = (d.recents || []).filter(x => x.id !== id); }); }
 
 // What lessons know about you: the parts of your story that let questions be set in your own world (no scores, no plan log).
 export function learnerContext(s) {

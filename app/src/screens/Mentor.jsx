@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { useStore, clearThread, update } from '../store.js';
-import { isFigure, LABEL, ARCHETYPES, FIGURES, PICS } from '../mentors.js';
+import { useStore, update, archiveThread, openRecent, deleteRecent, getState } from '../store.js';
+import { isFigure, LABEL, ARCHETYPES, FIGURES, PICS, mentorById } from '../mentors.js';
 import { useSession, errText, isPro } from '../api.js';
 import { currentMentor, talk, canListen, listen, useTalking } from '../talk.js';
-import { AppBar, Icon, Orb, toast } from '../ui.jsx';
-import { useDraft } from '../kit.jsx';
+import { AppBar, Icon, Orb, toast, Sheet } from '../ui.jsx';
+import { useDraft, ago } from '../kit.jsx';
 import { useLive, newActivity } from '../live.js';
 import { AccountForm } from './Me.jsx';
 
@@ -42,9 +42,37 @@ export default function Mentor() {
   const cut = (t, n = 34) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
   const pf = s.profile || {}, live = s.plan.filter(x => !x.archived);
   const chips = [pf.goal && `Next step toward “${cut(pf.goal)}”?`, pf.blocker && `Help me with “${cut(pf.blocker, 30)}”`, live[0] && `Make “${cut(live[0].title, 26)}” stick`].filter(Boolean);
-  // keep the newest message in view: scroll to the very end of the page, where the composer sits right under the thread
-  const last = thread[thread.length - 1];
-  useEffect(() => { requestAnimationFrame(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' })); }, [thread.length, busy, last && last.status]);
+  // No jumping to the bottom. Only a new message that lands out of sight is brought up, and a long reply
+  // is shown from its first line, so you read it from the top instead of being dropped at its end.
+  const last = thread[thread.length - 1], seen = useRef(thread.length), box = useRef(null);
+  useEffect(() => {
+    const grew = thread.length > seen.current; seen.current = thread.length;
+    const el = box.current; if (!grew || !el || el.offsetParent === null) return;
+    const rows = el.querySelectorAll('.bub-row'), node = rows[rows.length - 1]; if (!node) return;
+    const r = node.getBoundingClientRect(), floor = innerHeight - 190, top = 96;
+    if (r.bottom > floor) scrollBy({ top: Math.min(r.bottom - floor, r.top - top), behavior: 'smooth' });
+  }, [thread.length]);
+  // Done with a chat? Leave the Mentor tab (or the app) for over two minutes and it starts fresh; the old one is in Recents.
+  const [recentsOpen, setRecentsOpen] = useState(false);
+  useEffect(() => {
+    const AWAY = 2 * 6e4, onTab = () => /^#\/mentor(\?|$)/.test(location.hash);
+    let left = 0, was = onTab();
+    const fresh = () => { const st = getState(), mid = currentMentor(st).id, t = st.threads[mid] || [];
+      if (t.length && !t.some(x => x.status === 'sending')) { archiveThread(mid); seen.current = 0; } };
+    // opening the app: a chat whose last message is old is finished
+    { const st = getState(), t = st.threads[currentMentor(st).id] || [], l = t[t.length - 1]; if (l && Date.now() - l.ts > AWAY) fresh(); }
+    const route = () => { const now = onTab();
+      if (was && !now) left = Date.now();
+      if (!was && now && left && Date.now() - left > AWAY) fresh();
+      was = now; };
+    const vis = () => { if (!onTab()) return;
+      if (document.visibilityState === 'hidden') left = Date.now();
+      else if (left && Date.now() - left > AWAY) fresh(); };
+    addEventListener('hashchange', route); document.addEventListener('visibilitychange', vis);
+    return () => { removeEventListener('hashchange', route); document.removeEventListener('visibilitychange', vis); };
+  }, []);
+  const newChat = () => { archiveThread(m.id); seen.current = 0; scrollTo({ top: 0, behavior: 'smooth' }); toast('New chat. The last one is in Recents.'); };
+  const recents = s.recents || [];
   // a question handed over from Home (#/mentor?q=...) is sent once, then the address is cleaned
   useEffect(() => { const q = new URLSearchParams(location.hash.split('?')[1] || '').get('q'); if (q) { history.replaceState(null, '', '#/mentor'); send(q.slice(0, 300)); } }, []);
 
@@ -76,8 +104,11 @@ export default function Mentor() {
       <div class="card"><p class="body">Your mentor needs a free account to talk. It learns your goal and plan, checks your scores, and tells you what keeps slipping.</p></div>
       <div style={{ marginTop: 10 }}><AccountForm /></div>
     </div> : <>
-      <div style={{ flex: 1, marginTop: 18 }} aria-live="polite">
-        {thread.length > 4 && <div style={{ textAlign: 'center', marginBottom: 12 }}><button class="note" style={{ background: 'none', border: 0, cursor: 'pointer' }} onClick={() => { if (confirm('Clear this conversation from your phone?')) clearThread(m.id); }}>Clear conversation</button></div>}
+      <div style={{ flex: 1, marginTop: 18 }} aria-live="polite" ref={box}>
+        {(thread.length > 0 || recents.length > 0) && <div class="chat-tools">
+          <button type="button" class="chip-btn" onClick={() => setRecentsOpen(true)} disabled={!recents.length}><Icon n="clock" size={15} />Recents{recents.length ? ` · ${recents.length}` : ''}</button>
+          {thread.some(x => x.role === 'user') && <button type="button" class="chip-btn" onClick={newChat} disabled={busy}><Icon n="plus" size={15} />New chat</button>}
+        </div>}
         {thread.length === 0 && <div class="bub ai">Tell me what’s going on today. I can see your plan and your scores.</div>}
         {thread.map(x => <div key={x.id || x.ts} class={'bub-row' + (x.role === 'user' ? ' me' : '')}>
           <div class={'bub ' + (x.role === 'user' ? 'me' : 'ai') + (x.status ? ' ' + x.status : '')}>{x.text}</div>
@@ -94,6 +125,16 @@ export default function Mentor() {
         <input class="input" aria-label="Message your mentor" maxLength={1500} enterkeyhint="send" value={text} onInput={e => setText(e.currentTarget.value)} placeholder={rec ? 'Listening…' : 'Message your mentor'} />
         <button style={{ width: 52, padding: 0, flexShrink: 0 }} aria-label={busy ? 'Waiting for the reply' : 'Send'} disabled={busy || !text.trim()} class={"btn primary" + (text.trim() && !busy ? "" : " idle")}>{busy ? <span class="spin" /> : <Icon n="send" />}</button>
       </form>
+      <Sheet open={recentsOpen} onClose={() => setRecentsOpen(false)} title="Recent chats">
+        {recents.length === 0 ? <p class="faint">No past chats yet.</p> : <div class="recents">{recents.map(r => { const who = mentorById(r.mentorId, s.customMentor);
+          return <div class="rc" key={r.id}>
+            <button type="button" class="rc-open" onClick={() => { if (isFigure(who) && !isPro()) { toast(`Learn from ${who.name} is part of Pro.`); return; } openRecent(r.id); seen.current = r.msgs.length; setRecentsOpen(false); scrollTo({ top: 0 }); }}>
+              <Orb m={who} size={36} />
+              <span class="rc-txt"><b>{r.title}</b><small>{isFigure(who) ? who.name : who.name.replace(/^The /, '')} · {ago(r.ts)} · {r.msgs.length} messages</small></span>
+            </button>
+            <button type="button" class="icon-btn rc-del" aria-label="Delete this chat" onClick={() => { if (confirm('Delete this chat from your phone?')) deleteRecent(r.id); }}><Icon n="x" size={16} /></button>
+          </div>; })}</div>}
+      </Sheet>
     </>}
   </div>;
 }

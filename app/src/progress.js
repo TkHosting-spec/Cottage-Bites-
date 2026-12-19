@@ -28,7 +28,7 @@ export function level(s) {
 export const perfectDays = s => Object.keys(s.log || {}).filter(k => dayScore(s, k) >= 100).length;
 export const lessonsPassed = s => Object.values(s.lessons || {}).filter(x => x.passed).length;
 export const chaptersDone = s => { let n = 0; for (const [cat, chs] of Object.entries(CURRICULUM)) chs.forEach((_, ch) => { if ([0, 1, 2, 3].every(l => ((s.lessons || {})[lessonKey(cat, ch, l)] || {}).passed)) n++; }); return n; };
-export const mentorMsgs = s => Object.values(s.threads || {}).reduce((n, t) => n + t.filter(m => m.role === 'user').length, 0);
+export const mentorMsgs = s => [...Object.values(s.threads || {}), ...(s.recents || []).map(r => r.msgs)].reduce((n, t) => n + t.filter(m => m.role === 'user').length, 0);
 export const challengeCount = s => Object.keys(s.challenges || {}).length;
 const memberId = () => { const u = (getSession() || {}).user; return u ? u.id : 0; };
 
