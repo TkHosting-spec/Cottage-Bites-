@@ -83,8 +83,8 @@ export const fraction = (p, v) => Math.max(0, Math.min(1, (v || 0) / (p.target |
 export function setActual(pid, value, k = dk()) {
   update(d => { d.log[k] = d.log[k] || {}; if (value > 0) d.log[k][pid] = value; else delete d.log[k][pid]; });
 }
-export const fmtAmount = (p, v) => p.unit === 'done' ? (v >= 1 ? 'Done' : 'Not yet') : p.unit === 'min' ? fmtMin(v || 0) : `${v || 0} ${UNITS[p.unit]}`;
-export const fmtTarget = p => p.unit === 'done' ? 'Once' : p.unit === 'min' ? fmtMin(p.target) : `${p.target} ${UNITS[p.unit]}`;
+export const fmtAmount = (p, v) => p.unit === 'done' ? (v >= 1 ? 'Done' : 'Not yet') : p.unit === 'min' ? fmtMin(v || 0) : `${v || 0}${UNITS[p.unit] ? " " + UNITS[p.unit] : ""}`;
+export const fmtTarget = p => p.unit === 'done' ? 'Once' : p.unit === 'min' ? fmtMin(p.target) : `${p.target}${UNITS[p.unit] ? " " + UNITS[p.unit] : ""}`;
 export const fmtMin = m => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h}h ${r}m` : `${h}h`) : `${r}m`; };
 
 // ---------- the score: how much of today's plan you actually did, 0–100
@@ -113,16 +113,19 @@ export function rangeTotals(s, from, to) {
   return Object.values(out);
 }
 
-// A day counts toward the streak when that day's drill is finished.
-const counts = (s, k) => !!(s.drills && s.drills[k]);
+// A streak day is a day of real progress: at least one daily action fully done, or a lesson passed.
+// Opening the app doesn't count. Missing a day ends the run, but the record keeps every day you showed up.
+export const progressDay = (s, k) => !!(s.drills && s.drills[k]) || planFor(s, k).some(p => fraction(p, (s.log[k] || {})[p.id]) >= 1);
 export function streaks(s) {
-  const today = dk();
-  let cur = 0, k = counts(s, today) ? today : addDays(today, -1);
-  while (counts(s, k)) { cur++; k = addDays(k, -1); }
-  let best = cur, run = 0;
+  const today = dk(), on = progressDay(s, today);
+  let cur = 0, k = on ? today : addDays(today, -1);
+  while (progressDay(s, k)) { cur++; k = addDays(k, -1); }
+  let best = cur, run = 0, total = 0, prev = 0;
   const start = dk(new Date(s.createdAt));
-  for (let d = start; d <= today; d = addDays(d, 1)) { run = counts(s, d) ? run + 1 : 0; best = Math.max(best, run); }
-  return { current: cur, best };
+  for (let d = start; d <= today; d = addDays(d, 1)) { if (progressDay(s, d)) { run++; total++; } else { if (run) prev = run; run = 0; } best = Math.max(best, run); }
+  // after a break: how long the last run was, so the app can say "welcome back" instead of "you failed"
+  const lastRun = cur ? 0 : (progressDay(s, addDays(today, -1)) ? 0 : prev);
+  return { current: cur, best, today: on, total, lastRun };
 }
 // Weekly league points: the sum of this week's daily scores (Mon–Sun), up to 700.
 export function weekPoints(s) {

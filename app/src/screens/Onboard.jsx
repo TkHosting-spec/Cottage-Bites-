@@ -264,7 +264,7 @@ export default function Onboard() {
         </div>}
         <form class="composer" onSubmit={e => { e.preventDefault(); answer(text); }} style={{ display: 'flex', gap: 8 }}>
           <input class="input" autoFocus aria-label="Your answer" value={text} onInput={e => setText(e.currentTarget.value)} placeholder={cur.ph} maxLength={ai ? 600 : 200} />
-          <button class="btn primary" style={{ width: 52, padding: 0, flexShrink: 0 }} aria-label="Send" disabled={!text.trim() || typing}><Icon n="send" /></button>
+          <button style={{ width: 52, padding: 0, flexShrink: 0 }} aria-label="Send" disabled={typing} aria-disabled={!text.trim()} class={"btn primary" + (text.trim() ? "" : " idle")}><Icon n="send" /></button>
         </form>
       </div>}
   </div>;

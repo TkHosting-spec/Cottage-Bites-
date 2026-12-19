@@ -34,7 +34,7 @@ export default function Plan() {
   const s = useStore(), [edit, setEdit] = useState(null);
   const items = s.plan.filter(p => !p.archived);
   return <div class="page">
-    <Top back="score" title="Your plan" sub="What you intend to do. Your score is how much of it you actually did."
+    <Top back="goals" title="Your daily actions" sub="What you intend to do. Your score is how much of it you actually did."
       action={<button class="icon-btn" aria-label="Add to plan" onClick={() => setEdit({})}><Icon n="plus" /></button>} />
     {items.length === 0 ? <div class="card"><Empty icon="list" title="Your plan is empty" text="Add two or three things that move your goal forward."><button class="btn primary sm" onClick={() => setEdit({})}>Add the first one</button></Empty></div>
       : <div class="card flush">{items.map(p => <Row onClick={() => setEdit(p)} icon="list" title={p.title} sub={`${fmtTarget(p)} · ${daysText(p.days)}`} chev />)}</div>}

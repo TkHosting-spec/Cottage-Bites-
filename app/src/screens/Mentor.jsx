@@ -3,13 +3,15 @@ import { useStore, clearThread } from '../store.js';
 import { isFigure, LABEL } from '../mentors.js';
 import { useSession, errText, isPro } from '../api.js';
 import { currentMentor, talk, canListen, listen } from '../talk.js';
-import { Top, Icon, Orb, toast } from '../ui.jsx';
+import { AppBar, Icon, Orb, toast } from '../ui.jsx';
+import { useDraft } from '../kit.jsx';
+import { useLive, newActivity } from '../live.js';
 import { AccountForm } from './Me.jsx';
 
 export default function Mentor() {
-  const s = useStore(), ses = useSession(), m = currentMentor(s);
+  const s = useStore(), ses = useSession(), m = currentMentor(s), feedLive = useLive();
   const thread = s.threads[m.id] || [];
-  const [text, setText] = useState(''), [busy, setBusy] = useState(false), [rec, setRec] = useState(null);
+  const [text, setText, clearText] = useDraft('mentor'), [busy, setBusy] = useState(false), [rec, setRec] = useState(null);
   const end = useRef(null);
   // suggested questions come from this person's own goal, blocker and plan, never a stock list
   const cut = (t, n = 34) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
@@ -21,7 +23,7 @@ export default function Mentor() {
 
   const send = async v => {
     v = (v ?? text).trim(); if (!v || busy) return;
-    setText(''); setBusy(true);
+    clearText(); setBusy(true);
     try { await talk(v); } catch (e) { toast(errText(e)); } finally { setBusy(false); }
   };
   const mic = () => {
@@ -31,7 +33,7 @@ export default function Mentor() {
   };
 
   return <div class="page" style={{ display: 'flex', flexDirection: 'column', minHeight: '100dvh' }}>
-    <Top title="Mentor" action={<a class="icon-btn" href="#/mentors" aria-label="Change mentor"><Icon n="search" size={19} /></a>} />
+    <AppBar title="Mentor" signedIn={!!ses} bell={newActivity(feedLive)} name={ses ? ses.user.name : s.profile.name} action={<a class="icon-btn" href="#/mentors" aria-label="Change mentor"><Icon n="search" size={19} /></a>} />
     <div class="card hero" style={{ marginTop: -6, padding: 16, gap: 14 }}>
       <Orb m={m} size={52} live={busy} />
       <div style={{ flex: 1, minWidth: 0 }}>
@@ -56,7 +58,7 @@ export default function Mentor() {
       <form class="composer" onSubmit={e => { e.preventDefault(); send(); }} style={{ display: 'flex', gap: 8, position: 'sticky', bottom: 'calc(88px + var(--safe-b))', paddingTop: 10, background: 'var(--bg)' }}>
         {canListen() && <button type="button" class={'btn ' + (rec ? 'primary' : 'secondary')} style={{ width: 52, padding: 0, flexShrink: 0 }} aria-label={rec ? 'Stop listening' : 'Talk'} onClick={mic}><Icon n="mic" /></button>}
         <input class="input" aria-label="Message your mentor" maxLength={1500} value={text} onInput={e => setText(e.currentTarget.value)} placeholder={rec ? 'Listening…' : 'Message your mentor'} />
-        <button class="btn primary" style={{ width: 52, padding: 0, flexShrink: 0 }} aria-label="Send" disabled={!text.trim() || busy}><Icon n="send" /></button>
+        <button style={{ width: 52, padding: 0, flexShrink: 0 }} aria-label="Send" disabled={busy} aria-disabled={!text.trim()} class={"btn primary" + (text.trim() ? "" : " idle")}><Icon n="send" /></button>
       </form>
       {thread.length > 4 && <button class="note" style={{ background: 'none', border: 0, cursor: 'pointer', alignSelf: 'center' }} onClick={() => { if (confirm('Clear this conversation from your phone?')) clearThread(m.id); }}>Clear conversation</button>}
     </>}

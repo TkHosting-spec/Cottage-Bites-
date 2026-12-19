@@ -36,7 +36,7 @@ export default function Story() {
   const [stone, setStone] = useState('');
   const addStone = e => { e.preventDefault(); const t = stone.trim(); if (!t) return; update(d => { (d.milestones = d.milestones || []).push({ id: uid(), title: t.slice(0, 90), done: false }); }); setStone(''); };
   return <div class="page">
-    <Top title="My story" back="you" />
+    <Top title="My story" back="profile" />
     <p class="note" style={{ margin: '0 4px 18px' }}><Icon n="lock" size={14} /> Your story stays on this phone{s.syncedAt ? ' and in your private account' : ''}. Your guide, dashboard and daily reminders are built only from what’s here.</p>
     {STORY.map(([ch, fields]) => <section class="card st-ch">
       <div class="kicker">{ch}</div>

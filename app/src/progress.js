@@ -119,7 +119,8 @@ export function mentorNote(s) {
   else if (pf.belief && new Date().getDate() % 3 === 0) text = `You once said “${pf.belief}”. Today’s plan is a small test of that. Start with “${left[0].title}” and let the result answer it.`;
   else if (pf.blocker) text = `You told me “${pf.blocker}” gets in the way. Today, do “${left[0].title}” before it gets a vote.`;
   else text = `First move today: “${left[0].title}”. The rest gets easier once that’s done.`;
-  if (st.current >= 3 && !(s.drills || {})[today]) text += ` Your ${st.current}-day streak needs one lesson.`;
+  if (st.current >= 3 && !st.today) text += ` Your ${st.current}-day streak needs one finished action or a lesson today.`;
+  else if (!st.current && st.lastRun >= 3) text = `Welcome back. Your ${st.lastRun}-day run is part of your record and nothing erases it. ` + text;
   const cut = (t, n = 30) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
   const asks = [
     left[0] ? `Help me get “${cut(left[0].title, 24)}” done` : 'Plan my day with me',
@@ -161,4 +162,60 @@ export function storyLines(pf = {}) {
   if (pf.priority) L.push(`Your one priority this month: ${q(pf.priority)}.`);
   if (pf.strengths) L.push(`You said you’re good at ${q(pf.strengths)}. Use it today.`);
   return L;
+}
+
+// ---------- personalised insights from the user's own record (no guesses: each needs enough real data)
+const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export function insights(s) {
+  const today = dk(), out = [];
+  const days = Array.from({ length: 56 }, (_, i) => addDays(today, -i - 1)).map(k => ({ k, sc: dayScore(s, k) })).filter(d => d.sc != null);
+  if (days.length < 3) return { ready: false, need: 3 - days.length, items: [] };
+  // best and weakest weekday (needs at least two samples per weekday)
+  const by = Array.from({ length: 7 }, () => []);
+  for (const d of days) by[new Date(d.k + 'T12:00').getDay()].push(d.sc);
+  const wk = by.map((a, i) => ({ i, n: a.length, v: a.length ? a.reduce((x, y) => x + y, 0) / a.length : null })).filter(x => x.n >= 2);
+  if (wk.length >= 3) {
+    wk.sort((a, b) => b.v - a.v);
+    const hi = wk[0], lo = wk[wk.length - 1];
+    if (hi.v - lo.v >= 15) out.push({ icon: 'score', title: `${WD[hi.i]}s are your strongest day`, text: `You keep ${Math.round(hi.v)}% of your plan on ${WD[hi.i]}s and ${Math.round(lo.v)}% on ${WD[lo.i]}s. Make ${WD[lo.i]}’s plan smaller, or move your hardest task to ${WD[hi.i]}.` });
+  }
+  // the plan item that slips most (last 14 days)
+  const slip = {};
+  for (let i = 1; i <= 14; i++) { const k = addDays(today, -i), l = s.log[k] || {}; for (const p of planFor(s, k)) { const o = slip[p.id] = slip[p.id] || { p, n: 0, kept: 0 }; o.n++; o.kept += fraction(p, l[p.id]) >= 1 ? 1 : 0; } }
+  const worst = Object.values(slip).filter(o => o.n >= 4).sort((a, b) => a.kept / a.n - b.kept / b.n)[0];
+  if (worst && worst.kept / worst.n < .6) out.push({ icon: 'list', title: `“${worst.p.title}” keeps slipping`, text: `Done on ${worst.kept} of the last ${worst.n} days it was planned. Try a smaller target for two weeks, then build it back up.`, ask: `“${worst.p.title}” keeps slipping. Help me fix it.` });
+  // this week vs last week
+  const avgOf = (a, b) => { const v = []; for (let i = a; i < b; i++) { const x = dayScore(s, addDays(today, -i)); if (x != null) v.push(x); } return v.length ? Math.round(v.reduce((x, y) => x + y, 0) / v.length) : null; };
+  const w1 = avgOf(0, 7), w0 = avgOf(7, 14);
+  if (w1 != null && w0 != null && Math.abs(w1 - w0) >= 5) out.push({ icon: 'bolt', title: w1 > w0 ? `Up ${w1 - w0} points on last week` : `Down ${w0 - w1} points on last week`, text: w1 > w0 ? `You’re keeping ${w1}% of your plan, up from ${w0}%. Whatever changed, keep it.` : `You’re keeping ${w1}% of your plan, down from ${w0}%. One fully kept day resets the trend.` });
+  // a stepping stone with a deadline coming up, or missed
+  const due = (s.milestones || []).filter(m => !m.done && m.due).sort((a, b) => a.due.localeCompare(b.due))[0];
+  if (due) { const n = Math.round((Date.parse(due.due + 'T12:00') - Date.parse(today + 'T12:00')) / 864e5);
+    if (n <= 7) out.push({ icon: 'trophy', title: n < 0 ? `“${due.title}” is ${-n} ${n === -1 ? 'day' : 'days'} overdue` : n === 0 ? `“${due.title}” is due today` : `“${due.title}” is due in ${n} ${n === 1 ? 'day' : 'days'}`, text: n < 0 ? 'Pick a new date you’ll actually hit, or break it into a smaller stone.' : 'Put one task for it on today’s plan.', ask: `Help me hit “${due.title}” on time.` }); }
+  return { ready: true, items: out.slice(0, 3) };
+}
+
+// ---------- growth timeline: real moments from the record, newest first
+export function timeline(s) {
+  const ev = [];
+  ev.push({ ts: s.createdAt, icon: 'star', title: 'Started Proof', text: s.profile && s.profile.goal ? `Goal: ${s.profile.goal}` : '' });
+  for (const m of s.milestones || []) if (m.done && m.doneAt) ev.push({ ts: m.doneAt, icon: 'trophy', title: 'Stepping stone reached', text: m.title });
+  for (const [id, ts] of Object.entries(s.badges || {})) { const b = badgeById(id); if (b && ts) ev.push({ ts, icon: b[3], title: `Earned “${b[1]}”`, text: b[2] }); }
+  for (const w of s.wins || []) ev.push({ ts: w.ts, icon: 'flame', title: w.shared ? 'Shared a win' : 'Logged a win', text: w.text });
+  for (const [k, x] of Object.entries(s.lessons || {})) if (x.passed && x.ts && x.first !== false) ev.push({ ts: x.ts, icon: 'spark', title: 'Passed a lesson', text: `${x.best}/${x.total || 12} correct` });
+  return ev.filter(e => e.ts).sort((a, b) => b.ts - a.ts);
+}
+
+// ---------- smart reminders: what still needs doing today, in order of what matters most
+export function reminders(s) {
+  const today = dk(), h = new Date().getHours(), st = streaks(s), out = [];
+  const left = planFor(s, today).filter(p => fraction(p, (s.log[today] || {})[p.id]) < 1);
+  const rm = s.reminders || { on: true, hour: 19 };
+  if (rm.on === false) return [];
+  if (st.current > 0 && !st.today && h >= Math.min(rm.hour, 20)) out.push({ icon: 'flame', text: `Your ${st.current}-day streak needs one finished action or a lesson before midnight.`, href: '#/goals?t=today' });
+  if (!st.current && st.lastRun >= 2 && h >= 8) out.push({ icon: 'flame', text: `Fresh start: finish one action today to begin your next run. Your best is ${st.best} days.`, href: '#/goals?t=today' });
+  if (left.length && h >= rm.hour) out.push({ icon: 'list', text: `${left.length} ${left.length === 1 ? 'thing' : 'things'} left on today’s plan. Start with “${left[0].title}”.`, href: '#/goals?t=today' });
+  const due = (s.milestones || []).find(m => !m.done && m.due === today);
+  if (due) out.push({ icon: 'trophy', text: `“${due.title}” is due today.`, href: '#/goals' });
+  return out;
 }

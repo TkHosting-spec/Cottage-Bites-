@@ -2,12 +2,12 @@
 // the "confirm your email" banner and the account card on the You tab.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { googleConfig, googleLogin, signup, login, forgotPassword, verifyEmail, resetPassword, resendVerify, changePassword, addEmail, logout, deleteAccount, refreshMe, useSession, errText, passwordIssue, emailOk } from '../api.js';
-import { Icon, toast } from '../ui.jsx';
+import { Icon, toast, Spin } from '../ui.jsx';
 
 function Pw({ label, value, onInput, auto, show, setShow, invalid, id }) {
   return <label class="field af-field"><span>{label}</span>
     <span class="af-pw">
-      <input id={id} class={'input' + (invalid ? ' bad' : '')} type={show ? 'text' : 'password'} autocomplete={auto} value={value} onInput={e => onInput(e.currentTarget.value)} maxLength={128} aria-invalid={invalid ? 'true' : 'false'} />
+      <input id={id} aria-label={label} class={'input' + (invalid ? ' bad' : '')} type={show ? 'text' : 'password'} autocomplete={auto} value={value} onInput={e => onInput(e.currentTarget.value)} maxLength={128} aria-invalid={invalid ? 'true' : 'false'} />
       {setShow && <button type="button" class="af-eye" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}>{show ? 'Hide' : 'Show'}</button>}
     </span>
   </label>;
@@ -90,7 +90,7 @@ export function AuthForm({ initial = 'signup', onDone, compact }) {
     {mism && <small class="af-err-inline">The passwords don’t match yet.</small>}
     {mode === 'login' && <button type="button" class="link-btn af-forgot" onClick={() => sw('forgot')}>Forgot password?</button>}
     {msg && <p role="alert" class="af-msg">{msg}</p>}
-    <button class="btn primary block af-go" disabled={busy}>{busy ? 'One moment…' : mode === 'signup' ? 'Create my account' : mode === 'login' ? 'Log in' : 'Send reset link'}</button>
+    <button class="btn primary block af-go" disabled={busy}>{busy ? <><Spin />{mode === 'signup' ? 'Creating your account' : mode === 'login' ? 'Logging in' : 'Sending'}</> : mode === 'signup' ? 'Create my account' : mode === 'login' ? 'Log in' : 'Send reset link'}</button>
     {mode === 'forgot' && <button type="button" class="link-btn" style={{ alignSelf: 'center' }} onClick={() => sw('login')}>Back to log in</button>}
     {mode === 'signup' && <p class="af-note"><Icon n="lock" size={13} /> Your password is encrypted and never stored as text. Your story, goals and progress are private to your account. 13+ only.</p>}
   </form>;
@@ -137,7 +137,7 @@ export function AuthLink({ kind, onClose }) {
         {pw && <small class={'af-hint ' + (passwordIssue(pw) ? 'warn' : 'ok')}>{passwordIssue(pw) || 'Looks good'}</small>}
         <Pw label="Confirm new password" value={pw2} onInput={setPw2} auto="new-password" show={show} invalid={pw2 && pw !== pw2} />
         {msg && <p role="alert" class="af-msg">{msg}</p>}
-        <button class="btn primary block af-go" disabled={busy}>{busy ? 'One moment…' : 'Save new password'}</button>
+        <button class="btn primary block af-go" disabled={busy}>{busy ? <><Spin />Saving</> : 'Save new password'}</button>
       </form>}
       {kind === 'reset' && state === 'done' && <><span class="af-ic ok"><Icon n="check" size={22} sw={2.6} /></span><h2 class="af-h">Password changed</h2><p class="af-p">You’re logged in on this device. Every other device has been signed out.</p><button class="btn primary block" onClick={close}>Open Proof</button></>}
       {state === 'error' && <><span class="af-ic bad"><Icon n="x" size={22} sw={2.6} /></span><h2 class="af-h">That link didn’t work</h2><p class="af-p">{msg || 'This link has expired or has already been used.'} {kind === 'reset' ? 'Ask for a new one from the log in screen.' : 'You can send a new one from the You tab.'}</p><button class="btn secondary block" onClick={close}>Open Proof</button></>}
@@ -187,7 +187,7 @@ export function AccountCard() {
         {pw && <small class={'af-hint ' + (passwordIssue(pw, u.email, u.fullName) ? 'warn' : 'ok')}>{passwordIssue(pw, u.email, u.fullName) || 'Looks good'}</small>}
         <Pw label="Confirm new password" value={pw2} onInput={setPw2} auto="new-password" invalid={pw2 && pw !== pw2} />
         {msg && <p role="alert" class="af-msg">{msg}</p>}
-        <button class="btn primary block" disabled={busy}>{busy ? 'One moment…' : 'Change password'}</button>
+        <button class="btn primary block" disabled={busy}>{busy ? <><Spin />Saving</> : 'Change password'}</button>
       </form>}
       <button class="li" onClick={async () => { await logout(); toast('Logged out. Your data is saved in your account.'); location.hash = '#/'; }}><span class="ic"><Icon n="out" /></span><span class="tx"><b>Log out</b><small>Saves everything to your account, then clears this phone</small></span></button>
       <button class="li" onClick={async () => { if (!confirm('Log out on every device, including this one?')) return; await logout(true); toast('Logged out everywhere.'); location.hash = '#/'; }}><span class="ic"><Icon n="globe" /></span><span class="tx"><b>Log out everywhere</b><small>Ends every session on every device</small></span></button>

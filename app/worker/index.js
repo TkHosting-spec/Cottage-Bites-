@@ -54,7 +54,7 @@ const isPro = u => u.pro_until > Date.now();
 const x0 = b => typeof b.username === 'string' && b.username.length > 0;
 const NAME_OK = /^[\p{L}\p{M}][\p{L}\p{M} .'’&-]{1,59}$/u, FSLUG = /^[a-z0-9-]{2,40}$/;
 const slugOf = n => n.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
-const pub = u => ({ id: u.id, name: u.username, league: u.league, leagueName: LEAGUES[u.league], streak: u.streak, best: u.best_streak, integrity: u.integrity, pro: isPro(u), goal: u.goal || '', theme: isPro(u) ? (u.theme || 'night') : 'night' });
+const pub = u => ({ id: u.id, name: u.username, league: u.league, leagueName: LEAGUES[u.league], streak: u.streak, best: u.best_streak, integrity: u.integrity, pro: isPro(u), goal: u.show_goal === 0 ? '' : (u.goal || ''), bio: u.bio || '', theme: isPro(u) ? (u.theme || 'night') : 'night' });
 const FREE_AI = 8, PRO_AI = 150;
 const pair = (x, y) => x < y ? [x, y] : [y, x];
 const today = () => new Date().toISOString().slice(0, 10);
@@ -128,6 +128,11 @@ async function route(req, env, url, p) {
       return json({ ok: r.meta.changes === 1 });
     }
     const x = b.username ? await env.DB.prepare('SELECT * FROM users WHERE username = ?').bind(b.username).first() : null;
+    if (p === '/api/admin/legal-reports') {
+      if (b.close) await env.DB.prepare("UPDATE legal_reports SET status = 'closed' WHERE id = ?").bind(+b.close).run();
+      const r = await env.DB.prepare("SELECT id, kind, subject, details, contact, created_at, status FROM legal_reports WHERE status = 'open' ORDER BY id DESC LIMIT 200").all();
+      return json({ reports: r.results });
+    }
     if (p === '/api/admin/figure-requests') {
       const r = await env.DB.prepare(`SELECT slug, MIN(name) AS name, COUNT(*) AS votes, MIN(created_at) AS first FROM figure_requests WHERE status = 'pending' GROUP BY slug ORDER BY votes DESC, first LIMIT 200`).all();
       return json({ pending: r.results });
@@ -207,6 +212,24 @@ async function route(req, env, url, p) {
     return json({ day, members: members.n, active: active.n, joined: joined.n, challenge: chal.n, wins: wins.n, recent: recent.results, streaks: top.results, leagues: LEAGUES });
   }
 
+  // ---------- legal: IP infringement, privacy requests, safety and general contact. Open to anyone (rights holders may not have accounts).
+  if (p === '/api/legal' && M === 'POST') {
+    const b = await body(req);
+    const kind = ['ip', 'privacy', 'safety', 'contact'].includes(b.kind) ? b.kind : null;
+    const details = typeof b.details === 'string' ? b.details.trim().slice(0, 4000) : '';
+    const subject = typeof b.subject === 'string' ? b.subject.trim().slice(0, 300) : '';
+    const contact = typeof b.contact === 'string' ? b.contact.trim().slice(0, 254) : '';
+    if (!kind || details.length < 10) return err('bad_report');
+    if (kind === 'ip' && !contact) return err('need_contact');
+    const day = today(), ip = await sha('legal:' + day + ':' + (req.headers.get('cf-connecting-ip') || 'local'));  // daily salted hash, never the raw address
+    const used = await env.DB.prepare('INSERT INTO ip_usage (ip, day, n) VALUES (?, ?, 1) ON CONFLICT(ip, day) DO UPDATE SET n = n + 1 RETURNING n').bind(ip, day).first();
+    if (used && used.n > 10) return err('too_many_attempts', 429);
+    const lu = await userFrom(req, env);
+    const r = await env.DB.prepare('INSERT INTO legal_reports (user_id, kind, subject, details, contact, created_at) VALUES (?, ?, ?, ?, ?, ?) RETURNING id')
+      .bind(lu ? lu.id : null, kind, subject, details, contact, Date.now()).first();
+    return json({ ok: true, ref: 'PR-' + String(r.id).padStart(5, '0') });
+  }
+
   if (p === '/api/figures' && M === 'GET') {
     const r = await env.DB.prepare('SELECT slug, name, known, cats FROM figures ORDER BY name LIMIT 500').all();
     return json({ figures: r.results.map(x => ({ id: 'c-' + x.slug, name: x.name, known: x.known, cats: JSON.parse(x.cats || '[]'), custom: true })) });
@@ -223,7 +246,7 @@ async function route(req, env, url, p) {
     const canPost = !!u.email_verified && (ws[1] === 'world' || ws[1] === `league-${u.league}` || ws[1].startsWith('dm-'));
     const stub = env.CHAT.get(env.CHAT.idFromName(ws[1]));
     const h = new Headers(req.headers);
-    h.set('x-user', JSON.stringify({ ...pub(u), canPost }));
+    h.set('x-user', JSON.stringify({ ...pub(u), canPost, room: ws[1] }));
     return stub.fetch(new Request('https://chat/ws', { headers: h }));
   }
 
@@ -231,7 +254,7 @@ async function route(req, env, url, p) {
 
   if (p === '/api/me' && M === 'GET') {
     u = await settle(env, u);
-    return json({ user: { ...pub(u), admin: !!u.admin, email: u.email || '', fullName: u.full_name || '', verified: !!u.email_verified }, lastMove: u.lastMove || 0, week: weekKey(), leagues: LEAGUES, billing: !!env.BILLING_PROVIDER });
+    return json({ user: { ...pub(u), admin: !!u.admin, email: u.email || '', fullName: u.full_name || '', verified: !!u.email_verified, showGoal: u.show_goal !== 0, google: !!u.google_sub }, lastMove: u.lastMove || 0, week: weekKey(), leagues: LEAGUES, billing: !!env.BILLING_PROVIDER });
   }
 
   if (p === '/api/account' && M === 'DELETE') {
@@ -246,6 +269,8 @@ async function route(req, env, url, p) {
       env.DB.prepare('DELETE FROM ai_usage WHERE user_id IN (?, ?)').bind(u.id, -u.id),
       env.DB.prepare('DELETE FROM figure_requests WHERE user_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM challenge_done WHERE user_id = ?').bind(u.id),
+      env.DB.prepare('DELETE FROM dm_threads WHERE a = ? OR b = ?').bind(u.id, u.id),
+      env.DB.prepare('UPDATE legal_reports SET user_id = NULL WHERE user_id = ?').bind(u.id),
       env.DB.prepare('UPDATE users SET partner_id = NULL WHERE partner_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id)
     ]);
@@ -292,10 +317,12 @@ async function route(req, env, url, p) {
     const x = await env.DB.prepare('SELECT * FROM users WHERE id = ? AND banned = 0').bind(+prof[1]).first();
     if (!x) return err('not_found', 404);
     const s = await env.DB.prepare('SELECT stars FROM scores WHERE user_id = ? AND week = ?').bind(x.id, weekKey()).first();
-    const wins = await env.DB.prepare('SELECT id, text, created_at ts, respects FROM posts WHERE user_id = ? AND hidden = 0 ORDER BY id DESC LIMIT 3').bind(x.id).all();
+    const wins = await env.DB.prepare('SELECT id, text, created_at ts, respects FROM posts WHERE user_id = ? AND hidden = 0 ORDER BY id DESC LIMIT 6').bind(x.id).all();
+    const cnt = await env.DB.prepare(`SELECT (SELECT COUNT(*) FROM friends WHERE (a = ?1 OR b = ?1) AND status = 'friends') friends,
+      (SELECT COUNT(*) FROM posts WHERE user_id = ?1 AND hidden = 0) posts, (SELECT COALESCE(SUM(respects), 0) FROM posts WHERE user_id = ?1 AND hidden = 0) respects`).bind(x.id).first();
     let friend = 'none';
     if (x.id !== u.id) { const [a, b] = pair(u.id, x.id); const f = await env.DB.prepare('SELECT status, requester FROM friends WHERE a = ? AND b = ?').bind(a, b).first(); if (f) friend = f.status === 'friends' ? 'friends' : f.requester === u.id ? 'sent' : 'received'; }
-    return json({ ...pub(x), weekStars: s ? s.stars : 0, since: x.created_at, wins: wins.results, friend, me: x.id === u.id });
+    return json({ ...pub(x), weekStars: s ? s.stars : 0, since: x.created_at, wins: wins.results, friend, me: x.id === u.id, counts: cnt, verified: !!x.email_verified });
   }
 
   // ---------- chat history + reports
@@ -318,7 +345,10 @@ async function route(req, env, url, p) {
     const b = await body(req);
     const goal = typeof b.goal === 'string' ? clean(b.goal.replace(/\s+/g, ' ').trim()).slice(0, 120) : null;
     const theme = typeof b.theme === 'string' && /^[a-z]{2,12}$/.test(b.theme) && isPro(u) ? b.theme : null;
-    await env.DB.prepare('UPDATE users SET goal = COALESCE(?, goal), theme = COALESCE(?, theme) WHERE id = ?').bind(goal, theme, u.id).run();
+    const bio = typeof b.bio === 'string' ? clean(b.bio.replace(/\s+/g, ' ').trim()).slice(0, 160) : null;
+    if (bio && LINK.test(bio)) return err('no_links');
+    const sg = typeof b.showGoal === 'boolean' ? (b.showGoal ? 1 : 0) : null;
+    await env.DB.prepare('UPDATE users SET goal = COALESCE(?, goal), theme = COALESCE(?, theme), bio = COALESCE(?, bio), show_goal = COALESCE(?, show_goal) WHERE id = ?').bind(goal, theme, bio, sg, u.id).run();
     return json({ ok: true });
   }
 
@@ -384,6 +414,40 @@ async function route(req, env, url, p) {
     return json({ name, slug, status: 'pending' });
   }
 
+  // ---------- people search (by public username)
+  if (p === '/api/users' && M === 'GET') {
+    const q = (url.searchParams.get('q') || '').trim().slice(0, 20);
+    if (q.length < 2) return json({ users: [] });
+    const like = q.replace(/[\\%_]/g, c => '\\' + c) + '%';   // usernames contain underscores: escape LIKE wildcards instead of dropping them
+    const r = await env.DB.prepare(`SELECT * FROM users WHERE banned = 0 AND id != ? AND username LIKE ? ESCAPE '\\' ORDER BY (username = ?) DESC, streak DESC LIMIT 20`).bind(u.id, like, q).all();
+    return json({ users: r.results.map(pub) });
+  }
+
+  // ---------- inbox: every private conversation with its last message, plus friends you haven't messaged yet
+  if (p === '/api/inbox' && M === 'GET') {
+    const t = await env.DB.prepare(`SELECT d.room, d.last_text, d.last_uid, d.last_ts, x.* FROM dm_threads d JOIN users x ON x.id = CASE WHEN d.a = ?1 THEN d.b ELSE d.a END
+      WHERE (d.a = ?1 OR d.b = ?1) AND x.banned = 0 ORDER BY d.last_ts DESC LIMIT 100`).bind(u.id).all();
+    return json({ threads: t.results.map(x => ({ room: x.room, last: x.last_text, lastMine: x.last_uid === u.id, ts: x.last_ts, user: pub(x) })), league: u.league });
+  }
+
+  // ---------- activity: what happened to you while you were away (real events only)
+  if (p === '/api/activity' && M === 'GET') {
+    const since = Date.now() - 14 * 864e5;
+    const [reqs, resp, msgs] = await Promise.all([
+      env.DB.prepare(`SELECT f.created_at ts, x.* FROM friends f JOIN users x ON x.id = f.requester WHERE (f.a = ?1 OR f.b = ?1) AND f.status = 'pending' AND f.requester != ?1 AND x.banned = 0 ORDER BY f.created_at DESC LIMIT 30`).bind(u.id).all(),
+      env.DB.prepare(`SELECT r.created_at ts, p.id post, p.text, x.* FROM respects r JOIN posts p ON p.id = r.post_id JOIN users x ON x.id = r.user_id
+        WHERE p.user_id = ?1 AND r.user_id != ?1 AND r.created_at > ?2 AND x.banned = 0 ORDER BY r.created_at DESC LIMIT 30`).bind(u.id, since).all(),
+      env.DB.prepare(`SELECT d.room, d.last_text, d.last_ts ts, x.* FROM dm_threads d JOIN users x ON x.id = d.last_uid
+        WHERE (d.a = ?1 OR d.b = ?1) AND d.last_uid != ?1 AND d.last_ts > ?2 ORDER BY d.last_ts DESC LIMIT 30`).bind(u.id, since).all()
+    ]);
+    const items = [
+      ...reqs.results.map(x => ({ kind: 'request', ts: x.ts, user: pub(x) })),
+      ...resp.results.map(x => ({ kind: 'respect', ts: x.ts, post: x.post, text: x.text, user: pub(x) })),
+      ...msgs.results.map(x => ({ kind: 'message', ts: x.ts, room: x.room, text: x.last_text, user: pub(x) }))
+    ].sort((a, b) => b.ts - a.ts).slice(0, 50);
+    return json({ items });
+  }
+
   // ---------- friends
   if (p === '/api/friends' && M === 'GET') {
     const r = await env.DB.prepare(`SELECT f.status, f.requester, u.* FROM friends f JOIN users u ON u.id = CASE WHEN f.a = ? THEN f.b ELSE f.a END
@@ -438,7 +502,7 @@ async function route(req, env, url, p) {
     const id = +po[1];
     if (po[2] === 'respect') {
       const had = await env.DB.prepare('DELETE FROM respects WHERE post_id = ? AND user_id = ? RETURNING post_id').bind(id, u.id).first();
-      if (!had) await env.DB.prepare('INSERT OR IGNORE INTO respects (post_id, user_id) VALUES (?, ?)').bind(id, u.id).run();
+      if (!had) await env.DB.prepare('INSERT OR IGNORE INTO respects (post_id, user_id, created_at) VALUES (?, ?, ?)').bind(id, u.id, Date.now()).run();
       await env.DB.prepare('UPDATE posts SET respects = (SELECT COUNT(*) FROM respects WHERE post_id = ?) WHERE id = ?').bind(id, id).run();
       return json({ mine: !had });
     }

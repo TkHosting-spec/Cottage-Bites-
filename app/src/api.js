@@ -15,12 +15,28 @@ export function useSession() {
 export const isPro = () => !!(session && session.user && session.user.pro);
 
 export class ApiError extends Error { constructor(code, status) { super(code); this.code = code; this.status = status; } }
+
+// ---------- server health: a failed request or a 5xx marks our server as having trouble; any good answer clears it
+let health = { down: false, since: 0 };
+const hsubs = new Set();
+function setDown(d) { if (health.down === d) return; health = { down: d, since: d ? Date.now() : 0 }; hsubs.forEach(f => f(health)); }
+export const getHealth = () => health;
+export function useHealth() {
+  const [h, set] = useState(health);
+  useEffect(() => { hsubs.add(set); set(health); return () => hsubs.delete(set); }, []);
+  return h;
+}
+export async function pingServer() {
+  try { const r = await fetch('/api/auth/config', { cache: 'no-store' }); setDown(r.status >= 500); return r.ok; }
+  catch { setDown(true); return false; }
+}
 async function call(path, { method = 'GET', body, auth = true } = {}) {
   const headers = { 'content-type': 'application/json' };
   if (auth && session) headers.authorization = 'Bearer ' + session.token;
   let res;
   try { res = await fetch('/api' + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }); }
-  catch { throw new ApiError('offline', 0); }
+  catch { setDown(true); throw new ApiError('offline', 0); }
+  setDown(res.status >= 500);
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && auth && session) setSession(null);
   if (!res.ok) throw new ApiError(data.error || 'error', res.status);
@@ -119,6 +135,10 @@ export const requestFigure = name => call('/figure-requests', { method: 'POST', 
 export const interview = (messages, known = {}, finish = false) => call('/interview', { method: 'POST', body: { messages, known, finish, turns: messages.filter(m => m.role === 'user').length }, auth: false });
 export const askMentor = (mentor, messages, context) => call('/mentor', { method: 'POST', body: { mentor, messages, context } });
 export const friends = () => call('/friends');
+export const searchUsers = q => call('/users?q=' + encodeURIComponent(q));
+export const inbox = () => call('/inbox');
+export const activity = () => call('/activity');
+export const sendLegal = b => call('/legal', { method: 'POST', body: b, auth: !!session });
 export const addFriend = b => call('/friends', { method: 'POST', body: b });
 export const removeFriend = id => call('/friends/' + id, { method: 'DELETE' });
 export const feed = scope => call('/feed?scope=' + scope);
@@ -159,6 +179,8 @@ export const ERR = {
   wrong_login: 'That email and password don’t match an account.',
   wrong_password: 'Your current password is wrong.',
   too_many_attempts: 'Too many attempts. Wait a few minutes and try again.',
+  bad_report: 'Add a few more details so we can act on it.',
+  need_contact: 'Add an email address so we can reply to you about the claim.',
   google_off: 'Google sign-in isn’t switched on yet. Use your email for now.',
   google_failed: 'Google sign-in didn’t work. Try again, or use your email.',
   google_unverified: 'That Google account has no confirmed email. Use your email instead.',

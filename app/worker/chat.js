@@ -5,8 +5,8 @@ const BAD = ['fuck', 'shit', 'cunt', 'nigg', 'faggot', 'retard', 'whore', 'slut'
 export const clean = t => BAD.reduce((s, w) => s.replace(new RegExp(w + '\\w*', 'gi'), m => m[0] + '•'.repeat(m.length - 1)), t);
 
 export class ChatRoom {
-  constructor(state) {
-    this.state = state;
+  constructor(state, env) {
+    this.state = state; this.env = env;
     this.last = new Map();
   }
   async history() { return (await this.state.storage.get('msgs')) || []; }
@@ -45,7 +45,7 @@ export class ChatRoom {
     const user = ws.deserializeAttachment();
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (m.type !== 'say') return;
-    const send = (o) => ws.send(JSON.stringify(o));
+    const send = (o) => ws.send(JSON.stringify({ ...o, cid: typeof m.cid === 'string' ? m.cid.slice(0, 40) : undefined }));
     if (!user.canPost) return send({ type: 'error', error: 'read_only' });
     let text = String(m.text || '').replace(/\s+/g, ' ').trim();
     if (!text) return;
@@ -58,7 +58,14 @@ export class ChatRoom {
     const msgs = await this.history();
     msgs.push(msg);
     await this.state.storage.put('msgs', msgs.slice(-KEEP));
-    this.broadcast({ type: 'msg', msg });
+    this.broadcast({ type: 'msg', msg, cid: typeof m.cid === 'string' ? m.cid.slice(0, 40) : undefined });
+    // private conversations feed the inbox: the last message and when it was sent
+    const dm = /^dm-(\d+)-(\d+)$/.exec(user.room || '');
+    if (dm && this.env && this.env.DB) {
+      try { await this.env.DB.prepare(`INSERT INTO dm_threads (room, a, b, last_text, last_uid, last_ts) VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT(room) DO UPDATE SET last_text = excluded.last_text, last_uid = excluded.last_uid, last_ts = excluded.last_ts`)
+        .bind(user.room, +dm[1], +dm[2], msg.text.slice(0, 160), user.id, now).run(); } catch {}
+    }
   }
   async webSocketClose(ws) { this.broadcast({ type: 'online', online: Math.max(0, this.state.getWebSockets().length - 1) }); }
   async webSocketError(ws) { try { ws.close(); } catch {} }

@@ -30,8 +30,8 @@ export function TodayPlan({ s, k = dk(), title }) {
   const [open, setOpen] = useState(null);
   const tap = (p, e) => { if (p.unit === 'done') { const on = fraction(p, l[p.id]) < 1; setActual(p.id, on ? 1 : 0, k); pushScore(); if (on) { haptic(14); burst(e.currentTarget.querySelector('.ck')); } } else setOpen(p); };
   return <>
-    <Section title={title || (k === dk() ? 'Plan → Proof' : 'That day')} action={<a href="#/plan">Edit plan</a>}>
-      {items.length === 0 ? <div class="card"><Empty icon="list" title="No plan for this day" text="Add what you intend to do. Then log what you actually did."><a class="btn primary sm" href="#/plan">Add to plan</a></Empty></div>
+    <Section title={title || (k === dk() ? 'Plan → Proof' : 'That day')} action={<a href="#/plan">Edit actions</a>}>
+      {items.length === 0 ? <div class="card"><Empty icon="list" title="No actions for this day" text="Add the daily actions that move your goal forward. Then log what you actually did."><a class="btn primary sm" href="#/plan">Add a daily action</a></Empty></div>
         : <div class="card flush">{items.map(p => { const v = l[p.id] || 0, f = fraction(p, v);
           return <button class={'li' + (f >= 1 ? ' kept' : '')} onClick={e => tap(p, e)} aria-label={`${p.title}: ${fmtAmount(p, v)} of ${fmtTarget(p)}`}>
             <span class={'ck' + (f >= 1 ? ' on' : '')}>{f >= 1 ? <Icon n="check" size={16} sw={2.6} /> : f > 0 ? <span style={{ fontSize: 10, fontWeight: 700, color: '#8DB5FF' }}>{Math.round(f * 100)}</span> : null}</span>
@@ -43,7 +43,7 @@ export function TodayPlan({ s, k = dk(), title }) {
   </>;
 }
 
-function Day({ s, k }) {
+export function Day({ s, k }) {
   const sc = dayScore(s, k), dd = dayDone(s, k), st = streaks(s), m = mentorById(s.mentorId, s.customMentor);
   const isToday = k === dk();
   return <>
@@ -52,7 +52,7 @@ function Day({ s, k }) {
       <div style={{ minWidth: 0 }}>
         <div class="kicker">Proof score</div>
         <div style={{ fontSize: 18, fontWeight: 600, marginTop: 8 }}>{dd.total ? `${dd.done} of ${dd.total} done` : 'Nothing planned'}</div>
-        <div class="muted" style={{ fontSize: 14, marginTop: 4 }}>{st.current ? `${st.current}-day streak` : 'Do a lesson on Learn to start a streak'}</div>
+        <div class="muted" style={{ fontSize: 14, marginTop: 4 }}>{st.current ? `${st.current}-day streak` : 'Finish one action to start a streak'}</div>
       </div>
     </div>
     <TodayPlan s={s} k={k} />
@@ -61,7 +61,7 @@ function Day({ s, k }) {
   </>;
 }
 
-function Month({ s }) {
+export function Month({ s }) {
   const now = new Date(), y = now.getFullYear(), mo = now.getMonth();
   const series = monthSeries(s, y, mo), last = monthSeries(s, mo ? y : y - 1, mo ? mo - 1 : 11);
   const a = avg(series), b = avg(last), today = now.getDate();
@@ -86,7 +86,7 @@ function Month({ s }) {
   </>;
 }
 
-function Year({ s }) {
+export function Year({ s }) {
   const y = new Date().getFullYear(), series = yearSeries(s, y), a = avg(series), st = streaks(s);
   const M = 'JFMAMJJASOND';
   return <>

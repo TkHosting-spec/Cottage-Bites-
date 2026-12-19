@@ -2,11 +2,12 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 
 const reduce = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const haptic = (ms = 8) => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
+// only after the person has touched the page (browsers block it otherwise and log an error)
+export const haptic = (ms = 8) => { try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(ms); } catch {} };
 
 // ---------- the sky: the Millionaire Habits OS profile banner, alive
 // Reference: studio/brand/reference/banner-current.png. A deep navy-black night with soft cloud haze and
-// dark corners. Background photo: public/sky/night.jpg (client's night sky, 18 Dec 2026), with a light field of
+// dark corners. Background photo: public/sky/night.jpg (client's night sky, replaced 19 Dec 2026; drifts and breathes slowly), with a light field of
 // tiny, crisp Silver #D9E3F2 pinpoint stars, most faint, a few bright. No nebula, no coloured stars:
 // the only blue is the glow around the crown. Alive: slow drift, gentle twinkle, depth parallax, a rare shooting star.
 function dotSprite(px) {
@@ -16,7 +17,7 @@ function dotSprite(px) {
   g.fillStyle = rg; g.fillRect(0, 0, px, px); return c;
 }
 let BG = null;
-const bgImage = () => { if (!BG) { BG = new Image(); BG.src = '/sky/night.jpg'; } return BG; };
+const bgImage = () => { if (!BG) { BG = new Image(); BG.src = '/sky/night.jpg?v=3'; } return BG; };
 
 export function Sky() {
   const ref = useRef(null);
@@ -51,11 +52,20 @@ export function Sky() {
     const onTilt = e => { if (e.gamma != null) { tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 40) / 40)); } };
     const onMove = e => { tx = (e.clientX / W - .5) * 2; ty = (e.clientY / H - .5) * 2; };
     let drift = 0;
+    const still = reduce();   // reduced motion: the photo stays put
     const draw = t => {
       const dt = Math.min(64, t - last || 16); last = t; drift += dt * .0025;
       px += (tx - px) * .04; py += (ty - py) * .04;
       c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
-      c.drawImage(base, 0, 0);
+      // the photo itself breathes: a very slow drift and zoom (a full cycle takes about a minute), always overscanned so no edge shows
+      if (still) c.drawImage(base, 0, 0);
+      else {
+        const k = 1.07 + .014 * Math.sin(t / 52000), mx = (k - 1) / 2;
+        const ox = (Math.sin(t / 61000) * .55 + px * .2) * mx * cv.width, oy = (Math.cos(t / 73000) * .55 + py * .2) * mx * cv.height;
+        c.setTransform(k, 0, 0, k, cv.width * (1 - k) / 2 + ox, cv.height * (1 - k) / 2 + oy);
+        c.drawImage(base, 0, 0);
+        c.setTransform(1, 0, 0, 1, 0, 0);
+      }
       const sy = scrollY;
       c.globalCompositeOperation = 'lighter';
       for (const { L, depth } of field) {   // wrap each layer vertically as it drifts upward

@@ -14,7 +14,7 @@ export default function Badges() {
       {!on && p.goal > 1 && <span class="pbar thin"><b style={{ width: p.f * 100 + '%' }} /></span>}
     </div>; };
   return <div class="page">
-    <Top title="Achievements" sub={`${earned.length} of ${BADGES.length} earned`} back="home" />
+    <Top title="Achievements" sub={`${earned.length} of ${BADGES.length} earned`} back="profile" />
     <div class="card level static">
       <Medal n={L.n} size={64} />
       <span class="tx"><b>Level {L.n} · {L.title}</b><small>{L.xp.toLocaleString()} XP · {L.toNext.toLocaleString()} to level {L.n + 1}</small>

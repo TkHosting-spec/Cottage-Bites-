@@ -64,6 +64,17 @@ const P = {
   speaker: 'M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 0 1 0 6',
   userPlus: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M19 8v6M16 11h6',
   home: 'M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z',
+  bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
+  gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+  target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01',
+  msg: 'M4 5h16v11H9l-5 4z',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  doc: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',
+  shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  up2: 'M12 19V5M6 11l6-6 6 6',
+  dn2: 'M12 5v14M6 13l6 6 6-6',
+  cal: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',
   trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8'
 };
 export const Icon = ({ n, size = 20, sw = 1.8 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={sw} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={P[n]} /></svg>;
@@ -102,11 +113,25 @@ export function Ring({ value, total, size = 84 }) {
   </svg>;
 }
 
-const TABS = [['home', 'Home', 'home'], ['learn', 'Learn', 'spark'], ['mentor', 'Mentor', 'mentor'], ['leagues', 'Leagues', 'league'], ['social', 'Social', 'social'], ['you', 'You', 'you']];
-export function Nav({ tab }) {
-  const i0 = Math.max(0, TABS.findIndex(t => t[0] === tab));
-  return <nav class="tabbar" aria-label="Main"><span class="lamp" style={{ '--i': i0 }} aria-hidden="true" />{TABS.map(([k, l, i]) =>
-    <a href={'#/' + k} class={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined}><Icon n={i} size={23} sw={tab === k ? 2.1 : 1.7} />{l}</a>)}</nav>;
+const TABS = [['home', 'Home', 'home'], ['goals', 'Goals', 'target'], ['mentor', 'Mentor', 'spark'], ['community', 'Community', 'social'], ['messages', 'Messages', 'msg']];
+export function Nav({ tab, badges = {} }) {
+  const i0 = TABS.findIndex(t => t[0] === tab);
+  return <nav class="tabbar" aria-label="Main">{i0 >= 0 && <span class="lamp" style={{ '--i': i0 }} aria-hidden="true" />}{TABS.map(([k, l, i]) =>
+    <a href={'#/' + k} class={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined} aria-label={badges[k] ? `${l}, ${badges[k]} new` : l}>
+      <span class="tb-ic"><Icon n={i} size={23} sw={tab === k ? 2.1 : 1.7} />{badges[k] > 0 && <i class="tb-dot">{badges[k] > 9 ? '9+' : badges[k]}</i>}</span>{l}</a>)}</nav>;
+}
+
+// Top of every main tab: title on the left; activity bell and your profile on the right, in the same place everywhere.
+export function AppBar({ title, sub, action, bell = 0, name, signedIn }) {
+  return <header class="appbar">
+    <div class="ab-row">
+      <div class="ab-t"><h1 class="title">{title}</h1>{sub && <p class="desc">{sub}</p>}</div>
+      <div class="ab-act">{action}
+        {signedIn && <a class="icon-btn ab-bell" href="#/activity" aria-label={bell ? `Activity, ${bell} new` : 'Activity'}><Icon n="bell" size={19} />{bell > 0 && <i class="tb-dot">{bell > 9 ? '9+' : bell}</i>}</a>}
+        <a class="ab-me" href="#/profile" aria-label="Your profile"><Avatar name={name || 'You'} size={36} me /></a>
+      </div>
+    </div>
+  </header>;
 }
 
 export function Sheet({ open, onClose, children, title }) {
@@ -175,3 +200,6 @@ export function Dial({ value, size = 128 }) {
     <span class="num">{value == null ? '–' : v}{value != null && <small>%</small>}</span>
   </div>;
 }
+
+// Small inline spinner for buttons that are working ("Saving", "Sending").
+export const Spin = () => <span class="spin" aria-hidden="true" />;

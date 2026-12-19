@@ -41,7 +41,7 @@ export default function Library() {
   const exact = all.some(f => slugOf(f.name) === slug);
   const mine = (s.figReqs || []).find(r => r.slug === slug);
   const ask = async () => {
-    if (!ses) { toast('Create a free account to send a request.'); location.hash = '#/you'; return; }
+    if (!ses) { toast('Create a free account to send a request.'); location.hash = '#/settings'; return; }
     setSending(true);
     try { const r = await requestFigure(name); update(d => { d.figReqs = [r, ...(d.figReqs || []).filter(x => x.slug !== r.slug)]; }); toast(r.status === 'approved' ? `${r.name} is already in Learn from.` : `Request sent for ${r.name}.`); if (r.status === 'approved') approvedFigures().then(x => update(d => { d.extraFigures = x.figures || []; })).catch(() => {}); }
     catch (e) { toast(errText(e)); } finally { setSending(false); }

@@ -14,7 +14,7 @@ export default function Lesson() {
   const s = useStore(), key = readKey(), p = parseKey(key), cat = p ? p.cat : (s.profile.category || 'other');
   const practice = !p;
   const [qs, setQs] = useState(null), [note, setNote] = useState(''), [i, setI] = useState(0), [pick, setPick] = useState(null), [right, setRight] = useState(0), [combo, setCombo] = useState(0), [result, setResult] = useState(null);
-  const btns = useRef([]), close = goBack('learn');
+  const btns = useRef([]), close = goBack('goals?t=lessons');
 
   useEffect(() => {
     const fallback = why => { setNote(why); setQs(offlineSet(cat, dk(), s.seen)); };

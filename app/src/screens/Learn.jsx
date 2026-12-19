@@ -6,19 +6,19 @@ import { Top, Icon, Star } from '../ui.jsx';
 
 const SWAY = [0, 62, 0, -62];
 
-export default function Learn() {
+export default function Learn({ embedded }) {
   const s = useStore(), cat = s.track || s.profile.category || 'other', done = s.lessons || {}, nx = nextLesson(cat, done);
   const st = streaks(s), today = (s.drills || {})[dk()], cur = useRef(null);
   useEffect(() => { const el = cur.current; if (el && el.getBoundingClientRect().bottom > innerHeight - 110) el.scrollIntoView({ block: 'center' }); }, [cat]);
   const total = 20, passed = Object.keys(done).filter(k => k.startsWith(cat + ':') && done[k].passed).length;
-  return <div class="page">
-    <Top title="Learn" sub={s.profile.goal ? `Lessons built around “${s.profile.goal}”.` : 'Short lessons that get harder as you level up.'}
-      action={<span class={'streak-pill big' + (today ? ' lit' : '')} title="Day streak"><Star size={15} fill={today ? '#0B0E14' : '#8DB5FF'} />{st.current}</span>} />
+  return <div class={embedded ? '' : 'page'}>
+    {!embedded && <Top back="goals" title="Lessons" sub={s.profile.goal ? `Lessons built around “${s.profile.goal}”.` : 'Short lessons that get harder as you level up.'}
+      action={<span class={'streak-pill big' + (today ? ' lit' : '')} title="Day streak"><Star size={15} fill={today ? '#0B0E14' : '#8DB5FF'} />{st.current}</span>} />}
     <div class="chips scroll" role="tablist" aria-label="Track">{Object.keys(CURRICULUM).map(k =>
       <button role="tab" aria-selected={k === cat} class={'chip' + (k === cat ? ' on' : '')} onClick={() => update(d => { d.track = k; })}>{TRACK[k]}</button>)}</div>
     <a class={'card drill-card' + (today ? ' done' : '')} href={nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}` : '#/lesson'} style={{ marginTop: 16 }}>
       <span class="ds"><Star size={24} fill="#fff" /></span>
-      <span style={{ flex: 1, minWidth: 0 }}><b>{today ? 'Streak kept today' : 'Keep your streak'}</b>
+      <span style={{ flex: 1, minWidth: 0 }}><b>{today ? 'Lesson done today' : 'Today’s lesson'}</b>
         <small>{nx ? `Next: ${CURRICULUM[cat][nx.ch][1][nx.l]} · 12 questions` : 'Path complete. Tap for a practice set.'}</small></span>
       <Icon n="chevR" size={18} />
     </a>
