@@ -195,6 +195,7 @@ SFX.add(A.reverse_swell(1.0, 400, 2500) * 0.4, T['succeeding'] - 0.9, 0.02)
 # 9: the cogs take the shelf, steady
 cogs(LS(9), AT)
 SFX.add(A.shimmer(['D6', 'F6', 'A#6'], 2.0, 0.1, 1.4), T['handle'] - 0.1, 0.035, send=0.6)
+A.crown_ching(SFX, AT)
 SFX.add(A.bell('A#4', 3.0, 1.2), BRAND + 0.1, 0.07, send=0.6)
 SFX.add(A.shimmer(['F6', 'A#6', 'D7'], 2.4, 0.1, 1.8), BRAND + 0.1, 0.03, send=0.6)
 

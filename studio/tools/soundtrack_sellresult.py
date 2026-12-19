@@ -189,6 +189,7 @@ for j in range(3):
     SFX.add(A.whoosh(0.4, 400, 1200, 0.0, 0.0) * 0.3, T['files'] + j * 0.1, 0.02)
 pop(T['solutions'] + 0.2, 0.05, 0.8)
 SFX.add(A.shimmer(['C#6', 'E6', 'A6'], 2.0, 0.1, 1.4), T['solutions'] + 0.25, 0.035, send=0.6)
+A.crown_ching(SFX, AT)
 SFX.add(A.bell('A4', 3.0, 1.2), BRAND + 0.1, 0.07, send=0.6)
 SFX.add(A.shimmer(['E6', 'A6', 'C#7'], 2.4, 0.1, 1.8), BRAND + 0.1, 0.03, send=0.6)
 

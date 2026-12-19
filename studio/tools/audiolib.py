@@ -494,3 +494,12 @@ def write24(path, x):
     tmp = path + ".tmp.wav"
     wavfile.write(tmp, SR, (y * 2**31).astype(np.int32))
     os.system(f'ffmpeg -loglevel error -y -i "{tmp}" -c:a pcm_s24le "{path}" && rm -f "{tmp}"')
+
+
+def crown_ching(sfx, at):
+    """House crown 'ching' on the end card (as on the older videos): a short riser
+    while the light flies in, then a bright D6 bell the moment it lands in the
+    crown's star (star lands at AT - 0.12)."""
+    sfx.add(riser(0.95, 400, 1600) * 0.35, at - 1.05, 0.012)
+    sfx.add(bell('D6', 3.5, 1.2), at - 0.1, 0.1, send=0.6)
+    sfx.add(bell('A6', 2.0, 0.6), at - 0.08, 0.025, send=0.7)

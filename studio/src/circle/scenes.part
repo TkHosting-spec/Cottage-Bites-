@@ -1,0 +1,194 @@
+/* ---------------------------------------------------------------- shared props */
+const BLUE = '141,181,255';
+const txt = (g: G, s: string, x: number, y: number, size: number, col: string, w = 500) => { g.font = `${w} ${size}px InterTightR`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x, y); };
+/** a solid glass sphere on a small round stand (one of the circle); lit 0..1 turns it Electric Blue, glow 0..1 lights it from inside */
+const bead = (g: G, x: number, y: number, r: number, L: number, lit = 0, glow = 0) => {
+  g.fillStyle = D.col(D.K.dim, L * 1.2); g.beginPath(); g.ellipse(x, y - 6, r * 0.8, r * 0.18, 0, 0, Math.PI * 2); g.fill();
+  g.fillRect(x - r * 0.12, y - r * 0.9, r * 0.24, r * 0.86);
+  if (glow > 0.01) V.lighter(g, () => D.glowDot(g, x, y - r * 1.9, r * 3, 0.32 * glow * L, BLUE));
+  const cy = y - r * 1.9, gr = g.createRadialGradient(x - r * 0.35, cy - r * 0.4, r * 0.1, x, cy, r);
+  if (lit > 0.5) { gr.addColorStop(0, D.col(D.K.card, L)); gr.addColorStop(0.5, `rgba(141,181,255,${L})`); gr.addColorStop(1, `rgba(57,125,255,${L})`); }
+  else { gr.addColorStop(0, D.col(D.K.line, L * 0.9)); gr.addColorStop(0.6, D.col(D.K.grey, L)); gr.addColorStop(1, D.col(D.K.dim, L)); }
+  g.beginPath(); g.arc(x, cy, r, 0, Math.PI * 2); g.fillStyle = gr; g.fill();
+  g.beginPath(); g.ellipse(x - r * 0.35, cy - r * 0.45, r * 0.28, r * 0.16, -0.5, 0, Math.PI * 2); g.fillStyle = `rgba(255,255,255,${0.35 * L})`; g.fill();
+};
+/** you: a small four-point star on a stand */
+const you = (g: G, x: number, y: number, s: number, L: number, a = 1) => {
+  g.fillStyle = D.col(D.K.dim, L * 1.2); D.rrect(g, x - 50 * s, y - 16 * s, 100 * s, 16 * s, 6 * s); g.fill(); g.fillRect(x - 6 * s, y - 120 * s, 12 * s, 110 * s);
+  halo(g, x, y - 170 * s, 160 * s, 0.45 * a * L, BLUE); O.star4(g, x, y - 170 * s, 60 * s, D.col(D.K.card, L * a));
+};
+/** a ring of beads around (x, 0): n beads, radius rx, each drawn at its own depth so the ring has real perspective */
+const ring = (g: G, c: Cam, P: Pass, x: number, n: number, rx: number, L: number, spin: number, litOf: (i: number) => number, appear: (i: number) => number, r = 46) => {
+  for (let i = 0; i < n; i++) {
+    const a = spin + (i / n) * Math.PI * 2, k = appear(i);
+    if (k <= 0.01) continue;
+    const z = 140 + Math.sin(a) * 260, bx = x + Math.cos(a) * rx;
+    onZ(g, c, P, z, () => { g.save(); g.globalAlpha *= k; bead(g, bx, 0, r, L, litOf(i), litOf(i)); g.restore(); });
+  }
+};
+/** a speech bubble with words */
+const say = (g: G, x: number, y: number, w: number, s: string, L: number, k: number, side = 1) => {
+  if (k <= 0.01) return;
+  g.save(); g.globalAlpha *= clamp(k); g.translate(x, y); g.scale(0.7 + 0.3 * clamp(k), 0.7 + 0.3 * clamp(k));
+  M.bubble(g, 0, 0, w, 120, L * 0.9, side, 0, 0, 0, 0, 0);
+  txt(g, s, 0, 0, 40, D.col(D.K.navy, 1), 600);
+  g.restore();
+};
+/** a ballot box with a slot */
+const ballot = (g: G, x: number, L: number) => {
+  D.rrect(g, x - 160, -260, 320, 260, 18); const gr = g.createLinearGradient(0, -260, 0, 0); gr.addColorStop(0, D.col(D.K.grey, L * 1.2)); gr.addColorStop(1, D.col(D.K.dim, L)); g.fillStyle = gr; g.fill();
+  g.fillStyle = D.col(D.K.navy, L * 1.4); D.rrect(g, x - 90, -270, 180, 20, 8); g.fill();
+  g.fillStyle = `rgba(57,125,255,${0.8 * L})`; g.fillRect(x - 160, -140, 320, 10);
+};
+
+/* ---------------------------------------------------------------- 0: tell the wrong people your business idea... and watch it turn into a joke (the plane crumples) */
+const sc0 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t > LE(0) + 1.8) return;
+  const L = flick(t, 0.05), fly = sm(t, 0.1, T.idea + 0.2), crum = sm(t, T.turn - 0.2, T.joke + 0.3);
+  if (P === 'B') { spot(g, c, t, X0, 140, 620, L, 11, -1900); K3.pool(g, c, X0, 140, 700, 0.45 * L, '170,200,255'); }
+  ring(g, c, P, X0, 5, 520, L * 0.85, 0.3 + t * 0.05, () => 0, (i) => sm(t, T.wrong - 0.4 + i * 0.1, T.wrong + i * 0.1));
+  onZ(g, c, P, 140, () => {
+    // the idea flies in, lit, then crumples into a ball and drops
+    const x = mix(X0 - 700, X0, fly), y = mix(-700, -420, fly) + Math.sin(fly * Math.PI) * -80 + crum * 360;
+    V.plane(g, x, y, 1.1, mix(0.25, 0, fly) + crum * 1.2, L, 1, crum, 3, 0.8 * (1 - crum));
+  });
+};
+
+/* ---------------------------------------------------------------- 1: "who do you think you are?" "just get a normal job." "here we go again." */
+const sc1 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(1) - 1.4 || t > LE(1) + 1.8) return;
+  const L = flick(t, LS(1) - 0.7);
+  if (P === 'B') { spot(g, c, t, X1, 140, 620, L, 21, -1900); K3.pool(g, c, X1, 140, 760, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 260, () => { bead(g, X1 - 380, 0, 52, L * 0.85); bead(g, X1, 0, 52, L * 0.85); bead(g, X1 + 380, 0, 52, L * 0.85); });
+  onZ(g, c, P, 140, () => {
+    say(g, X1 - 300, -560, 560, 'Who do you think you are?', L, pop(t, T.who - 0.3), -1);
+    say(g, X1 + 120, -400, 460, 'Get a normal job.', L, pop(t, T.just - 0.3), 1);
+    say(g, X1 - 40, -760, 440, 'Here we go again.', L, pop(t, T.here - 0.3), -1);
+  });
+};
+
+/* ---------------------------------------------------------------- 2: after a while you stop sharing your goals. then you start shrinking them (a door shuts; the star shrinks) */
+const sc2 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(2) - 1.4 || t > LE(2) + 1.8) return;
+  const L = flick(t, LS(2) - 0.7), shut = sm(t, T.stop - 0.2, T.goals + 0.3), shrink = sm(t, T.shrinking - 0.3, T.them + 0.6);
+  if (P === 'B') { spot(g, c, t, X2 - 260, 140, 380, L * (1 - 0.5 * shut), 31, -1900); spot(g, c, t, X2 + 300, 140, 380, L, 32, -1900); K3.pool(g, c, X2, 140, 720, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    R.door(g, X2 - 260, 0, 300, 560, L, 1 - shut, (1 - shut) * 0.8);
+    const s = mix(1.6, 0.45, shrink);
+    you(g, X2 + 300, 0, s, L, 1 - 0.4 * shrink);
+  });
+};
+
+/* ---------------------------------------------------------------- 3: here's how I see it. the people around you shape what feels normal (the circle turns; the clay in the middle takes its shape) */
+const sc3 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(3) - 1.4 || t > LE(3) + 1.8) return;
+  const L = flick(t, LS(3) - 0.7), shape = sm(t, T.shape - 0.2, T.normal + 0.3);
+  if (P === 'B') { spot(g, c, t, X3, 140, 560, L, 41, -1900); K3.pool(g, c, X3, 140, 720, 0.45 * L, '170,200,255'); }
+  ring(g, c, P, X3, 7, 520, L * 0.85, t * 0.25, () => 0, (i) => sm(t, T.people - 0.6 + i * 0.08, T.people - 0.2 + i * 0.08));
+  onZ(g, c, P, 140, () => {
+    Pl.plinth(g, X3, 0, 260, 140, L);
+    V.clay(g, X3, -140, 220, 220, L, shape);
+  });
+};
+
+/* ---------------------------------------------------------------- 4: picture the opposite. people who talk about ideas, share what they've learned, take their goals seriously (the circle lights; sparks pass between them) */
+const sc4 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(4) - 1.4 || t > LE(4) + 1.8) return;
+  const L = flick(t, LS(4) - 0.7), n = 6, spin = 0.4 + t * 0.12, lit = (i: number) => sm(t, T.opposite - 0.3 + i * 0.12, T.opposite + i * 0.12);
+  if (P === 'B') { spot(g, c, t, X4, 140, 600, L, 51, -1900); K3.pool(g, c, X4, 140, 760, 0.5 * L, '141,181,255'); }
+  ring(g, c, P, X4, n, 520, L, spin, lit, () => 1);
+  onZ(g, c, P, 140, () => { you(g, X4, 0, 1.1, L, 0.7 + 0.3 * sm(t, T.seriously - 0.3, T.seriously + 0.4)); });
+  if (P === 'F') {
+    // ideas and lessons passing round the circle
+    const act = sm(t, T.talk - 0.3, T.talk), pos = (i: number) => { const a = spin + (i / n) * Math.PI * 2; return [X4 + Math.cos(a) * 520, -88, 140 + Math.sin(a) * 260]; };
+    for (let i = 0; i < n; i++) {
+      const at0 = mix(T.talk, T.learned + 0.4, i / n), k = clamp((t - at0) / 0.7);
+      if (k <= 0 || act <= 0) continue;
+      const a = pos(i), b = pos((i + 2) % n), m = [(a[0] + b[0]) / 2, -260, (a[2] + b[2]) / 2];
+      ribbon(g, c, [a, bez(a, m, b, Math.min(0.99, k))], 0.55 * L * (1 - sm(t, at0 + 0.9, at0 + 1.4)), 9, 2.2);
+    }
+  }
+};
+
+/* ---------------------------------------------------------------- 5: suddenly, aiming higher isn't weird. it's just... what you do (telescopes tilt up together) */
+const sc5 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(5) - 1.4 || t > LE(5) + 1.8) return;
+  const L = flick(t, LS(5) - 0.7), aim = sm(t, T.aiming - 0.2, T.higher + 0.4), you5 = sm(t, T.what - 0.3, T.do5 + 0.2);
+  if (P === 'B') { spot(g, c, t, X5, 140, 600, L, 61, -1900); K3.pool(g, c, X5, 140, 760, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 300, () => { O.telescope(g, X5 - 460, 0, 0.75, mix(-0.2, -0.95, aim), L * 0.85, aim * 0.6); O.telescope(g, X5 + 460, 0, 0.75, mix(-0.2, -0.9, aim), L * 0.85, aim * 0.6); });
+  onZ(g, c, P, 140, () => { O.telescope(g, X5, 0, 1.0, mix(-0.2, -0.95, Math.max(aim * 0.5, you5)), L, you5); });
+  if (P === 'F' && aim > 0.3) spark(g, c, X5 + 120, -1120, 160, 30, L * aim);
+};
+
+/* ---------------------------------------------------------------- 6: that doesn't mean ditching your old friends. not everyone has to want what you want (the tethers stay) */
+const sc6 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(6) - 1.4 || t > LE(6) + 1.8) return;
+  const L = flick(t, LS(6) - 0.7), drift = sm(t, T.everyone - 0.3, T.want6 + 0.5);
+  if (P === 'B') { spot(g, c, t, X6, 140, 620, L, 71, -1900); K3.pool(g, c, X6, 140, 760, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    const xs = [-470, -240, 260, 480];
+    xs.forEach((dx, i) => {
+      const x = X6 + dx * (1 + 0.15 * drift), y = 0;
+      M.tether(g, X6, -170, x, y - 88, 0.75 * L, 60 + 30 * Math.sin(t * 1.2 + i), 0, t, i);
+      bead(g, x, y, 44, L * 0.85);
+    });
+    you(g, X6, 0, 1.0, L);
+  });
+};
+
+/* ---------------------------------------------------------------- 7: it means choosing who gets your time most days, and whose opinion gets a vote (an hourglass; a ballot box takes two blue cards, a grey one bounces off) */
+const sc7 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(7) - 1.4 || t > LE(7) + 1.8) return;
+  const L = flick(t, LS(7) - 0.7), tm = pop(t, T.time - 0.35), vote = pop(t, T.opinion - 0.35);
+  if (P === 'B') { spot(g, c, t, X7 - 360, 140, 360, L, 81, -1900); spot(g, c, t, X7 + 340, 140, 380, L, 82, -1900); K3.pool(g, c, X7, 140, 760, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    if (tm > 0.01) { g.save(); g.translate(X7 - 360, 0); g.scale(tm, tm); const run = clamp((t - T.time) / 3.2); Pl.hourglass(g, 0, -240, 1.25, 0, 1 - run, run, L, t); g.restore(); }
+    if (vote > 0.01) {
+      g.save(); g.globalAlpha *= vote; ballot(g, X7 + 340, L); g.restore();
+      for (let i = 0; i < 3; i++) {
+        const at0 = T.opinion + 0.3 + i * 0.45, k = clamp((t - at0) / 0.55); if (k <= 0) continue;
+        const bad = i === 1, x = X7 + 340 + (bad ? mix(-60, -330, sm(k, 0.6, 1)) : 0), y = bad ? mix(-700, -300, Math.min(1, k * 1.6)) + sm(k, 0.6, 1) * 300 : mix(-700, -265, k);
+        if (!bad && k >= 1) continue;
+        g.save(); g.translate(x, y); g.rotate(bad ? sm(k, 0.6, 1) * -1.2 : 0); D.rrect(g, -60, -80, 120, 80, 8); g.fillStyle = bad ? D.col(D.K.grey, L) : `rgba(57,125,255,${0.9 * L})`; g.fill(); g.restore();
+      }
+    }
+  });
+};
+
+/* ---------------------------------------------------------------- 8: you don't have to become your circle. but notice what it's making normal for you (a mirror shows the ring's tint creeping in) */
+const sc8 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(8) - 1.4 || t > LE(8) + 1.8) return;
+  const L = flick(t, LS(8) - 0.7), notice = sm(t, T.notice - 0.3, T.normal8 + 0.4);
+  if (P === 'B') { spot(g, c, t, X8, 140, 560, L, 91, -1900); K3.pool(g, c, X8, 140, 700, 0.45 * L, '170,200,255'); }
+  ring(g, c, P, X8, 6, 560, L * 0.8, 1.2 + t * 0.08, () => 0, () => 1, 40);
+  onZ(g, c, P, 140, () => {
+    Pl.mirror(g, X8, 0, 300, 520, L, (g2, cx, cy, rx, ry) => {
+      // the reflection: you, with the circle's grey creeping in from the edges
+      const gr = g2.createRadialGradient(cx, cy, rx * 0.2, cx, cy, rx * 1.1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(74,86,112,${0.85 * notice})`);
+      halo(g2, cx, cy, rx * 0.8, 0.4 * (1 - 0.5 * notice) * L, BLUE); O.star4(g2, cx, cy, rx * 0.35, D.col(D.K.card, L * (1 - 0.4 * notice)));
+      g2.fillStyle = gr; g2.beginPath(); g2.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g2.fill();
+    }, 0.3);
+  });
+};
+
+/* ---------------------------------------------------------------- 9: so choose your circle carefully... its standards can become yours (a lit circle; everyone rises together) */
+const sc9 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(9) - 1.4) return;
+  const L = flick(t, LS(9) - 0.7), choose = (i: number) => sm(t, T.choose - 0.2 + i * 0.12, T.choose + 0.1 + i * 0.12), rise = sm(t, T.standards - 0.3, T.yours + 0.5);
+  if (P === 'B') { spot(g, c, t, X9, 140, 600, L, 101, -1900); K3.pool(g, c, X9, 140, 760, 0.5 * L, '141,181,255'); }
+  const n = 7, spin = t * 0.15;
+  for (let i = 0; i < n; i++) {
+    const a = spin + (i / n) * Math.PI * 2, k = choose(i), z = 140 + Math.sin(a) * 260, bx = X9 + Math.cos(a) * 500;
+    if (k <= 0.01) continue;
+    onZ(g, c, P, z, () => { g.save(); g.globalAlpha *= k; g.translate(0, -rise * 160); bead(g, bx, 0, 44, L, 1, 1); g.restore(); });
+  }
+  onZ(g, c, P, 140, () => {
+    g.save(); g.translate(0, -rise * 160);
+    // the bar everyone stands on, raised
+    if (rise > 0.01) { D.rrect(g, X9 - 560, 0, 1120, 26, 10); g.fillStyle = `rgba(57,125,255,${0.5 * rise * L})`; g.fill(); }
+    you(g, X9, 0, 1.2, L, 0.8 + 0.2 * rise);
+    g.restore();
+  });
+};
+
+const SCENES = [sc0, sc1, sc2, sc3, sc4, sc5, sc6, sc7, sc8, sc9];

@@ -192,6 +192,7 @@ SFX.add(A.shimmer(['C6', 'F6'], 1.4, 0.08, 1.0), T['independent'] - 0.1, 0.025, 
 SFX.add(A.whoosh(0.6, 400, 1600, 0.5, 0.0) * 0.3, T['figure9'] - 0.6, 0.03)
 pop(T['figure9'], 0.045, 0.9)
 SFX.add(A.shimmer(['F6', 'A6', 'C7'], 2.0, 0.1, 1.4), T['figure9'] + 0.1, 0.035, send=0.6)
+A.crown_ching(SFX, AT)
 SFX.add(A.bell('F5', 3.0, 1.2), BRAND + 0.1, 0.07, send=0.6)
 SFX.add(A.shimmer(['C7', 'F7', 'A7'], 2.4, 0.1, 1.8), BRAND + 0.1, 0.03, send=0.6)
 
