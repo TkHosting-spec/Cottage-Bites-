@@ -172,7 +172,7 @@ async function route(req, env, url, p) {
 
   // ---------- first conversation (no account needed; limited per IP, IP stored only as a daily salted hash)
   if (p === '/api/interview' && M === 'POST') {
-    if (!env.ANTHROPIC_API_KEY) return err('ai_not_configured', 503);
+    if (!env.ANTHROPIC_API_KEY && !env.AI) return err('ai_not_configured', 503);
     const day = today(), cap = +(env.AI_DAILY_CAP || 3000);
     const ip = await sha('ip:' + day + ':' + (req.headers.get('cf-connecting-ip') || 'local'));
     const mine = await env.DB.prepare('SELECT n FROM ip_usage WHERE ip = ? AND day = ?').bind(ip, day).first();
@@ -355,7 +355,7 @@ async function route(req, env, url, p) {
 
   // ---------- AI mentor
   if (p === '/api/mentor' && M === 'POST') {
-    if (!env.ANTHROPIC_API_KEY) return err('ai_not_configured', 503);
+    if (!env.ANTHROPIC_API_KEY && !env.AI) return err('ai_not_configured', 503);
     const day = today(), limit = isPro(u) ? PRO_AI : FREE_AI, cap = +(env.AI_DAILY_CAP || 3000);
     const used = await env.DB.prepare('SELECT user_id, n FROM ai_usage WHERE day = ? AND user_id IN (?, 0)').bind(day, u.id).all();
     const mine = (used.results.find(r => r.user_id === u.id) || { n: 0 }).n, all = (used.results.find(r => r.user_id === 0) || { n: 0 }).n;
@@ -368,7 +368,7 @@ async function route(req, env, url, p) {
       mb.mentor.name = f.name;
     }
     const r = await mentorReply(env, mb);
-    if (r.error) return r.why ? Response.json({ error: r.error, why: r.why }, { status: r.status }) : err(r.error, r.status);
+    if (r.error) return err(r.error, r.status);
     await env.DB.batch([
       env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(u.id, day),
       env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (0, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(day)
@@ -378,7 +378,7 @@ async function route(req, env, url, p) {
 
   // ---------- lessons (Free 3 new lessons a day, Pro 15; counted against the shared AI cap)
   if (p === '/api/drill' && M === 'POST') {
-    if (!env.ANTHROPIC_API_KEY) return err('ai_not_configured', 503);
+    if (!env.ANTHROPIC_API_KEY && !env.AI) return err('ai_not_configured', 503);
     const day = today(), key = -u.id, cap = +(env.AI_DAILY_CAP || 3000);
     const used = await env.DB.prepare('SELECT user_id, n FROM ai_usage WHERE day = ? AND user_id IN (?, 0)').bind(day, key).all();
     const mine = (used.results.find(r => r.user_id === key) || { n: 0 }).n, all = (used.results.find(r => r.user_id === 0) || { n: 0 }).n;

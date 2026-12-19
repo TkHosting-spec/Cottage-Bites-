@@ -5,11 +5,13 @@
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
   "d1_databases": [{ "binding": "DB", "database_name": "mhos", "database_id": "b39c9cea-e60f-4ca7-b0bd-62bdae5a6af7" }],
+  "ai": { "binding": "AI" },
   "durable_objects": { "bindings": [{ "name": "CHAT", "class_name": "ChatRoom" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatRoom"] }],
-  "vars": { "BILLING_PROVIDER": "", "EMAIL_PROVIDER": "mailjet", "APP_URL": "https://mhos-app.mhos.workers.dev",
+  "vars": { "BILLING_PROVIDER": "", "AI_PROVIDER": "workers", "EMAIL_PROVIDER": "mailjet", "APP_URL": "https://mhos-app.mhos.workers.dev",
     "GOOGLE_CLIENT_ID": "251603856702-pijhr6jlptli0upfo5rgssr50765mia5.apps.googleusercontent.com" }
   // Secrets (set with `wrangler secret put` or the dashboard): ADMIN_KEY, ANTHROPIC_API_KEY, EMAIL_API_KEY
   // Email: EMAIL_FROM (e.g. "Proof <you@example.com>", the sender confirmed in Brevo)
-  // Optional vars: MENTOR_MODEL (default claude-opus-5-5), AI_DAILY_CAP (messages per day, all users)
+  // AI_PROVIDER: "workers" = free Cloudflare Workers AI (no key); "anthropic" = Claude (needs ANTHROPIC_API_KEY with credit; falls back to Workers AI)
+  // Optional vars: WORKERS_AI_MODEL, MENTOR_MODEL (default claude-opus-5-5), AI_DAILY_CAP (messages per day, all users)
 }
