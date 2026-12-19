@@ -214,8 +214,8 @@ export function reminders(s) {
   const left = planFor(s, today).filter(p => fraction(p, (s.log[today] || {})[p.id]) < 1);
   const rm = s.reminders || { on: true, hour: 19 };
   if (rm.on === false) return [];
-  if (st.current > 0 && !st.today && h >= Math.min(rm.hour, 20)) out.push({ icon: 'flame', text: `Your ${st.current}-day streak needs a finished lesson before midnight.`, href: '#/goals?t=today' });
-  if (!st.current && st.lastRun >= 2 && h >= 8) out.push({ icon: 'flame', text: `Fresh start: finish one action today to begin your next run. Your best is ${st.best} days.`, href: '#/goals?t=today' });
+  if (st.current > 0 && !st.today && h >= Math.min(rm.hour, 20)) out.push({ icon: 'flame', text: st.left ? `Your ${st.current}-day streak grows with a lesson today.` : `Last grace day: finish a lesson before midnight or your ${st.current}-day streak resets.`, href: '#/goals?t=today' });
+  if (!st.current && st.lastRun >= 2 && h >= 8) out.push({ icon: 'flame', text: `Fresh start: finish one lesson today to begin your next run. Your best is ${st.best} days.`, href: '#/goals?t=today' });
   if (left.length && h >= rm.hour) out.push({ icon: 'list', text: `${left.length} ${left.length === 1 ? 'thing' : 'things'} left on today’s plan. Start with “${left[0].title}”.`, href: '#/goals?t=today' });
   const due = (s.milestones || []).find(m => !m.done && m.due === today);
   if (due) out.push({ icon: 'trophy', text: `“${due.title}” is due today.`, href: '#/goals' });

@@ -103,7 +103,7 @@ function Today({ s }) {
       <button class="icon-btn" aria-label="Next day" disabled={isToday} onClick={() => !isToday && setK(addDays(k, 1))}><Icon n="chevR" size={18} /></button>
     </div>
     <Day s={s} k={k} />
-    <p class="note" style={{ margin: '12px 4px 0' }}>Your streak goes up only when you finish a lesson. Lessons need a connection. Daily actions count toward your score.</p>
+    <p class="note" style={{ margin: '12px 4px 0' }}>Your streak goes up only when you finish a lesson (lessons need a connection). You can skip up to 4 days in a row; skip a 5th and it resets. Daily actions count toward your score.</p>
   </>;
 }
 
@@ -118,7 +118,7 @@ function StreakCard({ s }) {
       <span class="sc-side"><span><b>{st.best}</b><small>best</small></span><span><b>{st.total}</b><small>days of progress</small></span></span>
     </div>
     <div class="heat" role="img" aria-label={`Days of progress over the last 12 weeks: ${cells.filter(c => c.on).length}`}>{cells.map(c => <i class={(c.on ? 'on' : '') + (c.today ? ' td' : '') + (c.future ? ' fu' : '')} title={c.k} />)}</div>
-    <p class="sc-line">{st.today ? 'Today counts. Nice work.' : st.current ? `Finish a lesson today to make it ${st.current + 1}.` : st.lastRun ? `Your ${st.lastRun}-day run is still in your record. Today can start the next one.` : 'Finish one daily action today to start your streak.'}</p>
+    <p class="sc-line">{st.today ? 'Today counts. Nice work.' : st.current ? `Finish a lesson today to make it ${st.current + 1}.${st.missed ? ` You’ve skipped ${st.missed} day${st.missed > 1 ? 's' : ''}; ${st.left ? `skip ${st.left > 1 ? `${st.left} more` : 'one more'} and it still holds, skip ${st.left + 1} and it resets.` : 'skip today and it resets.'}` : ''}` : st.lastRun ? `Your ${st.lastRun}-day run is still in your record. Today can start the next one.` : 'Finish one daily action today to start your streak.'}</p>
   </div>;
 }
 

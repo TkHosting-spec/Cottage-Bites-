@@ -62,7 +62,8 @@ export function App() {
   // with no rebuild and no reload. Pages pushed on top (profiles, settings, rooms) are built fresh each time.
   const alive = useRef(new Set()), scrolls = useRef({}), last = useRef(route);
   if (ROUTES[route][2]) alive.current.add(route);
-  const [opening, setOpening] = useState(() => { try { return localStorage.getItem('proof.noOpening') !== '1'; } catch { return true; } });  // flag only used by automated tests
+  // the quote shows once when the app is opened, never again on a refresh (sessionStorage survives reloads, not a fresh launch)
+  const [opening, setOpening] = useState(() => { try { return localStorage.getItem('proof.noOpening') !== '1' && sessionStorage.getItem('proof.opened') !== '1'; } catch { return true; } });  // flag only used by automated tests
   useEffect(() => { installPointerLight(); startAutoSync(); }, []);
   const [, bump] = useState(0);
   useEffect(() => { const f = () => { scrolls.current[last.current] = scrollY; setRoute(read()); setOpened(location.hash); bump(x => x + 1); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
@@ -76,7 +77,7 @@ export function App() {
   const link = /^#\/(verify|reset)\?/.exec(location.hash);
   if (link) return <><Sky /><div class="shell"><main class="tx-tab"><AuthLink kind={link[1]} onClose={() => { setRoute(read()); bump(x => x + 1); }} /></main><Toaster /></div></>;
   if (gate) return <><Sky /><InstallGate onSkip={() => setGate(false)} /></>;
-  if (opening) return <><Sky /><Opening onDone={() => { setOpening(false); if (s.onboarded && s.lastArrival !== dk()) setArrive(true); }} /></>;
+  if (opening) return <><Sky /><Opening onDone={() => { try { sessionStorage.setItem('proof.opened', '1'); } catch {} setOpening(false); if (s.onboarded && s.lastArrival !== dk()) setArrive(true); }} /></>;
   if (arrive) return <><Sky /><Arrival onDone={() => { update(d => { d.lastArrival = dk(); }, { touch: false }); setArrive(false); location.hash = '#/home'; }} /></>;
   if (!s.onboarded) return <><Sky /><div class="shell"><NetBanner /><main class="tx-tab"><Onboard /></main><Toaster /></div></>;
   const [Screen, tab] = ROUTES[route];

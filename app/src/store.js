@@ -125,16 +125,18 @@ export function rangeTotals(s, from, to) {
 // Opening the app doesn't count. Missing a day ends the run, but the record keeps every day you showed up.
 // The streak is kept only by finishing a lesson (lessons need a connection). Daily actions count for the score, not the streak.
 export const progressDay = (s, k) => !!(s.drills && s.drills[k] && (s.drills[k].lessons || 0) > 0);
+// A streak counts lesson days. Up to 4 days in a row can be skipped without losing it; skip a 5th and it resets.
+export const GRACE = 4;
+const gap = (a, b) => Math.round((parseDk(b) - parseDk(a)) / 864e5);   // days from a to b
 export function streaks(s) {
-  const today = dk(), on = progressDay(s, today);
-  let cur = 0, k = on ? today : addDays(today, -1);
-  while (progressDay(s, k)) { cur++; k = addDays(k, -1); }
-  let best = cur, run = 0, total = 0, prev = 0;
-  const start = dk(new Date(s.createdAt));
-  for (let d = start; d <= today; d = addDays(d, 1)) { if (progressDay(s, d)) { run++; total++; } else { if (run) prev = run; run = 0; } best = Math.max(best, run); }
-  // after a break: how long the last run was, so the app can say "welcome back" instead of "you failed"
-  const lastRun = cur ? 0 : (progressDay(s, addDays(today, -1)) ? 0 : prev);
-  return { current: cur, best, today: on, total, lastRun };
+  const today = dk(), on = progressDay(s, today), days = Object.keys(s.drills || {}).filter(k => progressDay(s, k) && k <= today).sort();
+  // runs: lesson days where each is at most GRACE+1 days after the one before
+  const runs = []; for (const k of days) { const r = runs[runs.length - 1]; if (r && gap(r.last, k) <= GRACE + 1) { r.n++; r.last = k; } else runs.push({ n: 1, last: k }); }
+  const r = runs[runs.length - 1], alive = r && gap(r.last, today) <= GRACE + 1;   // still alive while you're within the grace days
+  const cur = alive ? r.n : 0, best = runs.reduce((m, x) => Math.max(m, x.n), 0), total = days.length;
+  const missed = alive && !on ? gap(r.last, today) - 1 : 0, left = alive && !on ? GRACE - missed : GRACE;   // skipped days so far and how many more you can skip
+  const lastRun = cur ? 0 : (r ? r.n : 0);
+  return { current: cur, best, today: on, total, lastRun, missed, left };
 }
 // Weekly league points: the sum of this week's daily scores (Mon–Sun), up to 700.
 export function weekPoints(s) {
