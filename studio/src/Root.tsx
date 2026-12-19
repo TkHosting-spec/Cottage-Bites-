@@ -64,6 +64,10 @@ import {Tryzon7, TRYZON7_SECONDS} from './tryzon7/Tryzon7';
 import {Tryzon8, TRYZON8_SECONDS} from './tryzon8/Tryzon8';
 import {Tryzon9, TRYZON9_SECONDS} from './tryzon9/Tryzon9';
 import {Tryzon10, TRYZON10_SECONDS} from './tryzon10/Tryzon10';
+import {Tryzon11, TRYZON11_SECONDS} from './tryzon11/Tryzon11';
+import {Tryzon12, TRYZON12_SECONDS} from './tryzon12/Tryzon12';
+import {Tryzon13, TRYZON13_SECONDS} from './tryzon13/Tryzon13';
+import {Tryzon14, TRYZON14_SECONDS} from './tryzon14/Tryzon14';
 import {BrandFilm, BRAND1_SECONDS} from './brand1/BrandFilm';
 import {Ad1, AD1_SECONDS} from './ad1/Ad1';
 import {Ad2, AD2_SECONDS} from './ad2/Ad2';
@@ -253,6 +257,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Tryzon8" component={Tryzon8} durationInFrames={Math.round(TRYZON8_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Tryzon9" component={Tryzon9} durationInFrames={Math.round(TRYZON9_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Tryzon10" component={Tryzon10} durationInFrames={Math.round(TRYZON10_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Tryzon11" component={Tryzon11} durationInFrames={Math.round(TRYZON11_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Tryzon12" component={Tryzon12} durationInFrames={Math.round(TRYZON12_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Tryzon13" component={Tryzon13} durationInFrames={Math.round(TRYZON13_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Tryzon14" component={Tryzon14} durationInFrames={Math.round(TRYZON14_SECONDS * 60)} fps={60} width={1920} height={1080} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="BrandYouBuiltIt" component={BrandFilm} durationInFrames={Math.round(BRAND1_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad1" component={Ad1} durationInFrames={Math.round(AD1_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad2" component={Ad2} durationInFrames={Math.round(AD2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
