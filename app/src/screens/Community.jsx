@@ -2,7 +2,7 @@
 // People (find someone, friend requests, your friends, people at your level).
 import { useEffect, useState } from 'preact/hooks';
 import { useStore, LEAGUES, addWin, streaks, dayScore } from '../store.js';
-import { useSession, feed, postWin, respect, reportPost, deletePost, friends, addFriend, removeFriend, searchUsers, league } from '../api.js';
+import { useSession, feed, postWin, respect, reportPost, deletePost, friends, addFriend, removeFriend, searchUsers, league, pulse } from '../api.js';
 import { AppBar, Section, Icon, Avatar, Seg, Empty, Star, toast } from '../ui.jsx';
 import { LeagueTag, LeagueBadge } from '../leagues.jsx';
 import { useRemember, useLoad, useDraft, optimistic, SkelPosts, SkelList, ErrorState, ago } from '../kit.jsx';
@@ -15,6 +15,18 @@ const Who = ({ p, me }) => <a class="who" href={'#/u?id=' + p.uid}>
   <Avatar name={p.name} pic={p.avatar} size={36} me={me} />
   <span><b>{p.name}</b> <LeagueTag l={p.league} />{!!p.pro && <span class="badge pro" style={{ marginLeft: 4 }}>Pro</span>}<br /><span class="faint" style={{ fontSize: 12 }}>{p.streak}-day streak · {ago(p.ts)}</span></span>
 </a>;
+
+function LiveStrip() {
+  const [p, setP] = useState(null);
+  useEffect(() => { let on = true; pulse().then(r => on && setP(r)).catch(() => {}); return () => { on = false; }; }, []);
+  if (!p) return null;
+  return <div class="live-strip" aria-label="Live in the community">
+    <span class="ls-live"><i />Live</span>
+    <span><b>{p.active.toLocaleString()}</b> active today</span>
+    <span><b>{p.challenge.toLocaleString()}</b> did today’s challenge</span>
+    <span><b>{p.wins.toLocaleString()}</b> wins shared</span>
+  </div>;
+}
 
 function Feed({ ses }) {
   const s = useStore();
@@ -43,6 +55,7 @@ function Feed({ ses }) {
   const rep = async p => { if (!confirm('Report this post to the moderators?')) return; try { await reportPost(p.id); toast('Reported. Thanks for keeping Proof safe.'); } catch {} };
   const posts = (data || []).filter(p => !s.blocked.includes(p.uid));
   return <>
+    <LiveStrip />
     {!open ? <button class="card share-line" onClick={() => setOpen(true)}><span class="faint">{text ? 'Finish your draft…' : 'Share a win…'}</span><Icon n="send" size={18} /></button>
       : <form class="card" onSubmit={share}>
         <textarea class="input" autoFocus style={{ height: 84, padding: 14, resize: 'none', lineHeight: 1.45 }} maxLength={280} value={text} onInput={e => setText(e.currentTarget.value)} placeholder="What did you actually get done?" aria-label="Your win" />

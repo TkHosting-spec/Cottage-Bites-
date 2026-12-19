@@ -77,8 +77,10 @@ function Roadmap({ s }) {
     <Section title="Stepping stones" action={<button aria-label="Add a stepping stone" onClick={() => setStone({})}><Icon n="plus" size={15} /> Add</button>}>
       {ms.length === 0 ? <div class="card"><Empty icon="flag" title="No stepping stones yet" text="Break your 90-day target into 3–6 milestones you can tick off. Give them dates if you want a countdown."><button class="btn primary sm" onClick={() => setStone({})}>Add the first one</button></Empty></div>
         : <>
-          <div class="road-meta"><span>{done} of {ms.length} reached</span><span>{Math.round(done / ms.length * 100)}%</span></div>
-          <span class="pbar" style={{ margin: '0 4px 14px' }}><b style={{ width: Math.round(done / ms.length * 100) + '%' }} /></span>
+          <div class="card journey" style={{ '--p': Math.round(done / ms.length * 100) }}>
+            <span class="jr-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="jr-bg" /><circle cx="32" cy="32" r="27" class="jr-fg" pathLength="100" style={{ strokeDasharray: `${Math.round(done / ms.length * 100)} 100` }} /></svg><b>{Math.round(done / ms.length * 100)}<small>%</small></b></span>
+            <span class="tx"><small>{done} of {ms.length} stepping stones reached</small><b>{next ? next.title : 'Every stone reached'}</b><em>{next ? (dueText(next.due, false) ? 'Next · ' + dueText(next.due, false) : 'Your next stone') : 'Time to set the next 90 days'}</em></span>
+          </div>
           <ol class="road">{ms.map((m, i) => { const late = !m.done && m.due && daysTo(m.due) < 0;
             return <li class={'stop' + (m.done ? ' done' : '') + (m === next ? ' next' : '') + (late ? ' late' : '')} style={{ animationDelay: i * .05 + 's' }}>
               <button class="stop-dot" onClick={e => tick(e, m)} aria-pressed={m.done} aria-label={m.done ? `Mark “${m.title}” not done` : `Mark “${m.title}” reached`}>{m.done ? <Icon n="check" size={15} sw={2.6} /> : i + 1}</button>
@@ -118,7 +120,7 @@ function StreakCard({ s }) {
       <span class="sc-side"><span><b>{st.best}</b><small>best</small></span><span><b>{st.total}</b><small>days of progress</small></span></span>
     </div>
     <div class="heat" role="img" aria-label={`Days of progress over the last 12 weeks: ${cells.filter(c => c.on).length}`}>{cells.map(c => <i class={(c.on ? 'on' : '') + (c.today ? ' td' : '') + (c.future ? ' fu' : '')} title={c.k} />)}</div>
-    <p class="sc-line">{st.today ? 'Today counts. Nice work.' : st.current ? `Finish a lesson today to make it ${st.current + 1}.${st.missed ? ` You’ve skipped ${st.missed} day${st.missed > 1 ? 's' : ''}; ${st.left ? `skip ${st.left > 1 ? `${st.left} more` : 'one more'} and it still holds, skip ${st.left + 1} and it resets.` : 'skip today and it resets.'}` : ''}` : st.lastRun ? `Your ${st.lastRun}-day run is still in your record. Today can start the next one.` : 'Finish one daily action today to start your streak.'}</p>
+    <p class="sc-line">{st.today ? 'Today counts. Nice work.' : st.current ? `Finish a lesson today to make it ${st.current + 1}.${st.missed ? ` You’ve skipped ${st.missed} day${st.missed > 1 ? 's' : ''}; ${st.left ? `skip ${st.left > 1 ? `${st.left} more` : 'one more'} and it still holds, skip ${st.left + 1} and it resets.` : 'skip today and it resets.'}` : ''}` : st.lastRun ? `Your ${st.lastRun}-day run is still in your record. Today can start the next one.` : 'Finish one lesson section today to start your streak.'}</p>
   </div>;
 }
 

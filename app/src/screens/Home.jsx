@@ -63,6 +63,29 @@ function Vision({ s, st }) {
 }
 
 
+// Today: the two things worth doing, one tap each. A lesson section keeps the streak; the daily challenge is shared
+// worldwide. Under them, this week against last week, so progress is measured against yourself.
+function Today({ s, ses, cat, nx }) {
+  const t = dk(), rec = nx ? (s.lessons || {})[lessonKey(cat, nx.ch, nx.l)] : null, n = nx ? sectionCount(nx.l) : 0, sec = nx ? nextSection(rec, nx.l) : 0;
+  const lessonOn = progressDay(s, t), c = todaysChallenge(), chOn = challengeDone(s), done = (lessonOn ? 1 : 0) + (chOn ? 1 : 0);
+  const days = k => Array.from({ length: 7 }, (_, i) => progressDay(s, addDays(t, -i - k)) ? 1 : 0).reduce((a, b) => a + b, 0);
+  const now = days(0), before = days(7), diff = now - before;
+  return <section class="card today2" aria-label="Today">
+    <div class="t2-head"><span class="kicker">Today</span><span class={'t2-count' + (done === 2 ? ' all' : '')}><b>{done}</b>/2 done</span></div>
+    <a class={'t2-row' + (lessonOn ? ' on' : '')} href={nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}&s=${sec}` : '#/lesson'}>
+      <span class="t2-ic">{nx ? <SecRing n={n} done={sectionsDone(rec, nx.l)} cur={sec} size={34} sw={3} cls="t2-ring" /> : null}<i>{lessonOn ? <Icon n="check" size={15} sw={2.6} /> : <Icon n="spark" size={15} />}</i></span>
+      <span class="tx"><small>{lessonOn ? 'Streak kept · keep learning' : 'Keeps your streak'}{nx ? ` · section ${sec + 1} of ${n}` : ''}</small><b>{nx ? CURRICULUM[cat][nx.ch][1][nx.l] : 'Review set'}</b></span>
+      <Icon n="chevR" size={17} />
+    </a>
+    <a class={'t2-row' + (chOn ? ' on' : '')} href="#/challenges">
+      <span class="t2-ic"><i>{chOn ? <Icon n="check" size={15} sw={2.6} /> : <Icon n="bolt" size={15} />}</i></span>
+      <span class="tx"><small>{chOn ? 'Challenge done' : 'Daily challenge · worldwide · +25 XP'}</small><b>{c.title}</b></span>
+      <Icon n="chevR" size={17} />
+    </a>
+    <p class="t2-week">{now === 0 && before === 0 ? 'Your week starts with the first lesson.' : <>Lessons on <b>{now}</b> of the last 7 days{before > 0 || now > 0 ? <span class={diff > 0 ? 'up' : diff < 0 ? 'down' : ''}>{diff > 0 ? ` · ${diff} more than the week before` : diff < 0 ? ` · ${-diff} fewer than the week before` : ' · same as the week before'}</span> : null}</>}</p>
+  </section>;
+}
+
 function Recap({ s }) {
   const w = lastWeek(s), key = 'recap:' + w.from;
   if (!w.any || (s.seenRecap || '') === key) return null;
@@ -168,11 +191,7 @@ export default function Home() {
         <span class="abs-fig"><StreakFig fig={figureOf(s)} n={st.current} lit={st.current > 0} size={18} /></span><b><Count v={st.current} /></b></a>} />
     <VerifyBanner />
     <Vision s={s} st={st} />
-    <a class={'card lrow' + (lessonToday ? ' done' : '')} href={nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}&s=${nextSection((s.lessons || {})[lessonKey(cat, nx.ch, nx.l)], nx.l)}` : '#/lesson'}>
-      <span class="lr-ic">{lessonToday ? <Icon n="check" size={18} sw={2.4} /> : <Icon n="spark" size={18} />}</span>
-      <span class="tx"><small>{lessonToday ? 'Lesson done today' : 'Today’s lesson'}</small><b>{nx ? CURRICULUM[cat][nx.ch][1][nx.l] : 'Review set'}</b></span>
-      <Icon n="chevR" size={18} />
-    </a>
+    <Today s={s} ses={ses} cat={cat} nx={nx} />
     <div class="card mbar">
       <a class="mbar-main" href="#/mentor"><Orb m={note.m} size={40} /><span class="tx"><b>{note.m.name}</b><small>{top ? top.title : note.text}</small></span><Icon n="chevR" size={18} /></a>
       {q && <button class="chip mbar-q" onClick={() => ask(q)}>{q}</button>}

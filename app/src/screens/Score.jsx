@@ -52,7 +52,7 @@ export function Day({ s, k }) {
       <div style={{ minWidth: 0 }}>
         <div class="kicker">Proof score</div>
         <div style={{ fontSize: 18, fontWeight: 600, marginTop: 8 }}>{dd.total ? `${dd.done} of ${dd.total} done` : 'Nothing planned'}</div>
-        <div class="muted" style={{ fontSize: 14, marginTop: 4 }}>{st.current ? `${st.current}-day streak` : 'Finish one action to start a streak'}</div>
+        <div class="muted" style={{ fontSize: 14, marginTop: 4 }}>{st.current ? `${st.current}-day streak` : 'Finish a lesson section to start a streak'}</div>
       </div>
     </div>
     <TodayPlan s={s} k={k} />
