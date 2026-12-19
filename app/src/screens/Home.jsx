@@ -1,6 +1,6 @@
 // Home answers five questions at a glance, in this order: what am I building, how am I doing (streak, level, league),
 // what do I do today, which challenge am I in, and what does my mentor think. Community sits last, compact.
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { useStore, update, dk, dayScore, dayDone, streaks, LEAGUES, weekPoints } from '../store.js';
 import { closerDays, level, mentorNote, greeting, todaysChallenge, challengeDone, markChallenge, nextBadge, lastWeek, collect, insights, reminders } from '../progress.js';
 import { nextLesson, lessonKey, CURRICULUM } from '../drills.js';
@@ -18,32 +18,70 @@ import { VerifyBanner } from './Auth.jsx';
 
 const ago = t => { const m = Math.max(1, Math.round((Date.now() - t) / 6e4)); return m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`; };
 
-// Their vision, from the discovery: dream, 12-month goal, 90-day target, stepping stones, and advice drawn from
-// the strengths and obstacles they named. Only shows what they actually shared.
-function Vision({ s }) {
+// The hero: the life they're building. Their own goal written in word by word, the day count, a glowing path of
+// their stepping stones climbing to the crown, what 1% a day adds up to, and the one next step. Only their own words.
+const HERO_LINES = [
+  'Nobody sees the days in between. That is where it gets built.',
+  'You don’t need a perfect day. You need today.',
+  'The version of you who has this did exactly what today asks.',
+  'Small, finished, repeated. That’s the whole secret.',
+  'Every kept day is proof you’re becoming them.',
+  'Motivation fades. Proof stacks up.',
+  'Today’s step is small on purpose. Do it anyway.',
+  'One percent today. Look back in a year.',
+];
+function PathArt({ ms, pct }) {
+  const ref = useRef(null), [pts, setPts] = useState([]), [len, setLen] = useState(0);
+  const n = Math.min(ms.length, 6), list = ms.length ? ms.slice(0, 6) : [null, null, null], k = list.length;
+  useEffect(() => { const el = ref.current; if (!el) return; const L = el.getTotalLength(); setLen(L);
+    setPts(list.map((_, i) => { const q = el.getPointAtLength(L * (.12 + .7 * i / Math.max(1, k - 1))); return [q.x, q.y]; })); }, [k]);
+  const at = ms.findIndex(m => !m.done), lit = len * (.12 + .7 * (at < 0 ? 1 : at / Math.max(1, k - 1)) + (at < 0 ? .18 : 0));
+  return <svg class="h2-path" viewBox="0 0 340 120" aria-hidden="true">
+    <defs><linearGradient id="h2g" x1="0" x2="1"><stop offset="0" stop-color="#397DFF" stop-opacity=".2" /><stop offset="1" stop-color="#CFE0FF" /></linearGradient>
+      <radialGradient id="h2s"><stop offset="0" stop-color="#fff" /><stop offset=".35" stop-color="#8DB5FF" stop-opacity=".7" /><stop offset="1" stop-color="#397DFF" stop-opacity="0" /></radialGradient></defs>
+    <path class="h2-rail" d="M8 112 C 80 112, 110 84, 160 74 S 250 46, 300 22" />
+    <path ref={ref} class="h2-lit" d="M8 112 C 80 112, 110 84, 160 74 S 250 46, 300 22" style={{ strokeDasharray: len || 1, strokeDashoffset: len ? len - (ms.length ? lit : 0) : 1 }} />
+    <path class="h2-run" d="M8 112 C 80 112, 110 84, 160 74 S 250 46, 300 22" />
+    {pts.map(([x, y], i) => { const m = list[i], done = m && m.done, here = i === at;
+      return <g key={i} class={'h2-node' + (done ? ' done' : '') + (here ? ' here' : '') + (!m ? ' ghost' : '')} style={{ animationDelay: .5 + i * .12 + 's' }}>
+        {here && <circle cx={x} cy={y} r="11" class="h2-pulse" />}
+        <circle cx={x} cy={y} r={here ? 5.5 : 4} />
+      </g>; })}
+    <circle cx="306" cy="18" r="26" fill="url(#h2s)" class="h2-sun" />
+    <image href="/icons/crown.png" x="291" y="2" width="30" height="30" class="h2-crown" style={{ opacity: .45 + .55 * pct / 100 }} />
+  </svg>;
+}
+function Vision({ s, st, nx, cat, lessonToday }) {
   const pf = s.profile || {}, ms = s.milestones || [], done = ms.filter(m => m.done).length, next = ms.find(m => !m.done);
-  if (!pf.dream && !pf.goal && !ms.length) return <a class="card vision empty-v" href="#/goals"><span class="kicker">Your goals</span><b>Set the goal this app is built around</b><small>Add your 12-month goal and the stepping stones to get there.</small></a>;
+  if (!pf.dream && !pf.goal && !ms.length) return <a class="card hero2 empty" href="#/goals"><span class="h2-aura" aria-hidden="true" />
+    <span class="kicker">The life you’re building</span><b class="h2-goal">Start with the life you want.</b>
+    <small class="h2-dream">Write your goal and the stepping stones to it. Everything in Proof is built around it.</small>
+    <span class="btn primary sm" style={{ marginTop: 16 }}>Set my goal <Icon n="chevR" size={15} /></span></a>;
   const tick = (e, m) => { haptic(12); burst(e.currentTarget, 12); update(d => { const x = d.milestones.find(y => y.id === m.id); x.done = true; x.doneAt = Date.now(); });
     toast('Stepping stone reached.'); setTimeout(() => celebrate([{ kind: 'badge', id: 'stone', title: 'Stepping stone reached', text: m.title, icon: 'target' }]), 400); };
-  const days = next && next.due ? Math.round((Date.parse(next.due + 'T12:00') - Date.parse(dk() + 'T12:00')) / 864e5) : null;
   const pct = ms.length ? Math.round(done / ms.length * 100) : 0, day = Math.max(1, Math.floor((Date.now() - (s.createdAt || Date.now())) / 864e5) + 1);
-  const R = 30, C = 2 * Math.PI * R;
-  return <section class="card vision future" aria-label="The life you’re building">
-    <span class="fu-glow" aria-hidden="true" />
-    <div class="vi-h"><span class="kicker">The life you’re building</span><a class="link-btn" href="#/goals" style={{ marginTop: 0 }}>Roadmap <Icon n="chevR" size={14} /></a></div>
-    <div class="fu-main">
-      <div class="fu-tx">
-        <p class="vi-goal">{pf.goal || pf.dream}</p>
-        {pf.goal && pf.dream && pf.dream !== pf.goal && <p class="fu-dream">{pf.dream}</p>}
-        <span class="fu-day">Day {day} of building it</span>
-      </div>
-      {ms.length > 0 && <div class="fu-ring" role="img" aria-label={`${pct}% of stepping stones reached`}>
-        <svg viewBox="0 0 72 72"><circle cx="36" cy="36" r={R} class="tr" /><circle cx="36" cy="36" r={R} class="pg" style={{ strokeDasharray: C, strokeDashoffset: C * (1 - pct / 100) }} /></svg>
-        <b>{pct}<small>%</small></b>
-      </div>}
+  const kept = st.total || 0, comp = Math.round((Math.pow(1.01, kept) - 1) * 100);
+  const goal = String(pf.goal || pf.dream || ''), words = goal.split(/\s+/).filter(Boolean);
+  const line = HERO_LINES[(Math.floor(Date.now() / 864e5)) % HERO_LINES.length];
+  const days = next && next.due ? Math.round((Date.parse(next.due + 'T12:00') - Date.parse(dk() + 'T12:00')) / 864e5) : null;
+  return <section class="card hero2" aria-label="The life you’re building">
+    <span class="h2-aura" aria-hidden="true" /><span class="h2-sweep" aria-hidden="true" />
+    <div class="h2-top"><span class="kicker">The life you’re building</span><a class="h2-map" href="#/goals">Roadmap <Icon n="chevR" size={13} /></a></div>
+    <div class="h2-day"><span class="h2-dl">Day</span><b><Count v={day} dur={1100} /></b><span class="h2-dof">of building it</span></div>
+    <h2 class="h2-goal">{words.map((w, i) => <span key={i} style={{ animationDelay: .25 + i * .06 + 's' }}>{w} </span>)}</h2>
+    {pf.dream && pf.goal && pf.dream !== pf.goal && <p class="h2-dream">“{pf.dream}”</p>}
+    {pf.why && <p class="h2-why"><b>Why:</b> {pf.why}</p>}
+    <PathArt ms={ms} pct={pct} />
+    <div class="h2-stats">
+      <span><b>{ms.length ? `${done}/${ms.length}` : '–'}</b><small>stepping stones</small></span>
+      <span><b>{kept}</b><small>{kept === 1 ? 'day kept' : 'days kept'}</small></span>
+      <span class="cmp"><b>+{comp}%</b><small>1% a day, compounded</small></span>
     </div>
-    {ms.length > 0 && <div class="vi-sh"><small>{done} of {ms.length} stepping stones</small>{days != null && <small class={days < 0 ? 'warn' : ''}>{days < 0 ? `${-days}d overdue` : days === 0 ? 'Due today' : `${days}d left`}</small>}</div>}
-    {next && <button class="vi-stone next" onClick={e => tick(e, next)}><span class="ck" /><span>{next.title}</span><em>Next</em></button>}
+    {next ? <button class="h2-next" onClick={e => tick(e, next)}><span class="ck" /><span class="tx"><small>Next stepping stone{days != null ? ` · ${days < 0 ? `${-days}d overdue` : days === 0 ? 'due today' : `${days}d left`}` : ''}</small><b>{next.title}</b></span><em>Tap when done</em></button>
+      : <a class="h2-next" href="#/goals"><span class="ck plus"><Icon n="plus" size={14} /></span><span class="tx"><small>{ms.length ? 'Every stone reached' : 'No stepping stones yet'}</small><b>{ms.length ? 'Set the next one' : 'Break your goal into steps'}</b></span><Icon n="chevR" size={16} /></a>}
+    <a class={'btn primary h2-cta' + (lessonToday ? ' done' : '')} href={nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}` : '#/lesson'}>
+      {lessonToday ? <><Icon n="check" size={17} sw={2.4} />Today’s step is done</> : <>Take today’s step<Icon n="chevR" size={17} /></>}</a>
+    <p class="h2-line">{line}</p>
   </section>;
 }
 
@@ -150,7 +188,7 @@ export default function Home() {
       signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />
 
     <VerifyBanner />
-    <Vision s={s} />
+    <Vision s={s} st={st} nx={nx} cat={cat} lessonToday={lessonToday} />
     <Status s={s} ses={ses} st={st} />
     {rem.length > 0 && <div class="reminders" role="list">{rem.slice(0, 2).map(r => <a role="listitem" class="rem" href={r.href}><Icon n={r.icon} size={16} /><span>{r.text}</span><Icon n="chevR" size={15} /></a>)}</div>}
 
@@ -164,12 +202,6 @@ export default function Home() {
         {q && <button class="chip mbar-q" onClick={() => ask(q)}>{q}</button>}
       </div>
     </Section>
-
-    <a class={'card lrow' + (lessonToday ? ' done' : '')} href={nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}` : '#/lesson'}>
-      <span class="lr-ic">{lessonToday ? <Icon n="check" size={18} sw={2.4} /> : <Icon n="spark" size={18} />}</span>
-      <span class="tx"><small>{lessonToday ? 'Lesson done today' : 'Today’s lesson'}</small><b>{nx ? CURRICULUM[cat][nx.ch][1][nx.l] : 'Review set'}</b></span>
-      <Icon n="chevR" size={18} />
-    </a>
 
     <Recap s={s} />
 
