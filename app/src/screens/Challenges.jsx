@@ -23,12 +23,12 @@ export function ChallengeCard({ c, big, action, foot }) {
       <span class="chal-tag">{c.tag}</span>{c.xp ? <span class="chal-xp">+{c.xp} XP</span> : null}</div>
     <h3>{c.title}</h3>
     {c.why && <p class="chal-why">{c.why}</p>}
-    {c.target > 1 && <div class="chal-prog"><Meter got={c.got} target={c.target} /><span>{c.got} of {c.target}{c.left != null ? ` · ${c.left} ${c.left === 1 ? 'day' : 'days'} left` : ''}</span></div>}
+    {c.target > 1 && !c.preview && <div class="chal-prog"><Meter got={c.got} target={c.target} /><span>{c.got} of {c.target}{c.left != null ? ` · ${c.left} ${c.left === 1 ? 'day' : 'days'} left` : ''}</span></div>}
     {(action || foot) && <div class="chal-foot">{foot}{action}</div>}
   </div>;
 }
 
-function DailyAction({ s, ses, small }) {
+export function DailyAction({ s, ses, small }) {
   const done = challengeDone(s), [n, setN] = useState(null);
   const go = e => {
     if (done) return; haptic(16); burst(e.currentTarget, 16); markChallenge(); pushScore();
@@ -92,6 +92,9 @@ export default function Challenges() {
   useEffect(() => { const won = settle(); if (won.length) setTimeout(() => celebrate(won.map(c => ({ kind: 'badge', id: 'challenge-won', title: 'Challenge complete', text: c.title, icon: c.icon || 'trophy', xp: c.xp, days: c.days, need: c.need }))), 500); }, [s.updatedAt]);
   const act = activeList(s), sug = suggestions(s), wk = weekly(s), up = upcoming(), won = completedList(s), d = todaysChallenge();
   const jump = id => document.getElementById('ch-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // #/challenges?s=active opens straight at that section (this tab stays mounted, so listen for each visit)
+  useEffect(() => { const go = () => { const m = /^#\/challenges\?s=(\w+)/.exec(location.hash); if (m) { setTimeout(() => jump(m[1]), 120); history.replaceState(null, '', '#/challenges'); } };
+    go(); addEventListener('hashchange', go); return () => removeEventListener('hashchange', go); }, []);
   return <div class="page challenges">
     <AppBar title="Challenges" sub="Short pushes toward your goal" signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />
     <div class="chips scroll jump">{JUMP.map(([k, l]) => <button class="chip" onClick={() => jump(k)}>{l}{k === 'active' && act.length ? ` · ${act.length}` : ''}</button>)}</div>
@@ -106,7 +109,7 @@ export default function Challenges() {
 
     <Section title="For you" id="ch-foryou">
       {sug.length === 0 ? <div class="card"><Empty icon="target" title="You’re in all of them" text="Finish one and new ones appear here." /></div>
-        : <div class="chal-list">{sug.map(c => <ChallengeCard key={c.id} c={{ ...c, tag: `${c.days} days`, got: 0 }}
+        : <div class="chal-list">{sug.map(c => <ChallengeCard key={c.id} c={{ ...c, tag: `${c.days} days · goal ${c.target}`, got: 0, preview: true }}
           action={<button class="btn sm primary" onClick={e => { haptic(10); burst(e.currentTarget, 10); join(c); toast('Challenge started. Good luck.'); }}>Start</button>} />)}</div>}
     </Section>
 

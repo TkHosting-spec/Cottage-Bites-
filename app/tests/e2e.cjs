@@ -104,7 +104,7 @@ const shot = async (page, n) => { if (SHOTS) await page.screenshot({ path: `${SH
   // ---------- 2. home + navigation
   await step('home: app bar, briefing, five tabs (Challenges in the bar, Messages in the app bar)', async () => {
     await page.reload(); await page.waitForTimeout(900);
-    await see('Your daily briefing');
+    await see('Your mentor'); await see('Challenges');
     assert(await page.locator('.ab-msg').count() === 1, 'no messages button in the app bar');
     for (const t of ['Home', 'Goals', 'Challenges', 'Mentor', 'Community']) assert(await page.locator('.tabbar a', { hasText: t }).count() === 1, 'missing tab ' + t);
     assert(await page.locator('.ab-me').count() === 1, 'no profile avatar in the app bar');
@@ -260,7 +260,7 @@ const shot = async (page, n) => { if (SHOTS) await page.screenshot({ path: `${SH
     await see('You’re offline'); await go('#/goals?t=progress'); await see('day streak');
     await ctx.setOffline(false); await page.evaluate(() => dispatchEvent(new Event('online'))); await see('Back online');
   });
-  await step('unknown address falls back to home', async () => { await go('#/does-not-exist'); await see('Your daily briefing'); });
+  await step('unknown address falls back to home', async () => { await go('#/does-not-exist'); await see('Your mentor'); await see('Challenges'); });
   await step('no uncaught errors in the console', async () => { assert(errors.length === 0, errors.slice(0, 3).join(' | ')); });
 
   if (process.env.SHOTS) fs.writeFileSync(process.env.SHOTS + '/state.json', await page.evaluate(() => JSON.stringify(localStorage)).catch(() => '{}'));

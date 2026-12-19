@@ -1,5 +1,5 @@
-// Home: the daily front door. Who you are today (level, streak), what your mentor noticed,
-// today's three moves, your plan, the shared challenge, your league race and what the community is doing right now.
+// Home answers five questions at a glance, in this order: what am I building, how am I doing (streak, level, league),
+// what do I do today, which challenge am I in, and what does my mentor think. Community sits last, compact.
 import { useEffect, useState } from 'preact/hooks';
 import { useStore, update, dk, dayScore, dayDone, streaks, LEAGUES, weekPoints } from '../store.js';
 import { closerDays, level, mentorNote, greeting, todaysChallenge, challengeDone, markChallenge, nextBadge, lastWeek, collect, insights, reminders } from '../progress.js';
@@ -10,6 +10,9 @@ import { useLive, newActivity } from '../live.js';
 import { Count, haptic, burst } from '../fx.jsx';
 import { Medal, celebrate } from '../celebrate.jsx';
 import { TodayPlan } from './Score.jsx';
+import { ChallengeCard, DailyAction } from './Challenges.jsx';
+import { featured, activeList, weekly } from '../challenges.js';
+import { LeagueBadge, leagueStyle } from '../leagues.jsx';
 import { VerifyBanner } from './Auth.jsx';
 
 const ago = t => { const m = Math.max(1, Math.round((Date.now() - t) / 6e4)); return m < 60 ? `${m}m` : m < 1440 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`; };
@@ -67,9 +70,9 @@ function Pulse({ ses }) {
     load(); const t = setInterval(() => { load(); setTick(x => x + 1); }, 45000);
     return () => { alive = false; clearInterval(t); };
   }, []);
-  if (!p) return <div class="card pulse"><div class="pulse-h"><span class="live-dot" />Live in the community</div><p class="faint" style={{ margin: '12px 0 0', fontSize: 14 }}>Connect to the internet to see who’s working right now.</p></div>;
+  if (!p) return <div class="card pulse-card"><div class="pulse-h"><span class="live-dot" />Live in the community</div><p class="faint" style={{ margin: '12px 0 0', fontSize: 14 }}>Connect to the internet to see who’s working right now.</p></div>;
   const give = async (e, x) => { if (!ses) { location.hash = '#/community'; return; } try { const r = await respect(x.id); haptic(10); if (r.mine) burst(e.currentTarget); setP(o => ({ ...o, recent: o.recent.map(y => y.id === x.id ? { ...y, respects: y.respects + (r.mine ? 1 : -1), mine: r.mine } : y) })); } catch {} };
-  return <div class="card pulse">
+  return <div class="card pulse-card">
     <div class="pulse-h"><span class="live-dot" />Live in the community<span class="faint" style={{ marginLeft: 'auto', fontWeight: 500 }}>{p.members.toLocaleString()} members</span></div>
     <div class="pulse-stats">
       <span><b><Count v={p.active} /></b><small>active today</small></span>
@@ -106,46 +109,66 @@ function Challenge({ s, ses }) {
   </div>;
 }
 
+// streak, level and league side by side: the three numbers that say "how am I doing"
+function Status({ s, ses, st }) {
+  const L = level(s), lg = ses ? ses.user.league || 0 : null, ls = lg != null ? leagueStyle(lg) : null;
+  return <div class="hstats">
+    <a class={'hs streak' + (st.today ? ' lit' : '')} href="#/goals?t=progress"><span class="hs-ic"><Icon n="flame" size={17} /></span><b>{st.current}</b><small>{st.current === 1 ? 'day streak' : 'day streak'}</small></a>
+    <a class="hs lvl" href="#/badges"><span class="hs-ic"><Icon n="spark" size={17} /></span><b>{L.n}</b><small>Level · {L.title}</small><i class="hs-bar"><em style={{ width: Math.round(L.into / L.span * 100) + '%' }} /></i></a>
+    <a class="hs lg" href={ses ? '#/league' : '#/community'} style={ls ? { '--lg': ls.mid } : null}>{lg != null ? <LeagueBadge l={lg} size={26} /> : <span class="hs-ic"><Icon n="trophy" size={17} /></span>}
+      <b class="hs-name">{lg != null ? LEAGUES[lg] : 'League'}</b><small>{lg != null ? 'This week' : 'Join to race'}</small></a>
+  </div>;
+}
+
+function HomeChallenges({ s, ses }) {
+  const f = featured(s), n = activeList(s).length, w = weekly(s);
+  const card = f.kind === 'daily'
+    ? { title: f.title, why: f.why, icon: 'bolt', tag: 'Today · worldwide', xp: 25, got: f.got, target: 1 }
+    : { title: f.title, why: f.why, icon: f.icon, tag: `Yours · ${f.left} ${f.left === 1 ? 'day' : 'days'} left`, xp: f.xp, got: f.got, target: f.target };
+  return <Section title="Challenges" action={<a href="#/challenges">See all</a>}>
+    <ChallengeCard big c={card} action={f.kind === 'daily' ? <DailyAction s={s} ses={ses} small /> : <a class="btn sm secondary" href="#/challenges">Details</a>} />
+    <div class="hc-row">
+      <a class="hc" href="#/challenges?s=active"><b>{n}</b><small>{n === 1 ? 'active' : 'active'}</small></a>
+      <a class="hc" href="#/challenges?s=community"><b>{w.got}/{w.target}</b><small>this week</small></a>
+      <a class="hc" href="#/challenges?s=foryou"><Icon n="plus" size={16} /><small>Start one</small></a>
+    </div>
+  </Section>;
+}
+
 export default function Home() {
   const s = useStore(), ses = useSession(), live = useLive(), st = streaks(s), note = mentorNote(s), ins = insights(s), rem = reminders(s);
   const cat = s.track || s.profile.category || 'other', nx = nextLesson(cat, s.lessons || {}), lessonToday = !!(s.drills || {})[dk()];
-  const dd = dayDone(s, dk()), sc = dayScore(s, dk()), chal = challengeDone(s);
-  const moves = [
-    { done: dd.total > 0 && dd.done >= dd.total, href: '#/goals?t=today', icon: 'list', t: 'Daily actions', sub: dd.total ? `${dd.done} of ${dd.total} done` : 'Add today’s actions' },
-    { done: lessonToday, href: nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}` : '#/lesson', icon: 'spark', t: 'Lesson', sub: lessonToday ? 'Done today' : nx ? CURRICULUM[cat][nx.ch][1][nx.l] : 'Practice set' },
-    { done: chal, href: '#challenge', icon: 'bolt', t: 'Challenge', sub: chal ? 'Done today' : 'One small push' }
-  ];
+  const dd = dayDone(s, dk());
   const ask = q => { location.hash = '#/mentor?q=' + encodeURIComponent(q); };
   useEffect(() => { const t = setTimeout(() => celebrate(collect()), 700); return () => clearTimeout(t); }, []);
-  const top = ins.ready && ins.items[0];
+  const top = ins.ready && ins.items[0], q = (top && top.ask) || note.asks[0];
   return <div class="page home">
     <AppBar title={greeting(s.profile.name)} sub={new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}
-      signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name}
-      action={<a class={'streak-pill big' + (st.today ? ' lit' : '')} href="#/goals?t=progress" aria-label={`${st.current}-day streak`}><Star size={15} fill={st.today ? '#0B0E14' : '#8DB5FF'} />{st.current}<small class="sp-l">{st.current === 1 ? 'day' : 'days'}</small></a>} />
+      signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />
 
     <VerifyBanner />
-
     <Vision s={s} />
+    <Status s={s} ses={ses} st={st} />
+    {rem.length > 0 && <div class="reminders" role="list">{rem.slice(0, 2).map(r => <a role="listitem" class="rem" href={r.href}><Icon n={r.icon} size={16} /><span>{r.text}</span><Icon n="chevR" size={15} /></a>)}</div>}
 
-    {rem.length > 0 && <div class="reminders" role="list">{rem.map(r => <a role="listitem" class="rem" href={r.href}><Icon n={r.icon} size={16} /><span>{r.text}</span><Icon n="chevR" size={15} /></a>)}</div>}
+    <TodayPlan s={s} title={`Today · ${dd.total ? `${dd.done} of ${dd.total} done` : 'your actions'}`} compact />
 
-    <div class="card brief">
-      <div class="mnote-h"><Orb m={note.m} size={36} /><span><b>Your daily briefing</b><small>From {note.m.name} · based on your record</small></span></div>
-      <p>{note.text}</p>
-      {top && <div class="brief-ins"><Icon n={top.icon} size={16} /><span><b>{top.title}</b>{top.text}</span></div>}
-      {!ins.ready && <p class="faint" style={{ fontSize: 13, margin: '10px 0 0' }}>Log {ins.need} more {ins.need === 1 ? 'day' : 'days'} and your briefing starts spotting patterns in your week.</p>}
-      {(() => { const q = (top && top.ask) || note.asks[0]; return q && <div class="brief-foot"><button class="chip" onClick={() => ask(q)}>{q}</button><a class="link-btn" href="#/mentor">Ask something else</a></div>; })()}
-    </div>
+    <HomeChallenges s={s} ses={ses} />
 
-    <TodayPlan s={s} title={`Today’s 1% · ${dd.total ? `${dd.done} of ${dd.total} done` : 'your actions'}`} compact />
-    <div class="moves two">{moves.slice(1).map((m, i) => <a class={'move' + (m.done ? ' done' : '')} href={m.href} style={{ animationDelay: i * .07 + 's' }}
-        onClick={e => { if (m.href === '#challenge') { e.preventDefault(); document.querySelector('.challenge')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }}>
-        <span class="mv-ic">{m.done ? <Icon n="check" size={20} sw={2.4} /> : <Icon n={m.icon} size={20} />}</span>
-        <b>{m.t}</b><small>{m.sub}</small></a>)}</div>
+    <Section title="Your mentor">
+      <div class="card mbar">
+        <a class="mbar-main" href="#/mentor"><Orb m={note.m} size={40} /><span class="tx"><b>{note.m.name}</b><small>{top ? top.title : note.text}</small></span><Icon n="chevR" size={18} /></a>
+        {q && <button class="chip mbar-q" onClick={() => ask(q)}>{q}</button>}
+      </div>
+    </Section>
+
+    <a class={'card lrow' + (lessonToday ? ' done' : '')} href={nx ? `#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}` : '#/lesson'}>
+      <span class="lr-ic">{lessonToday ? <Icon n="check" size={18} sw={2.4} /> : <Icon n="spark" size={18} />}</span>
+      <span class="tx"><small>{lessonToday ? 'Lesson done today' : 'Today’s lesson'}</small><b>{nx ? CURRICULUM[cat][nx.ch][1][nx.l] : 'Practice set'}</b></span>
+      <Icon n="chevR" size={18} />
+    </a>
 
     <Recap s={s} />
-
-    <Section title="Today’s challenge"><Challenge s={s} ses={ses} /></Section>
 
     <Section title="Community" action={<a href="#/community">Open</a>}><Pulse ses={ses} /></Section>
   </div>;
