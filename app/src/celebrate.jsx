@@ -1,3 +1,4 @@
+import { Badge } from './badge.jsx';
 // Achievement moments. One at a time, never stacked, always dismissible (Continue, Esc, or tapping outside).
 // The emblem's metal says how rare it is; the words are written from this person's own record, never a stock line.
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -12,11 +13,8 @@ let push = null;
 const queue = [];
 export function celebrate(items) { if (!items || !items.length) return; queue.push(...items); push && push(); }
 
-export function Medal({ icon = 'spark', size = 64, locked, n }) {
-  return <span class={'medal' + (locked ? ' locked' : '')} style={{ width: size, height: size }}>
-    <i class="rim" /><i class="face" />
-    {n != null ? <b style={{ fontSize: size * .36 }}>{n}</b> : <Icon n={icon} size={Math.round(size * .4)} sw={1.9} />}
-  </span>;
+export function Medal({ id, icon = 'spark', size = 64, locked, n }) {
+  return <Badge id={id || (n != null ? 'level' : null)} icon={icon} size={size} locked={locked} n={n} />;
 }
 
 

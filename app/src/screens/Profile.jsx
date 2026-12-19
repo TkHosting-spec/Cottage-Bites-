@@ -160,7 +160,7 @@ export function MyProfile() {
 
     <Section title="Achievements" action={<a href="#/badges">All {BADGES.length}</a>}>
       <a class="card level" href="#/badges"><Medal n={L.n} size={50} /><span class="tx"><b>Level {L.n} · {L.title}</b><small>{L.toNext.toLocaleString()} XP to level {L.n + 1}</small><span class="pbar" style={{ marginTop: 10 }}><b style={{ width: Math.round(L.into / L.span * 100) + '%' }} /></span></span></a>
-      {earned.length > 0 ? <div class="medals">{earned.slice(0, 8).map(b => <span class="md" title={b[1]}><Medal icon={b[3]} size={46} /><small>{b[1]}</small></span>)}</div>
+      {earned.length > 0 ? <div class="medals">{earned.slice(0, 8).map(b => <span class="md" title={b[1]}><Medal id={b[0]} icon={b[3]} size={50} /><small>{b[1]}</small></span>)}</div>
         : <p class="note" style={{ margin: '10px 4px 0' }}>Your first medal comes from finishing a lesson or a daily action.</p>}
     </Section>
 

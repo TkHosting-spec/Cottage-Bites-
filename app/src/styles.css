@@ -1728,3 +1728,21 @@ body:has(.netbar:not(.ok)) .drill-top{margin-top:44px}
 .xmas .hs::after{left:8px;right:8px;height:9px;background-size:80px 100%}
 .xmas .tabbar::after{left:22px;right:22px;top:-4px;height:11px;border-radius:6px 6px 0 0}
 .xmas .hero2::after{mix-blend-mode:normal;opacity:.92;bottom:auto;transition:none}
+
+/* ---------- achievement badges v2: distinct shapes, metals and enamels */
+.badge2{position:relative;display:inline-block;flex-shrink:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 12px color-mix(in srgb,var(--bg) 35%,transparent))}
+.badge2 svg{display:block;overflow:visible}
+.badge2 .bd-ic{position:absolute;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.badge2 .bd-ic b{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+.badge2 .bd-shine{animation:bdShine 6s ease-in-out infinite}
+@keyframes bdShine{0%,70%{transform:rotate(20deg) translateX(0)}100%{transform:rotate(20deg) translateX(190px)}}
+.medals .md:nth-child(2) .bd-shine,.bd-grid>*:nth-child(3n+2) .bd-shine{animation-delay:1.5s}
+.medals .md:nth-child(3) .bd-shine,.bd-grid>*:nth-child(3n) .bd-shine{animation-delay:3s}
+.medals .md:nth-child(4) .bd-shine{animation-delay:4.5s}
+.bd-spk{position:absolute;width:10px;height:10px;pointer-events:none;background:radial-gradient(closest-side,#fff,transparent);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:bdSpk 2.6s ease-in-out infinite}
+.bd-spk.a{top:2%;right:6%}.bd-spk.b{bottom:30%;left:0;animation-delay:.9s;width:7px;height:7px}.bd-spk.c{top:30%;right:-4%;animation-delay:1.7s;width:6px;height:6px}
+@keyframes bdSpk{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+.badge2.locked{filter:grayscale(1) brightness(.42) contrast(1.1);opacity:.7}
+.badge2.locked .bd-ic{color:#9AA6BC}
+@media (prefers-reduced-motion:reduce){.bd-shine,.bd-spk{animation:none!important}}
