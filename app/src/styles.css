@@ -1446,3 +1446,26 @@ main.tabroot[hidden]{display:none!important}
 .rc-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .rc-txt{min-width:0;display:flex;flex-direction:column;gap:3px}.rc-txt b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc-txt small{font-size:12px;color:var(--text3,#7f8aa3)}
 .rc-del{flex-shrink:0;margin-right:6px}
+
+/* install screen (opened from a link in a phone browser) */
+.install-gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px 16px calc(24px + var(--safe-b,0px));overflow-y:auto}
+.ig-card{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;animation:igIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes igIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ig-crown{margin-bottom:6px}
+.ig-card h1{font-size:34px;font-weight:600;letter-spacing:-.02em;margin:0;background:linear-gradient(180deg,#fff,#C9D1DE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ig-by{margin:-6px 0 0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8DB5FF}
+.ig-pitch{margin:6px 0 10px;color:var(--text2,#C9D1DE);font-size:15px;line-height:1.5;max-width:320px}
+.ig-lead{margin:8px 0 6px;font-size:16px;font-weight:600;color:#E9EEF6;line-height:1.4}
+.ig-small{margin:0;color:var(--text2,#C9D1DE);font-size:14px}
+.ig-btn{width:100%;max-width:320px;height:54px;font-size:16px;margin-top:6px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.ig-steps{list-style:none;padding:0;margin:6px 0 4px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.ig-steps li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:rgba(23,29,41,.6);border:1px solid rgba(141,181,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:15px;line-height:1.5;color:#E9EEF6}
+.ig-steps small{display:block;color:var(--text3,#7f8aa3);font-size:12.5px;margin-top:2px}
+.ig-n{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:#397DFF;color:#fff;box-shadow:0 0 14px rgba(57,125,255,.55)}
+.ig-chip{display:inline-flex;align-items:center;gap:5px;padding:1px 9px 1px 7px;margin:0 2px;border-radius:9px;background:rgba(57,125,255,.16);border:1px solid rgba(141,181,255,.3);color:#cfe0ff;font-weight:600;vertical-align:middle}
+.ig-arrow{width:2px;height:46px;margin-top:6px;background:linear-gradient(#8DB5FF,transparent);position:relative;animation:igBob 1.6s ease-in-out infinite}
+.ig-arrow::after{content:'';position:absolute;left:-5px;bottom:-2px;width:10px;height:10px;border-right:2px solid #8DB5FF;border-bottom:2px solid #8DB5FF;transform:rotate(45deg)}
+@keyframes igBob{50%{transform:translateY(8px)}}
+.ig-skip{margin-top:12px;background:none;border:0;color:var(--text3,#7f8aa3);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px}
+@media (prefers-reduced-motion:reduce){.ig-card,.ig-arrow{animation:none}}
+.ig-t{flex:1;min-width:0}

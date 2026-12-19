@@ -31,6 +31,7 @@ import { startAutoSync } from './api.js';
 import { Celebrations, celebrate } from './celebrate.jsx';
 import { collect } from './progress.js';
 import { dk, update } from './store.js';
+import { InstallGate, shouldOfferInstall } from './install.jsx';
 
 // route: [screen, tab it belongs to, is a tab root]. Five tabs; everything else is a page pushed on top of one.
 // Messages opens from the envelope in every app bar (with an unread count), so it is a page, not a tab.
@@ -68,10 +69,13 @@ export function App() {
   // a tab comes back where you left it; a page opens at the top
   useLayoutEffect(() => { if (last.current === route) return; last.current = route; scrollTo(0, ROUTES[route][2] ? scrolls.current[route] || 0 : 0); }, [route, opened]);
   const [arrive, setArrive] = useState(false);
+  // opened from a link on a phone browser: offer to install first (one tap on Android, two-tap guide on iPhone)
+  const [gate, setGate] = useState(shouldOfferInstall);
   // milestones: check after changes settle, celebrate each new one once
   useEffect(() => { if (!s.onboarded || opening || arrive) return; const t = setTimeout(() => celebrate(collect()), 1200); return () => clearTimeout(t); }, [s.updatedAt, opening, arrive]);
   const link = /^#\/(verify|reset)\?/.exec(location.hash);
   if (link) return <><Sky /><div class="shell"><main class="tx-tab"><AuthLink kind={link[1]} onClose={() => { setRoute(read()); bump(x => x + 1); }} /></main><Toaster /></div></>;
+  if (gate) return <><Sky /><InstallGate onSkip={() => setGate(false)} /></>;
   if (opening) return <><Sky /><Opening onDone={() => { setOpening(false); if (s.onboarded && s.lastArrival !== dk()) setArrive(true); }} /></>;
   if (arrive) return <><Sky /><Arrival onDone={() => { update(d => { d.lastArrival = dk(); }, { touch: false }); setArrive(false); location.hash = '#/home'; }} /></>;
   if (!s.onboarded) return <><Sky /><div class="shell"><NetBanner /><main class="tx-tab"><Onboard /></main><Toaster /></div></>;
