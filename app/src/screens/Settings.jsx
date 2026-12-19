@@ -4,6 +4,8 @@ import { useStore, update, getState, replaceState, resetAll } from '../store.js'
 import { useSession, errText, syncNow, isPro } from '../api.js';
 import { AuthForm, AccountCard } from './Auth.jsx';
 import { Top, Section, Row, Icon, Sheet, toast } from '../ui.jsx';
+import { StreakPicker, FIGS, figureOf } from '../streakfig.jsx';
+import { streaks } from '../store.js';
 
 const HOURS = [7, 9, 12, 15, 18, 19, 20, 21];
 const hourText = h => new Date(2000, 0, 1, h).toLocaleTimeString(undefined, { hour: 'numeric' });
@@ -11,12 +13,13 @@ const hourText = h => new Date(2000, 0, 1, h).toLocaleTimeString(undefined, { ho
 export default function Settings() {
   const s = useStore(), ses = useSession(), pro = isPro(), u = ses && ses.user;
   const rm = s.reminders || { on: true, hour: 19 };
-  const [remOpen, setRemOpen] = useState(false);
+  const [remOpen, setRemOpen] = useState(false), [figOpen, setFigOpen] = useState(false);
   const setRem = p => update(d => { d.reminders = { ...(d.reminders || { on: true, hour: 19 }), ...p }; });
   const exportData = () => { const b = new Blob([JSON.stringify(getState(), null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'proof-record.json'; a.click(); toast('Saved to your downloads.'); };
   const importData = e => { const f = e.currentTarget.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (d.v !== 2) throw 0; replaceState(d); toast('Record restored.'); } catch { toast('That file isn’t a Proof record.'); } }); };
   return <div class="page">
     <Top back="profile" title="Settings" />
+    <StreakPicker open={figOpen} onClose={() => setFigOpen(false)} s={s} n={streaks(s).current} />
 
     <Section title="Account">{ses ? <AccountCard /> : <>
       <div class="card" style={{ marginBottom: 10 }}><p class="body">Right now everything is saved only on this phone. A free account backs it up, works on every device, and unlocks your mentor, leagues, friends and messages.</p></div>
@@ -29,6 +32,7 @@ export default function Settings() {
         <Row href="#/goals" icon="target" title="Goal roadmap" sub={s.profile.goal || 'Set your goal and stepping stones'} />
         <Row href="#/plan" icon="list" title="Daily actions" sub={`${s.plan.filter(p => !p.archived).length} actions count toward your streak`} />
         <Row href="#/mentors" icon="mentor" title="Mentor style" sub="Choose who coaches you" />
+        <Row icon="flame" title="Streak symbol" sub="What your streak looks like: coins, medal, car, fame and more" value={FIGS[figureOf(s)][0]} onClick={() => setFigOpen(true)} />
       </div>
     </Section>
 

@@ -11,6 +11,7 @@ import { Count, haptic, burst } from '../fx.jsx';
 import { Medal, celebrate } from '../celebrate.jsx';
 import { TodayPlan } from './Score.jsx';
 import { ChallengeCard, DailyAction } from './Challenges.jsx';
+import { StreakFig, figureOf } from '../streakfig.jsx';
 import { featured, activeList, weekly } from '../challenges.js';
 import { LeagueBadge, leagueStyle } from '../leagues.jsx';
 import { VerifyBanner } from './Auth.jsx';
@@ -113,7 +114,7 @@ function Challenge({ s, ses }) {
 function Status({ s, ses, st }) {
   const L = level(s), lg = ses ? ses.user.league || 0 : null, ls = lg != null ? leagueStyle(lg) : null;
   return <div class="hstats">
-    <a class={'hs streak' + (st.today ? ' lit' : '')} href="#/goals?t=progress"><span class="hs-ic"><Icon n="flame" size={17} /></span><b>{st.current}</b><small>{st.current === 1 ? 'day streak' : 'day streak'}</small></a>
+    <a class={'hs streak' + (st.today ? ' lit' : '')} href="#/goals?t=progress"><span class="hs-ic sf"><StreakFig fig={figureOf(s)} n={st.current} lit={st.current > 0} size={19} /></span><b>{st.current}</b><small>{st.current === 1 ? 'day streak' : 'day streak'}</small></a>
     <a class="hs lvl" href="#/badges"><span class="hs-ic"><Icon n="spark" size={17} /></span><b>{L.n}</b><small>Level · {L.title}</small><i class="hs-bar"><em style={{ width: Math.round(L.into / L.span * 100) + '%' }} /></i></a>
     <a class="hs lg" href={ses ? '#/league' : '#/community'} style={ls ? { '--lg': ls.mid } : null}>{lg != null ? <LeagueBadge l={lg} size={26} /> : <span class="hs-ic"><Icon n="trophy" size={17} /></span>}
       <b class="hs-name">{lg != null ? LEAGUES[lg] : 'League'}</b><small>{lg != null ? 'This week' : 'Join to race'}</small></a>

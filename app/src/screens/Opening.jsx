@@ -7,6 +7,7 @@ import { useStore, getState, streaks, dk } from '../store.js';
 import { mentorNote, greeting, level, storyLines } from '../progress.js';
 import { pulse } from '../api.js';
 import { Orb } from '../ui.jsx';
+import { StreakFig, figureOf, tierOf } from '../streakfig.jsx';
 
 
 // After the discovery, most openings are reminders made from the user's own answers (their dream, reasons,
@@ -81,7 +82,7 @@ export function Arrival({ onDone }) {
   const day = st.current + (today ? 0 : 1);
   return <div class={'arrival' + (leaving ? ' leave' : '')} role="dialog" aria-label="Welcome back">
     <div class="ar-hi">{greeting(s.profile.name)}</div>
-    <div class="ar-day"><small>{st.current ? 'Streak' : 'Today is'}</small><b>Day <Count v={day} dur={1400} /></b>
+    <div class="ar-day"><span class="ar-fig"><StreakFig fig={figureOf(s)} n={day} size={58} /></span><small>{st.current ? 'Streak' : 'Today is'}</small><b>Day <Count v={day} dur={1400} /></b>
       <span>{st.current ? (today ? 'Kept today. Nice.' : `Get 1% closer today. One lesson keeps your ${st.current}-day streak.`) : 'Day one. Get 1% closer today.'}</span></div>
     <div class="ar-note"><Orb m={note.m} size={34} /><p><b>{note.m.name}:</b> {first}</p></div>
     <div class="ar-meta">
