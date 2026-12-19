@@ -1,8 +1,8 @@
 // Learn: a path of 5 chapters × 4 lessons for the user's track. Each lesson has 3–4 sections of 12 questions, shown as a
 // segmented ring around it. Lessons unlock in order and get harder.
 import { useEffect, useRef } from 'preact/hooks';
-import { useStore, update, streaks, dk } from '../store.js';
-import { CURRICULUM, TRACK, lessonKey, nextLesson, sectionCount, sectionsDone, nextSection } from '../drills.js';
+import { useStore, update, streaks, dk, focusAreas } from '../store.js';
+import { CURRICULUM, TRACK, lessonKey, nextLesson, sectionCount, sectionsDone, nextSection, lessonTitle, parseKey } from '../drills.js';
 import { SecRing } from '../secring.jsx';
 import { Top, Icon, Star } from '../ui.jsx';
 import { useOnline } from '../kit.jsx';
@@ -25,6 +25,8 @@ export default function Learn({ embedded }) {
         <small>{nx ? `Next: ${CURRICULUM[cat][nx.ch][1][nx.l]} · section ${nextSection(done[lessonKey(cat, nx.ch, nx.l)], nx.l) + 1} of ${sectionCount(nx.l)}` : 'Path complete. Tap for a practice set.'}</small></span>
       <Icon n="chevR" size={18} />
     </a>
+    {focusAreas(s).length > 0 && <section class="card fa-card"><small>Your focus areas</small><p>Concepts you’ve missed more than you’ve got right. Replay the lesson to close the gap.</p>
+      <div class="fa-list">{focusAreas(s).map(f => { const k = parseKey(f.from); return <a class="fa-row" href={k ? `#/lesson?k=${f.from}&s=0&t=${Date.now()}` : '#/goals?t=lessons'}><b>{f.name}</b><small>{k ? lessonTitle(f.from) : ''}</small><Icon n="chevR" size={15} /></a>; })}</div></section>}
     <div class="path-meta"><span>{TRACK[cat]} path</span><span>{passed} of {total} lessons</span></div>
     <div class="pbar" style={{ margin: '0 4px 8px' }}><b style={{ width: passed / total * 100 + '%' }} /></div>
     {CURRICULUM[cat].map(([title, lessons], ch) => {

@@ -256,8 +256,30 @@ export function finishLesson(key, qs, correct, xp, passed, sec = null, secs = 0)
     if (key) { d.lessons = d.lessons || {}; const was = d.lessons[key] || {}, parts = [...(was.parts || [])];
       if (sec != null) { if (passed) parts[sec] = true; }
       const all = sec == null ? passed : secs > 0 && Array.from({ length: secs }, (_, j) => !!parts[j]).every(Boolean);
-      d.lessons[key] = { passed: !!(was.passed || all), parts, best: Math.max(was.best || 0, correct), total: qs.length, ts: Date.now() }; }
+      d.lessons[key] = { passed: !!(was.passed || all), parts, best: Math.max(was.best || 0, correct), total: qs.length, last: qs.length ? correct / qs.length : 0, ts: Date.now() }; }
   });
 }
+// the written lesson (explanation, framework, exercise) per lesson; the newest 10 are kept
+export function saveBrief(key, b) { update(d => { d.briefs = d.briefs || {}; d.briefs[key] = { ...b, at: Date.now() }; const ks = Object.keys(d.briefs).sort((x, y) => d.briefs[x].at - d.briefs[y].at); while (ks.length > 10) delete d.briefs[ks.shift()]; }, { touch: false }); }
+export function markBriefRead(key) { update(d => { if (d.briefs && d.briefs[key]) d.briefs[key].read = true; }, { touch: false }); }
+// what the learner gets right and wrong, by concept, so lessons revisit gaps and skip what they've mastered
+export function noteConcepts(key, answers) {
+  update(d => {
+    const c = d.concepts = d.concepts || {};
+    for (const a of answers) { if (!a.c) continue; const k = a.c.toLowerCase().trim().slice(0, 40), x = c[k] || { r: 0, w: 0, from: key };
+      if (a.ok) x.r++; else { x.w++; x.from = key; } x.ts = Date.now(); c[k] = x; }
+    const ks = Object.keys(c).sort((a, b) => c[a].ts - c[b].ts); while (ks.length > 150) delete c[ks.shift()];
+  }, { touch: false });
+}
+export function learnerPerf(s, key) {
+  const c = s.concepts || {}, ks = Object.keys(c);
+  const weak = ks.filter(k => c[k].w > c[k].r).sort((a, b) => c[b].ts - c[a].ts).slice(0, 8);
+  const strong = ks.filter(k => c[k].r >= 2 && c[k].w === 0).sort((a, b) => c[b].ts - c[a].ts).slice(0, 8);
+  const rec = (s.lessons || {})[key] || {};
+  return { weak, strong, ...(rec.last != null ? { lastScore: rec.last } : {}) };
+}
+export const focusAreas = s => { const c = s.concepts || {}; return Object.keys(c).filter(k => c[k].w > c[k].r).sort((a, b) => (c[b].w - c[b].r) - (c[a].w - c[a].r) || c[b].ts - c[a].ts).slice(0, 4).map(k => ({ name: k, from: c[k].from })); };
+// testing out: a strong first section lets you skip straight to the lesson's last section (no XP for the skipped ones)
+export function skipSections(key, upTo) { update(d => { d.lessons = d.lessons || {}; const was = d.lessons[key] || {}, parts = [...(was.parts || [])]; for (let j = 0; j < upTo; j++) parts[j] = true; d.lessons[key] = { ...was, parts, skipped: true }; }); }
 export function saveLessonSet(key, qs) { update(d => { d.sets = d.sets || {}; d.sets[key] = qs; const ks = Object.keys(d.sets); if (ks.length > 6) delete d.sets[ks[0]]; }, { touch: false }); }
 export const drillDone = s => !!(s.drills && s.drills[dk()]);

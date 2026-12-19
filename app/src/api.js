@@ -136,7 +136,8 @@ export const partner = () => call('/partner');
 export const saveMe = b => call('/me', { method: 'PUT', body: b });
 export const checkUsername = u => call('/username/check?u=' + encodeURIComponent(u));
 export const changeUsername = username => call('/username', { method: 'PUT', body: { username } });
-export const fetchLesson = b => call('/drill', { method: 'POST', body: b });
+export const fetchLesson = b => call('/drill', { method: 'POST', body: b, timeout: 60000 });
+export const fetchBrief = b => call('/lesson-brief', { method: 'POST', body: b, timeout: 60000 });
 export const approvedFigures = () => call('/figures', { auth: false });
 export const myFigureRequests = () => call('/figure-requests');
 export const requestFigure = name => call('/figure-requests', { method: 'POST', body: { name } });
@@ -215,7 +216,7 @@ export const ERR = {
   photo_too_big: 'That photo is too large. Try again.',
   ai_key_rejected: 'The AI mentor isn’t switched on yet. Your scoreboard still works.',
   ai_no_credit: 'The AI mentor isn’t switched on yet. Your scoreboard still works.',
-  ai_busy: 'The mentor is busy right now. Try again in a minute.',
+  ai_busy: 'The AI is at capacity right now. Try again a little later (the daily allowance resets at midnight UTC).',
   ai_error: 'The mentor couldn’t answer. Try again.',
   timeout: 'That took too long. Check your connection and try again.',
   network: 'Couldn’t reach the server. Check your connection and try again.',
@@ -228,8 +229,8 @@ export const ERR = {
   not_friends: 'You can only challenge friends.',
   already_today: 'Already checked in today. Come back tomorrow.',
   interview_limit: 'Too many interviews from this network today. Let’s keep going here.',
-  lesson_limit: 'That’s today’s 8 new sections. Replay any section, or go Pro for 32 a day.',
-  lesson_limit_pro: 'That’s 32 new sections today. Replay any section, or come back tomorrow.',
+  lesson_limit: 'That’s today’s new lesson material (12 a day). Replay any section, or go Pro for 40 a day.',
+  lesson_limit_pro: 'That’s today’s 40 pieces of new lesson material. Replay any section, or come back tomorrow.',
   ai_limit_pro: 'That’s today’s mentor limit. It resets at midnight UTC.',
   bad_mentor: 'Pick a mentor from the library.',
   no_user: 'No one has that username.',

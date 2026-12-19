@@ -1,7 +1,7 @@
 // Millionaire Habits OS: API + chat. Static app is served by Workers Assets.
 export { ChatRoom } from './chat.js';
 import { LINK, clean } from './chat.js';
-import { mentorReply, drillSet, interviewTurn } from './mentor.js';
+import { mentorReply, drillSet, lessonBrief, interviewTurn } from './mentor.js';
 import { verifyPhoto } from './verify.js';
 import { authRoutes, SESSION_DAYS, validName } from './auth.js';
 
@@ -513,14 +513,14 @@ async function route(req, env, url, p) {
   }
 
   // ---------- lesson sections (Free 8 new sections a day, Pro 32; counted against the shared AI cap)
-  if (p === '/api/drill' && M === 'POST') {
+  if ((p === '/api/drill' || p === '/api/lesson-brief') && M === 'POST') {
     if (!env.ANTHROPIC_API_KEY && !env.AI) return err('ai_not_configured', 503);
     const day = today(), key = -u.id, cap = +(env.AI_DAILY_CAP || 3000);
     const used = await env.DB.prepare('SELECT user_id, n FROM ai_usage WHERE day = ? AND user_id IN (?, 0)').bind(day, key).all();
     const mine = (used.results.find(r => r.user_id === key) || { n: 0 }).n, all = (used.results.find(r => r.user_id === 0) || { n: 0 }).n;
-    if (mine >= (isPro(u) ? 32 : 8)) return err(isPro(u) ? 'lesson_limit_pro' : 'lesson_limit', 429);
+    if (mine >= (isPro(u) ? 40 : 12)) return err(isPro(u) ? 'lesson_limit_pro' : 'lesson_limit', 429);
     if (all >= cap) return err('ai_busy', 429);
-    const r = await drillSet(env, await body(req));
+    const r = p === '/api/drill' ? await drillSet(env, await body(req)) : await lessonBrief(env, await body(req));
     if (r.error) return err(r.error, r.status);
     await env.DB.batch([
       env.DB.prepare('INSERT INTO ai_usage (user_id, day, n) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET n = n + 1').bind(key, day),
