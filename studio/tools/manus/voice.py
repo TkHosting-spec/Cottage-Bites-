@@ -25,6 +25,12 @@ def timings(name, outdir):
         c = a.get('content') or ''
         if f'{name}.wav' not in c or '[[' not in c:
             continue
+        # a reply can hold several voices: keep only this one's '### <name>.wav' section
+        secs = [mm.start() for mm in re.finditer(r'^###', c, re.M)]
+        mine = [i for i in secs if c.startswith(f'### {name}.wav', i)]
+        if mine:
+            nxt = [i for i in secs if i > mine[0]]
+            c = c[mine[0]: nxt[0] if nxt else len(c)]
         lists = []
         for mm in re.finditer(r'\[\s*\[', c):
             depth, j = 0, mm.start()
