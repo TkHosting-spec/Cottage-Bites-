@@ -63,7 +63,7 @@ export default function Lesson() {
     <div class="drill-top">
       <button class="icon-btn" aria-label="Close" onClick={close}><Icon n="x" size={18} /></button>
       <div class="pseg" role="progressbar" aria-valuemin="0" aria-valuemax={qs.length} aria-valuenow={i + (answered ? 1 : 0)}>
-        {doneSecs.map((d, j) => <span class={'pbar' + (j === sec ? ' cur' : '')} key={j}><b style={{ width: j === sec ? (i + (answered ? 1 : 0)) / qs.length * 100 + '%' : d ? '100%' : '0%' }} /></span>)}
+        <span class="pbar cur"><b style={{ width: (i + (answered ? 1 : 0)) / qs.length * 100 + '%' }} /></span>
       </div>
       <span class="streak-pill"><Star size={12} fill="#8DB5FF" />{streaks(s).current}</span>
     </div>
@@ -110,9 +110,9 @@ function Result({ s, r, close }) {
     {first && <p class="note" style={{ textAlign: 'center', marginTop: 14 }}>{st.current > 1 ? `Day ${st.current}. Streak kept.` : 'Streak started. Finish a lesson tomorrow to keep it going.'}</p>}
     <div class="btns">
       {r.real && !r.passed ? <a class="btn secondary" href={`#/lesson?k=${lessonKey(r.p.cat, r.p.ch, r.p.l)}&s=${r.sec}&t=${Date.now()}`}>Try again</a>
-        : nextSec >= 0 ? <a class="btn secondary" href={`#/lesson?k=${lessonKey(r.p.cat, r.p.ch, r.p.l)}&s=${nextSec}&t=${Date.now()}`}>Section {nextSec + 1}</a>
-        : nx ? <a class="btn secondary" href={`#/lesson?k=${lessonKey(cat, nx.ch, nx.l)}`}>Next lesson</a> : null}
+ : null}
       <button class="btn primary" onClick={close}>Done</button>
     </div>
+    {r.real && r.passed && nextSec >= 0 && <p class="note" style={{ textAlign: 'center', marginTop: 12 }}>Section {nextSec + 1}, {sectionName(r.p.l, nextSec)}, is waiting on your lessons page.</p>}
   </div>;
 }
