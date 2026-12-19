@@ -71,6 +71,7 @@ import {Easier, EASIER_SECONDS} from './easier/Easier';
 import {MoreEnough, MORENOUGH_SECONDS} from './morenough/MoreEnough';
 import {Claps, CLAPS_SECONDS} from './claps/Claps';
 import {LookBroke, LOOKBROKE_SECONDS} from './lookbroke/LookBroke';
+import {HelpDesk, HELPDESK_SECONDS} from './helpdesk/HelpDesk';
 import {System, SYSTEM_SECONDS} from './system/System';
 import {Stuck, STUCK_SECONDS} from './stuck/Stuck';
 import {Bedtime, BEDTIME_SECONDS} from './bedtime/Bedtime';
@@ -254,6 +255,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Easier" component={Easier} durationInFrames={Math.round(EASIER_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="MoreEnough" component={MoreEnough} durationInFrames={Math.round(MORENOUGH_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="LookBroke" component={LookBroke} durationInFrames={Math.round(LOOKBROKE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="HelpDesk" component={HelpDesk} durationInFrames={Math.round(HELPDESK_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="System" component={System} durationInFrames={Math.round(SYSTEM_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Stuck" component={Stuck} durationInFrames={Math.round(STUCK_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Bedtime" component={Bedtime} durationInFrames={Math.round(BEDTIME_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />

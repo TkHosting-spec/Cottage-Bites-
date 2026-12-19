@@ -1,0 +1,241 @@
+/* ---------------------------------------------------------------- shared props */
+const BLUE = '141,181,255';
+const txt = (g: G, s: string, x: number, y: number, size: number, col: string, w = 500) => { g.font = `${w} ${size}px InterTightR`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x, y); };
+/** a dark glass card standing up, with a label; lit 0..1 turns it blue */
+const glass = (g: G, x: number, y: number, w: number, h: number, L: number, lit: number, top = '', sub = '') => {
+  if (lit > 0.01) V.lighter(g, () => D.glowDot(g, x, y - h / 2, w * 1.5, 0.3 * lit * L, BLUE));
+  D.rrect(g, x - w / 2, y - h, w, h, 22);
+  const gr = g.createLinearGradient(0, y - h, 0, y); gr.addColorStop(0, D.col(D.K.deep, L)); gr.addColorStop(1, D.col(D.K.navy, L)); g.fillStyle = gr; g.fill();
+  if (lit > 0.01) { g.save(); g.globalAlpha *= lit * 0.55; g.fillStyle = D.K.b3; g.fill(); g.restore(); }
+  g.strokeStyle = lit > 0.5 ? `rgba(${BLUE},${0.9 * L})` : D.col(D.K.line, L, 0.35); g.lineWidth = 3; g.stroke();
+  if (top) txt(g, top, x, y - h + h * 0.34, h * 0.17, D.col(D.K.card, L), 600);
+  if (sub) txt(g, sub, x, y - h + h * 0.68, h * 0.16, lit > 0.5 ? D.col(D.K.card, L) : D.col(D.K.mid, L), 500);
+};
+/** a video card: play triangle + a progress bar (prog 0..1); ghost turns it into a dashed outline */
+const vidCard = (g: G, x: number, y: number, w: number, h: number, L: number, prog: number, ghost = 0) => {
+  D.rrect(g, x - w / 2, y - h, w, h, 20);
+  if (ghost < 0.99) { g.save(); g.globalAlpha *= 1 - ghost; const gr = g.createLinearGradient(0, y - h, 0, y); gr.addColorStop(0, D.col(D.K.deep, L)); gr.addColorStop(1, D.col(D.K.navy, L)); g.fillStyle = gr; g.fill(); g.restore(); }
+  if (ghost > 0.01) g.setLineDash([12, 10]);
+  g.strokeStyle = D.col(D.K.line, L, 0.5); g.lineWidth = 3; g.stroke(); g.setLineDash([]);
+  g.save(); g.globalAlpha *= 1 - ghost;
+  g.beginPath(); g.moveTo(x - 26, y - h * 0.62 - 34); g.lineTo(x + 34, y - h * 0.62); g.lineTo(x - 26, y - h * 0.62 + 34); g.closePath(); g.fillStyle = D.col(D.K.card, L); g.fill();
+  D.rrect(g, x - w / 2 + 30, y - 46, w - 60, 10, 5); g.fillStyle = D.col(D.K.dim, L); g.fill();
+  if (prog > 0.005) { D.rrect(g, x - w / 2 + 30, y - 46, (w - 60) * clamp(prog), 10, 5); g.fillStyle = `rgba(57,125,255,${0.95 * L})`; g.fill(); }
+  g.restore();
+};
+/** a tick drawn on (e 0..1) */
+const tick = (g: G, x: number, y: number, s: number, e: number, L: number) => {
+  if (e <= 0.01) return;
+  g.save(); g.strokeStyle = `rgba(${BLUE},${0.95 * L})`; g.lineWidth = 9 * s; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.setLineDash([70 * s, 200]); g.lineDashOffset = 70 * s * (1 - e);
+  g.beginPath(); g.moveTo(x - 18 * s, y); g.lineTo(x - 6 * s, y + 13 * s); g.lineTo(x + 20 * s, y - 17 * s); g.stroke(); g.restore();
+};
+/** a toggle switch (on 0..1) */
+const switchT = (g: G, x: number, y: number, s: number, on: number, L: number) => {
+  D.rrect(g, x - 70 * s, y - 40 * s, 140 * s, 80 * s, 40 * s); g.fillStyle = on > 0.5 ? `rgba(57,125,255,${0.85 * L})` : D.col(D.K.dim, L); g.fill(); g.strokeStyle = D.col(D.K.line, L, 0.5); g.lineWidth = 3 * s; g.stroke();
+  g.beginPath(); g.arc(x + mix(-30, 30, on) * s, y, 30 * s, 0, Math.PI * 2); g.fillStyle = D.col(D.K.card, L); g.fill();
+};
+/** a product box */
+const parcel = (g: G, x: number, y: number, s: number, L: number, lit = 0, mark = '') => {
+  if (lit > 0.01) V.lighter(g, () => D.glowDot(g, x, y - 50 * s, 180 * s, 0.25 * lit * L, BLUE));
+  D.rrect(g, x - 60 * s, y - 100 * s, 120 * s, 100 * s, 10 * s);
+  const gr = g.createLinearGradient(0, y - 100 * s, 0, y); gr.addColorStop(0, D.col(D.K.card, L * 0.85)); gr.addColorStop(1, D.col(D.K.line, L * 0.6)); g.fillStyle = gr; g.fill();
+  if (mark) txt(g, mark, x, y - 50 * s, 60 * s, `rgba(57,125,255,${0.95 * L})`, 700);
+  else { g.fillStyle = `rgba(57,125,255,${0.7 * L})`; g.fillRect(x - 8 * s, y - 100 * s, 16 * s, 100 * s); }
+};
+/** a solid briefcase standing on the floor */
+const case_ = (g: G, x: number, L: number) => {
+  g.strokeStyle = D.col(D.K.line, L, 0.8); g.lineWidth = 16; D.rrect(g, x - 60, -300, 120, 70, 22); g.stroke();
+  D.rrect(g, x - 170, -250, 340, 250, 26); const gr = g.createLinearGradient(0, -250, 0, 0); gr.addColorStop(0, D.col(D.K.grey, L * 1.3)); gr.addColorStop(1, D.col(D.K.dim, L)); g.fillStyle = gr; g.fill();
+  g.fillStyle = `rgba(57,125,255,${0.8 * L})`; g.fillRect(x - 170, -150, 340, 12); g.fillStyle = D.col(D.K.card, L * 0.8); D.rrect(g, x - 26, -166, 52, 40, 8); g.fill();
+};
+/** an upright compass dial on a small stand; needle angle a (radians), lit 0..1 */
+const dial = (g: G, x: number, cy: number, r: number, L: number, a: number, lit: number) => {
+  g.fillStyle = D.col(D.K.dim, L); D.rrect(g, x - 80, -30, 160, 30, 8); g.fill(); g.fillRect(x - 14, cy + r - 10, 28, -cy - r - 10 + 10 > 0 ? -cy - r : 10);
+  g.beginPath(); g.arc(x, cy, r, 0, Math.PI * 2); const gr = g.createLinearGradient(x - r, cy - r, x + r, cy + r); gr.addColorStop(0, D.col(D.K.line, L * 0.9)); gr.addColorStop(1, D.col(D.K.grey, L)); g.fillStyle = gr; g.fill();
+  g.beginPath(); g.arc(x, cy, r * 0.86, 0, Math.PI * 2); g.fillStyle = D.col(D.K.navy, L * 1.3); g.fill();
+  for (let k = 0; k < 16; k++) { const b = (k / 16) * Math.PI * 2, r0 = r * (k % 4 === 0 ? 0.66 : 0.74); g.strokeStyle = D.col(D.K.line, L, 0.6); g.lineWidth = k % 4 === 0 ? 5 : 2.5; g.beginPath(); g.moveTo(x + Math.cos(b) * r0, cy + Math.sin(b) * r0); g.lineTo(x + Math.cos(b) * r * 0.8, cy + Math.sin(b) * r * 0.8); g.stroke(); }
+  if (lit > 0.01) V.lighter(g, () => D.glowDot(g, x + Math.cos(a) * r * 0.4, cy + Math.sin(a) * r * 0.4, r * 0.9, 0.35 * lit * L, BLUE));
+  const nx = Math.cos(a), ny = Math.sin(a), px = -ny, py = nx;
+  g.beginPath(); g.moveTo(x + nx * r * 0.62, cy + ny * r * 0.62); g.lineTo(x + px * 16, cy + py * 16); g.lineTo(x - px * 16, cy - py * 16); g.closePath(); g.fillStyle = `rgba(57,125,255,${L})`; g.fill();
+  g.beginPath(); g.moveTo(x - nx * r * 0.62, cy - ny * r * 0.62); g.lineTo(x + px * 16, cy + py * 16); g.lineTo(x - px * 16, cy - py * 16); g.closePath(); g.fillStyle = D.col(D.K.line, L * 0.8); g.fill();
+  g.beginPath(); g.arc(x, cy, 12, 0, Math.PI * 2); g.fillStyle = D.col(D.K.card, L); g.fill();
+};
+/** an instruction sheet (numbered lines) */
+const sheet = (g: G, x: number, y: number, w: number, h: number, L: number, rot = 0) => {
+  g.save(); g.translate(x, y); g.rotate(rot);
+  D.rrect(g, -w / 2, -h / 2, w, h, 8); g.fillStyle = D.col(D.K.card, L * 0.8); g.fill();
+  for (let i = 0; i < 4; i++) { g.fillStyle = `rgba(57,125,255,${0.8 * L})`; g.beginPath(); g.arc(-w / 2 + 26, -h / 2 + 30 + i * (h - 50) / 3.4, 7, 0, Math.PI * 2); g.fill(); g.fillStyle = D.col(D.K.grey, L); g.fillRect(-w / 2 + 44, -h / 2 + 26 + i * (h - 50) / 3.4, w * 0.6, 8); }
+  g.restore();
+};
+
+/* ---------------------------------------------------------------- 0: your checkout breaks at midnight... and there's no tutorial for that */
+const sc0 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t > LE(0) + 1.8) return;
+  const L = flick(t, 0.05), brk = sm(t, T.breaks - 0.1, T.breaks + 0.3), tut = sm(t, T.tutorial - 0.4, T.tutorial), gone = sm(t, T.tutorial + 0.2, T.tutorial + 0.9);
+  if (P === 'B') { spot(g, c, t, X0 - 120, 140, 420, L, 11, -1900); K3.pool(g, c, X0, 140, 520, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 330, () => { g.save(); g.globalAlpha *= tut; vidCard(g, X0 + 330, -380, 300, 220, L * 0.9, 0.3, gone); g.restore(); });
+  onZ(g, c, P, 140, () => {
+    halo(g, X0 - 120, -330, 300, 0.25 * L * (1 - 0.6 * brk), BLUE);
+    D.phone(g, X0 - 120, 0, 300, 600, L, (g2, w, h) => {
+      g2.fillStyle = 'rgba(11,14,20,1)'; g2.fillRect(0, 0, w, h);
+      g2.fillStyle = 'rgba(42,52,72,1)'; for (let i = 0; i < 3; i++) g2.fillRect(w * 0.14, h * (0.16 + i * 0.09), w * (0.72 - i * 0.12), h * 0.04);
+      const bx = w * 0.14, by = h * 0.62, bw = w * 0.72, bh = h * 0.13;
+      g2.beginPath(); g2.roundRect(bx, by, bw, bh, bh / 2); g2.fillStyle = brk > 0.5 ? 'rgba(42,52,72,1)' : 'rgba(57,125,255,1)'; g2.fill();
+      g2.font = `600 ${bh * 0.42}px InterTightR`; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillStyle = brk > 0.5 ? 'rgba(201,209,222,1)' : 'rgba(233,238,246,1)';
+      g2.fillText(brk > 0.5 ? 'PAYMENT FAILED' : 'PAY NOW', bx + bw / 2, by + bh / 2);
+    });
+    if (P !== 'R') D.pill(g, X0 - 120, 80, '00:00', pop(t, T.midnight - 0.3), 1.2, 32, true);
+  });
+};
+
+/* ---------------------------------------------------------------- 1: you followed every step. watched the video twice. and it still doesn't work */
+const sc1 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(1) - 1.4 || t > LE(1) + 1.8) return;
+  const L = flick(t, LS(1) - 0.7), vid = sm(t, T.watched - 0.3, T.watched), pr = clamp((t - T.watched) / Math.max(0.6, (T.twice - T.watched) * 0.55)), still = sm(t, T.still - 0.2, T.still + 0.2);
+  if (P === 'B') { spot(g, c, t, X1 - 280, 140, 360, L, 21, -1900); spot(g, c, t, X1 + 260, 140, 380, L * 0.85, 22, -1900); K3.pool(g, c, X1, 140, 640, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    // the checklist: every step ticked
+    glass(g, X1 - 280, 0, 300, 420, L, 0);
+    for (let i = 0; i < 4; i++) { const y = -340 + i * 82; D.rrect(g, X1 - 380, y - 14, 160, 16, 8); g.fillStyle = D.col(D.K.grey, L); g.fill(); tick(g, X1 - 180, y - 6, 1, sm(t, T.followed + i * 0.22, T.followed + i * 0.22 + 0.3), L); }
+    // the video, watched twice
+    g.save(); g.globalAlpha *= vid; vidCard(g, X1 + 260, -170, 340, 240, L, pr % 1 + (pr >= 2 ? 1 : 0) * 0, 0); g.restore();
+    if (P !== 'R' && t > T.twice - 0.3) D.pill(g, X1 + 260, -470, '×2', pop(t, T.twice - 0.3), 1, 30, true);
+    // still doesn't work: the switch flips, nothing lights
+    g.save(); g.globalAlpha *= still; switchT(g, X1 + 260, -60, 0.9, sm(t, T.still, T.still + 0.25) * (1 - sm(t, T.work - 0.1, T.work + 0.15)), L); g.restore();
+  });
+};
+
+/* ---------------------------------------------------------------- 2: tutorials get you started. real life goes off-script (the lit track ends; the light carries on into branching paths) */
+const sc2 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(2) - 1.4 || t > LE(2) + 1.8) return;
+  const L = flick(t, LS(2) - 0.7), go = sm(t, T.tutorials - 0.4, T.started + 0.4), off = sm(t, T.real - 0.2, T.offscript + 0.6);
+  if (P === 'B') { spot(g, c, t, X2, 140, 560, L, 31, -1900); K3.pool(g, c, X2, 140, 640, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    // the track: lit tiles that end in the middle
+    for (let i = 0; i < 6; i++) { const x = X2 - 560 + i * 110, a = sm(t, LS(2) - 0.5 + i * 0.08, LS(2) - 0.2 + i * 0.08); g.save(); g.globalAlpha *= a; D.rrect(g, x - 44, -26, 88, 20, 8); g.fillStyle = D.col(D.K.line, L * 0.8); g.fill(); g.restore(); }
+    // the light rolls along, then past the end
+    const ox = mix(X2 - 560, X2 + 30, go) + off * 80, oy = -70 - off * 40;
+    M.orb(g, ox, oy, 40, 0.9 * L, t);
+  });
+  if (P === 'F' && off > 0.01) {
+    const b0 = [X2 + 60, -110, 140];
+    ribbon(g, c, [b0, bez(b0, [X2 + 300, -160, 160], [X2 + 520, -520, 200], off * 0.99)], 0.8 * L * off);
+    ribbon(g, c, [b0, bez(b0, [X2 + 300, -100, 140], [X2 + 560, -140, 140], off * 0.99)], 0.6 * L * off);
+    ribbon(g, c, [b0, bez(b0, [X2 + 260, -40, 120], [X2 + 420, 40, 100], off * 0.99)], 0.45 * L * off);
+  }
+};
+
+/* ---------------------------------------------------------------- 3: someone launching their first product: the payment page fails, nobody's buying, the fix changes nothing */
+const sc3 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(3) - 1.4 || t > LE(3) + 1.8) return;
+  const L = flick(t, LS(3) - 0.7), up = pop(t, T.product - 0.35);
+  if (P === 'B') { spot(g, c, t, X3, 140, 440, L, 41, -1900); K3.pool(g, c, X3, 140, 640, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 300, () => {
+    const cards: [string, string, number][] = [['PAYMENT', 'FAILED', T.fails], ['SALES', '0', T.nobodys], ['THE FIX', 'NO CHANGE', T.nothing]];
+    cards.forEach(([a, b, at0], i) => { const k = pop(t, at0 - 0.35); if (k <= 0.01) return; g.save(); g.globalAlpha *= clamp(k); glass(g, X3 + (i - 1) * 400, -560 + Math.abs(i - 1) * 70 + (1 - k) * 40, 340, 220, L * 0.95, 0, a, b); g.restore(); });
+  });
+  onZ(g, c, P, 140, () => {
+    Pl.plinth(g, X3, 0, 300, 180, L);
+    if (up > 0.01) { g.save(); g.translate(X3, -180); g.scale(up, up); parcel(g, 0, 0, 1.6, L, 0.6); g.restore(); }
+  });
+};
+
+/* ---------------------------------------------------------------- 4: now they have to dig. test one thing. then another. without knowing if it'll work (a glass searches a row of switches) */
+const sc4 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(4) - 1.4 || t > LE(4) + 1.8) return;
+  const L = flick(t, LS(4) - 0.7), dig = sm(t, T.dig - 0.4, T.dig + 0.2);
+  const tries = [T.test, T.another, T.without, T.work4];
+  if (P === 'B') { spot(g, c, t, X4, 140, 560, L, 51, -1900); K3.pool(g, c, X4, 140, 640, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    for (let i = 0; i < 4; i++) {
+      const x = X4 - 390 + i * 260, on1 = env(t, tries[i] - 0.05, tries[i] + 0.75, 0.15);
+      glass(g, x, 0, 200, 260, L, 0);
+      switchT(g, x, -130, 0.9, on1, L);
+    }
+    // the magnifier hops from one switch to the next
+    let k = 0; for (let i = 0; i < 4; i++) if (t > tries[i] - 0.3) k = i;
+    const mx = X4 - 390 + k * 260 + Math.sin(t * 2.4) * 10, hop = Math.sin(clamp((t - tries[k] + 0.3) / 0.3) * Math.PI) * 60;
+    g.save(); g.globalAlpha *= dig; Pl.magnifier(g, mx - 40, -390 - hop, 90, 0.9, L); g.restore();
+  });
+};
+
+/* ---------------------------------------------------------------- 5: resourcefulness: working with what you've got, finding answers, and joining the dots (scattered points connect, the bulb lights) */
+const DOTS = [[-420, -620], [-300, -260], [-120, -760], [60, -420], [250, -700], [390, -300], [-200, -480], [180, -200]];
+const sc5 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(5) - 1.4 || t > LE(5) + 1.8) return;
+  const L = flick(t, LS(5) - 0.7), join = sm(t, T.got - 0.2, T.joining + 0.1), lit = sm(t, T.joining - 0.1, T.dots + 0.2);
+  if (P === 'B') { spot(g, c, t, X5, 140, 460, L, 61, -1900); K3.pool(g, c, X5, 140, 560, 0.5 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    V.bulb(g, X5, 0, 1.25, L, 1.15 * lit, 0, t);
+  });
+  if (P === 'F') {
+    DOTS.forEach(([dx, dy], i) => spark(g, c, X5 + dx, dy, 200, 22, L * sm(t, LS(5) - 0.3 + i * 0.15, LS(5) + i * 0.15) * (1 - 0.6 * lit)));
+    for (let i = 0; i < DOTS.length - 1; i++) {
+      const k = clamp(join * (DOTS.length - 1) - i); if (k <= 0) break;
+      const a = [X5 + DOTS[i][0], DOTS[i][1], 200], b = [X5 + DOTS[i + 1][0], DOTS[i + 1][1], 200];
+      ribbon(g, c, [a, [mix(a[0], b[0], k), mix(a[1], b[1], k), 200]], 0.85 * L * (1 - 0.4 * lit), 12, 2.8);
+    }
+  }
+};
+
+/* ---------------------------------------------------------------- 6: not just business. money, a new job, a big goal. something always turns up nobody warned you about */
+const sc6 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(6) - 1.4 || t > LE(6) + 1.8) return;
+  const L = flick(t, LS(6) - 0.7), mo = pop(t, T.money - 0.3), jb = pop(t, T.job - 0.3), gl = pop(t, T.goal - 0.3), sur = drop(t, T.something - 0.1, 0.45);
+  if (P === 'B') { spot(g, c, t, X6, 140, 620, L, 71, -1900); K3.pool(g, c, X6, 140, 700, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 260, () => {
+    if (mo > 0.01) { g.save(); g.translate(X6 - 420, 0); g.scale(mo, mo); D.stack(g, -110, 0, 6, 64, 16, L, 0.3); D.stack(g, 0, 0, 9, 64, 16, L, 0.5, 1, 3); D.stack(g, 110, 0, 4, 64, 16, L, 0.3, 1, 5); g.restore(); }
+    if (jb > 0.01) { g.save(); g.translate(X6, 0); g.scale(jb, jb); case_(g, 0, L); g.restore(); }
+    if (gl > 0.01) { g.save(); g.translate(X6 + 420, 0); g.scale(gl, gl); M.flag(g, 0, 0, 1.0, L, t, 0.4); g.restore(); }
+  });
+  onZ(g, c, P, 120, () => {
+    if (sur > 0.01) parcel(g, X6 - 210, mix(-900, 0, sur), 1.5, L, sm(t, T.warned - 0.3, T.warned + 0.3), '?');
+  });
+};
+
+/* ---------------------------------------------------------------- 7: you don't need to know everything before you start. you need to know you can figure it out (the pile of books fades; a compass settles) */
+const sc7 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(7) - 1.4 || t > LE(7) + 1.8) return;
+  const L = flick(t, LS(7) - 0.7), pile = sm(t, T.everything - 0.5, T.everything + 0.4), fade = sm(t, T.start, T.start + 0.8), cp = sm(t, T.start + 0.2, T.figure), settle = sm(t, T.figure - 0.2, T.out + 0.4);
+  if (P === 'B') { spot(g, c, t, X7 - 260, 140, 360, L * (1 - 0.6 * fade), 81, -1900); spot(g, c, t, X7 + 260, 140, 380, L * cp, 82, -1900); K3.pool(g, c, X7, 140, 640, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    g.save(); g.globalAlpha *= 1 - 0.7 * fade;
+    for (let i = 0; i < 7; i++) { const k = clamp(pile * 7 - i); if (k <= 0) break; const y = -i * 62 - (1 - k) * 200; D.rrect(g, X7 - 260 - 120 + (i % 2) * 18, y - 56, 240, 56, 8); g.fillStyle = D.col(i % 3 === 0 ? D.K.grey : D.K.dim, L * 1.2); g.fill(); g.fillStyle = `rgba(57,125,255,${0.6 * L})`; g.fillRect(X7 - 260 - 100 + (i % 2) * 18, y - 40, 10, 24); }
+    g.restore();
+    if (cp > 0.01) { g.save(); g.globalAlpha *= cp; halo(g, X7 + 260, -60, 240, 0.4 * settle * L, BLUE); dial(g, X7 + 260, -230, 190, L, -Math.PI / 2 + Math.sin(t * 5) * 1.6 * (1 - settle), settle); g.restore(); }
+  });
+};
+
+/* ---------------------------------------------------------------- 8: following instructions gets you started. knowing what to do when they run out... makes you independent */
+const sc8 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(8) - 1.4 || t > LE(8) + 1.8) return;
+  const L = flick(t, LS(8) - 0.7), ind = sm(t, T.independent - 0.3, T.independent + 0.5);
+  if (P === 'B') { spot(g, c, t, X8, 140, 480, L, 91, -1900); K3.pool(g, c, X8, 140, 600, 0.45 * L, '170,200,255'); }
+  onZ(g, c, P, 140, () => {
+    // the instruction sheets leave one by one until there are none
+    for (let i = 0; i < 5; i++) {
+      const at0 = mix(T.following, T.run, i / 4), k = sm(t, at0, at0 + 0.7);
+      if (k >= 0.99) continue;
+      g.save(); g.globalAlpha *= 1 - k; sheet(g, X8 - 40 + i * 6 + k * 500, -180 - i * 26 - k * 420, 300, 200, L * 0.62, -0.05 + i * 0.03 + k * 0.6); g.restore();
+    }
+    // what's left: the light, moving on its own
+    if (ind > 0.01) { const y = -260 - 140 * ind - Math.sin(t * 1.4) * 20; halo(g, X8, y, 420, 0.55 * ind * L, BLUE); O.star4(g, X8, y, 130 * ind, D.col(D.K.card, L)); }
+  });
+};
+
+/* ---------------------------------------------------------------- 9: don't just learn how things work. learn how to figure things out (the last piece clicks in) */
+const sc9 = (g: G, c: Cam, t: number, P: Pass) => {
+  if (t < LS(9) - 1.4) return;
+  const L = flick(t, LS(9) - 0.7), done = sm(t, T.figure - 0.1, T.out + 0.2);
+  if (P === 'B') { spot(g, c, t, X9, 140, 560, L, 101, -1900); K3.pool(g, c, X9, 140, 600, 0.5 * L, '141,181,255'); }
+  onZ(g, c, P, 140, () => {
+    const pieces = Array.from({length: 12}, (_, i) => {
+      if (i === 6) { const u = done; return {k: sm(t, T.learn - 0.2, T.learn + 0.2), dx: (1 - u) * 330, dy: -(1 - u) * 260, rot: (1 - u) * 0.6}; }
+      const a0 = LS(9) - 0.6 + i * 0.12; return {k: sm(t, a0, a0 + 0.4), dx: 0, dy: 0, rot: 0};
+    });
+    M.puzzle(g, X9, 0, 1.25, L * 0.72, pieces, 0.45 * done);
+  });
+};
+
+const SCENES = [sc0, sc1, sc2, sc3, sc4, sc5, sc6, sc7, sc8, sc9];
