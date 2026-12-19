@@ -87,10 +87,10 @@ export async function mentorReply(env, body) {
   } catch (e) {
     console.error('mentor', model, e && e.status, e && e.name, e && e.message);
     if (e instanceof Anthropic.APIConnectionTimeoutError) return { error: 'ai_busy', status: 504 };
-    if (e instanceof Anthropic.PaymentRequiredError) return { error: 'ai_no_credit', status: 503 };
+    if (e instanceof Anthropic.PaymentRequiredError || /credit balance/i.test(String(e.error?.error?.message || ''))) return { error: 'ai_no_credit', status: 503 };
     if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return { error: 'ai_key_rejected', status: 503, why: `${e.status} ${e.error?.error?.type || ''} ${String(e.error?.error?.message || '').slice(0, 120)} | shape ${keyShape(env.ANTHROPIC_API_KEY)}` };
     if (e instanceof Anthropic.RateLimitError) return { error: 'ai_busy', status: 429 };
-    return { error: 'ai_error', status: 502 };
+    return { error: 'ai_error', status: 502, why: `${e.status || ''} ${e.error?.error?.type || e.name || ''} ${String(e.error?.error?.message || e.message || '').slice(0, 160)}` };
   }
 }
 
@@ -144,7 +144,7 @@ export async function drillSet(env, body) {
     return { questions: qs };
   } catch (e) {
     console.error('drill', e && e.status, e && e.message);
-    if (e instanceof Anthropic.PaymentRequiredError) return { error: 'ai_no_credit', status: 503 };
+    if (e instanceof Anthropic.PaymentRequiredError || /credit balance/i.test(String(e.error?.error?.message || ''))) return { error: 'ai_no_credit', status: 503 };
     if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return { error: 'ai_key_rejected', status: 503, why: `${e.status} ${e.error?.error?.type || ''} ${String(e.error?.error?.message || '').slice(0, 120)}` };
     if (e instanceof Anthropic.RateLimitError) return { error: 'ai_busy', status: 429 };
     return { error: 'ai_error', status: 502 };
@@ -254,7 +254,7 @@ export async function interviewTurn(env, body) {
     };
   } catch (e) {
     console.error('interview', e && e.status, e && e.message);
-    if (e instanceof Anthropic.PaymentRequiredError) return { error: 'ai_no_credit', status: 503 };
+    if (e instanceof Anthropic.PaymentRequiredError || /credit balance/i.test(String(e.error?.error?.message || ''))) return { error: 'ai_no_credit', status: 503 };
     if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return { error: 'ai_key_rejected', status: 503, why: `${e.status} ${e.error?.error?.type || ''} ${String(e.error?.error?.message || '').slice(0, 120)}` };
     if (e instanceof Anthropic.RateLimitError) return { error: 'ai_busy', status: 429 };
     return { error: 'ai_error', status: 502 };
