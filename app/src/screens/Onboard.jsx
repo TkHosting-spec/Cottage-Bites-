@@ -1,4 +1,4 @@
-// First open: a deep discovery conversation before anything else. The guide learns your dreams, where you are,
+// First open: a short discovery conversation (about 7 questions) before anything else. The guide learns your dreams, where you are,
 // what gets in the way, what drives you and what you'll commit to, then builds your plan from your own words.
 // Online, the AI runs the conversation and picks each question from your last answer; offline (or if the AI is
 // unavailable), a scripted version with the same five chapters. Every question can be skipped, and the whole
@@ -53,6 +53,11 @@ const Q = [
   { k: 'target90', c: 'commitment', q: () => 'What would real progress look like 90 days from now?', ph: 'Your 90-day target' },
   { k: 'priority', c: 'commitment', q: () => 'Last one. If you could only focus on one thing this month, what would it be?', ph: 'Your one priority' }
 ];
+// the short path: seven essentials (testers found 20 questions too many)
+const KEEP = ['name', 'goal', 'why', 'doing', 'time', 'blocker', 'target90'];
+Q.splice(0, Q.length, ...KEEP.map(k => Q.find(q => q.k === k)));
+Q.find(q => q.k === 'why').c = 'dream';
+Q.find(q => q.k === 'target90').q = () => 'Last one. What would real progress look like 90 days from now?';
 const BELIEFS = {
   money: ['I’m not a sales person', 'It’s too saturated now', 'I need money to make money', 'Nobody would buy from me'],
   business: ['I have to do it all myself', 'I’m too small to compete', 'I’m not a natural leader', 'It’s too risky to grow'],
