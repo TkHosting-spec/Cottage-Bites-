@@ -68,15 +68,16 @@ export function collect() {
 }
 
 // ---------- the shared daily challenge (same for everyone, picked by the UTC date)
+// a third value marks a "write it down" challenge: it is completed with a photo the AI checks (worker/verify.js)
 export const CHALLENGES = [
   ['Do the hardest task before noon', 'Most days get decided by what you do first.'],
   ['Spend 25 minutes on the work that pays', 'One focused block beats a day of half-attention.'],
-  ['Write down what you spent money on today', 'You can’t steer what you never look at.'],
+  ['Write down what you spent money on today', 'You can’t steer what you never look at.', 'spend'],
   ['Send one message that could open a door', 'An ask, a pitch, a follow-up. One is enough.'],
   ['Keep your phone in another room for an hour', 'Find out what an hour of attention is worth.'],
-  ['Learn one thing and explain it in two lines', 'If you can say it simply, you own it.'],
+  ['Learn one thing and explain it in two lines', 'If you can say it simply, you own it.', 'explain'],
   ['Finish something you started last week', 'Unfinished work is the heaviest kind.'],
-  ['Make your plan for tomorrow before bed', 'Tomorrow starts tonight.'],
+  ['Make your plan for tomorrow before bed', 'Tomorrow starts tonight.', 'plan'],
   ['Cut one cost you no longer need', 'Small leaks sink big ships.'],
   ['Do one thing that scares you a little', 'Comfort is expensive in the long run.'],
   ['Post one piece of work in public', 'Seen work gets better faster.'],
@@ -85,7 +86,7 @@ export const CHALLENGES = [
   ['Move your body for 20 minutes', 'Energy is part of the work.'],
   ['Ask one person how they did it', 'Most answers are one question away.'],
   ['Tidy the space you work in', 'A clear desk makes a clear start.'],
-  ['Write your goal down by hand', 'Words you write are words you remember.'],
+  ['Write your goal down by hand', 'Words you write are words you remember.', 'goal'],
   ['Put 30 minutes into a skill that compounds', 'Skills are the asset nobody can take.'],
   ['Track every hour of your afternoon', 'Time you measure is time you keep.'],
   ['Thank someone who helped you', 'Gratitude keeps doors open.'],
@@ -94,8 +95,8 @@ export const CHALLENGES = [
 export const utcDay = () => new Date().toISOString().slice(0, 10);
 export function todaysChallenge() {
   const d = utcDay(), n = Math.floor(Date.parse(d) / 864e5);
-  const [title, why] = CHALLENGES[n % CHALLENGES.length];
-  return { day: d, title, why };
+  const [title, why, photo] = CHALLENGES[n % CHALLENGES.length];
+  return { day: d, title, why, photo: photo || null };
 }
 export const challengeDone = s => !!(s.challenges || {})[utcDay()];
 export function markChallenge() { update(d => { d.challenges = d.challenges || {}; d.challenges[utcDay()] = Date.now(); }); }

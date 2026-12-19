@@ -27,13 +27,14 @@ const DOCS = {
       'Requests you send to us, and reports you make about content.')}
     <h2>Messages and chat</h2>
     {P('Group lounges and private conversations keep the most recent 120 messages per room; older ones are deleted automatically. Anyone in a group can read it. Private conversations are visible to the two people in them. Messages are not end-to-end encrypted, so treat them like a public forum and never share passwords or payment details.')}
-    <h2>The AI mentor</h2>
-    {P('When the AI mentor is switched on, the message you send and the relevant parts of your record (your goals and recent progress) are sent to Anthropic, which provides the AI model, to write the reply. They are not used to show you ads. At the moment the AI mentor is not switched on, and the app uses built-in guidance that never leaves your device.')}
+    <h2>The AI mentor, lessons and photo checks</h2>
+    {P('The AI parts of Proof (mentor replies, your first conversation, lessons and photo checks) run on Cloudflare Workers AI. To write a reply, the message you send and the relevant parts of your record (your goals and recent progress) are sent to it. None of this is used to show you ads.')}
+    {P('Photo proof: when a challenge asks for a photo of something you wrote, the photo is made smaller on your phone, sent once to be checked, and then discarded. It is not stored on our servers, not kept on your phone by Proof, and never shown to anyone else. Only the result (approved or not) is kept, as a completed challenge.')}
     <h2>Who processes your data</h2>
-    {L('Cloudflare hosts the app and the database (Workers, D1 and Durable Objects).',
+    {L('Cloudflare hosts the app and the database (Workers, D1 and Durable Objects) and runs the AI (Workers AI).',
       'Mailjet sends account emails (confirm your email, reset your password).',
       'Google, only if you choose Continue with Google.',
-      'Anthropic, only for AI mentor replies once that is switched on.')}
+      'Anthropic, only if we switch the AI to Claude in future; this page will say so first.')}
     {P('We don’t sell your data, and there are no advertising or analytics trackers in the app. Payments are not active yet; when they are, the payment provider will be listed here before anything is charged.')}
     <h2>How long we keep it</h2>
     {L('Account data: until you delete your account.', 'Sign-in sessions: they end after 180 days without use, or when you sign out.', 'Chat: the latest 120 messages per room.', 'Requests and reports: as long as needed to handle them.')}

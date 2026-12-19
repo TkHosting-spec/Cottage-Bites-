@@ -202,6 +202,8 @@ export const ERR = {
   pro_required: 'This needs Pro.',
   bad_code: 'That code didn’t work.',
   ai_not_configured: 'The AI mentor isn’t switched on yet. Your scoreboard still works.',
+  photo_limit: 'That’s a lot of photos today. Try again tomorrow.',
+  photo_too_big: 'That photo is too large. Try again.',
   ai_key_rejected: 'The AI mentor isn’t switched on yet. Your scoreboard still works.',
   ai_no_credit: 'The AI mentor isn’t switched on yet. Your scoreboard still works.',
   ai_busy: 'The mentor is busy right now. Try again in a minute.',
@@ -237,6 +239,7 @@ export const adminRemove = slug => call('/admin/figure-remove', { method: 'POST'
 // community pulse (public) and the shared daily challenge
 export const pulse = () => call('/pulse', { auth: false });
 export const challengeDoneApi = () => call('/challenge', { method: 'POST', body: {} });
+export const verifyPhoto = (kind, image, goal) => call('/verify-photo', { method: 'POST', body: { kind, image, goal }, timeout: 45000 });
 
 // ---------- challenges between friends
 export const friendChallenges = () => call('/challenges');

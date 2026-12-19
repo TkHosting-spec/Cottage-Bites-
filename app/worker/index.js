@@ -2,6 +2,7 @@
 export { ChatRoom } from './chat.js';
 import { LINK, clean } from './chat.js';
 import { mentorReply, drillSet, interviewTurn } from './mentor.js';
+import { verifyPhoto } from './verify.js';
 import { authRoutes, SESSION_DAYS } from './auth.js';
 
 const LEAGUES = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Sapphire', 'Diamond'];
@@ -168,6 +169,17 @@ async function route(req, env, url, p) {
       return json({ ok: true });
     }
     return err('bad_request');
+  }
+
+  // ---------- photo proof for "write it down" challenges (no account needed; 12 checks a day per IP, IP kept only as a daily salted hash)
+  if (p === '/api/verify-photo' && M === 'POST') {
+    const day = today(), ip = await sha('photo:' + day + ':' + (req.headers.get('cf-connecting-ip') || 'local'));
+    const mine = await env.DB.prepare('SELECT n FROM ip_usage WHERE ip = ? AND day = ?').bind(ip, day).first();
+    if (mine && mine.n >= 12) return err('photo_limit', 429);
+    const r = await verifyPhoto(env, await body(req));
+    if (r.error) return err(r.error, r.status);
+    await env.DB.prepare('INSERT INTO ip_usage (ip, day, n) VALUES (?, ?, 1) ON CONFLICT(ip, day) DO UPDATE SET n = n + 1').bind(ip, day).run();
+    return json(r);
   }
 
   // ---------- first conversation (no account needed; limited per IP, IP stored only as a daily salted hash)

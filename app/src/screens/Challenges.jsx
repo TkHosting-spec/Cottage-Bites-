@@ -1,10 +1,10 @@
 // Challenges: everything in one place. What you're in now, what's built from your own goal,
 // what the whole community is doing, what friends sent you, what's coming up, and what you've won.
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { useStore, dk } from '../store.js';
 import { challengeDone, markChallenge, todaysChallenge, collect } from '../progress.js';
 import { suggestions, join, leave, settle, weekly, upcoming, activeList, completedList, challengeXp } from '../challenges.js';
-import { useSession, challengeDoneApi, pushScore, friends, friendChallenges, sendChallenge, actChallenge, errText } from '../api.js';
+import { useSession, challengeDoneApi, verifyPhoto, pushScore, friends, friendChallenges, sendChallenge, actChallenge, errText } from '../api.js';
 import { AppBar, Section, Icon, Avatar, Sheet, Empty, toast, Spin } from '../ui.jsx';
 import { useLoad, SkelList, ErrorState, dropCache } from '../kit.jsx';
 import { useLive, newActivity } from '../live.js';
@@ -28,15 +28,50 @@ export function ChallengeCard({ c, big, action, foot }) {
   </div>;
 }
 
+// shrink a camera photo before it is checked: longest side 1024 px, JPEG. Nothing is saved on the phone or the server.
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1024 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.78));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('bad image')); };
+    im.src = url;
+  });
+}
+
 export function DailyAction({ s, ses, small }) {
   const done = challengeDone(s), [n, setN] = useState(null);
-  const go = e => {
-    if (done) return; haptic(16); burst(e.currentTarget, 16); markChallenge(); pushScore();
+  const ch = todaysChallenge(), photo = ch.photo;
+  const [checking, setChecking] = useState(false), [note, setNote] = useState(null), pick = useRef(null);
+  const finish = (el, msg) => {
+    haptic(16); if (el) burst(el, 16); markChallenge(); pushScore();
     if (ses) challengeDoneApi().then(r => setN(r.count)).catch(() => {});
-    setTimeout(() => celebrate(collect()), 500); toast('Challenge done. +25 XP');
+    setTimeout(() => celebrate(collect()), 500); toast(msg || 'Challenge done. +25 XP');
   };
-  return <button class={'btn ' + (small ? 'sm ' : '') + (done ? 'secondary' : 'primary compete')} onClick={go} disabled={done}>
-    {done ? <><Icon n="check" size={16} sw={2.4} />{n != null ? `Done · you and ${Math.max(0, n - 1)} others` : 'Done today'}</> : 'I did it'}</button>;
+  const go = e => { if (done || checking) return; if (photo) { pick.current && pick.current.click(); return; } finish(e.currentTarget); };
+  const onPhoto = async e => {
+    const f = e.currentTarget.files && e.currentTarget.files[0], btn = e.currentTarget.previousElementSibling; e.currentTarget.value = '';
+    if (!f) return;
+    setChecking(true); setNote(null);
+    try {
+      const img = await shrink(f), r = await verifyPhoto(photo, img, (s.profile && s.profile.goal) || '');
+      if (r.ok) { setNote({ ok: true, text: r.reason }); finish(btn, 'Photo approved. +25 XP'); }
+      else { haptic(6); setNote({ ok: false, text: r.reason || 'That photo didn’t show it clearly. Try another one.' }); }
+    } catch (err) { setNote({ ok: false, text: err.message === 'bad image' ? 'Couldn’t open that photo. Try another one.' : errText(err) }); }
+    finally { setChecking(false); }
+  };
+  const label = done ? <><Icon n="check" size={16} sw={2.4} />{n != null ? `Done · you and ${Math.max(0, n - 1)} others` : photo ? 'Approved today' : 'Done today'}</>
+    : checking ? <><Spin />Checking your photo</> : photo ? <><Icon n="camera" size={16} sw={2} />{note && !note.ok ? 'Try another photo' : 'Take a photo'}</> : 'I did it';
+  return <>
+    <button class={'btn ' + (small ? 'sm ' : '') + (done ? 'secondary' : 'primary compete')} onClick={go} disabled={done || checking}>{label}</button>
+    {photo && <input ref={pick} type="file" accept="image/*" capture="environment" hidden onChange={onPhoto} />}
+    {photo && !done && !note && !checking && <p class="photo-hint">Snap what you wrote. It’s checked straight away and never saved.</p>}
+    {note && <p class={'photo-note' + (note.ok ? ' ok' : '')} role="status">{note.text}</p>}
+  </>;
 }
 
 function SendSheet({ open, onClose, friendsList, s }) {
