@@ -7,7 +7,7 @@ export const haptic = (ms = 8) => { try { if (navigator.vibrate && (!navigator.u
 
 // ---------- the sky: the Millionaire Habits OS profile banner, alive
 // Reference: studio/brand/reference/banner-current.png. A deep navy-black night with soft cloud haze and
-// dark corners. Background photo: public/sky/night.jpg (client's deep-blue gradient, replaced 19 Dec 2026; no stars of its own, so all stars are drawn here and drift), with a field of
+// dark corners. Background photo: public/sky/night.jpg (client's night sky, restored 19 Dec 2026 with its stars thinned to about a quarter; drifts and breathes), with a sparse field of
 // tiny, crisp Silver #D9E3F2 pinpoint stars, most faint, a few bright. No nebula, no coloured stars:
 // the only blue is the glow around the crown. Alive: slow drift, gentle twinkle, depth parallax, a rare shooting star.
 function dotSprite(px) {
@@ -17,7 +17,7 @@ function dotSprite(px) {
   g.fillStyle = rg; g.fillRect(0, 0, px, px); return c;
 }
 let BG = null;
-const bgImage = () => { if (!BG) { BG = new Image(); BG.src = '/sky/night.jpg?v=4'; } return BG; };
+const bgImage = () => { if (!BG) { BG = new Image(); BG.src = '/sky/night.jpg?v=5'; } return BG; };
 
 export function Sky() {
   const ref = useRef(null);
@@ -28,24 +28,24 @@ export function Sky() {
     const rnd = (() => { let s = 20261122; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
     const paintBase = () => {   // background, cover-fit, painted once per size
       base = document.createElement('canvas'); base.width = Math.round(W * dpr); base.height = Math.round(H * dpr); const b = base.getContext('2d');
-      b.fillStyle = '#00001A'; b.fillRect(0, 0, base.width, base.height);
+      b.fillStyle = '#0C0F18'; b.fillRect(0, 0, base.width, base.height);
       if (img.complete && img.naturalWidth) { const k = Math.max(base.width / img.naturalWidth, base.height / img.naturalHeight) * 1.04, w = img.naturalWidth * k, h = img.naturalHeight * k; b.drawImage(img, (base.width - w) / 2, (base.height - h) / 2, w, h); }
     };
     // the dense faint field lives in two pre-drawn layers (far and mid depth); bright stars are drawn live so they can twinkle
     const paintField = () => {
-      field = [[.03, .05], [.07, .035]].map(([depth, share]) => {   // far and mid star layers, moving at different speeds
+      field = [[.05, .012]].map(([depth, share]) => {   // one sparse layer: the photo holds the rest
         const L = document.createElement('canvas'); L.width = Math.round(W * dpr); L.height = Math.round(H * 1.5 * dpr); const g = L.getContext('2d');
         const n = Math.round(W * H / 430 * share);
         for (let i = 0; i < n; i++) {
           const x = rnd() * L.width, y = rnd() * L.height, m = Math.pow(rnd(), 3), r = (.28 + m * .35) * dpr;
-          g.globalAlpha = .22 + m * .45; g.fillStyle = m > .5 ? '#FFFFFF' : '#D9E3F2';
+          g.globalAlpha = .12 + m * .3; g.fillStyle = m > .5 ? '#FFFFFF' : '#D9E3F2';
           g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
         }
         return { L, depth };
       });
       live.length = 0;
-      const n = Math.round(W * H / 5200);   // nearer, brighter stars that twinkle and drift upward with parallax
-      for (let i = 0; i < n; i++) { const m = Math.pow(rnd(), 2.4); live.push({ x: rnd() * W, y: rnd() * H * 1.5, r: .6 + m * .8, L: .35 + m * .5, ph: rnd() * 6.28, sp: .35 + rnd() * .8, tw: .45 + rnd() * .45, dz: 1.2 + m * 2.4 }); }   // nearer (brighter) stars drift faster: parallax
+      const n = Math.round(W * H / 20000);   // a few nearer stars that twinkle and drift upward with parallax
+      for (let i = 0; i < n; i++) { const m = Math.pow(rnd(), 2.4); live.push({ x: rnd() * W, y: rnd() * H * 1.5, r: .55 + m * .6, L: .22 + m * .33, ph: rnd() * 6.28, sp: .35 + rnd() * .8, tw: .45 + rnd() * .45, dz: 1.2 + m * 2.4 }); }   // nearer (brighter) stars drift faster: parallax
     };
     const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; paintBase(); paintField(); };
     img.addEventListener('load', paintBase);
