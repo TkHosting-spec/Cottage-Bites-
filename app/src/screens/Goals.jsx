@@ -1,3 +1,4 @@
+import { Journey } from '../journey.jsx';
 import { addToCalendar } from '../device.js';
 import { track } from '../telemetry.js';
 // Goals: everything about where you're going and how it's going.
@@ -84,13 +85,7 @@ function Roadmap({ s }) {
             <span class="jr-ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="jr-bg" /><circle cx="32" cy="32" r="27" class="jr-fg" pathLength="100" style={{ strokeDasharray: `${Math.round(done / ms.length * 100)} 100` }} /></svg><b>{Math.round(done / ms.length * 100)}<small>%</small></b></span>
             <span class="tx"><small>{done} of {ms.length} stepping stones reached</small><b>{next ? next.title : 'Every stone reached'}</b><em>{next ? (dueText(next.due, false) ? 'Next · ' + dueText(next.due, false) : 'Your next stone') : 'Time to set the next 90 days'}</em></span>
           </div>
-          <ol class="road">{ms.map((m, i) => { const late = !m.done && m.due && daysTo(m.due) < 0;
-            return <li class={'stop' + (m.done ? ' done' : '') + (m === next ? ' next' : '') + (late ? ' late' : '')} style={{ animationDelay: i * .05 + 's' }}>
-              <button class="stop-dot" onClick={e => tick(e, m)} aria-pressed={m.done} aria-label={m.done ? `Mark “${m.title}” not done` : `Mark “${m.title}” reached`}>{m.done ? <Icon n="check" size={15} sw={2.6} /> : i + 1}</button>
-              <button class="stop-body" onClick={() => setStone(m)} aria-label={`Edit “${m.title}”`}>
-                <b>{m.title}</b>{(m.due || m === next) && <small>{m === next && !m.done ? 'Next · ' : ''}{dueText(m.due, m.done) || (m === next ? 'No date set' : '')}</small>}
-              </button>
-            </li>; })}</ol>
+          <Journey ms={ms} goal={pf.goal || pf.dream} onTick={tick} onOpen={setStone} dueText={dueText} />
         </>}
     </Section>
     <a class="row-link" href="#/story"><Icon n="heart" size={16} />Your full story and answers<Icon n="chevR" size={15} /></a>

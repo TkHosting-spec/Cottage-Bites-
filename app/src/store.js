@@ -244,10 +244,12 @@ export function addPlanItem(title, target, unit, days = [0, 1, 2, 3, 4, 5, 6]) {
 }
 
 // A finished lesson counts for today's streak; passing a lesson unlocks the next one.
+export const LESSON_XP_DAY = 600;
 export function finishLesson(key, qs, correct, xp, passed, sec = null, secs = 0) {
   track('lesson_done');
   update(d => {
     d.drills = d.drills || {}; const t = d.drills[dk()] || { xp: 0, lessons: 0, correct: 0, total: 0 };
+    xp = Math.max(0, Math.min(xp, LESSON_XP_DAY - (t.xp || 0)));   // a daily ceiling: XP rewards effort, not grinding
     d.drills[dk()] = { xp: t.xp + xp, lessons: (t.lessons || 0) + 1, correct: (t.correct || 0) + correct, total: (t.total || 0) + qs.length, ts: Date.now() };
     d.seen = [...new Set([...(d.seen || []), ...qs.map(q => q.id)])].slice(-400);
     d.recentQ = [...(d.recentQ || []), ...qs.map(q => q.q)].slice(-24);

@@ -9,6 +9,19 @@ import { getSession } from './api.js';
 // ---------- levels
 const TITLES = ['Starter', 'Builder', 'Operator', 'Founder', 'Owner', 'Mogul', 'Legend'];
 const need = n => 120 * n * (n + 1) / 2;               // XP needed to reach level n+1
+export const STONE_XP = 60;
+// Every XP point traced back to the thing that earned it, newest first. Built from the record itself, so the
+// history and the balance always agree and nothing can be claimed twice.
+export function xpHistory(s) {
+  const out = [], day = t => dk(new Date(t));
+  for (const [k, d] of Object.entries(s.drills || {})) if (d.xp) out.push({ day: k, xp: d.xp, what: `${d.lessons || 1} lesson ${d.lessons === 1 ? 'section' : 'sections'}`, icon: 'spark' });
+  for (const k of Object.keys(s.log || {})) { const v = Math.round((dayScore(s, k) || 0) / 2); if (v) out.push({ day: k, xp: v, what: 'Daily plan kept', icon: 'check' }); }
+  for (const [k, t] of Object.entries(s.challenges || {})) out.push({ day: t ? day(t) : k, xp: 25, what: 'Daily challenge', icon: 'bolt' });
+  for (const c of Object.values((s.ch || {}).done || {})) if (c.xp) out.push({ day: c.at ? day(c.at) : '', xp: c.xp, what: c.title || 'Challenge completed', icon: 'trophy' });
+  for (const [id, t] of Object.entries(s.badges || {})) { const b = BADGES.find(x => x[0] === id); out.push({ day: t ? day(t) : '', xp: 40, what: 'Achievement: ' + (b ? b[1] : id), icon: 'trophy' }); }
+  for (const m of s.milestones || []) if (m.done) out.push({ day: m.doneAt ? day(m.doneAt) : '', xp: STONE_XP, what: 'Stepping stone: ' + m.title, icon: 'target' });
+  return out.sort((a, b) => (b.day || '').localeCompare(a.day || ''));
+}
 export function xpOf(s) {
   let xp = 0;
   for (const d of Object.values(s.drills || {})) xp += d.xp || 0;
@@ -16,10 +29,12 @@ export function xpOf(s) {
   xp += Object.keys(s.challenges || {}).length * 25;
   for (const c of Object.values((s.ch || {}).done || {})) xp += c.xp || 0;   // completed challenges
   xp += Object.keys(s.badges || {}).length * 40;
+  xp += (s.milestones || []).filter(m => m.done).length * STONE_XP;
   return xp;
 }
-export function level(s) {
-  const xp = xpOf(s); let n = 0;
+export const level = s => levelAt(xpOf(s));
+export function levelAt(xp) {
+  let n = 0;
   while (xp >= need(n + 1)) n++;
   const lo = need(n), hi = need(n + 1);
   return { n: n + 1, title: TITLES[Math.min(TITLES.length - 1, Math.floor(n / 3))], xp, into: xp - lo, span: hi - lo, toNext: hi - xp };

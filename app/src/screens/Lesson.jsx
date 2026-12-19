@@ -2,7 +2,8 @@
 // pass every section and the next lesson unlocks. Written around your goal by the AI, so they need a connection.
 // Finishing a section (pass or not) keeps today's streak.
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { useStore, dk, streaks, finishLesson, saveLessonSet, learnerContext } from '../store.js';
+import { useStore, dk, streaks, finishLesson, saveLessonSet, learnerContext, getState } from '../store.js';
+import { xpOf, level, levelAt } from '../progress.js';
 import { CURRICULUM, TRACK, PER_LESSON, PASS, parseKey, offlineSet, nextLesson, lessonKey, sectionCount, sectionName, sectionsDone, nextSection } from '../drills.js';
 import { getSession, fetchLesson, pushScore, errText } from '../api.js';
 import { Icon, Star, goBack } from '../ui.jsx';
@@ -51,12 +52,13 @@ export default function Lesson() {
   };
   const next = () => {
     if (!last) { setI(i + 1); setPick(null); return; }
-    const passed = real && right / qs.length >= PASS, xp = right * 10 + (passed ? 30 : 10);
+    const passed = real && right / qs.length >= PASS, replay = real && !!doneSecs[sec], xp = replay || !real ? right * 2 : right * 10 + (passed ? 30 : 10);
     const was = (s.lessons || {})[key] || {}, after = doneSecs.map((x, j) => x || (j === sec && passed));
     const lessonDone = real && !was.passed && after.every(Boolean), chapterDone = lessonDone && p.l === 3;
+    const xpBefore = xpOf(getState());
     finishLesson(real ? key : null, qs, right, xp, passed, real ? sec : null, nSec);   // any finished section keeps the streak
     pushScore(); haptic(24);
-    setResult({ right, total: qs.length, xp, passed, real, chapterDone, lessonDone, p, sec, nSec, after });
+    const xpAfter = xpOf(getState()); setResult({ right, total: qs.length, xp: Math.max(0, xpAfter - xpBefore), replay, xpAfter, passed, real, chapterDone, lessonDone, p, sec, nSec, after, xpBefore });
   };
 
   return <div class="drill">
@@ -84,7 +86,18 @@ export default function Lesson() {
   </div>;
 }
 
+// level bar that fills from where you were to where you are now; a level-up shows the new level
+function LevelBar({ from = 0, to = 0 }) {
+  const a = levelAt(from), b = levelAt(to), up = b.n > a.n, [go, setGo] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setGo(true), 450); return () => clearTimeout(t); }, []);
+  const f0 = up ? 0 : a.into / a.span, f1 = b.into / b.span;
+  return <div class={'lvbar' + (up ? ' up' : '')}>
+    <div class="lv-h"><b>{up ? `Level ${b.n} reached` : `Level ${b.n} · ${b.title}`}</b><small>{b.toNext} XP to level {b.n + 1}</small></div>
+    <i class="lv-track"><em style={{ width: (go ? f1 : f0) * 100 + '%' }} /></i>
+  </div>;
+}
 function Result({ s, r, close }) {
+  const goal = (s.profile || {}).goal || (s.profile || {}).dream;
   const st = streaks(s), cat = r.p ? r.p.cat : (s.profile.category || 'other'), nx = nextLesson(cat, s.lessons || {});
   const today = (s.drills || {})[dk()] || {}, first = (today.lessons || 0) === 1;
   const week = Array.from({ length: 7 }, (_, n) => { const t = new Date(); t.setDate(t.getDate() - 6 + n); const k = dk(t); return { on: !!(s.drills || {})[k], l: t.toLocaleDateString(undefined, { weekday: 'narrow' }) }; });
@@ -103,9 +116,13 @@ function Result({ s, r, close }) {
     </div>
     <div class="stats" style={{ marginTop: 22 }}>
       <div class="stat"><b>{r.right}/{r.total}</b><span>Correct</span></div>
-      <div class="stat"><b>+<Count v={r.xp} /></b><span>League points</span></div>
+      <div class="stat"><b>+<Count v={r.xp} /></b><span>XP earned</span></div>
       <div class="stat"><b><Count v={st.current} /></b><span>Day streak</span></div>
     </div>
+    <LevelBar from={r.xpBefore} to={r.xpAfter} />
+    {r.replay && <p class="note" style={{ textAlign: 'center', marginTop: 8 }}>Replays earn practice XP. New sections earn the full amount.</p>}
+    {!r.replay && r.xp === 0 && r.real && <p class="note" style={{ textAlign: 'center', marginTop: 8 }}>You’ve reached today’s lesson XP limit. Your streak still counts.</p>}
+    {goal && r.passed && <p class="res-goal"><Icon n="target" size={15} />One step closer to: <b>{goal}</b></p>}
     <div class="week">{week.map(w => <div class={w.on ? 'on' : ''}><i>{w.on && <Star size={12} fill="#0B0E14" />}</i><span>{w.l}</span></div>)}</div>
     {first && <p class="note" style={{ textAlign: 'center', marginTop: 14 }}>{st.current > 1 ? `Day ${st.current}. Streak kept.` : 'Streak started. Finish a lesson tomorrow to keep it going.'}</p>}
     <div class="btns">

@@ -168,5 +168,11 @@ export default function Challenges() {
         : <div class="card flush">{won.slice(0, 12).map(c => <div class="li"><span class="ic achieve"><Icon n="trophy" size={17} /></span>
           <span class="tx"><b>{c.title}</b><small>{new Date(c.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</small></span><span class="val achieve-ink">+{c.xp}</span></div>)}</div>}
     </Section>
+
+    {Object.keys((s.ch || {}).ended || {}).length > 0 && <Section title="Ended" id="ch-ended">
+      <div class="card flush ch-ended">{Object.values(s.ch.ended).sort((a, b) => b.at - a.at).slice(0, 8).map((c, i) => <div class="li" key={i} style={{ cursor: 'default' }}>
+        <span class="ic"><Icon n="clock" size={17} /></span><span class="tx"><b>{c.title}</b><small>Ended {new Date(c.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })} · reached {c.got} of {c.target}</small></span><span class="ch-tag">Ended</span></div>)}</div>
+      <p class="note">Ended challenges don’t cost you anything. Start one again from For you whenever you’re ready.</p>
+    </Section>}
   </div>;
 }
