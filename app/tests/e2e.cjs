@@ -50,7 +50,8 @@ const shot = async (page, n) => { if (SHOTS) await page.screenshot({ path: `${SH
   // achievements pop up as they're earned (correct behaviour): close them like a person would before carrying on
   const dismiss = async () => { for (let i = 0; i < 6; i++) { const b = page.locator('.celebrate button', { hasText: 'Continue' }); if (!(await b.count())) return; await b.first().click().catch(() => {}); await page.waitForTimeout(450); } };
   const go = async h => { await dismiss(); await page.evaluate(x => { location.hash = x; }, h); await page.waitForTimeout(450); await dismiss(); };
-  const see = async (text, t = 6000) => page.getByText(text, { exact: false }).first().waitFor({ timeout: t });
+  // visited tabs stay mounted (hidden) for instant switching, so only look at what is on screen
+  const see = async (text, t = 6000) => page.getByText(text, { exact: false }).locator('visible=true').first().waitFor({ timeout: t });
 
   console.log(`Proof e2e against ${BASE}`);
 
@@ -101,10 +102,11 @@ const shot = async (page, n) => { if (SHOTS) await page.screenshot({ path: `${SH
   await step('email verification link works', async () => { const r = await verifyFromLog(AVA.email); assert(r.ok !== false, 'verify failed'); });
 
   // ---------- 2. home + navigation
-  await step('home: app bar, briefing, five tabs', async () => {
+  await step('home: app bar, briefing, five tabs (Challenges in the bar, Messages in the app bar)', async () => {
     await page.reload(); await page.waitForTimeout(900);
     await see('Your daily briefing');
-    for (const t of ['Home', 'Goals', 'Mentor', 'Community', 'Messages']) assert(await page.locator('.tabbar a', { hasText: t }).count() === 1, 'missing tab ' + t);
+    assert(await page.locator('.ab-msg').count() === 1, 'no messages button in the app bar');
+    for (const t of ['Home', 'Goals', 'Challenges', 'Mentor', 'Community']) assert(await page.locator('.tabbar a', { hasText: t }).count() === 1, 'missing tab ' + t);
     assert(await page.locator('.ab-me').count() === 1, 'no profile avatar in the app bar');
     assert(await page.locator('.ab-bell').count() === 1, 'no activity bell');
     await shot(page, '01-home');
@@ -232,7 +234,7 @@ const shot = async (page, n) => { if (SHOTS) await page.screenshot({ path: `${SH
     const msgBox = page.locator('input[aria-label="Message"]'); await msgBox.waitFor();
     await page.waitForFunction(() => { const i = document.querySelector('input[aria-label="Message"]'); return i && !i.disabled; }, null, { timeout: 8000 });
     await msgBox.fill('Hey Ben, how is your week going?');
-    await page.getByLabel('Send').click();
+    await page.getByLabel('Send').locator('visible=true').click();
     await page.waitForTimeout(1500);
     const ib = await api('/inbox', { token: benTok });
     assert(ib.threads.some(t => t.last && t.last.includes('how is your week')), 'thread not in Ben’s inbox');

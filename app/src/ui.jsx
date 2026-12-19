@@ -90,7 +90,7 @@ export function Top({ title, sub, back, action }) {
     <div class="top-row"><div style={{ minWidth: 0 }}><h1 class="title">{title}</h1>{sub && <p class="desc">{sub}</p>}</div>{action}</div>
   </header>;
 }
-export const Section = ({ title, action, children, style }) => <section class="sec2" style={style}>
+export const Section = ({ title, action, children, style, id }) => <section class="sec2" style={style} id={id}>
   {(title || action) && <div class="sec-h"><h2>{title}</h2>{action}</div>}{children}</section>;
 
 export function Row({ href, onClick, icon, iconClass = '', lead, title, sub, value, chev, cls = '', disabled, pressed, label }) {
@@ -113,20 +113,28 @@ export function Ring({ value, total, size = 84 }) {
   </svg>;
 }
 
-const TABS = [['home', 'Home', 'home'], ['goals', 'Goals', 'target'], ['mentor', 'Mentor', 'spark'], ['community', 'Community', 'social'], ['messages', 'Messages', 'msg']];
+const TABS = [['home', 'Home', 'home'], ['goals', 'Goals', 'target'], ['challenges', 'Challenges', 'bolt'], ['mentor', 'Mentor', 'spark'], ['community', 'Community', 'social']];
 export function Nav({ tab, badges = {} }) {
   const i0 = TABS.findIndex(t => t[0] === tab);
   return <nav class="tabbar" aria-label="Main">{i0 >= 0 && <span class="lamp" style={{ '--i': i0 }} aria-hidden="true" />}{TABS.map(([k, l, i]) =>
-    <a href={'#/' + k} class={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined} aria-label={badges[k] ? `${l}, ${badges[k]} new` : l}>
+    <a href={'#/' + k} class={tab === k ? 'on' : ''} onClick={e => { if (location.hash.replace(/\?.*/, '') === '#/' + k) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } }} aria-current={tab === k ? 'page' : undefined} aria-label={badges[k] ? `${l}, ${badges[k]} new` : l}>
       <span class="tb-ic"><Icon n={i} size={23} sw={tab === k ? 2.1 : 1.7} />{badges[k] > 0 && <i class="tb-dot">{badges[k] > 9 ? '9+' : badges[k]}</i>}</span>{l}</a>)}</nav>;
 }
 
 // Top of every main tab: title on the left; activity bell and your profile on the right, in the same place everywhere.
-export function AppBar({ title, sub, action, bell = 0, name, signedIn }) {
+// unread private messages, set by the app shell so every app bar can show it
+let unreadN = 0; const unreadSubs = new Set();
+export function setUnreadMsgs(n) { if (n === unreadN) return; unreadN = n; unreadSubs.forEach(f => f(n)); }
+function useUnreadMsgs() { const [n, set] = useState(unreadN); useEffect(() => { unreadSubs.add(set); set(unreadN); return () => unreadSubs.delete(set); }, []); return n; }
+
+export function AppBar({ title, sub, action, bell = 0, name, signedIn, back }) {
+  const msgs = useUnreadMsgs();
   return <header class="appbar">
+    {back && <button class="back" onClick={goBack(back)}><Icon n="chevL" size={22} />Back</button>}
     <div class="ab-row">
       <div class="ab-t"><h1 class="title">{title}</h1>{sub && <p class="desc">{sub}</p>}</div>
       <div class="ab-act">{action}
+        {signedIn && <a class="icon-btn ab-msg" href="#/messages" aria-label={msgs ? `Messages, ${msgs} unread` : 'Messages'}><Icon n="msg" size={19} />{msgs > 0 && <i class="tb-dot">{msgs > 9 ? '9+' : msgs}</i>}</a>}
         {signedIn && <a class="icon-btn ab-bell" href="#/activity" aria-label={bell ? `Activity, ${bell} new` : 'Activity'}><Icon n="bell" size={19} />{bell > 0 && <i class="tb-dot">{bell > 9 ? '9+' : bell}</i>}</a>}
         <a class="ab-me" href="#/profile" aria-label="Your profile"><Avatar name={name || 'You'} size={36} me /></a>
       </div>

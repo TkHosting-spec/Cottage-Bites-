@@ -20,6 +20,7 @@ export default function Call() {
     try {
       const r = await talk(text);
       if (!alive.current) return;
+      if (!r) { toast('Your mentor is still answering the last message.'); setPhase('ready'); return; }
       setCaption(r.text); setPhase('speaking');
       speak(r.text, () => alive.current && setPhase('ready'));
     } catch (e) { toast(errText(e)); setPhase('ready'); }

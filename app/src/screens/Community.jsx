@@ -4,6 +4,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { useStore, LEAGUES, addWin, streaks, dayScore } from '../store.js';
 import { useSession, feed, postWin, respect, reportPost, deletePost, friends, addFriend, removeFriend, searchUsers, league } from '../api.js';
 import { AppBar, Section, Icon, Avatar, Seg, Empty, Star, toast } from '../ui.jsx';
+import { LeagueTag, LeagueBadge } from '../leagues.jsx';
 import { useRemember, useLoad, useDraft, optimistic, SkelPosts, SkelList, ErrorState, ago } from '../kit.jsx';
 import { useLive, newActivity } from '../live.js';
 import { haptic, burst } from '../fx.jsx';
@@ -12,7 +13,7 @@ import League from './League.jsx';
 
 const Who = ({ p, me }) => <a class="who" href={'#/u?id=' + p.uid}>
   <Avatar name={p.name} size={36} me={me} />
-  <span><b>{p.name}</b> <span class="badge">{LEAGUES[p.league]}</span>{!!p.pro && <span class="badge pro" style={{ marginLeft: 4 }}>Pro</span>}<br /><span class="faint" style={{ fontSize: 12 }}>{p.streak}-day streak · {ago(p.ts)}</span></span>
+  <span><b>{p.name}</b> <LeagueTag l={p.league} />{!!p.pro && <span class="badge pro" style={{ marginLeft: 4 }}>Pro</span>}<br /><span class="faint" style={{ fontSize: 12 }}>{p.streak}-day streak · {ago(p.ts)}</span></span>
 </a>;
 
 function Feed({ ses }) {
@@ -74,7 +75,7 @@ function People({ ses }) {
   const add = async u => { try { await optimistic(() => setRes(r => r && r.map(x => x.id === u.id ? { ...x, sent: true } : x)), () => addFriend({ id: u.id }), () => setRes(r => r && r.map(x => x.id === u.id ? { ...x, sent: false } : x))); toast('Friend request sent.'); reload(); } catch {} };
   const known = new Set(data ? [...data.friends, ...data.incoming, ...data.outgoing].map(u => u.id) : []);
   const suggest = lg.data ? lg.data.rows.filter(r => r.id !== lg.data.me && !known.has(r.id)).slice(0, 5) : [];
-  const Person = ({ u, right, sub }) => <div class="li"><a class="li-main" href={'#/u?id=' + u.id}><Avatar name={u.name} size={38} /><span class="tx"><b>{u.name}</b><small>{sub || `${u.leagueName || LEAGUES[u.league]} league · ${u.streak}-day streak${u.goal ? ' · ' + u.goal : ''}`}</small></span></a>{right}</div>;
+  const Person = ({ u, right, sub }) => <div class="li"><a class="li-main" href={'#/u?id=' + u.id}><Avatar name={u.name} size={38} /><span class="tx"><b>{u.name}</b><small>{sub || <><LeagueTag l={u.league} size={13} /> · {u.streak}-day streak{u.goal ? ' · ' + u.goal : ''}</>}</small></span></a>{right}</div>;
   return <>
     <label class="search"><Icon n="search" size={18} /><input class="input" type="search" autocapitalize="off" autocomplete="off" spellcheck={false} maxLength={20} value={q} onInput={e => setQ(e.currentTarget.value)} placeholder="Find people by username" aria-label="Find people by username" /></label>
     {res && <Section title="Results">{res.length === 0 ? <div class="card"><p class="body">No one with a username starting “{q.trim()}”.</p></div>

@@ -30,14 +30,19 @@ export async function pingServer() {
   try { const r = await fetch('/api/auth/config', { cache: 'no-store' }); setDown(r.status >= 500); return r.ok; }
   catch { setDown(true); return false; }
 }
-async function call(path, { method = 'GET', body, auth = true } = {}) {
+async function call(path, { method = 'GET', body, auth = true, timeout = 20000 } = {}) {
   const headers = { 'content-type': 'application/json' };
   if (auth && session) headers.authorization = 'Bearer ' + session.token;
+  const ac = new AbortController(), timer = setTimeout(() => ac.abort(), timeout);
   let res;
-  try { res = await fetch('/api' + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }); }
-  catch { setDown(true); throw new ApiError('offline', 0); }
-  setDown(res.status >= 500);
+  try { res = await fetch('/api' + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal: ac.signal }); }
+  catch (e) {
+    if (ac.signal.aborted) throw new ApiError('timeout', 0);
+    setDown(true); throw new ApiError(navigator.onLine === false ? 'offline' : 'network', 0);
+  } finally { clearTimeout(timer); }
   const data = await res.json().catch(() => ({}));
+  // an answer from our server with a known reason (e.g. the AI service failed) means the server itself is fine
+  setDown(res.status >= 500 && !data.error);
   if (res.status === 401 && auth && session) setSession(null);
   if (!res.ok) throw new ApiError(data.error || 'error', res.status);
   return data;
@@ -133,7 +138,7 @@ export const approvedFigures = () => call('/figures', { auth: false });
 export const myFigureRequests = () => call('/figure-requests');
 export const requestFigure = name => call('/figure-requests', { method: 'POST', body: { name } });
 export const interview = (messages, known = {}, finish = false) => call('/interview', { method: 'POST', body: { messages, known, finish, turns: messages.filter(m => m.role === 'user').length }, auth: false });
-export const askMentor = (mentor, messages, context) => call('/mentor', { method: 'POST', body: { mentor, messages, context } });
+export const askMentor = (mentor, messages, context) => call('/mentor', { method: 'POST', body: { mentor, messages, context }, timeout: 60000 });
 export const friends = () => call('/friends');
 export const searchUsers = q => call('/users?q=' + encodeURIComponent(q));
 export const inbox = () => call('/inbox');
@@ -199,10 +204,16 @@ export const ERR = {
   ai_not_configured: 'The AI mentor isn’t switched on yet. Your scoreboard still works.',
   ai_busy: 'The mentor is busy right now. Try again in a minute.',
   ai_error: 'The mentor couldn’t answer. Try again.',
+  timeout: 'That took too long. Check your connection and try again.',
+  network: 'Couldn’t reach the server. Check your connection and try again.',
+  empty: 'Type a message first.',
   ai_limit: 'That’s today’s 8 free mentor messages. Pro gives you 150 a day.',
   figure_pending: 'That request is still pending. They’ll appear in Learn from once they’re added.',
   bad_name: 'Type the person’s name as it’s usually written.',
   too_many_requests: 'You have 10 requests waiting already. We’ll get to them.',
+  too_many: 'You already have 3 open challenges with this friend.',
+  not_friends: 'You can only challenge friends.',
+  already_today: 'Already checked in today. Come back tomorrow.',
   interview_limit: 'Too many interviews from this network today. Let’s keep going here.',
   lesson_limit: 'That’s today’s 3 new lessons. Replay any lesson, or go Pro for 15 a day.',
   lesson_limit_pro: 'That’s 15 new lessons today. Replay any lesson, or come back tomorrow.',
@@ -224,3 +235,8 @@ export const adminRemove = slug => call('/admin/figure-remove', { method: 'POST'
 // community pulse (public) and the shared daily challenge
 export const pulse = () => call('/pulse', { auth: false });
 export const challengeDoneApi = () => call('/challenge', { method: 'POST', body: {} });
+
+// ---------- challenges between friends
+export const friendChallenges = () => call('/challenges');
+export const sendChallenge = (to, title, days) => call('/challenges', { method: 'POST', body: { to, title, days } });
+export const actChallenge = (id, action) => call('/challenges/' + id, { method: 'POST', body: { action, day: dk() } });

@@ -265,6 +265,7 @@ async function route(req, env, url, p) {
       env.DB.prepare('DELETE FROM sync WHERE user_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM friends WHERE a = ? OR b = ?').bind(u.id, u.id),
       env.DB.prepare('DELETE FROM respects WHERE user_id = ?').bind(u.id),
+      env.DB.prepare('DELETE FROM friend_challenges WHERE from_id = ? OR to_id = ?').bind(u.id, u.id),
       env.DB.prepare('DELETE FROM posts WHERE user_id = ?').bind(u.id),
       env.DB.prepare('DELETE FROM ai_usage WHERE user_id IN (?, ?)').bind(u.id, -u.id),
       env.DB.prepare('DELETE FROM figure_requests WHERE user_id = ?').bind(u.id),
@@ -449,6 +450,43 @@ async function route(req, env, url, p) {
   }
 
   // ---------- friends
+  // ---------- challenges between friends
+  if (p === '/api/challenges' && M === 'GET') {
+    const r = await env.DB.prepare(`SELECT c.*, x.* , c.id AS cid, c.created_at AS c_at FROM friend_challenges c JOIN users x ON x.id = CASE WHEN c.from_id = ?1 THEN c.to_id ELSE c.from_id END
+      WHERE (c.from_id = ?1 OR c.to_id = ?1) AND c.status != 'declined' AND x.banned = 0 ORDER BY c.created_at DESC LIMIT 60`).bind(u.id).all();
+    const out = { incoming: [], outgoing: [] };
+    for (const x of r.results) (x.to_id === u.id ? out.incoming : out.outgoing).push({ id: x.cid, title: x.title, days: x.days, status: x.status, progress: x.progress, lastDay: x.last_day, at: x.c_at, doneAt: x.done_at, user: pub(x) });
+    return json(out);
+  }
+  if (p === '/api/challenges' && M === 'POST') {
+    if (!u.email_verified) return err('verify_email', 403);
+    const b = await body(req), to = +b.to, title = String(b.title || '').trim().slice(0, 90), days = Math.max(1, Math.min(30, +b.days || 7));
+    if (!title) return err('title');
+    if (/https?:|www\.|\.[a-z]{2,}\//i.test(title)) return err('no_links');
+    const [a, c] = pair(u.id, to);
+    const f = await env.DB.prepare("SELECT 1 FROM friends WHERE a = ? AND b = ? AND status = 'friends'").bind(a, c).first();
+    if (!f) return err('not_friends', 403);
+    const open = await env.DB.prepare("SELECT COUNT(*) n FROM friend_challenges WHERE from_id = ? AND to_id = ? AND status IN ('sent','active')").bind(u.id, to).first();
+    if (open.n >= 3) return err('too_many', 429);
+    const r = await env.DB.prepare('INSERT INTO friend_challenges (from_id, to_id, title, days, created_at) VALUES (?, ?, ?, ?, ?) RETURNING id').bind(u.id, to, title, days, Date.now()).first();
+    return json({ id: r.id });
+  }
+  const fc = p.match(/^\/api\/challenges\/(\d+)$/);
+  if (fc && M === 'POST') {
+    const c = await env.DB.prepare('SELECT * FROM friend_challenges WHERE id = ? AND to_id = ?').bind(+fc[1], u.id).first();
+    if (!c) return err('not_found', 404);
+    const b = await body(req), day = String(b.day || '').slice(0, 10);
+    if (b.action === 'accept' && c.status === 'sent') await env.DB.prepare("UPDATE friend_challenges SET status = 'active' WHERE id = ?").bind(c.id).run();
+    else if (b.action === 'decline' && c.status === 'sent') await env.DB.prepare("UPDATE friend_challenges SET status = 'declined' WHERE id = ?").bind(c.id).run();
+    else if (b.action === 'checkin' && c.status === 'active') {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return err('day');
+      if (c.last_day === day) return err('already_today', 409);
+      const n = c.progress + 1, done = n >= c.days;
+      await env.DB.prepare(`UPDATE friend_challenges SET progress = ?, last_day = ?, status = ?, done_at = ? WHERE id = ?`).bind(n, day, done ? 'done' : 'active', done ? Date.now() : null, c.id).run();
+    } else return err('bad_action');
+    return json({ ok: true });
+  }
+
   if (p === '/api/friends' && M === 'GET') {
     const r = await env.DB.prepare(`SELECT f.status, f.requester, u.* FROM friends f JOIN users u ON u.id = CASE WHEN f.a = ? THEN f.b ELSE f.a END
       WHERE (f.a = ? OR f.b = ?) AND u.banned = 0 ORDER BY f.created_at DESC LIMIT 300`).bind(u.id, u.id, u.id).all();

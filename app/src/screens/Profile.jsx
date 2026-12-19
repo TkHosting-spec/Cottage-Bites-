@@ -5,6 +5,7 @@ import { useStore, update, THEMES, LEAGUES, streaks, keptPct, addWin, delWin } f
 import { level, BADGES, timeline } from '../progress.js';
 import { useSession, profile, addFriend, removeFriend, dmRoom, saveMe, refreshMe, isPro, errText } from '../api.js';
 import { Top, Section, Icon, Avatar, Sheet, toast, Spin } from '../ui.jsx';
+import { LeagueTag, LeagueBadge } from '../leagues.jsx';
 import { useLoad, optimistic, SkelCard, ErrorState, ago, dropCache } from '../kit.jsx';
 import { Medal } from '../celebrate.jsx';
 
@@ -17,7 +18,7 @@ function Header({ name, handle, theme, league, pro, bio, goal, verified, childre
     <div class="pf-head">
       <span class="pf-av"><Avatar name={name} size={84} me /></span>
       <h1 class="pf-name">{name}{verified && <span class="pf-ok" title="Email confirmed"><Icon n="check" size={12} sw={3} /></span>}</h1>
-      <p class="pf-handle">{handle && <>@{handle} · </>}{league != null && <span class="badge">{LEAGUES[league]} league</span>}{pro && <span class="badge pro" style={{ marginLeft: 6 }}>Pro</span>}</p>
+      <p class="pf-handle">{handle && <>@{handle} · </>}{league != null && <LeagueTag l={league} suffix=" league" />}{pro && <span class="badge pro" style={{ marginLeft: 6 }}>Pro</span>}</p>
       {bio && <p class="pf-bio">{bio}</p>}
       {goal && <p class="pf-goal"><Icon n="target" size={14} /><span class="pf-gl">Working toward</span><b>{goal}</b></p>}
       {children}

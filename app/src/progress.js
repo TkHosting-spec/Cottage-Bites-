@@ -13,6 +13,7 @@ export function xpOf(s) {
   for (const d of Object.values(s.drills || {})) xp += d.xp || 0;
   for (const k of Object.keys(s.log || {})) xp += Math.round((dayScore(s, k) || 0) / 2);
   xp += Object.keys(s.challenges || {}).length * 25;
+  for (const c of Object.values((s.ch || {}).done || {})) xp += c.xp || 0;   // completed challenges
   xp += Object.keys(s.badges || {}).length * 40;
   return xp;
 }
@@ -24,11 +25,11 @@ export function level(s) {
 }
 
 // ---------- achievements
-const perfectDays = s => Object.keys(s.log || {}).filter(k => dayScore(s, k) >= 100).length;
-const lessonsPassed = s => Object.values(s.lessons || {}).filter(x => x.passed).length;
-const chaptersDone = s => { let n = 0; for (const [cat, chs] of Object.entries(CURRICULUM)) chs.forEach((_, ch) => { if ([0, 1, 2, 3].every(l => ((s.lessons || {})[lessonKey(cat, ch, l)] || {}).passed)) n++; }); return n; };
-const mentorMsgs = s => Object.values(s.threads || {}).reduce((n, t) => n + t.filter(m => m.role === 'user').length, 0);
-const challengeCount = s => Object.keys(s.challenges || {}).length;
+export const perfectDays = s => Object.keys(s.log || {}).filter(k => dayScore(s, k) >= 100).length;
+export const lessonsPassed = s => Object.values(s.lessons || {}).filter(x => x.passed).length;
+export const chaptersDone = s => { let n = 0; for (const [cat, chs] of Object.entries(CURRICULUM)) chs.forEach((_, ch) => { if ([0, 1, 2, 3].every(l => ((s.lessons || {})[lessonKey(cat, ch, l)] || {}).passed)) n++; }); return n; };
+export const mentorMsgs = s => Object.values(s.threads || {}).reduce((n, t) => n + t.filter(m => m.role === 'user').length, 0);
+export const challengeCount = s => Object.keys(s.challenges || {}).length;
 const memberId = () => { const u = (getSession() || {}).user; return u ? u.id : 0; };
 
 // [id, title, what it takes, icon, value(s), goal]
@@ -61,8 +62,8 @@ export function collect() {
   if (!fresh.length && lv <= was) return out;
   update(d => { d.badges = d.badges || {}; for (const b of fresh) d.badges[b[0]] = Date.now(); d.levelSeen = Math.max(was, lv); }, { touch: false });
   if (!s.onboarded) return out;   // quietly record anything earned before onboarding
-  for (const b of fresh) out.push({ kind: 'badge', id: b[0], title: b[1], text: b[2], icon: b[3] });
-  if (lv > was && was > 0) { const L = level(getState()); out.push({ kind: 'level', title: `Level ${L.n}`, text: `${L.title} rank. ${L.toNext} XP to level ${L.n + 1}.`, icon: 'spark', n: L.n }); }
+  for (const b of fresh) out.push({ kind: 'badge', id: b[0], title: b[1], text: b[2], icon: b[3], xp: 40 });
+  if (lv > was && was > 0) { const L = level(getState()); out.push({ kind: 'level', id: 'level', title: `Level ${L.n}`, text: `${L.title} rank. ${L.toNext} XP to level ${L.n + 1}.`, icon: 'spark', n: L.n }); }
   return out;
 }
 

@@ -153,8 +153,14 @@ export function nudge(s) {
 }
 
 // ---------- mentor threads (kept on the phone)
-export function addMsg(mid, role, text) {
-  update(d => { const t = d.threads[mid] = d.threads[mid] || []; t.push({ role, text, ts: Date.now() }); if (t.length > 200) t.splice(0, t.length - 200); });
+export function addMsg(mid, role, text, extra = {}) {
+  const id = uid();
+  update(d => { const t = d.threads[mid] = d.threads[mid] || []; t.push({ id, role, text, ts: Date.now(), ...extra }); if (t.length > 200) t.splice(0, t.length - 200); });
+  return id;
+}
+export function setMsg(mid, id, patch) {
+  update(d => { const t = d.threads[mid] || []; const i = t.findIndex(x => x.id === id); if (i < 0) return;
+    if (patch === null) t.splice(i, 1); else { Object.assign(t[i], patch); for (const k in patch) if (patch[k] == null) delete t[i][k]; } });
 }
 export function clearThread(mid) { update(d => { d.threads[mid] = []; }); }
 

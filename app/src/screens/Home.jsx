@@ -20,7 +20,7 @@ function Vision({ s }) {
   const pf = s.profile || {}, ms = s.milestones || [], done = ms.filter(m => m.done).length, next = ms.find(m => !m.done);
   if (!pf.dream && !pf.goal && !ms.length) return <a class="card vision empty-v" href="#/goals"><span class="kicker">Your goals</span><b>Set the goal this app is built around</b><small>Add your 12-month goal and the stepping stones to get there.</small></a>;
   const tick = (e, m) => { haptic(12); burst(e.currentTarget, 12); update(d => { const x = d.milestones.find(y => y.id === m.id); x.done = true; x.doneAt = Date.now(); });
-    toast('Stepping stone reached.'); setTimeout(() => celebrate([{ kind: 'badge', title: 'Stepping stone reached', text: `“${m.title}”. One step closer to “${pf.target90 || pf.goal || 'your goal'}”.`, icon: 'trophy' }]), 400); };
+    toast('Stepping stone reached.'); setTimeout(() => celebrate([{ kind: 'badge', id: 'stone', title: 'Stepping stone reached', text: m.title, icon: 'target' }]), 400); };
   const days = next && next.due ? Math.round((Date.parse(next.due + 'T12:00') - Date.parse(dk() + 'T12:00')) / 864e5) : null;
   const pct = ms.length ? Math.round(done / ms.length * 100) : 0, day = Math.max(1, Math.floor((Date.now() - (s.createdAt || Date.now())) / 864e5) + 1);
   const R = 30, C = 2 * Math.PI * R;

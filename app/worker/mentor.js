@@ -64,7 +64,8 @@ export async function mentorReply(env, body) {
   const context = typeof body.context === 'string' ? body.context.slice(0, 5000) : '';
 
   const model = env.MENTOR_MODEL || 'claude-opus-5-5';
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  // the browser waits 60 s; give the AI 25 s per try, one retry, so the worst case still answers inside the browser's wait so a slow answer still lands
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: 25000, maxRetries: 1, ...(env.AI_BASE_URL ? { baseURL: env.AI_BASE_URL } : {}) });
   const req = {
     model, max_tokens: 2000,
     output_config: { effort: 'low' },
@@ -83,8 +84,9 @@ export async function mentorReply(env, body) {
     const text = r.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
     return { text: text || 'Say that again?' };
   } catch (e) {
-    console.error('mentor', e && e.status, e && e.message);
-    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return { error: 'ai_not_configured', status: 503 };
+    console.error('mentor', model, e && e.status, e && e.name, e && e.message);
+    if (e instanceof Anthropic.APIConnectionTimeoutError) return { error: 'ai_busy', status: 504 };
+    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError || e instanceof Anthropic.PaymentRequiredError) return { error: 'ai_not_configured', status: 503 };
     if (e instanceof Anthropic.RateLimitError) return { error: 'ai_busy', status: 429 };
     return { error: 'ai_error', status: 502 };
   }
@@ -122,7 +124,7 @@ export async function drillSet(env, body) {
   const clean = x => String(x || '').replace(/[\r\n]+/g, ' ').slice(0, 80);
   const goal = String(body.goal || '').slice(0, 160), recent = (Array.isArray(body.recent) ? body.recent : []).map(x => String(x).slice(0, 120)).slice(0, 24);
   const model = env.MENTOR_MODEL || 'claude-opus-5-5';
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.AI_BASE_URL ? { baseURL: env.AI_BASE_URL } : {}) });
   const req = {
     model, max_tokens: 8000,
     output_config: { effort: 'low', format: { type: 'json_schema', schema: DRILL_SCHEMA } },
@@ -140,7 +142,7 @@ export async function drillSet(env, body) {
     return { questions: qs };
   } catch (e) {
     console.error('drill', e && e.status, e && e.message);
-    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return { error: 'ai_not_configured', status: 503 };
+    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError || e instanceof Anthropic.PaymentRequiredError) return { error: 'ai_not_configured', status: 503 };
     if (e instanceof Anthropic.RateLimitError) return { error: 'ai_busy', status: 429 };
     return { error: 'ai_error', status: 502 };
   }
@@ -218,7 +220,7 @@ export async function interviewTurn(env, body) {
     : userTurns >= 40 ? '\n\nYou have asked plenty. Finish now: done true, with profile, milestones and plan.' : '');
 
   const model = env.MENTOR_MODEL || 'claude-opus-5-5';
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.AI_BASE_URL ? { baseURL: env.AI_BASE_URL } : {}) });
   const req = {
     model, max_tokens: 4000,
     output_config: { effort: 'low', format: { type: 'json_schema', schema: INTERVIEW_SCHEMA } },
@@ -249,7 +251,7 @@ export async function interviewTurn(env, body) {
     };
   } catch (e) {
     console.error('interview', e && e.status, e && e.message);
-    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return { error: 'ai_not_configured', status: 503 };
+    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError || e instanceof Anthropic.PaymentRequiredError) return { error: 'ai_not_configured', status: 503 };
     if (e instanceof Anthropic.RateLimitError) return { error: 'ai_busy', status: 429 };
     return { error: 'ai_error', status: 502 };
   }

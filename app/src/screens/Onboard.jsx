@@ -194,7 +194,7 @@ export default function Onboard() {
     });
     clearDraft();
     location.hash = '#/home';
-    setTimeout(() => celebrate([{ kind: 'badge', title: 'Day one', text: 'Your first 1% starts now. One small move today is enough.', icon: 'spark' }]), 900);
+    setTimeout(() => celebrate([{ kind: 'badge', id: 'day-one', title: 'Day one', text: 'Your first 1% starts now. One small move today is enough.', icon: 'spark' }]), 900);
   };
 
   // an account comes first, so the discovery is saved to the person, not just this phone

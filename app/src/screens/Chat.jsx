@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { useStore, update, LEAGUES } from '../store.js';
 import { useSession, chatHistory, chatSocket, report, ERR } from '../api.js';
 import { Top, Sheet, Icon, Avatar, toast } from '../ui.jsx';
+import { LeagueTag, LeagueBadge } from '../leagues.jsx';
 import { useDraft, markRead, SkelList, ago } from '../kit.jsx';
 import { setLiveThreads } from '../live.js';
 
@@ -76,7 +77,7 @@ export default function Room() {
         : shown.map(m => { const mine = m.uid === ses.user.id;
           return <div class={'msg' + (mine ? ' mine' : '') + (m.sending ? ' sending' : '') + (m.failed ? ' failed' : '')} key={m.id || m.cid}>
             {(!dm || !mine) && <button class="msg-who" onClick={() => !mine && m.id && setAct(m)} disabled={mine}>
-              <span class="nm">{m.name}</span>{!dm && <span class={'badge' + (m.league > myLeague ? ' up' : '')}>{LEAGUES[m.league]}</span>}{!!m.pro && <span class="badge pro">Pro</span>}
+              <span class="nm">{m.name}</span>{!dm && <LeagueTag l={m.league} size={13} />}{!!m.pro && <span class="badge pro">Pro</span>}
             </button>}
             <div class="msg-t">{m.text}</div>
             <div class="msg-meta">{m.failed ? <button class="plain warn" onClick={() => retrySend(m)}>{m.failed} · Tap to retry</button> : m.sending ? 'Sending…' : ago(m.ts)}</div>

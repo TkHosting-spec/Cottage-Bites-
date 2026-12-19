@@ -3,6 +3,7 @@ import { useEffect } from 'preact/hooks';
 import { useStore, LEAGUES } from '../store.js';
 import { useSession, friends, dmRoom } from '../api.js';
 import { AppBar, Section, Icon, Avatar, Empty, Row } from '../ui.jsx';
+import { LeagueTag, LeagueBadge } from '../leagues.jsx';
 import { useLoad, SkelList, ErrorState, readAt, useReadTick, ago } from '../kit.jsx';
 import { useLive, newActivity, refreshLive } from '../live.js';
 import { AuthForm } from './Auth.jsx';
@@ -11,7 +12,7 @@ export default function Messages() {
   const s = useStore(), ses = useSession(), live = useLive(); useReadTick();
   const fr = useLoad(ses ? 'friends' : '', () => friends());
   useEffect(() => { refreshLive(); }, []);
-  const bar = <AppBar title="Messages" signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />;
+  const bar = <AppBar back="home" title="Messages" signedIn={!!ses} bell={newActivity(live)} name={ses ? ses.user.name : s.profile.name} />;
   if (!ses) return <div class="page">{bar}
     <div class="card"><p class="body">Private messages with your friends, the World chat and a lounge for your league. Create a free account to start.</p></div>
     <Section title="Join"><AuthForm /></Section>
@@ -38,11 +39,11 @@ export default function Messages() {
     <Section title="Groups">
       <div class="card flush">
         <Row href="#/room?r=world" icon="globe" title="World" sub="Everyone, every league" />
-        <Row href={`#/room?r=league-${my}`} icon="league" title={`${LEAGUES[my]} lounge`} sub="Your league. Only members post here." />
+        <Row href={`#/room?r=league-${my}`} lead={<span class="ic lg-lead"><LeagueBadge l={my} size={28} /></span>} title={`${LEAGUES[my]} lounge`} sub="Your league. Only members post here." />
       </div>
     </Section>
     {my < LEAGUES.length - 1 && <Section title="Lounges above you"><div class="card flush">
-      {LEAGUES.map((l, i) => i > my && <Row href={`#/room?r=league-${i}`} icon="lock" iconClass="mute" title={`${l} lounge`} sub="Read only until you reach it" />)}
+      {LEAGUES.map((l, i) => i > my && <Row href={`#/room?r=league-${i}`} lead={<span class="ic lg-lead locked"><LeagueBadge l={i} size={28} /></span>} title={`${l} lounge`} sub="Read only until you reach it" />)}
     </div></Section>}
   </div>;
 }

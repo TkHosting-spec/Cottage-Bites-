@@ -38,3 +38,11 @@ profiles, direct messages, activity, persistence after reload, offline mode, unk
 2. Bump `V` in `public/sw.js` so phones pick up the new version.
 3. Run any new migration on the live database (`npx wrangler d1 execute mhos --remote --file=worker/<migration>.sql -y`).
 4. `npm run deploy:inline`, then open the live app and check Home, Goals and Messages.
+
+## Mentor messaging (tests/mentor.cjs)
+
+Drives the Mentor screen against a stand-in for the AI service (`tests/ai-stub.cjs`) that records every request and can be made slow, failing or "bad key".
+It checks: typing indicator, reply shown without refresh, personal context and full history sent, follow-ups, one message per rapid Enter/click,
+leaving mid-reply, refresh keeps history, AI error / network error / cut-off by refresh → "Not sent · Tap to retry" with no duplicate on retry,
+blank messages never sent, honest "not switched on" when the key is wrong, the daily free-limit notice (offers Pro, visible above the composer), desktop width.
+Setup is in the file's header. The stub is for tests only: production talks to the real Claude API (`AI_BASE_URL` stays unset there).

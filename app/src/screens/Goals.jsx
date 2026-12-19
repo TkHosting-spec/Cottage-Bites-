@@ -62,7 +62,7 @@ function Roadmap({ s }) {
     haptic(12); if (!m.done) burst(e.currentTarget, 12);
     update(d => { const x = d.milestones.find(y => y.id === m.id); x.done = !x.done; x.doneAt = x.done ? Date.now() : 0; });
     if (!m.done) { toast('Stepping stone reached.'); const left = ms.filter(x => !x.done).length - 1;
-      setTimeout(() => celebrate([{ kind: 'badge', title: left ? 'Stepping stone reached' : 'Roadmap complete', text: left ? `“${m.title}”. ${left} to go.` : `Every stepping stone toward “${pf.target90 || pf.goal || 'your goal'}” is done.`, icon: 'trophy' }]), 350); }
+      setTimeout(() => celebrate([{ kind: 'badge', id: left ? 'stone' : 'roadmap', title: left ? 'Stepping stone reached' : 'Roadmap complete', text: m.title, icon: left ? 'target' : 'trophy', left }]), 350); }
   };
   const ladder = [['12 months', pf.goal], ['90 days', pf.target90], ['This month', pf.priority]].filter(x => x[1]);
   return <>
