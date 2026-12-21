@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Millionaire Mindset: The Foundation of Your Success</title>
+<link rel="stylesheet" href="../_book/book.css">
+<script src="../_book/book.js"></script><script src="../_book/pages.js"></script></head>
+<body><script>
+const C = B.C;
+P.setup({ short: 'Millionaire Mindset' });
+
+/* ---------- numbers used in the figures (computed, not typed) ---------- */
+const fv = (pm, yrs, r = .07) => { const i = r / 12, m = yrs * 12; return m <= 0 ? 0 : pm * ((1 + i) ** m - 1) / i; };
+const money = (v) => '$' + Math.round(v).toLocaleString('en-US');
+const yearsToFree = (s, r = .05) => { const need = 25 * (1 - s); let pot = 0, y = 0; while (pot < need && y < 99) { pot = pot * (1 + r) + s; y++; } return y; };
+
+/* ---------- 1. cover ---------- */
+const cover = B.stage({ w: 672, h: 960, floor: 610, poolR: 300, lightX: 120, spotTo: 560, spotW: 420, spot: .13, draw: (fy) => {
+  let s = ''; const counts = [1, 2, 4, 8, 16, 32];
+  counts.forEach((n, i) => { const x = 106 + i * 92; s += B.coinStack(x, fy, n, 29, 7);
+    s += `<text x="${x}" y="${fy - n * 7 - 38}" text-anchor="middle" font-family="JM" font-size="10" letter-spacing="1" fill="${i === 5 ? C.glow : C.mute}">${n}</text>`; });
+  s += `<path d="M106 ${fy - 58} ${counts.map((n, i) => `L${106 + i * 92} ${fy - n * 7 - 58}`).join(' ')}" fill="none" stroke="${C.glow}" stroke-opacity=".35" stroke-dasharray="2 5"/>`;
+  return s; } });
+P.cover({ seed: 4, art: cover, vol: 'Vol. 01 · Foundation', kicker: 'The six defaults that build wealth',
+  title: 'Millionaire<br><span style="color:' + C.glow + '">Mindset</span>', sub: 'The foundation of your success: six decisions you make once, so the right behaviour happens on its own.', meta: 'Field manual<br>2026 edition' });
+
+/* ---------- 2. title page ---------- */
+P.titlePage({ vol: 'Vol. 01', title: 'Millionaire Mindset', sub: 'The Foundation of Your Success',
+  small: 'Millionaire Habits OS · Created by Tk♛<br>This guide is education, not financial advice. Figures marked "illustrative" show how a mechanism behaves; they are not a forecast of what you will earn. Returns are never guaranteed and your results depend on your situation and your choices.<br>© 2026 Millionaire Habits OS. For personal use by the buyer.' });
+
+/* ---------- 3. contents ---------- */
+P.toc([
+  ['00', 'Start here', 'What a mindset really is, and how to use this guide', '04'],
+  ['01', 'Play for years, not days', 'Time horizon: the root of most money mistakes', '06'],
+  ['02', 'Own the outcome', 'Spend your energy where it can move something', '11'],
+  ['03', 'Treat setbacks as data', 'Small, affordable bets and honest reviews', '15'],
+  ['04', 'Look for problems with a buyer', 'Where real opportunity is hiding', '19'],
+  ['05', 'Run money as a system', 'Automatic flows beat good intentions', '23'],
+  ['06', 'Decide once, then automate', 'Rules and defaults that remove daily willpower', '27'],
+  ['++', 'The 30-day plan', 'Install all six defaults, one week at a time', '31'],
+], 'Six chapters, one idea in each. Every chapter gives you the thinking, a visual model, a worked example and a worksheet you fill in today.');
+
+/* ---------- 4. start here ---------- */
+P.read('Start here', `
+  <div class="kick">00 <span>/ Start here</span></div>
+  <h2>A mindset is a set of <em>default answers</em></h2>
+  <p class="lede">You don't decide most of what you do. You fall back on answers you settled long ago, often without noticing you settled them.</p>
+  <div class="read"><div class="rail">
+    <div class="note"><b>Key idea</b>Change a default answer and many behaviours change with it. That's far easier than fighting each behaviour one by one.</div>
+    <div class="note"><b>In this guide</b>Six questions. Six better defaults. One worksheet each.</div></div>
+  <div>
+    <p class="dc">When a payment lands in your account, something happens next. Maybe it gets spent within days, maybe a slice moves to savings, maybe nothing is planned at all. Whatever happens, it's rarely a fresh decision. It's a default: an answer you gave once and now repeat on autopilot.</p>
+    <p>People who build wealth over time are not running on more discipline than everyone else. Look closely and you'll usually find <b>better defaults</b>. Their answers to a handful of questions are set up so the useful action is the normal one, and the costly action needs effort.</p>
+    <p>Here are the six questions this guide works on. Notice your honest answer to each, not the one you'd like to have. Each chapter replaces one.</p>
+    <ol class="b">
+      <li><b>How long am I playing for?</b> Days, months, or decades?</li>
+      <li><b>Who owns the outcome?</b> Me, or the economy, my boss and my luck?</li>
+      <li><b>What does a setback mean?</b> A verdict on me, or information?</li>
+      <li><b>Where do I look for opportunity?</b> In ideas, or in problems people pay to solve?</li>
+      <li><b>What happens to money when it arrives?</b> Is there a system, or a feeling?</li>
+      <li><b>What do I do when motivation is gone?</b> Rely on willpower, or on rules?</li>
+    </ol>
+  </div></div>`);
+
+P.read('Start here', `
+  <div class="kick">00 <span>/ How to use this guide</span></div>
+  <h2>Reading changes <em>nothing</em>. Doing does.</h2>
+  <p class="lede">Here's the uncomfortable truth about guides like this one: most people read them, agree with them and change nothing. This one is built so that can't happen quietly.</p>
+  <div class="stats"><div><div class="v">6</div><div class="l">defaults to replace, one per chapter</div></div><div><div class="v">7</div><div class="l">worksheets you fill in, not just read</div></div><div><div class="v">30<em>d</em></div><div class="l">plan that installs them in order</div></div></div>
+  <div class="steps">
+    <div><div class="n">01</div><div><h5>Read the whole guide once, quickly</h5><p>Don't stop to do the exercises yet. Get the full map in one sitting of about 45 minutes, so you can see how the six defaults support each other.</p></div></div>
+    <div><div class="n">02</div><div><h5>Then do one worksheet a day</h5><p>Six worksheets, six days. Each takes 15 to 25 minutes. Use a pen. Writing forces you to be specific, and vague plans are the ones that never happen.</p></div></div>
+    <div><div class="n">03</div><div><h5>Run the 30-day plan</h5><p>The last section turns the worksheets into a calendar. One default per week gets your attention until it runs without you.</p></div></div>
+    <div><div class="n">04</div><div><h5>Review on day 30</h5><p>Re-read your worksheets. Keep what worked, cut what didn't, and set the next 30 days. That review is where the compounding starts.</p></div></div>
+  </div>
+  <div class="box"><span class="tag">A note on examples</span><p>Examples that begin "picture someone who…" are illustrations, not real people. Where research is mentioned, the source is in the notes at the back. Numbers marked <b>illustrative</b> show how a mechanism behaves, not what you will earn.</p></div>`);
+
+/* ---------- CHAPTER 1 ---------- */
+P.opener({ n: '01', seed: 41, kicker: 'Default 01 · Time', title: 'Play for years,<br><em>not days</em>', thesis: 'Almost every expensive money mistake is really a time-horizon mistake. Stretch the horizon and better choices start to feel obvious.',
+  art: B.stage({ floor: 325, poolR: 220, lightX: 150, spotTo: 470, spotW: 260, draw: (fy) => B.hourglass(336, fy, 250) }) });
+
+P.read('01 · Play for years', `
+  <div class="kick">01 <span>/ The short-term trap</span></div>
+  <h2>Your brain <em>overprices</em> today</h2>
+  <div class="read"><div class="rail">
+    <div class="note"><b>The term</b>Economists call it <i>present bias</i>: we weigh rewards now far more heavily than the same rewards later.</div>
+    <div class="note"><b>Spot it</b>"Just this once." "I'll start next month." "It's only $12."</div></div>
+  <div>
+    <p class="dc">Offer most people $100 today or $110 in a week and many take the $100. Offer $100 in a year or $110 in a year and a week, and nearly everyone waits the extra week. It's the same seven days and the same $10. The only difference is whether "now" is involved.</p>
+    <p>That pull towards now runs through your money every day. You pay extra for convenience because the cost lands next month. You skip the dull skill because its payoff is two years away. You put off investing because the benefit feels abstract and the spending feels real.</p>
+    <p>None of this makes you weak. It's how human brains are built. The fix is not to feel the future more strongly through willpower. The fix is to <b>make the long horizon visible</b> at the moment you decide, and to set up your money so the patient choice happens by default.</p>
+    <h3>Three places the short horizon costs you</h3>
+    <ul class="b">
+      <li><b>Convenience premiums.</b> Delivery fees, subscriptions you forgot, "buy now, pay later". Each is small. Together they're a second rent.</li>
+      <li><b>Skipped skills.</b> The skill that would double your earning power is boring for six months before it pays. Most people quit in month two.</li>
+      <li><b>Late starts.</b> Waiting to invest "until I earn more" costs the one thing extra income can't buy back: years of growth.</li>
+    </ul>
+  </div></div>
+  <div class="pull">You can always earn more money. You can never earn back <em>the years it could have grown</em>.</div>`);
+
+const yrs = Array.from({ length: 31 }, (_, i) => i);
+const nowS = yrs.map((y) => fv(100, y)), lateS = yrs.map((y) => fv(100, y - 5));
+P.read('01 · Play for years', `
+  <div class="kick">01 <span>/ Visual model</span></div>
+  <h2>The cost of <em>waiting five years</em></h2>
+  <p>Two people each put $100 a month into the same investment growing at an illustrative 7% a year. One starts today. The other starts five years later and then never misses a month.</p>
+  <div class="fig">${B.chart({ w: 544, h: 300, max: 125000, ticks: [0, 25000, 50000, 75000, 100000, 125000], yfmt: (t) => t ? '$' + t / 1000 + 'k' : '0',
+    x: yrs.map((y) => y % 5 === 0 ? 'yr ' + y : ''),
+    series: [{ v: nowS, color: C.glow, area: true, glow: true, label: 'Starts today', width: 2.6 }, { v: lateS, color: C.grey, dash: '5 4', label: 'Starts in year 5', width: 2, labelDy: 20 }] })}
+    <div class="cap"><b>Figure 1.1</b>$100 a month at an illustrative 7% a year, compounded monthly. Real returns vary and can be negative; this shows how compounding behaves, not a forecast.</div></div>
+  <div class="stats">
+    <div><div class="v">${money(fv(100, 30))}</div><div class="l">pot after 30 years for the early starter</div></div>
+    <div><div class="v">${money(fv(100, 25))}</div><div class="l">pot for the late starter in the same year</div></div>
+    <div><div class="v"><em>${money(fv(100, 30) - fv(100, 25))}</em></div><div class="l">the gap, from just $6,000 of missed deposits</div></div></div>
+  <p>The early starter paid in $6,000 more and ended up roughly ${money(fv(100, 30) - fv(100, 25))} ahead. Most of that gap is not their money. It's growth on growth, and it piles up in the final years. That's why the start date matters more than the amount: <b>time is the ingredient you can't top up later.</b></p>`);
+
+P.read('01 · Play for years', `
+  <div class="kick">01 <span>/ Tools</span></div>
+  <h2>Make the long game <em>visible</em></h2>
+  <div class="read"><div class="rail">
+    <div class="note"><b>Origin</b>The 10-10-10 format was popularised by the writer Suzy Welch.</div>
+    <div class="note"><b>Use it for</b>Any decision costing more than a day's pay or a week of your time.</div></div>
+  <div>
+    <h3 style="margin-top:0">Tool 1: the 10-10-10 check</h3>
+    <p>Before a decision that costs real money or real time, ask how you'll feel about it in <b>10 minutes</b>, <b>10 months</b> and <b>10 years</b>. The first answer is loud. The other two are quiet, and they're usually right.</p>
+    <table class="t"><tr><th></th><th>New phone on credit</th><th>Six months learning a skill</th></tr>
+      <tr><td><b>10 minutes</b></td><td>Exciting</td><td>A drag</td></tr>
+      <tr><td><b>10 months</b></td><td>Just a phone, still being paid off</td><td>Starting to pay you back</td></tr>
+      <tr><td><b>10 years</b></td><td>Long gone</td><td>Part of a career</td></tr></table>
+    <h3>Tool 2: the asset ledger</h3>
+    <p>Sort what you spend time and money on into two columns. <b>Assets</b> keep paying you after you stop working on them: skills, savings, a body of work, a product, a reputation, relationships built on trust. <b>Expenses</b> are gone once they're used: most entertainment, most upgrades, most impulse buys.</p>
+    <p>Expenses are fine; life should be enjoyed. The point is the <i>ratio</i>. If almost nothing in your week builds an asset, your future self has nothing to collect.</p>
+    <h3>Tool 3: the one-hour rule</h3>
+    <p>Protect one hour a day, or five a week, for something that compounds. It's small enough to keep and big enough to matter: over a year it's more than 250 hours, about six full working weeks aimed at your future.</p>
+  </div></div>`);
+
+P.worksheet('01', `
+  <div class="kick">Worksheet 01 <span>/ 20 minutes</span></div>
+  <h2>The <em>1 · 3 · 10</em> page</h2>
+  <p style="max-width:470px">For each horizon, name one asset you want to own, what it needs from you each month, and a first action you'll take within seven days. Be concrete: "save $3,000" beats "be better with money".</p>
+  <div class="ws-grid" style="grid-template-columns:72px 1fr 1fr 1fr;margin-top:14px">
+    <div class="h">Horizon</div><div class="h">The asset I'll own</div><div class="h">Monthly input</div><div class="h">First action (date)</div>
+    <div class="h" style="padding-top:20px">1 year</div><div style="height:78px"></div><div></div><div></div>
+    <div class="h" style="padding-top:20px">3 years</div><div style="height:78px"></div><div></div><div></div>
+    <div class="h" style="padding-top:20px">10 years</div><div style="height:78px"></div><div></div><div></div></div>
+  <div class="ws-field" style="margin-top:22px"><label>Asset ledger</label><div class="q">List last week's biggest uses of time and money. Mark each A (asset) or E (expense).</div><div class="ws-lines" style="--n:5"></div></div>
+  <div class="ws-field"><label>My protected hour</label><div class="q">When, every day, will my compounding hour happen, and what will it be spent on?</div><div class="ws-lines" style="--n:2"></div></div>`);
+
+/* ---------- CHAPTER 2 ---------- */
+P.opener({ n: '02', seed: 52, kicker: 'Default 02 · Ownership', title: 'Own the<br><em>outcome</em>', thesis: "You can't control the economy, your boss or your luck. You can control where your next hour of effort goes, and that turns out to be enough.",
+  art: B.stage({ floor: 335, poolR: 240, lightX: 140, spotTo: 480, spotW: 300, draw: (fy) => B.scale(336, fy, 250, 9, (x, y) => B.coinStack(x, y - 2, 1, 22, 6), (x, y) => B.coinStack(x, y - 2, 5, 22, 6)) }) });
+
+P.read('02 · Own the outcome', `
+  <div class="kick">02 <span>/ Locus of control</span></div>
+  <h2>Where you put the <em>steering wheel</em></h2>
+  <div class="read"><div class="rail">
+    <div class="note"><b>Research</b>Psychologist Julian Rotter described <i>locus of control</i> in 1966: how much people believe outcomes come from their own actions versus outside forces.</div>
+    <div class="note"><b>Careful</b>Ownership isn't blame. Some things really are outside your control. The skill is sorting, not pretending.</div></div>
+  <div>
+    <p class="dc">Two people lose their jobs in the same round of cuts. One spends the next month explaining why it was unfair, which it may well have been. The other spends the month asking a different question: <i>given that this happened, what's my next move?</i> Six months on, their lives look very different, and it has nothing to do with talent.</p>
+    <p>The difference is where they placed the steering wheel. When you believe outcomes are mostly decided elsewhere, effort feels pointless, so you put in less, so outcomes really are decided elsewhere. It's a loop that confirms itself. The reverse loop works too: <b>acting as if your effort matters makes it matter more.</b></p>
+    <h3>The trap of total ownership</h3>
+    <p>There's an unhealthy version of this idea that says everything is your fault. It isn't true, and it's exhausting. Markets crash. Employers make bad decisions. People get ill. Owning the outcome doesn't mean taking the blame for the weather. It means refusing to let the weather be the end of the story.</p>
+    <h3>Three circles</h3>
+    <p>A model popularised by Stephen Covey puts it simply. Everything you worry about sits in a large <b>circle of concern</b>. Inside it is a smaller <b>circle of influence</b>: things you can affect but not decide. At the centre is what you <b>control</b>: your actions, your words, your spending, your effort, your next attempt.</p>
+    <p>People who make progress spend most of their energy in the centre and some in the middle ring. People who feel stuck spend most of theirs on the outer ring, where no amount of worry changes anything.</p>
+  </div></div>`);
+
+P.read('02 · Own the outcome', `
+  <div class="kick">02 <span>/ Visual model</span></div>
+  <h2>Sort before you <em>act</em></h2>
+  <div class="fig"><svg viewBox="0 0 544 330" xmlns="http://www.w3.org/2000/svg"><defs>${B.objDefs()}</defs>
+    <circle cx="190" cy="165" r="158" fill="none" stroke="${C.dim}" stroke-width="1.2"/><circle cx="190" cy="165" r="104" fill="rgba(57,125,255,.06)" stroke="${C.grey}" stroke-width="1.2"/>
+    <circle cx="190" cy="165" r="54" fill="url(#bulb)" opacity=".55"/><circle cx="190" cy="165" r="54" fill="none" stroke="${C.glow}" stroke-width="1.6"/>
+    <text x="190" y="161" text-anchor="middle" font-family="IT" font-weight="600" font-size="13" fill="#fff">CONTROL</text><text x="190" y="176" text-anchor="middle" font-family="JM" font-size="8" fill="${C.glow}">act here</text>
+    <text x="190" y="88" text-anchor="middle" font-family="IT" font-weight="600" font-size="11.5" fill="#C9D1DE">INFLUENCE</text>
+    <text x="190" y="30" text-anchor="middle" font-family="IT" font-weight="600" font-size="11.5" fill="${C.mute}">CONCERN</text>
+    ${[['Control', 'My effort · my spending · my skills · who I ask · what I publish · how often I try', 92, C.glow], ['Influence', "My manager's view of me · my clients' trust · my household's habits", 168, '#C9D1DE'], ['Concern', 'Interest rates · the economy · the algorithm · other people’s choices · luck', 244, C.mute]].map(([t, d, y, col]) =>
+      `<line x1="${t === 'Control' ? 244 : t === 'Influence' ? 290 : 344}" y1="${y + 4}" x2="368" y2="${y + 4}" stroke="${col}" stroke-opacity=".5"/><text x="376" y="${y}" font-family="JM" font-size="8.5" letter-spacing="1.6" fill="${col}">${t.toUpperCase()}</text>
+       <foreignObject x="376" y="${y + 6}" width="168" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="font:400 10.5px/1.45 SS;color:#AEB8CA">${d}</div></foreignObject>`).join('')}
+  </svg><div class="cap"><b>Figure 2.1</b>The three circles. Every next action comes from the centre; the outer ring is information, not a to-do list.</div></div>
+  <div class="dossier"><div class="bar"><span>Worked example</span><i>Picture someone who…</i></div><div class="body">
+    <p style="margin-bottom:10px">…applied for 12 jobs and heard back from one. It feels like a verdict. Sorted into circles, it becomes a plan.</p>
+    <div class="tl">
+      <div><div class="t">Concern</div><p>The job market, other applicants, recruiters' moods. Real, but not actionable. Noted, then set aside.</p></div>
+      <div><div class="t">Influence</div><p>Getting a referral. A former colleague could introduce them at two of the firms. Worth one message each.</p></div>
+      <div><div class="t">Control</div><p>The CV. The one reply came from the only application with a tailored opening paragraph. Decision: tailor every application and send five this week, not twelve generic ones.</p></div></div></div></div>`);
+
+P.worksheet('02', `
+  <div class="kick">Worksheet 02 <span>/ 15 minutes</span></div>
+  <h2>The <em>control split</em></h2>
+  <p style="max-width:470px">Pick the one problem costing you the most right now: money, work or a project. Sort everything about it honestly. Then circle a single action from the left column and give it a date.</p>
+  <div class="ws-field"><label>The problem</label><div class="ws-lines" style="--n:2"></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:6px">
+    ${['I control', 'I can influence', 'I can only watch'].map((t, i) => `<div><div class="ws-grid"><div class="h">${t}</div></div><div class="ws-lines" style="--n:11;margin-top:2px"></div></div>`).join('')}</div>
+  <div class="ws-field" style="margin-top:20px"><label>My one action</label><div class="q">The circled action, written as something a stranger could watch you do.</div><div class="ws-lines" style="--n:2"></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px"><div class="ws-field"><label>Date</label><div class="ws-lines" style="--n:1"></div></div><div class="ws-field"><label>Done</label><div style="padding-top:6px"><span class="chk"></span><span style="font:400 12px SS">In my calendar</span>&nbsp;&nbsp;&nbsp;<span class="chk"></span><span style="font:400 12px SS">Completed</span></div></div></div>`);
+
+/* ---------- CHAPTER 3 ---------- */
+P.opener({ n: '03', seed: 63, kicker: 'Default 03 · Setbacks', title: 'Treat setbacks<br>as <em>data</em>', thesis: 'Every attempt gives you two things: a result and information. Most people only look at the result. People who grow faster keep the information.',
+  art: B.stage({ floor: 315, poolR: 250, lightX: 130, spotTo: 470, spotW: 320, draw: (fy) => B.sheet(320, fy + 40, 330) + `<g>${B.lens(300, fy - 120, 50, 42)}</g>` }) });
+
+P.read('03 · Setbacks as data', `
+  <div class="kick">03 <span>/ The method</span></div>
+  <h2>Make failures <em>small, cheap and useful</em></h2>
+  <div class="read"><div class="rail">
+    <div class="note"><b>Research</b>"Affordable loss" comes from Saras Sarasvathy's studies of how expert entrepreneurs decide (effectuation, 2001).</div>
+    <div class="note"><b>Research</b>The pre-mortem was described by psychologist Gary Klein (Harvard Business Review, 2007).</div></div>
+  <div>
+    <p class="dc">Fear of failure isn't really fear of failing. It's fear of failing <i>big</i>: losing money you need, looking foolish in public, wasting a year. The answer is not to become fearless. It's to design attempts where failure is small enough to survive and clear enough to learn from.</p>
+    <h3>Rule 1: decide your affordable loss first</h3>
+    <p>Before you start, set the most time and money you can lose without changing your life. For a side project, it might be <b>$50 and five hours a week for six weeks</b>. Expert entrepreneurs tend to think this way: rather than asking "how much could I win?", they ask "what can I afford to lose?" Starting gets easier, and stopping becomes an honest decision rather than a crisis.</p>
+    <h3>Rule 2: run a pre-mortem</h3>
+    <p>Imagine it's six weeks from now and the project has failed. Write down why. This simple flip, from "will it work?" to "it failed, so why?", makes people far better at spotting risks they were too optimistic to see. Fix the top two before you begin.</p>
+    <h3>Rule 3: review within 48 hours</h3>
+    <p>When something goes wrong, write four lines while the facts are fresh: <b>what I expected</b>, <b>what happened</b>, <b>what I controlled</b>, and <b>the smallest change I'll test next, with a date</b>. No adjectives. No excuses. Just evidence and a next step.</p>
+    <div class="pull" style="margin-bottom:0">A setback you study is a cheap lesson. A setback you avoid thinking about <em>repeats</em>.</div>
+  </div></div>`);
+
+P.read('03 · Setbacks as data', `
+  <div class="kick">03 <span>/ Visual model</span></div>
+  <h2>The <em>learning loop</em></h2>
+  <div class="fig">${B.cycle({ w: 544, h: 300, r: 104, center: 'Bet small', sub: 'LEARN FAST', steps: [['Set the limit', 'affordable loss'], ['Pre-mortem', 'list why it fails'], ['Run the test', 'one variable'], ['Review in 48h', 'four lines'], ['Adjust', 'change one thing']] })}
+    <div class="cap"><b>Figure 3.1</b>Each lap is cheap because the stake is capped, and useful because only one thing changes at a time.</div></div>
+  <div class="dossier"><div class="bar"><span>Worked example</span><i>Picture someone who…</i></div><div class="body">
+    <p style="margin-bottom:10px">…launches a $15 budgeting template. Affordable loss: $40 of ads and four weekends.</p>
+    <div class="tl">
+      <div><div class="t">Expected</div><p>Ten sales in the first fortnight.</p></div>
+      <div><div class="t">Happened</div><p>214 visits to the page, zero sales.</p></div>
+      <div><div class="t">Read the data</div><p>214 visits means people were interested enough to look. Zero sales points at the page, not the idea: the title said "Ultimate Budget Planner", which says nothing about who it's for.</p></div>
+      <div><div class="t">Next test · Friday</div><p>One change only: a title naming the buyer, "Budget template for freelancers with irregular income", and a first image showing a filled-in month.</p></div></div>
+    <p class="small" style="margin-top:4px">The lesson arrives in a week, for the price of one changed headline, instead of months of building a different product.</p></div></div>`);
+
+P.worksheet('03', `
+  <div class="kick">Worksheet 03 <span>/ 20 minutes</span></div>
+  <h2>Pre-mortem <em>&amp;</em> post-mortem</h2>
+  <p style="max-width:470px">Use the top half before your next attempt and the bottom half after your most recent setback. Write facts, not feelings.</p>
+  <h4 style="color:${C.blue}">Before · the pre-mortem</h4>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="ws-field"><label>The attempt</label><div class="ws-lines" style="--n:2"></div></div>
+    <div class="ws-field"><label>Affordable loss (time + money)</label><div class="ws-lines" style="--n:2"></div></div></div>
+  <div class="ws-field"><label>It's six weeks later and it failed. Why?</label><div class="ws-lines" style="--n:4"></div></div>
+  <h4 style="color:${C.blue};margin-top:20px">After · the 48-hour review</h4>
+  <div class="ws-grid" style="grid-template-columns:150px 1fr">
+    <div class="h">What I expected</div><div style="height:44px"></div>
+    <div class="h">What actually happened</div><div style="height:44px"></div>
+    <div class="h">What I controlled</div><div style="height:44px"></div>
+    <div class="h">Smallest change to test</div><div style="height:44px"></div>
+    <div class="h">Test date</div><div style="height:34px"></div></div>`);
+
+/* ---------- CHAPTER 4 ---------- */
+P.opener({ n: '04', seed: 74, kicker: 'Default 04 · Opportunity', title: 'Look for problems<br>with a <em>buyer</em>', thesis: "Opportunity is rarely a brilliant idea. It's usually a repeated annoyance that someone already pays, or would happily pay, to make go away.",
+  art: B.stage({ floor: 325, poolR: 230, lightX: 140, spotTo: 470, spotW: 280, draw: (fy) => B.receipt(300, fy, 124, 240) + B.tag(410, fy - 70, 116, '$15', -12) + `<line x1="${388}" y1="${fy - 96}" x2="362" y2="${fy - 200}" stroke="${C.line}" stroke-opacity=".5"/>` }) });
+
+P.read('04 · Problems with a buyer', `
+  <div class="kick">04 <span>/ Where to look</span></div>
+  <h2>Ideas are cheap. <em>Problems</em> pay.</h2>
+  <div class="read"><div class="rail">
+    <div class="note"><b>Key idea</b>The strongest evidence that a problem is worth solving is money already being spent on it, badly.</div>
+    <div class="note"><b>Watch for</b>Workarounds: spreadsheets, sticky notes, copy-and-paste routines, "I just put up with it".</div></div>
+  <div>
+    <p class="dc">Most people hunt for opportunity by trying to have a great idea. That's backwards. A great idea that nobody needs is a hobby. A boring fix for a problem people hit every week is a business, a promotion or a pay rise.</p>
+    <p>The shift is to stop asking "what could I create?" and start asking <b>"what keeps annoying people, and what are they already doing about it?"</b> Annoyance tells you there's a problem. A workaround tells you it matters. Money spent on a poor workaround tells you someone will pay for a better one.</p>
+    <h3>The three signals</h3>
+    <ul class="b">
+      <li><b>Frequency.</b> Does it happen daily or weekly? Rare problems are forgotten before anyone opens their wallet.</li>
+      <li><b>Pain.</b> Does it cost time, money, stress or reputation? Mild irritations get tolerated.</li>
+      <li><b>Spend.</b> Are people already paying, in money or hours, for something that half works? That's your proof of demand.</li>
+    </ul>
+    <h3>Keep a friction log</h3>
+    <p>For seven days, write down every moment of friction you notice in your work, your home and the conversations around you. "Invoicing took an hour again." "My sister rebuilt her meal plan from scratch." "The team lost a file for the third time." By day seven you'll have twenty or more. Most will be noise. Two or three will score high on all three signals, and those deserve your attention.</p>
+    <p>This works inside a job too. The colleague who quietly fixes the problem everyone moans about becomes the person who gets promoted.</p>
+  </div></div>`);
+
+const bubbles = [['Monthly invoicing chaos', .82, .78, 26, 1], ['Meal planning every Sunday', .9, .5, 20, 1], ['Finding a plumber fast', .25, .88, 22, 0], ['Lost files at work', .66, .66, 18, 1], ['Choosing a holiday', .12, .3, 14, 0], ['Untidy desk', .7, .16, 10, 0]];
+P.read('04 · Problems with a buyer', `
+  <div class="kick">04 <span>/ Visual model</span></div>
+  <h2>Score it <em>before</em> you build it</h2>
+  <div class="fig"><svg viewBox="0 0 544 360" xmlns="http://www.w3.org/2000/svg"><defs>${B.objDefs()}</defs>
+    <rect x="290" y="14" width="236" height="152" fill="rgba(57,125,255,.08)"/>
+    <line x1="50" y1="166" x2="526" y2="166" stroke="${C.dim}"/><line x1="290" y1="14" x2="290" y2="318" stroke="${C.dim}"/>
+    <line x1="50" y1="318" x2="526" y2="318" stroke="${C.grey}"/><line x1="50" y1="14" x2="50" y2="318" stroke="${C.grey}"/>
+    <text x="526" y="338" text-anchor="end" font-family="JM" font-size="8.5" letter-spacing="1.5" fill="${C.mute}">HOW OFTEN IT HAPPENS →</text>
+    <text x="40" y="14" text-anchor="end" font-family="JM" font-size="8.5" letter-spacing="1.5" fill="${C.mute}" transform="rotate(-90 40 14)">← HOW MUCH IT HURTS</text>
+    <text x="516" y="32" text-anchor="end" font-family="JM" font-size="8.5" letter-spacing="1.5" fill="${C.glow}">BUILD HERE</text>
+    ${bubbles.map(([t, x, y, r, hot]) => { const cx = 50 + x * 476, cy = 318 - y * 304; return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${hot ? 'url(#bulb)' : 'rgba(74,86,112,.35)'}" ${hot ? '' : `stroke="${C.grey}"`}/><circle cx="${cx}" cy="${cy}" r="3" fill="${hot ? '#fff' : C.mute}"/><text x="${cx + (x > .7 ? -r - 6 : r + 6)}" y="${cy + 4}" text-anchor="${x > .7 ? 'end' : 'start'}" font-family="IT" font-weight="500" font-size="11" fill="${hot ? '#fff' : C.mute}">${t}</text>`; }).join('')}
+  </svg><div class="cap"><b>Figure 4.1</b>Bubble size = how much people already spend on a workaround. Illustrative examples. The top-right corner, with big bubbles, is where to start.</div></div>
+  <p>Notice what sits in the top-right: invoicing, lost files, weekly meal planning. They're not glamorous. They're <b>frequent, painful and already costing people</b>, which is exactly why someone will pay for a better answer: a template, a service, a simple tool, or you, inside your company, owning the fix.</p>
+  <div class="box"><span class="tag">The 10-conversation test</span><p>Before building anything, talk to ten people who have the problem. Ask what they do about it now and what that costs them. Don't pitch. If fewer than three describe a clumsy workaround they'd happily replace, move on to the next problem on your list.</p></div>`);
+
+P.worksheet('04', `
+  <div class="kick">Worksheet 04 <span>/ 7 days + 15 minutes</span></div>
+  <h2>The <em>friction log</em></h2>
+  <p style="max-width:470px">Log every annoyance you notice for a week, yours or other people's. On day seven, score each from 1 to 5 on the three signals and add them up.</p>
+  <div class="ws-grid" style="grid-template-columns:1fr 54px 54px 54px 54px">
+    <div class="h">The friction (who, what, how often)</div><div class="h">Freq.</div><div class="h">Pain</div><div class="h">Spend</div><div class="h">Total</div>
+    ${Array.from({ length: 12 }, () => '<div></div><div></div><div></div><div></div><div></div>').join('')}</div>
+  <div class="ws-field" style="margin-top:18px"><label>My top problem</label><div class="q">The highest score, and three people I can ask about it this week.</div><div class="ws-lines" style="--n:3"></div></div>`);
+
+/* ---------- CHAPTER 5 ---------- */
+P.opener({ n: '05', seed: 85, kicker: 'Default 05 · Money', title: 'Run money<br>as a <em>system</em>', thesis: "If your money plan depends on how you feel on payday, it isn't a plan. Build flows that happen without you, and let good feelings follow.",
+  art: B.stage({ floor: 315, poolR: 260, lightX: 130, spotTo: 480, spotW: 320, draw: (fy) => B.jar(206, fy, 96, 160, .78, 'FUTURE') + B.jar(336, fy, 96, 160, .55, 'FIXED') + B.jar(466, fy, 96, 160, .3, 'FREE') }) });
+
+P.read('05 · Money as a system', `
+  <div class="kick">05 <span>/ The system</span></div>
+  <h2>Pay your future <em>first</em></h2>
+  <div class="read"><div class="rail">
+    <div class="note"><b>Research</b>In <i>The Millionaire Next Door</i> (1996), Thomas Stanley and William Danko found that many of the American millionaires they studied lived well below their means.</div>
+    <div class="note"><b>The term</b><i>Lifestyle creep</i>: spending that rises quietly to match each pay rise.</div></div>
+  <div>
+    <p class="dc">Most people budget backwards. They spend through the month and save whatever is left. Usually nothing is left, because spending expands to fill whatever space it's given. The fix is to reverse the order: <b>the future gets paid first, automatically, the day money arrives</b>, and you live on the rest.</p>
+    <h3>Three accounts, three jobs</h3>
+    <ul class="b">
+      <li><b>Future.</b> Emergency fund first (aim for three to six months of essential costs), then long-term investing. Moved automatically on payday.</li>
+      <li><b>Fixed.</b> Rent, bills, debt repayments, food basics. Known amounts, paid by direct debit from one account.</li>
+      <li><b>Free.</b> Everything left is guilt-free spending. When it's gone, it's gone. No spreadsheets required.</li>
+    </ul>
+    <h3>Beat lifestyle creep with the 50% raise rule</h3>
+    <p>Every time your income rises, send half of the increase straight to the Future account before you ever see it. You still feel the raise, because your spending money goes up. But your saving rate climbs every year without one painful decision.</p>
+    <h3>Why automate?</h3>
+    <p>Because every manual transfer is a fresh chance to say "not this month". A standing order on payday removes that chance. You make the decision once, on a calm day, and it repeats on the hard days too.</p>
+  </div></div>`);
+
+const rates = [.1, .2, .3, .4, .5, .6, .7];
+P.read('05 · Money as a system', `
+  <div class="kick">05 <span>/ Visual model</span></div>
+  <h2>Your saving rate sets your <em>timeline</em></h2>
+  <p>This shows how many years it takes, starting from zero, until investments could cover your spending. It assumes an illustrative 5% real return and that a pot of 25 times your yearly spending is enough (a common rule of thumb, not a guarantee).</p>
+  <div class="fig"><svg viewBox="0 0 544 280" xmlns="http://www.w3.org/2000/svg"><defs>${B.objDefs()}<linearGradient id="barg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.glow}"/><stop offset="1" stop-color="${C.blue}" stop-opacity=".25"/></linearGradient></defs>
+    ${rates.map((s, i) => { const y = yearsToFree(s), x = 40 + i * 70, hgt = y / 55 * 210; return `<rect x="${x}" y="${236 - hgt}" width="44" height="${hgt}" fill="url(#barg)" opacity="${s === .5 ? 1 : .7}"/><text x="${x + 22}" y="${228 - hgt}" text-anchor="middle" font-family="IT" font-weight="300" font-size="20" fill="#fff">${y}</text><text x="${x + 22}" y="254" text-anchor="middle" font-family="JM" font-size="9" fill="${C.mute}">${s * 100}%</text>`; }).join('')}
+    <line x1="30" y1="236.5" x2="530" y2="236.5" stroke="${C.grey}"/><text x="30" y="274" font-family="JM" font-size="8.5" letter-spacing="1.5" fill="${C.mute}">SHARE OF TAKE-HOME PAY SAVED · BAR = YEARS</text></svg>
+    <div class="cap"><b>Figure 5.1</b>Years until investments could cover spending, by saving rate. Illustrative 5% real return, 25× spending target. Real outcomes vary.</div></div>
+  <p>The striking part: going from saving 10% to 20% doesn't shave a little off the timeline. It cuts it from about ${yearsToFree(.1)} years to about ${yearsToFree(.2)}. That's because a higher saving rate works twice: <b>more goes in, and you prove you can live on less</b>, so the target shrinks too.</p>
+  <div class="box warn"><span class="tag">Be realistic</span><p>If you're paying off high-interest debt, clearing it usually beats investing; few investments reliably return what a credit card charges. Start where you are. Moving from 0% to 5% is the hardest and most important step on this chart.</p></div>`);
+
+P.worksheet('05', `
+  <div class="kick">Worksheet 05 <span>/ 25 minutes</span></div>
+  <h2>Your <em>money map</em></h2>
+  <p style="max-width:470px">Fill in your real monthly numbers. Then set up the transfers before you close this page: the system only exists once it runs without you.</p>
+  <div class="ws-grid" style="grid-template-columns:1fr 120px 140px">
+    <div class="h">Flow</div><div class="h">Amount / month</div><div class="h">Day it moves</div>
+    <div><b>Take-home pay</b></div><div></div><div></div>
+    <div>→ Future: emergency fund</div><div></div><div></div>
+    <div>→ Future: long-term investing</div><div></div><div></div>
+    <div>→ Fixed: rent, bills, debts, food basics</div><div></div><div></div>
+    <div>→ Free: guilt-free spending</div><div></div><div></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px">
+    <div class="ws-field"><label>Saving rate today</label><div class="ws-lines" style="--n:1"></div></div>
+    <div class="ws-field"><label>Saving rate in 12 months</label><div class="ws-lines" style="--n:1"></div></div></div>
+  <div class="ws-field"><label>Subscriptions and leaks to cancel</label><div class="ws-lines" style="--n:3"></div></div>
+  <div class="ws-field"><label>Set up today</label><div style="font:400 12.5px/2.1 SS"><span class="chk"></span>Standing order to Future on payday<br><span class="chk"></span>Bills moved to the Fixed account<br><span class="chk"></span>50% raise rule written on my calendar</div></div>`);
+
+/* ---------- CHAPTER 6 ---------- */
+P.opener({ n: '06', seed: 96, kicker: 'Default 06 · Decisions', title: 'Decide once,<br>then <em>automate</em>', thesis: "Motivation is a visitor; it never stays. Rules and defaults stay. Make the hard call on a calm day, and let it run on the difficult ones.",
+  art: B.stage({ floor: 335, poolR: 230, lightX: 140, spotTo: 480, spotW: 280, draw: (fy) => `<rect x="236" y="${fy - 40}" width="200" height="40" rx="4" fill="url(#panel)" stroke="${C.dim}"/><rect x="236" y="${fy - 40}" width="200" height="2" fill="${C.glow}" opacity=".5"/>` + B.dial(336, fy - 140, 74, .86, [[0, 'OFF'], [.43, 'MANUAL'], [.86, 'AUTO']]) }) });
+
+P.read('06 · Decide once', `
+  <div class="kick">06 <span>/ Defaults and rules</span></div>
+  <h2>Stop relying on <em>willpower</em></h2>
+  <div class="read"><div class="rail">
+    <div class="note"><b>Research</b>Madrian &amp; Shea (2001): when a US employer made pension saving the default, participation among new staff rose from about 37% to about 86%.</div>
+    <div class="note"><b>Research</b>Gollwitzer &amp; Sheeran (2006) reviewed 94 studies: "if-then" plans had a medium-to-large effect on reaching goals.</div></div>
+  <div>
+    <p class="dc">One of the clearest findings in behavioural research is how powerful defaults are. When a company automatically enrolled new staff in its pension plan, letting them opt out rather than asking them to opt in, participation more than doubled. Same people, same choice. The only change was which option happened if they did nothing.</p>
+    <p>You can use that on yourself. Every area of life where you rely on deciding well each time is an area where a tired, busy or stressed version of you will eventually decide badly. <b>Turn your best decisions into defaults</b>, and the tired version of you is protected.</p>
+    <h3>Write if-then rules</h3>
+    <p>Psychologists call them <i>implementation intentions</i>: a plan in the form "if situation X happens, then I do Y". Across dozens of studies they reliably help people follow through, because the decision is already made before the moment arrives.</p>
+    <ul class="b">
+      <li><i>If</i> I want something over $100 that I didn't plan for, <i>then</i> I wait 72 hours.</li>
+      <li><i>If</i> payday arrives, <i>then</i> the Future transfer has already happened.</li>
+      <li><i>If</i> I finish dinner, <i>then</i> my phone charges in the kitchen.</li>
+    </ul>
+    <p class="small">A note on willpower: researchers still debate whether self-control gets used up like a battery. You don't need to settle that debate. Defaults and rules work either way, because they mean you need willpower less often.</p>
+  </div></div>`);
+
+const rules = [['Spending', 'If an unplanned buy is over $100', 'then I wait 72 hours and decide again.'], ['Saving', 'If money arrives', 'then 20% leaves for Future the same day.'], ['Learning', 'If it is 7:00 on a weekday', 'then the first hour goes to my skill.'], ['Work', 'If a task takes under two minutes', 'then I do it now instead of listing it.'], ['Focus', 'If I sit down to deep work', 'then the phone goes in another room.'], ['Review', 'If it is the last Sunday of the month', 'then I re-read my worksheets for 30 minutes.']];
+P.read('06 · Decide once', `
+  <div class="kick">06 <span>/ Visual model</span></div>
+  <h2>A personal <em>rulebook</em></h2>
+  <p>Six example rules, one per area of life. Each removes a decision you'd otherwise make dozens of times a year, often when you're least equipped to make it.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 16px">
+    ${rules.map(([a, i, t], k) => `<div style="position:relative;padding:14px 16px 13px;border:1px solid ${k === 1 ? 'rgba(141,181,255,.45)' : C.dim};background:${k === 1 ? 'linear-gradient(160deg,rgba(57,125,255,.18),rgba(23,29,41,.6))' : 'rgba(23,29,41,.55)'}">
+      <div style="display:flex;justify-content:space-between"><span class="mono" style="font-size:8.5px">${a}</span><span class="mono" style="font-size:8.5px;color:${C.grey}">R-0${k + 1}</span></div>
+      <div style="font:600 13.5px/1.3 IT;color:#fff;margin:9px 0 5px;letter-spacing:-.01em">${i},</div><div style="font:400 12.4px/1.45 SS;color:#C3CCDB">${t}</div></div>`).join('')}</div>
+  <h3>Make rules that survive real life</h3>
+  <div class="steps" style="margin-top:4px">
+    <div><div class="n">01</div><div><h5>Specific trigger</h5><p>"When I'm tempted" is vague. "When I open a shopping app" is a moment you'll recognise.</p></div></div>
+    <div><div class="n">02</div><div><h5>Tiny action</h5><p>Make the "then" so small you can do it on your worst day. You can always do more.</p></div></div>
+    <div><div class="n">03</div><div><h5>Remove the choice</h5><p>Where you can, make the computer or the bank do it. The best rule is one you don't have to remember.</p></div></div></div>`);
+
+P.worksheet('06', `
+  <div class="kick">Worksheet 06 <span>/ 15 minutes</span></div>
+  <h2>My <em>rulebook</em></h2>
+  <p style="max-width:470px">Write one rule for each area. Then mark how you'll make it automatic. Start with only two rules this week; add the rest once those run on their own.</p>
+  <div class="ws-grid" style="grid-template-columns:86px 1fr 1fr 80px">
+    <div class="h">Area</div><div class="h">If…</div><div class="h">…then I</div><div class="h">Automated?</div>
+    ${['Spending', 'Saving', 'Learning', 'Work', 'Focus', 'Health'].map((a) => `<div class="h" style="padding-top:20px">${a}</div><div style="height:58px"></div><div></div><div style="padding-top:20px"><span class="chk"></span></div>`).join('')}</div>
+  <div class="ws-field" style="margin-top:16px"><label>This week's two rules</label><div class="ws-lines" style="--n:2"></div></div>`);
+
+/* ---------- 30-day plan ---------- */
+const weeks = [['Week 1', 'Time + ownership', ['Do worksheets 01 and 02', 'Book your protected hour daily', 'Take the one circled action']], ['Week 2', 'Money system', ['Do worksheet 05', 'Set up Future standing order', 'Cancel two leaks']], ['Week 3', 'Bets + opportunity', ['Start the friction log', 'Pre-mortem one small bet', 'Talk to three people']], ['Week 4', 'Rules + review', ['Do worksheet 06', 'Run two rules daily', 'Day 30: full review']]];
+P.page({ rh: [P.meta.short, 'The 30-day plan'], sky: { seed: 107, n: 200, edge: .95 }, html: `
+  <div class="kick">++ <span>/ Putting it together</span></div>
+  <h2>The <em>30-day</em> plan</h2>
+  <p class="lede" style="max-width:500px">One focus a week. Small daily actions. A review at the end. Tick each day as you go: the line of ticks is its own motivation.</p>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px">
+    ${weeks.map(([w, t, tasks], i) => `<div style="border-top:2px solid ${i === 0 ? C.blue : C.dim};padding-top:10px">
+      <div class="mono" style="font-size:8.5px">${w}</div><div style="font:600 14px/1.2 IT;color:#fff;margin:6px 0 10px;letter-spacing:-.01em">${t}</div>
+      ${tasks.map((k) => `<div style="font:400 11.4px/1.4 SS;color:#C3CCDB;padding:6px 0;border-bottom:1px solid ${C.dim}">${k}</div>`).join('')}</div>`).join('')}</div>
+  <div style="margin-top:26px"><div class="mono" style="margin-bottom:10px">Daily tracker · 30 days</div>
+    <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:7px">${Array.from({ length: 30 }, (_, i) => `<div style="aspect-ratio:1;border:1px solid ${i % 7 === 6 ? 'rgba(141,181,255,.45)' : C.dim};display:flex;align-items:flex-end;justify-content:flex-start;padding:4px 5px;font:500 8.5px JM;color:${i % 7 === 6 ? C.glow : C.grey};background:${i % 7 === 6 ? 'rgba(57,125,255,.08)' : 'transparent'}">${String(i + 1).padStart(2, '0')}</div>`).join('')}</div>
+    <p class="small" style="margin-top:10px">Highlighted squares are weekly check-ins: ten minutes to read back over the week's worksheet and adjust one thing.</p></div>
+  <div class="box" style="margin-top:18px"><span class="tag">If you miss a day</span><p>Never miss two in a row. One missed day is life; two is the start of a new default. Restart with the smallest version of the action.</p></div>` });
+
+/* ---------- summary ---------- */
+const six = [['01', 'Play for years, not days', 'Make the long horizon visible with 10-10-10 and protect one compounding hour a day.'], ['02', 'Own the outcome', 'Sort into control, influence and concern. Every next action comes from the centre.'], ['03', 'Treat setbacks as data', 'Cap the loss, run a pre-mortem, review within 48 hours, change one thing.'], ['04', 'Look for problems with a buyer', 'Log friction for a week. Score frequency, pain and spend. Talk before you build.'], ['05', 'Run money as a system', 'Future, Fixed, Free. Pay the future on payday. Give half of every raise to Future.'], ['06', 'Decide once, then automate', 'Write if-then rules. Let the bank and the calendar enforce them.']];
+P.page({ rh: [P.meta.short, 'Summary'], sky: { seed: 118, n: 220, edge: .95 }, html: `
+  <div class="kick">Summary <span>/ Keep this page</span></div>
+  <h2>The six <em>defaults</em></h2>
+  <p class="lede" style="max-width:500px">If you remember nothing else, remember this page. Screenshot it, print it, put it where you'll see it on the first of every month.</p>
+  <div class="sgrid">${six.map(([n, t, d]) => `<div><div class="n">DEFAULT ${n}</div><h5>${t}</h5><p>${d}</p></div>`).join('')}</div>
+  <div class="pull" style="margin-top:26px">Wealth is rarely one big decision. It's <em>six good defaults</em>, repeated for years.</div>` });
+
+/* ---------- notes + end ---------- */
+P.page({ rh: [P.meta.short, 'Notes & sources'], html: `
+  <div class="kick">Notes <span>/ Sources</span></div>
+  <h2 style="font-size:28px">Notes &amp; <em>sources</em></h2>
+  <ol class="b" style="margin-top:14px">
+    <li><b>Present bias.</b> The tendency to overweight immediate rewards is widely studied in behavioural economics; see David Laibson, "Golden Eggs and Hyperbolic Discounting", <i>Quarterly Journal of Economics</i>, 1997.</li>
+    <li><b>Compounding figures.</b> Calculated for this guide: $100 a month, 7% a year, compounded monthly. Illustrative only; investments can fall as well as rise.</li>
+    <li><b>10-10-10.</b> Suzy Welch, <i>10-10-10: A Life-Transforming Idea</i>, 2009.</li>
+    <li><b>Locus of control.</b> Julian B. Rotter, "Generalized expectancies for internal versus external control of reinforcement", <i>Psychological Monographs</i>, 1966.</li>
+    <li><b>Circles of concern and influence.</b> Stephen R. Covey, <i>The 7 Habits of Highly Effective People</i>, 1989.</li>
+    <li><b>Affordable loss.</b> Saras D. Sarasvathy, "Causation and Effectuation", <i>Academy of Management Review</i>, 2001.</li>
+    <li><b>Pre-mortem.</b> Gary Klein, "Performing a Project Premortem", <i>Harvard Business Review</i>, September 2007.</li>
+    <li><b>Living below your means.</b> Thomas J. Stanley and William D. Danko, <i>The Millionaire Next Door</i>, 1996.</li>
+    <li><b>Saving-rate timeline.</b> Calculated for this guide: start from zero, save a fixed share of take-home pay, illustrative 5% real return, target of 25 times yearly spending. A rule of thumb, not a guarantee.</li>
+    <li><b>Defaults.</b> Brigitte C. Madrian and Dennis F. Shea, "The Power of Suggestion: Inertia in 401(k) Participation and Savings Behavior", <i>Quarterly Journal of Economics</i>, 2001.</li>
+    <li><b>If-then plans.</b> Peter M. Gollwitzer and Paschal Sheeran, "Implementation Intentions and Goal Achievement: A Meta-analysis", <i>Advances in Experimental Social Psychology</i>, 2006.</li>
+  </ol>
+  <p class="small" style="margin-top:14px">This guide is general education, not personal financial advice. Consider speaking to a qualified adviser about your own situation.</p>` });
+
+P.add(`<section class="pg">${B.sky({ seed: 129, n: 700, edge: .85, clear: { x: 336, y: 420, rx: 230, ry: 200 } })}
+  <div style="position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <svg width="360" height="250" viewBox="0 0 360 250">${B.crown(180, 128, 70)}</svg>
+    <div style="font:600 13px/1 IT;letter-spacing:.32em;color:#D9E3F2;margin-top:26px">MILLIONAIRE HABITS OS</div>
+    <div style="width:60px;height:1px;background:rgba(141,181,255,.4);margin:22px 0"></div>
+    <div style="font:300 22px/1.35 IT;color:#fff;max-width:400px;letter-spacing:-.015em">Install one default this week.<br><span style="color:${C.glow}">Your future self is already keeping score.</span></div></div>
+  <div class="fo" style="z-index:2"><span>Millionaire Habits OS · Vol. 01</span><b class="folio"></b></div></section>`);
+
+P.render();
+</script></body></html>
