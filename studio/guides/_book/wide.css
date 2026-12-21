@@ -1,0 +1,33 @@
+/* Landscape (1280 x 720, the original guide size) layer over book.css. */
+@import url("book.css");
+@page { size: 1280px 720px; margin: 0; }
+:root { --W: 1280px; --H: 720px; --mx: 80px; }
+.pg > .in { padding: 74px var(--mx) 62px; }
+.rh { top: 30px; } .fo { bottom: 24px; }
+p { font-size: 14.2px; line-height: 1.6; }
+ul.b li, ol.b li { font-size: 14.2px; }
+h2 { font-size: 40px; margin-bottom: 14px; }
+.lede { font-size: 20px; }
+.cols2 { column-count: 2; column-gap: 34px; column-fill: auto; }
+.cols2 h3:first-child { margin-top: 0; }
+.cols2 .pull, .cols2 .box { break-inside: avoid; }
+.wread { display: grid; grid-template-columns: 176px 1fr; column-gap: 34px; }
+.split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: start; }
+.split.flip { grid-template-columns: 1fr 1.35fr; }
+.split3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.wsplit { display: grid; grid-template-columns: 1fr 1fr; gap: 46px; }
+.wsplit > div + div { border-left: 1px solid #B5C0D2; padding-left: 46px; }
+.dossier .tl p { font-size: 13.2px; }
+.dossier > .body > p { font-size: 14px; }
+/* opener */
+.wop-num { position: absolute; z-index: 1; left: 66px; top: 36px; font: 200 230px/.8 "IT"; letter-spacing: -.07em; color: transparent; -webkit-text-stroke: 1px rgba(141,181,255,.38); }
+.wop-t { position: absolute; z-index: 2; left: var(--mx); width: 560px; bottom: 96px; }
+.wop-t h1 { font: 800 60px/.94 "IT"; letter-spacing: -.045em; color: #fff; margin: 10px 0 18px; }
+.wop-t h1 em { font-style: normal; color: var(--glow); }
+.wop-t .th { font: 300 18px/1.45 "IT"; color: #C9D1DE; max-width: 500px; }
+.wop-art { position: absolute; z-index: 1; right: 0; top: 0; width: 660px; height: 720px; }
+.wop-art svg { width: 100%; height: 100%; display: block; }
+.ws-lines { height: calc(var(--n, 3) * 24px); background: repeating-linear-gradient(to bottom, transparent 0 23px, #B5C0D2 23px 24px); }
+.ws-grid > div { min-height: 30px; padding: 6px 9px; }
+.toc a { padding: 11px 0 10px; grid-template-columns: 56px 1fr 34px; }
+.toc .t { font-size: 15.5px; } .toc .d { font-size: 12px; }

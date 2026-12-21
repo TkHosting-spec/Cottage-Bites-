@@ -281,6 +281,85 @@
     return s + '</svg>';
   };
 
+
+  /* ---------- more objects (landscape guides) ---------- */
+  // lit box: front face w x h standing on the floor, depth d going up-right
+  B.box = (x, fy, w, h, d = 24, o = {}) => {
+    const dx = d * .9, dy = d * .5, y = fy - h;
+    return `${o.noShadow ? '' : shadow(x + w / 2 + dx / 2, fy, w * .62 + dx)}
+      <path d="M${x} ${y} L${x + dx} ${y - dy} L${x + w + dx} ${y - dy} L${x + w} ${y}Z" fill="${o.top || 'url(#face)'}"/>
+      <path d="M${x + w} ${y} L${x + w + dx} ${y - dy} L${x + w + dx} ${fy - dy} L${x + w} ${fy}Z" fill="${o.side || '#2A3448'}"/>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${o.front || 'url(#panel)'}" stroke="${o.stroke || 'rgba(141,181,255,.25)'}" stroke-width=".8"/>
+      ${o.glow ? `<rect x="${x}" y="${y}" width="${w}" height="2" fill="${C.glow}"/>` : ''}
+      ${o.label ? `<text x="${x + w / 2}" y="${fy + 24}" text-anchor="middle" font-family="JM" font-size="9" letter-spacing="2" fill="${o.lc || C.glow}">${o.label}</text>` : ''}
+      ${o.inner || ''}`;
+  };
+  B.stairs = (x, fy, n = 5, sw = 56, sh = 34, hi = -1) => { let s = ''; for (let i = 0; i < n; i++) s += B.box(x + i * sw, fy, sw, sh * (i + 1), 30, { noShadow: i > 0, glow: i === hi, front: i === hi ? 'url(#liquid)' : 'url(#panel)' }); return shadow(x + n * sw / 2, fy, n * sw * .6) + s; };
+  B.domino = (x, fy, w, h, lit) => B.box(x, fy, w, h, 14, { glow: lit, inner: `<circle cx="${x + w / 2}" cy="${fy - h * .3}" r="${w * .12}" fill="${lit ? C.glow : C.grey}"/><circle cx="${x + w / 2}" cy="${fy - h * .7}" r="${w * .12}" fill="${lit ? C.glow : C.grey}"/><line x1="${x + 4}" y1="${fy - h / 2}" x2="${x + w - 4}" y2="${fy - h / 2}" stroke="${C.grey}"/>` });
+  B.package = (x, fy, w, h) => B.box(x, fy, w, h, 46, { front: 'url(#paperG)', top: '#F2F6FC', side: '#8E9AB2', stroke: 'none', inner: `<rect x="${x + w / 2 - 9}" y="${fy - h}" width="18" height="${h}" fill="${C.blue}" opacity=".85"/><path d="M${x + w / 2 - 9} ${fy - h} L${x + w / 2 - 9 + 41} ${fy - h - 23} L${x + w / 2 + 9 + 41} ${fy - h - 23} L${x + w / 2 + 9} ${fy - h}Z" fill="${C.glow}"/>` });
+  B.books = (x, fy, list) => { let s = '', y = fy; list.forEach(([w, h, c], i) => { s += B.box(x + (i % 2) * 8, y, w, h, 26, { noShadow: i > 0, front: c || 'url(#panel)' }); y -= h; }); return shadow(x + 80, fy, 110) + s; };
+  B.notebook = (cx, fy, w = 240, lines = 6, ticks = []) => {
+    const h = w * .6;
+    let s = `<g transform="translate(${cx} ${fy}) skewX(-30) scale(1 .4) translate(${-cx} ${-fy})">
+      <rect x="${cx - w / 2 + 10}" y="${fy - h + 12}" width="${w}" height="${h}" fill="#000" opacity=".5" filter="url(#soft)"/>
+      <rect x="${cx - w / 2}" y="${fy - h}" width="${w}" height="${h}" fill="url(#paperG)"/><line x1="${cx}" y1="${fy - h}" x2="${cx}" y2="${fy}" stroke="#8693AA" stroke-width="2"/>`;
+    for (let i = 0; i < lines; i++) { const y = fy - h + 18 + i * (h - 30) / lines; s += `<line x1="${cx - w / 2 + 14}" y1="${y}" x2="${cx - 14}" y2="${y}" stroke="#8693AA" stroke-opacity=".5"/><line x1="${cx + 14}" y1="${y}" x2="${cx + w / 2 - 14}" y2="${y}" stroke="#8693AA" stroke-opacity=".5"/>`;
+      if (ticks.includes(i)) s += `<path d="M${cx + 20} ${y - 6} l5 5 l10 -11" fill="none" stroke="${C.blue}" stroke-width="3"/>`; }
+    return s + '</g>';
+  };
+  B.clock = (cx, cy, r, h = 7, m = 0, o = {}) => {
+    let s = `<circle cx="${cx + 5}" cy="${cy + 4}" r="${r + 8}" fill="url(#metal)"/><circle cx="${cx}" cy="${cy}" r="${r + 8}" fill="url(#metalV)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0E1320"/>`;
+    if (o.arc) { const a0 = (o.arc[0] / 60) * 2 * Math.PI - Math.PI / 2, a1 = (o.arc[1] / 60) * 2 * Math.PI - Math.PI / 2; s += `<path d="M${cx} ${cy} L${f(cx + Math.cos(a0) * r * .92)} ${f(cy + Math.sin(a0) * r * .92)} A${r * .92} ${r * .92} 0 ${o.arc[1] - o.arc[0] > 30 ? 1 : 0} 1 ${f(cx + Math.cos(a1) * r * .92)} ${f(cy + Math.sin(a1) * r * .92)}Z" fill="${C.blue}" opacity=".45"/>`; }
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; s += `<line x1="${f(cx + Math.cos(a) * r * .8)}" y1="${f(cy + Math.sin(a) * r * .8)}" x2="${f(cx + Math.cos(a) * r * .92)}" y2="${f(cy + Math.sin(a) * r * .92)}" stroke="${C.line}" stroke-width="${i % 3 ? 1.2 : 2.4}"/>`; }
+    const ha = ((h % 12) + m / 60) * Math.PI / 6 - Math.PI / 2, ma = m * Math.PI / 30 - Math.PI / 2;
+    s += `<line x1="${cx}" y1="${cy}" x2="${f(cx + Math.cos(ha) * r * .5)}" y2="${f(cy + Math.sin(ha) * r * .5)}" stroke="#E9EEF6" stroke-width="5" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${f(cx + Math.cos(ma) * r * .76)}" y2="${f(cy + Math.sin(ma) * r * .76)}" stroke="${C.glow}" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="5" fill="${C.blue}"/>
+      <path d="M${cx - r * .6} ${cy - r * .55} A${r * .8} ${r * .8} 0 0 1 ${cx + r * .1} ${cy - r * .8}" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="3"/>`;
+    if (o.bells) s += `<circle cx="${cx - r * .7}" cy="${cy - r - 4}" r="${r * .26}" fill="url(#metalV)"/><circle cx="${cx + r * .7}" cy="${cy - r - 4}" r="${r * .26}" fill="url(#metalV)"/>`;
+    if (o.fy) s = shadow(cx, o.fy, r * .9) + `<line x1="${cx - r * .6}" y1="${cy + r * .7}" x2="${cx - r * .8}" y2="${o.fy}" stroke="url(#metal)" stroke-width="6" stroke-linecap="round"/><line x1="${cx + r * .6}" y1="${cy + r * .7}" x2="${cx + r * .8}" y2="${o.fy}" stroke="url(#metal)" stroke-width="6" stroke-linecap="round"/>` + s;
+    return s;
+  };
+  B.padlock = (cx, fy, w = 110, open = false) => { const h = w * .82, y = fy - h; return `${shadow(cx, fy, w * .7)}
+    <path d="M${cx - w * .3} ${y} L${cx - w * .3} ${y - w * .28} A${w * .3} ${w * .3} 0 0 1 ${cx + w * .3} ${y - w * .28} L${cx + w * .3} ${open ? y - w * .5 : y}" fill="none" stroke="url(#metal)" stroke-width="${w * .12}" ${open ? `transform="translate(${w * .12} ${-w * .12})"` : ''}/>
+    <rect x="${cx - w / 2}" y="${y}" width="${w}" height="${h}" rx="${w * .1}" fill="url(#metalV)"/><rect x="${cx - w / 2 + 6}" y="${y + 6}" width="${w - 12}" height="${h - 12}" rx="${w * .08}" fill="url(#panel)"/>
+    <circle cx="${cx}" cy="${y + h * .42}" r="${w * .09}" fill="${C.glow}"/><rect x="${cx - w * .035}" y="${y + h * .42}" width="${w * .07}" height="${h * .28}" fill="${C.glow}"/><circle cx="${cx}" cy="${y + h * .45}" r="${w * .3}" fill="url(#bulb)" opacity=".4"/>`; };
+  B.door = (cx, fy, w = 150, h = 280, open = .45) => { const x = cx - w / 2, y = fy - h, dw = w * (1 - open);
+    return `<rect x="${x - 10}" y="${y - 10}" width="${w + 20}" height="${h + 10}" fill="url(#metalV)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#DCE7FA"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#bulb)" opacity=".8"/>
+      <polygon points="${x + w},${fy} ${x + w + 220},${fy + 90} ${x - 80},${fy + 90} ${x},${fy}" fill="${C.glow}" opacity=".12"/>
+      <path d="M${x} ${y} L${x + dw} ${y + 16} L${x + dw} ${fy - 6} L${x} ${fy}Z" fill="url(#panel)" stroke="${C.dim}"/><circle cx="${x + dw - 14}" cy="${fy - h * .48}" r="5" fill="url(#metalV)"/>`; };
+  B.flag = (x, fy, h = 260) => `${shadow(x + 40, fy, 60)}<rect x="${x - 3}" y="${fy - h}" width="6" height="${h}" fill="url(#metal)"/><circle cx="${x}" cy="${fy - h}" r="7" fill="url(#face)"/>
+    <path d="M${x + 3} ${fy - h + 8} C${x + 60} ${fy - h - 10} ${x + 100} ${fy - h + 30} ${x + 160} ${fy - h + 12} L${x + 160} ${fy - h + 92} C${x + 100} ${fy - h + 110} ${x + 60} ${fy - h + 70} ${x + 3} ${fy - h + 88}Z" fill="url(#liquid)"/>
+    ${[0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4].map((c) => (r + c) % 2 ? '' : `<rect x="${x + 12 + c * 28}" y="${fy - h + 20 + r * 17 + Math.sin(c) * 6}" width="14" height="12" fill="#fff" opacity=".28"/>`).join('')).join('')}
+    <line x1="${x - 160}" y1="${fy + 2}" x2="${x + 220}" y2="${fy + 2}" stroke="#fff" stroke-width="3" stroke-dasharray="14 10" opacity=".7"/>`;
+  B.lamp = (x, fy, h = 230) => `${shadow(x, fy, 60)}<ellipse cx="${x}" cy="${fy - 6}" rx="50" ry="10" fill="url(#metalV)"/><line x1="${x}" y1="${fy - 8}" x2="${x + 30}" y2="${fy - h * .6}" stroke="url(#metal)" stroke-width="7" stroke-linecap="round"/><line x1="${x + 30}" y1="${fy - h * .6}" x2="${x + 120}" y2="${fy - h}" stroke="url(#metal)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M${x + 96} ${fy - h - 10} L${x + 176} ${fy - h + 26} L${x + 150} ${fy - h + 62} L${x + 82} ${fy - h + 24}Z" fill="url(#metalV)"/>
+    <polygon points="${x + 150},${fy - h + 58} ${x + 176},${fy - h + 30} ${x + 330},${fy} ${x + 120},${fy}" fill="${C.glow}" opacity=".16"/><circle cx="${x + 160}" cy="${fy - h + 46}" r="26" fill="url(#bulb)"/>`;
+  B.laptop = (cx, fy, w = 260, openA = 1, screen = '') => { const h = w * .62 * openA, x = cx - w / 2;
+    return `${shadow(cx, fy, w * .6)}<path d="M${x - 20} ${fy} L${x + w + 20} ${fy} L${x + w} ${fy - 14} L${x} ${fy - 14}Z" fill="url(#metalV)"/>
+      <rect x="${x}" y="${fy - 14 - h}" width="${w}" height="${h}" rx="6" fill="url(#metal)"/><rect x="${x + 6}" y="${fy - 8 - h}" width="${w - 12}" height="${h - 12}" rx="3" fill="url(#panel)"/>${screen ? screen(x + 6, fy - 8 - h, w - 12, h - 12) : ''}`; };
+  B.shirts = (x, fy, n = 5, gap = 62) => { let s = `<rect x="${x - 30}" y="${fy - 300}" width="${n * gap + 60}" height="7" rx="3" fill="url(#metalV)"/><rect x="${x - 30}" y="${fy - 300}" width="6" height="300" fill="url(#metal)"/><rect x="${x + n * gap + 24}" y="${fy - 300}" width="6" height="300" fill="url(#metal)"/>`;
+    for (let i = 0; i < n; i++) { const cx = x + 20 + i * gap, y = fy - 290; s += `<path d="M${cx} ${y} q-6 -10 0 -14 q8 -3 8 6" fill="none" stroke="${C.line}" stroke-width="2"/><path d="M${cx - 34} ${y + 22} L${cx} ${y + 6} L${cx + 34} ${y + 22}" fill="none" stroke="${C.line}" stroke-width="2.5"/>
+      <path d="M${cx - 30} ${y + 20} L${cx - 44} ${y + 60} L${cx - 30} ${y + 64} L${cx - 26} ${y + 50} L${cx - 26} ${y + 170} L${cx + 26} ${y + 170} L${cx + 26} ${y + 50} L${cx + 30} ${y + 64} L${cx + 44} ${y + 60} L${cx + 30} ${y + 20} L${cx + 10} ${y + 14} Q${cx} ${y + 26} ${cx - 10} ${y + 14}Z" fill="${i === Math.floor(n / 2) ? 'url(#liquid)' : 'url(#panel)'}" stroke="rgba(141,181,255,.35)"/>`; }
+    return s; };
+  B.envelopes = (cx, fy, n = 6, w = 170) => { let s = shadow(cx, fy, w * .7); for (let i = 0; i < n; i++) { const y = fy - 8 - i * 9, x = cx - w / 2 + (i % 2 ? 6 : -4); s += `<g transform="translate(${cx} ${y}) skewX(-30) scale(1 .45) translate(${-cx} ${-y})"><rect x="${x}" y="${y - w * .62}" width="${w}" height="${w * .62}" fill="url(#paperG)" stroke="#8693AA" stroke-opacity=".4"/><path d="M${x} ${y - w * .62} L${x + w / 2} ${y - w * .3} L${x + w} ${y - w * .62}" fill="none" stroke="#8693AA" stroke-opacity=".7" stroke-width="2"/></g>`; } return s; };
+  B.battery = (cx, fy, w = 110, level = .7) => { const h = w * 1.9, x = cx - w / 2, y = fy - h; const lh = (h - 16) * level;
+    return `${shadow(cx, fy, w * .7)}<rect x="${cx - w * .2}" y="${y - 14}" width="${w * .4}" height="16" rx="3" fill="url(#metalV)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="url(#glass)" stroke="${C.glow}" stroke-opacity=".6" stroke-width="1.4"/>
+      <rect x="${x + 8}" y="${fy - 8 - lh}" width="${w - 16}" height="${lh}" rx="6" fill="url(#liquid)"/>${[.25, .5, .75].map((k) => `<line x1="${x + 8}" x2="${x + w - 8}" y1="${fy - 8 - (h - 16) * k}" y2="${fy - 8 - (h - 16) * k}" stroke="#0B0E14" stroke-opacity=".5" stroke-width="2"/>`).join('')}
+      <text x="${cx}" y="${fy - 8 - lh + 30}" text-anchor="middle" font-family="IT" font-weight="300" font-size="26" fill="#fff">${Math.round(level * 100)}%</text>`; };
+  B.mic = (cx, fy, h = 300) => `${shadow(cx, fy, 70)}<ellipse cx="${cx}" cy="${fy - 6}" rx="60" ry="11" fill="url(#metalV)"/><rect x="${cx - 4}" y="${fy - h}" width="8" height="${h - 8}" fill="url(#metal)"/>
+    <rect x="${cx - 22}" y="${fy - h - 70}" width="44" height="76" rx="22" fill="url(#metalV)"/>${[0, 1, 2, 3, 4].map((i) => `<line x1="${cx - 16}" x2="${cx + 16}" y1="${fy - h - 56 + i * 10}" y2="${fy - h - 56 + i * 10}" stroke="#4A5670" stroke-width="1.5"/>`).join('')}
+    <polygon points="${cx - 110},0 ${cx + 110},0 ${cx + 220},${fy} ${cx - 220},${fy}" fill="${C.glow}" opacity=".07"/><ellipse cx="${cx}" cy="${fy + 4}" rx="230" ry="30" fill="${C.blue}" opacity=".12"/>`;
+  B.moon = (cx, cy, r = 70) => `<circle cx="${cx}" cy="${cy}" r="${r * 2.2}" fill="url(#bulb)" opacity=".35"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#face)"/><circle cx="${cx - r * .3}" cy="${cy - r * .2}" r="${r * .16}" fill="#8E9AB2" opacity=".5"/><circle cx="${cx + r * .25}" cy="${cy + r * .3}" r="${r * .22}" fill="#8E9AB2" opacity=".4"/><circle cx="${cx + r * .35}" cy="${cy - r * .35}" r="${r * .1}" fill="#8E9AB2" opacity=".5"/>`;
+  B.glassWater = (cx, fy, h = 110) => { const w = h * .55; return `${shadow(cx, fy, w * .7)}<path d="M${cx - w / 2} ${fy - h} L${cx - w / 2 + 6} ${fy} L${cx + w / 2 - 6} ${fy} L${cx + w / 2} ${fy - h}Z" fill="url(#glass)" stroke="${C.glow}" stroke-opacity=".6"/><path d="M${cx - w / 2 + 3} ${fy - h * .6} L${cx - w / 2 + 6} ${fy - 2} L${cx + w / 2 - 6} ${fy - 2} L${cx + w / 2 - 3} ${fy - h * .6}Z" fill="url(#liquid)" opacity=".6"/><ellipse cx="${cx}" cy="${fy - h * .6}" rx="${w / 2 - 3}" ry="3" fill="${C.glow}" opacity=".8"/>`; };
+  B.toggle = (cx, cy, on = true, w = 160) => { const h = w * .48; return `<rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${on ? 'url(#liquid)' : 'url(#panel)'}" stroke="${C.glow}" stroke-opacity=".5"/><circle cx="${on ? cx + w / 2 - h / 2 : cx - w / 2 + h / 2}" cy="${cy}" r="${h / 2 - 6}" fill="url(#face)"/>`; };
+  // phone screen helpers
+  B.scr = {
+    notes: (n) => (x, y, w, h) => { let s = ''; for (let i = 0; i < n; i++) s += `<rect x="${x + 8}" y="${y + 24 + i * 34}" width="${w - 16}" height="26" rx="6" fill="#2A3448"/><circle cx="${x + 20}" cy="${y + 37 + i * 34}" r="5" fill="${C.blue}"/><rect x="${x + 32}" y="${y + 32 + i * 34}" width="${w * .5}" height="4" rx="2" fill="#8693AA"/><rect x="${x + 32}" y="${y + 39 + i * 34}" width="${w * .3}" height="3" rx="1.5" fill="#4A5670"/>`; return s + `<circle cx="${x + w - 8}" cy="${y + 8}" r="9" fill="${C.blue}"/><text x="${x + w - 8}" y="${y + 12}" text-anchor="middle" font-family="IT" font-weight="600" font-size="10" fill="#fff">${n * 7}</text>`; },
+    checks: (n, done) => (x, y, w, h) => { let s = ''; for (let i = 0; i < n; i++) s += `<rect x="${x + 12}" y="${y + 28 + i * 30}" width="14" height="14" rx="3" fill="${i < done ? C.blue : 'none'}" stroke="${C.glow}"/>${i < done ? `<path d="M${x + 15} ${y + 35 + i * 30} l3 3 l6 -7" fill="none" stroke="#fff" stroke-width="2"/>` : ''}<rect x="${x + 34}" y="${y + 33 + i * 30}" width="${w * .55}" height="4" rx="2" fill="${i < done ? '#8DB5FF' : '#4A5670'}"/>`; return s; },
+    play: (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#liquid)" opacity=".35"/><circle cx="${x + w / 2}" cy="${y + h / 2}" r="${w * .2}" fill="#fff" opacity=".9"/><path d="M${x + w / 2 - 6} ${y + h / 2 - 10} L${x + w / 2 + 11} ${y + h / 2} L${x + w / 2 - 6} ${y + h / 2 + 10}Z" fill="${C.blue}"/><rect x="${x + 10}" y="${y + h - 18}" width="${w - 20}" height="3" rx="1.5" fill="#4A5670"/><rect x="${x + 10}" y="${y + h - 18}" width="${(w - 20) * .4}" height="3" rx="1.5" fill="#fff"/>`,
+    chat: (x, y, w, h) => `${[[0, .7], [1, .55], [0, .8], [1, .4]].map(([me, k], i) => `<rect x="${me ? x + w - 10 - w * k : x + 10}" y="${y + 20 + i * 44}" width="${w * k}" height="32" rx="10" fill="${me ? C.blue : '#2A3448'}"/>`).join('')}`,
+    blocks: (x, y, w, h) => `${[0, 1, 2, 3, 4, 5, 6].map((i) => `<rect x="${x + 10}" y="${y + 16 + i * 26}" width="${w - 20}" height="20" rx="4" fill="${i === 1 || i === 2 ? C.blue : '#2A3448'}" opacity="${i === 1 || i === 2 ? .9 : 1}"/>`).join('')}`,
+  };
+
   B.esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   window.B = B;
 })();
