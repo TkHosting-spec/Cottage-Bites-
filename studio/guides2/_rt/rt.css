@@ -1,0 +1,26 @@
+@font-face { font-family: "IT"; font-weight: 300; src: url("../../public/fonts-reel/inter-tight-latin-300-normal.woff2"); }
+@font-face { font-family: "IT"; font-weight: 400; src: url("../../public/fonts-reel/inter-tight-latin-400-normal.woff2"); }
+@font-face { font-family: "IT"; font-weight: 500; src: url("../../public/fonts-reel/inter-tight-latin-500-normal.woff2"); }
+@font-face { font-family: "IT"; font-weight: 600; src: url("../../public/fonts-reel/inter-tight-latin-600-normal.woff2"); }
+@font-face { font-family: "IT"; font-weight: 700; src: url("../../public/fonts-reel/inter-tight-latin-700-normal.woff2"); }
+@font-face { font-family: "IT"; font-weight: 800; src: url("../../public/fonts-reel/inter-tight-latin-800-normal.woff2"); }
+@font-face { font-family: "IT"; font-weight: 300; font-style: italic; src: url("../../public/fonts-reel/inter-tight-latin-300-italic.woff2"); }
+@font-face { font-family: "SS"; font-weight: 400; src: url("../../guides/_book/fonts/source-serif-4-latin-400-normal.woff2"); }
+@font-face { font-family: "SS"; font-weight: 400; font-style: italic; src: url("../../guides/_book/fonts/source-serif-4-latin-400-italic.woff2"); }
+@font-face { font-family: "SS"; font-weight: 600; src: url("../../guides/_book/fonts/source-serif-4-latin-600-normal.woff2"); }
+@font-face { font-family: "SS"; font-weight: 600; font-style: italic; src: url("../../guides/_book/fonts/source-serif-4-latin-600-italic.woff2"); }
+@font-face { font-family: "SS"; font-weight: 700; src: url("../../guides/_book/fonts/source-serif-4-latin-700-normal.woff2"); }
+@font-face { font-family: "PR"; src: url("../../guides/_book/fonts/prata-latin-400-normal.woff2"); }
+@font-face { font-family: "JM"; font-weight: 400; src: url("../../public/fonts-reel/jetbrains-mono-latin-400-normal.woff2"); }
+@font-face { font-family: "JM"; font-weight: 500; src: url("../../public/fonts-reel/jetbrains-mono-latin-500-normal.woff2"); }
+@font-face { font-family: "JM"; font-weight: 700; src: url("../../public/fonts-reel/jetbrains-mono-latin-700-normal.woff2"); }
+@page { size: 1200px 676.16px; margin: 0; }
+:root { --bg: #090B10; --navy: #0B0E14; --deep: #171D29; --blue: #397DFF; --glow: #8DB5FF; --card: #E9EEF6; --line: #C9D1DE; --grey: #4A5670; --dim: #2A3448; --star: #D9E3F2; --mute: #8A96AD; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #090B10; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: "IT", sans-serif; color: #C9D1DE; }
+.pg { position: relative; width: 1200px; height: 676.16px; overflow: hidden; page-break-after: always; break-after: page; background: #090B10; }
+.pg > * { position: absolute; }
+.fill { inset: 0; }
+img { display: block; }
+.cover-img { width: 100%; height: 100%; object-fit: cover; }
+b, strong { font-weight: 600; color: #fff; }

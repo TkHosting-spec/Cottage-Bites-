@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Morning Mastery: How the World's Most Successful People Start Their Day</title>
+<link rel="stylesheet" href="../_rt/rt.css">
+<style>
+/* MORNING MASTERY · "pre-dawn": a sun that rises through the guide, a clock that moves through the morning, editorial serif. */
+.pg > *:not(.sky) { z-index: 2; }
+.sky { position: absolute; inset: 0; z-index: 0 !important; }
+.stamp { left: 64px; top: 34px; font: 500 11px JM, monospace; letter-spacing: .18em; color: #8DB5FF; display: flex; gap: 14px; align-items: center; }
+.stamp i { width: 34px; height: 1px; background: rgba(141,181,255,.5); }
+.stamp span { color: #6F7C96; }
+.fo { right: 64px; bottom: 28px; font: italic 400 15px SS, serif; color: #8A96AD; }
+.fo b { font: 500 10px IT; letter-spacing: .26em; color: #4A5670; margin-right: 14px; }
+.k { font: 600 11px IT; letter-spacing: .32em; text-transform: uppercase; color: #8DB5FF; }
+h1 { font: 600 46px/1.04 SS, serif; color: #fff; letter-spacing: -.02em; }
+h1 em { font-style: italic; font-weight: 400; color: #8DB5FF; }
+h2 { font: 600 24px/1.2 SS, serif; color: #fff; }
+h3 { font: 600 17px/1.3 IT; color: #fff; letter-spacing: -.005em; }
+p { font: 300 16px/1.6 IT; color: #C9D1DE; }
+.lede { font: 300 21px/1.5 SS, serif; color: #E9EEF6; }
+.sm { font-size: 13.5px; line-height: 1.55; color: #9AA6BC; }
+.src { font: 400 10.5px/1.4 IT; letter-spacing: .02em; color: #6F7C96; }
+.panel { top: 0; bottom: 0; overflow: hidden; }
+.panel img { width: 100%; height: 100%; object-fit: cover; }
+.panel.l::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, #090B10); }
+.panel.r::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, transparent 55%, #090B10); }
+.glass { background: linear-gradient(180deg, rgba(23,29,41,.72), rgba(14,18,27,.55)); border: 1px solid rgba(141,181,255,.14); border-top: 1px solid rgba(141,181,255,.45); border-radius: 3px; padding: 18px 20px; }
+.glass .t { font: 600 10.5px IT; letter-spacing: .26em; text-transform: uppercase; color: #8DB5FF; margin-bottom: 8px; }
+.glass p { font-size: 14.5px; line-height: 1.55; }
+.act { border-left: 2px solid #397DFF; padding: 4px 0 4px 18px; }
+.act .t { font: 600 10.5px IT; letter-spacing: .26em; text-transform: uppercase; color: #8DB5FF; margin-bottom: 6px; }
+.act p { font-size: 15px; color: #E9EEF6; }
+.big { font: 400 120px/0.9 SS, serif; color: #fff; letter-spacing: -.04em; }
+.time { font: 400 13px JM, monospace; color: #8DB5FF; letter-spacing: .06em; }
+.paper { background: #E9EEF6; color: #171D29; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
+.paper h2 { color: #0B0E14; }
+.paper p, .paper .lb { color: #33405A; }
+.lb { font: 600 10px IT; letter-spacing: .24em; text-transform: uppercase; color: #4A5670; }
+.line { border-bottom: 1px solid #9AA8C0; height: 30px; }
+.chk { width: 14px; height: 14px; border: 1.5px solid #397DFF; border-radius: 3px; display: inline-block; }
+table { border-collapse: collapse; width: 100%; }
+th { font: 600 10px IT; letter-spacing: .22em; text-transform: uppercase; color: #8DB5FF; text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(141,181,255,.4); }
+td { font: 300 14.5px IT; color: #C9D1DE; padding: 8px 10px; border-bottom: 1px solid rgba(74,86,112,.5); }
+td.tm { font: 400 14px JM, monospace; color: #fff; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: #397DFF; box-shadow: 0 0 0 4px rgba(57,125,255,.18), 0 0 14px rgba(57,125,255,.9); }
+</style>
+<script>
+/* sky: the sun climbs and the stars fade as the reader moves through the guide */
+document.addEventListener('DOMContentLoaded', function () {
+  var P = [].slice.call(document.querySelectorAll('.pg')), n = P.length;
+  P.forEach(function (pg, i) {
+    var p = i / (n - 1), r = (function (s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })(i * 97 + 11), st = '';
+    var ns = Math.round(70 * (1 - p) * (1 - p)); for (var k = 0; k < ns; k++) { var x = r() * 1200, y = r() * 360; st += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (0.5 + Math.pow(r(), 3) * 1.4).toFixed(2) + '" fill="#D9E3F2" opacity="' + (0.25 + r() * 0.6).toFixed(2) + '"/>'; }
+    var sx = pg.dataset.sun ? +pg.dataset.sun : 980, cy = 760 - 230 * p, g = (0.10 + 0.32 * p).toFixed(2);
+    var s = document.createElement('div'); s.className = 'sky';
+    s.innerHTML = '<svg width="1200" height="677" viewBox="0 0 1200 677"><defs><linearGradient id="bg' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07090E"/><stop offset=".62" stop-color="#0B0E14"/><stop offset="1" stop-color="#0F1A33"/></linearGradient><radialGradient id="hz' + i + '" cx=".5" cy="1" r=".75"><stop offset="0" stop-color="#397DFF" stop-opacity="' + g + '"/><stop offset="1" stop-color="#397DFF" stop-opacity="0"/></radialGradient><radialGradient id="sn' + i + '"><stop offset="0" stop-color="#E6EFFF" stop-opacity=".9"/><stop offset=".25" stop-color="#8DB5FF" stop-opacity=".55"/><stop offset="1" stop-color="#397DFF" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect width="1200" height="677" fill="url(#bg' + i + ')"/><ellipse cx="' + sx + '" cy="700" rx="900" ry="300" fill="url(#hz' + i + ')"/>' + st +
+      (pg.classList.contains('nosun') ? '' : '<circle cx="' + sx + '" cy="' + (cy + 60).toFixed(0) + '" r="260" fill="url(#sn' + i + ')" opacity="' + (0.22 + 0.3 * p).toFixed(2) + '"/>') +
+      '<line x1="0" y1="646" x2="1200" y2="646" stroke="#8DB5FF" stroke-opacity=".16"/></svg>';
+    pg.insertBefore(s, pg.firstChild);
+    if (!pg.classList.contains('bare')) { var t = pg.dataset.t || ''; var h = document.createElement('div'); h.className = 'stamp'; h.innerHTML = t + '<i></i><span>MORNING MASTERY</span>'; pg.appendChild(h);
+      var f = document.createElement('div'); f.className = 'fo'; f.innerHTML = '<b>MILLIONAIRE HABITS OS</b>' + (i + 2); pg.appendChild(f); }
+  });
+});
+</script></head><body>
+
+<!-- 02 · opening (original: The Power of Morning Rituals) -->
+<section class="pg" data-t="05:00" data-sun="1000">
+  <div style="left:64px;top:110px;width:560px">
+    <div class="k">Start here</div>
+    <h1 style="margin-top:16px;font-size:60px">The power of <em>morning rituals</em></h1>
+    <p class="lede" style="margin-top:26px">Success isn't only about working hard. It's about how you begin: with intention instead of reaction.</p>
+  </div>
+  <div style="left:680px;top:128px;width:450px">
+    <p>The first hour of your day is the one you control most. Nobody has emailed yet, no meeting has started, and your attention hasn't been spent. Most people hand that hour to their phone.</p>
+    <p style="margin-top:14px">This guide, part of the Millionaire Habits OS, turns that hour into a routine you can actually keep, built from what high performers do and what the research on sleep, habits and attention supports.</p>
+    <p style="margin-top:14px">It isn't about waking at 5 a.m. It's about waking on purpose, at a time that suits your life, and running the same short sequence every day.</p>
+  </div>
+  <div class="glass" style="left:64px;top:440px;width:560px;padding:20px 24px">
+    <div class="t">What you'll build</div>
+    <p style="font-size:15px">A bedtime that protects your mornings, a 60-minute (or 15-minute) sequence, a phone rule, and a 14-day plan to make it automatic.</p>
+  </div>
+</section>
+
+<!-- 03 · NEW · the map -->
+<section class="pg nosun" data-t="05:10">
+  <div style="left:64px;top:92px;width:700px"><div class="k">The map</div><h1 style="margin-top:14px">Your morning <em>begins at night</em></h1>
+    <p style="margin-top:14px;width:640px">Every chapter sits somewhere on this timeline. Read it once, then use it as your daily reference.</p></div>
+  <svg style="left:64px;top:300px" width="1072" height="250" viewBox="0 0 1072 250">
+    <line x1="0" y1="110" x2="1072" y2="110" stroke="#4A5670"/><line x1="0" y1="110" x2="1072" y2="110" stroke="url(#tl)" stroke-width="3"/>
+    <defs><linearGradient id="tl"><stop offset="0" stop-color="#2A3448"/><stop offset=".35" stop-color="#397DFF"/><stop offset="1" stop-color="#E6EFFF"/></linearGradient></defs>
+    <g font-family="JM" font-size="12" fill="#8DB5FF">
+      <text x="0" y="86">21:30</text><text x="150" y="86">22:30</text><text x="330" y="86">06:30</text><text x="480" y="86">06:35</text><text x="620" y="86">06:45</text><text x="770" y="86">07:00</text><text x="910" y="86">07:15</text><text x="1010" y="86">07:30</text></g>
+    <g fill="#397DFF">
+      <circle cx="10" cy="110" r="6"/><circle cx="160" cy="110" r="6"/><circle cx="340" cy="110" r="8"/><circle cx="490" cy="110" r="6"/><circle cx="630" cy="110" r="6"/><circle cx="780" cy="110" r="6"/><circle cx="920" cy="110" r="6"/><circle cx="1030" cy="110" r="8" fill="#E6EFFF"/></g>
+    <g font-family="IT" font-size="14" fill="#fff" font-weight="600">
+      <text x="0" y="146">Wind down</text><text x="150" y="146">Lights out</text><text x="330" y="146">Wake</text><text x="480" y="146">Water + light</text><text x="620" y="146">Move</text><text x="770" y="146">Mindset + plan</text><text x="910" y="146">Learn + fuel</text><text x="980" y="146">First task</text></g>
+    <g font-family="IT" font-size="12" fill="#8A96AD" font-weight="300">
+      <text x="0" y="166">Ch. 2</text><text x="150" y="166">Ch. 2–3</text><text x="330" y="166">Ch. 3</text><text x="480" y="166">Ch. 4</text><text x="620" y="166">Ch. 4</text><text x="770" y="166">Ch. 5–6</text><text x="910" y="166">Ch. 7–8</text><text x="980" y="166">Ch. 9</text></g>
+    <rect x="200" y="100" width="110" height="20" fill="#090B10"/><text x="255" y="114" text-anchor="middle" font-family="JM" font-size="10" fill="#4A5670">· · sleep · ·</text>
+  </svg>
+  <p class="sm" style="left:64px;top:520px;width:900px">Times are an example for a 06:30 wake-up. Shift the whole line to fit your life: the order matters more than the clock.</p>
+</section>
+
+<!-- 04 · NEW · the night before -->
+<section class="pg" data-t="21:30" data-sun="1080">
+  <div style="left:64px;top:92px;width:520px"><div class="k">Chapter 01 · The night before</div><h1 style="margin-top:14px">Tomorrow is decided <em>tonight</em></h1>
+    <p style="margin-top:18px">Most morning problems are sleep problems in disguise. An earlier alarm without an earlier bedtime only borrows energy from tomorrow afternoon.</p>
+    <p style="margin-top:12px">So work backwards. Pick your wake time, then count back at least <b>seven and a half hours</b> to find lights-out. Start a screen-free wind-down 30 minutes before that.</p></div>
+  <div style="left:64px;top:430px;width:520px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="glass"><div class="t">7 hours +</div><p class="sm" style="color:#C9D1DE">What adults need regularly, per sleep specialists' consensus.</p><p class="src" style="margin-top:8px">AASM &amp; SRS, 2015</p></div>
+    <div class="glass"><div class="t">Six-hour nights</div><p class="sm" style="color:#C9D1DE">Two weeks of them caused attention lapses like a night with no sleep.</p><p class="src" style="margin-top:8px">Van Dongen et al., 2003</p></div>
+  </div>
+  <div class="paper" style="left:650px;top:92px;width:486px;padding:26px 28px">
+    <div class="lb" style="color:#397DFF">Bedtime calculator</div>
+    <h2 style="margin-top:6px">Find your lights-out</h2>
+    <table style="margin-top:14px"><tr><th style="color:#397DFF;border-color:#9AA8C0">Wake</th><th style="color:#397DFF;border-color:#9AA8C0">Lights out</th><th style="color:#397DFF;border-color:#9AA8C0">Wind-down starts</th></tr>
+      <tr><td class="tm" style="color:#0B0E14;border-color:#C9D1DE">05:30</td><td style="color:#33405A;border-color:#C9D1DE">22:00</td><td style="color:#33405A;border-color:#C9D1DE">21:30</td></tr>
+      <tr><td class="tm" style="color:#0B0E14;border-color:#C9D1DE">06:00</td><td style="color:#33405A;border-color:#C9D1DE">22:30</td><td style="color:#33405A;border-color:#C9D1DE">22:00</td></tr>
+      <tr><td class="tm" style="color:#0B0E14;border-color:#C9D1DE">06:30</td><td style="color:#33405A;border-color:#C9D1DE">23:00</td><td style="color:#33405A;border-color:#C9D1DE">22:30</td></tr>
+      <tr><td class="tm" style="color:#0B0E14;border-color:#C9D1DE">07:00</td><td style="color:#33405A;border-color:#C9D1DE">23:30</td><td style="color:#33405A;border-color:#C9D1DE">23:00</td></tr></table>
+    <div class="lb" style="margin-top:18px">The 30-minute wind-down</div>
+    <p style="font-size:14px;margin-top:6px">Phone charging outside the bedroom · tomorrow's clothes out · write tomorrow's first task on a card · lights low · read paper, not a screen.</p>
+  </div>
+</section>
+
+<!-- 05 · original · wake up early -->
+<section class="pg nosun" data-t="06:30">
+  <div class="panel l" style="left:0;width:430px"><img src="img/bedroom.jpg"></div>
+  <div style="left:480px;top:84px;width:660px"><div class="k">Chapter 02 · Wake on purpose</div><h1 style="margin-top:14px">Wake early: claim your <em>head start</em></h1></div>
+  <div class="glass" style="left:480px;top:214px;width:320px;height:200px"><div class="t">The quiet hours</div><p>Many high performers start before the rest of the world wakes, so the first hour is free of messages, meetings and other people's demands.</p></div>
+  <div class="glass" style="left:820px;top:214px;width:320px;height:200px"><div class="t">Your clock is yours</div><p>Body clocks differ. "Early" means early <i>for you</i>, ideally a time you can keep seven days a week, within about an hour at weekends.</p></div>
+  <div class="act" style="left:480px;top:446px;width:660px"><div class="t">Action step</div><p>Move your wake time 15 minutes earlier at a time, every 3–4 days, and move lights-out by the same amount. Put the alarm across the room with a glass of water next to it: feet on the floor and a drink is your first win.</p></div>
+</section>
+
+<!-- 06 · NEW · the 15-minute shift -->
+<section class="pg" data-t="06:15" data-sun="1060">
+  <div style="left:64px;top:92px;width:480px"><div class="k">Chapter 02 · Plan</div><h1 style="margin-top:14px">The <em>15-minute</em> shift</h1>
+    <p style="margin-top:18px">Big jumps fail because your body clock can't move an hour overnight. Small steps, with bedtime moving too, can.</p>
+    <div class="act" style="margin-top:26px"><div class="t">Three rules</div><p>Never move the alarm without moving lights-out. Hold each step until waking feels normal. Keep weekends within about an hour.</p></div></div>
+  <div style="left:600px;top:96px;width:536px">
+    <table><tr><th>Step</th><th>Alarm</th><th>Lights out</th><th>Hold for</th></tr>
+      <tr><td>Start</td><td class="tm">07:30</td><td class="tm">00:00</td><td>—</td></tr>
+      <tr><td>1</td><td class="tm">07:15</td><td class="tm">23:45</td><td>3–4 days</td></tr>
+      <tr><td>2</td><td class="tm">07:00</td><td class="tm">23:30</td><td>3–4 days</td></tr>
+      <tr><td>3</td><td class="tm">06:45</td><td class="tm">23:15</td><td>3–4 days</td></tr>
+      <tr><td>4</td><td class="tm">06:30</td><td class="tm">23:00</td><td>keep</td></tr></table>
+    <p class="sm" style="margin-top:14px">An hour earlier in about two weeks, with the same amount of sleep. If a step feels rough, hold it longer rather than pushing on.</p>
+  </div>
+</section>
+
+<!-- 07 · original · hydration & movement -->
+<section class="pg nosun" data-t="06:35">
+  <div class="panel r" style="right:0;width:420px"><img src="img/stretch.jpg"></div>
+  <div style="left:64px;top:84px;width:640px"><div class="k">Chapter 03 · Body</div><h1 style="margin-top:14px">Water, light, <em>movement</em></h1>
+    <p style="margin-top:14px">Three small physical signals that tell your body the day has started. Together they take about ten minutes.</p></div>
+  <div style="left:64px;top:270px;width:660px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div class="glass" style="height:250px"><div class="big" style="font-size:54px">01</div><h3 style="margin-top:10px">Hydrate</h3><p class="sm" style="margin-top:6px;color:#C9D1DE">You've gone 7–8 hours without a drink. A large glass of water by the alarm is the easiest win of the day.</p></div>
+    <div class="glass" style="height:250px"><div class="big" style="font-size:54px">02</div><h3 style="margin-top:10px">Get light</h3><p class="sm" style="margin-top:6px;color:#C9D1DE">Open the curtains or step outside for a few minutes. Daylight helps keep your body clock on time.</p></div>
+    <div class="glass" style="height:250px"><div class="big" style="font-size:54px">03</div><h3 style="margin-top:10px">Move</h3><p class="sm" style="margin-top:6px;color:#C9D1DE">Ten minutes: stretching, press-ups, yoga or a brisk walk. Any amount counts; save hard training for when it suits you.</p></div>
+  </div>
+  <div class="act" style="left:64px;top:548px;width:660px"><div class="t">Action step</div><p>Tonight, fill a glass of water and put your trainers by the bed. Tomorrow: drink, curtains open, ten minutes of movement.</p></div>
+</section>
+
+<!-- 08 · original · mindset -->
+<section class="pg" data-t="06:45" data-sun="210">
+  <div style="left:64px;top:84px;width:1072px"><div class="k">Chapter 04 · Mind</div><h1 style="margin-top:14px">Master your mindset <em>before the day masters you</em></h1></div>
+  <div style="left:64px;top:210px;width:360px;height:360px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(141,181,255,.3),0 0 80px -10px rgba(57,125,255,.6)"><img src="img/coffee.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+  <div style="left:470px;top:214px;width:320px">
+    <h2 style="font-style:italic;font-weight:400">The inner game</h2>
+    <p style="margin-top:12px">Before the world makes demands, set your direction. This isn't positive thinking; it's deciding what matters before anyone else decides for you.</p>
+    <p style="margin-top:12px">Journalling, a few minutes of quiet, or simply writing your priorities all do the same job: you start the day with a plan instead of a reaction.</p>
+  </div>
+  <div class="paper" style="left:830px;top:200px;width:306px;padding:22px 22px">
+    <div class="lb" style="color:#397DFF">The 3-line morning page</div>
+    <div class="lb" style="margin-top:14px">Today matters because…</div><div class="line"></div>
+    <div class="lb" style="margin-top:12px">My one most important task</div><div class="line"></div>
+    <div class="lb" style="margin-top:12px">If I feel resistance, then I'll…</div><div class="line"></div>
+    <p style="font-size:12.5px;margin-top:12px;color:#4A5670">Three lines, five minutes, every day. The third line is an if-then plan: they reliably improve follow-through.</p>
+  </div>
+</section>
+
+<!-- 09 · original · strategic planning -->
+<section class="pg nosun" data-t="06:55">
+  <div style="left:64px;top:84px;width:1072px"><div class="k">Chapter 05 · Plan</div><h1 style="margin-top:14px">Design your day for <em>maximum impact</em></h1></div>
+  <div style="left:64px;top:220px;width:700px;display:grid;grid-template-columns:1fr 1fr;gap:26px 30px">
+    <div><div class="big" style="font-size:46px;color:#397DFF">01</div><h3 style="margin-top:4px">Never start randomly</h3><p class="sm" style="margin-top:4px;color:#C9D1DE">Decide before you open anything what the first hour of work is for.</p></div>
+    <div><div class="big" style="font-size:46px;color:#397DFF">02</div><h3 style="margin-top:4px">Pick 2–3 MITs</h3><p class="sm" style="margin-top:4px;color:#C9D1DE">Most Important Tasks: the ones that move a real goal. Everything else is secondary.</p></div>
+    <div><div class="big" style="font-size:46px;color:#397DFF">03</div><h3 style="margin-top:4px">Block them first</h3><p class="sm" style="margin-top:4px;color:#C9D1DE">Put MIT #1 in your highest-energy slot, as a calendar block named after the outcome.</p></div>
+    <div><div class="big" style="font-size:46px;color:#397DFF">04</div><h3 style="margin-top:4px">Rehearse the obstacle</h3><p class="sm" style="margin-top:4px;color:#C9D1DE">Spend a minute on what's likely to get in the way, and decide what you'll do then.</p></div>
+  </div>
+  <div class="paper" style="left:812px;top:214px;width:324px;padding:22px 24px">
+    <div class="lb" style="color:#397DFF">Example · Tuesday</div>
+    <div style="margin-top:12px;display:grid;grid-template-columns:52px 1fr;gap:10px 8px;font:400 13px IT;color:#33405A">
+      <span class="time" style="color:#397DFF">08:30</span><span><b style="color:#0B0E14">MIT 1</b> · finish proposal sections 2–3</span>
+      <span class="time" style="color:#397DFF">10:30</span><span>Messages, one batch</span>
+      <span class="time" style="color:#397DFF">11:00</span><span><b style="color:#0B0E14">MIT 2</b> · call the supplier about pricing</span>
+      <span class="time" style="color:#397DFF">14:00</span><span>Meetings</span>
+      <span class="time" style="color:#397DFF">16:00</span><span><b style="color:#0B0E14">MIT 3</b> · 30 min on the course</span></div>
+  </div>
+  <div class="act" style="left:64px;top:540px;width:700px"><div class="t">Action step</div><p>Before 8 a.m., write your 2–3 MITs and give MIT #1 a time block. Name it after the outcome, not the activity.</p></div>
+</section>
+
+<!-- 10 · NEW · the blueprint -->
+<section class="pg" data-t="07:00" data-sun="1100">
+  <div style="left:64px;top:84px;width:520px"><div class="k">The blueprint</div><h1 style="margin-top:14px">The <em>60-minute</em> morning</h1>
+    <p style="margin-top:14px">The full sequence, and the shorter versions for busy days. On a hard day, run the 15-minute version rather than skipping: it keeps the habit alive.</p></div>
+  <div style="left:64px;top:270px;width:520px">
+    <div style="position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(#397DFF,rgba(57,125,255,.15))"></div>
+    <div style="display:grid;gap:13px">
+      <div style="display:grid;grid-template-columns:24px 64px 1fr;align-items:center"><span class="dot"></span><span class="time">+0</span><span><b>Feet down, water</b><span class="sm"> · alarm across the room</span></span></div>
+      <div style="display:grid;grid-template-columns:24px 64px 1fr;align-items:center"><span class="dot"></span><span class="time">+5</span><span><b>Light</b><span class="sm"> · curtains open or step outside</span></span></div>
+      <div style="display:grid;grid-template-columns:24px 64px 1fr;align-items:center"><span class="dot"></span><span class="time">+10</span><span><b>Move</b><span class="sm"> · 10–15 minutes</span></span></div>
+      <div style="display:grid;grid-template-columns:24px 64px 1fr;align-items:center"><span class="dot"></span><span class="time">+25</span><span><b>Mindset</b><span class="sm"> · the 3-line page</span></span></div>
+      <div style="display:grid;grid-template-columns:24px 64px 1fr;align-items:center"><span class="dot"></span><span class="time">+30</span><span><b>Plan</b><span class="sm"> · MITs and blocks</span></span></div>
+      <div style="display:grid;grid-template-columns:24px 64px 1fr;align-items:center"><span class="dot"></span><span class="time">+40</span><span><b>Learn + breakfast</b><span class="sm"> · 15–20 minutes</span></span></div>
+      <div style="display:grid;grid-template-columns:24px 64px 1fr;align-items:center"><span class="dot" style="background:#E6EFFF"></span><span class="time">+60</span><span><b>Start MIT #1</b><span class="sm"> · before email</span></span></div>
+    </div></div>
+  <div class="glass" style="left:640px;top:270px;width:236px;height:300px"><div class="t">30 minutes</div><p class="sm" style="color:#C9D1DE">Water + light (3)<br>Move (7)<br>3-line page (5)<br>Plan MITs (5)<br>Breakfast while you learn (10)</p></div>
+  <div class="glass" style="left:900px;top:270px;width:236px;height:300px"><div class="t">15 minutes</div><p class="sm" style="color:#C9D1DE">Water + light (2)<br>Move (5)<br>Write the one task (3)<br>Start it for 5 minutes (5)</p><p class="src" style="margin-top:16px">For mornings with kids, early shifts or travel.</p></div>
+</section>
+
+<!-- 11 · original · learn & grow -->
+<section class="pg nosun" data-t="07:15">
+  <div class="panel r" style="right:0;width:440px"><img src="img/reader.jpg"></div>
+  <div style="left:64px;top:84px;width:620px"><div class="k">Chapter 06 · Learn</div><h1 style="margin-top:14px">Invest in yourself <em>daily</em></h1></div>
+  <div style="left:64px;top:220px;width:300px"><div class="big">182</div><p class="k" style="margin-top:12px">hours a year</p><p class="sm" style="margin-top:8px">from 30 minutes a day. That's more than four full working weeks of learning.</p></div>
+  <div style="left:400px;top:224px;width:330px">
+    <h3>Choose strategic content</h3><p class="sm" style="margin-top:6px;color:#C9D1DE">Pick material that serves a current goal: a skill you need this quarter, a book on your industry, a course you'll finish. Purposeful, not random.</p>
+    <h3 style="margin-top:18px">Make it frictionless</h3><p class="sm" style="margin-top:6px;color:#C9D1DE">Leave the book open on the table, or queue the podcast the night before. The easier it is to start, the more often you will.</p>
+    <h3 style="margin-top:18px">Capture one idea</h3><p class="sm" style="margin-top:6px;color:#C9D1DE">End each session by writing one idea you'll use this week. Learning you apply compounds; learning you skim fades.</p>
+  </div>
+  <div class="act" style="left:64px;top:560px;width:660px"><div class="t">Action step</div><p>Tonight, put tomorrow's book or podcast where you'll see it first. Learn for 15–30 minutes and write down one idea to use.</p></div>
+</section>
+
+<!-- 12 · original · fuel -->
+<section class="pg" data-t="07:25" data-sun="140">
+  <div style="left:64px;top:84px;width:560px"><div class="k">Chapter 07 · Fuel</div><h1 style="margin-top:14px">Fuel your <em>focus</em></h1>
+    <p style="margin-top:14px">A breakfast that keeps your energy steady makes the first work block easier. Aim for protein, fibre and some healthy fat, and go easy on sugar-heavy options that can leave you flat by mid-morning.</p></div>
+  <div style="left:660px;top:70px;width:480px;height:480px;border-radius:12px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(57,125,255,.6)"><img src="img/bowl.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+  <div style="left:64px;top:300px;width:560px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+    <div class="glass"><div class="t">Protein</div><p class="sm" style="color:#C9D1DE">Eggs, Greek yoghurt, tofu, beans.</p></div>
+    <div class="glass"><div class="t">Fibre</div><p class="sm" style="color:#C9D1DE">Oats, wholegrain toast, berries, fruit.</p></div>
+    <div class="glass"><div class="t">Fat</div><p class="sm" style="color:#C9D1DE">Avocado, nuts, seeds, nut butter.</p></div>
+  </div>
+  <div style="left:64px;top:430px;width:560px"><div class="lb" style="color:#8DB5FF">Three five-minute builds</div>
+    <p class="sm" style="margin-top:8px;color:#C9D1DE">Eggs on wholegrain toast with avocado · Greek yoghurt, berries and nuts · Overnight oats made the night before.</p>
+    <p class="src" style="margin-top:12px">General guidance, not medical or dietary advice. If you have a health condition, follow your professional's advice.</p></div>
+</section>
+
+<!-- 13 · original · protect your morning -->
+<section class="pg nosun" data-t="07:30">
+  <div class="panel r" style="right:0;width:440px"><img src="img/desk.jpg"></div>
+  <div style="left:64px;top:84px;width:620px"><div class="k">Chapter 08 · Protect</div><h1 style="margin-top:14px">Eliminate the <em>energy vampires</em></h1></div>
+  <div class="glass" style="left:64px;top:220px;width:310px;height:210px"><div class="t">Control your environment</div><p>Checking social media or email first thing hands your sharpest attention to other people's priorities, before you've chosen your own.</p></div>
+  <div class="glass" style="left:394px;top:220px;width:310px;height:210px"><div class="t">The hidden cost</div><p>The first scroll puts you in reactive mode: you're answering the world instead of shaping your day. And it's the hardest one to stop.</p></div>
+  <div class="act" style="left:64px;top:470px;width:640px"><div class="t">Action step</div><p>Keep your phone off for the first 60 minutes, or until your routine and MIT #1 have started. Your notifications will still be there. Your best attention won't wait.</p></div>
+</section>
+
+<!-- 14 · NEW · phone-free toolkit -->
+<section class="pg" data-t="07:35" data-sun="1080">
+  <div style="left:64px;top:84px;width:700px"><div class="k">Chapter 08 · Toolkit</div><h1 style="margin-top:14px">Six ways to keep the phone <em>out of your first hour</em></h1></div>
+  <div style="left:64px;top:240px;width:1072px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div class="glass" style="height:150px"><div class="t">01 · Charge it outside</div><p class="sm" style="color:#C9D1DE">Phone charges in the hall or kitchen. A £10–15 alarm clock replaces it.</p></div>
+    <div class="glass" style="height:150px"><div class="t">02 · Schedule the silence</div><p class="sm" style="color:#C9D1DE">A focus mode that blocks all apps but calls until your chosen time.</p></div>
+    <div class="glass" style="height:150px"><div class="t">03 · App limits</div><p class="sm" style="color:#C9D1DE">Social and email locked until 9:00, or until your first task is done.</p></div>
+    <div class="glass" style="height:150px"><div class="t">04 · Greyscale</div><p class="sm" style="color:#C9D1DE">A grey screen is less tempting. Switch it on overnight with a shortcut.</p></div>
+    <div class="glass" style="height:150px"><div class="t">05 · The first-unlock rule</div><p class="sm" style="color:#C9D1DE">The first time you unlock, open your calendar or notes only, never a feed.</p></div>
+    <div class="glass" style="height:150px"><div class="t">06 · Tell people</div><p class="sm" style="color:#C9D1DE">"I reply from 9." Agree what counts as urgent, and that it comes as a call.</p></div>
+  </div>
+  <p class="sm" style="left:64px;top:600px;width:900px">Start with 01 and 02. They remove the temptation instead of relying on willpower at 6 a.m.</p>
+</section>
+
+<!-- 15 · NEW · troubleshooting -->
+<section class="pg nosun" data-t="07:40">
+  <div style="left:64px;top:84px;width:700px"><div class="k">When it breaks</div><h1 style="margin-top:14px">When the morning <em>falls apart</em></h1></div>
+  <table style="left:64px;top:220px;width:1072px">
+    <tr><th style="width:290px">What happens</th><th>What to do</th></tr>
+    <tr><td><b>I hit snooze every time</b></td><td>Alarm across the room, water beside it. Check your bedtime: snoozing usually means too little sleep.</td></tr>
+    <tr><td><b>I went to bed late</b></td><td>Keep the wake time, run the 15-minute version, and get to bed on time tonight. Don't sleep in by hours.</td></tr>
+    <tr><td><b>Kids, shifts or a newborn</b></td><td>Do the thinking the night before, and keep a 5-minute version: water, light, write the one task.</td></tr>
+    <tr><td><b>I picked up my phone in bed</b></td><td>The phone was within reach. Move the charger tonight; that one change fixes most of it.</td></tr>
+    <tr><td><b>Weekends undo everything</b></td><td>Keep wake time within about an hour. Run a relaxed version of the sequence; skip the work block.</td></tr>
+    <tr><td><b>I missed two days</b></td><td>Never miss three. Restart with the 15-minute version tomorrow; a short run beats a perfect plan.</td></tr>
+  </table>
+</section>
+
+<!-- 16 · NEW · worked example -->
+<section class="pg" data-t="07:45" data-sun="1050">
+  <div style="left:64px;top:84px;width:560px"><div class="k">Worked example</div><h1 style="margin-top:14px">From four snoozes to <em>a first win</em></h1>
+    <p style="margin-top:14px">Picture someone who snoozes four times, scrolls for 25 minutes in bed and starts work already behind.</p>
+    <div class="act" style="margin-top:28px"><div class="t">What changed</div><p>Not willpower. The phone left the bedroom, the alarm crossed the room, and one card got written every night.</p></div></div>
+  <div style="left:660px;top:90px;width:476px;display:grid;gap:12px">
+    <div class="glass"><div class="t">Night 1</div><p>Phone charges in the kitchen. Clothes out. A cheap alarm clock across the room, water next to it.</p></div>
+    <div class="glass"><div class="t">Week 1</div><p>Same 07:15 alarm. One goal only: no phone for 30 minutes. Curtains open, water, kettle on.</p></div>
+    <div class="glass"><div class="t">Week 2</div><p>Adds a 10-minute walk and writes the day's one task on a card before opening email.</p></div>
+    <div class="glass"><div class="t">Week 3</div><p>Alarm to 07:00, bedtime to 22:45. First focus block now starts at 08:30, nine days without snooze.</p></div>
+  </div>
+</section>
+
+<!-- 17 · NEW · design your morning worksheet -->
+<section class="pg nosun" data-t="07:50">
+  <div style="left:64px;top:84px;width:380px"><div class="k">Your turn</div><h1 style="margin-top:14px">Design <em>your</em> morning</h1>
+    <p style="margin-top:14px">Fill this in tonight. It takes ten minutes, and it's the difference between reading about a routine and having one.</p></div>
+  <div class="paper" style="left:480px;top:70px;width:656px;height:540px;padding:28px 32px;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;align-content:start">
+    <div><div class="lb">My wake time (7 days)</div><div class="line"></div></div>
+    <div><div class="lb">Lights out</div><div class="line"></div></div>
+    <div><div class="lb">Wind-down starts</div><div class="line"></div></div>
+    <div><div class="lb">Phone charges in</div><div class="line"></div></div>
+    <div style="grid-column:1/3"><div class="lb">My sequence (in order)</div><div class="line"></div><div class="line"></div></div>
+    <div><div class="lb">Movement</div><div class="line"></div></div>
+    <div><div class="lb">Learning</div><div class="line"></div></div>
+    <div><div class="lb">Breakfast default</div><div class="line"></div></div>
+    <div><div class="lb">MIT #1 starts at</div><div class="line"></div></div>
+    <div style="grid-column:1/3"><div class="lb">My 15-minute version for hard days</div><div class="line"></div></div>
+  </div>
+</section>
+
+<!-- 18 · NEW · 14-day install -->
+<section class="pg" data-t="07:55" data-sun="1080">
+  <div style="left:64px;top:84px;width:800px"><div class="k">Install</div><h1 style="margin-top:14px">Fourteen days to <em>a new default</em></h1></div>
+  <div style="left:64px;top:210px;width:1072px;display:grid;grid-template-columns:repeat(7,1fr);gap:10px">
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 1</div><p class="sm">Fill in the worksheet. Move the phone charger.</p></div>
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 2</div><p class="sm">Alarm across the room. Water by it.</p></div>
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 3</div><p class="sm">Add light: curtains or outside.</p></div>
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 4</div><p class="sm">Add 10 minutes of movement.</p></div>
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 5</div><p class="sm">First 3-line morning page.</p></div>
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 6</div><p class="sm">MITs before 8. Block #1.</p></div>
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 7</div><p class="sm">Review. First 15-min shift.</p></div>
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 8</div><p class="sm">Add 15 minutes of learning.</p></div>
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 9</div><p class="sm">Breakfast default chosen.</p></div>
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 10</div><p class="sm">Second 15-min shift.</p></div>
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 11</div><p class="sm">Try the 15-minute version once.</p></div>
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 12</div><p class="sm">Phone off until MIT #1 starts.</p></div>
+    <div class="glass" style="height:150px;padding:14px"><div class="t">Day 13</div><p class="sm">Weekend test: within an hour.</p></div>
+    <div class="glass" style="height:150px;padding:14px;border-top-color:#E6EFFF"><div class="t" style="color:#E6EFFF">Day 14</div><p class="sm">Score the scorecard. Keep what worked.</p></div>
+  </div>
+</section>
+
+<!-- 19 · NEW · scorecard -->
+<section class="pg nosun" data-t="08:00">
+  <div style="left:64px;top:84px;width:380px"><div class="k">Keep it running</div><h1 style="margin-top:14px">The weekly <em>scorecard</em></h1>
+    <p style="margin-top:14px">Tick each day you hit it. Five or more ticks on a line means it's working. Fewer than three: make that step smaller.</p></div>
+  <div class="paper" style="left:470px;top:84px;width:666px;padding:22px 26px">
+    <table id="score"></table>
+  </div>
+</section>
+
+<!-- 20 · original · close -->
+<section class="pg" data-t="08:30" data-sun="600">
+  <div style="left:64px;top:84px;width:1072px;text-align:center"><div class="k">The finish</div><h1 style="margin-top:14px;font-size:52px">Your morning, your momentum, <em>your mastery</em></h1></div>
+  <div style="left:120px;top:240px;width:960px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center">
+    <div><div class="big">1</div><h3 style="margin-top:10px">hour of power</h3><p class="sm" style="margin-top:4px">The first hour shapes the rest.</p></div>
+    <div><div class="big">66</div><h3 style="margin-top:10px">days, on average</h3><p class="sm" style="margin-top:4px">for a new routine to feel automatic.<br><span class="src">Lally et al., 2010</span></p></div>
+    <div><div class="big">100<span style="font-size:60px">%</span></div><h3 style="margin-top:10px">your call</h3><p class="sm" style="margin-top:4px">You decide how each morning begins.</p></div>
+  </div>
+  <p class="lede" style="left:200px;top:510px;width:800px;text-align:center">Start tomorrow. Charge the phone outside. Wake 15 minutes earlier. Water, light, move, plan. <em style="color:#8DB5FF">Success isn't an accident: it's built one morning at a time.</em></p>
+</section>
+
+<script>
+/* scorecard rows */
+(function () { var rows = ['Lights out on time', 'Phone outside the bedroom', 'Feet down at the alarm', 'Water + light', 'Moved 10+ minutes', '3-line page', 'MIT #1 started before email', 'Learned 15+ minutes'];
+  var days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], th = days.map(function (d) { return '<th style="color:#397DFF;border-color:#9AA8C0;text-align:center;width:44px">' + d + '</th>'; }).join('');
+  var t = '<tr><th style="color:#397DFF;border-color:#9AA8C0">This week</th>' + th + '</tr>' + rows.map(function (r) { return '<tr><td style="color:#171D29;border-color:#C9D1DE;font-weight:400">' + r + '</td>' + days.map(function () { return '<td style="border-color:#C9D1DE;text-align:center"><span class="chk"></span></td>'; }).join('') + '</tr>'; }).join('');
+document.getElementById('score').innerHTML = t; })();
+</script>
+</body></html>
