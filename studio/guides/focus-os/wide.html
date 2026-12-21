@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Focus OS: Eliminate Distractions and Execute Daily</title>
+<link rel="stylesheet" href="../_book/wide.css">
+<script src="../_book/book.js"></script><script src="../_book/wide.js"></script></head>
+<body><script>
+const C = B.C, ws = W.ws;
+W.build({
+  short: 'The Focus OS', coverSlot: 'stand-in', coverArt: 'focus-os', coverTitle: 'The Focus OS: Eliminate Distractions and Execute Daily',
+  tocIntro: 'An operating system for attention: choose what matters, block time for it, stop paying the switching tax, quiet the noise and review every week.',
+  intro: { toc: 'Why being busy isn\'t the same as moving forward', kick: '00 <span>/ Start here</span>', h: 'Busy is not the same as <em>moving forward</em>',
+    lede: 'You can spend a whole day answering messages, attending meetings and finishing small tasks without moving one important goal forward.',
+    rail: [['Research', 'Gloria Mark, who studies attention at work, reports in <i>Attention Span</i> (2023) that people\'s attention on a single screen now averages under a minute before switching.'], ['Key idea', 'Focus is less a talent than a set of defaults: what you work on, when, and what can reach you while you do.']],
+    body: `<p class="dc">Being busy has become almost the same as being productive. A full calendar, constant notifications and a long to-do list can make anyone feel as if they're doing important work. But activity and progress are different things. Many people end the day exhausted and still haven't touched the work that would make the biggest difference.</p>
+      <p>The problem isn't usually laziness or a lack of time. It's that attention gets spent in small pieces, on whatever is loudest, and the important work needs a large, unbroken piece. This guide is about protecting that piece.</p>
+      <h3>The five parts of the Focus OS</h3>
+      <ol class="b"><li><b>Priorities.</b> One to three outcomes a day, chosen on purpose.</li><li><b>Focus blocks.</b> Time reserved for those outcomes, in the calendar.</li><li><b>The switching tax.</b> Why jumping between tasks costs more than it seems, and how to batch.</li><li><b>Noise control.</b> Notifications and devices set up to serve you.</li><li><b>The weekly review.</b> Thirty minutes that keep the whole system honest.</li></ol>
+      <p>Install them in order. Each one makes the next easier, and together they turn focus from something you hope for into something your week is built around.</p>` },
+  chapters: [
+    { tocTitle: 'The 1–3 priority rule', tocLine: 'Fewer goals, more progress', kicker: 'Chapter 01 · Priorities', title: 'The 1–3<br><em>priority rule</em>', thesis: "If everything is a priority, nothing is. Pick one to three outcomes a day, and let the rest wait its turn.",
+      art: (fy) => [0, 1, 2, 3, 4].map((i) => B.box(110 + i * 88, fy, 60, 60 + (i === 2 ? 50 : 0), 20, { glow: i === 2, front: i === 2 ? 'url(#liquid)' : 'url(#panel)', noShadow: i !== 2 })).join('') + `<polygon points="290,0 350,0 420,${fy} 260,${fy}" fill="${C.glow}" opacity=".08"/>`,
+      read: { kick: '01 <span>/ Priorities</span>', h: 'Important is not the same as <em>urgent</em>',
+        rail: [['Origin', 'The urgent/important matrix is often called the Eisenhower matrix and was popularised by Stephen Covey.'], ['Key idea', 'Urgent things shout. Important things wait quietly, until they become emergencies.']],
+        body: `<p class="dc">Most days are run by urgency. Messages, requests and small fires feel pressing, so they get done first. Meanwhile the important work, the proposal, the skill, the project that would change things, never feels urgent until a deadline makes it so.</p>
+          <h3>Sort by two questions</h3>
+          <p>For any task ask: <b>is it important</b> (does it move a real goal forward)? And <b>is it urgent</b> (does it need doing today)? That gives four groups: important and urgent (do now), important but not urgent (schedule and protect), urgent but not important (keep brief or delegate), and neither (drop).</p>
+          <p>The quadrant that changes lives is the second one: <b>important but not urgent</b>. It's where skills, health, relationships and long projects live, and it's the first to be sacrificed on a busy day.</p>
+          <h3>The 1–3 rule</h3>
+          <p>Each day, choose one to three outcomes, mostly from the important quadrants. Write them where you'll see them. One of them gets your first focus block. If the day goes sideways, the first one still gets done.</p>
+          <h3>Say no, or "not yet"</h3>
+          <p>Every yes spends attention. Before accepting a task, ask what it will displace. "Not this week, but I can do it Monday" is often the most useful sentence in a working day.</p>
+          <div class="pull">You can do anything. <em>Not everything, and not at once.</em></div>` },
+      model: { h: 'Sort before you <em>start</em>', fig: W.matrix({ xl: 'MORE URGENT →', yl: '← MORE IMPORTANT', q: [['DO NOW', 1, 1, 0], ['SCHEDULE + PROTECT', 0, 1, 1], ['KEEP BRIEF', 1, 0, 0], ['DROP', 0, 0, 0]], dots: [['Proposal due Friday', .38, .86, 22, 1], ['Learning a key skill', .14, .74, 18, 1], ['Client emergency', .86, .9, 16, 1], ['Most email', .82, .26, 16, 0], ['Status meeting', .66, .36, 12, 0], ['News + feeds', .2, .1, 12, 0]] }),
+        cap: 'Illustrative tasks placed by importance and urgency. The top-left quadrant is where progress is made and the first to be neglected.',
+        side: `<p>Notice how many everyday tasks sit low on importance: most email, many meetings, news and feeds. They feel like work, but they rarely move a goal.</p><p>Your daily one to three should come mainly from the <b>top half</b>, with at least one from the top-left: important work that nobody is chasing you for yet.</p>
+          <div class="box"><span class="tag">The test</span><p>"If I only did this today, would I be satisfied?" If yes, it's a priority. If not, it's a could.</p></div>` },
+      kase: { h: 'Choosing three', who: '…has a list of 23 tasks on Monday morning and no idea where to start.',
+        tl: [['Sort', 'Thirteen are neither important nor urgent; seven are urgent but minor; three matter.'], ['Pick', 'Today: finish the pricing page (important, not urgent), reply to the client issue (urgent and important), book the dentist (two minutes).'], ['Block', 'Pricing page gets 9:00 to 10:30. The client reply at 10:30. The rest waits.'], ['End of day', 'Three done. The list of 23 is still there, but the one that mattered most has moved.']] },
+      ws: { title: 'Your <em>priority</em> sort', mins: '15 minutes', intro: 'Brain-dump every task in your head. Place each in a quadrant, then choose today\'s one to three.',
+        body: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink)">${['Important + urgent · do now', 'Important, not urgent · schedule', 'Urgent, not important · keep brief', 'Neither · drop'].map((t, i) => `<div style="padding:8px 10px;height:118px;border-${i % 2 ? 'left' : 'right'}:1px solid #B5C0D2;border-${i < 2 ? 'bottom' : 'top'}:1px solid #B5C0D2"><div class="mono" style="font-size:8px;color:${i === 1 ? 'var(--blue)' : '#5b6780'}">${t}</div></div>`).join('')}</div>` + W.wsGrid('40px 1fr', ['#', "Today's one to three"], [['1', ''], ['2', ''], ['3', '']], 28) } },
+
+    { tocTitle: 'Deep focus blocks', tocLine: 'Time reserved for what matters', kicker: 'Chapter 02 · Blocks', title: 'Deep focus<br><em>blocks</em>', thesis: "Important work doesn't happen in the gaps. It happens in time you reserve for it in advance, and defend.",
+      art: (fy) => B.clock(320, fy - 210, 130, 9, 0, { arc: [0, 22] }) + `<rect x="250" y="${fy - 66}" width="140" height="66" fill="url(#metalV)"/>`,
+      read: { kick: '02 <span>/ Focus blocks</span>', h: 'Put focus <em>in the calendar</em>',
+        rail: [['Research', 'Cal Newport\'s <i>Deep Work</i> (2016) argues that distraction-free concentration is becoming both rarer and more valuable.'], ['Method', 'The Pomodoro Technique (Francesco Cirillo) uses 25-minute focused intervals with short breaks.']],
+        body: `<p class="dc">If your calendar only shows meetings, then everything else, including your most important work, is scheduled into "whenever there's time". And there's never time, because the gaps fill with messages and small tasks.</p>
+          <h3>Block it like a meeting</h3>
+          <p>Reserve time for your priorities as if they were appointments with someone important. Name the block after the outcome: "Draft pricing page", not "focus". Same time on most days, ideally when your energy is highest, often the morning.</p>
+          <h3>Choose a block length you can keep</h3>
+          <ul class="b"><li><b>25 minutes</b> plus a 5-minute break, repeated: a good start if focus feels hard.</li><li><b>60 to 90 minutes</b>: enough for writing, design, analysis or learning.</li><li><b>Two blocks a day</b> is plenty for most people. Quality beats quantity.</li></ul>
+          <h3>Start and end rituals</h3>
+          <p>Begin each block the same way: phone away, one window open, the outcome written on a sticky note. End by writing the very next step, so the following block starts instantly.</p>
+          <h3>Defend the block</h3>
+          <p>When something tries to take it, move it rather than delete it. A block that moves still happens; a block that's given away teaches everyone, including you, that it wasn't real.</p>
+          <div class="pull">What gets scheduled <em>gets done</em>. What doesn't, waits.</div>` },
+      model: { h: 'A blocked <em>day</em>', fig: W.timeline([['9:00', 'Focus block 1', 'The day\'s main outcome. Phone away.', 1], ['10:30', 'Messages', 'Reply in one batch.'], ['11:30', 'Meetings', 'Kept to the afternoon where possible.'], ['14:00', 'Focus block 2', 'The second priority.', 1], ['15:30', 'Admin', 'Small tasks, filed and batched.'], ['17:00', 'Shutdown', 'Next steps written for tomorrow.']]),
+        cap: 'An example structure. Two protected blocks, with messages and admin batched into their own slots.',
+        side: `<p>The shape matters more than the exact times. Big focused work sits in <b>two protected blocks</b>; reactive work is batched into slots between them.</p><p>On days full of meetings, guard at least one block, even if it's only 45 minutes. A single protected block a day adds up to many hours of real progress each month.</p>
+          <div class="box"><span class="tag">Tell people</span><p>Share your block times with your team: "Heads-down 9 to 10:30, I'll reply after." Most people respect a stated boundary.</p></div>` },
+      kase: { h: 'From gaps to blocks', who: '…is a freelance designer whose best work happens late at night because the day is eaten by client messages.',
+        tl: [['Before', 'Design work squeezed between calls; late nights to catch up.'], ['Change', 'Two blocks, 9:00 to 10:30 and 14:00 to 15:30. Clients told replies come at 10:30 and 16:00.'], ['Week 2', 'One client tests the boundary; a polite note restates the reply times. No one leaves.'], ['Month 1', 'Late nights mostly gone. The same work fits into the day, with fewer errors.']] },
+      ws: { title: 'Your <em>block</em> plan', mins: '15 minutes', intro: 'Plan a typical week. Mark your focus blocks first, then fit everything else around them.',
+        body: W.wsGrid('70px repeat(5,1fr)', ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'], [['Block 1', '', '', '', '', ''], ['Block 2', '', '', '', '', ''], ['Messages', '', '', '', '', ''], ['Meetings', '', '', '', '', '']], 34) + ws('My start ritual', '', 1) + ws('My end ritual (write the next step)', '', 1) } },
+
+    { tocTitle: 'Stop paying the switching tax', tocLine: 'Batch the small, protect the big', kicker: 'Chapter 03 · Switching', title: 'Stop paying the<br><em>switching tax</em>', thesis: 'Every time you jump to a quick check, part of your attention stays behind. Batch the small stuff and the big work gets your whole mind.',
+      art: (fy) => B.envelopes(320, fy, 9, 200),
+      read: { kick: '03 <span>/ Switching</span>', h: 'Attention <em>leaves residue</em>',
+        rail: [['Research', 'Sophie Leroy (2009) called it <i>attention residue</i>: after switching tasks, part of our attention stays on the previous one, and performance on the new task suffers.'], ['Research', 'Mark, Gudith &amp; Klocke (2008) found interrupted people compensated by working faster, but with more stress and frustration.']],
+        body: `<p class="dc">Multitasking feels efficient. In practice, most of what we call multitasking is rapid switching: email, document, chat, document, phone, document. Each switch seems free. It isn't.</p>
+          <h3>The hidden cost</h3>
+          <p>When you leave a task unfinished to check something, part of your attention stays on it. Researchers call this attention residue. You return to the main task with less than your full mind, and it takes time to rebuild the thread of your thinking. Do this dozens of times a day and a large share of your best attention leaks away.</p>
+          <p>Interruptions also change how work feels. In one study, interrupted people finished as fast by working faster, but reported more stress and frustration. Busy and frazzled is often the switching tax made visible.</p>
+          <h3>Batch the small things</h3>
+          <ul class="b"><li><b>Messages</b> in two to four set slots a day, not continuously.</li><li><b>Admin</b> (forms, bookings, small replies) in one block, ideally late afternoon.</li><li><b>Calls and meetings</b> clustered together, leaving long stretches free.</li></ul>
+          <h3>Park, don't switch</h3>
+          <p>When a thought or task pops up mid-block, write it on a "parking" list and return to the work. You'll deal with it in the next batch, and your focus stays intact.</p>
+          <div class="pull">A quick check is never quick. <em>It costs the next twenty minutes.</em></div>` },
+      model: { h: 'Scattered versus <em>batched</em>', fig: W.compare(['Scattered', ['Email open all day; checked 30+ times', 'Chat pings answered within a minute', 'Deep work in 10-minute fragments', 'Ends the day tired, main task unfinished']], ['Batched', ['Email at 10:30, 13:30 and 16:30', 'Chat on "do not disturb" during blocks', 'Deep work in two unbroken blocks', 'Ends the day with the main task moved']]),
+        cap: 'The same messages get answered in both columns. In the right-hand column they stop interrupting the important work.',
+        side: `<p>Batching doesn't mean ignoring people. Messages still get answered, usually within a few hours, which is fast enough for almost everything.</p><p>The difference is that <b>your attention isn't chopped into fragments</b>. One long block of real focus is often worth more than a whole day of scattered effort.</p>
+          <div class="box"><span class="tag">Parking list</span><p>Keep a notepad beside you during blocks. Every "oh, I must…" goes on the list, not into a new tab.</p></div>` },
+      kase: { h: 'Counting the switches', who: '…tallies every switch for one morning and is shocked by the number.',
+        tl: [['The count', '47 switches between 9:00 and 12:00: email, chat, phone, news, back to the report.'], ['The fix', 'Email checked at 10:30 and 12:00 only. Chat on do-not-disturb. Phone in a drawer. A parking list on the desk.'], ['Next morning', '6 switches. The report, stuck for a week, gets a full first draft by 11:15.'], ['Habit', 'Batching stays; the tally is repeated once a month as a check-up.']] },
+      ws: { title: 'Switch <em>tally</em>', mins: 'one morning', intro: 'For one morning, make a mark every time you switch task or check something. Then design your batches.',
+        body: `<div style="height:96px;border:1px solid #B5C0D2;margin:6px 0 10px;background:repeating-linear-gradient(90deg,transparent 0 23px,#D3DAE6 23px 24px)"></div>` + W.wsGrid('1fr 1fr', ['What I check', 'Batch times'], [['Email', ''], ['Chat / messages', ''], ['Phone / social', ''], ['Admin', '']], 30) + ws('My parking list lives', '', 1) } },
+
+    { tocTitle: 'Silence the noise', tocLine: 'Notifications and devices that serve you', kicker: 'Chapter 04 · Noise', title: 'Silence the<br><em>noise</em>', thesis: 'Your phone is designed to win your attention. You can redesign how it reaches you in about twenty minutes.',
+      art: (fy) => B.box(220, fy, 200, 90, 50, { glow: 1 }) + B.padlock(320, fy - 90, 100, false),
+      read: { kick: '04 <span>/ Noise</span>', h: 'Notifications are <em>other people\'s priorities</em>',
+        rail: [['Research', 'Ward et al. (2017) found that having a phone on the desk, even switched off, was linked to lower scores on attention tasks; later studies have been mixed, but distance is a cheap precaution.'], ['Key idea', 'Every notification is a small request for your attention. Most don\'t deserve it.']],
+        body: `<p class="dc">Every app on your phone wants your attention, and many are built by teams whose job is to get it. Badges, sounds, banners and vibrations are designed to pull you back. Left on their default settings, they turn your day into a series of interruptions you never agreed to.</p>
+          <h3>The notification audit</h3>
+          <p>Go through every app that can notify you and put it in one of three groups:</p>
+          <ul class="b"><li><b>Keep:</b> calls and messages from a few key people, calendar alerts. Things that genuinely need you now.</li><li><b>Batch:</b> email, work chat, most messages. Turn off alerts and check them in your set slots.</li><li><b>Remove:</b> social media, news, shopping, games. No notifications at all.</li></ul>
+          <h3>Change the physical setup</h3>
+          <p>Distance beats willpower. During focus blocks, the phone goes in another room or a drawer, not face-down on the desk. Move distracting apps off the home screen into a folder. Use focus modes or "do not disturb" on a schedule so it happens automatically.</p>
+          <h3>Make the computer quieter too</h3>
+          <p>Close email and chat during blocks. Turn off desktop pop-ups. Keep one window open. If a site keeps pulling you in, a simple blocker during focus hours removes the temptation.</p>
+          <div class="pull">You don't need a stronger will. <em>You need a quieter phone.</em></div>` },
+      model: { h: 'Three tiers of <em>notification</em>', fig: W.pyramid([['KEEP', 'Calls from a few key people · calendar alerts · urgent work channel. Can reach you anytime.'], ['BATCH', 'Email · work chat · most messages. No alerts; checked in set slots.'], ['REMOVE', 'Social · news · shopping · games · promotions. Notifications off entirely.']]),
+        cap: 'Very little belongs in the top tier. Most apps go in the bottom, where they wait until you choose to open them.',
+        side: `<p>The top tier is deliberately tiny. If everything can interrupt you, nothing can be trusted to. Keep only what truly can't wait.</p><p>The middle tier still gets your attention, <b>on your schedule</b>. The bottom tier gets it only when you decide to visit, which, you may find, is far less often than before.</p>
+          <div class="box"><span class="tag">20 minutes</span><p>Set aside one sitting to do the whole audit. It's one of the highest-return 20 minutes you'll spend this year.</p></div>` },
+      kase: { h: 'A phone audit', who: '…receives around 120 notifications a day and picks up the phone dozens of times without meaning to.',
+        tl: [['Audit', '43 apps allowed to notify. 31 moved to "remove", 9 to "batch", 3 kept.'], ['Setup', 'Focus mode scheduled for 9 to 12 every weekday. Social apps moved off the home screen.'], ['Week 1', 'About 15 notifications a day. A few twitches of "phantom checking".'], ['Week 3', 'The phone lives in a drawer during focus blocks without effort; evenings feel longer.']] },
+      ws: { title: 'Your <em>noise audit</em>', mins: '20 minutes', intro: 'Open your phone settings and sort every app that can notify you. Then set up the physical changes.',
+        body: W.wsGrid('1fr 1fr 1fr', ['Keep', 'Batch', 'Remove'], [['', '', ''], ['', '', ''], ['', '', ''], ['', '', '']], 28) + W.wsGrid('1fr 60px', ['Setup', 'Done'], [['Focus mode on a schedule', '<span class="chk"></span>'], ['Distracting apps off the home screen', '<span class="chk"></span>'], ['Phone away during blocks', '<span class="chk"></span>'], ['Desktop pop-ups off', '<span class="chk"></span>']], 24) } },
+
+    { tocTitle: 'The weekly review', tocLine: 'Thirty minutes that keep it running', kicker: 'Chapter 05 · Review', title: 'The weekly<br><em>review</em>', thesis: 'Systems drift. Thirty minutes a week puts yours back on course before small slips become a lost month.',
+      art: (fy) => B.notebook(320, fy, 380, 6, [0, 1, 2, 4]),
+      read: { kick: '05 <span>/ Review</span>', h: 'Look back, <em>then plan forward</em>',
+        rail: [['Origin', 'David Allen\'s <i>Getting Things Done</i> (2001) made the weekly review a cornerstone of personal productivity.'], ['Key idea', 'The review is where you notice patterns you can\'t see from inside a busy day.']],
+        body: `<p class="dc">Even a good system slowly fills up and drifts. Lists grow, blocks get skipped, notifications creep back. Without a regular check, you only notice when things have already gone wrong. A weekly review catches the drift early.</p>
+          <h3>When and where</h3>
+          <p>Same slot every week: Friday afternoon or Sunday evening are popular. Thirty minutes, with your calendar, task list and notes open. Treat it as a meeting with yourself that doesn't get cancelled.</p>
+          <h3>The review in five steps</h3>
+          <ol class="b"><li><b>Clear.</b> Empty your parking lists, notes and inbox into one task list.</li><li><b>Look back.</b> What got done? Which focus blocks happened? What pulled you off course?</li><li><b>Look ahead.</b> What's coming next week: deadlines, meetings, commitments?</li><li><b>Choose.</b> Pick next week's most important outcome, and the blocks it needs.</li><li><b>Block.</b> Put those blocks in the calendar now, before the week fills up.</li></ol>
+          <h3>Be honest, not harsh</h3>
+          <p>The point isn't to grade yourself. It's to learn. "Three of five blocks happened; Thursday was lost to meetings" is useful information. The fix might be protecting Thursday mornings next week.</p>
+          <div class="pull">A system you review <em>gets better</em>. One you don't, slowly falls apart.</div>` },
+      model: { h: 'The review <em>loop</em>', fig: B.cycle({ w: 640, h: 340, r: 118, center: '30 minutes', sub: 'EVERY WEEK', steps: [['Clear', 'empty every inbox'], ['Look back', 'what happened'], ['Look ahead', 'what\'s coming'], ['Choose', 'the one outcome'], ['Block', 'it in the calendar']] }),
+        cap: 'Five steps, the same order every week. The last step, blocking time, is what turns the review into progress.',
+        side: `<p>The loop ends with action: blocks in next week's calendar. A review that ends with a list but no blocked time is only a nice reflection.</p><p>Keep a short log of each review, two or three lines. After a couple of months you'll see <b>your own patterns</b>: which days get hijacked, which blocks always survive.</p>
+          <div class="box"><span class="tag">Pair it</span><p>Attach the review to something you enjoy: a favourite coffee, a quiet café, a walk afterwards. The reward helps it stick.</p></div>` },
+      kase: { h: 'A review that changed the week', who: '…does a first weekly review after a month of feeling busy but stuck.',
+        tl: [['Look back', 'Only 4 of 10 planned blocks happened. Every miss was on Tuesday or Thursday.'], ['Cause', 'Recurring meetings were scheduled late each morning, cutting blocks in half.'], ['Fix', 'Asked to move both meetings to 14:00. Blocks on those days moved to 8:30 to 10:30.'], ['Next review', '9 of 10 blocks happened. The stuck project is moving again.']] },
+      ws: { title: 'Your <em>weekly review</em>', mins: '30 minutes a week', intro: 'Use this page every week. Answer briefly; the point is to notice and adjust, not to write an essay.',
+        body: W.wsGrid('150px 1fr', [], [['Blocks planned / done', ''], ['What pulled me off course', ''], ['What worked', ''], ['Next week\'s main outcome', ''], ['Blocks booked (days, times)', ''], ['One change for next week', '']], 38) } },
+  ],
+  plan: [['Week 1', 'Priorities', ['Priority sort daily', 'Choose 1–3 each morning', 'Say "not yet" once a day']], ['Week 2', 'Blocks', ['Two blocks booked daily', 'Start + end rituals', 'Tell people your times']], ['Week 3', 'Switching + noise', ['Switch tally one morning', 'Batch messages', 'Notification audit']], ['Week 4', 'Review', ['First weekly review', 'Fix one pattern', 'Day 30 review']]],
+  sumH: 'The Focus OS, <em>on one page</em>',
+  summary: [['Choose one to three', 'Sort by importance and urgency. Protect the important, not-urgent work.'], ['Block the time', 'Name blocks after outcomes. Move them; never give them away.'], ['Stop switching', 'Batch messages and admin. Park stray thoughts on a list.'], ['Quiet the phone', 'Keep, batch or remove every notification. Phone away during blocks.'], ['Review weekly', 'Clear, look back, look ahead, choose, block. Thirty minutes.'], ['Measure progress', 'Count what moved forward, not how busy you were.']],
+  quote: 'Stop measuring your day by how busy you were. <em>Measure what moved forward.</em>',
+  notes: ['<b>Attention span.</b> Gloria Mark, <i>Attention Span</i>, 2023.', '<b>Cost of interruptions.</b> Gloria Mark, Daniela Gudith and Ulrich Klocke, "The Cost of Interrupted Work: More Speed and Stress", <i>CHI</i>, 2008.', '<b>Attention residue.</b> Sophie Leroy, "Why Is It So Hard to Do My Work?", <i>Organizational Behavior and Human Decision Processes</i>, 2009.', '<b>Deep work.</b> Cal Newport, <i>Deep Work</i>, 2016.', '<b>Pomodoro Technique.</b> Francesco Cirillo, <i>The Pomodoro Technique</i>.', '<b>Urgent vs important.</b> Stephen R. Covey, <i>The 7 Habits of Highly Effective People</i>, 1989.', '<b>Phone presence.</b> Adrian Ward et al., "Brain Drain", <i>Journal of the Association for Consumer Research</i>, 2017; later replications have been mixed.', '<b>Weekly review.</b> David Allen, <i>Getting Things Done</i>, 2001.'],
+  end: 'Book tomorrow\'s first focus block.<br><span style="color:#8DB5FF">Name it after the outcome.</span>',
+});
+</script></body></html>

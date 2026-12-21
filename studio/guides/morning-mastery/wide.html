@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Morning Mastery: How the World's Most Successful People Start Their Day</title>
+<link rel="stylesheet" href="../_book/wide.css">
+<script src="../_book/book.js"></script><script src="../_book/wide.js"></script></head>
+<body><script>
+const C = B.C, ws = W.ws;
+W.build({
+  short: 'Morning Mastery', coverSlot: 'stand-in', coverArt: 'morning-mastery', coverTitle: "Morning Mastery: How the World's Most Successful People Start Their Day",
+  tocIntro: 'A morning routine is a system, not a ritual. Five chapters: the night before, the wake-up, movement, a five-minute plan, and a protected first hour.',
+  intro: { toc: 'What a good morning is really for', kick: '00 <span>/ Start here</span>', h: 'Win the morning, <em>shape the day</em>',
+    lede: "The point of a morning routine isn't to wake at 4 am or copy someone famous. It's to start the day on purpose instead of in reaction.",
+    rail: [['Key idea', 'A good morning is one where your priorities get your best energy before the world starts asking for it.'], ['A note', 'People who achieve a lot have very different mornings. What they share is intention, not a wake-up time.']],
+    body: `<p class="dc">Most mornings start with someone else's agenda. The alarm goes, the phone comes out, and within a minute the day is being set by emails, news and notifications. By the time you've showered, your attention has already been spent on things you didn't choose.</p>
+      <p>Look at the routines of people who get a lot done and you'll find no single formula. Some rise early, some don't. What they tend to share is this: <b>the first part of the day is decided in advance</b>, and it's spent on something that matters to them, before the reactive part of life begins.</p>
+      <h3>What this guide covers</h3>
+      <ol class="b"><li><b>The night before</b>: the morning starts with sleep.</li><li><b>The wake-up</b>: a steady time, light and a few simple steps.</li><li><b>Movement</b>: a short dose that lifts energy for hours.</li><li><b>The five-minute plan</b>: decide what matters before anything else does.</li><li><b>The protected hour</b>: your best work before the noise.</li></ol>
+      <h3>A warning about extremes</h3>
+      <p>You don't need to wake at 5 am, take ice baths or run a two-hour ritual. Routines that ignore your sleep, family or job won't last a month. The aim here is a morning that fits <b>your</b> life and still gives you a head start. Begin with one chapter, make it stick, then add the next.</p>` },
+  chapters: [
+    { tocTitle: 'The night before', tocLine: 'Mornings are won in the evening', kicker: 'Chapter 01 · Sleep', title: 'The morning starts<br><em>the night before</em>', thesis: "No routine can fix a morning that begins with too little sleep. The first step of a great morning happens around 10 pm.",
+      art: (fy) => B.moon(330, fy - 260, 74) + B.glassWater(250, fy, 110) + B.box(300, fy, 170, 40, 30, { glow: 1 }),
+      read: { kick: '01 <span>/ Sleep</span>', h: 'Protect the <em>input</em>',
+        rail: [['Research', 'A joint consensus of the American Academy of Sleep Medicine and Sleep Research Society (Watson et al., 2015) recommends at least 7 hours a night for adults.'], ['Key idea', 'Count backwards: wake time minus 8 hours is when you aim to be in bed.']],
+        body: `<p class="dc">The most common reason mornings go wrong has nothing to do with the morning. It's a late night: one more episode, one more scroll, a laptop still open at midnight. Then the alarm feels brutal, the snooze button wins, and the day begins rushed.</p>
+          <p>Sleep is the input every other part of this guide depends on. Adults are generally advised to get <b>at least seven hours</b> a night, and a regular schedule makes it easier to fall asleep and wake up. A brilliant routine on five hours of sleep is still a tired morning.</p>
+          <h3>Set a bedtime, not just an alarm</h3>
+          <p>Most people set a wake-up time and leave bedtime to chance. Reverse it. Choose your wake time, count back about eight hours, and treat that as an appointment. Set an alarm for 30 minutes before it: that's your cue to start winding down.</p>
+          <h3>A 30-minute shutdown</h3>
+          <ul class="b"><li><b>Close the day.</b> Write tomorrow's top three priorities so your mind can let go of them.</li><li><b>Set out tomorrow.</b> Clothes, bag, water by the bed, the book or notebook you'll use.</li><li><b>Dim and disconnect.</b> Lower lights, phone charging outside the bedroom.</li><li><b>Something calm.</b> Reading, a shower, stretching: the same thing most nights, so it becomes a cue for sleep.</li></ul>
+          <div class="pull">Tomorrow morning is decided by what you do <em>tonight at ten</em>.</div>` },
+      model: { h: 'Your <em>24 hours</em>', fig: W.ring([[22, 23, 'Wind-down', 0], [23, 7, 'Sleep · 8 hours', 1], [7, 8, 'Morning routine', 1], [8, 10, 'Protected first block', 0], [10, 22, 'The rest of the day', 0]], { center: '24h', sub: 'EXAMPLE DAY' }),
+        cap: 'An example day for someone waking at 7:00. Shift the whole ring to fit your own wake time and work.',
+        side: `<p>Draw your day as a ring and the trade-offs become obvious. Every hour added to the evening is taken from sleep, and sleep is what powers the morning.</p><p>Notice that the <b>wind-down hour</b> belongs to the morning, not the evening. It's the first step of tomorrow.</p>
+          <div class="box"><span class="tag">Consistency</span><p>Keep wake time within about an hour on weekends. Big weekend swings make Monday morning feel like jet lag.</p></div>` },
+      kase: { h: 'Fixing the night to fix the morning', who: '…wants to start the day with exercise but hits snooze every day and leaves the house rushed.',
+        tl: [['The pattern', 'In bed by 11:30, phone until about 12:45, alarm at 6:30. Under six hours of sleep.'], ['The change', 'Wind-down alarm at 10:15. Phone charges in the kitchen. In bed by 10:45 with a book.'], ['Week 2', 'Asleep before 11:30 most nights. The 6:30 alarm feels possible.'], ['Week 4', 'A 20-minute walk happens on most mornings, with no added willpower.']] },
+      ws: { title: 'Your <em>shutdown</em>', mins: '10 minutes', intro: 'Work back from your wake time, then write the four steps of your evening shutdown in order.',
+        body: W.wsGrid('1fr 1fr 1fr', ['Wake time', 'Bedtime (−8h)', 'Wind-down alarm (−30m)'], [['', '', '']], 40) + W.wsGrid('60px 1fr 90px', ['Step', 'What I do', 'Time'], [['1', '', ''], ['2', '', ''], ['3', '', ''], ['4', '', '']], 34) + ws('What usually keeps me up, and my fix', '', 2) } },
+
+    { tocTitle: 'Wake with intent', tocLine: 'The first 15 minutes', kicker: 'Chapter 02 · Wake-up', title: 'Wake with<br><em>intent</em>', thesis: "The first fifteen minutes set the tone for the next fifteen hours. Decide them in advance and they'll run on autopilot.",
+      art: (fy) => B.clock(320, fy - 200, 120, 6, 30, { arc: [30, 45] }) + `<rect x="250" y="${fy - 60}" width="140" height="60" fill="url(#metalV)"/>`,
+      read: { kick: '02 <span>/ Wake-up</span>', h: 'Fifteen minutes <em>on rails</em>',
+        rail: [['Research', 'Grogginess after waking, called <i>sleep inertia</i>, usually fades within 15 to 60 minutes (Tassi &amp; Muzet, 2000).'], ['Key idea', 'Light, water and movement send a clear "it\'s morning" signal to your body clock.']],
+        body: `<p class="dc">Almost everyone feels slow for a while after waking. That fog has a name, sleep inertia, and it usually lifts within the first half hour or so. That's exactly why the first fifteen minutes shouldn't involve decisions. Put them on rails.</p>
+          <h3>Same time, most days</h3>
+          <p>A consistent wake time is the anchor of the whole routine. Your body clock adjusts to it, and over a few weeks waking gets easier. It matters more than how early the time is.</p>
+          <h3>Get out of bed on the first alarm</h3>
+          <p>Snoozing tends to give you fragments of light, broken sleep rather than real rest. Two tricks help: put the alarm across the room so you must stand to stop it, and have the first step ready, like a glass of water waiting on the side.</p>
+          <h3>A simple wake-up sequence</h3>
+          <ul class="b"><li><b>Stand up</b> on the first alarm and open the curtains: daylight is the strongest morning signal your body clock gets.</li><li><b>Drink water</b> from the glass you set out last night.</li><li><b>Wash and dress</b> straight away, so you're "on" rather than lounging.</li><li><b>No phone</b> until the sequence is done. It can wait fifteen minutes.</li></ul>
+          <p>None of these steps needs motivation once they're habits. That's the goal: a wake-up you could do on your worst morning.</p>` },
+      model: { h: 'The first <em>30 minutes</em>', fig: W.timeline([['6:30', 'Feet down', 'First alarm, across the room. Stand to stop it.', 1], ['6:32', 'Light', 'Curtains open, or a short step outside.'], ['6:35', 'Water', 'The glass set out last night.'], ['6:40', 'Wash + dress', 'Ready for the day, not lounging.'], ['6:50', 'Move', 'Chapter 03.'], ['7:00', 'Plan', 'Chapter 04.', 1]]),
+        cap: 'Example sequence for a 6:30 wake time. Every step is placed the night before, so none needs a decision.',
+        side: `<p>The sequence runs the same way every day. Each step is the cue for the next, so after a few weeks you'll move through it while your mind is still waking up.</p><p>Keep the phone out of it. Once you open it, <b>other people's priorities move into your morning</b>, and the sequence breaks.</p>
+          <div class="box"><span class="tag">Not a morning person?</span><p>Keep the sequence but shift it later. A steady time and the same steps matter more than the hour on the clock.</p></div>` },
+      kase: { h: 'Beating the snooze button', who: '…snoozes three or four times every morning and starts the day already behind.',
+        tl: [['Day 1', 'Phone alarm moves to the chest of drawers across the room. A glass of water is left beside it.'], ['Week 1', 'Standing up to stop the alarm works most days; snoozing drops to once or twice a week.'], ['Week 3', 'Curtains open, water, shower, dressed by 7:05. The sequence runs without thought.'], ['Bonus', 'Twenty minutes gained each morning that used to disappear into the snooze cycle.']] },
+      ws: { title: 'Your <em>wake-up</em> sequence', mins: '10 minutes', intro: 'Write each step, its time and what you will set out the night before so it happens without a decision.',
+        body: W.wsGrid('70px 1fr 1fr', ['Time', 'Step', 'Set out the night before'], [['', '', ''], ['', '', ''], ['', '', ''], ['', '', ''], ['', '', '']], 34) + ws('Where my alarm goes from tonight', '', 1) + ws('When I will first look at my phone', '', 1) } },
+
+    { tocTitle: 'Move your body', tocLine: 'A small dose of energy', kicker: 'Chapter 03 · Movement', title: 'Move your<br><em>body</em>', thesis: "You don't need a full workout before breakfast. Ten to twenty minutes of movement can change how the whole morning feels.",
+      art: (fy) => B.battery(320, fy, 130, .82),
+      read: { kick: '03 <span>/ Movement</span>', h: 'A small dose, <em>every day</em>',
+        rail: [['Guideline', 'WHO (2020) recommends adults get 150 to 300 minutes of moderate activity a week: about 20 to 40 minutes a day.'], ['Key idea', 'Morning is often the easiest slot to keep, because fewer things have gone wrong yet.']],
+        body: `<p class="dc">Movement is one of the most reliable mood and energy boosters available, and it costs nothing. You don't need a gym session at dawn. A brisk walk, a short home routine or some stretching can wake up your body and mind in a way coffee alone can't.</p>
+          <h3>Why the morning slot works</h3>
+          <p>Evening exercise competes with work running late, tiredness and social plans. Morning movement happens before most of those can interfere, which makes it easier to repeat. And repetition, not intensity, is what builds the habit.</p>
+          <h3>Pick a minimum and a target</h3>
+          <ul class="b"><li><b>Minimum (bad days):</b> five minutes of stretching or a walk round the block.</li><li><b>Target (normal days):</b> 15 to 25 minutes: a brisk walk, a run, a short strength routine.</li><li><b>Bonus (good days):</b> a longer session or a class, if time allows.</li></ul>
+          <h3>Make it frictionless</h3>
+          <p>Clothes out the night before. Shoes by the door. The route or routine already chosen, so there's nothing to decide. If you train at home, keep the mat unrolled in the same spot.</p>
+          <h3>Combine it</h3>
+          <p>A walk outside gives you daylight and movement at once. Add a podcast or audiobook you only allow yourself while walking, and the habit comes with its own reward.</p>
+          <div class="pull">Ten minutes of movement beats <em>an hour you keep postponing</em>.</div>` },
+      model: { h: 'How much is <em>enough?</em>', fig: W.hbars([['Weekly guideline, lower end (WHO)', 150, 0], ['Same, as a daily habit', 21, 1], ['Upper end of guideline per week', 300, 0], ['Upper end, as a daily habit', 43, 1], ['Typical morning walk', 20, 1]], { max: 300, row: 60, fmt: (v) => v + ' min' }),
+        cap: 'WHO 2020 guideline for adults: 150 to 300 minutes of moderate activity a week. Split across seven days, about 21 to 43 minutes.',
+        side: `<p>Big weekly numbers become small daily ones. <b>150 minutes a week is about 21 minutes a day</b>, the length of a brisk walk to the shops and back.</p><p>A morning walk on most days, plus a little extra activity at weekends, gets many people to the lower end of the guideline without ever "working out".</p>
+          <div class="box"><span class="tag">Check first</span><p>If you have a health condition or haven't been active for a while, build up gradually and check with a health professional.</p></div>` },
+      kase: { h: 'Making movement stick', who: '…has a gym membership they use twice a month and feels sluggish until lunchtime.',
+        tl: [['Minimum', 'Five minutes of stretching beside the bed. Mat left unrolled.'], ['Target', 'A 20-minute brisk walk after the wake-up sequence, with a podcast saved for walking only.'], ['Week 4', 'Walks happen five days a week; the gym becomes a weekend bonus instead of a guilty obligation.'], ['Noticed', 'Morning slump gone on walking days. That feeling becomes the reward that keeps it going.']] },
+      ws: { title: 'Your <em>movement</em> plan', mins: '10 minutes', intro: 'Set three levels so there is always a version you can do. Then remove every bit of friction you can.',
+        body: W.wsGrid('120px 1fr 80px', ['Level', 'What I do', 'Minutes'], [['Minimum', '', ''], ['Target', '', ''], ['Bonus', '', '']], 42) + ws('What I set out the night before', '', 2) + ws('My walking-only reward (podcast, audiobook, music)', '', 1) } },
+
+    { tocTitle: 'Plan the day in five minutes', tocLine: 'Decide what matters first', kicker: 'Chapter 04 · The plan', title: 'Plan the day in<br><em>five minutes</em>', thesis: "If you don't decide what matters today, your inbox will decide for you. Five minutes with a pen is enough.",
+      art: (fy) => B.notebook(320, fy, 360, 6, [0, 1]),
+      read: { kick: '04 <span>/ The plan</span>', h: 'Three things, <em>one first</em>',
+        rail: [['Key idea', 'A long to-do list feels productive and hides what matters. Three priorities make trade-offs visible.'], ['Origin', 'The "one most important task first" idea appears in many productivity methods; the version here is deliberately simple.']],
+        body: `<p class="dc">Open your messages first thing and you'll spend the morning on whatever arrived overnight. Some of it matters. Much of it is someone else's priority dressed up as urgent. Five minutes of planning before any of that puts you back in charge.</p>
+          <h3>The three-line plan</h3>
+          <p>On paper or in a notes app, write three things that would make today a success. Then circle one: the task that matters most and that you'll do first. That's it. Everything else is a bonus.</p>
+          <h3>Good priorities are</h3>
+          <ul class="b"><li><b>Outcomes, not activities.</b> "Send the proposal" beats "work on proposal".</li><li><b>Finishable today.</b> Break big projects into the next piece that can be done.</li><li><b>Yours.</b> At least one should move your own goals forward, not just keep up with requests.</li></ul>
+          <h3>Look at the calendar</h3>
+          <p>Before you commit, glance at today's meetings and commitments. If you only have two free hours, three huge priorities won't fit. Honest plans get done; fantasy plans get abandoned by 11 am.</p>
+          <h3>Close the loop tonight</h3>
+          <p>In your evening shutdown, tick what got done and draft tomorrow's three. Then the morning plan takes two minutes, because it's only a check.</p>
+          <div class="pull">A plan is a decision made <em>before</em> the day can make it for you.</div>` },
+      model: { h: 'Must, should, <em>could</em>', fig: W.pyramid([['MUST · 1', 'The one task that makes today a success. Done first, in the protected hour.'], ['SHOULD · 2', 'Two more outcomes that move things forward. Done after the first.'], ['COULD · the rest', 'Emails, admin, small requests. Fitted into the gaps, never first.']]),
+        cap: 'The pyramid keeps the most important work at the top, where your best morning energy goes.',
+        side: `<p>Most to-do lists are flat: everything looks equally important, so the easiest tasks get done first. The pyramid forces a ranking.</p><p>One <b>must</b>, two <b>shoulds</b>, and everything else is a <b>could</b>. If the day goes wrong and only the must gets done, the day still counted.</p>
+          <div class="box"><span class="tag">Five-minute rule</span><p>If planning takes longer than five minutes, the list is too long. Cut until it fits.</p></div>` },
+      kase: { h: 'From inbox to intention', who: '…checks email at 7:15 every day and reaches lunch feeling busy but with nothing important done.',
+        tl: [['Before', 'Inbox first, then a stream of replies. The important report slips for the third day running.'], ['New habit', 'After coffee: three lines in a notebook, one circled. Email opens only after the circled task is started.'], ['Day 1', 'The report is drafted by 9:30. Replies sent at 10 still arrive in good time.'], ['Week 3', 'The circled task is done before lunch on most days. Evenings feel calmer.']] },
+      ws: { title: 'Your <em>daily plan</em> page', mins: '5 minutes a day', intro: 'Copy this layout into a notebook, or use it as a daily template. One must, two shoulds, everything else is a could.',
+        body: W.wsGrid('100px 1fr 60px', ['Rank', 'Outcome', 'Done'], [['MUST', '', '<span class="chk"></span>'], ['SHOULD', '', '<span class="chk"></span>'], ['SHOULD', '', '<span class="chk"></span>']], 42) + ws('Could (gaps only)', '', 3) + ws('Calendar check: free hours today', '', 1) } },
+
+    { tocTitle: 'Protect the first hour', tocLine: 'Your best work before the noise', kicker: 'Chapter 05 · Focus', title: 'Protect the<br><em>first hour</em>', thesis: 'Your first focused hour is often your most valuable. Give it to the work that matters, before anyone else can claim it.',
+      art: (fy) => B.phone(250, fy, 220, B.scr.blocks) + B.padlock(410, fy, 110, false),
+      read: { kick: '05 <span>/ Focus</span>', h: 'Owned, <em>not reactive</em>',
+        rail: [['Key idea', 'Most messages can wait an hour. Your best thinking usually can\'t be done in the gaps between them.'], ['Adjust it', 'If your job starts with fixed duties, protect the first hour you control, even if that\'s 30 minutes at your desk.']],
+        body: `<p class="dc">For many people the first focused hour of work is the clearest of the day. Fresh attention, fewer interruptions, a plan already written. Then it gets spent clearing emails, because that feels like getting started. By the time the inbox is quiet, the clear hour has gone.</p>
+          <h3>Make the first hour a block</h3>
+          <p>Put it in your calendar like a meeting: "Deep work: [the must]". Same time every day, so colleagues and family learn it. Close email and chat. Put the phone in another room or a drawer. Open only what the task needs.</p>
+          <h3>Start before you feel ready</h3>
+          <p>The hardest moment is the first two minutes. Lower the bar: "open the document and write the first line" is enough to start. Momentum usually takes over once you're in.</p>
+          <h3>Handle the anxiety of not checking</h3>
+          <ul class="b"><li>Tell people when you're reachable: "I reply to messages from 10 am."</li><li>Let urgent things find you another way, like a phone call from a few key people.</li><li>Notice how rarely anything goes wrong in that hour. That evidence makes the habit easier.</li></ul>
+          <h3>Then let the day in</h3>
+          <p>After the block, open everything. You'll handle messages faster, because the most important work is already moving and there's less hanging over you.</p>` },
+      model: { h: 'Two ways to start <em>work</em>', fig: W.compare(['Reactive first hour', ['Inbox opens at the desk; 40 unread', 'Replies, news, one quick call', 'The important task starts at 11:20', 'Lunch arrives with little to show']], ['Owned first hour', ['Phone away, one window open', 'The must is started within two minutes', 'Messages opened at 10:00, answered in batches', 'Lunch arrives with the day\'s key task done']]),
+        cap: 'Same person, same job, same messages. The difference is which work gets the first hour.',
+        side: `<p>Both columns contain the same amount of work. The only difference is the order, and the order decides <b>which work gets your best attention</b>.</p><p>Reactive mornings feel productive because they're busy. Owned mornings feel calmer and usually achieve more, because the hardest task met the freshest mind.</p>
+          <div class="box"><span class="tag">Start small</span><p>Can't protect an hour? Protect 25 minutes. The principle is the same: the important thing goes first.</p></div>` },
+      kase: { h: 'Claiming the first hour', who: '…works from home and feels permanently behind despite long days at the laptop.',
+        tl: [['Change', '8:30 to 9:30 blocked in the calendar as "Deep work". Chat status: "Replying from 9:30".'], ['Setup', 'Phone in the kitchen drawer, email closed, one document open: the circled task.'], ['Week 1', 'Two minor messages waited an hour; nothing went wrong.'], ['Week 4', 'The most important task is done or well advanced by 9:30 on most days.']] },
+      ws: { title: 'Your <em>protected hour</em>', mins: '10 minutes', intro: 'Choose the block, decide what it is for, and plan exactly how you will keep interruptions out.',
+        body: W.wsGrid('1fr 1fr', ['Time block', 'Days'], [['', '']], 40) + ws('What the block is for (usually the day\'s must)', '', 2) + W.wsGrid('1fr 60px', ['Interruption guard', 'Done'], [['Phone in another room or drawer', '<span class="chk"></span>'], ['Email and chat closed', '<span class="chk"></span>'], ['People told when I\'m reachable', '<span class="chk"></span>'], ['Block in my calendar', '<span class="chk"></span>']], 26) } },
+  ],
+  plan: [['Week 1', 'The night before', ['Set bedtime from wake time', 'Wind-down alarm', 'Phone out of the bedroom']], ['Week 2', 'Wake-up', ['Alarm across the room', 'Same wake time daily', 'Water + light + dressed']], ['Week 3', 'Move + plan', ['Minimum movement daily', 'Three-line plan', 'Circle the must']], ['Week 4', 'First hour', ['Block it in the calendar', 'Phone away', 'Day 30 review']]],
+  sumH: 'The mastered <em>morning</em>',
+  summary: [['Start the night before', 'Bedtime from wake time. A 30-minute wind-down. Phone out of the bedroom.'], ['Wake on rails', 'Same time, first alarm, light, water, dressed. No phone for 15 minutes.'], ['Move a little', 'A minimum, a target and a bonus. Clothes out the night before.'], ['Plan in five', 'One must, two shoulds. Outcomes you can finish today.'], ['Protect the first hour', 'The must goes first, in a calendar block, with interruptions shut out.'], ['Fit it to your life', 'Intention beats an early alarm. Shift the routine, keep the steps.']],
+  quote: "You don't need a perfect morning. You need <em>a decided one</em>.",
+  notes: ['<b>Sleep duration.</b> Nathaniel F. Watson et al., "Recommended Amount of Sleep for a Healthy Adult", joint consensus statement of the AASM and SRS, <i>Sleep</i>, 2015.', '<b>Sleep inertia.</b> Patricia Tassi and Alain Muzet, "Sleep Inertia", <i>Sleep Medicine Reviews</i>, 2000.', '<b>Body clock and light.</b> Till Roenneberg, <i>Internal Time</i>, 2012.', '<b>Physical activity.</b> World Health Organization, <i>Guidelines on Physical Activity and Sedentary Behaviour</i>, 2020.', '<b>Examples.</b> Example times and routines are illustrations; adjust them to your own work, family and health.'],
+  disclaimer: 'This guide is general education, not medical advice. If you have a sleep problem or health condition, speak to a qualified professional. Examples that begin "picture someone who…" are illustrations, not real people.',
+  end: 'Set tonight\'s bedtime.<br><span style="color:#8DB5FF">Tomorrow morning starts in a few hours.</span>',
+});
+</script></body></html>
