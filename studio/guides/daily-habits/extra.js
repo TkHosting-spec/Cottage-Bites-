@@ -1,3 +1,4 @@
+window.THEME = 'dh';
 window.EXTRA = [
   { type: 'divider', after: 'You do not need more discipline', no: '01', kick: 'Part one · The method', title: 'Habits that <em>run themselves</em>', line: 'Design the cue, shrink the action, shape the room and track what you did. Willpower becomes the backup, not the plan.', list: ['The loop', 'Start tiny', 'Environment', 'Anchors', 'Recovery', 'Tracking'], art: 'daily-mountain.jpg' },
   { type: 'why', after: 'Habits that run themselves', title: 'What habit research <em>really found</em>', sub: 'The popular "21 days" figure isn\'t what the studies show. The real numbers are more useful, and more forgiving.',

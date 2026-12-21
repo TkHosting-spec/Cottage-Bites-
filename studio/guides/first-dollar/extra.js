@@ -1,3 +1,4 @@
+window.THEME = 'fd';
 window.EXTRA = [
   { type: 'divider', after: 'Your 24 hours', no: '01', kick: 'Part one · Build and sell', title: 'From idea to <em>a real checkout</em>', line: 'Choose a narrow problem, build a small digital product with AI, give it a professional listing and a working checkout, then tell people.', list: ['Choose', 'Format', 'Build with AI', 'Listing', 'Checkout', 'Promote'], art: 'focus-desk.jpg' },
   { type: 'why', after: 'From idea to a real checkout', title: 'Why small offers <em>sell first</em>', sub: 'Three principles behind every step in this guide. None of them depend on having an audience yet.',

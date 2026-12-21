@@ -1,3 +1,4 @@
+window.THEME = 'fo';
 window.EXTRA = [
   { type: 'divider', after: 'Five parts, one loop', no: '01', kick: 'Part one · The method', title: 'Build the <em>operating system</em>', line: 'Five parts, installed in order. Each one makes the next easier, and together they turn focus into a default rather than a daily fight.', list: ['Choose', 'Block', 'Shield', 'Batch', 'Shut down'], art: 'focus-desk.jpg' },
   { type: 'why', after: 'Build the operating system', title: 'What the research <em>actually says</em>', sub: 'Focus is not a personality trait. It is what happens when your setup stops interrupting you.',

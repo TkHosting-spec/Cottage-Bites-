@@ -1,0 +1,165 @@
+/* THEMES: one visual identity per guide. Applied to inner pages only (.pg); the original covers are never touched. */
+@font-face { font-family: "PR"; src: url("../_book/fonts/prata-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "SS"; font-weight: 400; src: url("../_book/fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "SS"; font-weight: 600; src: url("../_book/fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "SS"; font-weight: 600; font-style: italic; src: url("../_book/fonts/source-serif-4-latin-600-italic.woff2") format("woff2"); }
+@font-face { font-family: "SS"; font-weight: 400; font-style: italic; src: url("../_book/fonts/source-serif-4-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "JM"; font-weight: 400; src: url("../../public/fonts-reel/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JM"; font-weight: 500; src: url("../../public/fonts-reel/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IT"; font-weight: 800; src: url("../../public/fonts-reel/inter-tight-latin-800-normal.woff2") format("woff2"); }
+.dz { position: absolute !important; z-index: 0 !important; pointer-events: none; }
+.dz svg { display: block; width: 100%; height: 100%; }
+.pg.nosky > svg.sky { display: none; }
+
+/* =========================================================== 1 · MILLIONAIRE MINDSET · the private bank */
+.t-mm .pg { background: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(141,181,255,.10), transparent 70%), linear-gradient(180deg, #080A10, #05070B) !important; }
+.t-mm .pg h1 { font-family: "PR", serif; font-weight: 400; letter-spacing: -.005em; font-size: 46px; }
+.t-mm .pg h1 em { font-style: normal; color: #C9D8F2 !important; text-shadow: none !important; border-bottom: 1px solid rgba(201,216,242,.45); }
+.t-mm .pg .kick { color: #AFC3E6; letter-spacing: .38em; display: flex; align-items: center; gap: 14px; }
+.t-mm .pg .kick::after { content: ""; height: 1px; width: 120px; background: linear-gradient(90deg, rgba(175,195,230,.6), transparent); }
+.t-mm .pg .card, .t-mm .pg .step, .t-mm .pg .px-q, .t-mm .pg .px-beat, .t-mm .pg .px-who, .t-mm .pg .px-stat { border-radius: 2px !important; background: rgba(8,10,16,.75) !important; border: 1px solid rgba(201,209,222,.28) !important; box-shadow: inset 0 0 0 4px #07090E, inset 0 0 0 5px rgba(201,209,222,.10) !important; }
+.t-mm .pg .step::before { height: 1px; background: rgba(201,216,242,.6); border-radius: 0; }
+.t-mm .pg .step .n, .t-mm .pg .px-q h3 span { border-radius: 0; background: #07090E; border: 1px solid #AFC3E6; font-family: "PR", serif; box-shadow: none; }
+.t-mm .pg .ic { border-radius: 2px; background: transparent; border: 1px solid rgba(175,195,230,.7); box-shadow: none; }
+.t-mm .pg .ic svg { stroke: #C9D8F2; }
+.t-mm .pg .card h3, .t-mm .pg .step h3, .t-mm .pg .px-q h3 { font-family: "PR", serif; font-weight: 400; letter-spacing: 0; }
+.t-mm .pg .ex { border-radius: 2px; background: rgba(141,181,255,.06); border: 1px solid rgba(201,209,222,.35); box-shadow: none !important; }
+.t-mm .pg th { font-family: "PR", serif; letter-spacing: .14em; color: #AFC3E6; }
+.t-mm .pg td.r, .t-mm .pg .big, .t-mm .pg .px-stat .v { font-family: "PR", serif; font-weight: 400; }
+.t-mm .pg .px-num, .t-mm .pg .px-ref .k { font-family: "PR", serif; font-weight: 400; -webkit-text-stroke: 1px rgba(201,216,242,.6); }
+.t-mm .pg::after { background: rgba(201,209,222,.25) !important; }
+.t-mm .pg .ft { justify-content: center; gap: 40px; }
+
+/* =========================================================== 2 · DAILY HABITS · the field notebook */
+.t-dh .pg { background: radial-gradient(circle, rgba(141,181,255,.16) 1px, transparent 1.4px) 0 0 / 26px 26px, linear-gradient(180deg, #0D1320, #0A0E17) !important; }
+.t-dh .pg h1 { font-weight: 800; letter-spacing: -.035em; }
+.t-dh .pg h1 em { color: #fff !important; text-shadow: none !important; background: linear-gradient(180deg, transparent 58%, rgba(57,125,255,.75) 58%, rgba(57,125,255,.75) 92%, transparent 92%); padding: 0 4px; }
+.t-dh .pg .kick { display: inline-block; align-self: flex-start; padding: 5px 12px 5px 30px; border-radius: 6px; background: #397DFF; color: #fff; font-family: "JM", monospace; letter-spacing: .12em; font-weight: 500; position: relative; }
+.t-dh .pg .kick::before { content: ""; position: absolute; left: 10px; top: 50%; width: 10px; height: 10px; margin-top: -6px; border: 1.5px solid #fff; border-radius: 2px; }
+.t-dh .pg .card, .t-dh .pg .step, .t-dh .pg .px-q, .t-dh .pg .px-beat, .t-dh .pg .px-stat, .t-dh .pg .px-who { border-radius: 18px !important; background: #121A2A !important; border: 1.5px dashed rgba(141,181,255,.32) !important; box-shadow: none !important; }
+.t-dh .pg .step::before { display: none !important; }
+.t-dh .pg .step .n { border-radius: 6px; background: #397DFF; font-family: "JM", monospace; }
+.t-dh .pg li::before { width: 11px; height: 11px; top: 6px; border-radius: 3px; background: none; border: 1.5px solid #8DB5FF; }
+.t-dh .pg .ic { border-radius: 12px; }
+.t-dh .pg .ex { border-radius: 16px; border-style: dashed; }
+.t-dh .pg th, .t-dh .pg .lab, .t-dh .pg .ft { font-family: "JM", monospace; letter-spacing: .12em; }
+
+/* =========================================================== 3 · CONFIDENCE · the stage */
+.t-ca .pg { background: #040507 !important; padding-left: 100px !important; padding-right: 100px !important; }
+.t-ca .pg > .kick, .t-ca .pg > h1, .t-ca .pg > .sub { text-align: center; margin-left: auto; margin-right: auto; }
+.t-ca .pg h1 { text-transform: uppercase; font-weight: 800; letter-spacing: -.01em; font-size: 44px; }
+.t-ca .pg h1 em { color: #fff !important; text-shadow: 0 0 24px rgba(141,181,255,.9), 0 0 60px rgba(57,125,255,.6) !important; }
+.t-ca .pg .kick { color: #8DB5FF; letter-spacing: .5em; }
+.t-ca .pg .card, .t-ca .pg .step, .t-ca .pg .px-q, .t-ca .pg .px-beat, .t-ca .pg .px-stat, .t-ca .pg .px-who { border-radius: 0 !important; background: rgba(4,5,7,.55) !important; border: 1px solid rgba(141,181,255,.45) !important; box-shadow: 0 0 22px -6px rgba(57,125,255,.5), inset 0 0 30px -18px rgba(141,181,255,.5) !important; }
+.t-ca .pg .step::before { height: 2px; background: #8DB5FF; box-shadow: 0 0 12px #397DFF; border-radius: 0; }
+.t-ca .pg .ic { background: transparent; border: 1.5px solid #8DB5FF; box-shadow: 0 0 16px rgba(57,125,255,.7); }
+.t-ca .pg .ex { border-radius: 0; }
+.t-ca .pg::after { display: none !important; }
+.t-ca .pg .ft { justify-content: center; gap: 30px; }
+
+/* =========================================================== 4 · SELF-SABOTAGE · the loop */
+.t-ss .pg { background: linear-gradient(135deg, #0B0E16, #07080D) !important; }
+.t-ss .pg h1 em { color: #fff !important; text-shadow: none !important; text-decoration: underline; text-decoration-color: #397DFF; text-decoration-thickness: 4px; text-underline-offset: 7px; text-decoration-style: wavy; }
+.t-ss .pg .kick { display: flex; align-items: center; gap: 10px; color: #8DB5FF; }
+.t-ss .pg .kick::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #397DFF; border-top-color: transparent; transform: rotate(45deg); }
+.t-ss .pg .card, .t-ss .pg .step, .t-ss .pg .px-q, .t-ss .pg .px-beat, .t-ss .pg .px-stat, .t-ss .pg .px-who { border-radius: 4px 22px 22px 4px !important; background: linear-gradient(90deg, rgba(57,125,255,.13), rgba(16,20,31,.9) 30%) !important; border: 1px solid rgba(201,209,222,.10) !important; border-left: 3px solid #397DFF !important; }
+.t-ss .pg .step::before { display: none !important; }
+.t-ss .pg .step .n { background: #07080D; border: 2px solid #397DFF; border-right-color: transparent; }
+.t-ss .pg .ex { border-radius: 4px 22px 22px 4px; border-left: 3px solid #8DB5FF; }
+
+/* =========================================================== 5 · MORNING MASTERY · dawn (light) */
+.t-ms .pg { background: radial-gradient(ellipse 60% 45% at 78% 108%, rgba(57,125,255,.30), transparent 70%), radial-gradient(ellipse 90% 40% at 50% 110%, rgba(141,181,255,.35), transparent 75%), linear-gradient(180deg, #F7F9FD 0%, #EEF2F9 55%, #DFE7F5 100%) !important; color: #2A3448; }
+.t-ms .pg h1 { font-family: "SS", serif; font-weight: 600; color: #0B0E14 !important; letter-spacing: -.02em; }
+.t-ms .pg h1 em { font-style: italic; color: #2F6BEB !important; text-shadow: none !important; }
+.t-ms .pg .kick { color: #2F6BEB; }
+.t-ms .pg p, .t-ms .pg li, .t-ms .pg td { color: #3A4660; }
+.t-ms .pg p b, .t-ms .pg li b, .t-ms .pg td b { color: #0B0E14; }
+.t-ms .pg .sub { color: #1B2436; font-family: "SS", serif; }
+.t-ms .pg .card, .t-ms .pg .step, .t-ms .pg .px-q, .t-ms .pg .px-beat, .t-ms .pg .px-stat, .t-ms .pg .px-who, .t-ms .pg .px-mis .a { background: #FFFFFF !important; border: 1px solid #D5DDEA !important; box-shadow: 0 14px 30px -20px rgba(11,14,20,.35) !important; }
+.t-ms .pg .card h3, .t-ms .pg .step h3, .t-ms .pg .px-q h3, .t-ms .pg .px-stat .v { color: #0B0E14; font-family: "SS", serif; }
+.t-ms .pg .card p, .t-ms .pg .step p, .t-ms .pg .px-q p, .t-ms .pg .px-beat p, .t-ms .pg .px-stat .l, .t-ms .pg .px-who p, .t-ms .pg .px-mis .a { color: #4A5670 !important; }
+.t-ms .pg .card .lab, .t-ms .pg .px-who .lab, .t-ms .pg .px-beat h3 { color: #2F6BEB; }
+.t-ms .pg .px-who .lesson { color: #0B0E14; border-top-color: #D5DDEA; }
+.t-ms .pg .px-stat::before { display: none !important; }
+.t-ms .pg .px-stat .v small { color: #2F6BEB; }
+.t-ms .pg .px-mis .b { background: rgba(57,125,255,.10); border-color: #9DBBF5; color: #13203D; }
+.t-ms .pg .px-mis .b b { color: #2F6BEB; }
+.t-ms .pg .ex { background: rgba(57,125,255,.09); border-color: #A9C3F4; box-shadow: none !important; }
+.t-ms .pg .ex p { color: #1B2A4A; }
+.t-ms .pg .ex b { color: #0B0E14; }
+.t-ms .pg th { color: #2F6BEB; border-bottom-color: #B5C0D2; }
+.t-ms .pg td { border-bottom-color: #D5DDEA; }
+.t-ms .pg td.r { color: #0B0E14; }
+.t-ms .pg .ft { color: #6A7690; }
+.t-ms .pg .ft b { color: #2F6BEB; }
+.t-ms .pg::after { background: linear-gradient(90deg, transparent, rgba(47,107,235,.35) 20%, rgba(47,107,235,.35) 80%, transparent) !important; }
+.t-ms .pg::before { display: none !important; }
+.t-ms .pg .art { border-color: #D5DDEA; box-shadow: 0 18px 40px -22px rgba(11,14,20,.5); }
+.t-ms .pg .px-ref .k, .t-ms .pg .px-num { -webkit-text-stroke: 1.2px #2F6BEB; }
+.t-ms .pg.px-div .px-art::after { background: linear-gradient(90deg, #F4F7FC 0%, rgba(244,247,252,.85) 22%, rgba(244,247,252,.1) 62%, transparent) !important; }
+.t-ms .pg.px-div .px-line { color: #3A4660; }
+.t-ms .pg.px-div .px-list span { color: #13203D; border-color: #9DBBF5; background: rgba(57,125,255,.08); }
+.t-ms .pg.px-quote .px-bg img { opacity: .5; }
+.t-ms .pg.px-quote .px-bg::after { background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(247,249,253,.75), rgba(238,242,249,.97)); }
+.t-ms .pg .tag { color: #2F6BEB; }
+
+/* =========================================================== 6 · THE FOCUS OS · the operating system */
+.t-fo .pg { background: linear-gradient(rgba(141,181,255,.045) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(141,181,255,.045) 1px, transparent 1px) 0 0 / 40px 40px, #07090E !important; padding-top: 86px !important; padding-bottom: 84px !important; }
+.t-fo .pg .kick { font-family: "JM", monospace; text-transform: none; letter-spacing: .02em; font-size: 13px; color: #8DB5FF; font-weight: 500; }
+.t-fo .pg .kick::before { content: "> "; color: #397DFF; }
+.t-fo .pg h1 { font-weight: 600; letter-spacing: -.025em; }
+.t-fo .pg h1::after { content: ""; display: inline-block; width: 14px; height: 36px; margin-left: 8px; vertical-align: -4px; background: #397DFF; box-shadow: 0 0 14px rgba(57,125,255,.8); }
+.t-fo .pg h1 em { color: #8DB5FF !important; text-shadow: none !important; }
+.t-fo .pg .card, .t-fo .pg .step, .t-fo .pg .px-q, .t-fo .pg .px-beat, .t-fo .pg .px-stat, .t-fo .pg .px-who { border-radius: 6px !important; background: #0C1019 !important; border: 1px solid rgba(141,181,255,.22) !important; box-shadow: 0 0 0 1px rgba(7,9,14,1), 0 12px 30px -18px rgba(0,0,0,1) !important; }
+.t-fo .pg .step::before { height: 22px; border-radius: 6px 6px 0 0; background: rgba(141,181,255,.08); border-bottom: 1px solid rgba(141,181,255,.18); }
+.t-fo .pg .step { padding-top: 34px; }
+.t-fo .pg .step .n { top: 3px; left: 22px; transform: none; width: auto; height: 16px; padding: 0; background: none; box-shadow: none; font-family: "JM", monospace; font-size: 11px; color: #8DB5FF; }
+.t-fo .pg .step .n::before { content: "task_0"; }
+.t-fo .pg .ic { border-radius: 6px; }
+.t-fo .pg th, .t-fo .pg .lab, .t-fo .pg .ft, .t-fo .pg .tag, .t-fo .pg td.r, .t-fo .pg .px-stat .src { font-family: "JM", monospace; letter-spacing: .04em; }
+.t-fo .pg .ex { border-radius: 6px; font-family: inherit; }
+.t-fo .pg::after { display: none !important; }
+
+/* =========================================================== 7 · ZERO-DECISION · the blueprint */
+.t-zd .pg { background: linear-gradient(rgba(201,216,242,.11) 1px, transparent 1px) 0 0 / 100px 100px, linear-gradient(90deg, rgba(201,216,242,.11) 1px, transparent 1px) 0 0 / 100px 100px, linear-gradient(rgba(201,216,242,.045) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, rgba(201,216,242,.045) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(160deg, #0D1B42, #0A1330 60%, #08102A) !important; }
+.t-zd .pg h1 { font-weight: 300; letter-spacing: -.035em; font-size: 50px; }
+.t-zd .pg h1 em { color: #fff !important; font-weight: 600; text-shadow: none !important; }
+.t-zd .pg .kick { font-family: "JM", monospace; color: #C9D8F2; letter-spacing: .18em; display: flex; align-items: center; gap: 10px; }
+.t-zd .pg .kick::before, .t-zd .pg .kick::after { content: ""; height: 9px; width: 40px; border: 1px solid rgba(201,216,242,.55); border-top: 0; border-bottom: 0; background: linear-gradient(rgba(201,216,242,.55), rgba(201,216,242,.55)) center / 100% 1px no-repeat; }
+.t-zd .pg .card, .t-zd .pg .step, .t-zd .pg .px-q, .t-zd .pg .px-beat, .t-zd .pg .px-stat, .t-zd .pg .px-who, .t-zd .pg .px-mis .a, .t-zd .pg .px-mis .b { border-radius: 0 !important; background: rgba(10,19,48,.82) !important; border: 1px solid rgba(201,216,242,.5) !important; box-shadow: none !important; }
+.t-zd .pg .step::before { display: none !important; }
+.t-zd .pg .step .n { border-radius: 0; background: #0A1330; border: 1px solid #C9D8F2; box-shadow: none; font-family: "JM", monospace; }
+.t-zd .pg .ic { background: transparent; border: 1px solid #C9D8F2; box-shadow: none; }
+.t-zd .pg .ex { border-radius: 0; background: rgba(57,125,255,.16); border: 1px dashed rgba(201,216,242,.6); box-shadow: none !important; }
+.t-zd .pg th, .t-zd .pg .lab, .t-zd .pg .ft, .t-zd .pg .tag { font-family: "JM", monospace; letter-spacing: .1em; color: #C9D8F2; }
+.t-zd .pg th { border-bottom-color: rgba(201,216,242,.6); }
+.t-zd .pg td { border-bottom-color: rgba(201,216,242,.18); }
+.t-zd .pg::after, .t-zd .pg::before { display: none !important; }
+
+/* =========================================================== 8 · THE INVISIBLE SKILL · the ascent */
+.t-is .pg { background: radial-gradient(ellipse 80% 55% at 70% 115%, rgba(57,125,255,.22), transparent 70%), linear-gradient(180deg, #0A0D15, #06080C) !important; padding-top: 74px !important; }
+.t-is .pg h1 { font-weight: 700; }
+.t-is .pg h1 em { color: #A9C6FF !important; }
+.t-is .pg .kick { color: #8DB5FF; }
+.t-is .pg .kick::before { content: "▲ "; color: #397DFF; }
+.t-is .pg .card, .t-is .pg .step, .t-is .pg .px-q, .t-is .pg .px-beat, .t-is .pg .px-stat, .t-is .pg .px-who { border-radius: 3px !important; background: linear-gradient(180deg, rgba(57,125,255,.10), rgba(8,10,16,.92) 45%) !important; border: 0 !important; border-top: 2px solid #8DB5FF !important; box-shadow: 0 20px 40px -26px rgba(0,0,0,1) !important; }
+.t-is .pg .step::before { display: none !important; }
+.t-is .pg .step .n { border-radius: 2px; transform: translateX(-50%) rotate(45deg); }
+.t-is .pg .step .n { color: transparent; }
+.t-is .pg .ex { border-radius: 3px; border: 0; border-top: 2px solid #8DB5FF; }
+
+/* =========================================================== 9 · FIRST ONLINE DOLLAR · the launch */
+.t-fd .pg { background: radial-gradient(ellipse 55% 60% at 0% 0%, rgba(57,125,255,.42), transparent 70%), radial-gradient(ellipse 50% 50% at 100% 100%, rgba(57,125,255,.22), transparent 70%), #080B16 !important; padding-top: 80px !important; }
+.t-fd .pg h1 { font-weight: 800; letter-spacing: -.04em; }
+.t-fd .pg h1 em { color: #fff !important; text-shadow: none !important; background: #397DFF; padding: 0 12px 2px; border-radius: 12px; }
+.t-fd .pg .kick { color: #fff; opacity: .85; }
+.t-fd .pg .card, .t-fd .pg .step, .t-fd .pg .px-q, .t-fd .pg .px-beat, .t-fd .pg .px-stat, .t-fd .pg .px-who { border-radius: 24px !important; background: linear-gradient(160deg, #18264F, #0E1528 70%) !important; border: 1px solid rgba(141,181,255,.25) !important; box-shadow: 0 24px 50px -28px rgba(57,125,255,.7) !important; }
+.t-fd .pg .step::before { display: none !important; }
+.t-fd .pg .step .n { background: #fff; color: #0B1530; box-shadow: 0 0 0 4px rgba(57,125,255,.5); }
+.t-fd .pg .ic { border-radius: 12px; background: #397DFF; }
+.t-fd .pg .ex { border-radius: 22px; background: linear-gradient(90deg, #397DFF, #2A62D9); border: 0; }
+.t-fd .pg .ex p, .t-fd .pg .ex b { color: #fff; }
+.t-fd .pg .ex .ic { background: #fff; }
+.t-fd .pg .ex .ic svg { stroke: #397DFF; }
+.t-fd .pg .tag { border-radius: 6px 999px 999px 6px; background: rgba(57,125,255,.2); }
+.t-fd .pg::after { display: none !important; }

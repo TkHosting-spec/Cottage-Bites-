@@ -1,3 +1,4 @@
+window.THEME = 'ms';
 window.EXTRA = [
   { type: 'divider', after: 'It is not about 5 a.m.', no: '01', kick: 'Part one · The principles', title: 'A morning <em>you\'ll keep</em>', line: 'Five principles that work at 5:30 or 8:00. The clock matters less than the sequence, and the sequence starts the night before.', list: ['Win the night', 'The blueprint', 'Night-before setup', 'Phone last', 'One thing'], art: 'morning-moon.jpg' },
   { type: 'why', after: 'A morning you\'ll keep', title: 'Your morning is set <em>the night before</em>', sub: 'Most morning problems are sleep problems in disguise. The research is unusually clear on this.',

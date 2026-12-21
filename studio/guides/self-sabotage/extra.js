@@ -1,3 +1,4 @@
+window.THEME = 'ss';
 window.EXTRA = [
   { type: 'divider', after: 'How a pattern keeps itself alive', no: '01', kick: 'Part one · Break the loop', title: 'See it, name it, <em>interrupt it</em>', line: 'You can\'t change a pattern you can\'t see. These five steps make it visible, then break it at the exact moment it usually wins.', list: ['See it', 'Name it', 'Name the feeling', 'Interrupt', 'Face discomfort'], art: '../millionaire-mindset/art/mountain.jpg' },
   { type: 'why', after: 'See it, name it, interrupt it', title: 'What self-sabotage <em>really is</em>', sub: 'Psychologists have studied this for decades. The pattern makes sense once you see what it protects.',

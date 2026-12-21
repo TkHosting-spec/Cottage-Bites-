@@ -1,3 +1,4 @@
+window.THEME = 'zd';
 window.EXTRA = [
   { type: 'divider', after: 'Three ways to remove a decision', no: '01', kick: 'Part one · The method', title: 'Decide once, <em>live on defaults</em>', line: 'Audit the choices you make again and again, then replace each with a default, a fixed time or an automatic rule.', list: ['Audit', 'Defaults', 'Time', 'Money', 'Night before'], art: 'zero-room.jpg' },
   { type: 'why', after: 'Decide once, live on defaults', title: 'Why systems beat <em>good intentions</em>', sub: 'In study after study, the setup decided what people did more reliably than their intentions did.',

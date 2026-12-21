@@ -1,3 +1,4 @@
+window.THEME = 'ca';
 window.EXTRA = [
   { type: 'divider', after: 'Six moves that stack', no: '01', kick: 'Part one · The six moves', title: 'Build belief from <em>evidence</em>', line: 'Confidence isn\'t a mood you wait for. It\'s a record you build with small, repeatable acts, and each move adds to it.', list: ['Proof file', 'Small reps', 'Fear ladder', 'Prepare', 'Recover', 'Self-talk'], art: '../millionaire-mindset/art/chess.jpg' },
   { type: 'why', after: 'Build belief from evidence', title: 'What actually builds <em>self-belief</em>', sub: 'Three findings worth knowing, because each one changes what you should do before a nerve-racking moment.',

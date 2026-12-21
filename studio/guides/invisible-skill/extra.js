@@ -1,3 +1,4 @@
+window.THEME = 'is';
 window.EXTRA = [
   { type: 'divider', after: 'Five parts of follow-through', no: '01', kick: 'Part one · The model', title: 'Finish what <em>you start</em>', line: 'Follow-through is a skill with parts you can practise: defining done, starting small, keeping going, making quitting harder and shipping.', list: ['Define done', 'Start ugly', 'Keep going', 'Raise the cost of quitting', 'Ship'], art: 'morning-moon.jpg' },
   { type: 'why', after: 'Finish what you start', title: 'Why finishing <em>fuels itself</em>', sub: 'Motivation tends to follow progress, so the real job is to make progress visible and keep it going.',

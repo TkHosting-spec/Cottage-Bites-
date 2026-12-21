@@ -1,3 +1,4 @@
+window.THEME = 'mm';
 window.EXTRA = [
   { type: 'divider', after: 'Six decisions, one foundation', no: '01', kick: 'Part one · The six decisions', title: 'Change the <em>default answers</em>', line: 'Each level replaces one automatic answer with a better one, then gives you a tool to keep it. Read a level, run its exercise, move on.', list: ['Time horizon', 'Ownership', 'Setbacks', 'Opportunity', 'Money', 'Automation'], art: '../millionaire-mindset/art/chess.jpg' },
   { type: 'why', after: 'Change the default answers', title: 'Why decisions beat <em>willpower</em>', sub: 'The strongest money results in the research come from choices made once, ahead of time, that then run on their own.',
