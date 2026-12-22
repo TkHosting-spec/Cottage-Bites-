@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IT;font-weight:300;src:url(../../public/fonts-reel/inter-tight-latin-300-normal.woff2)}
+@font-face{font-family:IT;font-weight:400;src:url(../../public/fonts-reel/inter-tight-latin-400-normal.woff2)}
+@font-face{font-family:IT;font-weight:500;src:url(../../public/fonts-reel/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:IT;font-weight:600;src:url(../../public/fonts-reel/inter-tight-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:var(--H);background:#090B10;overflow:hidden}
+body{font-family:IT,sans-serif;color:#E9EEF6;position:relative}
+.art{position:absolute;left:0;top:var(--artTop);width:1080px;height:var(--artH);background:url(art.jpg) center top/cover no-repeat}
+.art::after{content:"";position:absolute;inset:0;background:
+ linear-gradient(180deg,rgba(9,11,16,.55) 0%,rgba(9,11,16,0) 16%,rgba(9,11,16,0) 46%,rgba(9,11,16,.82) 74%,#090B10 92%)}
+#sky{position:absolute;inset:0}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 95% 85% at 50% 45%,transparent 60%,rgba(5,6,9,.8) 100%)}
+.brand{position:absolute;top:58px;left:72px;display:flex;align-items:center;gap:14px;font-weight:500;font-size:17px;letter-spacing:.4em;color:#C9D1DE}
+.brand img{width:44px;filter:drop-shadow(0 0 12px rgba(141,181,255,.45))}
+.copy{position:absolute;left:72px;right:72px;bottom:var(--copyB)}
+.tag{display:inline-block;font-weight:500;font-size:17px;letter-spacing:.32em;color:#8DB5FF;margin-bottom:22px}
+.tag::before{content:"";display:inline-block;width:34px;height:1px;background:#397DFF;vertical-align:middle;margin-right:16px}
+h1{font-weight:600;font-size:var(--h1);line-height:1;letter-spacing:-.04em;color:#fff}
+h1 em{font-style:normal;color:#8DB5FF;text-shadow:0 0 36px rgba(57,125,255,.5)}
+.sub{margin-top:22px;font-weight:400;font-size:var(--sub);line-height:1.4;color:#9AA6BC;max-width:880px}
+.sub b{font-weight:500;color:#E9EEF6}
+.cta{margin-top:34px;display:flex;align-items:center;gap:22px}
+.btn{padding:18px 34px;border-radius:999px;background:#E9EEF6;color:#090B10;font-weight:600;font-size:26px}
+.cta span{font-size:20px;color:#6B7792;letter-spacing:.02em}
+/* square: art on the right, copy on the left */
+.sq .art{left:auto;right:0;width:640px;background-position:center top}
+.sq .art::after{background:linear-gradient(90deg,#090B10 0%,rgba(9,11,16,.55) 22%,rgba(9,11,16,0) 48%),linear-gradient(180deg,rgba(9,11,16,0) 70%,rgba(9,11,16,.8) 100%)}
+.sq .copy{right:430px}
+.sq .sub{max-width:none}
+.sq .cta{flex-direction:column;align-items:flex-start;gap:14px}
+</style></head><body>
+<div class="art"></div>
+<canvas id="sky"></canvas>
+<div class="vig"></div>
+<div class="brand"><img src="crown.png" alt="">MILLIONAIRE HABITS OS</div>
+<div class="copy">
+  <div class="tag">FREE GUIDE</div>
+  <h1>Success starts<br>in <em>your mind.</em></h1>
+  <p class="sub"><b>Millionaire Mindset</b> is a free 10-page guide to thinking long-term, spotting opportunities and learning from setbacks.</p>
+  <div class="cta"><div class="btn">Get it free</div><span>Tap Learn more · instant PDF</span></div>
+</div>
+<script>
+const f={'':{H:1350,artTop:0,artH:1150,copyB:72,h1:96,sub:28},
+ '#sq':{H:1080,artTop:0,artH:1080,copyB:70,h1:76,sub:24},
+ '#st':{H:1920,artTop:0,artH:1560,copyB:150,h1:108,sub:30}}[location.hash];
+const R=document.documentElement.style;for(const k in f)R.setProperty('--'+k,typeof f[k]=='number'&&k!='H'&&k!='artTop'&&k!='artH'&&k!='copyB'?f[k]+'px':f[k]+'px');
+if(location.hash==='#sq')document.body.classList.add('sq');
+const c=document.getElementById('sky'),x=c.getContext('2d'),W=c.width=1080,H=c.height=f.H;let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+// sparse silver pinpoints, kept to the edges and the dark lower band, never over the copy
+for(let i=0;i<420;i++){const px=r()*W,py=r()*H,dx=Math.abs(px-W/2)/(W/2),edge=Math.max(dx,py/H);
+ if(edge<.7&&r()<.9)continue;const a=(.22+r()*.55)*Math.min(1,edge*1.2),rad=.45+r()*r()*1.5;
+ x.fillStyle=`rgba(217,227,242,${a})`;x.beginPath();x.arc(px,py,rad,0,7);x.fill();}
+</script>
+</body></html>
