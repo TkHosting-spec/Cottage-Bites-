@@ -1,5 +1,5 @@
 /**
- * AD 8 · MILLIONAIRE MINDSET (free guide), music only, ~21 s, 1080x1920 60 fps.
+ * AD 8 · MILLIONAIRE MINDSET (free guide), voiced (Algenib) + score, ~28 s, 1080x1920 60 fps.
  * One connected story: a plain hook written on the banner sky → the guide itself as a real book (Higgsfield product
  * still, brand palette) rising out of depth → three real pages of the guide floating forward in soft 3D, one idea each
  * → back to the book, "10 pages. Free." → "Click Learn More." (ad CTA rule: nothing after it).
@@ -7,33 +7,39 @@
  */
 import React from 'react';
 import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {C, LiveSky, Words, inOut, kv, lerp, p, tiltCss, useReelFonts} from '../reel/kit';
+import {C, LiveSky, Rise, inOut, kv, lerp, p, tiltCss, useReelFonts} from '../reel/kit';
+import words from './words.json';
 
-/* keep in sync with tools/soundtrack_ad8.py */
-export const T = {hook1: 0.35, hook2: 2.85, book: 5.3, title: 6.3, pages: 9.9, page2: 11.8, page3: 13.7, free: 15.7, cta: 18.3, end: 21.6};
+/* the voice (Algenib via Manus, house pace): every headline word is written by the light as it is spoken.
+   VO_OFF and T are mirrored in tools/soundtrack_ad8.py */
+type Wd = [string, number, number];
+const W = words as unknown as Wd[][];
+export const VO_OFF = 0.35;
+const wt = (l: number, i: number) => W[l][i][1] + VO_OFF - 0.06;
+export const T = {hook1: wt(0, 0) - 0.1, hook2: wt(1, 0) - 0.1, book: wt(2, 0) - 0.15, pages: wt(3, 0) - 0.3, page2: wt(4, 0) - 0.3, page3: wt(5, 0) - 0.3, free: wt(6, 0) - 0.3, cta: wt(7, 0) - 0.35, end: wt(7, 0) + 3.2};
 export const AD8_SECONDS = T.end;
 
 const SANS = '"InterTightR", "Inter", Helvetica, Arial, sans-serif';
 const H: React.CSSProperties = {fontFamily: SANS, fontWeight: 600, letterSpacing: '-0.035em', color: '#fff', lineHeight: 1.02};
 const BLUE: React.CSSProperties = {color: C.glow, textShadow: '0 0 34px rgba(57,125,255,.55)'};
 
-/** a headline written word by word, with an optional blue accent tail */
-const Line: React.FC<{t: number; at: number; out: number; text: string; accent?: string; y: number; size?: number}> = ({t, at, out, text, accent, y, size = 84}) => {
+/** a headline: each shown word = [text, index of the spoken word in voice line l, accent?], written as it is said */
+type Part = [string, number, boolean?];
+const Line: React.FC<{t: number; l: number; parts: Part[]; out: number; y: number; size?: number}> = ({t, l, parts, out, y, size = 84}) => {
+  const at = wt(l, parts[0][1]);
   const o = 1 - p(t, out, out + 0.4, inOut);
   if (t < at - 0.05 || o <= 0) return null;
-  const n = text.split(' ').length;
   return (
-    <div style={{position: 'absolute', left: 80, right: 80, top: y, textAlign: 'center', ...H, fontSize: size, opacity: o, filter: o < 1 ? `blur(${(1 - o) * 12}px)` : undefined, transform: `translateY(${-(1 - o) * 30}px)`}}>
-      <Words t={t} at={at} text={text} gap={0.075} />
-      {accent && <> <Words t={t} at={at + n * 0.075 + 0.05} text={accent} gap={0.075} style={BLUE} /></>}
+    <div style={{position: 'absolute', left: 70, right: 70, top: y, textAlign: 'center', ...H, fontSize: size, opacity: o, filter: o < 1 ? `blur(${(1 - o) * 12}px)` : undefined, transform: `translateY(${-(1 - o) * 30}px)`}}>
+      {parts.map(([w, i, acc], k) => <Rise key={k} t={t} at={wt(l, i)} dur={0.35} style={acc ? BLUE : undefined}>{w + (k < parts.length - 1 ? ' ' : '')}</Rise>)}
     </div>
   );
 };
 
 const PAGES = [
-  {src: 'ad8/p-longterm.jpg', at: T.pages, label: 'Think', accent: 'long-term.'},
-  {src: 'ad8/p-opps.jpg', at: T.page2, label: 'Spot', accent: 'opportunities.'},
-  {src: 'ad8/p-wealth.jpg', at: T.page3, label: 'Build wealth,', accent: 'not just income.'},
+  {src: 'ad8/p-longterm.jpg', at: T.pages, l: 3, parts: [['Learn', 0], ['to', 1], ['think', 2], ['long-term.', 3, true]] as Part[]},
+  {src: 'ad8/p-opps.jpg', at: T.page2, l: 4, parts: [['Spot', 1], ['the', 2], ['opportunities', 3, true], ['others', 4], ['walk', 6], ['past.', 7]] as Part[]},
+  {src: 'ad8/p-wealth.jpg', at: T.page3, l: 5, parts: [['Build', 2], ['wealth,', 3], ['not', 4, true], ['just', 5, true], ['income.', 6, true]] as Part[]},
 ];
 
 export const Ad8: React.FC<{audio?: string}> = ({audio}) => {
@@ -83,11 +89,11 @@ export const Ad8: React.FC<{audio?: string}> = ({audio}) => {
       })}
 
       {/* headlines (top third), written by the light word by word */}
-      <Line t={t} at={T.hook1} out={T.hook2 - 0.35} text="Most people try to earn their way to" accent="wealth." y={760} size={92} />
-      <Line t={t} at={T.hook2} out={T.book + 0.2} text="But wealth starts" accent="in your mind." y={780} size={104} />
-      <Line t={t} at={T.title} out={T.pages - 0.3} text="Millionaire Mindset." accent="Free." y={250} size={84} />
-      {PAGES.map((pg, i) => <Line key={i} t={t} at={pg.at + 0.25} out={(i < 2 ? PAGES[i + 1].at : T.free - 0.3) - 0.25} text={pg.label} accent={pg.accent} y={360} size={88} />)}
-      <Line t={t} at={T.free + 0.2} out={T.cta - 0.3} text="10 pages." accent="Free to download." y={250} size={84} />
+      <Line t={t} l={0} parts={[['Most', 0], ['people', 1], ['try', 2], ['to', 3], ['earn', 4], ['their', 5], ['way', 6], ['to', 7], ['wealth.', 8, true]]} out={T.hook2 - 0.35} y={760} size={92} />
+      <Line t={t} l={1} parts={[['But', 0], ['wealth', 1], ['starts', 2], ['in', 3, true], ['your', 4, true], ['mind.', 5, true]]} out={T.book + 0.2} y={780} size={104} />
+      <Line t={t} l={2} parts={[['Millionaire', 2], ['Mindset.', 3], ['A', 4, true], ['free', 5, true], ['guide.', 6, true]]} out={T.pages - 0.3} y={250} size={84} />
+      {PAGES.map((pg, i) => <Line key={i} t={t} l={pg.l} parts={pg.parts} out={(i < 2 ? PAGES[i + 1].at : T.free - 0.3) - 0.25} y={340} size={i === 1 ? 80 : 88} />)}
+      <Line t={t} l={6} parts={[['Ten', 0], ['pages.', 1], ['Free', 2, true], ['to', 3, true], ['download.', 4, true]]} out={T.cta - 0.3} y={250} size={84} />
 
       {/* CTA: the only thing after it is the hold */}
       {t >= T.cta && (() => {
@@ -97,8 +103,8 @@ export const Ad8: React.FC<{audio?: string}> = ({audio}) => {
             <Img src={staticFile('quiet2/crown.png')} style={{width: 150, height: 150, objectFit: 'contain', opacity: k, transform: `scale(${0.9 + 0.1 * k})`, filter: 'drop-shadow(0 0 30px rgba(57,125,255,.5))'}} />
             <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 22, letterSpacing: '0.42em', color: '#8A96AD', marginTop: 14, opacity: k}}>MILLIONAIRE HABITS OS</div>
             <div style={{...H, fontSize: 112, marginTop: 60, textAlign: 'center'}}>
-              <Words t={t} at={T.cta + 0.35} text="Click" gap={0.08} />{' '}
-              <Words t={t} at={T.cta + 0.45} text="Learn More." gap={0.08} style={BLUE} />
+              <Rise t={t} at={wt(7, 0)} dur={0.35}>{'Click '}</Rise>
+              <Rise t={t} at={wt(7, 1)} dur={0.35} style={BLUE}>{'Learn '}</Rise><Rise t={t} at={wt(7, 2)} dur={0.35} style={BLUE}>{'More.'}</Rise>
             </div>
           </AbsoluteFill>
         );
