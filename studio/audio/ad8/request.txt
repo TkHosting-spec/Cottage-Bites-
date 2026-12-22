@@ -1,0 +1,16 @@
+One new voiceover: ad8vo.wav (8 lines), same narrator as helpdesk.wav, handleit.wav, sellresult.wav, circle.wav, room.wav and lookbroke.wav: no voice difference. IDENTICAL settings: voice Algenib, language en-GB, the exact same style prompt (deep, slightly gravelly British documentary storyteller, calm, unhurried), same model and parameters. Only the delivery note below is new. Raw TTS only, no speed or pitch changes or effects, no re-generating for speed. One clip per line.
+Only allowed edits: trim leading/trailing silence, join with 0.35 s gaps, 48 kHz mono, peak-normalise to -3 dBFS. Do NOT cut, gate or denoise the breaths or pauses inside a line. Save it as /home/ubuntu/ad8vo.wav.
+
+DELIVERY NOTE: a warm, confident mentor talking straight to one person, for a short ad: honest, calm power, a little lift on "in your mind", never shouting, never salesy. The last line is a calm, simple invitation.
+
+LINES:
+1. Most people try to earn their way to wealth.
+2. But wealth starts in your mind.
+3. This is Millionaire Mindset. A free guide.
+4. Learn to think long-term.
+5. To spot the opportunities other people walk past.
+6. And to build wealth, not just income.
+7. Ten pages. Free to download.
+8. Click Learn More.
+
+When done, reply with a section headed "### ad8vo.wav" containing (a) the line spans in the joined file as JSON [[start, end], ...] (8 pairs, seconds) and (b) whisper word timings for the whole file as JSON [["word", start, end], ...]. Keep the file at /home/ubuntu/ad8vo.wav; I will send an upload link for it separately.
