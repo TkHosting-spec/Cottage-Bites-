@@ -2,7 +2,7 @@
  * AD 8 · MILLIONAIRE MINDSET (free guide), voiced (Algenib) + score, ~28 s, 1080x1920 60 fps.
  * One connected story: a plain hook written on the banner sky → the guide itself as a real book (Higgsfield product
  * still, brand palette) rising out of depth → three real pages of the guide floating forward in soft 3D, one idea each
- * → back to the book, "10 pages. Free." → "Click Learn More." (ad CTA rule: nothing after it).
+ * → back to the book, "10 pages. Free." → "Click See Details." (ad CTA rule: nothing after it).
  * One gliding camera on the LiveSky, focus pulls between scenes, no people. Score: tools/soundtrack_ad8.py.
  */
 import React from 'react';
@@ -104,7 +104,7 @@ export const Ad8: React.FC<{audio?: string}> = ({audio}) => {
             <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 22, letterSpacing: '0.42em', color: '#8A96AD', marginTop: 14, opacity: k}}>MILLIONAIRE HABITS OS</div>
             <div style={{...H, fontSize: 112, marginTop: 60, textAlign: 'center'}}>
               <Rise t={t} at={wt(7, 0)} dur={0.35}>{'Click '}</Rise>
-              <Rise t={t} at={wt(7, 1)} dur={0.35} style={BLUE}>{'Learn '}</Rise><Rise t={t} at={wt(7, 2)} dur={0.35} style={BLUE}>{'More.'}</Rise>
+              <Rise t={t} at={wt(7, 1)} dur={0.35} style={BLUE}>{'See '}</Rise><Rise t={t} at={wt(7, 2)} dur={0.35} style={BLUE}>{'Details.'}</Rise>
             </div>
           </AbsoluteFill>
         );

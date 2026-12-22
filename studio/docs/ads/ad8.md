@@ -8,4 +8,4 @@
 5. To spot the opportunities other people walk past.
 6. And to build wealth, not just income.
 7. Ten pages. Free to download.
-8. Click Learn More.
+8. Click See Details.
