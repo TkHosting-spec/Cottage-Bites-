@@ -1,0 +1,17 @@
+One new voiceover: ad9vo.wav (9 lines), same narrator as ad8vo.wav, helpdesk.wav, room.wav and lookbroke.wav: no voice difference. IDENTICAL settings: voice Algenib, language en-GB, the exact same style prompt (deep, slightly gravelly British documentary storyteller, calm, unhurried), same model and parameters. Only the delivery note below is new. Raw TTS only, no speed or pitch changes or effects, no re-generating for speed. One clip per line.
+Only allowed edits: trim leading/trailing silence, join with 0.35 s gaps, 48 kHz mono, peak-normalise to -3 dBFS. Do NOT cut, gate or denoise the breaths or pauses inside a line. Save it as /home/ubuntu/ad9vo.wav and also as /home/ubuntu/ad9vo.mp3.
+
+DELIVERY NOTE: a warm, confident mentor talking straight to one person, for a short premium ad: quiet and knowing on the first two lines (he has been there), a small lift on "It's built", calm power on lines 6 to 8, never shouting, never salesy. The last line is a calm, simple invitation.
+
+LINES:
+1. You know exactly what you want to say.
+2. Then you talk yourself out of it.
+3. Confidence isn't something you wait to feel.
+4. It's built. One small action at a time.
+5. This is Confidence Accelerator.
+6. Speak up without rehearsing it ten times.
+7. Make a decision and stand by it.
+8. Walk into the room like you belong there.
+9. Click See Details.
+
+When done, reply with a section headed "### ad9vo.wav" containing (a) the line spans in the joined file as JSON [[start, end], ...] (9 pairs, seconds) and (b) whisper word timings for the whole file as JSON [["word", start, end], ...]. Keep the files in /home/ubuntu; I will send an upload link separately.

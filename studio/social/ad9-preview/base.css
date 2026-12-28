@@ -1,0 +1,13 @@
+@font-face{font-family:IT;src:url(inter-tight-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:IT;src:url(inter-tight-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:IT;src:url(inter-tight-latin-600-normal.woff2);font-weight:600}
+html,body{margin:0;background:#090B10}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#090B10;font-family:IT}
+.sky{position:absolute;inset:-40px;background:url(sky.jpg) center/cover;filter:brightness(.62)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 48%,transparent 50%,rgba(4,6,10,.95) 100%)}
+.h{position:absolute;left:80px;right:80px;text-align:center;color:#fff;font-weight:600;letter-spacing:-.035em;line-height:1.04}
+.b{color:#8DB5FF;text-shadow:0 0 34px rgba(57,125,255,.6)}
+.dim{opacity:.32;filter:blur(1.5px)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(57,125,255,.42),rgba(57,125,255,.08) 45%,transparent 70%)}
+.bokeh{position:absolute;border-radius:50%;background:rgba(141,181,255,.16);filter:blur(10px)}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#D9E3F2;box-shadow:0 0 4px #D9E3F2}
