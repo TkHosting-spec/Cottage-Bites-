@@ -95,8 +95,6 @@ SFX.add(A.whoosh(0.9, 3000, 300, 0, 0) * 0.3, T['later'] - 0.2, 0.04)
 SFX.add(A.boom(0.25, 1.8, 60, 36), T['later'] + 0.1, 0.06)
 SFX.add(A.riser(0.6, 300, 2400) * 0.4, T['tap2'], 0.04)
 SFX.add(A.whoosh(0.7, 300, 3600, -0.2, 0.2) * 0.4, T['tap2'] + 0.1, 0.05)
-for k in range(18):
-    SFX.add(A.tick(1.8 + k * 0.05, 0.03, 0.2), T['dash'] + 0.3 + k * 0.1, 0.03)
 SFX.add(A.blip(1567.98, 0.35), T['dash'] + 3.05, 0.05)
 SFX.add(A.blip(2093.0, 0.45), T['dash'] + 3.17, 0.04)
 A.crown_ching(SFX, T['end'] + 0.4)
