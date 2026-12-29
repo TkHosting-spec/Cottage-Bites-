@@ -97,6 +97,7 @@ import {Ad6, AD6_SECONDS} from './ad6/Ad6';
 import {Ad7, AD7_SECONDS} from './ad7/Ad7';
 import {Ad8, AD8_SECONDS} from './ad8/Ad8';
 import {Ad9, AD9_SECONDS} from './ad9/Ad9';
+import {Ad10, AD10_SECONDS} from './ad10/Ad10';
 import {SelfPattern, SELFPATTERN_SECONDS} from './selfpattern/SelfPattern';
 import {IncomeLie, INCOMELIE_SECONDS} from './incomelie/IncomeLie';
 import {JustStart, JUSTSTART_SECONDS} from './juststart/JustStart';
@@ -291,6 +292,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ad7" component={Ad7} durationInFrames={Math.round(AD7_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad8" component={Ad8} durationInFrames={Math.round(AD8_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad9" component={Ad9} durationInFrames={Math.round(AD9_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="Ad10" component={Ad10} durationInFrames={Math.round(AD10_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
       <Composition id="Ad6" component={Ad6} durationInFrames={Math.round(AD6_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="IncomeLie" component={IncomeLie} durationInFrames={Math.round(INCOMELIE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="JustStart" component={JustStart} durationInFrames={Math.round(JUSTSTART_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
