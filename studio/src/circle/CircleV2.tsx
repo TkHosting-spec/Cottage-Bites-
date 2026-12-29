@@ -58,16 +58,20 @@ type Cam = {x: number; y: number; z: number; r: number};
 const F = 1000;
 const X0 = 0, X1 = 1800, X2 = 3600, X3 = 5400, X4 = 7200, X5 = 9000, X6 = 10800, X7 = 12600, X8 = 14400, X9 = 16200, XEND = 17200;
 const XS = [X0, X1, X2, X3, X4, X5, X6, X7, X8, X9];
+/** depth of each stage: the path runs diagonally back into the night */
+const ZST = XS.map((_, i) => i * 1500);
+const RINGS = [0, 1, 3, 4, 5, 6, 7, 8, 9];
 const KEYS: [number, number, number, number, number][] = (() => {
-  const k: [number, number, number, number, number][] = [[0, X0 - 120, -300, -1500, -0.02], [LS(0) + 0.2, X0 - 40, -380, -900, 0]];
+  const k: [number, number, number, number, number][] = [[0, X0 - 300, -900, -2300, -0.02], [LS(0) + 0.4, X0 - 40, -320, -1060, 0]];
   for (let l = 0; l < 9; l++) {
-    const a = XS[l], b = XS[l + 1], sw = l % 2 ? -1 : 1;
-    k.push([LE(l) - 0.15, a + 30 * sw, -400, -720, 0.006 * sw]);           // slow push-in during the line
-    k.push([LE(l) + 0.3, (a + b) / 2 - 260 * sw, -760, -1500, -0.012 * sw]); // crane up and pull back as we leave
-    k.push([LE(l) + 0.95, b - 80 * sw, -360, -860, 0.004 * sw]);           // settle low and close on the next scene
+    const a = XS[l], b = XS[l + 1], za = ZST[l], zb = ZST[l + 1], sw = l % 2 ? -1 : 1;
+    const na = RINGS.includes(l) ? 0 : 170, nb = RINGS.includes(l + 1) ? 0 : 170;           // scenes without a wide ring sit closer
+    k.push([LE(l) - 0.15, a + 30 * sw, -300, za - 900 + na, 0.005 * sw]);                  // slow push-in during the line
+    k.push([LE(l) + 0.35, (a + b) / 2 - 220 * sw, -680, (za + zb) / 2 - 1500, -0.01 * sw]); // rise and pull back as we leave
+    k.push([LE(l) + 0.95, b - 70 * sw, -320, zb - 1060 + nb, 0.004 * sw]);                 // settle low on the next scene
   }
-  k.push([AT - 0.6, X9 + 30, -420, -760, 0]);
-  k.push([AT + 6.5, X9 + 30, -820, -1600, 0]);
+  k.push([AT - 0.6, X9 + 30, -320, ZST[9] - 920, 0]);
+  k.push([AT + 6.5, X9 + 30, -820, ZST[9] - 1600, 0]);
   return k;
 })();
 const KT = KEYS.map((k) => k[0]);
@@ -108,7 +112,7 @@ const ZB = 200;
 const on = (P: Pass, z: number) => P === 'R' || (P === 'B') === (z >= ZB);
 const at = (g: G, c: Cam, z: number, P: Pass) => pl(g, c, z, P === 'R');
 const hz = K3.haze;
-const spot = (g: G, c: Cam, t: number, x: number, z: number, pw: number, a: number, seed: number, h = -1600) => K3.spotP(g, c, t, x, h, z, x, z, pw, 0.8 * a, seed);
+const spot = (g: G, c: Cam, t: number, x: number, z: number, pw: number, a: number, seed: number, h = -1600) => K3.spotP(g, c, t, x, h, z, x, z, pw, 0.42 * a, seed);
 const alpha = (g: G, a: number, fn: () => void) => { if (a <= 0.003) return; const o = g.globalAlpha; g.globalAlpha = o * clamp(a); fn(); g.globalAlpha = o; };
 const flick = (t: number, on0: number) => (t < on0 ? 0 : t < on0 + 0.05 ? 1 : t < on0 + 0.1 ? 0.3 : sm(t, on0 + 0.1, on0 + 0.25));
 const rise = (g: G, k: number, h: number, fn: () => void) => {
@@ -170,6 +174,7 @@ const BLUE = '141,181,255';
 const txt = (g: G, s: string, x: number, y: number, size: number, col: string, w = 500) => { g.font = `${w} ${size}px InterTightR`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(s, x, y); };
 /** a solid glass sphere on a small round stand (one of the circle); lit 0..1 turns it Electric Blue, glow 0..1 lights it from inside */
 const bead = (g: G, x: number, y: number, r: number, L: number, lit = 0, glow = 0) => {
+  if (Math.abs(y) < 1) D.floorShadow(g, x + r * 0.9, 2, r * 2.1, 0.8 * L);
   g.fillStyle = D.col(D.K.dim, L * 1.2); g.beginPath(); g.ellipse(x, y - 6, r * 0.8, r * 0.18, 0, 0, Math.PI * 2); g.fill();
   g.fillRect(x - r * 0.12, y - r * 0.9, r * 0.24, r * 0.86);
   if (glow > 0.01) V.lighter(g, () => D.glowDot(g, x, y - r * 1.9, r * 3, 0.32 * glow * L, BLUE));
@@ -361,36 +366,73 @@ const sc9 = (g: G, c: Cam, t: number, P: Pass) => {
 const SCENES = [sc0, sc1, sc2, sc3, sc4, sc5, sc6, sc7, sc8, sc9];
 
 
+const ss = (a: number, b: number, v: number) => { const u = clamp((v - a) / (b - a)); return u * u * (3 - 2 * u); };
+const stageAt = (t: number) => { let k = 0; for (let l = 0; l < 10; l++) if (t >= (l ? LE(l - 1) + 0.35 : 0)) k = l; return k; };
+const PATH = XS.map((x, i) => [x, ZST[i] + 140]);
 const floor = (g: G, c: Cam, t: number) => {
   const fa = 1 - sm(t, AT - 0.3, AT + 0.9); if (fa <= 0.003) return;
-  if (!pl(g, c, 0)) return;
-  g.globalAlpha = fa;
-  const lg = g.createLinearGradient(-900, 0, XEND, 0);
-  lg.addColorStop(0, 'rgba(201,209,222,0)'); lg.addColorStop(0.03, 'rgba(201,209,222,0.5)'); lg.addColorStop(0.97, 'rgba(201,209,222,0.5)'); lg.addColorStop(1, 'rgba(201,209,222,0)');
-  g.fillStyle = lg; g.fillRect(-900, -1.2, XEND + 900, 2.4);
-  g.globalAlpha = 1;
+  scr(g);
+  const pts: number[][] = [[XS[0] - 2400, ZST[0] + 140 - 2000]];
+  PATH.forEach((q) => pts.push(q)); pts.push([XS[9] + 2400, ZST[9] + 140 + 2000]);
+  // sample the path finely so it bends with perspective; fade with distance
+  for (let i = 0; i < pts.length - 1; i++) {
+    for (let k = 0; k < 24; k++) {
+      const u0 = k / 24, u1 = (k + 1) / 24;
+      const ax = mix(pts[i][0], pts[i + 1][0], u0), az = mix(pts[i][1], pts[i + 1][1], u0), bx = mix(pts[i][0], pts[i + 1][0], u1), bz = mix(pts[i][1], pts[i + 1][1], u1);
+      if (az - c.z < 120 || bz - c.z < 120) continue;
+      const A = proj(c, ax, 0, az), B = proj(c, bx, 0, bz), d = az - c.z;
+      g.strokeStyle = `rgba(201,209,222,${0.32 * fa * (1 - ss(1200, 9000, d))})`; g.lineWidth = Math.max(0.8, 2.4 * A.S);
+      g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(B.x, B.y); g.stroke();
+    }
+  }
 };
-
+/* ---------------------------------------------------------------- the crowd: glass beads standing at every depth around the path (the
+ * people around you); near ones sharp in the back layer, far ones soft in the far layer, all on the glossy floor with reflections */
+const CROWD = (() => {
+  const out: {x: number; z: number; r: number; lit: boolean}[] = [];
+  for (let i = 0; i < 160; i++) {
+    const h = (k: number) => hsh(i * 5.31 + k * 2.17 + 0.9);
+    const x = -2600 + (XEND + 5200) * h(1), z = -400 + (ZST[9] + 7000) * h(2);
+    const clear = XS.every((sx, j) => Math.hypot((x - sx) * 0.8, z - ZST[j] - 140) > 1100);
+    if (clear) out.push({x, z, r: 40 + 16 * h(3), lit: h(4) > 0.86});
+  }
+  return out.sort((a, b) => b.z - a.z);
+})();
+const crowd = (g: G, c: Cam, t: number, refl: boolean, far = false) => {
+  const fa = 1 - sm(t, AT - 0.3, AT + 0.9); if (fa <= 0.003) return;
+  for (const b of CROWD) {
+    const dz = b.z - c.z; if (dz < 500) continue;
+    if (far !== dz > 3600) continue;
+    const q = proj(c, b.x, 0, b.z); if (q.x < -200 || q.x > 1280) continue;
+    if (!pl(g, c, b.z, refl)) continue;
+    const L = 0.75 * fa * (1 - ss(2500, 14000, dz));
+    bead(g, b.x, 0, b.r, L, b.lit ? 1 : 0, b.lit ? 0.6 : 0);
+  }
+  scr(g);
+};
 /* ---------------------------------------------------------------- the far layer: out-of-focus glass beads drifting in the dark */
 const DRAFTS = Array.from({length: 18}, (_, i) => {
   const h = (k: number) => hsh(i * 3.71 + k * 1.93 + 0.4);
   return {x: -1600 + ((XEND + 2600) * (i + 0.2 + 0.6 * h(1))) / 18, y: -380 - 1300 * h(2), z: 2400 + 1300 * h(3), w: 220 + 160 * h(4), a0: (h(5) - 0.5) * 1.2, sp: (h(6) - 0.5) * 0.3, seed: i, blue: h(7) > 0.75};
 });
+const COLS = Array.from({length: 26}, (_, i) => ({x: -3500 + i * 900 + (hsh(i * 1.7) - 0.5) * 500, z: 9000 + hsh(i * 2.9) * 9000, w: 220 + hsh(i * 4.1) * 260, h: 1400 + hsh(i * 6.3) * 3200}));
 const farLayer = (g: G, c: Cam, t: number) => {
   scr(g); g.clearRect(0, 0, 1080, 1920);
   const fa = 1 - sm(t, AT - 0.3, AT + 0.9); if (fa <= 0.003) return;
-  DRAFTS.forEach((d) => {
-    const q = proj(c, d.x, d.y, d.z); if (q.x < -300 || q.x > 1380) return;
-    if (!pl(g, c, d.z)) return;
-    const y = d.y - 30 * Math.sin(t * 0.21 + d.seed), ang = d.a0 + d.sp * t + 0.06 * Math.sin(t * 0.4 + d.seed);
-    const w = d.w, h = w * 1.3;
-    g.save(); g.translate(d.x, y); g.rotate(ang);
-    // far glass beads drifting in the dark (a few lit)
-    g.globalAlpha = (d.blue ? 0.32 : 0.16) * fa;
-    g.beginPath(); g.arc(0, 0, w * 0.3, 0, Math.PI * 2); g.fillStyle = d.blue ? D.K.glow : D.K.line; g.fill();
-    g.globalAlpha = 1;
-    g.restore();
-  });
+  // horizon haze
+  const hy = proj(c, c.x, 0, c.z + 1e6).y, hg = g.createLinearGradient(0, hy - 160, 0, hy + 80);
+  hg.addColorStop(0, 'rgba(141,181,255,0)'); hg.addColorStop(0.75, `rgba(141,181,255,${0.08 * fa})`); hg.addColorStop(1, 'rgba(141,181,255,0)');
+  g.fillStyle = hg; g.fillRect(0, hy - 160, 1080, 240);
+  for (const k of [...COLS].sort((a, b) => b.z - a.z)) {
+    const dz = k.z + c.z * 0 - c.z; if (dz < 3000) continue;
+    const A = proj(c, k.x, -k.h, k.z), B = proj(c, k.x + k.w, 0, k.z); if (B.x < -50 || A.x > 1130) continue;
+    const fog = ss(4000, 22000, dz), gr = g.createLinearGradient(A.x, 0, B.x, 0);
+    gr.addColorStop(0, `rgba(${Math.round(mix(60, 14, fog))},${Math.round(mix(74, 18, fog))},${Math.round(mix(100, 26, fog))},${fa})`); gr.addColorStop(1, `rgba(16,20,30,${fa})`);
+    g.fillStyle = gr; g.fillRect(A.x, A.y, B.x - A.x, B.y - A.y);
+    g.fillStyle = `rgba(23,29,41,${0.35 * fa * (1 - fog)})`; g.fillRect(A.x, B.y, B.x - A.x, (B.y - A.y) * 0.3);
+  }
+  crowd(g, c, t, true, true);
+  crowd(g, c, t, false, true);
   scr(g);
 };
 /** how far out of focus the back layer is (1 = fully soft); the camera racks focus to the frame, the video and the flights */
@@ -400,49 +442,44 @@ const dofB = (t: number) => 0.7 - 0.3 * env(t, LS(6) - 0.4, LE(6) + 0.6, 0.5);
 const drawPass = (g: G, t: number, c: Cam, P: 'B' | 'F') => {
   scr(g); g.clearRect(0, 0, 1080, 1920);
   const fa = 1 - sm(t, AT - 0.3, AT + 0.9);
-  if (P === 'B') K3.motes(g, c, t, -1200, XEND + 600, 0.8 * fa, 3);
+  if (P === 'B') K3.motes(g, {...c, z: c.z - c.x * (1500 / 1800)}, t, -1200, XEND + 600, 0.8 * fa, 3);
   else floor(g, c, t);
-  SCENES.forEach((s) => s(g, c, t, P));
+  if (P === 'B') crowd(g, c, t, false);
+  SCENES.forEach((s, i) => s(g, {...c, z: c.z - ZST[i]}, t, P));
   scr(g);
-  if (P === 'F') K3.bokeh(g, c, t, -1300, XEND + 700, 0.9 * fa, 5);
+  if (P === 'F') K3.bokeh(g, {...c, z: c.z - c.x * (1500 / 1800)}, t, -1300, XEND + 700, 0.9 * fa, 5);
 };
 const drawRefl = (g: G, t: number, c: Cam) => {
   scr(g); g.clearRect(0, 0, 1080, 1920);
-  SCENES.forEach((s) => s(g, c, t, 'R'));
+  crowd(g, c, t, true);
+  SCENES.forEach((s, i) => s(g, {...c, z: c.z - ZST[i]}, t, 'R'));
   scr(g);
-  const fy = proj(c, c.x, 0, 0).y;
+  const fy = proj(c, c.x, 0, ZST[stageAt(t)] + 140).y;
   const m = g.createLinearGradient(0, fy - 200, 0, fy + 340); m.addColorStop(0, 'rgba(0,0,0,0.26)'); m.addColorStop(0.37, 'rgba(0,0,0,0.26)'); m.addColorStop(1, 'rgba(0,0,0,0)');
   g.globalCompositeOperation = 'destination-in'; g.fillStyle = m; g.fillRect(0, 0, 1080, 1920);
-  g.globalCompositeOperation = 'destination-over'; K3.stage(g, c, -900, XEND, 1 - sm(t, AT - 0.3, AT + 0.9));
+  g.globalCompositeOperation = 'destination-over'; K3.stage(g, c, -3000, XEND + 3000, 1 - sm(t, AT - 0.3, AT + 0.9), -1500, ZST[9] + 9000);
   g.globalCompositeOperation = 'source-over';
 };
 const camSpeed = (t: number) => {
-  const a = cam(t), b = cam(t - 1 / 60), Sa = F / -a.z, Sb = F / -b.z;
+  const a = cam(t), b = cam(t - 1 / 60), zc = ZST[stageAt(t)] + 140, Sa = F / Math.max(300, zc - a.z), Sb = F / Math.max(300, zc - b.z);
   return Math.hypot((a.x - b.x) * Sa, (a.y - b.y) * Sa) + (Math.abs(Sa - Sb) / Sa) * 900 + Math.abs(a.r - b.r) * 900;
 };
 
 
 /* ---------------------------------------------------------------- foreground: objects close to the lens, out of focus, that sweep past on every move */
-const FG = Array.from({length: 22}, (_, i) => ({x: -600 + i * 860 + (hsh(i * 7.1) - 0.5) * 300, z: -470 + hsh(i * 3.3) * 160, w: 120 + hsh(i * 5.7) * 140, h: 380 + hsh(i * 9.1) * 520, kind: i % 3}));
-const foreground = (g: G, c: Cam) => {
+const FG = XS.flatMap((x, i) => [-1, 1].map((sd) => ({x: x + sd * (210 + 40 * hsh(i * 3.1 + sd)), z: ZST[i] - 600 + 80 * hsh(i * 7.7 + sd), r: 62 + 18 * hsh(i * 2.3 + sd), lit: hsh(i * 9.1 + sd) > 0.7})));
+const foreground = (g: G, c: Cam, t: number) => {
   scr(g);
+  const fa = 1 - sm(t, AT - 0.3, AT + 0.9); if (fa <= 0.003) return;
   for (const f of FG) {
-    const dz = f.z - c.z; if (dz < 60) continue;
-    const S = F / dz, x = 540 + (f.x - c.x) * S, w = f.w * S;
-    if (x + w < -200 || x - w > 1280) continue;
-    const yb = 960 + (0 - c.y) * S, yt = 960 + (-f.h - c.y) * S;
-    g.save(); g.filter = `blur(${clamp(18 - dz / 60, 6, 18)}px)`;
-    if (f.kind === 2) {
-      const gr = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
-      gr.addColorStop(0, 'rgba(141,181,255,0.05)'); gr.addColorStop(0.5, 'rgba(217,227,242,0.16)'); gr.addColorStop(1, 'rgba(141,181,255,0.04)');
-      g.fillStyle = gr; g.fillRect(x - w / 2, yt, w, yb - yt);
-    } else {
-      g.fillStyle = 'rgba(6,8,12,0.92)'; g.fillRect(x - w / 2, yt, w, yb - yt + 400);
-      g.fillStyle = 'rgba(141,181,255,0.18)'; g.fillRect(x - w / 2, yt, w, 3 * S);
-      g.fillStyle = 'rgba(217,227,242,0.10)'; g.fillRect(x - w / 2, yt, 2.5 * S, yb - yt);
-    }
+    const dz = f.z - c.z; if (dz < 90 || dz > 1400) continue;
+    const q = proj(c, f.x, 0, f.z); if (q.x < -400 || q.x > 1480) continue;
+    if (!pl(g, c, f.z)) continue;
+    g.save(); g.filter = `blur(${clamp(30 - dz / 40, 7, 24)}px)`;
+    bead(g, f.x, 0, f.r, 0.9 * fa, f.lit ? 1 : 0, f.lit ? 0.8 : 0.2);
     g.restore();
   }
+  scr(g);
 };
 const World: React.FC<{t: number; ready: boolean}> = ({t, ready}) => {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -485,7 +522,7 @@ const World: React.FC<{t: number; ready: boolean}> = ({t, ready}) => {
     o.globalAlpha = 0.3 * endFade; o.drawImage(bufs.b1, 0, 0, 1080, 1920);
     o.globalAlpha = 0.34 * endFade; o.drawImage(bufs.b2, 0, 0, 1080, 1920);
     o.globalAlpha = 1; o.globalCompositeOperation = 'source-over';
-    o.globalAlpha = endFade; foreground(o, cam(t)); o.globalAlpha = 1;
+    foreground(o, cam(t), tw);
   }, [t, bufs, ready]);
   return <canvas ref={ref} width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920}} />;
 };
@@ -566,7 +603,7 @@ export const CircleV2: React.FC<{audio?: string}> = ({audio}) => {
   const off = shutOff(t, AT);
   const lt = laid.length ? lightAt(t, laid) : null;
   const trail = lt ? Array.from({length: 7}, (_, i) => lightAt(t - i * 0.022, laid)).filter((q): q is {x: number; y: number; a: number} => !!q).map((q) => ({x: q.x, y: q.y})) : [];
-  const skyCam = (tt: number) => { const c = cam(Math.min(tt, AT + 2)); return {x: c.x * 0.16, y: c.y * 0.16, z: (c.z + 1000) * -0.00045}; };
+  const skyCam = (tt: number) => { const c = cam(Math.min(tt, AT + 2)); return {x: c.x * 0.1, y: c.y * 0.16, z: (c.z + 1000) * -0.000035}; };
   return (
     <AbsoluteFill style={{background: C.bg}}>
       <LiveSky t={tc} cam={skyCam} off={off} />
