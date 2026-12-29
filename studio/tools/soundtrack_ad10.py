@@ -57,10 +57,10 @@ for nm, tt in [('G4', L[4] + 0.4), ('B4', L[4] + 1.4), ('E5', L[4] + 2.6), ('D5'
     MUS.add(A.felt_piano(nm, 0.45, 3.0), tt, 0.065, pan=-0.1, send=0.65)
 
 # ---- 6: the window opens out into the whole cover
-SFX.add(A.air(0.6, 0.2, 0.3) * 0.4, L[5] - 0.7, 0.03)
-SFX.add(A.whoosh(1.4, 250, 3600, -0.3, 0.3) * 0.4, L[5] - 0.3, 0.05)
-SFX.add(A.boom(0.45, 2.6, 62, 34), L[5] + 0.6, 0.08)
-SFX.add(A.shimmer(['G6', 'B6', 'E7'], 2.0, 0.02, 1.6), L[5] + 0.7, 0.02, send=0.6)
+SFX.add(A.air(0.6, 0.2, 0.3) * 0.4, L[4] - 0.7, 0.03)
+SFX.add(A.whoosh(1.4, 250, 3600, -0.3, 0.3) * 0.4, L[4] - 0.3, 0.05)
+SFX.add(A.boom(0.45, 2.6, 62, 34), L[4] + 0.6, 0.08)
+SFX.add(A.shimmer(['G6', 'B6', 'E7'], 2.0, 0.02, 1.6), L[4] + 0.7, 0.02, send=0.6)
 MUS.add(A.strings(['C3', 'G3', 'E4', 'B4'], L[6] - L[5] + 0.5, 0.6, 0.8, 1800, 11), L[5] + 0.4, 0.06, send=0.5)
 MUS.add(A.bass_note('C2', L[6] - L[5], 150, 0.8), L[5] + 0.45, 0.11)
 

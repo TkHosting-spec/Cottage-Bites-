@@ -1,0 +1,17 @@
+One new voiceover: ad10dvo.wav (9 lines), same narrator as ad10cvo.wav, ad10vo.wav, ad9vo.wav, ad8vo.wav, room.wav and lookbroke.wav: no voice difference. IDENTICAL settings: voice Algenib, language en-GB, the exact same style prompt (deep, slightly gravelly British documentary storyteller, calm, unhurried), same model and parameters. Only the delivery note below is new. Raw TTS only, no speed or pitch changes or effects, no re-generating for speed. One clip per line.
+Only allowed edits: trim leading/trailing silence, join with 0.35 s gaps, 48 kHz mono, peak-normalise to -3 dBFS. Do NOT cut, gate or denoise the breaths or pauses inside a line. Save it as /home/ubuntu/ad10dvo.wav and also as /home/ubuntu/ad10dvo.mp3.
+
+DELIVERY NOTE: a warm, confident mentor talking straight to one person, for a short direct-response ad: line 1 a confident, slightly provocative statement, line 2 a plain list (a short pause between the three parts), line 3 a direct question, line 4 with weight on "following through", line 5 clear and assured, lines 6 to 8 crisp and persuasive, never shouting, never salesy, never hype. The last line is a calm, simple invitation.
+
+LINES:
+1. You already know how to build wealth.
+2. Spend less than you earn. Invest the difference. Leave it alone.
+3. So why aren't you doing it?
+4. Knowing was never the problem. Following through is.
+5. The Invisible Skill You're Missing fixes that.
+6. Stop restarting every Monday.
+7. Act on your plan, even when you don't feel like it.
+8. And finally get results from what you already know.
+9. Click See Details.
+
+When done, reply with a section headed "### ad10dvo.wav" containing (a) the line spans in the joined file as JSON [[start, end], ...] (9 pairs, seconds) and (b) whisper word timings for the whole file as JSON [["word", start, end], ...]. Keep the files in /home/ubuntu; I will send an upload link separately.
