@@ -77,6 +77,8 @@ import {MoreEnough, MORENOUGH_SECONDS} from './morenough/MoreEnough';
 import {Claps, CLAPS_SECONDS} from './claps/Claps';
 import {LookBroke, LOOKBROKE_SECONDS} from './lookbroke/LookBroke';
 import {Circle, CIRCLE_SECONDS} from './circle/Circle';
+import {CircleV2, CIRCLE2_SECONDS} from './circle/CircleV2';
+import {DepthDemo, DEPTH_SECONDS} from './depthdemo/DepthDemo';
 import {SellResult, SELLRESULT_SECONDS} from './sellresult/SellResult';
 import {HandleIt, HANDLEIT_SECONDS} from './handleit/HandleIt';
 import {HelpDesk, HELPDESK_SECONDS} from './helpdesk/HelpDesk';
@@ -276,6 +278,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="MoreEnough" component={MoreEnough} durationInFrames={Math.round(MORENOUGH_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="LookBroke" component={LookBroke} durationInFrames={Math.round(LOOKBROKE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Circle" component={Circle} durationInFrames={Math.round(CIRCLE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="DepthDemo" component={DepthDemo} durationInFrames={Math.round(DEPTH_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="CircleV2" component={CircleV2} durationInFrames={Math.round(CIRCLE2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="SellResult" component={SellResult} durationInFrames={Math.round(SELLRESULT_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="HandleIt" component={HandleIt} durationInFrames={Math.round(HANDLEIT_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="HelpDesk" component={HelpDesk} durationInFrames={Math.round(HELPDESK_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
