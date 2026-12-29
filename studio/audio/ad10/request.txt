@@ -1,0 +1,17 @@
+One new voiceover: ad10vo.wav (9 lines), same narrator as ad9vo.wav, ad8vo.wav, room.wav and lookbroke.wav: no voice difference. IDENTICAL settings: voice Algenib, language en-GB, the exact same style prompt (deep, slightly gravelly British documentary storyteller, calm, unhurried), same model and parameters. Only the delivery note below is new. Raw TTS only, no speed or pitch changes or effects, no re-generating for speed. One clip per line.
+Only allowed edits: trim leading/trailing silence, join with 0.35 s gaps, 48 kHz mono, peak-normalise to -3 dBFS. Do NOT cut, gate or denoise the breaths or pauses inside a line. Save it as /home/ubuntu/ad10vo.wav and also as /home/ubuntu/ad10vo.mp3.
+
+DELIVERY NOTE: a warm, confident mentor talking straight to one person, for a short premium ad: line 1 a knowing list (a small pause after each item), line 2 quiet and honest, a small lift on "the one skill", line 5 slow and firm, calm power on lines 7 and 8, never shouting, never salesy. The last line is a calm, simple invitation.
+
+LINES:
+1. You've watched the videos. Saved the posts. Bought the course.
+2. And nothing has changed.
+3. You don't need more information.
+4. You need the one skill that makes it all work.
+5. Doing it. Even when you don't feel like it.
+6. This is The Invisible Skill You're Missing.
+7. Stop collecting. Start finishing.
+8. And watch everything you know finally pay off.
+9. Click See Details.
+
+When done, reply with a section headed "### ad10vo.wav" containing (a) the line spans in the joined file as JSON [[start, end], ...] (9 pairs, seconds) and (b) whisper word timings for the whole file as JSON [["word", start, end], ...]. Keep the files in /home/ubuntu; I will send an upload link separately.
