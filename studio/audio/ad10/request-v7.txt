@@ -1,0 +1,21 @@
+One new voiceover: ad10evo.wav (13 lines), same narrator as ad10dvo.wav, ad10cvo.wav, ad10vo.wav, ad9vo.wav, ad8vo.wav, room.wav and lookbroke.wav: no voice difference. IDENTICAL settings: voice Algenib, language en-GB, the exact same style prompt (deep, slightly gravelly British documentary storyteller, calm, unhurried), same model and parameters. Only the delivery note below is new. Raw TTS only, no speed or pitch changes or effects, no re-generating for speed. One clip per line.
+Only allowed edits: trim leading/trailing silence, join with 0.35 s gaps, 48 kHz mono, peak-normalise to -3 dBFS. Do NOT cut, gate or denoise the breaths or pauses inside a line. Save it as /home/ubuntu/ad10evo.wav and also as /home/ubuntu/ad10evo.mp3.
+
+DELIVERY NOTE: natural and conversational, like a thoughtful friend explaining something they figured out, curious and warm, never salesy or hype. Line 1 relaxed and knowing, line 2 a plain list with tiny pauses, line 3 a genuine question, a short pause before line 5, line 6 quiet and weighted, line 7 clear, lines 8 and 9 simple storytelling, line 10 a quiet realisation, line 11 assured, line 12 a plain list, line 13 a calm, simple invitation.
+
+LINES:
+1. You already know what to do.
+2. Save more. Start the side business. Post the first video.
+3. So why doesn't it happen?
+4. It's not money. And it's not motivation.
+5. It's one skill nobody talks about.
+6. Doing the work when it's hard.
+7. It's called consistent execution under pressure.
+8. Two people can have the same plan.
+9. One stops when it gets uncomfortable. The other keeps going.
+10. And small actions, repeated, are what turn into income.
+11. The Invisible Skill You're Missing shows you how to build it.
+12. One small action a day. No decisions left to chance. And a seven-day test to prove it.
+13. Click See Details.
+
+When done, reply with a section headed "### ad10evo.wav" containing (a) the line spans in the joined file as JSON [[start, end], ...] (9 pairs, seconds) and (b) whisper word timings for the whole file as JSON [["word", start, end], ...]. Keep the files in /home/ubuntu; I will send an upload link separately.
