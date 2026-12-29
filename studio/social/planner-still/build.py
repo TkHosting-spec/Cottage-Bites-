@@ -1,7 +1,7 @@
 import math
 # Concept: a structured week planner standing on the stage beside an analogue clock.
 # The week is full and tidy; the clock's blue second hand carries our light. Hook: the week has a plan, does the hour?
-FLOOR=1040
+FLOOR=1090
 days='MON TUE WED THU FRI SAT SUN'.split()
 fill=[[1,1,0,1],[1,0,1,1],[1,1,1,0],[0,1,1,1],[1,1,0,1],[1,0,0,0],[0,1,0,0]]
 cols=''
@@ -18,7 +18,7 @@ for i,(d,f) in enumerate(zip(days,fill)):
             cols+=f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:8px;border-radius:4px;background:{c};opacity:{op}"></div>'
             cols+=f'<div style="position:absolute;left:{x}px;top:{y+16}px;width:{w-18}px;height:5px;border-radius:3px;background:#4A5670;opacity:.35"></div>'
         cols+=f'<div style="position:absolute;left:{x}px;top:{y+44}px;width:66px;height:1px;background:#C9D1DE;opacity:.6"></div>'
-planner=f'''<div class="refl" style="position:absolute;left:96px;top:{FLOOR-420}px;width:580px;height:420px;transform:perspective(1600px) rotateY(18deg);transform-origin:0% 100%">
+planner=f'''<div class="refl" style="position:absolute;left:40px;top:{FLOOR-470}px;width:580px;height:420px;transform:perspective(1600px) rotateY(22deg) scale(1.08);transform-origin:0% 100%;filter:blur(1.4px) brightness(.82)">
  <div style="position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,#F1F4F9,#E9EEF6 45%,#C9D1DE);box-shadow:0 50px 90px rgba(0,0,0,.6),inset 0 1px 0 #fff">
   <div style="position:absolute;left:24px;top:26px;font-size:13px;font-weight:600;letter-spacing:5px;color:#171D29">WEEK 03</div>
   <div style="position:absolute;right:24px;top:26px;font-size:13px;font-weight:500;letter-spacing:3px;color:#8C97AB">JAN 18 – 24</div>
@@ -28,7 +28,7 @@ planner=f'''<div class="refl" style="position:absolute;left:96px;top:{FLOOR-420}
  <div style="position:absolute;left:-4px;right:-4px;top:-14px;height:20px;border-radius:6px;background:linear-gradient(180deg,#4A5670,#171D29);box-shadow:0 4px 8px rgba(0,0,0,.5)"></div>
 </div>'''
 # clock
-R=170; CX,CY=820,FLOOR-R-34
+R=236; CX,CY=720,FLOOR-R-40
 ticks=''
 for k in range(60):
     a=math.radians(k*6); L=22 if k%5==0 else 9; w=4 if k%5==0 else 1.6
@@ -49,14 +49,14 @@ clock=f'''<svg class="refl" width="1080" height="{FLOOR}" style="position:absolu
 {ticks}
 {hand(210,R-84,9,"#171D29",14)}{hand(0,R-40,6,"#171D29",18)}{hand(SEC,R-30,2.4,"#397DFF",26)}
 <circle cx="{CX}" cy="{CY}" r="9" fill="#171D29"/><circle cx="{CX}" cy="{CY}" r="4" fill="#397DFF"/>
-<ellipse cx="{CX-50}" cy="{CY-80}" rx="90" ry="40" fill="#fff" opacity=".18" transform="rotate(-30 {CX-50} {CY-80})"/>
+<path d="M {CX-R+40} {CY-40} A {R-40} {R-40} 0 0 1 {CX+40} {CY-R+40}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/><circle cx="{CX}" cy="{CY}" r="{R-12}" fill="none" stroke="#0B0E14" stroke-opacity=".25" stroke-width="10"/><circle cx="{CX}" cy="{CY}" r="{R+1}" fill="none" stroke="#8DB5FF" stroke-opacity=".5" stroke-width="2"/>
 </svg>'''
-Sz=0.85
+Sz=1.15
 light=f'''<svg width="1080" height="1350" style="position:absolute;left:0;top:0;pointer-events:none">
 <defs><radialGradient id="lth"><stop offset="0" stop-color="#8DB5FF" stop-opacity=".55"/><stop offset=".3" stop-color="#397DFF" stop-opacity=".2"/><stop offset="1" stop-color="#397DFF" stop-opacity="0"/></radialGradient>
 <radialGradient id="ltc"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#DCE8FF" stop-opacity=".9"/><stop offset="1" stop-color="#8DB5FF" stop-opacity="0"/></radialGradient></defs>
-<path d="M {CX+math.sin(math.radians(SEC-40))*(R-30):.1f} {CY-math.cos(math.radians(SEC-40))*(R-30):.1f} A {R-30} {R-30} 0 0 1 {sx:.1f} {sy:.1f}" fill="none" stroke="#397DFF" stroke-opacity=".35" stroke-width="12" stroke-linecap="round"/>
-<path d="M {CX+math.sin(math.radians(SEC-40))*(R-30):.1f} {CY-math.cos(math.radians(SEC-40))*(R-30):.1f} A {R-30} {R-30} 0 0 1 {sx:.1f} {sy:.1f}" fill="none" stroke="#DCE8FF" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+<path d="M {CX+math.sin(math.radians(SEC-75))*(R-30):.1f} {CY-math.cos(math.radians(SEC-75))*(R-30):.1f} A {R-30} {R-30} 0 0 1 {sx:.1f} {sy:.1f}" fill="none" stroke="#397DFF" stroke-opacity=".45" stroke-width="18" stroke-linecap="round"/>
+<path d="M {CX+math.sin(math.radians(SEC-75))*(R-30):.1f} {CY-math.cos(math.radians(SEC-75))*(R-30):.1f} A {R-30} {R-30} 0 0 1 {sx:.1f} {sy:.1f}" fill="none" stroke="#DCE8FF" stroke-opacity=".85" stroke-width="4" stroke-linecap="round"/>
 <circle cx="{sx:.1f}" cy="{sy:.1f}" r="{230*Sz}" fill="url(#lth)" opacity=".32"/><circle cx="{sx:.1f}" cy="{sy:.1f}" r="{62*Sz}" fill="url(#lth)"/><circle cx="{sx:.1f}" cy="{sy:.1f}" r="{20*Sz}" fill="url(#ltc)"/>
 <path transform="translate({sx:.1f} {sy:.1f}) scale({Sz})" d="M0,-26 C1.6,-7 7,-1.6 26,0 C7,1.6 1.6,7 0,26 C-1.6,7 -7,1.6 -26,0 C-7,-1.6 -1.6,-7 0,-26 Z" fill="#EEF4FF"/></svg>'''
 html=f'''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -71,9 +71,10 @@ html,body{{margin:0;width:1080px;height:1350px;overflow:hidden;background:#090B1
 <div style="position:absolute;left:0;right:0;top:{FLOOR}px;bottom:0;background:linear-gradient(180deg,rgba(23,29,41,.9),rgba(9,11,16,.97))"></div>
 <div style="position:absolute;left:0;right:0;top:{FLOOR}px;height:1px;background:linear-gradient(90deg,rgba(201,209,222,0),rgba(201,209,222,.4) 25%,rgba(201,209,222,.4) 75%,rgba(201,209,222,0))"></div>
 <div style="position:absolute;left:60px;top:{FLOOR-40}px;width:960px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(233,238,246,.10),rgba(233,238,246,0))"></div>
-{planner}{clock}{light}
+{planner}<div style="position:absolute;left:{CX-R-140}px;top:{CY-R-140}px;width:{2*R+280}px;height:{2*R+280}px;border-radius:50%;background:radial-gradient(closest-side,rgba(57,125,255,.28),rgba(57,125,255,.08) 60%,rgba(57,125,255,0))"></div>{clock}{light}
+<div style="position:absolute;left:300px;top:{FLOOR-520}px;width:500px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(57,125,255,.12),rgba(57,125,255,0))"></div>
 <div style="position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(180deg,rgba(9,11,16,.8),rgba(9,11,16,0))"></div>
-<div style="position:absolute;left:84px;top:110px;font-weight:600;font-size:72px;line-height:1.05;letter-spacing:-1.8px;color:#E9EEF6">Your week has a plan.<br><span style="color:#397DFF">Does your hour?</span></div>
+<div style="position:absolute;left:80px;top:96px;font-weight:600;font-size:86px;line-height:1.02;letter-spacing:-2.4px;color:#E9EEF6">Your week has a plan.<br><span style="color:#397DFF">Does your hour?</span></div>
 <div style="position:absolute;left:900px;top:1170px;width:130px;height:130px;border-radius:50%;background:radial-gradient(closest-side,rgba(141,181,255,.14),rgba(141,181,255,0));filter:blur(10px)"></div>
 <div style="position:absolute;left:30px;top:560px;width:80px;height:80px;border-radius:50%;background:radial-gradient(closest-side,rgba(217,227,242,.10),rgba(217,227,242,0));filter:blur(8px)"></div>
 <div style="position:absolute;left:84px;top:1232px;width:46px;height:46px"><img src="crown.png" style="width:46px;height:46px;object-fit:contain;opacity:.92"></div>
