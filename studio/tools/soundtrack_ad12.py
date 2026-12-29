@@ -3,7 +3,7 @@ Follows the reference's energy curve: a bright 120 BPM pop groove from the first
 white wipe, a drop to a soft pad while the car drives to the dot (about 15-17.6 s), the groove back for the notification
 and the wordmark, a breath of silence, then one hit on the black end line. Pops/ticks/taps on each UI action.
 Original, generated in code (tools/audiolib.py). Master -14 LUFS / -1.2 dBTP.
-The product screen (what you get + the real pages) runs from the notification to the end line.
+Slower cut (client: let each visual breathe): 39 s, the product screen is the real cover alone.
 usage: python3 tools/soundtrack_ad12.py <out.wav>
 """
 import os, sys
@@ -15,13 +15,13 @@ from audiolib import SR  # noqa: E402
 
 A.reseed(20261229)
 # mirrored from src/ad12/Ad12.tsx (T)
-T = dict(m1=0.25, d2=1.35, m2=1.95, d3=2.85, m3=3.35, d4=4.35, m4=4.85, m4b=5.35, toggle=6.35, wipe=6.85, logo=7.55, search=8.15,
-         place=[8.95, 9.45, 9.95], dark=10.4, option=10.8, press=11.85, req=12.0, found=12.9, arriving=13.5, map=14.35,
-         notif=19.0, word=20.0, endline=26.6, end=28.6)
+T = dict(m1=0.3, d2=1.8, m2=2.5, d3=3.8, m3=4.4, d4=5.8, m4=6.4, m4b=7.0, toggle=8.6, wipe=9.2, logo=10.0, search=11.3,
+         place=[12.9, 14.2, 15.5], dark=16.9, option=17.5, press=19.7, req=20.2, found=22.0, arriving=23.7, map=25.4,
+         notif=31.0, word=32.6, endline=37.0, end=39.0)
 DUR = T['end']
 N = int(DUR * SR) + SR
 BEAT = 60 / 120
-DROP_A, DROP_B = 15.0, 17.6
+DROP_A, DROP_B = 26.0, 29.6
 
 
 class Bus:
@@ -86,7 +86,7 @@ SFX.add(A.whoosh(0.6, 300, 4000, -0.2, 0.2) * 0.45, T['wipe'] - 0.05, 0.07)  # t
 SFX.add(A.boom(0.2, 1.2, 70, 40), T['logo'], 0.05)
 # ---- app: typing, place cards, the button, the cards
 for k in range(12):
-    SFX.add(A.tick(1.6 + 0.3 * np.random.random(), 0.035, 0.25), T['search'] + 0.25 + k * 0.05, 0.03)
+    SFX.add(A.tick(1.6 + 0.3 * np.random.random(), 0.035, 0.25), T['search'] + 0.6 + k * 0.1, 0.03)
 for tp in T['place']:
     SFX.add(A.whoosh(0.25, 700, 2600, 0, 0) * 0.3, tp - 0.05, 0.035)
 SFX.add(A.whoosh(0.4, 400, 2400, 0, 0) * 0.35, T['option'] - 0.05, 0.04)
@@ -96,11 +96,6 @@ for k, ts in enumerate([T['req'], T['found'], T['arriving']]):
 SFX.add(A.blip(1567.98, 0.35), T['notif'] + 0.15, 0.05)
 SFX.add(A.blip(2093.0, 0.4), T['notif'] + 0.27, 0.035)
 SFX.add(A.whoosh(0.5, 400, 3000, 0, 0) * 0.35, T['word'] - 0.1, 0.045)       # the product screen
-for i in range(4):
-    SFX.add(A.tick(1.2, 0.04, 0.4), T['word'] + 0.8 + i * 0.55, 0.05)
-per = (T['endline'] - 0.4 - (T['word'] + 0.6)) / 6
-for i in range(1, 6):
-    SFX.add(A.whoosh(0.25, 700, 2600, 0, 0) * 0.25, T['word'] + 0.6 + i * per - 0.25, 0.03)  # page turns
 # ---- the end line: one hit
 MUS.add(A.boom(0.2, 2.0, 55, 35), T['endline'], 0.22)
 MUS.add(A.supersaw_pad(['F2', 'C3', 'A3', 'E4'], 1.6, 0.01, 1.2, (600, 2000), 77), T['endline'], 0.06, send=0.6)
