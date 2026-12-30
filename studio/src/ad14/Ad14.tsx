@@ -390,7 +390,7 @@ type Cap = {lines: {w: string[]; at: number[]}[]; accent: string[]; out: number;
 const line = (l: number, words: [string, string][]) => ({w: words.map((x) => x[0]), at: words.map((x) => wd(l, x[1]))});
 const CAPS: Cap[] = [
   {lines: [line(1, [['Always', 'always'], ['almost.', 'almost']])], accent: ['almost.'], out: LE(1) + 0.15, y: 240, Z: 112},
-  {lines: [line(7, [['Preparing', 'preparing'], ['for', 'for'], ['a', 'a']]), line(7, [['life', 'life'], ["you're", "you're"], ['not', 'not'], ['living.', 'living']])], accent: ['living.'], out: LE(7) + 0.15, y: 240, Z: 96},
+  {lines: [line(7, [['Preparing', 'preparing'], ['for', 'for'], ['a', 'a']]), line(7, [['life', 'life'], ["you're", "you're#2"], ['not', 'not'], ['living.', 'living']])], accent: ['living.'], out: LE(7) + 0.15, y: 240, Z: 96},
   {lines: [line(9, [['One', 'one'], ['on', 'on'], ['one.', 'one#2']])], accent: ['one.'], out: LE(9) + 0.15, y: 240, Z: 112},
   {lines: [line(11, [['Your', 'your'], ['next', 'next']]), line(11, [['three', 'three'], ['moves.', 'moves']])], accent: ['moves.'], out: LE(11) + 0.15, y: 240, Z: 108},
   {lines: [line(12, [['Just', 'just'], ['$10.', 'ten']])], accent: ['$10.'], out: LE(12) + 0.15, y: 240, Z: 120},
