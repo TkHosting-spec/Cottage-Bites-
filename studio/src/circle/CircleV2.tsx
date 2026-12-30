@@ -54,25 +54,33 @@ const drop = (t: number, at0: number, d = 0.34) => { const u = clamp((t - at0) /
 
 
 /* ---------------------------------------------------------------- camera: one continuous move (monotone cubic keys + organic float) */
-type Cam = {x: number; y: number; z: number; r: number};
+type Cam = {x: number; y: number; z: number; r: number; px?: number; py?: number};
 const F = 1000;
 const X0 = 0, X1 = 1800, X2 = 3600, X3 = 5400, X4 = 7200, X5 = 9000, X6 = 10800, X7 = 12600, X8 = 14400, X9 = 16200, XEND = 17200;
 const XS = [X0, X1, X2, X3, X4, X5, X6, X7, X8, X9];
 /** depth of each stage: the path runs diagonally back into the night */
 const ZST = XS.map((_, i) => i * 1500);
-const RINGS = [0, 1, 3, 4, 5, 6, 7, 8, 9];
+/* each line: the camera arcs round its scene from one side to the other (lateral sweep, crane and forward drift, with a pan
+ * that keeps the scene framed, so near and far layers swing past in opposite directions). Between lines it keeps going the
+ * same way and flies forward onto the next scene: it never stops and never backs away. */
 const KEYS: [number, number, number, number, number][] = (() => {
-  const k: [number, number, number, number, number][] = [[0, X0 - 300, -900, -2300, -0.02], [LS(0) + 0.4, X0 - 40, -320, -1060, 0]];
-  for (let l = 0; l < 9; l++) {
-    const a = XS[l], b = XS[l + 1], za = ZST[l], zb = ZST[l + 1], sw = l % 2 ? -1 : 1;
-    const na = RINGS.includes(l) ? 0 : 170, nb = RINGS.includes(l + 1) ? 0 : 170;           // scenes without a wide ring sit closer
-    k.push([LE(l) - 0.15, a + 30 * sw, -300, za - 900 + na, 0.005 * sw]);                  // slow push-in during the line
-    k.push([LE(l) + 0.35, (a + b) / 2 - 220 * sw, -680, (za + zb) / 2 - 1500, -0.01 * sw]); // rise and pull back as we leave
-    k.push([LE(l) + 0.95, b - 70 * sw, -320, zb - 1060 + nb, 0.004 * sw]);                 // settle low on the next scene
+  const k: [number, number, number, number, number][] = [];
+  const start = (l: number) => (l ? LE(l - 1) + 0.5 : 0), end = (l: number) => (l < 9 ? LE(l) + 0.5 : AT + 6.5);
+  for (let l = 0; l < 10; l++) {
+    const a = start(l), b = end(l), sw = l % 2 ? -1 : 1, X = XS[l], Z = ZST[l];
+    const n = 4;
+    for (let q = 0; q <= n; q++) {
+      const u = q / n, tt = mix(a, b, u);
+      if (l === 9 && tt > AT - 0.2) break;
+      const dx = sw * mix(-620, 620, u);                    // the arc: from one side to the other
+      const dz = mix(-1250, -880, u) + 120 * Math.sin(u * Math.PI); // forward the whole time, closest at the middle
+      const dy = -330 - 200 * Math.sin(u * Math.PI + (l % 3) * 0.8); // crane rising and dipping
+      k.push([tt, X + dx, dy, Z + dz, 0.012 * sw * Math.cos(u * Math.PI)]);
+    }
   }
-  k.push([AT - 0.6, X9 + 30, -320, ZST[9] - 920, 0]);
-  k.push([AT + 6.5, X9 + 30, -820, ZST[9] - 1600, 0]);
-  return k;
+  k.push([AT + 0.4, X9 + 700, -520, ZST[9] - 800, 0]);
+  k.push([AT + 6.5, X9 + 900, -820, ZST[9] - 600, 0]);
+  return k.sort((p1, p2) => p1[0] - p2[0]).filter((v, i2, arr) => i2 === 0 || v[0] - arr[i2 - 1][0] > 0.05);
 })();
 const KT = KEYS.map((k) => k[0]);
 const monotone = (xs: number[], ys: number[]) => {
@@ -91,17 +99,27 @@ const monotone = (xs: number[], ys: number[]) => {
   };
 };
 const CX = monotone(KT, KEYS.map((k) => k[1])), CY = monotone(KT, KEYS.map((k) => k[2])), CZ = monotone(KT, KEYS.map((k) => k[3])), CR = monotone(KT, KEYS.map((k) => k[4]));
-const cam = (t: number): Cam => ({x: CX(t) + Math.sin(t * 0.37) * 13 + Math.sin(t * 0.83) * 4, y: CY(t) + Math.cos(t * 0.29) * 9, z: CZ(t) + Math.sin(t * 0.23) * 14, r: CR(t) + Math.sin(t * 0.21) * 0.004});
+const camRaw = (t: number) => ({x: CX(t) + Math.sin(t * 0.37) * 13 + Math.sin(t * 0.83) * 4, y: CY(t) + Math.cos(t * 0.29) * 9, z: CZ(t) + Math.sin(t * 0.23) * 14, r: CR(t) + Math.sin(t * 0.21) * 0.004});
+/** where the camera looks: the scene of the current line, handed on smoothly to the next while flying over */
+const aimAt = (t: number) => {
+  let l = 0; for (let i = 0; i < 9; i++) if (t > LE(i) + 0.5) l = i + 1;
+  const h = l < 9 ? sm(t, LE(l) - 0.1, LE(l) + 0.9) : 0, n = Math.min(9, l + 1);
+  return {x: mix(XS[l], XS[n], h), y: -300, z: mix(ZST[l], ZST[n], h) + 140};
+};
+const cam = (t: number): Cam => {
+  const c = camRaw(t), a = aimAt(t), S = F / Math.max(300, a.z - c.z);
+  return {...c, px: -(a.x - c.x) * S * 0.82, py: -(a.y - c.y) * S * 0.25};
+};
 const proj = (c: Cam, X: number, Y: number, Z: number) => {
   const S = F / (Z - c.z), x = (X - c.x) * S, y = (Y - c.y) * S, cr = Math.cos(c.r), sr = Math.sin(c.r);
-  return {x: 540 + x * cr - y * sr, y: 960 + x * sr + y * cr, S};
+  return {x: 540 + (c.px ?? 0) + x * cr - y * sr, y: 960 + (c.py ?? 0) + x * sr + y * cr, S};
 };
 /** world plane at depth Z; R mirrors it about the floor (reflections). false when the plane is behind the lens */
 const pl = (g: G, c: Cam, Z: number, R = false) => {
   if (Z - c.z < 40) return false;
   const S = F / (Z - c.z), cr = Math.cos(c.r), sr = Math.sin(c.r), f = R ? -1 : 1;
   const ox = -c.x * S, oy = -c.y * S;
-  g.setTransform(S * cr, S * sr, -S * sr * f, S * cr * f, 540 + ox * cr - oy * sr, 960 + ox * sr + oy * cr);
+  g.setTransform(S * cr, S * sr, -S * sr * f, S * cr * f, 540 + (c.px ?? 0) + ox * cr - oy * sr, 960 + (c.py ?? 0) + ox * sr + oy * cr);
   return true;
 };
 const scr = (g: G) => g.setTransform(1, 0, 0, 1, 0, 0);
@@ -476,7 +494,8 @@ const foreground = (g: G, c: Cam, t: number) => {
     const q = proj(c, f.x, 0, f.z); if (q.x < -400 || q.x > 1480) continue;
     if (!pl(g, c, f.z)) continue;
     g.save(); g.filter = `blur(${clamp(30 - dz / 40, 7, 24)}px)`;
-    bead(g, f.x, 0, f.r, 0.9 * fa, f.lit ? 1 : 0, f.lit ? 0.8 : 0.2);
+    const edge = ss(170, 360, Math.abs(q.x - 540));  // keep the centre clear for the subject
+    if (edge > 0.01) bead(g, f.x, 0, f.r, 0.9 * fa * edge, f.lit ? 1 : 0, f.lit ? 0.8 : 0.2);
     g.restore();
   }
   scr(g);
@@ -577,7 +596,7 @@ const FLY0 = AT - 0.95, FLY1 = AT - 0.12;
 const lightAt = (t: number, laid: Laid[]): {x: number; y: number; a: number} | null => {
   if (t > FLY0 - 0.35) {
     if (t > FLY1 + 0.25) return null;
-    const s = proj(cam(FLY0), X9, -560, 140);
+    const s = proj(cam(Math.min(t, FLY0)), X9, -364, ZST[9] + 140);
     const u = p(t, FLY0, FLY1, inOut), cx = (s.x + STAR.x) / 2 + 140, cy = Math.min(s.y, STAR.y) - 200;
     const x = (1 - u) * (1 - u) * s.x + 2 * (1 - u) * u * cx + u * u * STAR.x, y = (1 - u) * (1 - u) * s.y + 2 * (1 - u) * u * cy + u * u * STAR.y;
     return {x, y, a: p(t, FLY0 - 0.35, FLY0) * (1 - p(t, FLY1, FLY1 + 0.25))};

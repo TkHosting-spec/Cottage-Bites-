@@ -12,14 +12,14 @@ import * as D from '../looking2/draw';
 
 const {clamp, mix, hsh} = D;
 type G = D.G;
-export type Cam = {x: number; y: number; z: number; r: number};
+export type Cam = {x: number; y: number; z: number; r: number; px?: number; py?: number};
 export const F = 1000;
 const TAU = Math.PI * 2;
 const ss = (a: number, b: number, v: number) => { const u = clamp((v - a) / (b - a)); return u * u * (3 - 2 * u); };
 
 export const proj = (c: Cam, X: number, Y: number, Z: number) => {
   const S = F / Math.max(1, Z - c.z), x = (X - c.x) * S, y = (Y - c.y) * S, cr = Math.cos(c.r), sr = Math.sin(c.r);
-  return {x: 540 + x * cr - y * sr, y: 960 + x * sr + y * cr, S};
+  return {x: 540 + (c.px ?? 0) + x * cr - y * sr, y: 960 + (c.py ?? 0) + x * sr + y * cr, S};
 };
 const scrT = (g: G) => g.setTransform(1, 0, 0, 1, 0, 0);
 
