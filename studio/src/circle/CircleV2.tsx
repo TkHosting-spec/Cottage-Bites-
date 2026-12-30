@@ -628,7 +628,7 @@ export const CircleV2: React.FC<{audio?: string}> = ({audio}) => {
       <LiveSky t={tc} cam={skyCam} off={off} />
       <World t={t} ready={ready} />
       {laid.length > 0 && <Captions t={t} laid={laid} />}
-      {lt && <LightSprite x={lt.x} y={lt.y} a={lt.a} s={0.62} trail={trail} id="circle" />}
+      {lt && <LightSprite x={lt.x} y={lt.y} a={lt.a} s={0.62 + 0.55 * env(t, FLY0 - 0.4, FLY1 + 0.25, 0.3)} trail={trail} id="circle" />}
       <ShutdownOutro t={t} at={AT} fadeIn={0.85} />
       {audio && <Audio src={staticFile(audio)} />}
     </AbsoluteFill>
