@@ -81,6 +81,7 @@ import {CircleV2, CIRCLE2_SECONDS} from './circle/CircleV2';
 import {CircleV3, CIRCLE3_SECONDS} from './circle/CircleV3';
 import {CircleV4, CIRCLE4_SECONDS} from './circle/CircleV4';
 import {Ad14, AD14_SECONDS} from './ad14/Ad14';
+import {LookAway, LOOKAWAY_SECONDS} from './lookaway/LookAway';
 import {Ad15, AD15_SECONDS} from './ad15/Ad15';
 import {DepthDemo, DEPTH_SECONDS} from './depthdemo/DepthDemo';
 import {SellResult, SELLRESULT_SECONDS} from './sellresult/SellResult';
@@ -283,6 +284,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="LookBroke" component={LookBroke} durationInFrames={Math.round(LOOKBROKE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Circle" component={Circle} durationInFrames={Math.round(CIRCLE_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="DepthDemo" component={DepthDemo} durationInFrames={Math.round(DEPTH_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
+    <Composition id="LookAway" component={LookAway} durationInFrames={Math.round(LOOKAWAY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad14" component={Ad14} durationInFrames={Math.round(AD14_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad15" component={Ad15} durationInFrames={Math.round(AD15_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="CircleV4" component={CircleV4} durationInFrames={Math.round(CIRCLE4_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
