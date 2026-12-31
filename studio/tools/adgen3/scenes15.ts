@@ -9,7 +9,7 @@ const B = {
   version0: wd(0, 'version', 0) - 0.1,
   feet: wd(3, 'feet', 0) - 0.15,
   or4: wd(4, 'or', 0) - 0.15, badly: wd(4, 'badly', 0.3), change4: wd(4, 'change', 0.5),
-  built5: wd(5, 'built', 0) - 0.2, an5: wd(5, 'an', 0) - 0.2,
+  built5: LS(5) + 0.05, an5: wd(5, 'an', 0) - 0.2,
   your7: wd(7, 'your#2', 0) - 0.15, patterns: wd(7, 'patterns', 0), off7: wd(7, 'off', 0.5),
   no8: wd(8, 'no#2', 0) - 0.2,
   built9: wd(9, 'built', 0) - 0.15, that9: wd(9, 'that', 0) - 0.1, start9: wd(9, 'start', 0.2), away9: wd(9, 'away', 0.5),

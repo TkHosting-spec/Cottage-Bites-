@@ -86,6 +86,8 @@ import {Ad14v2, AD14V2_SECONDS} from './ad14/Ad14v2';
 import {Ad15v2, AD15V2_SECONDS} from './ad15/Ad15v2';
 import {Ad14v3, AD14V3_SECONDS} from './ad14/Ad14v3';
 import {Ad15v3, AD15V3_SECONDS} from './ad15/Ad15v3';
+import {Ad14v4, AD14V4_SECONDS} from './ad14/Ad14v4';
+import {Ad15v4, AD15V4_SECONDS} from './ad15/Ad15v4';
 import {Ad15, AD15_SECONDS} from './ad15/Ad15';
 import {DepthDemo, DEPTH_SECONDS} from './depthdemo/DepthDemo';
 import {SellResult, SELLRESULT_SECONDS} from './sellresult/SellResult';
@@ -291,7 +293,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ad14v2" component={Ad14v2} durationInFrames={Math.round(AD14V2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: 'ad14/final.wav' as string | undefined}} />
     <Composition id="Ad15v2" component={Ad15v2} durationInFrames={Math.round(AD15V2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: 'ad15/final.wav' as string | undefined}} />
     <Composition id="Ad14v3" component={Ad14v3} durationInFrames={Math.round(AD14V3_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: 'ad14/final.wav' as string | undefined}} />
+    <Composition id="Ad14v4" component={Ad14v4} durationInFrames={Math.round(AD14V4_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: 'ad14/final.wav' as string | undefined}} />
     <Composition id="Ad15v3" component={Ad15v3} durationInFrames={Math.round(AD15V3_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: 'ad15/final.wav' as string | undefined}} />
+    <Composition id="Ad15v4" component={Ad15v4} durationInFrames={Math.round(AD15V4_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: 'ad15/final.wav' as string | undefined}} />
     <Composition id="LookAway" component={LookAway} durationInFrames={Math.round(LOOKAWAY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad14" component={Ad14} durationInFrames={Math.round(AD14_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad15" component={Ad15} durationInFrames={Math.round(AD15_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
