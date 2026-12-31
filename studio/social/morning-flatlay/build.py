@@ -23,7 +23,7 @@ svg = f'''<svg width="1080" height="1350" viewBox="0 0 1080 1350" style="positio
  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F6FA"/><stop offset=".5" stop-color="#8C97AB"/><stop offset="1" stop-color="#2A3448"/></linearGradient>
  <radialGradient id="face" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#F6F8FB"/><stop offset=".75" stop-color="#E9EEF6"/><stop offset="1" stop-color="#C9D1DE"/></radialGradient>
  <radialGradient id="bell" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F1F4F9"/><stop offset=".6" stop-color="#8C97AB"/><stop offset="1" stop-color="#2A3448"/></radialGradient>
- <radialGradient id="water" cx=".42" cy=".4" r=".7"><stop offset="0" stop-color="#8DB5FF" stop-opacity=".10"/><stop offset=".8" stop-color="#8DB5FF" stop-opacity=".18"/><stop offset="1" stop-color="#E9EEF6" stop-opacity=".45"/></radialGradient>
+ <radialGradient id="water" cx=".42" cy=".4" r=".7"><stop offset="0" stop-color="#C9D9F5" stop-opacity=".30"/><stop offset=".7" stop-color="#8DB5FF" stop-opacity=".28"/><stop offset="1" stop-color="#E9EEF6" stop-opacity=".6"/></radialGradient>
  <radialGradient id="caus"><stop offset="0" stop-color="#EEF4FF" stop-opacity=".9"/><stop offset=".4" stop-color="#8DB5FF" stop-opacity=".45"/><stop offset="1" stop-color="#397DFF" stop-opacity="0"/></radialGradient>
 </defs>
 <!-- long soft shadows, down-right from a low light at the upper left -->
@@ -35,7 +35,7 @@ svg = f'''<svg width="1080" height="1350" viewBox="0 0 1080 1350" style="positio
 <g filter="url(#shs)" opacity=".7"><g transform="translate(300 330) rotate(-7) translate(14 18)"><rect x="0" y="0" width="450" height="600" rx="22" fill="#000"/></g><circle cx="{CX+16}" cy="{CY+20}" r="{R}" fill="#000"/></g>
 <!-- the glass's shadow: light, with the water's bright caustic inside it -->
 <g filter="url(#sh)" opacity=".45"><ellipse cx="{GX+80}" cy="{GY+95}" rx="{GR+18}" ry="{GR+10}" fill="#000"/></g>
-<ellipse cx="{GX+70}" cy="{GY+82}" rx="46" ry="34" fill="url(#caus)" transform="rotate(40 {GX+70} {GY+82})"/>
+<ellipse cx="{GX+74}" cy="{GY+86}" rx="62" ry="40" fill="url(#caus)" transform="rotate(40 {GX+70} {GY+82})"/>
 <!-- the notebook, closed, its blue ribbon out at the bottom -->
 <g transform="translate(300 330) rotate(-7)">
  <path d="M 300 590 L 300 700 L 322 680 L 344 700 L 344 590 Z" fill="#397DFF"/><path d="M 300 590 L 300 700 L 322 680 L 322 590 Z" fill="#2F6CE0"/>
@@ -61,6 +61,7 @@ svg = f'''<svg width="1080" height="1350" viewBox="0 0 1080 1350" style="positio
 <circle cx="{GX}" cy="{GY}" r="{GR}" fill="none" stroke="#E9EEF6" stroke-opacity=".75" stroke-width="4"/>
 <circle cx="{GX}" cy="{GY}" r="{GR-12}" fill="none" stroke="#C9D1DE" stroke-opacity=".35" stroke-width="2"/>
 <circle cx="{GX+6}" cy="{GY+8}" r="{GR-30}" fill="none" stroke="#8DB5FF" stroke-opacity=".35" stroke-width="2"/>
+<circle cx="{GX}" cy="{GY}" r="{GR-20}" fill="#8DB5FF" fill-opacity=".10"/><circle cx="{GX-24}" cy="{GY+30}" r="5" fill="none" stroke="#E9EEF6" stroke-opacity=".6" stroke-width="1.5"/><circle cx="{GX+18}" cy="{GY-34}" r="3" fill="none" stroke="#E9EEF6" stroke-opacity=".5" stroke-width="1.2"/>
 <path d="M {GX-GR+14} {GY-18} A {GR-14} {GR-14} 0 0 1 {GX-10} {GY-GR+14}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/>
 <path d="M {GX+GR-30} {GY+40} A {GR-30} {GR-30} 0 0 1 {GX+40} {GY+GR-30}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
 </svg>'''
@@ -71,9 +72,9 @@ html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{{margin:0;width:1080px;height:1350px;overflow:hidden;background:#090B10;font-family:IT}}
 </style></head><body>
 <div style="position:absolute;inset:0;background:url(sky.jpg) center/cover"></div>
-<div style="position:absolute;inset:0;background:radial-gradient(ellipse 120% 90% at -5% -5%, rgba(233,238,246,.16), rgba(233,238,246,.05) 40%, rgba(233,238,246,0) 70%)"></div>
+<div style="position:absolute;inset:0;background:radial-gradient(ellipse 120% 90% at -5% -5%, rgba(233,238,246,.22), rgba(233,238,246,.07) 42%, rgba(233,238,246,0) 70%)"></div>
 {svg}
-<div style="position:absolute;inset:0;background:linear-gradient(125deg, rgba(233,238,246,.10) 0%, rgba(233,238,246,0) 45%);mix-blend-mode:screen"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(125deg, rgba(233,238,246,.14) 0%, rgba(233,238,246,.03) 38%, rgba(233,238,246,0) 55%);mix-blend-mode:screen"></div>
 <div style="position:absolute;left:80px;top:96px;font-weight:600;font-size:88px;line-height:1.02;letter-spacing:-2.4px;color:#E9EEF6">Tomorrow starts<br><span style="color:#397DFF">tonight.</span></div>
 <div style="position:absolute;left:84px;top:1232px;width:46px;height:46px"><img src="crown.png" style="width:46px;height:46px;object-fit:contain;opacity:.92"></div>
 <div style="position:absolute;left:144px;top:1260px;font-size:15px;font-weight:500;letter-spacing:6.5px;color:#9AA6BA;white-space:nowrap">MILLIONAIRE HABITS OS</div>
