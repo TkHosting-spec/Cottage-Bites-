@@ -77,3 +77,18 @@
 10. Then every morning after, it's already decided.
 11. If this is the year your mornings finally stick, start tonight.
 12. Click See Details.
+
+## ad16mm — Morning Mastery, the millionaire standard (premium lifestyle film; straight to checkout)
+1. Everyone thinks rich people just wake up early.
+2. I know plenty of people up at five, with nothing to show for it.
+3. Early was never the point.
+4. Picture someone who's already decided what today is for, before the city's even awake.
+5. One look at the numbers. One priority. One call that moves the year forward.
+6. No scrolling. No rushing. No asking how they feel about it first.
+7. That's not a routine. It's a standard.
+8. And standards compound, quietly, the way money does.
+9. A millionaire morning isn't about the hour on the clock.
+10. It's about becoming the person who builds a different life, one decided morning at a time.
+11. I put that system into one guide. It's called Morning Mastery.
+12. How the world's most successful people start their day, built around yours.
+13. Click See Details.
