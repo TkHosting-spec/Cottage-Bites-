@@ -1,5 +1,5 @@
   // 6: so I put the system I actually use into one guide (the pages fly in and stack) / it's called Morning Mastery (the real cover, lit on a plinth)
-  (g, c, t, P) => { const i = 6, L = flick(t, LS(i) - 0.7), k = swapK(t, G6.called), lb = ['Mornings', 'Demands', 'Patterns']; light(g, c, t, P, i, L, 460);
+  (g, c, t, P) => { const i = 6, L = flick(t, LS(i) - 0.7), k = swapK(t, G6.called), lb = ['Wake', 'Plan', 'Go']; light(g, c, t, P, i, L, 460);
     onZ(g, c, P, 140, () => {
       leave(g, k, () => lb.forEach((s, j) => { const t0 = LS(i) + 0.1 + j * 0.45, u = sm(t, t0, t0 + 0.7); if (t < t0) return; E.tornPage(g, mix(XS[i] + (j - 1) * 520, XS[i] + (j - 1) * 14, u), mix(-620 - j * 90, -260 - j * 16, u), 250, s, L, (1 - u) * (j - 1) * 0.5 + (j - 1) * 0.04, clamp(u * 2)); }));
       enter(g, XS[i], 0, k, () => { Pl.plinth(g, XS[i], 0, 420, 90, L); coverBook(g, XS[i], -90, 560, L, pulse(t, G6.mastery, 0.5)); });

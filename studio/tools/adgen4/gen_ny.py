@@ -107,14 +107,14 @@ const G10 = {{every: wd(9, 'after', 0.45) - 0.1, decided: wd(9, 'decided', 0.9)}
   (g, c, t, P) => { const i = 0, L = flick(t, 0.05), yr = pop(t, LS(0) + 0.1), k = sm(t, B.list0 - 0.2, B.list0 + 0.4); light(g, c, t, P, i, L, 420);
     onZ(g, c, P, 140, () => {
       if (yr > 0.01) D.pill(g, XS[i], -600 + 60 * k, '2027', yr, 2.6 * yr * (1 - 0.35 * k), 46, true);
-      E.tornPage(g, XS[i], mix(-700, -260, k), 340, 'Wake up earlier', L, (1 - k) * 0.4 - 0.03, clamp(k * 2));
+      E.tornPage(g, XS[i], mix(-700, -260, k), 340, '5 AM', L, (1 - k) * 0.4 - 0.03, clamp(k * 2));
     }); },
   // 1: it said that last year too (the same card from 2026 slides out from under it, a little faded)
   (g, c, t, P) => { const i = 1, L = flick(t, LS(i) - 0.7), u = sm(t, B.last1 - 0.3, B.last1 + 0.5); light(g, c, t, P, i, L, 420);
     onZ(g, c, P, 140, () => {
-      E.tornPage(g, XS[i] + mix(0, -200, u), -250 + 30 * u, 340, 'Wake up earlier', L * 0.55, -0.03 - 0.12 * u, 1);
+      E.tornPage(g, XS[i] + mix(0, -200, u), -250 + 30 * u, 340, '5 AM', L * 0.55, -0.03 - 0.12 * u, 1);
       if (u > 0.01) D.pill(g, XS[i] - 200, -560, '2026', u, 2.2 * u, 38, false);
-      E.tornPage(g, XS[i] + mix(0, 180, u), -260, 340, 'Wake up earlier', L, -0.03 + 0.08 * u, 1);
+      E.tornPage(g, XS[i] + mix(0, 180, u), -260, 340, '5 AM', L, -0.03 + 0.08 * u, 1);
       D.pill(g, XS[i] + mix(0, 180, u), -600 + 60, '2027', 1, 1.7, 46, true);
     }); },
 """

@@ -248,14 +248,14 @@ const SC: ((g: G, c: Cam, t: number, P: Pass) => void)[] = [
   (g, c, t, P) => { const i = 0, L = flick(t, 0.05), yr = pop(t, LS(0) + 0.1), k = sm(t, B.list0 - 0.2, B.list0 + 0.4); light(g, c, t, P, i, L, 420);
     onZ(g, c, P, 140, () => {
       if (yr > 0.01) D.pill(g, XS[i], -600 + 60 * k, '2027', yr, 2.6 * yr * (1 - 0.35 * k), 46, true);
-      E.tornPage(g, XS[i], mix(-700, -260, k), 340, 'Wake up earlier', L, (1 - k) * 0.4 - 0.03, clamp(k * 2));
+      E.tornPage(g, XS[i], mix(-700, -260, k), 340, '5 AM', L, (1 - k) * 0.4 - 0.03, clamp(k * 2));
     }); },
   // 1: it said that last year too (the same card from 2026 slides out from under it, a little faded)
   (g, c, t, P) => { const i = 1, L = flick(t, LS(i) - 0.7), u = sm(t, B.last1 - 0.3, B.last1 + 0.5); light(g, c, t, P, i, L, 420);
     onZ(g, c, P, 140, () => {
-      E.tornPage(g, XS[i] + mix(0, -200, u), -250 + 30 * u, 340, 'Wake up earlier', L * 0.55, -0.03 - 0.12 * u, 1);
+      E.tornPage(g, XS[i] + mix(0, -200, u), -250 + 30 * u, 340, '5 AM', L * 0.55, -0.03 - 0.12 * u, 1);
       if (u > 0.01) D.pill(g, XS[i] - 200, -560, '2026', u, 2.2 * u, 38, false);
-      E.tornPage(g, XS[i] + mix(0, 180, u), -260, 340, 'Wake up earlier', L, -0.03 + 0.08 * u, 1);
+      E.tornPage(g, XS[i] + mix(0, 180, u), -260, 340, '5 AM', L, -0.03 + 0.08 * u, 1);
       D.pill(g, XS[i] + mix(0, 180, u), -600 + 60, '2027', 1, 1.7, 46, true);
     }); },
   // 2: every night (a night window, a nightstand) / a deal with tomorrow's (a note: Tomorrow.) / version of yourself (a star appears, tied to the note)
@@ -280,7 +280,7 @@ const SC: ((g: G, c: Cam, t: number, P: Pass) => void)[] = [
     onZ(g, c, P, 260, () => { enter(g, XS[i], 0, k, () => Pl.mirror(g, XS[i], 0, 300, 520, L, (g2, cx, cy, rx) => { halo(g2, cx, cy, rx, 0.6 * id * L, BLUE); O.star4(g2, cx, cy, rx * 0.45 * (0.6 + 0.4 * id), D.col(D.K.card, L)); }, 0.3 * id)); });
     onZ(g, c, P, 120, () => { if (act > 0.01) enter(g, XS[i] + 260, 0, act, () => you(g, XS[i] + 260, 0, 0.7, L, 0.4 + 0.6 * act)); }); },
   // 6: so I put the system I actually use into one guide (the pages fly in and stack) / it's called Morning Mastery (the real cover, lit on a plinth)
-  (g, c, t, P) => { const i = 6, L = flick(t, LS(i) - 0.7), k = swapK(t, G6.called), lb = ['Mornings', 'Demands', 'Patterns']; light(g, c, t, P, i, L, 460);
+  (g, c, t, P) => { const i = 6, L = flick(t, LS(i) - 0.7), k = swapK(t, G6.called), lb = ['Wake', 'Plan', 'Go']; light(g, c, t, P, i, L, 460);
     onZ(g, c, P, 140, () => {
       leave(g, k, () => lb.forEach((s, j) => { const t0 = LS(i) + 0.1 + j * 0.45, u = sm(t, t0, t0 + 0.7); if (t < t0) return; E.tornPage(g, mix(XS[i] + (j - 1) * 520, XS[i] + (j - 1) * 14, u), mix(-620 - j * 90, -260 - j * 16, u), 250, s, L, (1 - u) * (j - 1) * 0.5 + (j - 1) * 0.04, clamp(u * 2)); }));
       enter(g, XS[i], 0, k, () => { Pl.plinth(g, XS[i], 0, 420, 90, L); coverBook(g, XS[i], -90, 560, L, pulse(t, G6.mastery, 0.5)); });
