@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IT;src:url(inter-tight-latin-500-normal.woff2);font-weight:500}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#090B10;font-family:IT}
+div{position:absolute}
+</style></head><body>
+<div style="inset:0;background:url(sky.jpg) center top/cover;opacity:.9"></div>
+<div style="inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,#090B10 40%,rgba(9,11,16,0))"></div>
+<svg width="1080" height="1350" style="position:absolute;inset:0">
+<defs>
+ <filter id="conc" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".9 .75" numOctaves="4" seed="7" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 .09  0 0 0 0 .11  0 0 0 0 .16  0 0 0 -1.6 1.25"/>
+  <feComposite in2="SourceGraphic" operator="in"/>
+ </filter>
+ <filter id="pits"><feTurbulence type="fractalNoise" baseFrequency=".035 .02" numOctaves="3" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 .02 0 0 0 0 .03 0 0 0 0 .05 0 0 0 -2.2 1.35"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#151A25"/><stop offset=".55" stop-color="#11151E"/><stop offset="1" stop-color="#0B0E14"/></linearGradient>
+ <radialGradient id="wash" cx="606" cy="860" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E9EEF6" stop-opacity=".16"/><stop offset=".45" stop-color="#8DB5FF" stop-opacity=".05"/><stop offset="1" stop-color="#8DB5FF" stop-opacity="0"/></radialGradient>
+ <linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9EEF6" stop-opacity=".75"/><stop offset=".35" stop-color="#E9EEF6" stop-opacity=".28"/><stop offset="1" stop-color="#C9D1DE" stop-opacity="0"/></linearGradient>
+ <linearGradient id="haze" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#E9EEF6" stop-opacity=".22"/><stop offset="1" stop-color="#8DB5FF" stop-opacity="0"/></linearGradient>
+ <linearGradient id="door" x1="0" x2="1"><stop offset="0" stop-color="#0D1118"/><stop offset=".8" stop-color="#131925"/><stop offset="1" stop-color="#1B2230"/></linearGradient>
+ <filter id="b6"><feGaussianBlur stdDeviation="6"/></filter><filter id="b18"><feGaussianBlur stdDeviation="18"/></filter><filter id="b40"><feGaussianBlur stdDeviation="40"/></filter>
+</defs>
+<!-- the wall: one slab, frontal -->
+<rect x="170" y="210" width="740" height="790" fill="url(#wall)"/>
+<rect x="170" y="210" width="740" height="790" fill="#000" filter="url(#conc)" opacity=".55"/>
+<rect x="170" y="210" width="740" height="790" fill="#000" filter="url(#pits)" opacity=".5"/>
+<!-- formwork tie holes and seams -->
+<g fill="#07090D" opacity=".8"><circle cx="240" cy="300" r="4"/><circle cx="420" cy="300" r="4"/><circle cx="660" cy="300" r="4"/><circle cx="840" cy="300" r="4"/><circle cx="240" cy="560" r="4"/><circle cx="840" cy="560" r="4"/><circle cx="240" cy="820" r="4"/><circle cx="840" cy="820" r="4"/></g>
+<g stroke="#07090D" stroke-width="1.5" opacity=".6"><line x1="170" y1="430" x2="910" y2="430"/><line x1="170" y1="690" x2="910" y2="690"/></g>
+<line x1="170" y1="210.5" x2="910" y2="210.5" stroke="#4A5670" stroke-width="1" opacity=".7"/>
+<line x1="170.5" y1="210" x2="170.5" y2="1000" stroke="#4A5670" stroke-width="1" opacity=".35"/>
+<!-- the light on the wall around the slit -->
+<rect x="170" y="210" width="740" height="790" fill="url(#wash)"/>
+<!-- the doorway: recessed, closed -->
+<rect x="456" y="492" width="168" height="508" fill="#07090D"/>
+<rect x="470" y="504" width="136" height="496" fill="url(#door)"/>
+<rect x="470" y="504" width="136" height="496" fill="#000" filter="url(#conc)" opacity=".35"/>
+<line x1="456" y1="492.5" x2="624" y2="492.5" stroke="#2A3448" stroke-width="2"/>
+<!-- the one opening: a hairline of light down the latch side -->
+<rect x="603" y="508" width="10" height="492" fill="#8DB5FF" opacity=".55" filter="url(#b18)"/>
+<rect x="604.5" y="506" width="4" height="494" fill="#E9EEF6" filter="url(#b6)" opacity=".9"/>
+<rect x="605.6" y="506" width="1.6" height="494" fill="#FFFFFF"/>
+<!-- the beam passing through: a thin blade of light in the air, falling toward us -->
+<polygon points="604,520 609,520 760,1350 560,1350" fill="url(#haze)" filter="url(#b18)" opacity=".55"/>
+<!-- floor -->
+<rect x="0" y="1000" width="1080" height="350" fill="#090B10"/>
+<line x1="0" y1="1000.5" x2="1080" y2="1000.5" stroke="#2A3448" stroke-width="1"/>
+<rect x="170" y="1000" width="740" height="26" fill="#000" opacity=".55" filter="url(#b18)"/>
+<!-- light on the floor: a narrow wedge from the slit to us -->
+<polygon points="603,1000 610,1000 700,1350 590,1350" fill="url(#beam)"/>
+<polygon points="600,1000 613,1000 740,1350 560,1350" fill="url(#beam)" opacity=".5" filter="url(#b18)"/>
+<ellipse cx="607" cy="1004" rx="40" ry="6" fill="#E9EEF6" opacity=".55" filter="url(#b6)"/>
+<!-- the slit's faint reflection in the floor -->
+<rect x="604" y="1006" width="5" height="180" fill="#E9EEF6" opacity=".12" filter="url(#b6)"/>
+</svg>
+<div style="inset:0;background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6))"></div>
+<div style="left:84px;top:1222px;width:46px;height:46px"><img src="crown.png" style="width:46px;height:46px;object-fit:contain;opacity:.92"></div>
+<div style="left:144px;top:1250px;font-size:15px;font-weight:500;letter-spacing:6.5px;color:#9AA6BA;white-space:nowrap">MILLIONAIRE HABITS OS</div>
+</body></html>
