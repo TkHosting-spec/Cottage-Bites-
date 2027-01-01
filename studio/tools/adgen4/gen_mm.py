@@ -81,10 +81,11 @@ const SC: ((g: G, c: Cam, t: number, P: Pass) => void)[] = [
 """
 start = s.index('/* ---------------------------------------------------------------- AD 16 scenes')
 s = s[:start] + head.replace('AD 15 scenes', 'AD 16 MM scenes') + A + coverBook + SC + s[s.index('const SCENES = SC.map', start):]
-LUX = open('tools/adgen4/lux.ts').read()
+FX = open('tools/adgen4/fx.ts').read()
 OLD = "const SCENES = SC.map((f, i) => (g: G, c: Cam, t: number, P: Pass) => { if (win(t, i)) f(g, c, t, P); });"
 assert OLD in s
-s = s.replace(OLD, LUX + "const SCENES = SC.map((f, i) => (g: G, c: Cam, t: number, P: Pass) => { if (win(t, i)) { onZ(g, c, P, 1100, () => { g.save(); g.translate(XS[i], 0); g.scale(1.55, 1.55); g.translate(-XS[i], 0); skyline(g, XS[i], -40, 1250, 560, 0.85, Math.min(1, t / (AT - 6)), t); g.restore(); }); f(g, c, t, P); } });")
+s = s.replace(OLD, FX + "const SCENES = SC.map((f, i) => (g: G, c: Cam, t: number, P: Pass) => { if (win(t, i)) { f(g, c, t, P); fx(g, c, t, P, i); } });")
+s = s.replace("import WD from './words.json';\n", "import WD from './words.json';\nimport EVJ from './events.json';\n", 1)
 caps = """const CAPS: Cap[] = [
   {lines: [line(2, [['Early', 'early'], ['was', 'was'], ['never', 'never']]), line(2, [['the', 'the'], ['point.', 'point']])], accent: ['never'], out: LE(2) + 0.15, y: 240, Z: 100},
   {lines: [line(6, [["It's", "it's"], ['a', 'a']]), line(6, [['standard.', 'standard']])], accent: ['standard.'], out: LE(6) + 0.15, y: 240, Z: 112},

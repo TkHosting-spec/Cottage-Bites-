@@ -3,17 +3,18 @@ film (far depth plane, parallax, floor reflection), elegant props in place of th
 python3 tools/adgen4/luxify.py ad14 | system"""
 import sys
 key = sys.argv[1]
-LUX = open('tools/adgen4/lux.ts').read()
+FX = open('tools/adgen4/fx.ts').read()
 OLD = "const SCENES = SC.map((f, i) => (g: G, c: Cam, t: number, P: Pass) => { if (win(t, i)) f(g, c, t, P); });"
-def world(s, call):
+def world(s, evpath):
     assert OLD in s
-    return s.replace(OLD, LUX + f"const SCENES = SC.map((f, i) => (g: G, c: Cam, t: number, P: Pass) => {{ if (win(t, i)) {{ onZ(g, c, P, 1100, () => {{ {call} }}); f(g, c, t, P); }} }});")
+    s = s.replace(OLD, FX + "const SCENES = SC.map((f, i) => (g: G, c: Cam, t: number, P: Pass) => { if (win(t, i)) { f(g, c, t, P); fx(g, c, t, P, i); } });")
+    return s.replace("import WD from './words.json';\n", f"import WD from './words.json';\nimport EVJ from '{evpath}';\n", 1)
 def swap(s, a, b):
     assert a in s, a[:60]
     return s.replace(a, b)
 if key == 'ad14':
     s = open('src/ad14ny/Ad14ny.tsx').read()
-    s = world(s, "g.save(); g.translate(XS[i], 0); g.scale(2.1, 2.1); g.translate(-XS[i], 0); gallery(g, XS[i], 0, 1500, 0.85, Math.min(1, t / AT)); g.restore();")
+    s = world(s, './events.json')
     # a fine watch on the desk beside the notebook, instead of the lamp
     s = swap(s, "R.lamp(g, XS[i] + 150, -150, 0.9, L, sm(t, T.frustrating - 0.3, T.frustrating));",
              "halo(g, XS[i] + 130, -230, 160, 0.3 * sm(t, T.frustrating - 0.3, T.frustrating) * L, BLUE); D.watch(g, XS[i] + 135, -150, 58, L, 6.2, sm(t, T.frustrating - 0.3, T.frustrating));")
@@ -24,7 +25,7 @@ if key == 'ad14':
     open('src/ad14ny/Ad14lux.tsx', 'w').write(s); print('wrote src/ad14ny/Ad14lux.tsx')
 if key == 'system':
     s = open('src/system/SystemV2.tsx').read()
-    s = world(s, "g.save(); g.translate(XS[i], 0); g.scale(1.7, 1.7); g.translate(-XS[i], 0); blueprint(g, XS[i], -60, 1250, 620, 0.85, Math.min(1, t / (AT - 2)), t); g.restore();")
+    s = world(s, './events.json')
     # savings pay into a growing stack of coins, not a jar
     s = swap(s, "jarS(g, XS[i], 320, 440, 0.12 + 0.6 * fill, L);", "D.stack(g, XS[i], 0, 2 + Math.floor(11 * fill), 92, 20, L, 0.35);")
     s = s.replace('export const SystemV2:', 'export const SystemLux:').replace('SYSTEM2_SECONDS', 'SYSTEMLUX_SECONDS')
