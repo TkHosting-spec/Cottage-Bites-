@@ -49,14 +49,14 @@
 12. Ready to stop restarting your mornings every Monday?
 13. Click See Details.
 
-## ad14ny — Confidence Accelerator $10 call, 2027 version (CTA: Book now)
+## ad14ny — Confidence Accelerator free call, 2027 version (CTA: Book now)
 1. It's 2027, and you've probably already made the list.
 2. Start the business. Send the application. Finally have that conversation.
 3. Here's the thing. That was last year's list too.
 4. You're not short on ideas. You're the person who always almost does things.
 5. And every delay had a reasonable explanation.
 6. So before January gets away from you, let's fix the part that keeps stopping you.
-7. Book a one on one call with me. It's ten dollars.
+7. Book a one on one call with me. It's completely free.
 8. No rehearsed speech. No recycled advice.
 9. We'll find the exact moment you pull back, and why.
 10. You'll leave with the three moves you make this month, and a date on each one.

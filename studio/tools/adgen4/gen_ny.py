@@ -24,14 +24,14 @@ NEVER = '1e9'
 
 if key == 'ad14ny':
     s = open('src/ad14/Ad14.tsx').read()
-    s = cut(s, '/* AD 14', 'import React', "/* AD 14 (2027): CONFIDENCE ACCELERATOR, $10 one-on-one call, ends \"Book now.\" The house stage: lit objects on one glossy\n * floor, banner stars; the camera holds one position while objects swap in place and moves right only a few times; a new\n * object beat every ~2 s; headlines written by the light; the house voice and score. Objects only. */\n")
+    s = cut(s, '/* AD 14', 'import React', "/* AD 14 (2027): CONFIDENCE ACCELERATOR, free one-on-one call, ends \"Book now.\" The house stage: lit objects on one glossy\n * floor, banner stars; the camera holds one position while objects swap in place and moves right only a few times; a new\n * object beat every ~2 s; headlines written by the light; the house voice and score. Objects only. */\n")
     s = cut(s, 'const NL = 16;', '\nconst sm =', """const NL = 13;
 const AT = LE(NL - 1) + 0.95;
 export const AD14NY_SECONDS = AT + SHUT.end;
 export const T = {
   frustrating: wd(0, 'list', 0.8), started: wd(1, 'start', 0.1), business: wd(1, 'business', 0.3), sent: wd(1, 'send', 0.4), application: wd(1, 'application', 0.6),
   had: wd(1, 'have', 0.7), conversation: wd(1, 'conversation', 0.95), pattern: wd(2, 'too', 0.9),
-  sit: LS(6), one: wd(6, 'one#2', 0.3), three: wd(9, 'three', 0.3), ten: wd(6, 'ten', 0.8), something: wd(10, 'something', 0.4), building: wd(10, 'going', 0.95),
+  sit: LS(6), one: wd(6, 'one#2', 0.3), three: wd(9, 'three', 0.3), ten: wd(6, 'free', 0.85), something: wd(10, 'something', 0.4), building: wd(10, 'going', 0.95),
 };""")
     s = cut(s, '/* the stages are laid out', 'const KT = KEYS', "const MOVE: ('S' | 'R')[] = ['S', 'S', 'R', 'S', 'S', 'R', 'S', 'S', 'R', 'S', 'R', 'S'];\n" + CAM)
     head, e = entries('tools/adgen3/scenes14.ts')
@@ -42,7 +42,7 @@ export const T = {
   challenge: {NEVER}, thinking: {NEVER}, find: LS(9) - 0.5,
   theres: wd(10, "there's", 0.2) - 0.1, help: wd(10, 'help', 0.6) - 0.1,
   none: wd(5, 'keeps', 0.6), follow: wd(5, 'stopping', 0.8),
-  biz1: wd(1, 'send', 0.33) - 0.2, app1: wd(1, 'finally', 0.66) - 0.2, tens: wd(6, "it's", 0.6) - 0.15, open11: wd(11, 'stop', 0.6),
+  biz1: wd(1, 'send', 0.33) - 0.2, app1: wd(1, 'finally', 0.66) - 0.2, open11: wd(11, 'stop', 0.6),
 }};
 """
     new = """  // 1: start the business (the shop lights up) / send the application (an envelope drops into the tray) / finally have that conversation (typing dots on a phone)
@@ -52,11 +52,11 @@ export const T = {
       if (k1 > 0.003) leave(g, k2, () => enter(g, XS[i], 0, k1, () => { M.tray(g, XS[i], 0, 360, L); M.envelope(g, XS[i], mix(-560, -90, dn), 280, L, 0); }));
       enter(g, XS[i], 0, k2, () => { D.phone(g, XS[i], 0, 250, 500, L); if (ty > 0.01) { g.save(); g.globalAlpha *= ty; M.bubble(g, XS[i] + 40, -330, 230, 90, L, 1, 0, 1, t, 0, 1); g.restore(); } });
     }); },
-  // 6: book a one on one call with me (two chairs slide to face each other) / it's ten dollars (coins stack, then the price)
-  (g, c, t, P) => { const i = 6, L = flick(t, LS(i) - 0.7), cl = sm(t, LS(i) - 0.2, T.one + 0.3), k = swapK(t, B.tens), kp = pop(t, T.ten - 0.2), n = 1 + Math.floor(5 * sm(t, B.tens, T.ten)); light(g, c, t, P, i, L, 420);
+  // 6: book a one on one call with me (two chairs slide to face each other) / it's completely free (a lit FREE tag rises between them)
+  (g, c, t, P) => { const i = 6, L = flick(t, LS(i) - 0.7), cl = sm(t, LS(i) - 0.2, T.one + 0.3), kp = pop(t, T.ten - 0.15); light(g, c, t, P, i, L, 420);
     onZ(g, c, P, 140, () => {
-      leave(g, k, () => { O.chair(g, XS[i] - mix(300, 190, cl), 0, 0.85, L); g.save(); g.translate(XS[i] + mix(300, 190, cl), 0); g.scale(-1, 1); O.chair(g, 0, 0, 0.85, L); g.restore(); });
-      enter(g, XS[i], 0, k, () => { D.stack(g, XS[i] - 160, 0, n, 70, 18, L, 0.3); if (kp > 0.01) D.pill(g, XS[i] + 110, -260, '$10', kp, 3.2 * kp, 44, true); });
+      O.chair(g, XS[i] - mix(300, 190, cl), 0, 0.85, L); g.save(); g.translate(XS[i] + mix(300, 190, cl), 0); g.scale(-1, 1); O.chair(g, 0, 0, 0.85, L); g.restore();
+      if (kp > 0.01) { halo(g, XS[i], -640, 260, 0.35 * kp * L, BLUE); D.pill(g, XS[i], -640 - 40 * kp, 'Free', kp, 3.0 * kp, 44, true); }
     }); },
   // 11: make 2027 the year you stop almost (the door that only ever opened a crack swings wide, light pours out)
   (g, c, t, P) => { const i = 11, L = flick(t, LS(i) - 0.7), op = 0.3 + 0.7 * sm(t, B.open11 - 0.3, B.open11 + 0.7), gl = sm(t, B.open11, B.open11 + 0.9); light(g, c, t, P, i, L, 420);
@@ -71,7 +71,7 @@ export const T = {
     caps = """const CAPS: Cap[] = [
   {lines: [line(0, [["It's", "it's"], ['2027.', '2027|twentytwentyseven']])], accent: ['2027.'], out: LE(0) + 0.15, y: 240, Z: 116},
   {lines: [line(3, [['Always', 'always']]), line(3, [['almost.', 'almost']])], accent: ['almost.'], out: LE(3) + 0.15, y: 240, Z: 112},
-  {lines: [line(6, [['One', 'one'], ['call.', 'call']]), line(6, [['$10.', 'ten']])], accent: ['$10.'], out: LE(6) + 0.15, y: 240, Z: 112},
+  {lines: [line(6, [['One', 'one'], ['call.', 'call']]), line(6, [['Free.', 'free']])], accent: ['Free.'], out: LE(6) + 0.15, y: 240, Z: 112},
   {lines: [line(11, [['Stop', 'stop']]), line(11, [['almost.', 'almost']])], accent: ['Stop'], out: LE(11) + 0.15, y: 240, Z: 116},
   {lines: [line(12, [['Book', 'book'], ['now.', 'now']])], accent: ['now.'], out: AT - 0.35, y: 240, Z: 116},
 """

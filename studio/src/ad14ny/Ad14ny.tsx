@@ -1,4 +1,4 @@
-/* AD 14 (2027): CONFIDENCE ACCELERATOR, $10 one-on-one call, ends "Book now." The house stage: lit objects on one glossy
+/* AD 14 (2027): CONFIDENCE ACCELERATOR, free one-on-one call, ends "Book now." The house stage: lit objects on one glossy
  * floor, banner stars; the camera holds one position while objects swap in place and moves right only a few times; a new
  * object beat every ~2 s; headlines written by the light; the house voice and score. Objects only. */
 import React, {useLayoutEffect, useMemo, useRef} from 'react';
@@ -33,7 +33,7 @@ export const AD14NY_SECONDS = AT + SHUT.end;
 export const T = {
   frustrating: wd(0, 'list', 0.8), started: wd(1, 'start', 0.1), business: wd(1, 'business', 0.3), sent: wd(1, 'send', 0.4), application: wd(1, 'application', 0.6),
   had: wd(1, 'have', 0.7), conversation: wd(1, 'conversation', 0.95), pattern: wd(2, 'too', 0.9),
-  sit: LS(6), one: wd(6, 'one#2', 0.3), three: wd(9, 'three', 0.3), ten: wd(6, 'ten', 0.8), something: wd(10, 'something', 0.4), building: wd(10, 'going', 0.95),
+  sit: LS(6), one: wd(6, 'one#2', 0.3), three: wd(9, 'three', 0.3), ten: wd(6, 'free', 0.85), something: wd(10, 'something', 0.4), building: wd(10, 'going', 0.95),
 };
 const sm = (t: number, a: number, b: number) => p(t, a, b, inOut);
 const env = (t: number, a: number, b: number, e = 0.12) => sm(t, a, a + e) * (1 - sm(t, b - e, b));
@@ -230,7 +230,7 @@ const B = {
   challenge: 1e9, thinking: 1e9, find: LS(9) - 0.5,
   theres: wd(10, "there's", 0.2) - 0.1, help: wd(10, 'help', 0.6) - 0.1,
   none: wd(5, 'keeps', 0.6), follow: wd(5, 'stopping', 0.8),
-  biz1: wd(1, 'send', 0.33) - 0.2, app1: wd(1, 'finally', 0.66) - 0.2, tens: wd(6, "it's", 0.6) - 0.15, open11: wd(11, 'stop', 0.6),
+  biz1: wd(1, 'send', 0.33) - 0.2, app1: wd(1, 'finally', 0.66) - 0.2, open11: wd(11, 'stop', 0.6),
 };
 const SC: ((g: G, c: Cam, t: number, P: Pass) => void)[] = [
   // 0: you know what's frustrating? (a lamp flicks on over a notebook of plans)
@@ -259,11 +259,11 @@ const SC: ((g: G, c: Cam, t: number, P: Pass) => void)[] = [
   // 5: all the potential (a full meter beside the rocket) / none of the follow-through (it drains; the rocket only sputters, then lifts)
   (g, c, t, P) => { const i = 5, L = flick(t, LS(i) - 0.7), lift = sm(t, LE(i) - 0.2, LE(i) + 1.6), lv = 1 - sm(t, B.none, B.follow); light(g, c, t, P, i, L, 420);
     onZ(g, c, P, 140, () => { Pl.meter(g, XS[i] + 230, 0, 400, lv, L, 14); R.rocket(g, XS[i] - 90, -lift * 260, 1.15, L, 0.4 + 0.6 * lift, 0.4 + 0.6 * lift); }); },
-  // 6: book a one on one call with me (two chairs slide to face each other) / it's ten dollars (coins stack, then the price)
-  (g, c, t, P) => { const i = 6, L = flick(t, LS(i) - 0.7), cl = sm(t, LS(i) - 0.2, T.one + 0.3), k = swapK(t, B.tens), kp = pop(t, T.ten - 0.2), n = 1 + Math.floor(5 * sm(t, B.tens, T.ten)); light(g, c, t, P, i, L, 420);
+  // 6: book a one on one call with me (two chairs slide to face each other) / it's completely free (a lit FREE tag rises between them)
+  (g, c, t, P) => { const i = 6, L = flick(t, LS(i) - 0.7), cl = sm(t, LS(i) - 0.2, T.one + 0.3), kp = pop(t, T.ten - 0.15); light(g, c, t, P, i, L, 420);
     onZ(g, c, P, 140, () => {
-      leave(g, k, () => { O.chair(g, XS[i] - mix(300, 190, cl), 0, 0.85, L); g.save(); g.translate(XS[i] + mix(300, 190, cl), 0); g.scale(-1, 1); O.chair(g, 0, 0, 0.85, L); g.restore(); });
-      enter(g, XS[i], 0, k, () => { D.stack(g, XS[i] - 160, 0, n, 70, 18, L, 0.3); if (kp > 0.01) D.pill(g, XS[i] + 110, -260, '$10', kp, 3.2 * kp, 44, true); });
+      O.chair(g, XS[i] - mix(300, 190, cl), 0, 0.85, L); g.save(); g.translate(XS[i] + mix(300, 190, cl), 0); g.scale(-1, 1); O.chair(g, 0, 0, 0.85, L); g.restore();
+      if (kp > 0.01) { halo(g, XS[i], -640, 260, 0.35 * kp * L, BLUE); D.pill(g, XS[i], -640 - 40 * kp, 'Free', kp, 3.0 * kp, 44, true); }
     }); },
   // 7: no rehearsed speech (the megaphone tips over) / no recycled advice (a printer prints the same page, then stops)
   (g, c, t, P) => { const i = 7, L = flick(t, LS(i) - 0.7), tip = sm(t, B.speech - 0.3, B.speech + 0.4), k = swapK(t, B.no2), stop = sm(t, B.advice - 0.1, B.advice + 0.3);
@@ -425,7 +425,7 @@ const line = (l: number, words: [string, string][]) => ({w: words.map((x) => x[0
 const CAPS: Cap[] = [
   {lines: [line(0, [["It's", "it's"], ['2027.', '2027|twentytwentyseven']])], accent: ['2027.'], out: LE(0) + 0.15, y: 240, Z: 116},
   {lines: [line(3, [['Always', 'always']]), line(3, [['almost.', 'almost']])], accent: ['almost.'], out: LE(3) + 0.15, y: 240, Z: 112},
-  {lines: [line(6, [['One', 'one'], ['call.', 'call']]), line(6, [['$10.', 'ten']])], accent: ['$10.'], out: LE(6) + 0.15, y: 240, Z: 112},
+  {lines: [line(6, [['One', 'one'], ['call.', 'call']]), line(6, [['Free.', 'free']])], accent: ['Free.'], out: LE(6) + 0.15, y: 240, Z: 112},
   {lines: [line(11, [['Stop', 'stop']]), line(11, [['almost.', 'almost']])], accent: ['Stop'], out: LE(11) + 0.15, y: 240, Z: 116},
   {lines: [line(12, [['Book', 'book'], ['now.', 'now']])], accent: ['now.'], out: AT - 0.35, y: 240, Z: 116},
 ];
