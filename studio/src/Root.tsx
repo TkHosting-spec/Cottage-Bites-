@@ -96,6 +96,7 @@ import {SellResult, SELLRESULT_SECONDS} from './sellresult/SellResult';
 import {HandleIt, HANDLEIT_SECONDS} from './handleit/HandleIt';
 import {HelpDesk, HELPDESK_SECONDS} from './helpdesk/HelpDesk';
 import {System, SYSTEM_SECONDS} from './system/System';
+import {SystemV2, SYSTEM2_SECONDS} from './system/SystemV2';
 import {Stuck, STUCK_SECONDS} from './stuck/Stuck';
 import {Bedtime, BEDTIME_SECONDS} from './bedtime/Bedtime';
 import {WorstDays, WORSTDAYS_SECONDS} from './worstdays/WorstDays';
@@ -300,6 +301,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ad15v3" component={Ad15v3} durationInFrames={Math.round(AD15V3_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: 'ad15/final.wav' as string | undefined}} />
     <Composition id="Ad15v4" component={Ad15v4} durationInFrames={Math.round(AD15V4_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: 'ad15/final.wav' as string | undefined}} />
     <Composition id="Ad15v5" component={Ad15v5} durationInFrames={Math.round(AD15V5_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: 'ad15/final.wav' as string | undefined}} />
+    <Composition id="SystemV2" component={SystemV2} durationInFrames={Math.round(SYSTEM2_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: 'system/final.wav' as string | undefined}} />
     <Composition id="LookAway" component={LookAway} durationInFrames={Math.round(LOOKAWAY_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad14" component={Ad14} durationInFrames={Math.round(AD14_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
     <Composition id="Ad15" component={Ad15} durationInFrames={Math.round(AD15_SECONDS * 60)} fps={60} width={1080} height={1920} defaultProps={{audio: undefined as string | undefined}} />
