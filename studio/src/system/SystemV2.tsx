@@ -378,7 +378,7 @@ const SC: ((g: G, c: Cam, t: number, P: Pass) => void)[] = [
   // 9: stop relying on perfect decisions (a die keeps rolling) / build a life where the good ones come easy (one push, and the dominoes run on their own)
   (g, c, t, P) => { const i = 9, L = flick(t, LS(i) - 0.7), t0 = T.build - 0.2, k = swapK(t, t0 - 0.2), rl = (t - LS(i)) * 5; light(g, c, t, P, i, L, 560);
     onZ(g, c, P, 140, () => {
-      leave(g, k, () => Pl.die(g, XS[i] + Math.sin(rl * 0.3) * 160, -Math.abs(Math.sin(rl * 0.6)) * 120, 1.5, rl * 0.9, 1 + (Math.floor(rl * 0.6) % 6), L));
+      leave(g, k, () => Pl.die(g, XS[i] + Math.sin(rl * 0.3) * 160, -110 - Math.abs(Math.sin(rl * 0.6)) * 160, 210, rl * 0.9, 1 + (Math.floor(rl * 0.6) % 6), L));
       enter(g, XS[i], 0, k, () => { for (let j = 0; j < 7; j++) { const x = XS[i] - 480 + j * 140, f = sm(t, t0 + j * 0.22, t0 + j * 0.22 + 0.32), last = j === 6; domino(g, x, last ? 0 : f * 1.0, L, last ? sm(t, T.easy - 0.4, T.easy) : f); } halo(g, XS[i] + 420, -110, 220, 0.45 * sm(t, T.easy - 0.4, T.easy + 0.6) * L, BLUE); });
     }); },
 ];

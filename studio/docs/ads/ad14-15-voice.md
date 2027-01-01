@@ -33,3 +33,47 @@
 12. And at the end, I'll have something extra to offer you, at a price that makes sense.
 13. Ready to stop restarting your mornings every Monday?
 14. Click See Details.
+
+## ad16 — Morning Mastery guide (straight to checkout; replaces the free-call version of Ad 15)
+1. Every night, you make a deal with tomorrow's version of yourself.
+2. Tomorrow, you'll wake up earlier.
+3. Then morning comes.
+4. And you're already negotiating with yourself, before your feet touch the floor.
+5. The problem might not be your alarm, or how badly you want to change.
+6. It might be that you built your morning around an ideal version of yourself, not how you actually operate.
+7. So I put the system I actually use into one guide. It's called Morning Mastery.
+8. It works with how your mornings really go, not how they look online.
+9. No copied five a.m. routine. No unrealistic checklist.
+10. Just a practical morning system, built around your actual life, that you can start using right away.
+11. One evening to read. Every morning after, already decided.
+12. Ready to stop restarting your mornings every Monday?
+13. Click See Details.
+
+## ad14ny — Confidence Accelerator $10 call, 2027 version (CTA: Book now)
+1. It's 2027, and you've probably already made the list.
+2. Start the business. Send the application. Finally have that conversation.
+3. Here's the thing. That was last year's list too.
+4. You're not short on ideas. You're the person who always almost does things.
+5. And every delay had a reasonable explanation.
+6. So before January gets away from you, let's fix the part that keeps stopping you.
+7. Book a one on one call with me. It's ten dollars.
+8. No rehearsed speech. No recycled advice.
+9. We'll find the exact moment you pull back, and why.
+10. You'll leave with the three moves you make this month, and a date on each one.
+11. And at the end, there's something extra to help you keep going.
+12. Make 2027 the year you stop almost.
+13. Book now.
+
+## ad16ny — Morning Mastery guide, 2027 version (straight to checkout)
+1. It's 2027, and somewhere on your list it says, wake up earlier.
+2. It said that last year too.
+3. Here's what happened. Every night, you made a deal with tomorrow's version of yourself.
+4. Then morning came, and you renegotiated before your feet touched the floor.
+5. The problem isn't your alarm.
+6. You built your morning around an ideal version of yourself, not how you actually operate.
+7. So I put the system I actually use into one guide. It's called Morning Mastery.
+8. No copied five a.m. routine. No unrealistic checklist.
+9. You set up one morning that fits your real life, in a single evening.
+10. Then every morning after, it's already decided.
+11. If this is the year your mornings finally stick, start tonight.
+12. Click See Details.
