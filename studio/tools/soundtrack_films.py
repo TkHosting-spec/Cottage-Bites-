@@ -258,9 +258,12 @@ for e in EVS:
     if e['k'] == 'glow':
         continue
     run(e['k'], e['t'], e['d'], max(-0.6, min(0.6, e['x'] / 900)))
-# the crown ching (as on When Nobody Claps)
-SFX.add(A.bell('F5', 3.0, 1.2), BRAND + 0.1, 0.07, send=0.6)
-SFX.add(A.shimmer(['C6', 'F6', 'A6'], 2.4, 0.1, 1.8), BRAND + 0.1, 0.03, send=0.6)
+# the crown ching: on the blue star's last breath (ShutdownOutro SHUT.swell, AT + 4.3..4.75), swelling in with the flare and
+# ringing out as the star shrinks to a point and goes out (client reference, 1 Jan 2027)
+CHING = AT + 4.3
+SFX.add(A.reverse_swell(0.32, 1500, 9000) * 0.5, CHING, 0.03, send=0.5)
+SFX.add(A.bell('F5', 3.0, 1.2), CHING + 0.3, 0.07, send=0.6)
+SFX.add(A.shimmer(['C6', 'F6', 'A6'], 2.4, 0.1, 1.8), CHING + 0.3, 0.03, send=0.6)
 
 # ------------------------------------------------------------------ mix
 hall = A.make_ir(2.4, 0.9, 0.45, 0.02, 9).astype(np.float32)
