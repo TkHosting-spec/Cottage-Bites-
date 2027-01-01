@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IT;src:url(inter-tight-latin-500-normal.woff2);font-weight:500}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#090B10;font-family:IT}
+div{position:absolute}
+</style></head><body>
+<div style="inset:0;background:url(sky.jpg) center/cover"></div>
+<svg width="1080" height="1350" style="position:absolute;inset:0">
+<defs>
+ <linearGradient id="frame" x1="0" x2="1"><stop offset="0" stop-color="#8C97AB"/><stop offset=".25" stop-color="#E9EEF6"/><stop offset=".7" stop-color="#C9D1DE"/><stop offset="1" stop-color="#6E7A90"/></linearGradient>
+ <linearGradient id="leaf" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#4A5670"/><stop offset=".5" stop-color="#2A3448"/><stop offset="1" stop-color="#1B2230"/></linearGradient>
+ <linearGradient id="cone" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C9D1DE" stop-opacity=".02"/><stop offset=".6" stop-color="#C9D1DE" stop-opacity=".13"/><stop offset="1" stop-color="#C9D1DE" stop-opacity=".17"/></linearGradient>
+ <linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9EEF6" stop-opacity=".85"/><stop offset=".4" stop-color="#E9EEF6" stop-opacity=".3"/><stop offset="1" stop-color="#8DB5FF" stop-opacity="0"/></linearGradient>
+ <linearGradient id="reflfade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <mask id="reflm"><rect x="0" y="960" width="1080" height="400" fill="url(#reflfade)"/></mask>
+ <radialGradient id="pool" cx="540" cy="965" r="360" gradientUnits="userSpaceOnUse" gradientTransform="translate(540 965) scale(1 .16) translate(-540 -965)"><stop offset="0" stop-color="#E9EEF6" stop-opacity=".38"/><stop offset="1" stop-color="#8DB5FF" stop-opacity="0"/></radialGradient>
+ <radialGradient id="halo" cx="540" cy="660" r="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#397DFF" stop-opacity=".16"/><stop offset="1" stop-color="#397DFF" stop-opacity="0"/></radialGradient>
+ <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter><filter id="b18"><feGaussianBlur stdDeviation="18"/></filter><filter id="b30"><feGaussianBlur stdDeviation="30"/></filter>
+ <filter id="bloom"><feGaussianBlur stdDeviation="14" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="170" cy="520" r="60" fill="#8DB5FF" opacity=".07" filter="url(#b18)"/><circle cx="930" cy="360" r="80" fill="#8DB5FF" opacity=".07" filter="url(#b18)"/><circle cx="880" cy="760" r="50" fill="#8DB5FF" opacity=".07" filter="url(#b18)"/><circle cx="120" cy="900" r="70" fill="#8DB5FF" opacity=".07" filter="url(#b18)"/>
+<!-- spotlight from above -->
+<polygon points="470,-20 610,-20 830,965 250,965" fill="url(#cone)" filter="url(#b30)"/>
+<polygon points="505,-20 575,-20 690,965 390,965" fill="url(#cone)" opacity=".7" filter="url(#b18)"/>
+<rect x="0" y="0" width="1080" height="1350" fill="url(#halo)"/>
+<!-- glossy floor -->
+<rect x="0" y="965" width="1080" height="385" fill="#090B10" opacity=".72"/>
+<line x1="0" y1="965.5" x2="1080" y2="965.5" stroke="#4A5670" stroke-width="1.2" opacity=".8"/>
+<ellipse cx="540" cy="967" rx="360" ry="58" fill="url(#pool)"/>
+<!-- the reflection -->
+<g mask="url(#reflm)" opacity=".8"><g transform="translate(540 965) scale(1 -1)">
+<rect x="-150" y="-620" width="300" height="620" rx="6" fill="url(#frame)"/>
+<rect x="-128" y="-598" width="256" height="598" fill="#0B0E14"/>
+<rect x="-122" y="-592" width="244" height="592" fill="url(#leaf)"/>
+<rect x="-104" y="-560" width="208" height="230" rx="4" fill="none" stroke="#C9D1DE" stroke-opacity=".28" stroke-width="3"/>
+<rect x="-104" y="-300" width="208" height="270" rx="4" fill="none" stroke="#C9D1DE" stroke-opacity=".28" stroke-width="3"/>
+<circle cx="96" cy="-290" r="7" fill="#E9EEF6"/>
+<rect x="118" y="-594" width="12" height="594" fill="#8DB5FF" opacity=".7" filter="url(#b18)"/>
+<rect x="120" y="-594" width="7" height="594" fill="#E9EEF6" filter="url(#b4)"/>
+<rect x="122" y="-594" width="2.5" height="594" fill="#FFFFFF"/>
+</g></g>
+<!-- the beam through the opening, onto the floor and toward us -->
+<polygon points="658,965 666,965 860,1350 700,1350" fill="url(#beam)"/>
+<polygon points="654,965 670,965 930,1350 640,1350" fill="url(#beam)" opacity=".45" filter="url(#b18)"/>
+<ellipse cx="662" cy="968" rx="46" ry="7" fill="#FFFFFF" opacity=".7" filter="url(#b4)"/>
+<!-- the door, standing on the floor line -->
+<g transform="translate(540 965)" filter="url(#bloom)">
+<rect x="-150" y="-620" width="300" height="620" rx="6" fill="url(#frame)"/>
+<rect x="-128" y="-598" width="256" height="598" fill="#0B0E14"/>
+<rect x="-122" y="-592" width="244" height="592" fill="url(#leaf)"/>
+<rect x="-104" y="-560" width="208" height="230" rx="4" fill="none" stroke="#C9D1DE" stroke-opacity=".28" stroke-width="3"/>
+<rect x="-104" y="-300" width="208" height="270" rx="4" fill="none" stroke="#C9D1DE" stroke-opacity=".28" stroke-width="3"/>
+<circle cx="96" cy="-290" r="7" fill="#E9EEF6"/>
+<rect x="118" y="-594" width="12" height="594" fill="#8DB5FF" opacity=".7" filter="url(#b18)"/>
+<rect x="120" y="-594" width="7" height="594" fill="#E9EEF6" filter="url(#b4)"/>
+<rect x="122" y="-594" width="2.5" height="594" fill="#FFFFFF"/>
+</g>
+<!-- the beam in the air, a thin blade of light leaving the gap -->
+<polygon points="660,380 668,380 900,1350 760,1350" fill="#E9EEF6" opacity=".07" filter="url(#b18)"/>
+<circle cx="503" cy="615" r="4" fill="#D9E3F2" opacity="0.29"/><circle cx="817" cy="308" r="4" fill="#D9E3F2" opacity="0.34"/><circle cx="769" cy="228" r="3" fill="#D9E3F2" opacity="0.19"/><circle cx="570" cy="889" r="2" fill="#D9E3F2" opacity="0.33"/><circle cx="459" cy="526" r="2.5" fill="#D9E3F2" opacity="0.34"/><circle cx="799" cy="202" r="2" fill="#D9E3F2" opacity="0.21"/><circle cx="339" cy="175" r="4" fill="#D9E3F2" opacity="0.25"/><circle cx="611" cy="312" r="2.5" fill="#D9E3F2" opacity="0.34"/><circle cx="540" cy="700" r="4" fill="#D9E3F2" opacity="0.35"/><circle cx="467" cy="608" r="2" fill="#D9E3F2" opacity="0.36"/><circle cx="396" cy="341" r="3" fill="#D9E3F2" opacity="0.16"/><circle cx="589" cy="240" r="2" fill="#D9E3F2" opacity="0.40"/><circle cx="451" cy="945" r="2" fill="#D9E3F2" opacity="0.21"/><circle cx="873" cy="193" r="4" fill="#D9E3F2" opacity="0.44"/><circle cx="460" cy="211" r="2.5" fill="#D9E3F2" opacity="0.38"/><circle cx="360" cy="222" r="3" fill="#D9E3F2" opacity="0.15"/><circle cx="470" cy="916" r="2.5" fill="#D9E3F2" opacity="0.22"/><circle cx="229" cy="200" r="4" fill="#D9E3F2" opacity="0.20"/><circle cx="586" cy="521" r="2.5" fill="#D9E3F2" opacity="0.45"/><circle cx="750" cy="498" r="4" fill="#D9E3F2" opacity="0.18"/><circle cx="478" cy="327" r="3" fill="#D9E3F2" opacity="0.41"/><circle cx="910" cy="642" r="2" fill="#D9E3F2" opacity="0.21"/><circle cx="458" cy="859" r="2" fill="#D9E3F2" opacity="0.16"/><circle cx="264" cy="516" r="2" fill="#D9E3F2" opacity="0.38"/><circle cx="407" cy="396" r="2" fill="#D9E3F2" opacity="0.17"/><circle cx="313" cy="678" r="2" fill="#D9E3F2" opacity="0.33"/>
+</svg>
+<div style="inset:0;background:radial-gradient(ellipse 78% 72% at 50% 52%,rgba(0,0,0,0) 58%,rgba(0,0,0,.65))"></div>
+<div style="left:84px;top:1222px;width:46px;height:46px"><img src="crown.png" style="width:46px;height:46px;object-fit:contain;opacity:.92"></div>
+<div style="left:144px;top:1250px;font-size:15px;font-weight:500;letter-spacing:6.5px;color:#9AA6BA;white-space:nowrap">MILLIONAIRE HABITS OS</div>
+</body></html>
